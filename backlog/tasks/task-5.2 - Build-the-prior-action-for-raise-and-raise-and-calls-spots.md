@@ -1,10 +1,11 @@
 ---
 id: TASK-5.2
 title: Drill raise and raise-and-calls spots with a realistic story before my seat
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T21:58:00Z'
+updated_date: '2026-12-06T22:28:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -60,6 +61,17 @@ Plan key: E05-S03 · Dream: limit-flash
 - [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. priorActionFor(spot, random?) gains raise and raise-and-calls story generators (raiser/callers/limpers drawn evenly per D-2/D-3); unopened unchanged
+2. Acceptance tests: 10,000 stories per spot follow the clause shapes and classify back; every raiser/caller count occurs
+3. Card view tests + one e2e journey (CO raise-and-calls fixture page) incl. rendered seat placement
+4. README
+
+Full spec: doit/TASK-5.2/spec.md
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
