@@ -1,11 +1,11 @@
 ---
 id: TASK-6.1
 title: See my Basic answer graded with the hand's tier, then continue
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T09:12:00Z'
+updated_date: '2026-12-06T09:24:00Z'
 labels:
   - dream-limit-flash
 milestone: m-0
@@ -19,6 +19,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-14
 parent_task_id: TASK-6
 priority: high
 type: feature
@@ -45,26 +46,26 @@ Plan key: E06-S01 · Dream: limit-flash
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given a Basic card for AA (tier Premium), When the learner picks Premium, Then the feedback shows the grade text "Correct", the picked tier Premium and the hand's tier Premium [REQ-021.1, REQ-021.2]
-- [ ] #2 Given a Basic card for AA (tier Premium), When the learner picks Strong, Then the feedback shows "Wrong" without "Major", the picked tier Strong and the hand's tier Premium; and in a second run picking Playable, Then it shows "Wrong" with "Major" next to it [REQ-021.1, REQ-021.2]
-- [ ] #3 Given a Basic card for JJ (Premium, boundary hand), When the learner picks Strong, Then the feedback shows "Acceptable", the picked tier Strong and the hand's tier Premium, and no other tier and no "also OK" text appears [REQ-021.1, REQ-021.2, REQ-021.7]
-- [ ] #4 Given the feedback is shown, When 10 seconds pass with no input, Then the same feedback is still shown and no new card has been dealt [REQ-021.6]
-- [ ] #5 Given the feedback is shown, When the learner activates Continue, Then a new Basic card with five unanswered tier answers is shown [REQ-021.6]
-- [ ] #6 Given the feedback is shown, When the learner taps anywhere on the feedback area outside Continue, Then a new Basic card is shown [REQ-021.6]
-- [ ] #7 Given the feedback is shown, When the learner presses Enter, or in a second run presses Space, Then a new Basic card is shown exactly once (one key press deals one card) [REQ-021.6]
-- [ ] #8 Given the deployed preview build (e2e smoke), When the learner opens Home, picks Basic drill, answers the dealt card and activates Continue, Then graded feedback with the hand's tier was shown and a new Basic card with five unanswered tier answers is dealt [REQ-021.1, REQ-021.6]
+- [x] #1 Given a Basic card for AA (tier Premium), When the learner picks Premium, Then the feedback shows the grade text "Correct", the picked tier Premium and the hand's tier Premium [REQ-021.1, REQ-021.2]
+- [x] #2 Given a Basic card for AA (tier Premium), When the learner picks Strong, Then the feedback shows "Wrong" without "Major", the picked tier Strong and the hand's tier Premium; and in a second run picking Playable, Then it shows "Wrong" with "Major" next to it [REQ-021.1, REQ-021.2]
+- [x] #3 Given a Basic card for JJ (Premium, boundary hand), When the learner picks Strong, Then the feedback shows "Acceptable", the picked tier Strong and the hand's tier Premium, and no other tier and no "also OK" text appears [REQ-021.1, REQ-021.2, REQ-021.7]
+- [x] #4 Given the feedback is shown, When 10 seconds pass with no input, Then the same feedback is still shown and no new card has been dealt [REQ-021.6]
+- [x] #5 Given the feedback is shown, When the learner activates Continue, Then a new Basic card with five unanswered tier answers is shown [REQ-021.6]
+- [x] #6 Given the feedback is shown, When the learner taps anywhere on the feedback area outside Continue, Then a new Basic card is shown [REQ-021.6]
+- [x] #7 Given the feedback is shown, When the learner presses Enter, or in a second run presses Space, Then a new Basic card is shown exactly once (one key press deals one card) [REQ-021.6]
+- [x] #8 Given the deployed preview build (e2e smoke), When the learner opens Home, picks Basic drill, answers the dealt card and activates Continue, Then graded feedback with the hand's tier was shown and a new Basic card with five unanswered tier answers is dealt [REQ-021.1, REQ-021.6]
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
-- [ ] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
-- [ ] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
-- [ ] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
-- [ ] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
-- [ ] #6 No new request to another origin is added [REQ-049.1]
-- [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
-- [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+- [x] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [x] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [x] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [x] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [x] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [x] #6 No new request to another origin is added [REQ-049.1]
+- [x] #7 README or docs updated when a command, setting or behaviour visible to the user changes
+- [x] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -77,3 +78,17 @@ Plan key: E06-S01 · Dream: limit-flash
 
 Full spec: doit/TASK-6.1/spec.md
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Build: reusable Feedback component (grade line, Your pick, Hand's tier, Continue); next card only on Continue/tap/Enter/Space from one seeded stream; locked tests re-pinned under owners. Gate PASS. Branch runs in doit/TASK-6.1/changes.md.
+
+Step 6a: AC#13 added to TASK-4.4 (modifier keys must not continue). Not tracked: listener re-add per render, redundant toBeTruthy, duplicated CSS.
+<!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Basic drill now shows feedback after a pick: grade line, Your pick, Hand's tier and a Continue button; the next card is dealt only on Continue, a tap on the feedback, or Enter/Space, never on a timer. Reusable src/ui/Feedback.tsx for TASK-6.2. Verified: 81 unit tests, 54 e2e passed, judge PASS 15/15 in Chromium and WebKit, review no blockers. Assumptions A-1..A-6 and auto-accepted Q-1/Q-2 need review. Follow-up: Ctrl/Cmd/Alt+Enter also continues and swallows the browser shortcut (add AC to TASK-4.4).
+<!-- SECTION:FINAL_SUMMARY:END -->

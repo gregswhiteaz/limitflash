@@ -4,7 +4,7 @@ title: Answer a Basic card with number keys
 status: To Do
 assignee: []
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T06:02:00Z'
+updated_date: '2026-12-06T09:24:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -45,6 +45,7 @@ Plan key: E04-S04 · Dream: limit-flash
 - [ ] #2 Given a Basic card is shown, When the learner reads the answer buttons, Then each shows its shortcut: 1 Premium, 2 Strong, 3 Playable, 4 Speculative, 5 Trash [REQ-046.3]
 - [ ] #3 Given a Basic card is waiting for an answer, When the learner presses 0, 6 or F, Then no answer is picked and the card is unchanged [REQ-046.3]
 - [ ] #4 Given a keyboard-only learner on the Basic drill screen, When they Tab to each answer and press Enter or Space, Then that tier is picked, and every control on the screen is reachable with a visible focus indicator [REQ-046.3]
+- [ ] #5 Given the feedback is shown, When the learner presses Enter or Space while Ctrl, Cmd or Alt is held, Then no new card is dealt and the key's default browser action is not prevented
 <!-- AC:END -->
 
 ## Definition of Done
@@ -58,3 +59,9 @@ Plan key: E04-S04 · Dream: limit-flash
 - [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+AC#13 added from TASK-6.1 follow-up (judge J-1-01: modifier+Enter/Space also continues and swallows browser shortcuts; fix at src/ui/Feedback.tsx; doc-14).
+<!-- SECTION:NOTES:END -->
