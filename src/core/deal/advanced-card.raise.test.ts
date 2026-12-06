@@ -7,6 +7,7 @@ import { dealAdvancedCard, priorActionFor } from './advanced-card';
 import { DRILLABLE_SPOTS } from './advanced-deal';
 
 const DRAWS = 10_000;
+// The 10,000-draw tests below use a 30_000 ms timeout: they took 5623 ms under coverage on CI (run 47711748297).
 const key = (spot: SpotId) => `${spot.seat} ${spot.situation}`;
 const RAISE_SPOTS = DRILLABLE_SPOTS.filter((s) => s.situation === 'raise');
 const RAISE_AND_CALLS_SPOTS = DRILLABLE_SPOTS.filter((s) => s.situation === 'raise-and-calls');
@@ -47,7 +48,7 @@ it('10,000 prior actions per raise spot have one raiser, only folds after it and
       ).toBe(false);
     }
   }
-});
+}, 30_000);
 
 it('the UTG+1 raise spot is UTG raising and no other seat acting', () => {
   for (let s = 0; s < 100; s++) {
@@ -87,7 +88,7 @@ it('10,000 prior actions per raise-and-calls spot have one raiser, one or two ca
       }
     }
   }
-});
+}, 30_000);
 
 it('the classifier returns raise or raise-and-calls for 10,000 dealt cards of each', () => {
   const cases: [number, readonly SpotId[]][] = [
@@ -109,4 +110,4 @@ it('the classifier returns raise or raise-and-calls for 10,000 dealt cards of ea
     }
     expect([...seen].sort()).toEqual([...allowed].sort());
   }
-});
+}, 30_000);

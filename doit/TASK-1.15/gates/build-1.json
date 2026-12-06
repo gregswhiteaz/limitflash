@@ -1,0 +1,57 @@
+{
+  "task": "TASK-1.15",
+  "phase": "build",
+  "run": 1,
+  "result": "PASS",
+  "changed_lines": 7,
+  "changed_files": [
+    "src/core/deal/advanced-card.raise.test.ts"
+  ],
+  "checks": [
+    {
+      "name": "test command",
+      "status": "pass",
+      "detail": "$ npm test\nexit 0\nse.test.ts > 10,000 prior actions per raise-and-calls spot have one raiser, one or two callers after it and folds elsewhere 833ms\n \u2713 src/core/deal/advanced-card.raise.test.ts > the classifier returns raise or raise-and-calls for 10,000 dealt cards of each 102ms\n\n Test Files  61 passed (61)\n      Tests  257 passed (257)\n   Start at  16:16:30\n   Duration  2.52s (tests 66%, environment 13%, import 11%, transform 5%, worker 4%)\n\n    Isolate  61 workers spawned \u00b7 ~92ms startup each (spawn + environment, per file)\n             at least ~339ms faster with isolate: false \u2014 reuses workers across files instead of one per file\n\n\u001b[34m % \u001b[39m\u001b[2mCoverage report from \u001b[22m\u001b[33mv8\u001b[39m\n-------------------|---------|----------|---------|---------|-------------------\nFile               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s \n-------------------|---------|----------|---------|---------|-------------------\nAll files          |   99.25 |    97.06 |   99.26 |   99.62 |                   \n core/chart        |     100 |    92.15 |     100 |     100 |                   \n  chart.ts         |     100 |    91.48 |     100 |     100 | 118,124,150-151   \n core/record       |     100 |    98.87 |     100 |     100 |                   \n  answer-record.ts |     100 |    98.87 |     100 |     100 | 79                \n pwa               |     100 |     87.5 |     100 |     100 |                   \n  ...ice-worker.ts |     100 |     87.5 |     100 |     100 | 22                \n storage           |   97.35 |    92.78 |   97.29 |   98.49 |                   \n  app-storage.ts   |   95.83 |    97.14 |     100 |   95.45 | 95-96             \n  memory-store.ts  |     100 |     87.5 |     100 |     100 | 27                \n  ...ress-store.ts |   96.33 |    83.87 |   95.23 |   98.94 | 129               \n ui                |    99.4 |    96.47 |     100 |     100 |                   \n  StorageGate.tsx  |   97.29 |    88.23 |     100 |     100 | 39,93             \n  TableDiagram.tsx |     100 |       90 |     100 |     100 | 7                 \n-------------------|---------|----------|---------|---------|-------------------\n\n=============================== Coverage summary ===============================\nStatements   : 99.25% ( 927/934 )\nBranches     : 97.06% ( 529/545 )\nFunctions    : 99.26% ( 270/272 )\nLines        : 99.62% ( 806/809 )\n================================================================================\n(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:\n  - import \"./tools/pwa/install-plugin\" without a file extension (vite.config.ts:3:31). Add the file extension\n  - import \"./tools/pwa/precache-plugin\" without a file extension (vite.config.ts:4:32). Add the file extension\n  - import \"./app-icons\" without a file extension (tools/pwa/install-plugin.ts:2:53). Add the file extension\nSet `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.\n"
+    },
+    {
+      "name": "lint command",
+      "status": "pass",
+      "detail": "$ npm run lint\nexit 0\n\n> limitflash@0.1.0 lint\n> eslint . --max-warnings 0 && prettier --check .\n\nChecking formatting...\nAll matched files use Prettier code style!\n"
+    },
+    {
+      "name": "typecheck command",
+      "status": "pass",
+      "detail": "$ npm run typecheck\nexit 0\n\n> limitflash@0.1.0 typecheck\n> tsc -p tsconfig.json\n\n"
+    },
+    {
+      "name": "spec unchanged",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "scope budget (lines)",
+      "status": "pass",
+      "detail": "7 changed lines vs budget 10 (fail above 20)"
+    },
+    {
+      "name": "scope budget (files)",
+      "status": "pass",
+      "detail": "1 files vs budget 1"
+    },
+    {
+      "name": "files outside spec",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "all changes listed in changes.md",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "tests locked",
+      "status": "pass",
+      "detail": "0 acceptance test file(s) locked; 85 test files snapshotted"
+    }
+  ]
+}
