@@ -1,10 +1,11 @@
 ---
 id: TASK-4.3
 title: Show code-drawn hole cards that fit a phone screen
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T06:02:00Z'
+updated_date: '2026-12-06T20:44:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -60,3 +61,15 @@ Plan key: E04-S03 · Dream: limit-flash
 - [ ] #8 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #9 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Port TLH card art (src/ui/cards/card-art.ts) and a PlayingCard component (span wrapper with data-card/role=img/aria-label, aria-hidden SVG, hidden text fallback)
+2. Use it for the Basic drill hole cards at 90x126 CSS px; CSS update
+3. Unit tests + Vitest SVG file snapshot of As Kh
+4. One e2e journey (fixed clock deals As Kh; no image requests); extend expectDrillCardFits to the project viewport
+5. README
+
+Full spec: doit/TASK-4.3/spec.md
+<!-- SECTION:PLAN:END -->
