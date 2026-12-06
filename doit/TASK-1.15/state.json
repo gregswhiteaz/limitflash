@@ -1,0 +1,19 @@
+{
+  "task": "TASK-1.15",
+  "stage": "spec",
+  "branch": "doit/TASK-1.15",
+  "base_commit": "e4db6722aed7465b07770dc034bda73ddc7c7064",
+  "started": "2026-12-06T16:13:11",
+  "review_round": 0,
+  "judge_round": 0,
+  "sendbacks": 0,
+  "gate_runs": 0,
+  "questions": 0,
+  "assumptions": 0,
+  "escalations": 0,
+  "item_failures": {},
+  "locked_tests": {},
+  "test_snapshot": {},
+  "history": [],
+  "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-1.15"
+}
