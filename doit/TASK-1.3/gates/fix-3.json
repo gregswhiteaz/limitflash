@@ -1,0 +1,60 @@
+{
+  "task": "TASK-1.3",
+  "phase": "fix",
+  "run": 3,
+  "result": "PASS",
+  "changed_lines": 487,
+  "changed_files": [
+    "src/core/tier/full-ring.tiers.tsv",
+    "src/core/tier/tier-rules.test.ts",
+    "src/core/tier/tier.test.ts",
+    "src/core/tier/tier.ts"
+  ],
+  "checks": [
+    {
+      "name": "test command",
+      "status": "pass",
+      "detail": "$ npm test\nexit 0\n lists the 52 full-ring spots in chart order 1ms\n \u2713 src/core/chart/chart.test.ts > parseChart decodes X and X*/Y tokens 7ms\n \u2713 src/core/chart/chart.test.ts > parseChart rejects a wrong format, version or reference size 0ms\n \u2713 src/core/chart/chart.test.ts > parseChart lists every malformed grid and cell problem 6ms\n \u2713 src/core/chart/chart.test.ts > parseChart rejects missing, duplicate and unknown spots 3ms\n \u2713 src/core/chart/chart.test.ts > chartCell throws RangeError for an absent spot or an unknown hand class 1ms\n \u2713 src/core/tier/tier-rules.test.ts > TIERS, TIER_NAMES and TIER_SETTING_SPOTS list the tiers and the 11 tier-setting spots in order 2ms\n \u2713 src/core/tier/tier-rules.test.ts > each tier-setting spot alone sets the tier its rule names 45ms\n \u2713 src/core/tier/tier-rules.test.ts > a call in the UTG+1 raise, UTG unopened or HJ unopened spot leaves an otherwise folding hand Trash 6ms\n \u2713 src/core/tier/tier-rules.test.ts > the strongest matching rule wins 7ms\n \u2713 src/core/tier/tier-rules.test.ts > raising or calling in all 41 other spots leaves a hand Trash 5ms\n \u2713 src/core/tier/tier-rules.test.ts > a borderline alternative never changes a tier 6ms\n \u2713 src/core/tier/tier-rules.test.ts > chart v1 borderline alternatives and big-blind calls do not change K8o, KTs, AQo, 72o or Q7s 0ms\n \u2713 src/core/tier/tier-rules.test.ts > computeTiers gives all 169 hand classes in grid order for any chart 3ms\n \u2713 src/core/tier/tier-rules.test.ts > tierOf throws RangeError for an unknown hand class 1ms\n \u2713 src/core/chart/full-ring.test.ts > all 8,788 cells match the expected-values fixture 125ms\n \u2713 src/core/chart/full-ring.test.ts > UTG unopened AJo written R*/F reads raise, borderline, alternative fold 0ms\n \u2713 src/core/chart/full-ring.test.ts > UTG unopened AA written R and 72o written F read raise and fold, not borderline, no alternative 0ms\n \u2713 src/core/chart/full-ring.test.ts > loading the chart and reading all 8,788 cells makes no network request 12ms\n\n Test Files  7 passed (7)\n      Tests  32 passed (32)\n   Start at  23:54:18\n   Duration  248ms (tests 58%, import 19%, worker 12%, transform 11%)\n\n\u001b[34m % \u001b[39m\u001b[2mCoverage report from \u001b[22m\u001b[33mv8\u001b[39m\n----------------|---------|----------|---------|---------|-------------------\nFile            | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s \n----------------|---------|----------|---------|---------|-------------------\nAll files       |     100 |    92.72 |     100 |     100 |                   \n core/chart     |     100 |    92.15 |     100 |     100 |                   \n  chart.ts      |     100 |    91.48 |     100 |     100 | 118,124,150-151   \n----------------|---------|----------|---------|---------|-------------------\n\n=============================== Coverage summary ===============================\nStatements   : 100% ( 112/112 )\nBranches     : 92.72% ( 51/55 )\nFunctions    : 100% ( 26/26 )\nLines        : 100% ( 96/96 )\n================================================================================\n"
+    },
+    {
+      "name": "lint command",
+      "status": "pass",
+      "detail": "$ npm run lint\nexit 0\n\n> limitflash@0.1.0 lint\n> eslint . --max-warnings 0 && prettier --check .\n\nChecking formatting...\nAll matched files use Prettier code style!\n"
+    },
+    {
+      "name": "typecheck command",
+      "status": "pass",
+      "detail": "$ npm run typecheck\nexit 0\n\n> limitflash@0.1.0 typecheck\n> tsc -p tsconfig.json\n\n"
+    },
+    {
+      "name": "spec unchanged",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "scope budget (lines)",
+      "status": "pass",
+      "detail": "487 changed lines vs budget 500 (fail above 1000)"
+    },
+    {
+      "name": "scope budget (files)",
+      "status": "pass",
+      "detail": "4 files vs budget 4"
+    },
+    {
+      "name": "files outside spec",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "all changes listed in changes.md",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test integrity",
+      "status": "pass",
+      "detail": ""
+    }
+  ]
+}
