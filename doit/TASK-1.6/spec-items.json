@@ -3,42 +3,42 @@
     "id": "SPEC-01",
     "verifies": "AC#1",
     "verification": "acceptance `src/core/deal/advanced-deal.test.ts::the table has exactly nine seats in the order UTG, UTG+1, MP, LJ, HJ, CO, BTN, SB, BB`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-02",
     "verifies": "AC#2",
     "verification": "acceptance `src/core/deal/advanced-deal.test.ts::the 47 drillable spots are the 52 chart spots minus the five unreachable UTG and UTG+1 spots`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-03",
     "verifies": "AC#3",
     "verification": "acceptance `src/core/deal/advanced-deal.test.ts::10,000 Advanced cards drawn with a fixed seed never use an excluded spot`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-04",
     "verifies": "AC#3",
     "verification": "unit `src/core/deal/advanced-deal.test.ts::drawAdvancedCard picks the spot then the hand class from the same stream`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-05",
     "verifies": "AC#4",
     "verification": "unit `src/core/random/random-rules.test.ts::int(2 ** 31 + 1) on the rejection path matches TLH nextIntUnbiased for seed 1`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-06",
     "verifies": "DoD#1, DoD#2, DoD#3",
     "verification": "command `npm run lint && npm run typecheck && npm test && npm run test:tooling`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-07",
     "verifies": "DoD#4, DoD#5, DoD#6, DoD#7, DoD#8",
     "verification": "command `test -z \"$(git diff --name-only a0c2077b32359790c14af60f3f2f97d32cb54b5d -- src/ui src/main.tsx index.html e2e .github package.json package-lock.json eslint.config.js vite.config.ts playwright.config.ts tests src/core/chart src/core/cards src/core/grade src/core/tier src/core/random/random.ts src/core/random/random.test.ts src/core/deal/basic-deal.ts src/core/deal/basic-deal.test.ts)\" && ! grep -rnE \"fetch|XMLHttpRequest|WebSocket|EventSource|import\\(\" src/core/deal`",
-    "status": "pending"
+    "status": "pass"
   }
 ]

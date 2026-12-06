@@ -1,0 +1,3 @@
+{"reviewer": "security", "round": 1,
+ "findings": [],
+ "summary": "No trust boundary is crossed. src/core/deal/advanced-deal.ts is pure: constant spot/hand lists filtered from CHART_SPOTS, and drawAdvancedCard takes only a Random (seed validated by createRandom, TASK-1.5). No external input, I/O, network, storage, logging, secrets or new dependencies. The diff contains no credentials. The seeded non-CSPRNG stream is right here: it is a training-card deal with no money, opponent or secret, and spot selection uses the unbiased Lemire int via pick, so the draw is uniform. The rejection-loop path is now pinned by a golden-vector test, which protects that fairness. The appended test in random-rules.test.ts only adds assertions. Nothing to fix."}

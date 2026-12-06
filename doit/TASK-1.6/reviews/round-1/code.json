@@ -1,0 +1,22 @@
+{"reviewer": "code", "round": 1,
+ "rubric": [
+  {"item": "SPEC-01 correctness", "result": "pass"},
+  {"item": "SPEC-01 test strength", "result": "pass"},
+  {"item": "SPEC-02 correctness", "result": "pass"},
+  {"item": "SPEC-02 test strength", "result": "pass"},
+  {"item": "SPEC-03 correctness", "result": "pass"},
+  {"item": "SPEC-03 test strength", "result": "pass"},
+  {"item": "SPEC-04 correctness", "result": "pass"},
+  {"item": "SPEC-04 test strength", "result": "pass"},
+  {"item": "SPEC-05 correctness", "result": "pass"},
+  {"item": "SPEC-05 test strength", "result": "pass"},
+  {"item": "SPEC-06 correctness", "result": "pass"},
+  {"item": "SPEC-06 test strength", "result": "pass"},
+  {"item": "SPEC-07 correctness", "result": "pass"},
+  {"item": "SPEC-07 test strength", "result": "pass"},
+  {"item": "scope", "result": "pass"},
+  {"item": "concision", "result": "pass"},
+  {"item": "clarity", "result": "pass"}
+ ],
+ "findings": [],
+ "summary": "The source diff against a0c2077 covers exactly the three in-scope files: advanced-deal.ts (33 lines), advanced-deal.test.ts (83) and one test of 7 lines appended to random-rules.test.ts. The code matches spec section 5 word for word. DRILLABLE_SPOTS = CHART_SPOTS.filter over a private 5-key EXCLUDED set (it reuses CHART_SPOTS, HAND_CLASSES and Random.pick, with no duplicated helpers). drawAdvancedCard picks the spot first, then the hand. The 47-spot exclusion is exact. SPEC-02 compares the module's list in order with CHART_SPOTS minus the 5 literals in the test, checks length 47, checks UTG unopened and UTG re-raise are present, and checks per-situation counts [8,8,6,5,9,7,2,2]. A typo in an excluded key would therefore leave 48 spots and fail. Mutation runs on a scratch copy (repo untouched), all detected: (1) removing the while loop in random.ts fails SPEC-05; (2) plain floor(x*n/2^32) int fails SPEC-05; (3) dropping 'UTG+1 raise-and-calls' from EXCLUDED fails SPEC-02, SPEC-03 and SPEC-04; (4) also excluding 'UTG re-raise' fails SPEC-02, SPEC-03 and SPEC-04; (5) no exclusion at all fails SPEC-02, SPEC-03 and SPEC-04; (6) excluding 'UTG+1 raise' instead of 'UTG+1 raise-and-calls' fails SPEC-02 and SPEC-03 (the AC#3 10k-draw test fails on its own, not only through SPEC-02); (7) swapping the pick order fails SPEC-04. Baseline: 10/10 pass. Gate fix-2 passes with 19 files / 86 tests, lint, typecheck and scope budget 123/160. Lean CI rule: no CI, workflow, npm script or config changes and no slow test. The 10k-draw test runs in a few ms in the normal suite, as A-5 says. No findings."}

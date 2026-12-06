@@ -1,11 +1,11 @@
 ---
 id: TASK-1.6
 title: Deal Advanced spots only from the 47 drillable spots
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T09:31:00Z'
+updated_date: '2026-12-06T09:40:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -17,6 +17,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-15
 parent_task_id: TASK-1
 priority: high
 type: task
@@ -43,22 +44,22 @@ Plan key: E01-S05 · Dream: limit-flash
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given the table, When its seats are listed, Then there are exactly nine, in the order UTG, UTG+1, MP, LJ, HJ, CO, BTN, SB, BB [REQ-002.1]
-- [ ] #2 Given chart version 1, When the drillable spots are listed, Then there are exactly 47: all 52 chart spots except UTG raise, UTG raise-and-calls, UTG re-raise-not-mine, UTG+1 raise-and-calls and UTG+1 re-raise-not-mine, with UTG unopened and UTG re-raise included [REQ-002.2]
-- [ ] #3 Given a fixed seed, When 10,000 Advanced cards (spot and hand class) are drawn, Then none uses UTG raise, UTG raise-and-calls, UTG re-raise-not-mine, UTG+1 raise-and-calls or UTG+1 re-raise-not-mine [REQ-002.3]
-- [ ] #4 Given a fixed seed, When int(2**31 + 1) is drawn five times from createRandom, Then the values equal TLH Trainer's nextIntUnbiased for the same seed, so removing the rejection loop in src/core/random/random.ts fails a test (pins TASK-1.5 D-1 exact uniformity)
+- [x] #1 Given the table, When its seats are listed, Then there are exactly nine, in the order UTG, UTG+1, MP, LJ, HJ, CO, BTN, SB, BB [REQ-002.1]
+- [x] #2 Given chart version 1, When the drillable spots are listed, Then there are exactly 47: all 52 chart spots except UTG raise, UTG raise-and-calls, UTG re-raise-not-mine, UTG+1 raise-and-calls and UTG+1 re-raise-not-mine, with UTG unopened and UTG re-raise included [REQ-002.2]
+- [x] #3 Given a fixed seed, When 10,000 Advanced cards (spot and hand class) are drawn, Then none uses UTG raise, UTG raise-and-calls, UTG re-raise-not-mine, UTG+1 raise-and-calls or UTG+1 re-raise-not-mine [REQ-002.3]
+- [x] #4 Given a fixed seed, When int(2**31 + 1) is drawn five times from createRandom, Then the values equal TLH Trainer's nextIntUnbiased for the same seed, so removing the rejection loop in src/core/random/random.ts fails a test (pins TASK-1.5 D-1 exact uniformity)
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
-- [ ] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
-- [ ] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
-- [ ] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
-- [ ] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
-- [ ] #6 No new request to another origin is added [REQ-049.1]
-- [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
-- [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+- [x] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [x] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [x] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [x] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [x] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [x] #6 No new request to another origin is added [REQ-049.1]
+- [x] #7 README or docs updated when a command, setting or behaviour visible to the user changes
+- [x] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -75,4 +76,14 @@ Full spec: doit/TASK-1.6/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 AC added from TASK-1.5 follow-up (judge J-1-01 / review MINOR: no test pinned int(n) on the rejection path).
+
+Build: src/core/deal/advanced-deal.ts (DRILLABLE_SPOTS 47, drawAdvancedCard spot-then-hand), 4 tests + 1 pinned int() test. Gate PASS (123 lines, 3 files). SPEC-06: branch CI 47633694608 green on 2f2ccbe. SPEC-07: diff check vs a0c2077 exit 0 — no UI/e2e/CI/config/tooling/other-core change, no network API in src/core/deal; DoD#4-8 met with nothing new to check, no README change (A-7).
+
+Step 6a: no follow-ups.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added src/core/deal/advanced-deal.ts: DRILLABLE_SPOTS (the 47 reachable spots, chart order) and drawAdvancedCard(random) (uniform spot, then uniform hand class, one seeded stream). Also pinned random int(2**31+1) to TLH nextIntUnbiased golden values so removing the rejection loop fails a test. Verified: lint, typecheck, npm test (19 files, 86 tests, 100% lines), test:tooling (19), judge PASS 7/7, review round 1 with no findings, all mutation probes caught, CI green. Assumptions to review: A-1..A-7 (SEATS reused, no filter params, 10k-draw test in normal suite); Q-1 hand class uniform over 169 was auto-accepted in autopilot, not by the user. Risks: none; no UI. REQ-026 edge-favouring is left to TASK-7.11.
+<!-- SECTION:FINAL_SUMMARY:END -->

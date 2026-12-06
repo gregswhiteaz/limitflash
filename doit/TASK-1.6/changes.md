@@ -5,3 +5,4 @@
 - `src/core/random/random-rules.test.ts` — modified: appended SPEC-05 test pinning `int(2 ** 31 + 1)` to TLH `nextIntUnbiased` golden values for seed 1.
 
 No new dependencies.
+- CI run 47633694608 on 2f2ccbe
