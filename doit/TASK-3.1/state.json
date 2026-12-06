@@ -1,17 +1,35 @@
 {
   "task": "TASK-3.1",
-  "stage": "build",
+  "stage": "done-pending-signoff",
   "branch": "doit/TASK-3.1",
   "base_commit": "286d4e7ebd33793bfbaee6acbad2d867d7a319cc",
   "started": "2026-12-06T12:48:45",
   "review_round": 3,
-  "judge_round": 0,
+  "judge_round": 1,
   "sendbacks": 0,
   "gate_runs": 7,
-  "questions": 0,
+  "questions": 5,
   "assumptions": 0,
   "escalations": 0,
-  "item_failures": {},
+  "item_failures": {
+    "SPEC-01": 0,
+    "SPEC-02": 0,
+    "SPEC-03": 0,
+    "SPEC-04": 0,
+    "SPEC-05": 0,
+    "SPEC-06": 0,
+    "SPEC-07": 0,
+    "SPEC-08": 0,
+    "SPEC-09": 0,
+    "SPEC-10": 0,
+    "SPEC-11": 0,
+    "SPEC-12": 0,
+    "SPEC-13": 0,
+    "SPEC-14": 0,
+    "SPEC-15": 0,
+    "SPEC-16": 0,
+    "SPEC-17": 0
+  },
   "locked_tests": {
     "e2e/layout-sweep.spec.ts": "39b2594142b3f3989c66970873bce8af406c33e0b8976f56551f3ae9b0099e0d",
     "e2e/smoke.spec.ts": "2f6bc8ce3be3f515b31a0b00d119b5345ecabe4568137b840510f7aad2772e90",
@@ -356,5 +374,9 @@
     "src/core/lesson/lessons.ts:a9s-opens-only-from-middle-seats-false": [
       "review r2"
     ]
-  }
+  },
+  "judge_results": {
+    "1": "PASS"
+  },
+  "doc_id": "doc-28"
 }

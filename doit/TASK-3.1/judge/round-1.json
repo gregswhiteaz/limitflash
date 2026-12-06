@@ -1,0 +1,124 @@
+{
+ "round": 1,
+ "test_suite": {
+  "command": "npm test",
+  "result": "PASS",
+  "passed": 193,
+  "failed": 0,
+  "notes": "46 files, 193 tests pass at HEAD 060f46e (code identical to 6d0e691; 060f46e only adds doit review files). npm run lint and npm run typecheck exit 0. npm run e2e: 116 passed, 22 skipped (single-project probe tests and the deployed spec, as before), exit 0. Coverage: src/core/lesson/lesson.ts, lessons.ts and src/ui/Learn.tsx 100% lines and branches; overall 99.56% lines."
+ },
+ "end_to_end": {
+  "command": "npm run dev (vite on a spare port), Home -> Learn -> 1 Hand tiers, page through with Next/Previous, All lessons, Back to Home; driven in Chromium at 320x640 plus a keyboard pass",
+  "result": "PASS",
+  "expected": "Home lists Learn above Basic drill; Learn shows '1 Hand tiers'; lesson opens at '1 / 4' with Next only; Next/Previous move pages; last page has no Next; All lessons returns to the list and reopening starts at 1 / 4; Back to Home returns Home; five definitions word for word; no other origin; no horizontal scroll at 320 px; controls >= 44 px",
+  "actual": "Home links ['Learn','Basic drill']; #/learn shows h1 Learn and one button '1 Hand tiers'; positions 1/4 [Next, All lessons], 2/4 and 3/4 [Previous, Next, All lessons], 4/4 [Previous, All lessons]; Previous from 4/4 -> 3/4; All lessons -> list; reopen -> 1 / 4; Back to Home -> '#/' with h1 LimitFlash and both entries; all five definition strings present; only the dev origin requested; scrollWidth - clientWidth = 0 on every page at 320 px; every control 44 px tall (Next 70x44 the narrowest). Keyboard: Tab focuses Learn, Enter opens it, Tab to '1 Hand tiers', Enter opens at 1 / 4. Judge scenario mutations in a scratch worktree: a tier example restated (AKs premium -> strong) fails the content test with 'lesson-1 (1 Hand tiers) page 2: tier example AKs strong does not match the chart tier premium'; an action example restated (HJ unopened A9s raise -> fold) fails naming page 3; page 1 padded to 121 words fails with 'page 1 has 121 words'; padded to exactly 120 passes; typing 'trash' in a text run fails the free-text check naming page 4."
+ },
+ "integrity": {
+  "result": "PASS",
+  "notes": "doit.py test-integrity exits 0. Locked-test diffs are exactly the Q-3 edits: e2e/layout-sweep.spec.ts appends four SWEEP_STATES (existing states, checks and probes untouched); e2e/smoke.spec.ts toHaveCount 1->2 twice and toHaveText ['Learn','Basic drill']; src/ui/BasicDrill.test.tsx adds the Learn row to the expected entries and ROUTES and clicks entries[1]. No assertion removed or loosened. Unlocked App.test.tsx gets the expected markup update only. tests/readme.test.ts, App.routing.test.tsx, routes.test.ts, route-table.test.ts and Home.activities.test.tsx are unchanged. Product diff has no test-input recognition, hard-coded expected values, early returns or mocks of the unit under test; lessonProblems/freeTextProblems compute from the source and chart, and lesson definitions render from TIER_DEFINITIONS (no copied strings)."
+ },
+ "items": [
+  {
+   "spec": "SPEC-01",
+   "result": "PASS",
+   "evidence": "Learn.test.tsx 'Home lists Learn first...' passes and asserts exact entries/hrefs, routeTableErrors [], hash, single h1, Back to Home href, and return; smoke 'Home's only interactive controls...' passes in all 6 projects. Holdout: deep link #/learn opens Learn; Back to Home from a lesson page returns Home and re-entering shows the list, not the old page -> pass. Browser walk confirms."
+  },
+  {
+   "spec": "SPEC-02",
+   "result": "PASS",
+   "evidence": "Learn.test.tsx paging test passes; it checks position, paragraph text against paragraphText per page, Next/Previous presence on every step, All lessons and reopen at 1 / N. Holdout with a 3-page test lesson: control sets per page, Previous back to page 1, empty lesson list renders h1 and no buttons -> pass. Browser walk: 1/4..4/4 as specified."
+  },
+  {
+   "spec": "SPEC-03",
+   "result": "PASS",
+   "evidence": "Screen test renders [lesson3, lesson1] as ['1 Hand tiers','3 Folded to you']; unit test checks stable ties and no mutation. Holdout: numbers [5,2,5,1] sort to ids d,b,a,c with input unchanged -> pass."
+  },
+  {
+   "spec": "SPEC-04",
+   "result": "PASS",
+   "evidence": "Content test checks each part kind and freeTextProblems(lesson1) = [] and both example kinds present; unit test asserts the exact four messages for 'Strong','raise','AKs','folds' and [] for referenced forms. Holdout: independent banned-word and hand-class scan of lesson 1 text runs finds none; 'Folding, CALLED; Raising! aa AKo t9s T9s' and 're-raises' give exactly the expected messages (case-insensitive words, case-sensitive hand classes) -> pass. Mutation: typing 'trash' in lesson 1 fails the content test."
+  },
+  {
+   "spec": "SPEC-05",
+   "result": "PASS",
+   "evidence": "Content test asserts lessonProblems(LESSONS) = [] and each example separately against chartCell/tierOf. Holdout independently resolves all 9 lesson-1 examples (5 tier, 4 action) against the bundled chart and computeTiers -> all match."
+  },
+  {
+   "spec": "SPEC-06",
+   "result": "PASS",
+   "evidence": "Content and unit tests pass; the fixture test asserts the exact two-message array. Holdout: for every lesson-1 action example, both other actions, and for every tier example, all four other tiers, lessonProblems returns exactly one message naming lesson, page and reference; bundled chart unchanged afterwards; changing an unreferenced hand's tier yields [] -> pass. A borderline cell stated by its alternative is reported as a mismatch (A-5). Source mutation in a scratch worktree fails the content test with the named message."
+  },
+  {
+   "spec": "SPEC-07",
+   "result": "PASS",
+   "evidence": "Unit test asserts exact arrays for 2, 7 pages, 121 words, no example, and [] for 3, 6 pages and one example. Holdout: 0,1,2,7,8 pages flagged; 3-6 pass; 120 words across three paragraphs including a definition passes and 121 is flagged on the right page; definition-only lesson reports no chart example; multiple problems in one lesson come out in the specified order -> pass."
+  },
+  {
+   "spec": "SPEC-08",
+   "result": "PASS",
+   "evidence": "Content test passes. Measured page word counts 88, 67, 69, 70 (4 pages); holdout recount with an independent tokenizer agrees all <= 120; 9 chart examples; number 1, title 'Hand tiers'. Padding page 1 to 121 words makes the test fail naming page 1 and 121."
+  },
+  {
+   "spec": "SPEC-09",
+   "result": "PASS",
+   "evidence": "Content and screen tests use literal strings and pass. Holdout: definition references appear in order premium, strong, playable, speculative, trash; browser walk finds all five literal strings in the rendered pages."
+  },
+  {
+   "spec": "SPEC-10",
+   "result": "PASS",
+   "evidence": "Unit tests pass with the spec values (5, 6, 0, 120). Holdout: '72o is Trash', '76s at BTN, limpers: Call', every definition renders from TIER_DEFINITIONS, pageText joins with newline, 're-raise 3-bet , - ...' counts 2, an action reference counts 5 -> pass."
+  },
+  {
+   "spec": "SPEC-11",
+   "result": "PASS",
+   "evidence": "Unit test asserts the exact messages for unknown hand, missing spot, duplicate id, duplicate number, number 8/1.5/0, wrong title, and deep-equal input after. Holdout: duplicate id and number together give both messages in order; number -1 flagged; lesson 7 'Playing the blinds' passes -> pass."
+  },
+  {
+   "spec": "SPEC-12",
+   "result": "PASS",
+   "evidence": "npm run e2e: 'Learn', 'Hand tiers page 1', 'Hand tiers page 2', 'Hand tiers last page' pass the layout sweep in all 6 projects (Chromium and WebKit x 375x667, 390x844, 1280x800); existing Home state passes with two entries. Branch CI run 47695953687 also green. Browser walk at 320 px: no horizontal scroll, all controls 44 px tall, one origin."
+  },
+  {
+   "spec": "SPEC-13",
+   "result": "PASS",
+   "evidence": "! grep -rnE \"https?://\" src/core/lesson src/ui/Learn.tsx -> exit 0 (no match); runtime walk requested only the app origin."
+  },
+  {
+   "spec": "SPEC-14",
+   "result": "PASS",
+   "evidence": "npm run lint (eslint --max-warnings 0 + prettier --check) exit 0; npm run typecheck exit 0; src/core/lesson passes the pure-module lint rule."
+  },
+  {
+   "spec": "SPEC-15",
+   "result": "PASS",
+   "evidence": "npm test 193/193 pass including the unchanged App.routing, route-table, Home.activities and readme tests; lesson.ts/lessons.ts 100% lines; overall 99.56% lines; npm run e2e 116 passed, 0 failed, four new sweep definitions, none removed."
+  },
+  {
+   "spec": "SPEC-16",
+   "result": "PASS",
+   "evidence": "Verification grep chain exits 0; the README 'Lessons' section states the Learn entry (#/learn), number order, Previous/Next, data in src/core/lesson/lessons.ts with tier example / action example / tier definition references, and the four content-test failure conditions."
+  },
+  {
+   "spec": "SPEC-17",
+   "result": "PASS",
+   "evidence": "Judged per Q-5 as 'draft present, user sign-off pending', not a builder failure. Draft lesson 1 (4 pages) builds and renders; DoD#1 correctly left unchecked and the task stays In Progress. Sign-off itself is not observable in autopilot by design. See J-1-01 and J-1-02 for items to put in front of the user at sign-off."
+  }
+ ],
+ "findings": [
+  {
+   "id": "J-1-01",
+   "severity": "LOW",
+   "spec": "SPEC-17",
+   "expected_vs_actual": "Expected (Q-5): the story document or PR shows the full lesson 1 text so the user can sign it off. Actual: the TASK-3.1 notes hold a build summary and a pointer to the spec, not the lesson text.",
+   "fix": "When the PR is raised or the task notes are updated for sign-off, include the rendered text of all four pages of lesson 1."
+  },
+  {
+   "id": "J-1-02",
+   "severity": "LOW",
+   "spec": "SPEC-17",
+   "expected_vs_actual": "Lesson 1 must show the fixed REQ-004.8 definitions word for word. One of them disagrees with the bundled chart: 'Trash: folds everywhere', but 105 Trash cells are not folds (for example Q7s, Q6s and Q5s call in the BB behind limpers). The caller also flagged 'Playable: opens from the middle seats'. The judge could not reproduce that one: all 21 Playable hands raise unopened from at least one of MP, LJ or HJ. These definitions are requirement text, not a builder defect.",
+   "fix": "Raise the Trash definition, and the flagged Playable one, with the user at lesson 1 sign-off. Any change belongs in REQ-004.8 and TIER_DEFINITIONS, not in the lesson data."
+  }
+ ],
+ "summary": "All 17 SPEC items pass on observed behaviour. Unit 193/193, lint and typecheck clean, e2e 116 passed with the four new sweep states green in all 6 projects, and lesson code at 100% coverage. The dev-app walk matches the spec at 320 px and by keyboard. Holdout checks (pure boundaries, every alternative mutation of every lesson-1 example, A-5 borderline, free-text edge cases, UI paging and deep link) all pass. Mutating lessons.ts makes the content test fail with the named lesson, page and reference. The locked-test edits are exactly the Q-3 edits and there is no tampering. SPEC-17 is a draft awaiting user sign-off, as designed. No blocking findings; two LOW notes for the sign-off step."
+}

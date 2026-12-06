@@ -3,102 +3,102 @@
     "id": "SPEC-01",
     "verifies": "AC#1",
     "verification": "acceptance `src/ui/Learn.test.tsx::Home lists Learn first, before Basic drill, and Learn opens the Learn screen and returns to Home`, acceptance `e2e/smoke.spec.ts::Home's only interactive controls are the registered activity entries`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-02",
     "verifies": "AC#2",
     "verification": "acceptance `src/ui/Learn.test.tsx::picking 1 Hand tiers shows page 1 with its position and Next and Previous move between pages`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-03",
     "verifies": "AC#2",
     "verification": "acceptance `src/ui/Learn.test.tsx::the Learn screen lists the lessons in the data in lesson-number order`, unit `src/core/lesson/lesson.test.ts::lessonsInOrder sorts by number without mutating`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-04",
     "verifies": "AC#3",
     "verification": "acceptance `src/core/lesson/lessons.content.test.ts::lesson 1 states chart actions and tiers only through structured references`, unit `src/core/lesson/lesson.test.ts::freeTextProblems flags tier names, chart actions and hand classes typed as text`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-05",
     "verifies": "AC#4",
     "verification": "acceptance `src/core/lesson/lessons.content.test.ts::every lesson's chart examples match the bundled chart and tiers`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-06",
     "verifies": "AC#5",
     "verification": "acceptance `src/core/lesson/lessons.content.test.ts::changing one referenced cell or tier makes the content check fail and name the lesson, page and reference`, acceptance `src/core/lesson/lesson.test.ts::lessonProblems names the lesson, page and reference of a mismatched example`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-07",
     "verifies": "AC#6",
     "verification": "acceptance `src/core/lesson/lesson.test.ts::lessonProblems enforces 3 to 6 pages, at most 120 words a page and at least one chart example`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-08",
     "verifies": "AC#7",
     "verification": "acceptance `src/core/lesson/lessons.content.test.ts::lesson 1 Hand tiers has 3 to 6 pages of at most 120 words and at least one chart example`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-09",
     "verifies": "AC#8",
     "verification": "acceptance `src/core/lesson/lessons.content.test.ts::lesson 1 pages show all five tier definitions word for word`, acceptance `src/ui/Learn.test.tsx::reading lesson 1 page by page shows all five tier definitions word for word`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-10",
     "verifies": "AC#3, AC#6",
     "verification": "unit `src/core/lesson/lesson.test.ts::partText renders tier, action and definition references`, unit `src/core/lesson/lesson.test.ts::pageWordCount counts rendered words including examples`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-11",
     "verifies": "AC#4",
     "verification": "unit `src/core/lesson/lesson.test.ts::lessonProblems reports unresolvable references, duplicate lessons and wrong titles`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-12",
     "verifies": "DoD#5, DoD#6, DoD#7, DoD#9, AC#1, AC#2",
     "verification": "acceptance `e2e/layout-sweep.spec.ts::Learn passes the layout sweep`, acceptance `e2e/layout-sweep.spec.ts::Hand tiers page 1 passes the layout sweep`, acceptance `e2e/layout-sweep.spec.ts::Hand tiers page 2 passes the layout sweep`, acceptance `e2e/layout-sweep.spec.ts::Hand tiers last page passes the layout sweep`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-13",
     "verifies": "DoD#7",
     "verification": "command `! grep -rnE \"https?://\" src/core/lesson src/ui/Learn.tsx`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-14",
     "verifies": "DoD#3",
     "verification": "command `npm run lint && npm run typecheck`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-15",
     "verifies": "DoD#2, DoD#4",
     "verification": "command `npm test && npm run e2e`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-16",
     "verifies": "DoD#8",
     "verification": "command `grep -qF \"## Lessons\" README.md && grep -qF \"src/core/lesson/lessons.ts\" README.md && grep -qF \"lessons.content.test.ts\" README.md && grep -qF \"#/learn\" README.md`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-17",
     "verifies": "DoD#1",
     "verification": "manual the user reads lesson 1 (`npm run dev`, Home \u2192 Learn \u2192 1 Hand tiers, every page) and records sign-off in the TASK-3.1 notes or PR",
-    "status": "pending"
+    "status": "pass"
   }
 ]

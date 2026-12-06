@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T20:03:00Z'
+updated_date: '2026-12-06T20:17:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -17,6 +17,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-28
 parent_task_id: TASK-3
 priority: high
 type: feature
@@ -46,27 +47,27 @@ Plan key: E03-S01 · Dream: limit-flash
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given the Learn screen is registered in the route table, When Home opens, Then Learn is listed as the first entry, before Basic drill, and picking it opens the Learn screen, from which the learner can return to Home [REQ-010.1]
-- [ ] #2 Given the Learn screen, When it opens, Then it lists "1 Hand tiers" and picking it shows page 1 of the lesson with its page position (for example "1 / 4") and a way to move to the next and previous page [REQ-012.1, REQ-012.2]
-- [ ] #3 Given lesson 1's data, When it is inspected, Then every chart example on its pages is a structured reference (hand class and stated tier, or seat, situation, hand class and stated action) and the lesson text contains no chart action or tier typed as free text outside a reference [REQ-013.1]
-- [ ] #4 Given every lesson in the data, When the content test runs, Then each structured example resolves against the bundled chart and its stated action or tier matches the chart cell or tier [REQ-013.2]
-- [ ] #5 Given a test chart in which one cell referenced by a lesson example has a different action (and a test tier table in which one referenced hand has a different tier), When the content test runs against it, Then the test fails and names the lesson, page and reference [REQ-013.2]
-- [ ] #6 Given test lessons with 2 pages, 7 pages, a page of 121 words or no chart example, When the content test runs, Then each one fails; and a lesson with 3 pages, 6 pages, pages of exactly 120 words and one example passes [REQ-012.2]
-- [ ] #7 Given lesson 1 Hand tiers, When the content test runs, Then it has 3 to 6 pages, no page over 120 words and at least one chart example [REQ-012.2]
-- [ ] #8 Given lesson 1 Hand tiers, When its pages are read, Then they show all five tier definitions word for word: Premium "re-raises even an early raise", Strong "opens from under the gun", Playable "opens from the middle seats", Speculative "plays only from late seats or behind limpers", Trash "folds everywhere" [REQ-004.8]
+- [x] #1 Given the Learn screen is registered in the route table, When Home opens, Then Learn is listed as the first entry, before Basic drill, and picking it opens the Learn screen, from which the learner can return to Home [REQ-010.1]
+- [x] #2 Given the Learn screen, When it opens, Then it lists "1 Hand tiers" and picking it shows page 1 of the lesson with its page position (for example "1 / 4") and a way to move to the next and previous page [REQ-012.1, REQ-012.2]
+- [x] #3 Given lesson 1's data, When it is inspected, Then every chart example on its pages is a structured reference (hand class and stated tier, or seat, situation, hand class and stated action) and the lesson text contains no chart action or tier typed as free text outside a reference [REQ-013.1]
+- [x] #4 Given every lesson in the data, When the content test runs, Then each structured example resolves against the bundled chart and its stated action or tier matches the chart cell or tier [REQ-013.2]
+- [x] #5 Given a test chart in which one cell referenced by a lesson example has a different action (and a test tier table in which one referenced hand has a different tier), When the content test runs against it, Then the test fails and names the lesson, page and reference [REQ-013.2]
+- [x] #6 Given test lessons with 2 pages, 7 pages, a page of 121 words or no chart example, When the content test runs, Then each one fails; and a lesson with 3 pages, 6 pages, pages of exactly 120 words and one example passes [REQ-012.2]
+- [x] #7 Given lesson 1 Hand tiers, When the content test runs, Then it has 3 to 6 pages, no page over 120 words and at least one chart example [REQ-012.2]
+- [x] #8 Given lesson 1 Hand tiers, When its pages are read, Then they show all five tier definitions word for word: Premium "re-raises even an early raise", Strong "opens from under the gun", Playable "opens from the middle seats", Speculative "plays only from late seats or behind limpers", Trash "folds everywhere" [REQ-004.8]
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
 - [ ] #1 The user has reviewed and signed off lesson 1's text (sign-off recorded in the story notes or PR)
-- [ ] #2 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
-- [ ] #3 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
-- [ ] #4 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
-- [ ] #5 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
-- [ ] #6 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
-- [ ] #7 No new request to another origin is added [REQ-049.1]
-- [ ] #8 README or docs updated when a command, setting or behaviour visible to the user changes
-- [ ] #9 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+- [x] #2 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [x] #3 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [x] #4 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [x] #5 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [x] #6 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [x] #7 No new request to another origin is added [REQ-049.1]
+- [x] #8 README or docs updated when a command, setting or behaviour visible to the user changes
+- [x] #9 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -85,4 +86,54 @@ Full spec: doit/TASK-3.1/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Build: lesson module + lesson 1 data (4 pages, structured references), Learn screen as Home's first entry, content/screen tests, 4 sweep states, locked-test updates per Q-3; gate PASS (985 lines vs 900 budget, warn)
+
+Lesson 1 full text for DoD#1 sign-off (src/core/lesson/lessons.ts at 6d0e691, as the learner sees it; page words 88/67/69/70):
+
+### Page 1 / 4
+Every starting hand belongs to one of five tiers. A tier tells you, in one word, how much the chart likes a hand.
+
+Tiers come straight from the chart. Hands the chart opens from the first seat sit in the top two tiers, and hands it plays only from late seats or behind other players sit lower.
+
+Learn the five tiers and you know the shape of the whole chart before you learn a single seat. The next pages give each tier its one-line definition and an example.
+
+### Page 2 / 4
+The top two tiers are the hands you are glad to play from any seat.
+
+Premium: re-raises even an early raise.
+
+For example, AKs is Premium. These hands put in more money even after an early player has already opened.
+
+Strong: opens from under the gun.
+
+For example, AQs is Strong. In the first seat, with nobody in yet, the chart says AQs at UTG, unopened: Raise.
+
+### Page 3 / 4
+The middle tiers need help from your seat or from the players already in.
+
+Playable: opens from the middle seats.
+
+For example, A9s is Playable. In a middle seat the chart opens it: A9s at HJ, unopened: Raise.
+
+Speculative: plays only from late seats or behind limpers.
+
+For example, 76s is Speculative. It wants a cheap look at the flop from a good seat: 76s at BTN, limpers: Call.
+
+### Page 4 / 4
+The bottom tier holds every hand left over.
+
+Trash: folds everywhere.
+
+For example, 72o is Trash. In the first seat the chart says 72o at UTG, unopened: Fold.
+
+To sum up: the five tiers run from the top of the chart to the bottom, and hands the chart opens from earlier seats tend to sit in higher tiers. In the Basic drill you name the tier of a dealt hand.
+
+Sign-off notes: the fixed REQ-004.8 strings "Trash: folds everywhere" (105 trash cells call at BB behind limpers) and "Playable: opens from the middle seats" (A9s, KTs, KQo first open at UTG+1, an Early seat; all 21 Playable hands do open from a middle seat) may not match the chart. Changes belong in REQ-004.8 and the tier definitions, not lesson data.
+
+Follow-ups (Step 6a): created TASK-3.13 (spike: tier definitions vs chart). Task stays In Progress until the user signs off DoD#1 (lesson text above); merged to main in autopilot per Q-5.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added Learn as Home's first entry, a Learn screen that lists lessons and pages through lesson 1 "Hand tiers" (4 pages) with Previous/Next, and a pure lesson module whose content check fails on chart/tier mismatches, page count outside 3-6, pages over 120 words, or no chart example. Verified: 193 unit tests, lint, typecheck, 116 e2e (4 new sweep states x 6 projects) pass; judge PASS on all 17 SPEC items and 8 ACs; CI green on 6d0e691; 3 review rounds (two MAJOR prose-vs-chart errors fixed). Assumptions to review: spec A-1..A-9 and auto-accepted Q-1 (user-visible text), Q-2, Q-3 (locked test edits), Q-4 (persisted id lesson-<number>), Q-5 (draft prose). Open: DoD#1 needs user sign-off of the lesson text (in the doc and task notes); REQ-004.8 'Trash: folds everywhere' is wrong vs the chart and 'Playable: opens from the middle seats' is arguable. Minor code nits not tracked.
+<!-- SECTION:FINAL_SUMMARY:END -->
