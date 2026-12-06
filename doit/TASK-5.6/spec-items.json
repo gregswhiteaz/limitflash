@@ -3,78 +3,78 @@
     "id": "SPEC-01",
     "verifies": "AC#1",
     "verification": "acceptance `src/core/level/level.test.ts::levels hold their situations and stop at level 6`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-02",
     "verifies": "AC#2",
     "verification": "acceptance `src/core/level/level.test.ts::an empty history unlocks only level 1`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-03",
     "verifies": "AC#3",
     "verification": "acceptance `src/core/level/level.test.ts::44 of 50 keeps level 2 locked and 45 of 50 unlocks it`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-04",
     "verifies": "AC#4",
     "verification": "acceptance `src/core/level/level.test.ts::time-outs count as Wrong and other levels' cards do not fill the window`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-05",
     "verifies": "AC#5",
     "verification": "acceptance `src/core/level/level.test.ts::49 cards unlock nothing and the 50th unlocks level 2`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-06",
     "verifies": "AC#6",
     "verification": "acceptance `src/core/level/level.test.ts::a drop in accuracy never locks an unlocked level`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-07",
     "verifies": "AC#7",
     "verification": "acceptance `src/core/level/level.test.ts::after a progress reset only level 1 is unlocked`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-08",
     "verifies": "AC#3, AC#5",
     "verification": "unit `src/core/level/level-rules.test.ts::the window is the last 50 cards and Acceptable counts as credited`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-09",
     "verifies": "AC#3, AC#4",
     "verification": "unit `src/core/level/level-rules.test.ts::only Advanced and Focus records with a spot count`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-10",
     "verifies": "AC#4, AC#6",
     "verification": "unit `src/core/level/level-rules.test.ts::replays in order and re-checks the new level at once`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-11",
     "verifies": "AC#2, AC#3",
     "verification": "unit `src/core/level/level-rules.test.ts::rejects unknown situations and accepts answer records`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-12",
     "verifies": "DoD#1, DoD#2, DoD#3",
     "verification": "command `npm run lint && npm run typecheck && npm test && npm run test:tooling`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-13",
     "verifies": "DoD#4, DoD#5, DoD#6, DoD#7, DoD#8",
     "verification": "command `test -z \"$(git diff --name-only 6c43477131bb48f37b8e86834be9db87f585d1fe -- src tests e2e .github package.json package-lock.json eslint.config.js vite.config.ts playwright.config.ts index.html README.md .prettierignore ':!src/core/level')\" && test -f src/core/level/level.ts && ! grep -rnE \"fetch|XMLHttpRequest|WebSocket|EventSource|import\\(\" src/core/level`",
-    "status": "pending"
+    "status": "pass"
   }
 ]
