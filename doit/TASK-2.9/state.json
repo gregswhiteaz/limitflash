@@ -295,7 +295,14 @@
       "skips": 0
     }
   },
-  "history": [],
+  "history": [
+    {
+      "t": "2026-12-06T11:03:25",
+      "event": "unlock",
+      "file": "e2e/layout-sweep.spec.ts",
+      "reason": "TASK-2.7 Q-1..Q-3 (auto-accepted): append-only edit, one import + four SWEEP_STATES entries, no existing line changes"
+    }
+  ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-2.9",
   "spec_sha256": "1735a32fddf03823946546b991e099e2b4b8158cffec327cea9862d06039287a",
   "review_findings": {
@@ -304,5 +311,8 @@
   "judge_results": {
     "1": "PASS"
   },
-  "doc_id": "doc-25"
+  "doc_id": "doc-25",
+  "relock_pending": [
+    "e2e/layout-sweep.spec.ts"
+  ]
 }

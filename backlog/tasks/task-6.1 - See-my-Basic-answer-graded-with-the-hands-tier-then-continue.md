@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T09:24:00Z'
+updated_date: '2026-12-06T18:03:00Z'
 labels:
   - dream-limit-flash
 milestone: m-0
@@ -85,6 +85,8 @@ Full spec: doit/TASK-6.1/spec.md
 Build: reusable Feedback component (grade line, Your pick, Hand's tier, Continue); next card only on Continue/tap/Enter/Space from one seeded stream; locked tests re-pinned under owners. Gate PASS. Branch runs in doit/TASK-6.1/changes.md.
 
 Step 6a: AC#13 added to TASK-4.4 (modifier keys must not continue). Not tracked: listener re-add per render, redundant toBeTruthy, duplicated CSS.
+
+Locked test e2e/layout-sweep.spec.ts unlocked for TASK-2.7 (append-only: four sweep states + one import; auto-accepted in autopilot).
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

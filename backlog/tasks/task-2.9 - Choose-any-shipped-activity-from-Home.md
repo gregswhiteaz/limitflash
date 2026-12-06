@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T17:16:00Z'
+updated_date: '2026-12-06T18:03:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -84,6 +84,8 @@ Recorded deviation DEV-1 (approved in autopilot): added JSON import attributes t
 Build: ACTIVITIES + routeTableErrors, test-only stub routes, Home tests, layout-sweep state + in-view probe, DEV-1 JSON import attributes; gate PASS
 
 doit: done. Story doc doc-25. Follow-ups: none new (each screen story registers its own Home entry).
+
+Locked test e2e/layout-sweep.spec.ts unlocked for TASK-2.7 (append-only: four sweep states + one import; auto-accepted in autopilot).
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
