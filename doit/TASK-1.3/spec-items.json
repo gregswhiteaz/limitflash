@@ -1,0 +1,110 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1",
+    "verification": "acceptance `src/core/tier/tier.test.ts::AA raises in the UTG+1 raise spot and is Premium`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#2",
+    "verification": "acceptance `src/core/tier/tier.test.ts::AQs calls in UTG+1 raise and raises in UTG unopened, so it is Strong`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#3",
+    "verification": "acceptance `src/core/tier/tier.test.ts::KQo is not Premium or Strong and raises in HJ unopened, so it is Playable`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#4",
+    "verification": "acceptance `src/core/tier/tier.test.ts::76s plays only from CO, BTN or behind limpers, so it is Speculative`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#5",
+    "verification": "acceptance `src/core/tier/tier.test.ts::72o meets none of the rules, so it is Trash`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "AC#6",
+    "verification": "acceptance `src/core/tier/tier.test.ts::chart v1 gives every hand class one tier matching the golden table, counts 6/14/21/32/96`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-07",
+    "verifies": "AC#7",
+    "verification": "acceptance `src/core/tier/tier.test.ts::each tier has its one-line definition`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-08",
+    "verifies": "AC#6, AC#7",
+    "verification": "unit `src/core/tier/tier-rules.test.ts::TIERS, TIER_NAMES and TIER_SETTING_SPOTS list the tiers and the 11 tier-setting spots in order`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-09",
+    "verifies": "AC#1, AC#2, AC#3, AC#4, AC#5",
+    "verification": "unit `src/core/tier/tier-rules.test.ts::each tier-setting spot alone sets the tier its rule names`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-10",
+    "verifies": "AC#2, AC#5",
+    "verification": "unit `src/core/tier/tier-rules.test.ts::a call in the UTG+1 raise, UTG unopened or HJ unopened spot leaves an otherwise folding hand Trash`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-11",
+    "verifies": "AC#1, AC#2, AC#3",
+    "verification": "unit `src/core/tier/tier-rules.test.ts::the strongest matching rule wins`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-12",
+    "verifies": "AC#5",
+    "verification": "unit `src/core/tier/tier-rules.test.ts::raising or calling in all 41 other spots leaves a hand Trash`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-13",
+    "verifies": "AC#1, AC#5",
+    "verification": "unit `src/core/tier/tier-rules.test.ts::a borderline alternative never changes a tier`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-14",
+    "verifies": "AC#2, AC#3, AC#5, AC#6",
+    "verification": "unit `src/core/tier/tier-rules.test.ts::chart v1 borderline alternatives and big-blind calls do not change K8o, KTs, AQo, 72o or Q7s`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-15",
+    "verifies": "AC#6",
+    "verification": "unit `src/core/tier/tier-rules.test.ts::computeTiers gives all 169 hand classes in grid order for any chart`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-16",
+    "verifies": "AC#6",
+    "verification": "unit `src/core/tier/tier-rules.test.ts::tierOf throws RangeError for an unknown hand class`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-17",
+    "verifies": "DoD#1, DoD#2, DoD#3",
+    "verification": "command `npm run lint && npm run typecheck && npm test`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-18",
+    "verifies": "DoD#4, DoD#5, DoD#6, DoD#7, DoD#8",
+    "verification": "command `test -z \"$(git diff --name-only f3ef300ff18b24f992474218ebff7c1207322daa -- src/ui src/main.tsx index.html e2e .github package.json package-lock.json README.md src/core/chart)\" && ! grep -rnE \"fetch|XMLHttpRequest|WebSocket|EventSource|import\\(\" src/core/tier && npm run e2e`",
+    "status": "pending"
+  }
+]

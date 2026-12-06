@@ -1,10 +1,11 @@
 ---
 id: TASK-1.3
 title: Compute every hand's tier from the chart
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T06:02:00Z'
+updated_date: '2026-12-06T06:52:00Z'
 labels:
   - dream-limit-flash
 milestone: m-0
@@ -61,3 +62,13 @@ Plan key: E01-S03 · Dream: limit-flash
 - [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. src/core/tier/tier.ts: ordered rules premium>strong>playable>speculative, else trash; only cell.action read
+2. Golden 169-row tier table generated from TLH's cell fixture
+3. Acceptance + synthetic-chart unit tests (counts 6/14/21/32/96)
+
+Full spec: doit/TASK-1.3/spec.md
+<!-- SECTION:PLAN:END -->
