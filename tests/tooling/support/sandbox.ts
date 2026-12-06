@@ -1,5 +1,13 @@
 import { spawnSync } from 'node:child_process';
-import { copyFileSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import {
+  copyFileSync,
+  cpSync,
+  mkdirSync,
+  mkdtempSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -30,11 +38,12 @@ const SANDBOX_FILES = [
   'playwright.config.ts',
   'index.html',
   'src/main.tsx',
-  'src/ui/App.tsx',
-  'src/ui/App.test.tsx',
   'e2e/smoke.spec.ts',
-  'e2e/support/axe.ts',
 ];
+
+// Copied whole so new screens and e2e helpers reach the sandbox. `src/core/` stays out because
+// pure-boundary probes place their own files there; other e2e specs stay out of sandbox runs.
+const SANDBOX_DIRS = ['src/ui', 'e2e/support'];
 
 // Variables that would make the nested run act as a Vitest worker, a test group or CI.
 const SCRUBBED_ENV_PREFIXES = ['VITEST', 'NODE_V8_COVERAGE', 'TEST', 'TOOLING_TESTS', 'SLOW_TESTS'];
@@ -67,6 +76,9 @@ export function runInSandbox(
     for (const file of SANDBOX_FILES) {
       mkdirSync(dirname(join(dir, file)), { recursive: true });
       copyFileSync(join(REPO_ROOT, file), join(dir, file));
+    }
+    for (const directory of SANDBOX_DIRS) {
+      cpSync(join(REPO_ROOT, directory), join(dir, directory), { recursive: true });
     }
     symlinkSync(join(REPO_ROOT, 'node_modules'), join(dir, 'node_modules'), 'dir');
     for (const [relativePath, content] of Object.entries(files)) {

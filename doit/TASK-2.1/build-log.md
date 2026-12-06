@@ -14,3 +14,8 @@
   - `npx playwright test e2e/layout-sweep.spec.ts` → 14 passed, 16 skipped.
   - `npm run e2e` → 38 passed, 16 skipped.
   - README grep (SPEC-16) → OK.
+
+## FIX round 1
+- O-1 fixed: `tests/tooling/support/sandbox.ts` now copies the `src/ui/` and `e2e/support/` directories (`cpSync` recursive) in place of the single `src/ui/App*.tsx` / `e2e/support/axe.ts` entries; `src/core/` and e2e specs other than `smoke.spec.ts` still not copied. No tooling assertion changed.
+- NIT layout.ts:93 tuple type: not changed (optional, needs a cast on the `evaluate` result).
+- Commands: `npm run test:tooling` 18 passed (18); `npm test` 58 passed; `npm run lint` clean; `npm run typecheck` clean; `npm run format` no changes; `npm run e2e` 38 passed, 16 skipped.

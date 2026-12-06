@@ -14,7 +14,10 @@
 - `src/main.tsx` — imports `./ui/app.css`
 - `package.json` — `happy-dom` 21.0.4 in devDependencies (D-1)
 - `package-lock.json` — root devDependency entry for happy-dom; its optional/peer flags dropped (via `npm install --save-dev --save-exact happy-dom@21.0.4`)
+- `tests/tooling/support/sandbox.ts` — sandbox copies all of `src/ui/` and `e2e/support/` (plus `src/main.tsx`, `index.html`, `e2e/smoke.spec.ts`) so new screens don't break tooling runs; `src/core/` and other e2e specs still not copied (fix O-1, recorded deviation; file from TASK-1.1)
 - `README.md` — "Screens and the layout sweep" section (SPEC-16)
 
 ## New dependencies
 - `happy-dom` 21.0.4 (dev only) — DOM environment for the routing component tests (D-1); already in the lock as Vitest's optional peer.
+- CI run 47624180428 on 38568da
+- Tooling run 47624180766 on 38568da

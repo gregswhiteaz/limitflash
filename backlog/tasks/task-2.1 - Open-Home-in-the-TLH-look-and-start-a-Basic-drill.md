@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T07:38:00Z'
+updated_date: '2026-12-06T07:45:00Z'
 labels:
   - dream-limit-flash
 milestone: m-0
@@ -73,3 +73,11 @@ Plan key: E02-S01 · Dream: limit-flash
 
 Full spec: doit/TASK-2.1/spec.md
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Build: route table + hash routing, Home with Activities nav (empty in production), shell Back to Home, happy-dom component tests, shared layout sweep e2e (axe, 320-1440 scroll, 44 px, drill-card flag, same-origin) with Home registered; gate PASS. Recorded deviations: SPEC-12 probe fixtures gain <!doctype html> (quirks mode made the check unfailable); SPEC-13 probe uses port 65535 (WebKit drops bad port 9 before any request event).
+
+Recorded deviation: Tooling run 47624180766 failed (sandbox copied app files one by one, missing new src/ui files); fix brief O-1 changes tests/tooling/support/sandbox.ts (TASK-1.1-owned, unlocked with reason) to copy src/ui and e2e/support.
+<!-- SECTION:NOTES:END -->

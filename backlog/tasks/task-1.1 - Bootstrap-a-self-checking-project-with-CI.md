@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T06:32:00Z'
+updated_date: '2026-12-06T07:45:00Z'
 labels:
   - dream-limit-flash
 milestone: m-0
@@ -86,6 +86,10 @@ Full spec: doit/TASK-1.1/spec.md
 Build: toolchain, src/core boundary rule, coverage 90/70, app shell + smoke e2e (4 tests x 6 projects), parallel CI (checks/unit/e2e in Playwright container, 30 min), path-gated tooling workflow + daily; gate PASS. DoD#6/#9: met trivially by the app shell (no controls, nothing to register); the shared layout sweep is created with Home in TASK-2.1 (Q-1, auto-accepted).
 
 Step 6a: no new tasks. Layout sweep + Home registration already owned by TASK-2.1 AC#1/DoD; Pages base path by TASK-2.2; fast-check/fake-indexeddb added by the first story that uses them. Infra review notes below the value bar (story doc).
+
+TASK-2.1 created the shared layout sweep and registered Home; the app-shell DoD#6/#9 exemption (Q-1) is closed.
+
+tests/tooling/support/sandbox.ts unlocked for TASK-2.1 O-1 (copy src/ui and e2e/support instead of single files; strengthen-only).
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
