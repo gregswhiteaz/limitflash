@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T08:29:00Z'
+updated_date: '2026-12-06T08:31:00Z'
 labels:
   - dream-limit-flash
 milestone: m-0
@@ -79,4 +79,6 @@ Full spec: doit/TASK-2.2/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Build: base /limitflash/, deploy + deployed-smoke jobs (main only), build-time stub route + base-path e2e, workflow-shape test updated (unlocked, strengthen-only). Gate: first orchestrator run reported FAIL with no failing check recorded; re-run on the same tree PASS (fix-2). SPEC-10: branch CI 47627159314 shows deploy and deployed-smoke skipped (AC#3 live); Tooling 47627159414 success.
+
+SPEC-11 live proof: main CI 47628120956 (deploy + deployed-smoke success) on 386bd39; live URL 200 with /limitflash/assets; local deployed smoke 1 passed.
 <!-- SECTION:NOTES:END -->

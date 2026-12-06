@@ -22,3 +22,10 @@
 - none
 - CI run 47627159314 on 67f15a1
 - Tooling run 47627159414 on 67f15a1
+
+## SPEC-11 — post-merge live proof (orchestrator, 2026-12-06)
+- Merge SHA on main: 386bd39e08b1c4ffbadd7d497c2617ed2f516e4e
+- main CI run 47628120956: success — checks, unit, e2e success; "Deploy to GitHub Pages" success; "Smoke test the deployed site" success
+- main Tooling run 47628120959: success
+- curl https://gregswhiteaz.github.io/limitflash/ → 200; index.html references /limitflash/assets/index-BX6fOuWf.js and /limitflash/assets/index-_-EiyrzA.css
+- Local: DEPLOYED_URL=https://gregswhiteaz.github.io/limitflash/ npx playwright test e2e/deployed.spec.ts --project=chromium-375x667 → 1 passed
