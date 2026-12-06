@@ -21,3 +21,5 @@
 - `happy-dom` 21.0.4 (dev only) — DOM environment for the routing component tests (D-1); already in the lock as Vitest's optional peer.
 - CI run 47624180428 on 38568da
 - Tooling run 47624180766 on 38568da
+- after O-1 fix: CI run 47624500492 on 5aec227
+- after O-1 fix: Tooling run 47624500428 on 5aec227

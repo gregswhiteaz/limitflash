@@ -1,11 +1,11 @@
 ---
 id: TASK-2.1
 title: Open Home and start a Basic drill
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T07:45:00Z'
+updated_date: '2026-12-06T07:54:00Z'
 labels:
   - dream-limit-flash
 milestone: m-0
@@ -16,6 +16,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-10
 parent_task_id: TASK-2
 priority: high
 type: feature
@@ -45,22 +46,22 @@ Plan key: E02-S01 · Dream: limit-flash
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given a first visit to the app, When it opens, Then Home is shown with the heading "LimitFlash" and one entry per activity registered in the route table (in M1 only Basic drill, registered by TASK-4.1; a stub screen in this story's tests) [REQ-010.1]
-- [ ] #2 Given the Basic drill screen is registered in the route table (a stub screen in tests), When the learner picks Basic drill on Home, Then that screen opens and the learner can return to Home from it [REQ-010.1]
+- [x] #1 Given a first visit to the app, When it opens, Then Home is shown with the heading "LimitFlash" and one entry per activity registered in the route table (in M1 only Basic drill, registered by TASK-4.1; a stub screen in this story's tests) [REQ-010.1]
+- [x] #2 Given the Basic drill screen is registered in the route table (a stub screen in tests), When the learner picks Basic drill on Home, Then that screen opens and the learner can return to Home from it [REQ-010.1]
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 The shared layout sweep exists (one e2e spec that visits every screen and stub state registered with it and runs the axe scan, the 320-1440 px scroll-width check and the 44 x 44 CSS px control check), and Home passes all three (zero axe violations in Chromium and WebKit; scroll width never exceeds viewport at 320, 375, 390, 1280 and 1440 px) [REQ-046.1, REQ-047.2]
-- [ ] #2 An e2e that records every request while Home loads finds only requests to the app's own origin [REQ-049.1]
-- [ ] #3 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
-- [ ] #4 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
-- [ ] #5 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
-- [ ] #6 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
-- [ ] #7 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
-- [ ] #8 No new request to another origin is added [REQ-049.1]
-- [ ] #9 README or docs updated when a command, setting or behaviour visible to the user changes
-- [ ] #10 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+- [x] #1 The shared layout sweep exists (one e2e spec that visits every screen and stub state registered with it and runs the axe scan, the 320-1440 px scroll-width check and the 44 x 44 CSS px control check), and Home passes all three (zero axe violations in Chromium and WebKit; scroll width never exceeds viewport at 320, 375, 390, 1280 and 1440 px) [REQ-046.1, REQ-047.2]
+- [x] #2 An e2e that records every request while Home loads finds only requests to the app's own origin [REQ-049.1]
+- [x] #3 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [x] #4 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [x] #5 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [x] #6 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [x] #7 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [x] #8 No new request to another origin is added [REQ-049.1]
+- [x] #9 README or docs updated when a command, setting or behaviour visible to the user changes
+- [x] #10 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -80,4 +81,12 @@ Full spec: doit/TASK-2.1/spec.md
 Build: route table + hash routing, Home with Activities nav (empty in production), shell Back to Home, happy-dom component tests, shared layout sweep e2e (axe, 320-1440 scroll, 44 px, drill-card flag, same-origin) with Home registered; gate PASS. Recorded deviations: SPEC-12 probe fixtures gain <!doctype html> (quirks mode made the check unfailable); SPEC-13 probe uses port 65535 (WebKit drops bad port 9 before any request event).
 
 Recorded deviation: Tooling run 47624180766 failed (sandbox copied app files one by one, missing new src/ui files); fix brief O-1 changes tests/tooling/support/sandbox.ts (TASK-1.1-owned, unlocked with reason) to copy src/ui and e2e/support.
+
+Step 6a: [infra] coverage probe follow-up created as TASK-1.13 (would plausibly cause red Tooling). NIT layout.ts:93 not tracked.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Home now renders the LimitFlash heading plus an Activities nav built from a route table (src/ui/routes.ts, hash URLs, exact match, unknown hash shows Home). Routed screens get a shell 'Back to Home' link. The production table is empty until TASK-4.1 registers Basic drill, so the journey is proven with stubs in happy-dom tests. Also added the shared layout sweep (e2e/layout-sweep.spec.ts + e2e/support/layout.ts: axe, no h-scroll 320-1440, 44px targets, own-origin requests, drill-card fit) with Home registered and 4 self-test probes. Verified: npm test 58 passed, e2e 38 passed/16 skipped, test:tooling 18 passed, lint/typecheck clean, CI and Tooling green on 5aec227, judge PASS round 1. Tooling went red after review 1 (sandbox copied files one by one) and was fixed in sandbox.ts. Review: Q-1..Q-3 (happy-dom, hash URLs, Home UX) were auto-accepted in autopilot, plus A-1..A-10 and deviations (SPEC-12 doctype, SPEC-13 port 65535, O-1 sandbox). Follow-up [infra]: coverage.test.ts 'overall below 70%' probe will fail once covered src/ui exceeds ~230 lines.
+<!-- SECTION:FINAL_SUMMARY:END -->

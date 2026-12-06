@@ -1,0 +1,28 @@
+{"reviewer": "code", "round": 2,
+ "rubric": [
+  {"item": "SPEC-01..SPEC-16 correctness", "result": "pass"},
+  {"item": "SPEC-01..SPEC-16 test strength", "result": "pass"},
+  {"item": "O-1 fix (tooling sandbox) correctness", "result": "pass"},
+  {"item": "O-1 no tooling assertion weakened", "result": "pass"},
+  {"item": "scope", "result": "pass"},
+  {"item": "concision", "result": "pass"},
+  {"item": "clarity", "result": "pass"},
+  {"item": "Lean CI rule", "result": "pass"}
+ ],
+ "findings": [
+  {"fingerprint": "tests/tooling/coverage.test.ts:overall-low-margin-erodes-as-src-ui-grows",
+   "severity": "MINOR",
+   "file": "tests/tooling/coverage.test.ts",
+   "line": 26,
+   "issue": "The sandbox now copies all of src/ui, including every screen and its tests. The overall-low probe only works while the covered src/ui lines (X) stay small: (50 + X) / (170 + X) is below 70% only while X < 230. As later stories add covered UI code, the probe will cross 70% and the coverage tooling test will fail without any real regression. The comments 'whatever the App lines add' and '< 45%' are already out of date. It passes today (18/18 locally).",
+   "evidence": "sandbox.ts:46 `const SANDBOX_DIRS = ['src/ui', 'e2e/support'];` with coverage.test.ts:51-54 `'src/ui/gap.ts': module(80)` and the comment at line 26.",
+   "fix": "Make the probe independent of the app size. Either scale gap.ts to the app, or (simpler) raise gap.ts to something like module(400) and update the comment to state the real bound. Fine to defer to a follow-up."},
+  {"fingerprint": "e2e/support/layout.ts:drill-card-sizes-loses-tuple-type",
+   "severity": "NIT",
+   "file": "e2e/support/layout.ts",
+   "line": 93,
+   "issue": "Carried over from round 1 and still present (the brief made it optional). `let sizes: number[]` forces the dead `= 0` destructuring defaults.",
+   "evidence": "line 93 `let sizes: number[];`, line 103 `const [scrollHeight = 0, clientHeight = 0] = sizes;`",
+   "fix": "Type it as `[number, number]` and destructure without defaults."}
+ ],
+ "summary": "Round 2 changes only tests/tooling/support/sandbox.ts (38568da..5aec227; no other code, e2e, config or workflow changes). It copies src/ui/ and e2e/support/ whole with cpSync and keeps the remaining single-file list (index.html, src/main.tsx, e2e/smoke.spec.ts, configs). src/core and the e2e specs other than smoke stay out, as the brief asked, so the pure-boundary probes and sandbox e2e --list counts are unaffected. No tooling test file changed, so no assertion was weakened or removed. A local `npm run test:tooling` gives 18/18 passed, gate fix-4 is PASS, and changes.md records green CI run 47624500492 and Tooling run 47624500428 on 5aec227. Lean CI holds: no CI or workflow changes, no new e2e, and no added infra beyond the one-line directory copy the fix needs. Blocker O-1 is fixed. There are no BLOCKER or MAJOR findings: one MINOR (the coverage tooling probe's margin will shrink as src/ui grows) and the round-1 NIT."}
