@@ -18,3 +18,6 @@
 
 ## New dependencies
 - None.
+
+## SPEC-15 CI (orchestrator)
+- Build commit cbd37ca pushed to doit/TASK-1.2; CI run 47619284481: success.

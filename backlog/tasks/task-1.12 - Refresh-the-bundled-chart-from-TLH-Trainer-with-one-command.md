@@ -4,7 +4,7 @@ title: Refresh the bundled chart from TLH Trainer with one command
 status: To Do
 assignee: []
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T06:02:00Z'
+updated_date: '2026-12-06T06:47:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -44,6 +44,7 @@ Plan key: E01-S11 · Dream: limit-flash
 - [ ] #1 Given a temp copy of TLH Trainer whose full-ring chart is format `tlh-preflop-chart` version 1, When `npm run chart:refresh -- <path>` runs, Then the bundled chart becomes a byte-for-byte copy, the manifest records version 1 and the new SHA-256, and the checksum test passes [REQ-056.1]
 - [ ] #2 Given a source chart whose format is not `tlh-preflop-chart`, When the command runs, Then it exits non-zero with a message naming the expected format and the bundled chart and manifest are unchanged [REQ-056.2]
 - [ ] #3 Given a source chart of format `tlh-preflop-chart` version 2, When the command runs, Then it exits non-zero with a message naming the expected version 1 and the bundled chart and manifest are unchanged [REQ-056.2]
+- [ ] #4 Given a chart whose 12-token MP raise row and one row of a 12-row HJ limpers grid each contain an invalid token X, When parseChart runs, Then it reports exactly the row-count problems for those rows and no token problem for their cells (the skip rule from TASK-1.2 SPEC-11 is pinned)
 <!-- AC:END -->
 
 ## Definition of Done
@@ -58,3 +59,9 @@ Plan key: E01-S11 · Dream: limit-flash
 - [ ] #8 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #9 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+AC added from TASK-1.2 follow-up (review MINOR: SPEC-11 skip-rule test used all-valid F rows, so it could not fail for a broken skip).
+<!-- SECTION:NOTES:END -->
