@@ -1,0 +1,33 @@
+{"reviewer": "code", "round": 1,
+ "rubric": [
+  {"item": "SPEC-01 correctness", "result": "pass"},
+  {"item": "SPEC-01 test strength", "result": "pass"},
+  {"item": "SPEC-02 correctness", "result": "pass"},
+  {"item": "SPEC-02 test strength", "result": "pass"},
+  {"item": "SPEC-03 correctness", "result": "pass"},
+  {"item": "SPEC-03 test strength", "result": "pass"},
+  {"item": "SPEC-04 correctness", "result": "pass"},
+  {"item": "SPEC-04 test strength", "result": "pass"},
+  {"item": "SPEC-05 correctness", "result": "pass"},
+  {"item": "SPEC-05 test strength", "result": "pass"},
+  {"item": "SPEC-06 correctness", "result": "pass"},
+  {"item": "SPEC-06 test strength", "result": "pass"},
+  {"item": "SPEC-07 correctness", "result": "pass"},
+  {"item": "SPEC-08 correctness", "result": "pass"},
+  {"item": "SPEC-09 correctness", "result": "pass"},
+  {"item": "SPEC-10 correctness", "result": "pass"},
+  {"item": "scope", "result": "pass"},
+  {"item": "concision", "result": "pass"},
+  {"item": "clarity", "result": "pass"}
+ ],
+ "findings": [
+  {"fingerprint": "e2e/layout-sweep.spec.ts:in-view-probe-skips-clipped-text-branch", "severity": "MINOR", "file": "e2e/layout-sweep.spec.ts", "line": 174,
+   "issue": "The in-view probe proves only the outside-the-viewport branch and the no-match branch of expectInView. The clipped-text branch (el.clientWidth > 0 && el.scrollWidth > el.clientWidth + 1, e2e/support/layout.ts) has no fixture, so if that condition broke, no test would fail. The SPEC-06 fixtures are copied exactly as the spec gives them, so this is a gap in the spec, not a builder error.",
+   "evidence": "SPEC-06 fixtures: a link at left:300px width:200px (fails on rect.right), a link that fits, and an empty body. None has overflow:hidden with text wider than its box.",
+   "fix": "Optional follow-up: add a fourth probe fixture to the test, e.g. '<a href=\"#x\" style=\"display:block;width:40px;overflow:hidden;white-space:nowrap\">Clipped long label</a>', and expect 'Cut off on probe at 320 px' with 'a \"Clipped long label\"'."},
+  {"fingerprint": "src/ui/routes.ts:activityid-unused", "severity": "NIT", "file": "src/ui/routes.ts", "line": 45,
+   "issue": "The ActivityId type is exported but nothing uses it. The spec asks for it in section 5, so this is not scope creep.",
+   "evidence": "grep finds no reference to ActivityId outside its declaration.",
+   "fix": "Keep it for the screen stories, or drop it until a consumer needs it."}
+ ],
+ "summary": "All ten SPEC items are implemented as specified. Independent checks: the two new Vitest files pass (6 tests). e2e/layout-sweep.spec.ts passes, with 34 passed and 20 skipped across 54 = 9 tests x 6 projects. The new state is green in all 6 projects, and the in-view probe runs in the two 375x667 projects. A scratch production build contains neither 'stub screen' nor 'REQ-010.1': the stubs and routeTableErrors are absent. Nothing outside the two test files and the sweep spec imports stub-routes. The locked sweep diff is additions only: an optional check hook, one state and one probe; no existing line was removed or changed. Lean CI holds: no new e2e spec file (only the e2e/support/home-fixture.ts helper), and no CI, Playwright config, npm script or dependency changes. DEV-1 holds up on substance: two import attributes with no behaviour change, required for Node ESM, and the narrowest option available. Test strength: the reversed subset input catches a missing sort; exact message arrays catch a dropped id/path condition; the probe's null-error path fails if expectInView resolves. No BLOCKER or MAJOR findings."}

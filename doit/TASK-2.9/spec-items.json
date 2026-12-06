@@ -3,60 +3,60 @@
     "id": "SPEC-01",
     "verifies": "AC#1",
     "verification": "acceptance `src/ui/Home.activities.test.tsx::Home lists exactly the registered activities in REQ-010.1 order for every subset of the seven`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-02",
     "verifies": "AC#2",
     "verification": "acceptance `src/ui/Home.activities.test.tsx::picking each of the seven Home entries opens its stub screen and Back to Home returns`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-03",
     "verifies": "AC#3, AC#1",
     "verification": "acceptance `src/ui/route-table.test.ts::the app route table registers only REQ-010.1 activities`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-04",
     "verifies": "AC#3",
     "verification": "acceptance `src/ui/route-table.test.ts::routeTableErrors names an entry that is not a REQ-010.1 activity`, acceptance `src/ui/route-table.test.ts::routeTableErrors names a wrong label or order and duplicate ids or paths`, acceptance `src/ui/route-table.test.ts::ACTIVITIES lists the REQ-010.1 activities in Home order`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-05",
     "verifies": "AC#4, AC#5, DoD#4, DoD#5, DoD#6, DoD#8",
     "verification": "acceptance `e2e/layout-sweep.spec.ts::Home with seven stub activities passes the layout sweep`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-06",
     "verifies": "AC#4, DoD#1",
     "verification": "acceptance `e2e/layout-sweep.spec.ts::in-view check fails on a cut-off link, names it and passes when it fits`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-07",
     "verifies": "DoD#2",
     "verification": "command `npm run lint && npm run typecheck`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-08",
     "verifies": "DoD#1, DoD#3",
     "verification": "command `npm test && npm run e2e`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-09",
     "verifies": "DoD#1, AC#1",
     "verification": "command `npm run build && ! grep -rqF \"stub screen\" dist`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-10",
     "verifies": "DoD#7",
     "verification": "command `grep -qF \"ACTIVITIES\" README.md && grep -qF \"routeTableErrors\" README.md && grep -qF \"src/ui/stub-routes.tsx\" README.md`",
-    "status": "pending"
+    "status": "pass"
   }
 ]

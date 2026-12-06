@@ -1,11 +1,11 @@
 ---
 id: TASK-2.9
 title: Choose any shipped activity from Home
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T17:10:00Z'
+updated_date: '2026-12-06T17:16:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -16,6 +16,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-25
 parent_task_id: TASK-2
 priority: high
 type: feature
@@ -44,23 +45,23 @@ Plan key: E02-S03 · Dream: limit-flash
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given a route table with any subset of the seven activities registered, When Home is rendered, Then it lists exactly one entry per registered activity, ordered as Learn, Basic drill, Advanced drill, Focus drill, Chart, Progress, Settings, and no entry for an unregistered activity [REQ-010.1]
-- [ ] #2 Given a test route table holding stub screens for all seven activities, When the learner picks each Home entry in turn, Then that activity's stub screen opens and the learner can return to Home from it [REQ-010.1]
-- [ ] #3 Given a route table registration whose activity is not one of the seven REQ-010.1 activities, When the route-table test runs, Then it fails and names the entry [REQ-010.1]
-- [ ] #4 Given a test route table holding all seven activities, When Home is rendered at widths 320 and 1440 px, Then all seven entries show in the REQ-010.1 order, none is cut off and the page does not scroll horizontally [REQ-010.1, REQ-047.2]
-- [ ] #5 Given Home with all seven stub entries, When the axe scan runs in Chromium and WebKit, Then it reports zero violations [REQ-046.1]
+- [x] #1 Given a route table with any subset of the seven activities registered, When Home is rendered, Then it lists exactly one entry per registered activity, ordered as Learn, Basic drill, Advanced drill, Focus drill, Chart, Progress, Settings, and no entry for an unregistered activity [REQ-010.1]
+- [x] #2 Given a test route table holding stub screens for all seven activities, When the learner picks each Home entry in turn, Then that activity's stub screen opens and the learner can return to Home from it [REQ-010.1]
+- [x] #3 Given a route table registration whose activity is not one of the seven REQ-010.1 activities, When the route-table test runs, Then it fails and names the entry [REQ-010.1]
+- [x] #4 Given a test route table holding all seven activities, When Home is rendered at widths 320 and 1440 px, Then all seven entries show in the REQ-010.1 order, none is cut off and the page does not scroll horizontally [REQ-010.1, REQ-047.2]
+- [x] #5 Given Home with all seven stub entries, When the axe scan runs in Chromium and WebKit, Then it reports zero violations [REQ-046.1]
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
-- [ ] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
-- [ ] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
-- [ ] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
-- [ ] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
-- [ ] #6 No new request to another origin is added [REQ-049.1]
-- [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
-- [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+- [x] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [x] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [x] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [x] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [x] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [x] #6 No new request to another origin is added [REQ-049.1]
+- [x] #7 README or docs updated when a command, setting or behaviour visible to the user changes
+- [x] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -79,4 +80,14 @@ Full spec: doit/TASK-2.9/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Recorded deviation DEV-1 (approved in autopilot): added JSON import attributes to src/core/chart/full-ring.ts so Playwright (Node ESM) can import the stub route table; 2 lines, no behaviour change. See doit/TASK-2.9/fix-brief.md.
+
+Build: ACTIVITIES + routeTableErrors, test-only stub routes, Home tests, layout-sweep state + in-view probe, DEV-1 JSON import attributes; gate PASS
+
+doit: done. Story doc doc-25. Follow-ups: none new (each screen story registers its own Home entry).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Home now has a REQ-010.1 catalogue (ACTIVITIES) and routeTableErrors, which rejects unknown activities, wrong label or order, and duplicate ids or paths. Tests prove any subset of the seven lists in order, that each of seven stub entries opens and returns to Home, and that the production table is valid. A seven-stub Home fixture passes the shared layout sweep (axe, widths, touch targets, in-view) in Chromium and WebKit. Stubs are not in dist. Verified: 152 unit tests, e2e 66 passed, lint and typecheck clean, CI 47677525182 green, judge PASS on SPEC-01..10. Review: assumptions Q-1 (append-only edit of locked layout-sweep spec), DEV-1 (JSON import attributes in full-ring.ts), A-1..A-7. Follow-ups: each screen story registers its own Home entry; rank, resume and Start here belong to E09, E07, E03.
+<!-- SECTION:FINAL_SUMMARY:END -->
