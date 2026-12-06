@@ -457,7 +457,14 @@
       "skips": 0
     }
   },
-  "history": [],
+  "history": [
+    {
+      "t": "2026-12-06T16:14:32",
+      "event": "unlock",
+      "file": "src/core/deal/advanced-card.raise.test.ts",
+      "reason": "TASK-1.15: add per-test timeout to the 10,000-draw tests; no assertion or draw count changed"
+    }
+  ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-5.2",
   "spec_sha256": "029eb2dae77a71494a22e659e2f911f79c00b78b88fc7de7aa19738a077788b8",
   "review_findings": {
@@ -472,5 +479,8 @@
   "judge_results": {
     "1": "PASS"
   },
-  "doc_id": "doc-35"
+  "doc_id": "doc-35",
+  "relock_pending": [
+    "src/core/deal/advanced-card.raise.test.ts"
+  ]
 }

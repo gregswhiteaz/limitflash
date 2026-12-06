@@ -1,6 +1,6 @@
 # Spec: TASK-1.15 — Keep the 10,000-story raise test inside CI's time limit
 
-Status: DRAFT
+Status: READY
 Task: TASK-1.15 · Parent/epic: TASK-1 (Trust every answer to the chart) · Requirements: n/a (follow-up to TASK-5.2) · Dream: limit-flash
 
 ## 1. Summary
