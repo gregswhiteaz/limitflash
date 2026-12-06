@@ -1,0 +1,32 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1",
+    "verification": "acceptance `src/core/seat/seat-group.test.ts::each of the nine seats is in exactly one seat group`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#2",
+    "verification": "acceptance `src/core/seat/seat-group.test.ts::every seat label reads seat then group in brackets`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#1, AC#2",
+    "verification": "unit `src/core/seat/seat-group-rules.test.ts::seat groups are ordered Early, Middle, Late, Blinds with their names`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "DoD#1, DoD#2, DoD#3",
+    "verification": "command `npm run lint && npm run typecheck && npm test && npm run test:tooling`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "DoD#4, DoD#5, DoD#6, DoD#7, DoD#8",
+    "verification": "command `test -z \"$(git diff --name-only d9e7b33c0401a2539e5f5e6b921d4974600c26b8 -- src tests e2e .github package.json package-lock.json eslint.config.js vite.config.ts playwright.config.ts index.html README.md .prettierignore ':!src/core/seat')\" && test -f src/core/seat/seat-group.ts && ! grep -rnE \"fetch|XMLHttpRequest|WebSocket|EventSource|import\\(\" src/core/seat`",
+    "status": "pending"
+  }
+]

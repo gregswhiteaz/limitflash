@@ -1,11 +1,11 @@
 ---
 id: TASK-1.10
 title: Name every seat with its seat group
-status: To Do
+status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T09:56:00Z'
+updated_date: '2026-12-06T10:22:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -57,6 +57,17 @@ Plan key: E01-S06 · Dream: limit-flash
 - [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. src/core/seat/seat-group.ts: SeatGroup ids, SEAT_GROUPS order, SEAT_GROUP_NAMES
+2. seatGroupOf(seat) via a private Record<Seat, SeatGroup>
+3. seatLabel(seat) -> '<seat> (<group>)'
+4. Acceptance + unit tests
+
+Full spec: doit/TASK-1.10/spec.md
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
