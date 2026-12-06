@@ -91,7 +91,14 @@
       "skips": 0
     }
   },
-  "history": [],
+  "history": [
+    {
+      "t": "2026-12-06T00:59:30",
+      "event": "unlock",
+      "file": "tests/tooling/coverage.test.ts",
+      "reason": "TASK-1.13: size probe fixtures from app size. Assertions unchanged (strengthen-only)"
+    }
+  ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-1.1",
   "spec_sha256": "7a3105a5f35a2a1389b9632b82dbdc12e3509d9c5bac1a302738dfc3f7d898b2",
   "review_findings": {
@@ -100,5 +107,8 @@
   "judge_results": {
     "1": "PASS"
   },
-  "doc_id": "doc-5"
+  "doc_id": "doc-5",
+  "relock_pending": [
+    "tests/tooling/coverage.test.ts"
+  ]
 }

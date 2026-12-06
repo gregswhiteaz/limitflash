@@ -1,0 +1,100 @@
+{
+  "id": "TASK-1.13",
+  "title": "Keep the coverage tooling probe independent of app size",
+  "status": "To Do",
+  "archived": false,
+  "type": "task",
+  "priority": "high",
+  "project": null,
+  "assignees": [],
+  "reporter": null,
+  "labels": [
+    "follow-up",
+    "dream-limit-flash"
+  ],
+  "milestone": "m-0",
+  "parentTaskId": "TASK-1",
+  "acceptanceCriteriaCompleted": 0,
+  "acceptanceCriteriaCount": 2,
+  "references": [
+    "doc-10"
+  ],
+  "modifiedFiles": [],
+  "ordinal": 104000,
+  "createdAt": "2026-12-06T07:54:00Z",
+  "updatedAt": null,
+  "dueDate": null,
+  "isReady": true,
+  "path": "backlog/tasks/task-1.13 - Keep-the-coverage-tooling-probe-independent-of-app-size.md",
+  "description": "Why: TASK-2.1 made the tooling sandbox copy all of src/ui. tests/tooling/coverage.test.ts's 'overall below 70%' probe computes (50 + X)/(170 + X) with X = covered src/ui lines, so it stops failing (and the tooling test goes red without a real regression) once covered UI code passes ~230 lines \u2014 TASK-4.1/6.1 will get there. Found in TASK-2.1 review round 2 (MINOR, infra, would plausibly cause red Tooling).",
+  "dependencies": [
+    "TASK-2.1"
+  ],
+  "dependencyGraph": {
+    "root": "TASK-1.13",
+    "nodes": [
+      {
+        "id": "TASK-1.13",
+        "title": "Keep the coverage tooling probe independent of app size",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": 0,
+        "dependentDepth": 0
+      },
+      {
+        "id": "TASK-1.1",
+        "title": "Bootstrap a self-checking project with CI",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 2,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-2.1",
+        "title": "Open Home and start a Basic drill",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 1,
+        "dependentDepth": null
+      }
+    ],
+    "edges": [
+      {
+        "from": "TASK-1.13",
+        "to": "TASK-2.1"
+      },
+      {
+        "from": "TASK-2.1",
+        "to": "TASK-1.1"
+      }
+    ]
+  },
+  "readiness": {
+    "isReady": true,
+    "isBlocked": false,
+    "blockingDependencies": [],
+    "missingDependencies": []
+  },
+  "documentation": [],
+  "subtasks": [],
+  "acceptanceCriteria": [
+    {
+      "index": 1,
+      "text": "Given the tooling sandbox copies all of src/ui, When the 'overall below 70%' coverage probe runs, Then it fails the 70% overall threshold regardless of how many covered src/ui lines exist (the probe's uncovered code is sized relative to the app or large enough with a stated margin, and its comments are accurate)",
+      "checked": false
+    },
+    {
+      "index": 2,
+      "text": "Given the probe change, When npm run test:tooling runs locally and in the Tooling workflow, Then all tooling tests pass and no assertion is weakened",
+      "checked": false
+    }
+  ],
+  "definitionOfDone": [],
+  "implementationPlan": null,
+  "implementationNotes": null,
+  "comments": [],
+  "finalSummary": null
+}

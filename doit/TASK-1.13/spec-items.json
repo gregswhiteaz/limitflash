@@ -1,0 +1,26 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1",
+    "verification": "integration `tests/tooling/coverage.test.ts::npm test enforces 90% lines in src/core and 70% overall`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#1",
+    "verification": "integration `tests/tooling/coverage.test.ts::npm test enforces 90% lines in src/core and 70% overall`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#1",
+    "verification": "manual read `tests/tooling/coverage.test.ts` comments against section 5",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#2",
+    "verification": "command `npm run test:tooling` (expect 18 passed) and `git diff --stat` (1 file) and `npm test` (58 passed)",
+    "status": "pending"
+  }
+]

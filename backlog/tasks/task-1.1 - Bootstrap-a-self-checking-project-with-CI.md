@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T07:45:00Z'
+updated_date: '2026-12-06T07:59:00Z'
 labels:
   - dream-limit-flash
 milestone: m-0
@@ -90,6 +90,8 @@ Step 6a: no new tasks. Layout sweep + Home registration already owned by TASK-2.
 TASK-2.1 created the shared layout sweep and registered Home; the app-shell DoD#6/#9 exemption (Q-1) is closed.
 
 tests/tooling/support/sandbox.ts unlocked for TASK-2.1 O-1 (copy src/ui and e2e/support instead of single files; strengthen-only).
+
+tests/tooling/coverage.test.ts unlocked for TASK-1.13 (size probe fixtures from app size; assertions unchanged).
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
