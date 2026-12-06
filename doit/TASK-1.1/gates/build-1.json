@@ -1,0 +1,81 @@
+{
+  "task": "TASK-1.1",
+  "phase": "build",
+  "run": 1,
+  "result": "PASS",
+  "changed_lines": 4624,
+  "changed_files": [
+    ".github/workflows/ci.yml",
+    ".github/workflows/tooling.yml",
+    ".nvmrc",
+    ".prettierignore",
+    ".prettierrc.json",
+    "README.md",
+    "e2e/smoke.spec.ts",
+    "e2e/support/axe.ts",
+    "eslint.config.js",
+    "index.html",
+    "package-lock.json",
+    "package.json",
+    "playwright.config.ts",
+    "src/main.tsx",
+    "src/ui/App.test.tsx",
+    "src/ui/App.tsx",
+    "tests/readme.test.ts",
+    "tests/tooling/commands.test.ts",
+    "tests/tooling/coverage.test.ts",
+    "tests/tooling/e2e-projects.test.ts",
+    "tests/tooling/pure-boundary.test.ts",
+    "tests/tooling/support/sandbox.ts",
+    "tests/tooling/workflows.test.ts",
+    "tsconfig.json",
+    "vite.config.ts"
+  ],
+  "checks": [
+    {
+      "name": "test command",
+      "status": "pass",
+      "detail": "$ npm test\nexit 0\n\n> limitflash@0.1.0 test\n> vitest run --coverage\n\n\n RUN  v5.1.0 /Users/gregwhite/Documents/claudeworkspaces/limitflash\n      Coverage enabled with v8\n\n \u2713 tests/readme.test.ts > README lists setup and every npm command 1ms\n \u2713 src/ui/App.test.tsx > App renders only the app root with its heading 4ms\n\n Test Files  2 passed (2)\n      Tests  2 passed (2)\n   Start at  23:24:05\n   Duration  85ms (import 44%, worker 28%, transform 15%, tests 13%)\n\n\u001b[34m % \u001b[39m\u001b[2mCoverage report from \u001b[22m\u001b[33mv8\u001b[39m\nNo files with missing coverage.\n1 file fully covered.\n\n=============================== Coverage summary ===============================\nStatements   : 100% ( 1/1 )\nBranches     : 100% ( 0/0 )\nFunctions    : 100% ( 1/1 )\nLines        : 100% ( 1/1 )\n================================================================================\n"
+    },
+    {
+      "name": "lint command",
+      "status": "pass",
+      "detail": "$ npm run lint\nexit 0\n\n> limitflash@0.1.0 lint\n> eslint . --max-warnings 0 && prettier --check .\n\nChecking formatting...\nAll matched files use Prettier code style!\n"
+    },
+    {
+      "name": "typecheck command",
+      "status": "pass",
+      "detail": "$ npm run typecheck\nexit 0\n\n> limitflash@0.1.0 typecheck\n> tsc -p tsconfig.json\n\n"
+    },
+    {
+      "name": "spec unchanged",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "scope budget (lines)",
+      "status": "warn",
+      "detail": "4624 changed lines vs budget 4300 (fail above 8600)"
+    },
+    {
+      "name": "scope budget (files)",
+      "status": "pass",
+      "detail": "25 files vs budget 25"
+    },
+    {
+      "name": "files outside spec",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "all changes listed in changes.md",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "tests locked",
+      "status": "pass",
+      "detail": "6 acceptance test file(s) locked; 9 test files snapshotted"
+    }
+  ]
+}

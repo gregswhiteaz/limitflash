@@ -1,0 +1,59 @@
+name: Tooling
+
+on:
+  push:
+    paths:
+      - '.github/**'
+      - 'tools/**'
+      - 'tests/tooling/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.nvmrc'
+      - 'tsconfig.json'
+      - 'eslint.config.js'
+      - 'vite.config.ts'
+      - 'playwright.config.ts'
+      - '.prettierrc.json'
+      - '.prettierignore'
+      - 'index.html'
+  pull_request:
+    paths:
+      - '.github/**'
+      - 'tools/**'
+      - 'tests/tooling/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.nvmrc'
+      - 'tsconfig.json'
+      - 'eslint.config.js'
+      - 'vite.config.ts'
+      - 'playwright.config.ts'
+      - '.prettierrc.json'
+      - '.prettierignore'
+      - 'index.html'
+  schedule:
+    - cron: '0 6 * * *'
+
+permissions:
+  contents: read
+
+jobs:
+  tooling:
+    name: Tooling tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble
+      options: --user 1001
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up Node from .nvmrc
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Tooling tests
+        run: npm run test:tooling

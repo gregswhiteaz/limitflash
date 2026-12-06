@@ -1,0 +1,10 @@
+dist
+coverage
+playwright-report
+test-results
+package-lock.json
+backlog
+dreams
+doit
+.claude
+CLAUDE.md

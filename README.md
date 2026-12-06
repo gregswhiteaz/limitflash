@@ -1,0 +1,59 @@
+# LimitFlash
+
+A static web app (TypeScript, Vite, React) for drilling a limit hold'em preflop chart.
+
+## Setup
+
+Use the Node version in `.nvmrc` (22.18.0), then install the exact locked dependencies and the two
+Playwright browsers:
+
+```sh
+npm ci
+npx playwright install chromium webkit
+```
+
+## Commands
+
+Each check is one command that exits non-zero when it fails.
+
+| Command                | What it does                                                                          |
+| ---------------------- | ------------------------------------------------------------------------------------- |
+| `npm run dev`          | Start the Vite dev server.                                                            |
+| `npm run build`        | Build the app into `dist/`.                                                           |
+| `npm run preview`      | Serve the built app.                                                                  |
+| `npm run lint`         | ESLint with zero warnings allowed, then Prettier in check mode.                       |
+| `npm run typecheck`    | TypeScript in strict mode (`tsc`, no output files).                                   |
+| `npm run format`       | Format every file with Prettier.                                                      |
+| `npm test`             | Unit tests (Vitest) with line coverage thresholds.                                    |
+| `npm run e2e`          | Build, serve and run the Playwright specs in Chromium and WebKit with an axe scan.    |
+| `npm run test:slow`    | Only the slow unit tests (`*.slow.test.ts`).                                          |
+| `npm run e2e:slow`     | Only the slow e2e specs (`*.slow.spec.ts`), at 375×667.                               |
+| `npm run test:tooling` | Only the tooling tests in `tests/tooling/`, which run the real commands in a sandbox. |
+
+## Test groups
+
+- **Normal** (`npm test`, `npm run e2e`): every `*.test.ts(x)` under `src/` and `tests/`, and every
+  `e2e/*.spec.ts`, except the slow and tooling groups.
+- **Slow** (`npm run test:slow`, `npm run e2e:slow`): files named `*.slow.test.ts(x)` or
+  `*.slow.spec.ts`, such as speed checks. They are opt-in and do not run in CI.
+- **Tooling** (`npm run test:tooling`): `tests/tooling/**`. They check the npm commands, configs and
+  workflows. CI runs them only when a tooling file changes (`.github/`, `tools/`, `tests/tooling/`,
+  the config files) and once a day.
+
+E2E projects: `e2e/smoke.spec.ts` and `e2e/layout-sweep.spec.ts` run in Chromium and WebKit at
+375×667, 390×844 and 1280×800. Every other spec runs in Chromium and WebKit at 375×667 only.
+
+## Pure modules
+
+Pure logic (chart reading, tiers, grading, scheduling and the like) lives in `src/core/`. A lint rule
+stops these files from importing React, UI or storage code and from using DOM APIs such as
+`document`, `window`, `navigator` or `localStorage`, so they run and test in plain Node.
+
+## Coverage
+
+`npm test` fails when line coverage is below **90%** in `src/core/` or below **70%** overall.
+
+## CI
+
+GitHub Actions runs three parallel jobs on every push and pull request: lint and typecheck, unit
+tests with coverage, and e2e. Any failing job fails the run.
