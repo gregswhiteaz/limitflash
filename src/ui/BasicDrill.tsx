@@ -1,7 +1,7 @@
 import { useState, type JSX } from 'react';
 import { cardRank, cardSuit, formatCard, type Card } from '../core/cards/cards';
-import { HAND_CLASSES, type HandClass } from '../core/chart/hand-class';
-import { dealRandomBasicCard } from '../core/deal/basic-deal';
+import type { HandClass } from '../core/chart/hand-class';
+import { BASIC_CARD_SET, dealRandomBasicCard } from '../core/deal/basic-deal';
 import { gradeBasic } from '../core/grade/grade';
 import { clockSeed, createRandom } from '../core/random/random';
 import { TIER_NAMES, TIERS, tierOf, type Tier } from '../core/tier/tier';
@@ -52,14 +52,14 @@ export function BasicDrill({ seed, hands }: BasicDrillProps): JSX.Element {
   // One stream per screen open; each Continue deals the next card from it.
   const [drill, setDrill] = useState(() => {
     const random = createRandom(seed ?? clockSeed());
-    return { random, card: dealRandomBasicCard(random, hands ?? HAND_CLASSES) };
+    return { random, card: dealRandomBasicCard(random, hands ?? BASIC_CARD_SET) };
   });
   const [pick, setPick] = useState<Tier | undefined>();
   const deal = drill.card;
 
   // Deals in the event handler, never in a state updater (StrictMode calls updaters twice).
   const onContinue = (): void => {
-    const card = dealRandomBasicCard(drill.random, hands ?? HAND_CLASSES);
+    const card = dealRandomBasicCard(drill.random, hands ?? BASIC_CARD_SET);
     setDrill({ random: drill.random, card });
     setPick(undefined);
   };

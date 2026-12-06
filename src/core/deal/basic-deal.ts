@@ -4,6 +4,9 @@ import type { Random } from '../random/random';
 
 const ECHO_CHARS = 20;
 
+/** The Basic card set: the 169 hand classes (REQ-015.4), in grid order. Same array as HAND_CLASSES. */
+export const BASIC_CARD_SET: readonly HandClass[] = HAND_CLASSES;
+
 /** One Basic card: a hand class and two concrete hole cards, first rank of the class first. */
 export interface BasicCard {
   readonly hand: HandClass;
@@ -35,7 +38,7 @@ export function dealBasicCard(random: Random, hand: HandClass): BasicCard {
 /** Picks a class from `hands` with `random`, then deals it from the same stream. */
 export function dealRandomBasicCard(
   random: Random,
-  hands: readonly HandClass[] = HAND_CLASSES,
+  hands: readonly HandClass[] = BASIC_CARD_SET,
 ): BasicCard {
   return dealBasicCard(random, random.pick(hands));
 }

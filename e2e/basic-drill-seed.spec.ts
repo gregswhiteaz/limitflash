@@ -1,0 +1,56 @@
+import { expect, test } from '@playwright/test';
+import { formatCard } from '../src/core/cards/cards';
+import { HAND_CLASSES } from '../src/core/chart/hand-class';
+import { dealRandomBasicCard } from '../src/core/deal/basic-deal';
+import { clockSeed, createRandom } from '../src/core/random/random';
+import { TIER_NAMES, TIERS } from '../src/core/tier/tier';
+import { expectOnlyOrigin, recordRequestOrigins } from './support/layout';
+
+const FIXED_TIME_MS = Date.UTC(2026, 0, 1); // 1767225600000; clockSeed → 1994041344
+const CARD_COUNT = 30;
+
+function expectedCodes(): string[][] {
+  const random = createRandom(clockSeed(FIXED_TIME_MS));
+  return Array.from({ length: CARD_COUNT }, () =>
+    dealRandomBasicCard(random).cards.map(formatCard),
+  );
+}
+
+/** Class of two shown card codes, higher rank first: 'TT', 'K6s', 'K7o'. */
+function classOf([a = '', b = '']: readonly string[]): string {
+  if (a.charAt(0) === b.charAt(0)) return a.charAt(0) + b.charAt(0);
+  return a.charAt(0) + b.charAt(0) + (a.charAt(1) === b.charAt(1) ? 's' : 'o');
+}
+
+test("with a fixed seed the Basic drill deals exactly that seed's 30 cards from the 169 classes", async ({
+  page,
+}) => {
+  await page.clock.setFixedTime(FIXED_TIME_MS);
+  const origins = recordRequestOrigins(page);
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Basic drill' }).click();
+
+  const observed: string[][] = [];
+  for (let i = 0; i < CARD_COUNT; i++) {
+    await expect(page.getByRole('button', { name: 'Trash' })).toBeVisible();
+    const codes = await page
+      .locator('ul[aria-label="Hole cards"] [data-card]')
+      .evaluateAll((nodes) => nodes.map((node) => node.getAttribute('data-card') ?? ''));
+    observed.push(codes);
+    const tier = TIERS[i % TIERS.length] ?? 'premium';
+    await page.getByRole('button', { name: TIER_NAMES[tier], exact: true }).click();
+    await expect(page.getByRole('status')).toBeVisible();
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await expect(page.getByRole('status')).toHaveCount(0);
+  }
+
+  expect(observed).toEqual(expectedCodes());
+  const classes = observed.map(classOf);
+  for (const [i, hand] of classes.entries()) {
+    expect(HAND_CLASSES, `card ${i}: ${hand}`).toContain(hand);
+  }
+  expect(classes.some((hand) => hand.length === 2)).toBe(true);
+  expect(classes.some((hand) => hand.endsWith('s'))).toBe(true);
+  expect(classes.some((hand) => hand.endsWith('o'))).toBe(true);
+  expectOnlyOrigin(origins, 'http://localhost:4173', 'Basic drill seeded journey');
+});

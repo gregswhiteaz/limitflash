@@ -66,6 +66,12 @@ A pick replaces the answers with feedback from `src/ui/Feedback.tsx`: the grade,
 "Hand's tier", and a Continue button. The next card is dealt from the same seeded stream only when the
 learner continues: Continue, a tap anywhere on the feedback, or Enter or Space. It never advances on a timer.
 
+The Basic card set is `BASIC_CARD_SET` in `src/core/deal/basic-deal.ts`: the 169 hand classes, each
+with a tier. `src/core/deal/basic-card-set.test.ts` checks the suit rule over 10,000 seeded deals, every
+suit pair in every family, and that one seed always deals the same cards. `e2e/basic-drill-seed.spec.ts`
+fixes the page clock with `page.clock.setFixedTime`, so `clockSeed()` gives a known seed, and checks that
+30 answered cards are exactly that seed's sequence.
+
 Each screen or state also adds one `SWEEP_STATES` entry in `e2e/layout-sweep.spec.ts`. For every entry
 the sweep runs axe, checks there is no horizontal scroll at 320, 375, 390, 768, 1024, 1280 and 1440 px,
 checks every visible control is at least 44 × 44 CSS px, checks every request goes to the app's own
