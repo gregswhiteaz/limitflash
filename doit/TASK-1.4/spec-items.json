@@ -1,0 +1,80 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1",
+    "verification": "acceptance `src/core/grade/grade.test.ts::chart v1 has exactly the 20 golden boundary hands, including JJ, 88 and K8o but not AA or 72o`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#2",
+    "verification": "acceptance `src/core/grade/grade.test.ts::AA picked Premium is Correct and not Major`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#3",
+    "verification": "acceptance `src/core/grade/grade.test.ts::JJ, a Premium boundary hand, picked Strong is Acceptable`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#4",
+    "verification": "acceptance `src/core/grade/grade.test.ts::K8o, a Trash boundary hand, picked Speculative is Acceptable`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#5",
+    "verification": "acceptance `src/core/grade/grade.test.ts::AA, not a boundary hand, picked Strong is Wrong and not Major`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "AC#6",
+    "verification": "acceptance `src/core/grade/grade.test.ts::AA and boundary hand JJ picked Playable are both Wrong and Major`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-07",
+    "verifies": "AC#7",
+    "verification": "acceptance `src/core/grade/grade.test.ts::grading every pick for all 169 hands gives one Correct per hand, Acceptable only one step away on boundary hands, and Major exactly two or more steps away`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-08",
+    "verifies": "AC#1, AC#5",
+    "verification": "unit `src/core/grade/grade-rules.test.ts::hands borderline only outside the tier-setting spots are not boundary hands and get no partial credit`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-09",
+    "verifies": "AC#1",
+    "verification": "unit `src/core/grade/grade-rules.test.ts::a borderline cell in any one of the 11 tier-setting spots makes a boundary hand and none of the other 41 spots do`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-10",
+    "verifies": "AC#1, AC#4, AC#5",
+    "verification": "unit `src/core/grade/grade-rules.test.ts::boundaryHands and gradeBasic use the chart they are given`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-11",
+    "verifies": "AC#7",
+    "verification": "unit `src/core/grade/grade-rules.test.ts::unknown hand classes and tiers throw RangeError`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-12",
+    "verifies": "DoD#1, DoD#2, DoD#3",
+    "verification": "command `npm run lint && npm run typecheck && npm test`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-13",
+    "verifies": "DoD#4, DoD#5, DoD#6, DoD#7, DoD#8",
+    "verification": "command `test -z \"$(git diff --name-only 476f491846893aa18ee8ba06047328ebc56e3cd8 -- src/ui src/main.tsx index.html e2e .github package.json package-lock.json README.md src/core/chart src/core/tier)\" && ! grep -rnE \"fetch|XMLHttpRequest|WebSocket|EventSource|import\\(\" src/core/grade && npm run e2e`",
+    "status": "pending"
+  }
+]
