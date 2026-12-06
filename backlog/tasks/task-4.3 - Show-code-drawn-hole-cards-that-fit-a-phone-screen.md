@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T20:47:00Z'
+updated_date: '2026-12-06T20:48:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -78,4 +78,6 @@ Full spec: doit/TASK-4.3/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Builder BLOCKED (locked BasicDrill.test.tsx:125 forbids svg; spec draws SVG cards). Resolved as Q-3 (auto-accepted): one assertion replaced by two (no img/canvas; every svg inside a [data-card] card). Recorded deviation from SPEC-07.
+
+Build: TLH card art + PlayingCard (SVG, 90x126), Basic drill uses it, SVG file snapshot of As Kh, one e2e journey, expectDrillCardFits at project viewport, README; BasicDrill.test.tsx:125 edited per Q-3; gate PASS
 <!-- SECTION:NOTES:END -->

@@ -4,22 +4,22 @@
   "branch": "doit/TASK-4.3",
   "base_commit": "5660848853542a69c9a05cb27df4fd548eda2109",
   "started": "2026-12-06T13:38:34",
-  "review_round": 0,
+  "review_round": 1,
   "judge_round": 0,
   "sendbacks": 0,
-  "gate_runs": 2,
+  "gate_runs": 4,
   "questions": 0,
   "assumptions": 0,
   "escalations": 0,
   "item_failures": {},
   "locked_tests": {
-    "e2e/hole-cards.spec.ts": "6b09d24e7e4a60866feec057a12919120476acab138d9fe30d05ac1d35ff07ad",
+    "e2e/hole-cards.spec.ts": "5d532f4b90195b25347bd2ec231ed840a1a3f396e231b3472bb3a07939c98e30",
     "src/ui/cards/PlayingCard.test.tsx": "33bb897f0f789dd3fbba94a687bd2640fd58fb4e68abad1660ba4b989d71c3c7"
   },
   "test_snapshot": {
     "e2e/hole-cards.spec.ts": {
-      "sha": "6b09d24e7e4a60866feec057a12919120476acab138d9fe30d05ac1d35ff07ad",
-      "asserts": 22,
+      "sha": "5d532f4b90195b25347bd2ec231ed840a1a3f396e231b3472bb3a07939c98e30",
+      "asserts": 26,
       "skips": 0
     },
     "src/ui/cards/PlayingCard.test.tsx": {
@@ -363,7 +363,23 @@
       "skips": 0
     }
   },
-  "history": [],
+  "history": [
+    {
+      "t": "2026-12-06T13:51:03",
+      "event": "unlock",
+      "file": "e2e/hole-cards.spec.ts",
+      "reason": "review r1 MAJOR: strengthen-only, append a negative 1280x800 probe for expectDrillCardFits' project-viewport branch to the end of the existing journey"
+    }
+  ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-4.3",
-  "spec_sha256": "408da555980c4c936a914d2d253ab9648b11be626dfff2d06f33b4a898084e22"
+  "spec_sha256": "408da555980c4c936a914d2d253ab9648b11be626dfff2d06f33b4a898084e22",
+  "review_findings": {
+    "1": 1
+  },
+  "brief_history": {
+    "e2e/support/layout.ts:project-viewport-branch-has-no-failing-probe": [
+      "review r1"
+    ]
+  },
+  "relock_pending": []
 }

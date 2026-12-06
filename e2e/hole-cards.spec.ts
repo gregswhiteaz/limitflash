@@ -3,7 +3,7 @@ import { formatCard } from '../src/core/cards/cards';
 import { dealRandomBasicCard } from '../src/core/deal/basic-deal';
 import { clockSeed, createRandom } from '../src/core/random/random';
 import { TIER_NAMES, TIERS } from '../src/core/tier/tier';
-import { expectOnlyOrigin, recordRequestOrigins } from './support/layout';
+import { expectDrillCardFits, expectOnlyOrigin, recordRequestOrigins } from './support/layout';
 
 const FIXED_TIME_MS = Date.UTC(2026, 0, 1) + 735; // 1767225600735; clockSeed → 1994042079 deals As Kh
 const MIN_INDEX_PX = 28;
@@ -94,4 +94,19 @@ test('a dealt As Kh is drawn in code with big corner indices, no image request, 
       ratio: 1,
     });
   }
+
+  // Negative probe: a page that fits 375 x 667 but scrolls at the 1280 x 800 project viewport.
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.setContent(
+    '<!doctype html><style>div{height:300px}@media (min-width:1000px){div{height:900px}}</style><div></div>',
+  );
+  const failure: unknown = await expectDrillCardFits(page, 'probe').then(
+    () => null,
+    (error: unknown) => error,
+  );
+  expect(failure).toBeInstanceOf(Error);
+  const message = (failure as Error).message;
+  expect(message).toContain('Drill card does not fit 1280 x 800 on probe');
+  expect(message).not.toContain('375 x 667');
+  expect(page.viewportSize()).toEqual({ width: 1280, height: 800 });
 });

@@ -7,7 +7,7 @@
 - `src/ui/BasicDrill.tsx` — hole cards render `PlayingCard`; local `HoleCard` and its tables removed.
 - `src/ui/app.css` — 90 × 126 card size, `.visually-hidden` utility, `.hole-cards` without text sizing.
 - `src/ui/BasicDrill.test.tsx` — Q-3 approved deviation from SPEC-07: line 125 no longer forbids every `svg`; it forbids `img`/`canvas` and requires each `svg` to sit inside a `[data-card]` card.
-- `e2e/hole-cards.spec.ts` — new: SPEC-04 e2e journey (As Kh drawn, no image request, fits 375 × 667 with five answers).
+- `e2e/hole-cards.spec.ts` — new: SPEC-04 e2e journey (As Kh drawn, no image request, fits 375 × 667 with five answers); ends with a negative 1280 × 800 probe proving `expectDrillCardFits` names a size that scrolls only at the project viewport (review r1 item 1).
 - `e2e/support/layout.ts` — `expectDrillCardFits` also measures at the project viewport (SPEC-06).
 - `README.md` — card component, snapshot and e2e paragraph; `drillCard` sentence names both viewports.
 
