@@ -3,12 +3,13 @@ File: /Users/gregwhite/Documents/claudeworkspaces/limitflash/backlog/tasks/task-
 Task TASK-2.4 - Launch the app with no network after the first visit
 ==================================================
 
-Status: ○ To Do
+Status: ◒ In Progress
 Priority: High
 Type: feature
 Ordinal: 11000
+Assignee: @claude
 Created: 2026-12-06 05:19 (UTC)
-Updated: 2026-12-06 06:59 (UTC)
+Updated: 2026-12-06 12:12 (UTC)
 Labels: dream-limit-flash
 Milestone: m-1
 Parent: TASK-2 - Launch and choose
@@ -71,6 +72,16 @@ Definition of Done:
 - [ ] #6 No new request to another origin is added [REQ-049.1]
 - [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+
+Implementation Plan:
+--------------------------------------------------
+1. tools/pwa/precache-plugin.ts: in closeBundle, list dist/, hash it into a versioned limitflash-precache-* name and write sw.js
+2. src/pwa/service-worker.js template: install fetches every asset with cache:'reload'; activate deletes old prefixed caches; navigations get index.html; cache-first for same-origin GETs; no skipWaiting
+3. src/pwa/register-service-worker.ts: register /limitflash/sw.js with scope /limitflash/ in production only
+4. Wiring: vite.config, ESLint SW globals, sandbox copies src/pwa, Playwright blocks SWs except in the offline specs
+5. Tests: unit (worker, registration), tooling (plugin), one e2e journey (e2e/offline.spec.ts) and the opt-in 2 s slow spec; after merge, a live offline check (SPEC-11)
+
+Full spec: doit/TASK-2.4/spec.md
 
 Implementation Notes:
 --------------------------------------------------

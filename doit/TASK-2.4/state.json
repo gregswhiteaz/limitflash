@@ -4,14 +4,26 @@
   "branch": "doit/TASK-2.4",
   "base_commit": "672cf524deaba7515147992ac81ffbe9719ba154",
   "started": "2026-12-06T05:01:01",
-  "review_round": 1,
-  "judge_round": 0,
+  "review_round": 2,
+  "judge_round": 1,
   "sendbacks": 0,
   "gate_runs": 4,
   "questions": 0,
   "assumptions": 0,
   "escalations": 0,
-  "item_failures": {},
+  "item_failures": {
+    "SPEC-01": 0,
+    "SPEC-02": 0,
+    "SPEC-03": 0,
+    "SPEC-04": 0,
+    "SPEC-05": 0,
+    "SPEC-06": 0,
+    "SPEC-07": 0,
+    "SPEC-08": 0,
+    "SPEC-09": 0,
+    "SPEC-10": 0,
+    "SPEC-11": 2
+  },
   "locked_tests": {
     "e2e/offline-launch.slow.spec.ts": "b58a0684f7668d3c2a5ee749d5c1c5a67ac72c2623a1af68782c16ee191e1742",
     "e2e/offline.spec.ts": "f8c18f4c41a75c384534634fa97f11d1577d7746e002b4793ea8b940e9ec4ab2"
@@ -264,12 +276,16 @@
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-2.4",
   "spec_sha256": "9c6856427abc241c8c876d85dc75877009e176bcd60b8c4fdd70c0a66e79d4df",
   "review_findings": {
-    "1": 1
+    "1": 1,
+    "2": 0
   },
   "relock_pending": [],
   "brief_history": {
     "e2e/offline.spec.ts:spec01-missing-js-css-icon-presence-assertions": [
       "review r1"
     ]
+  },
+  "judge_results": {
+    "1": "FAIL"
   }
 }

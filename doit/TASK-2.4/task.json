@@ -1,12 +1,14 @@
 {
   "id": "TASK-2.4",
   "title": "Launch the app with no network after the first visit",
-  "status": "To Do",
+  "status": "In Progress",
   "archived": false,
   "type": "feature",
   "priority": "high",
   "project": null,
-  "assignees": [],
+  "assignees": [
+    "@claude"
+  ],
   "reporter": null,
   "labels": [
     "dream-limit-flash"
@@ -21,7 +23,7 @@
   "modifiedFiles": [],
   "ordinal": 11000,
   "createdAt": "2026-12-06T05:19:00Z",
-  "updatedAt": "2026-12-06T06:59:00Z",
+  "updatedAt": "2026-12-06T12:12:00Z",
   "dueDate": null,
   "isReady": true,
   "path": "backlog/tasks/task-2.4 - Launch-the-app-with-no-network-after-the-first-visit.md",
@@ -36,7 +38,7 @@
       {
         "id": "TASK-2.4",
         "title": "Launch the app with no network after the first visit",
-        "status": "To Do",
+        "status": "In Progress",
         "state": "resolved",
         "completed": false,
         "dependencyDepth": 0,
@@ -293,7 +295,7 @@
       "checked": false
     }
   ],
-  "implementationPlan": null,
+  "implementationPlan": "1. tools/pwa/precache-plugin.ts: in closeBundle, list dist/, hash it into a versioned limitflash-precache-* name and write sw.js\n2. src/pwa/service-worker.js template: install fetches every asset with cache:'reload'; activate deletes old prefixed caches; navigations get index.html; cache-first for same-origin GETs; no skipWaiting\n3. src/pwa/register-service-worker.ts: register /limitflash/sw.js with scope /limitflash/ in production only\n4. Wiring: vite.config, ESLint SW globals, sandbox copies src/pwa, Playwright blocks SWs except in the offline specs\n5. Tests: unit (worker, registration), tooling (plugin), one e2e journey (e2e/offline.spec.ts) and the opt-in 2 s slow spec; after merge, a live offline check (SPEC-11)\n\nFull spec: doit/TASK-2.4/spec.md",
   "implementationNotes": "From TASK-1.3: tier ids are lowercase strings ('premium'..'trash', src/core/tier/tier.ts); store them as-is or map explicitly.",
   "comments": [],
   "finalSummary": null
