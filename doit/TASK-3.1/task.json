@@ -1,0 +1,473 @@
+{
+  "id": "TASK-3.1",
+  "title": "Read lesson 1 Hand tiers from the Learn screen",
+  "status": "To Do",
+  "archived": false,
+  "type": "feature",
+  "priority": "high",
+  "project": null,
+  "assignees": [],
+  "reporter": null,
+  "labels": [
+    "dream-limit-flash"
+  ],
+  "milestone": "m-1",
+  "parentTaskId": "TASK-3",
+  "acceptanceCriteriaCompleted": 0,
+  "acceptanceCriteriaCount": 8,
+  "references": [
+    "dreams/limit-flash/requirements.md"
+  ],
+  "modifiedFiles": [],
+  "ordinal": 28000,
+  "createdAt": "2026-12-06T05:19:00Z",
+  "updatedAt": "2026-12-06T06:02:00Z",
+  "dueDate": null,
+  "isReady": true,
+  "path": "backlog/tasks/task-3.1 - Read-lesson-1-Hand-tiers-from-the-Learn-screen.md",
+  "description": "As a learner, I want to read the Hand tiers lesson page by page from a Learn screen opened from Home, so that I understand what makes a hand Premium, Strong, Playable, Speculative or Trash before I drill it.\n\nFirst vertical slice of lessons: the Learn screen, its Home entry and the lesson data format, with lesson 1 (Hand tiers) as the first content. Lessons are data, not hard-coded screens (REQ-013.1): each lesson has an id, its number and title, and 3 to 6 pages; each page holds at most 120 words of text and may embed chart examples. Each chart example is a structured reference, never free text: an Advanced example is (seat, situation, hand class, stated action); a tier example is (hand class, stated tier). The page text shows the example from the reference. An automated content test (REQ-013.2) resolves every structured example in every lesson against the bundled chart (E01-S02 cells, E01-S03 tiers) and fails when the stated action or tier differs; the fit criterion is that changing one referenced cell in a test chart makes the test fail. The same test enforces REQ-012.2 for every lesson in the data: 3 to 6 pages, each page at most 120 words, at least one chart example per lesson. Tier definitions come from E01-S03. The Learn screen lists the lessons present in the data in lesson-number order (lessons 2 to 7 are added by E03-S06..S08). Home gets its Learn entry through E02-S03's route table (Learn is first in REQ-010.1 order). Lesson prose is drafted by the builder and reviewed by the user.\n\n## Requirements covered\n- REQ-004 (Must): Tiers derived from the chart \u2014 The app shall assign each of the 169 hand classes exactly one tier computed from the chart by the rules in this requirement.\n- REQ-010 (Must): Home screen \u2014 When the app opens, the app shall show Home with an entry to each activity.\n- REQ-012 (Must): Lessons \u2014 The app shall provide 7 short lessons, each ending in practice cards.\n- REQ-013 (Should): Lesson examples match the chart \u2014 The app shall state in lessons only chart actions and tiers that match the bundled chart.\n\nCovers: REQ-004, REQ-010, REQ-012, REQ-013\n\n## Notes\nSuggested shape: lessons/*.ts or JSON with pages: Array<Array<TextRun | ExampleRef>>. Word count counts the rendered words of a page, examples included. Put the resolver in a pure module (REQ-048.1) so the content test is a plain unit test.\n\nPlan key: E03-S01 \u00b7 Dream: limit-flash",
+  "dependencies": [
+    "TASK-2.9",
+    "TASK-1.3"
+  ],
+  "dependencyGraph": {
+    "root": "TASK-3.1",
+    "nodes": [
+      {
+        "id": "TASK-3.1",
+        "title": "Read lesson 1 Hand tiers from the Learn screen",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": 0,
+        "dependentDepth": 0
+      },
+      {
+        "id": "TASK-1.1",
+        "title": "Bootstrap a self-checking project with CI",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 3,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.2",
+        "title": "Read any chart cell from the bundled full-ring chart",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 2,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.3",
+        "title": "Compute every hand's tier from the chart",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 1,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-2.1",
+        "title": "Open Home and start a Basic drill",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 2,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-2.9",
+        "title": "Choose any shipped activity from Home",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 1,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-3",
+        "title": "Learn the chart",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 1
+      },
+      {
+        "id": "TASK-3.2",
+        "title": "Practise 5 Basic cards at the end of lesson 1",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 1
+      },
+      {
+        "id": "TASK-3.3",
+        "title": "See a tick on a lesson once I finish its practice cards",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 2
+      },
+      {
+        "id": "TASK-3.4",
+        "title": "Replay a lesson at any time",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 3
+      },
+      {
+        "id": "TASK-3.5",
+        "title": "See Learn marked \"Start here\" until I have learned or answered any card",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 3
+      },
+      {
+        "id": "TASK-3.6",
+        "title": "Learn position and folded-to-you play in lessons 2 and 3",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 3
+      },
+      {
+        "id": "TASK-3.7",
+        "title": "Learn play behind limpers and facing a raise in lessons 4 and 5",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 4
+      },
+      {
+        "id": "TASK-3.8",
+        "title": "Learn re-raises and blind play in lessons 6 and 7",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 4
+      },
+      {
+        "id": "TASK-3.9",
+        "title": "Open the Basic and Advanced drills without doing any lesson",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 4
+      },
+      {
+        "id": "TASK-3.10",
+        "title": "Open the Focus drill without doing any lesson",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 5
+      },
+      {
+        "id": "TASK-3.11",
+        "title": "Answer lesson practice cards without a countdown",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 5
+      },
+      {
+        "id": "TASK-3.12",
+        "title": "Keep lesson practice out of my accuracy, levels, mastery, rank and totals",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 2
+      },
+      {
+        "id": "TASK-9",
+        "title": "Track mastery and rank",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 4
+      },
+      {
+        "id": "TASK-9.6",
+        "title": "Use a deck, a lesson, the chart and Progress with no network",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 3
+      },
+      {
+        "id": "TASK-9.12",
+        "title": "Reset my progress to a fresh start",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 3
+      }
+    ],
+    "edges": [
+      {
+        "from": "TASK-1.2",
+        "to": "TASK-1.1"
+      },
+      {
+        "from": "TASK-1.3",
+        "to": "TASK-1.2"
+      },
+      {
+        "from": "TASK-2.1",
+        "to": "TASK-1.1"
+      },
+      {
+        "from": "TASK-2.9",
+        "to": "TASK-2.1"
+      },
+      {
+        "from": "TASK-3",
+        "to": "TASK-3.1"
+      },
+      {
+        "from": "TASK-3",
+        "to": "TASK-3.2"
+      },
+      {
+        "from": "TASK-3",
+        "to": "TASK-3.3"
+      },
+      {
+        "from": "TASK-3",
+        "to": "TASK-3.4"
+      },
+      {
+        "from": "TASK-3",
+        "to": "TASK-3.5"
+      },
+      {
+        "from": "TASK-3",
+        "to": "TASK-3.6"
+      },
+      {
+        "from": "TASK-3",
+        "to": "TASK-3.7"
+      },
+      {
+        "from": "TASK-3",
+        "to": "TASK-3.8"
+      },
+      {
+        "from": "TASK-3",
+        "to": "TASK-3.9"
+      },
+      {
+        "from": "TASK-3",
+        "to": "TASK-3.10"
+      },
+      {
+        "from": "TASK-3",
+        "to": "TASK-3.11"
+      },
+      {
+        "from": "TASK-3",
+        "to": "TASK-3.12"
+      },
+      {
+        "from": "TASK-3.1",
+        "to": "TASK-1.3"
+      },
+      {
+        "from": "TASK-3.1",
+        "to": "TASK-2.9"
+      },
+      {
+        "from": "TASK-3.2",
+        "to": "TASK-3.1"
+      },
+      {
+        "from": "TASK-3.3",
+        "to": "TASK-3.2"
+      },
+      {
+        "from": "TASK-3.4",
+        "to": "TASK-3.3"
+      },
+      {
+        "from": "TASK-3.5",
+        "to": "TASK-3.3"
+      },
+      {
+        "from": "TASK-3.6",
+        "to": "TASK-3.3"
+      },
+      {
+        "from": "TASK-3.7",
+        "to": "TASK-3.6"
+      },
+      {
+        "from": "TASK-3.8",
+        "to": "TASK-3.6"
+      },
+      {
+        "from": "TASK-3.8",
+        "to": "TASK-3.7"
+      },
+      {
+        "from": "TASK-3.9",
+        "to": "TASK-3.5"
+      },
+      {
+        "from": "TASK-3.10",
+        "to": "TASK-3.9"
+      },
+      {
+        "from": "TASK-3.11",
+        "to": "TASK-3.7"
+      },
+      {
+        "from": "TASK-3.12",
+        "to": "TASK-3.2"
+      },
+      {
+        "from": "TASK-9",
+        "to": "TASK-9.6"
+      },
+      {
+        "from": "TASK-9",
+        "to": "TASK-9.12"
+      },
+      {
+        "from": "TASK-9.6",
+        "to": "TASK-3.3"
+      },
+      {
+        "from": "TASK-9.12",
+        "to": "TASK-3.3"
+      },
+      {
+        "from": "TASK-9.12",
+        "to": "TASK-3.5"
+      }
+    ]
+  },
+  "readiness": {
+    "isReady": true,
+    "isBlocked": false,
+    "blockingDependencies": [],
+    "missingDependencies": []
+  },
+  "documentation": [
+    "doc-1",
+    "doc-2"
+  ],
+  "subtasks": [],
+  "acceptanceCriteria": [
+    {
+      "index": 1,
+      "text": "Given the Learn screen is registered in the route table, When Home opens, Then Learn is listed as the first entry, before Basic drill, and picking it opens the Learn screen, from which the learner can return to Home [REQ-010.1]",
+      "checked": false
+    },
+    {
+      "index": 2,
+      "text": "Given the Learn screen, When it opens, Then it lists \"1 Hand tiers\" and picking it shows page 1 of the lesson with its page position (for example \"1 / 4\") and a way to move to the next and previous page [REQ-012.1, REQ-012.2]",
+      "checked": false
+    },
+    {
+      "index": 3,
+      "text": "Given lesson 1's data, When it is inspected, Then every chart example on its pages is a structured reference (hand class and stated tier, or seat, situation, hand class and stated action) and the lesson text contains no chart action or tier typed as free text outside a reference [REQ-013.1]",
+      "checked": false
+    },
+    {
+      "index": 4,
+      "text": "Given every lesson in the data, When the content test runs, Then each structured example resolves against the bundled chart and its stated action or tier matches the chart cell or tier [REQ-013.2]",
+      "checked": false
+    },
+    {
+      "index": 5,
+      "text": "Given a test chart in which one cell referenced by a lesson example has a different action (and a test tier table in which one referenced hand has a different tier), When the content test runs against it, Then the test fails and names the lesson, page and reference [REQ-013.2]",
+      "checked": false
+    },
+    {
+      "index": 6,
+      "text": "Given test lessons with 2 pages, 7 pages, a page of 121 words or no chart example, When the content test runs, Then each one fails; and a lesson with 3 pages, 6 pages, pages of exactly 120 words and one example passes [REQ-012.2]",
+      "checked": false
+    },
+    {
+      "index": 7,
+      "text": "Given lesson 1 Hand tiers, When the content test runs, Then it has 3 to 6 pages, no page over 120 words and at least one chart example [REQ-012.2]",
+      "checked": false
+    },
+    {
+      "index": 8,
+      "text": "Given lesson 1 Hand tiers, When its pages are read, Then they show all five tier definitions word for word: Premium \"re-raises even an early raise\", Strong \"opens from under the gun\", Playable \"opens from the middle seats\", Speculative \"plays only from late seats or behind limpers\", Trash \"folds everywhere\" [REQ-004.8]",
+      "checked": false
+    }
+  ],
+  "definitionOfDone": [
+    {
+      "index": 1,
+      "text": "The user has reviewed and signed off lesson 1's text (sign-off recorded in the story notes or PR)",
+      "checked": false
+    },
+    {
+      "index": 2,
+      "text": "All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI",
+      "checked": false
+    },
+    {
+      "index": 3,
+      "text": "Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]",
+      "checked": false
+    },
+    {
+      "index": 4,
+      "text": "Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]",
+      "checked": false
+    },
+    {
+      "index": 5,
+      "text": "Every new or changed screen passes the axe scan with zero violations [REQ-046.1]",
+      "checked": false
+    },
+    {
+      "index": 6,
+      "text": "Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 \u00d7 667; no story adds its own e2e for these checks [REQ-047.2]",
+      "checked": false
+    },
+    {
+      "index": 7,
+      "text": "No new request to another origin is added [REQ-049.1]",
+      "checked": false
+    },
+    {
+      "index": 8,
+      "text": "README or docs updated when a command, setting or behaviour visible to the user changes",
+      "checked": false
+    },
+    {
+      "index": 9,
+      "text": "Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 \u00d7 44 CSS px in the shared layout sweep [REQ-046.4]",
+      "checked": false
+    }
+  ],
+  "implementationPlan": null,
+  "implementationNotes": null,
+  "comments": [],
+  "finalSummary": null
+}

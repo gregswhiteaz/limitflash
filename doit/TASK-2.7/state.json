@@ -345,7 +345,14 @@
       "skips": 0
     }
   },
-  "history": [],
+  "history": [
+    {
+      "t": "2026-12-06T12:56:22",
+      "event": "unlock",
+      "file": "e2e/layout-sweep.spec.ts",
+      "reason": "TASK-3.1 Q-3 (auto-accepted): Learn added to production Home; append-only / count-update edits per doit/TASK-3.1/spec.md Locked files table, no assertion removed"
+    }
+  ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-2.7",
   "spec_sha256": "01a9f10487dc33ce491422c1e7f5f1ebca076663c49e05715b2be54e7e499c91",
   "review_findings": {
@@ -354,5 +361,8 @@
   "judge_results": {
     "1": "PASS"
   },
-  "doc_id": "doc-27"
+  "doc_id": "doc-27",
+  "relock_pending": [
+    "e2e/layout-sweep.spec.ts"
+  ]
 }

@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T10:01:00Z'
+updated_date: '2026-12-06T19:56:00Z'
 labels:
   - dream-limit-flash
 milestone: m-0
@@ -100,6 +100,8 @@ e2e/smoke.spec.ts unlocked for TASK-4.1 (spec D-2/D-5; re-pin, check count kept)
 tests/tooling/coverage.test.ts unlocked for TASK-4.1 (spec D-2/D-5; re-pin, check count kept).
 
 tests/tooling/workflows.test.ts unlocked for TASK-1.14 (deploy split; strengthen-only).
+
+Locked test(s) unlocked by TASK-3.1 Q-3 (auto-accepted, autopilot): Learn added to production Home; append-only/count-update edits only, no assertion removed. See doit/TASK-3.1/qa.md.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

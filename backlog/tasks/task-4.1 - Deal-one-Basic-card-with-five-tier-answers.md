@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T18:03:00Z'
+updated_date: '2026-12-06T19:56:00Z'
 labels:
   - dream-limit-flash
 milestone: m-0
@@ -98,6 +98,8 @@ e2e/layout-sweep.spec.ts unlocked for TASK-6.1 (feedback + Continue; re-pin, che
 Locked test e2e/layout-sweep.spec.ts unlocked for TASK-2.9 Q-1 (append-only edit, auto-accepted in autopilot).
 
 Locked test e2e/layout-sweep.spec.ts unlocked for TASK-2.7 (append-only: four sweep states + one import; auto-accepted in autopilot).
+
+Locked test(s) unlocked by TASK-3.1 Q-3 (auto-accepted, autopilot): Learn added to production Home; append-only/count-update edits only, no assertion removed. See doit/TASK-3.1/qa.md.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

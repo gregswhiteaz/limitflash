@@ -1,10 +1,11 @@
 ---
 id: TASK-3.1
 title: Read lesson 1 Hand tiers from the Learn screen
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T06:02:00Z'
+updated_date: '2026-12-06T19:56:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -67,3 +68,15 @@ Plan key: E03-S01 · Dream: limit-flash
 - [ ] #8 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #9 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Pure lesson module src/core/lesson/lesson.ts (types, rendering, word count, lessonProblems, freeTextProblems)
+2. Lesson 1 data in src/core/lesson/lessons.ts (4 pages, structured tier/action/definition references)
+3. Learn screen src/ui/Learn.tsx registered as Home's first entry (/learn)
+4. Tests: content test over LESSONS, happy-dom screen tests, 4 layout-sweep states; locked-test updates per Q-3
+5. README section
+
+Full spec: doit/TASK-3.1/spec.md
+<!-- SECTION:PLAN:END -->

@@ -211,6 +211,24 @@
       "event": "unlock",
       "file": "e2e/layout-sweep.spec.ts",
       "reason": "TASK-2.7 Q-1..Q-3 (auto-accepted): append-only edit, one import + four SWEEP_STATES entries, no existing line changes"
+    },
+    {
+      "t": "2026-12-06T12:56:22",
+      "event": "unlock",
+      "file": "e2e/layout-sweep.spec.ts",
+      "reason": "TASK-3.1 Q-3 (auto-accepted): Learn added to production Home; append-only / count-update edits per doit/TASK-3.1/spec.md Locked files table, no assertion removed"
+    },
+    {
+      "t": "2026-12-06T12:56:23",
+      "event": "unlock",
+      "file": "e2e/smoke.spec.ts",
+      "reason": "TASK-3.1 Q-3 (auto-accepted): Learn added to production Home; append-only / count-update edits per doit/TASK-3.1/spec.md Locked files table, no assertion removed"
+    },
+    {
+      "t": "2026-12-06T12:56:24",
+      "event": "unlock",
+      "file": "src/ui/BasicDrill.test.tsx",
+      "reason": "TASK-3.1 Q-3 (auto-accepted): Learn added to production Home; append-only / count-update edits per doit/TASK-3.1/spec.md Locked files table, no assertion removed"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-4.1",
@@ -229,7 +247,10 @@
     "e2e/pages-base-path.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
-    "e2e/layout-sweep.spec.ts"
+    "e2e/layout-sweep.spec.ts",
+    "e2e/layout-sweep.spec.ts",
+    "e2e/smoke.spec.ts",
+    "src/ui/BasicDrill.test.tsx"
   ],
   "judge_results": {
     "1": "PASS"
