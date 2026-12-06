@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T20:22:00Z'
+updated_date: '2026-12-06T21:47:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -132,6 +132,8 @@ Sign-off notes: the fixed REQ-004.8 strings "Trash: folds everywhere" (105 trash
 Follow-ups (Step 6a): created TASK-3.13 (spike: tier definitions vs chart). Task stays In Progress until the user signs off DoD#1 (lesson text above); merged to main in autopilot per Q-5.
 
 DoD#1: user signed off lesson 1's text on 2026-12-06 (in chat). Tier definition wording vs chart remains open in spike TASK-3.13.
+
+Locked test(s) unlocked by TASK-5.8 Q-2 (auto-accepted, autopilot): Advanced drill added to production Home; add-only edits, no assertion removed. See doit/TASK-5.8/qa.md.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

@@ -3,10 +3,11 @@ id: TASK-5.8
 title: >-
   Drill an Advanced card in an unopened spot and see my hand, the table and my
   seat
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T06:02:00Z'
+updated_date: '2026-12-06T21:47:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -72,3 +73,14 @@ Plan key: E05-S08 · Dream: limit-flash
 - [ ] #8 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #9 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. SeatAction model + toClassifierActions; dealAdvancedCard over unopened spots
+2. AdvancedDrill screen: hole cards, 9-seat table diagram (learner bottom centre, dealer button, blind chips, highlighted seat), 'Your seat' label
+3. Route 'Advanced drill' as Home's third entry; locked-test add-only edits per Q-2
+4. Tests: unit/component, one e2e journey, one layout-sweep state
+
+Full spec: doit/TASK-5.8/spec.md
+<!-- SECTION:PLAN:END -->

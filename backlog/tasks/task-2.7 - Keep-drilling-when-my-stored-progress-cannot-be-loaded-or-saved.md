@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T19:56:00Z'
+updated_date: '2026-12-06T21:47:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -86,6 +86,8 @@ AC#9 added from the TASK-1.9 follow-up (security NIT: the builder checks records
 Build: storage-failure handling (unreadable-data screen, Reset with confirmation, unsaved banner, in-memory fallback store, silent settings defaults); gate PASS
 
 Locked test(s) unlocked by TASK-3.1 Q-3 (auto-accepted, autopilot): Learn added to production Home; append-only/count-update edits only, no assertion removed. See doit/TASK-3.1/qa.md.
+
+Locked test(s) unlocked by TASK-5.8 Q-2 (auto-accepted, autopilot): Advanced drill added to production Home; add-only edits, no assertion removed. See doit/TASK-5.8/qa.md.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

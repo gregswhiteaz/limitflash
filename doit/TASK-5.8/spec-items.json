@@ -1,0 +1,104 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1",
+    "verification": "acceptance `src/ui/AdvancedDrill.test.tsx::Home lists Advanced drill after Basic drill and before Focus drill, and it opens the Advanced drill screen and returns to Home`, acceptance `e2e/smoke.spec.ts::Home's only interactive controls are the registered activity entries`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#2",
+    "verification": "acceptance `src/core/deal/advanced-card.test.ts::10,000 unopened Advanced cards have every seat before the learner folding and nothing else`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#3",
+    "verification": "acceptance `src/core/deal/advanced-card.test.ts::the classifier returns unopened for the prior action of 10,000 dealt cards`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#4",
+    "verification": "acceptance `src/core/deal/advanced-card.test.ts::10,000 dealt Advanced cards follow the hand class and suit rules and use every suit`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#5",
+    "verification": "acceptance `src/ui/AdvancedDrill.test.tsx::an AKo card dealt as Ah Kd draws exactly the two hole cards Ah and Kd`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "AC#6",
+    "verification": "acceptance `src/ui/AdvancedDrill.test.tsx::a CO card shows nine labelled seats, only the CO highlighted, the button on the BTN and the SB and BB blinds posted`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-07",
+    "verifies": "AC#7",
+    "verification": "acceptance `e2e/advanced-card.spec.ts::fixture UTG+1 unopened and BB limpers cards show the learner's seat as \"UTG+1 (Early)\" and \"BB (Blinds)\"`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-08",
+    "verifies": "AC#8",
+    "verification": "acceptance `src/ui/AdvancedDrill.test.tsx::each of the nine fixture cards labels the learner's seat with its seat group`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-09",
+    "verifies": "AC#2, AC#4",
+    "verification": "unit `src/core/deal/advanced-card.test.ts::dealAdvancedCard draws the spot, the hand class and the suits from one stream in that order`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-10",
+    "verifies": "AC#2",
+    "verification": "unit `src/core/deal/advanced-card.test.ts::UNOPENED_SPOTS are the eight level-1 drillable spots, UTG to BTN and SB`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-11",
+    "verifies": "AC#3",
+    "verification": "unit `src/core/prior-action/seat-action.test.ts::toClassifierActions keeps order and maps limp, complete and call to call and raise and re-raise to raise`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-12",
+    "verifies": "AC#2",
+    "verification": "unit `src/core/deal/advanced-card.test.ts::priorActionFor rejects a non-drillable spot and situations not built yet`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-13",
+    "verifies": "AC#6",
+    "verification": "unit `src/ui/TableDiagram.test.ts::seatSlot puts the learner at bottom centre and the other seats clockwise in acting order`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-14",
+    "verifies": "AC#5, AC#6, AC#8",
+    "verification": "acceptance `src/ui/AdvancedDrill.test.tsx::the Advanced drill screen shows the card dealt from its seed`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-15",
+    "verifies": "DoD#1, DoD#5, DoD#6, DoD#7, DoD#9",
+    "verification": "acceptance `e2e/layout-sweep.spec.ts::Advanced drill card passes the layout sweep`, acceptance `e2e/layout-sweep.spec.ts::Home passes the layout sweep`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-16",
+    "verifies": "DoD#8",
+    "verification": "command `grep -n \"#/advanced\" README.md && grep -n \"src/core/deal/advanced-card.ts\" README.md`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-17",
+    "verifies": "DoD#2, DoD#3, DoD#4",
+    "verification": "command `npm run lint && npm run typecheck && npm test && npm run e2e`",
+    "status": "pending"
+  }
+]

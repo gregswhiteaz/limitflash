@@ -359,7 +359,26 @@
       "skips": 0
     }
   },
-  "history": [],
+  "history": [
+    {
+      "t": "2026-12-06T14:47:06",
+      "event": "unlock",
+      "file": "e2e/layout-sweep.spec.ts",
+      "reason": "TASK-5.8 Q-2 (auto-accepted): Advanced drill added to production Home; add-only edits per doit/TASK-5.8/spec.md D-2, no assertion removed"
+    },
+    {
+      "t": "2026-12-06T14:47:06",
+      "event": "unlock",
+      "file": "e2e/smoke.spec.ts",
+      "reason": "TASK-5.8 Q-2 (auto-accepted): Advanced drill added to production Home; add-only edits per doit/TASK-5.8/spec.md D-2, no assertion removed"
+    },
+    {
+      "t": "2026-12-06T14:47:08",
+      "event": "unlock",
+      "file": "src/ui/Learn.test.tsx",
+      "reason": "TASK-5.8 Q-2 (auto-accepted): Advanced drill added to production Home; add-only edits per doit/TASK-5.8/spec.md D-2, no assertion removed"
+    }
+  ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-3.1",
   "spec_sha256": "09d5b7da2f2acc1999d61361722fcbd7ab0f097e41974a7e59f399259bcf0b1b",
   "review_findings": {
@@ -378,5 +397,10 @@
   "judge_results": {
     "1": "PASS"
   },
-  "doc_id": "doc-28"
+  "doc_id": "doc-28",
+  "relock_pending": [
+    "e2e/layout-sweep.spec.ts",
+    "e2e/smoke.spec.ts",
+    "src/ui/Learn.test.tsx"
+  ]
 }

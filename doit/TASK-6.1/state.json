@@ -205,6 +205,18 @@
       "event": "unlock",
       "file": "src/ui/BasicDrill.test.tsx",
       "reason": "TASK-4.3 Q-3 (auto-accepted, recorded deviation from SPEC-07): line 125 'svg, img, canvas' -> no img/canvas anywhere + every svg inside a [data-card] hole card; no-seat/table-graphics intent kept, no assertion dropped"
+    },
+    {
+      "t": "2026-12-06T14:47:06",
+      "event": "unlock",
+      "file": "e2e/layout-sweep.spec.ts",
+      "reason": "TASK-5.8 Q-2 (auto-accepted): Advanced drill added to production Home; add-only edits per doit/TASK-5.8/spec.md D-2, no assertion removed"
+    },
+    {
+      "t": "2026-12-06T14:47:07",
+      "event": "unlock",
+      "file": "src/ui/BasicDrill.test.tsx",
+      "reason": "TASK-5.8 Q-2 (auto-accepted): Advanced drill added to production Home; add-only edits per doit/TASK-5.8/spec.md D-2, no assertion removed"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-6.1",
@@ -220,6 +232,8 @@
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "src/ui/BasicDrill.test.tsx",
+    "src/ui/BasicDrill.test.tsx",
+    "e2e/layout-sweep.spec.ts",
     "src/ui/BasicDrill.test.tsx"
   ]
 }
