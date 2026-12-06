@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T09:02:00Z'
+updated_date: '2026-12-06T09:12:00Z'
 labels:
   - dream-limit-flash
 milestone: m-0
@@ -88,6 +88,12 @@ Full spec: doit/TASK-4.1/spec.md
 Build: pure card model + seeded Basic deal in src/core; BasicDrill screen (two cards, five tier buttons, grade line) at /basic; TASK-2.2 stub removed and base-path journey re-pinned to the real entry; Basic states in the layout sweep; sandbox copies src/core. Gate PASS (650 lines, 22 files). Branch CI 47629963218 and Tooling 47629963207 green on e528693. Builder also deleted the stale dist-e2e-stub/ output folder (untracked build output).
 
 Step 6a: AC#13 added to TASK-4.2 (second-suit distribution). Not tracked: spec §10 grep self-contradiction (infra, no failure).
+
+src/ui/BasicDrill.test.tsx unlocked for TASK-6.1 (feedback + Continue; re-pin, check count kept).
+
+e2e/pages-base-path.spec.ts unlocked for TASK-6.1 (feedback + Continue; re-pin, check count kept).
+
+e2e/layout-sweep.spec.ts unlocked for TASK-6.1 (feedback + Continue; re-pin, check count kept).
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

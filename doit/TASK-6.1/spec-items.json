@@ -1,0 +1,92 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1",
+    "verification": "acceptance `src/ui/BasicDrill.feedback.test.tsx::AA picked Premium shows Correct with the picked tier and the hand tier`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#2",
+    "verification": "acceptance `src/ui/BasicDrill.feedback.test.tsx::AA picked Strong is Wrong without Major and picked Playable is Wrong with Major`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#3",
+    "verification": "acceptance `src/ui/BasicDrill.feedback.test.tsx::JJ picked Strong is Acceptable and shows only the picked tier and the hand tier`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#4",
+    "verification": "acceptance `src/ui/BasicDrill.feedback.test.tsx::feedback stays and no new card is dealt after 10 seconds with no input`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#5",
+    "verification": "acceptance `src/ui/BasicDrill.feedback.test.tsx::Continue deals exactly one new Basic card with five unanswered tier answers`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "AC#6",
+    "verification": "acceptance `src/ui/BasicDrill.feedback.test.tsx::a tap anywhere on the feedback deals a new card and a tap outside it does not`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-07",
+    "verifies": "AC#7",
+    "verification": "acceptance `src/ui/BasicDrill.feedback.test.tsx::Enter or Space on the feedback deals exactly one new card`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-08",
+    "verifies": "AC#7, AC#4",
+    "verification": "acceptance `src/ui/BasicDrill.feedback.test.tsx::the key press that answered does not continue and Enter on Continue deals once`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-09",
+    "verifies": "AC#2, AC#1",
+    "verification": "acceptance `src/ui/BasicDrill.test.tsx::picking a tier grades it against the hand tier: AA picked Strong is Wrong and not Major`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-10",
+    "verifies": "AC#8, AC#5, AC#7, DoD#6",
+    "verification": "acceptance `e2e/pages-base-path.spec.ts::picking Basic drill under /limitflash/ deals a card, grades a pick and Back to Home returns`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-11",
+    "verifies": "AC#1, AC#2, AC#3, DoD#4",
+    "verification": "unit `src/ui/Feedback.test.tsx::Feedback shows the grade text and its lines in order and focuses Continue`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-12",
+    "verifies": "AC#4, AC#5, AC#6, AC#7",
+    "verification": "unit `src/ui/Feedback.test.tsx::Feedback continues once per click, tap, Enter or Space and ignores repeats, other keys and outside targets`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-13",
+    "verifies": "DoD#4, DoD#5, DoD#6, DoD#8",
+    "verification": "acceptance `e2e/layout-sweep.spec.ts::Basic drill graded passes the layout sweep`, acceptance `e2e/layout-sweep.spec.ts::Basic drill card passes the layout sweep`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-14",
+    "verifies": "DoD#1, DoD#2, DoD#3",
+    "verification": "command `npm run lint && npm run typecheck && npm test && npm run e2e && npm run test:tooling`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-15",
+    "verifies": "DoD#7",
+    "verification": "command `grep -q \"src/ui/Feedback.tsx\" README.md && grep -q \"Hand's tier\" README.md && grep -q \"Enter or Space\" README.md && grep -q \"Home \u2192 Basic drill \u2192 Continue \u2192 Home\" README.md`",
+    "status": "pending"
+  }
+]

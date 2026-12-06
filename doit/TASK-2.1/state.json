@@ -151,6 +151,12 @@
       "event": "unlock",
       "file": "e2e/layout-sweep.spec.ts",
       "reason": "TASK-4.1: register Basic drill / remove stub / sandbox copies src/core (spec D-2, D-5); re-pin, keep check count"
+    },
+    {
+      "t": "2026-12-06T02:12:30",
+      "event": "unlock",
+      "file": "e2e/layout-sweep.spec.ts",
+      "reason": "TASK-6.1: feedback + Continue replace the post-pick grade line (spec \u00a75); re-pin, keep check count"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-2.1",
@@ -163,6 +169,7 @@
   },
   "doc_id": "doc-10",
   "relock_pending": [
+    "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts"
   ]
 }

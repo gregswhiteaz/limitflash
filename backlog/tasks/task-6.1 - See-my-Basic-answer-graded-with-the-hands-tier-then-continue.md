@@ -1,10 +1,11 @@
 ---
 id: TASK-6.1
 title: See my Basic answer graded with the hand's tier, then continue
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T06:02:00Z'
+updated_date: '2026-12-06T09:12:00Z'
 labels:
   - dream-limit-flash
 milestone: m-0
@@ -65,3 +66,14 @@ Plan key: E06-S01 · Dream: limit-flash
 - [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Reusable Feedback component (grade line, Your pick / Hand's tier lines, Continue)
+2. BasicDrill: show Feedback after a pick; Continue, tap or Enter/Space deals exactly one new card from the same stream
+3. Component tests with fake timers (no auto-advance); key-repeat guard
+4. Re-pin BasicDrill test, the base-path journey and the sweep's graded state (unlocked under owners)
+
+Full spec: doit/TASK-6.1/spec.md
+<!-- SECTION:PLAN:END -->

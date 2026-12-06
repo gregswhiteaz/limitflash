@@ -181,6 +181,24 @@
       "event": "unlock",
       "file": "src/ui/BasicDrill.test.tsx",
       "reason": "Review r1 MAJOR: AC#6 check misses banned words in their own element; strengthen-only (TreeWalker text join)"
+    },
+    {
+      "t": "2026-12-06T02:12:30",
+      "event": "unlock",
+      "file": "src/ui/BasicDrill.test.tsx",
+      "reason": "TASK-6.1: feedback + Continue replace the post-pick grade line (spec \u00a75); re-pin, keep check count"
+    },
+    {
+      "t": "2026-12-06T02:12:30",
+      "event": "unlock",
+      "file": "e2e/pages-base-path.spec.ts",
+      "reason": "TASK-6.1: feedback + Continue replace the post-pick grade line (spec \u00a75); re-pin, keep check count"
+    },
+    {
+      "t": "2026-12-06T02:12:30",
+      "event": "unlock",
+      "file": "e2e/layout-sweep.spec.ts",
+      "reason": "TASK-6.1: feedback + Continue replace the post-pick grade line (spec \u00a75); re-pin, keep check count"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-4.1",
@@ -194,7 +212,11 @@
       "review r1"
     ]
   },
-  "relock_pending": [],
+  "relock_pending": [
+    "src/ui/BasicDrill.test.tsx",
+    "e2e/pages-base-path.spec.ts",
+    "e2e/layout-sweep.spec.ts"
+  ],
   "judge_results": {
     "1": "PASS"
   },

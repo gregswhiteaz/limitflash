@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T08:46:00Z'
+updated_date: '2026-12-06T09:12:00Z'
 labels:
   - dream-limit-flash
 milestone: m-0
@@ -85,6 +85,8 @@ Recorded deviation: Tooling run 47624180766 failed (sandbox copied app files one
 Step 6a: [infra] coverage probe follow-up created as TASK-1.13 (would plausibly cause red Tooling). NIT layout.ts:93 not tracked.
 
 e2e/layout-sweep.spec.ts unlocked for TASK-4.1 (spec D-2/D-5; re-pin, check count kept).
+
+e2e/layout-sweep.spec.ts unlocked for TASK-6.1 (feedback + Continue; re-pin, check count kept).
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
