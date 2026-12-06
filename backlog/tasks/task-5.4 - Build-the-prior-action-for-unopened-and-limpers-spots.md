@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T23:47:00Z'
+updated_date: '2026-12-06T23:51:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -73,3 +73,9 @@ Plan key: E05-S02 · Dream: limit-flash
 
 Full spec: doit/TASK-5.4/spec.md
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Build: limpers stories via shared limpRound helper (also used by BB re-raise, same draws); acceptance, rules and DOM tests; TASK-5.8 assertion re-pinned (Q-2); README; gate PASS
+<!-- SECTION:NOTES:END -->

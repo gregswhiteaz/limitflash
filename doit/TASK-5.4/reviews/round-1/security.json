@@ -1,0 +1,1 @@
+{"skipped": true, "reason": "pure src/core module change plus tests and README; no input parsing, storage, network or HTML rendering of non-constant strings", "findings": []}
