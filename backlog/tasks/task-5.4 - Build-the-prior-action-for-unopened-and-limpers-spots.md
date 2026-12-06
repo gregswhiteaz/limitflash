@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T23:51:00Z'
+updated_date: '2026-12-06T23:54:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -45,22 +45,22 @@ Plan key: E05-S02 · Dream: limit-flash
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given each drillable limpers spot (UTG+1 to BB) and a fixed seed, When 10,000 prior actions are generated, Then each has between 1 and 3 seats before the learner calling the big blind (never more than the seats available, so exactly 1 for UTG+1), no raise, and every other seat before the learner folds [REQ-017.2]
-- [ ] #2 Given the BB limpers spot and a fixed seed, When 10,000 prior actions are generated, Then the SB either completes or folds, both outcomes occur, an SB completion counts as one of the 1 to 3 limpers, and a card where the SB alone completes occurs [REQ-017.2]
-- [ ] #3 Given a fixed seed, When 10,000 prior actions are generated for the limpers situation across its drillable spots (UTG+1 to BB), Then the classifier returns limpers for every one [REQ-017.9, REQ-017.2]
-- [ ] #4 Given a fixed seed, When 50 limpers cards are generated and each is shown on the Advanced drill screen, Then every limper's seat shows a limp (or SB complete) marker and the text lists those limps in acting order and ends "You're on the <seat>." [REQ-017.2, REQ-016.4]
+- [x] #1 Given each drillable limpers spot (UTG+1 to BB) and a fixed seed, When 10,000 prior actions are generated, Then each has between 1 and 3 seats before the learner calling the big blind (never more than the seats available, so exactly 1 for UTG+1), no raise, and every other seat before the learner folds [REQ-017.2]
+- [x] #2 Given the BB limpers spot and a fixed seed, When 10,000 prior actions are generated, Then the SB either completes or folds, both outcomes occur, an SB completion counts as one of the 1 to 3 limpers, and a card where the SB alone completes occurs [REQ-017.2]
+- [x] #3 Given a fixed seed, When 10,000 prior actions are generated for the limpers situation across its drillable spots (UTG+1 to BB), Then the classifier returns limpers for every one [REQ-017.9, REQ-017.2]
+- [x] #4 Given a fixed seed, When 50 limpers cards are generated and each is shown on the Advanced drill screen, Then every limper's seat shows a limp (or SB complete) marker and the text lists those limps in acting order and ends "You're on the <seat>." [REQ-017.2, REQ-016.4]
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
-- [ ] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
-- [ ] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
-- [ ] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
-- [ ] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
-- [ ] #6 No new request to another origin is added [REQ-049.1]
-- [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
-- [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+- [x] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [x] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [x] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [x] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [x] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [x] #6 No new request to another origin is added [REQ-049.1]
+- [x] #7 README or docs updated when a command, setting or behaviour visible to the user changes
+- [x] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -78,4 +78,6 @@ Full spec: doit/TASK-5.4/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Build: limpers stories via shared limpRound helper (also used by BB re-raise, same draws); acceptance, rules and DOM tests; TASK-5.8 assertion re-pinned (Q-2); README; gate PASS
+
+TASK-5.5 notes updated: plan the re-pin of unbuilt-situation assertions once blind-defence is built.
 <!-- SECTION:NOTES:END -->
