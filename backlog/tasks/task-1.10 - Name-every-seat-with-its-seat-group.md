@@ -2,9 +2,10 @@
 id: TASK-1.10
 title: Name every seat with its seat group
 status: To Do
-assignee: []
+assignee:
+  - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T06:02:00Z'
+updated_date: '2026-12-06T09:56:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -56,3 +57,9 @@ Plan key: E01-S06 · Dream: limit-flash
 - [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+doit autopilot: paused before spec — main CI red (deploy re-run broken); fix story runs first.
+<!-- SECTION:NOTES:END -->
