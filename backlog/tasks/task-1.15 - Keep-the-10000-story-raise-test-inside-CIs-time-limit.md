@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T22:47:00Z'
-updated_date: '2026-12-06T23:14:00Z'
+updated_date: '2026-12-06T23:15:00Z'
 labels:
   - follow-up
   - dream-limit-flash
@@ -39,3 +39,9 @@ Main CI run 47711748297 (e4db672) failed once: src/core/deal/advanced-card.raise
 
 Full spec: doit/TASK-1.15/spec.md
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Build blocked: Prettier expands it(name, fn, IDENT). Spec revised (A-2) to a bare 30_000 literal per call; recorded deviation from first locked spec.
+<!-- SECTION:NOTES:END -->

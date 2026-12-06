@@ -32,7 +32,7 @@ which is 5.3× the slowest CI time seen. It changes no assertion and no draw cou
 | ID | Assumption | Reversible? | Rationale | Alternatives |
 |---|---|---|---|---|
 | A-1 | Timeout is 30,000 ms | yes | 5.3× the 5623 ms CI worst case, so above AC#1's 3× floor (16,869 ms). It matches the repo precedent `}, 30_000);` in `src/storage/migrations.acceptance.test.ts:186` | 20,000 ms (3.6×); 60,000 ms |
-| A-2 | One file-level constant `const DRAW_TEST_TIMEOUT_MS = 30_000;` with a one-line comment that cites the CI run, instead of three bare literals | yes | One place to change, and the reason sits next to the number | Bare `30_000` literal at each call, as in the migrations test |
+| A-2 | (Revised after build blocked.json: Prettier 3.10.1 expands `it(name, fn, IDENT)` but keeps `}, 30_000);` hugged.) A bare `30_000` literal at each of the three calls, plus one comment after `DRAWS` citing the CI run, as in `src/storage/migrations.acceptance.test.ts:186` | yes | Survives `npm run format`/`lint`; diff stays 3 lines | Named constant (needs prettier-ignore or a ~170-line reformat) |
 | A-3 | The classifier test (line 92) also gets the timeout, even though it takes ~100 ms locally | yes | It runs 2 × 10,000 draws, and AC#1 says "none can exceed". The cost is zero | Leave it on the 5000 ms default |
 
 ## 3. Current system
@@ -56,20 +56,19 @@ which is 5.3× the slowest CI time seen. It changes no assertion and no draw cou
 ## 5. Design
 
 ### Files to create / modify
-- `src/core/deal/advanced-card.raise.test.ts` — add `DRAW_TEST_TIMEOUT_MS` and pass it as the third argument of
+- `src/core/deal/advanced-card.raise.test.ts` — add one comment and pass `30_000` as the third argument of
   the three 10,000-draw `it` calls
 
 ### Components, interfaces and data
 - After `const DRAWS = 10_000;` (line 9), add:
   ```ts
-  // 10,000-draw loops took 5623 ms under coverage on CI (run 47711748297); allow >3× headroom.
-  const DRAW_TEST_TIMEOUT_MS = 30_000;
+  // The 10,000-draw tests below use a 30_000 ms timeout: they took 5623 ms under coverage on CI (run 47711748297).
   ```
 - Each of the three closing `});` at the end of the `it` blocks that start on lines 22, 61 and 92 becomes
-  `}, DRAW_TEST_TIMEOUT_MS);`.
+  `}, 30_000);`.
 
 ### Rules and algorithms
-- Headroom rule: `DRAW_TEST_TIMEOUT_MS >= 3 × 5623 = 16869`. 30,000 meets it.
+- Headroom rule: the timeout `30_000 >= 3 × 5623 = 16869`. 30,000 meets it.
 
 ### Error handling and configuration
 - N/A. A run that goes past 30 s still fails with vitest's normal timeout error.
@@ -79,9 +78,9 @@ which is 5.3× the slowest CI time seen. It changes no assertion and no draw cou
 ### SPEC-01: Every 10,000-draw test has a timeout with at least 3× headroom
 - Verifies: AC#1
 - Behaviour: Given `src/core/deal/advanced-card.raise.test.ts`, When it is read, Then `DRAWS` is `10_000`,
-  `DRAW_TEST_TIMEOUT_MS` is `30_000` (≥ 16,869), and each of the three `it` blocks whose body loops `DRAWS` times
-  ends with `}, DRAW_TEST_TIMEOUT_MS);`. `grep -c "}, DRAW_TEST_TIMEOUT_MS);"` on the file prints `3`.
-- Verification: command `grep -c "}, DRAW_TEST_TIMEOUT_MS);" src/core/deal/advanced-card.raise.test.ts && grep -n "DRAW_TEST_TIMEOUT_MS = 30_000\|DRAWS = 10_000" src/core/deal/advanced-card.raise.test.ts` (expect `3`, then both lines)
+  and each of the three `it` blocks whose body loops `DRAWS` times
+  ends with `}, 30_000);` (≥ 16,869). `grep -c "}, 30_000);"` on the file prints `3`.
+- Verification: command `grep -c "}, 30_000);" src/core/deal/advanced-card.raise.test.ts && grep -n "DRAWS = 10_000" src/core/deal/advanced-card.raise.test.ts` (expect `3`, then the DRAWS line)
 
 ### SPEC-02: The tests still pass under coverage in the full suite
 - Verifies: AC#1
@@ -92,10 +91,9 @@ which is 5.3× the slowest CI time seen. It changes no assertion and no draw cou
 ### SPEC-03: The diff only adds the timeout
 - Verifies: AC#2
 - Behaviour: Given `git diff main -- src/core/deal/advanced-card.raise.test.ts`, When it is inspected, Then the
-  only removed lines are the three `});` closers. The only added lines are the comment, the
-  `DRAW_TEST_TIMEOUT_MS` constant and the three `}, DRAW_TEST_TIMEOUT_MS);` closers. No `expect`, `DRAWS`, seed or
+  only removed lines are the three `});` closers. The only added lines are the comment and the three `}, 30_000);` closers. No `expect`, `DRAWS`, seed or
   test name line changes. The unlock is recorded in TASK-5.2's doit state history with a reason that cites TASK-1.15.
-- Verification: command `git diff main -- src/core/deal/advanced-card.raise.test.ts | grep -E '^[-+][^-+]'` (expect exactly 3 `-` lines `});` and 5 `+` lines as above)
+- Verification: command `git diff main -- src/core/deal/advanced-card.raise.test.ts | grep -E '^[-+][^-+]'` (expect exactly 3 `-` lines `});` and 4 `+` lines as above)
 
 ## 7. Edge cases
 - Slower CI runner than seen: covered by the 5.3× headroom (SPEC-01).
@@ -108,7 +106,7 @@ N/A. A test-only change: no input, no dependency and no secrets. The randomness 
 unchanged.
 
 ## 9. Non-functional
-- Each 10,000-draw test's time limit ≥ 3 × 5623 ms. Measured by SPEC-01 (constant value) and CI's unit job
+- Each 10,000-draw test's time limit ≥ 3 × 5623 ms. Measured by SPEC-01 (timeout literal) and CI's unit job
   (SPEC-02).
 - No added runtime: the timeout only changes the limit, not the work.
 

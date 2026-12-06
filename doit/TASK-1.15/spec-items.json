@@ -2,7 +2,7 @@
   {
     "id": "SPEC-01",
     "verifies": "AC#1",
-    "verification": "command `grep -c \"}, DRAW_TEST_TIMEOUT_MS);\" src/core/deal/advanced-card.raise.test.ts && grep -n \"DRAW_TEST_TIMEOUT_MS = 30_000\\|DRAWS = 10_000\" src/core/deal/advanced-card.raise.test.ts` (expect `3`, then both lines)",
+    "verification": "command `grep -c \"}, 30_000);\" src/core/deal/advanced-card.raise.test.ts && grep -n \"DRAWS = 10_000\" src/core/deal/advanced-card.raise.test.ts` (expect `3`, then the DRAWS line)",
     "status": "pending"
   },
   {
@@ -14,7 +14,7 @@
   {
     "id": "SPEC-03",
     "verifies": "AC#2",
-    "verification": "command `git diff main -- src/core/deal/advanced-card.raise.test.ts | grep -E '^[-+][^-+]'` (expect exactly 3 `-` lines `});` and 5 `+` lines as above)",
+    "verification": "command `git diff main -- src/core/deal/advanced-card.raise.test.ts | grep -E '^[-+][^-+]'` (expect exactly 3 `-` lines `});` and 4 `+` lines as above)",
     "status": "pending"
   }
 ]
