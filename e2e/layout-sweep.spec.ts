@@ -1,7 +1,10 @@
 import { expect, test, type Page } from '@playwright/test';
+import { SEVEN_STUB_ROUTES } from '../src/ui/stub-routes';
 import { expectNoAxeViolations } from './support/axe';
+import { homeFixtureHtml } from './support/home-fixture';
 import {
   expectDrillCardFits,
+  expectInView,
   expectNoHorizontalScroll,
   expectOnlyOrigin,
   expectTouchTargets,
@@ -12,11 +15,13 @@ import {
 // Each story adds one SWEEP_STATES entry per new screen or state it ships. `open` navigates and sets up the
 // state, then waits until it is visible. Set `drillCard: true` for states that must fit 375 x 667 without
 // vertical scrolling.
+// `check` runs extra state-specific checks after the shared ones.
 
 interface SweepState {
   readonly name: string;
   readonly open: (page: Page) => Promise<void>;
   readonly drillCard?: boolean;
+  readonly check?: (page: Page, name: string) => Promise<void>;
 }
 
 const SWEEP_STATES: readonly SweepState[] = [
@@ -47,6 +52,24 @@ const SWEEP_STATES: readonly SweepState[] = [
       await expect(page.getByRole('button', { name: 'Continue' })).toBeVisible();
     },
   },
+  {
+    // Test-only stub screens (TASK-2.9 D-1): the real Home and app.css with all seven REQ-010.1 entries.
+    name: 'Home with seven stub activities',
+    open: async (page) => {
+      await page.setContent(homeFixtureHtml(SEVEN_STUB_ROUTES));
+      await expect(page.getByRole('heading', { level: 1, name: 'LimitFlash' })).toBeVisible();
+      await expect(page.locator('nav[aria-label="Activities"]').getByRole('link')).toHaveText([
+        'Learn',
+        'Basic drill',
+        'Advanced drill',
+        'Focus drill',
+        'Chart',
+        'Progress',
+        'Settings',
+      ]);
+    },
+    check: (page, name) => expectInView(page, 'nav[aria-label="Activities"] a', name),
+  },
 ];
 
 for (const state of SWEEP_STATES) {
@@ -64,6 +87,7 @@ for (const state of SWEEP_STATES) {
     if (state.drillCard) {
       await expectDrillCardFits(page, state.name);
     }
+    await state.check?.(page, state.name);
   });
 }
 
@@ -145,4 +169,30 @@ test('origin check fails on a request to another origin and names it', async ({ 
   expect(() =>
     expectOnlyOrigin(['http://localhost:4173'], 'http://localhost:4173', 'probe'),
   ).not.toThrow();
+});
+
+test('in-view check fails on a cut-off link, names it and passes when it fits', async ({
+  page,
+}) => {
+  skipOutsideProbeProjects();
+  const projectViewport = page.viewportSize();
+
+  await page.setContent(
+    '<!doctype html><body style="margin:0;overflow-x:hidden"><a href="#x" style="display:block;position:relative;left:300px;width:200px">Cut</a></body>',
+  );
+  const error = await expectInView(page, 'a', 'probe').then(
+    () => null,
+    (e: unknown) => e as Error,
+  );
+  expect(error?.message).toContain('Cut off on probe at 320 px');
+  expect(error?.message).toContain('a "Cut"');
+
+  await page.setContent(
+    '<!doctype html><body style="margin:0"><a href="#x" style="display:block;max-width:100%">Fits</a></body>',
+  );
+  await expectInView(page, 'a', 'probe');
+
+  await page.setContent('<!doctype html><body></body>');
+  await expect(expectInView(page, 'a', 'probe')).rejects.toThrow('No visible a on probe at 320 px');
+  expect(page.viewportSize()).toEqual(projectViewport);
 });

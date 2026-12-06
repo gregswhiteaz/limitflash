@@ -121,3 +121,53 @@ export function expectOnlyOrigin(origins: readonly string[], origin: string, lab
     throw new Error(`Requests to another origin on ${label}: ${foreign.join(', ')}`);
   }
 }
+
+/**
+ * Fails when a visible element matching `selector` is outside the viewport horizontally or clips its own
+ * content, at any of `widths` (project height kept, viewport restored). Fails when nothing matches.
+ */
+export async function expectInView(
+  page: Page,
+  selector: string,
+  label: string,
+  widths: readonly number[] = SWEEP_WIDTHS,
+): Promise<void> {
+  const original = viewportOf(page);
+  const failures: string[] = [];
+  try {
+    for (const width of widths) {
+      await page.setViewportSize({ width, height: original.height });
+      const { matched, cut } = await page.evaluate((sel) => {
+        const viewport = document.documentElement.clientWidth;
+        const round = (n: number) => Math.round(n * 10) / 10;
+        const visible = [...document.querySelectorAll(sel)].filter((el) => {
+          const rect = el.getBoundingClientRect();
+          return rect.width > 0 && rect.height > 0 && getComputedStyle(el).visibility !== 'hidden';
+        });
+        return {
+          matched: visible.length,
+          cut: visible.flatMap((el) => {
+            const rect = el.getBoundingClientRect();
+            const clipped = el.clientWidth > 0 && el.scrollWidth > el.clientWidth + 1;
+            if (rect.left >= -0.01 && rect.right <= viewport + 0.01 && !clipped) {
+              return [];
+            }
+            const text = (el.textContent ?? '').trim().slice(0, 40);
+            return [
+              `${el.tagName.toLowerCase()} "${text}" (left ${round(rect.left)}, right ${round(rect.right)}, viewport ${viewport})`,
+            ];
+          }),
+        };
+      }, selector);
+      if (matched === 0) {
+        failures.push(`No visible ${selector} on ${label} at ${width} px`);
+      }
+      failures.push(...cut.map((line) => `Cut off on ${label} at ${width} px: ${line}`));
+    }
+  } finally {
+    await page.setViewportSize(original);
+  }
+  if (failures.length > 0) {
+    throw new Error(failures.join('\n'));
+  }
+}

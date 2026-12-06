@@ -30,3 +30,48 @@ export function routeForHash(routes: readonly RouteEntry[], hash: string): Route
   const path = hash.startsWith('#') ? hash.slice(1) : hash;
   return routes.find((entry) => entry.path === path);
 }
+
+/** The REQ-010.1 Home activities, in Home order. order = index + 1. */
+export const ACTIVITIES = [
+  { id: 'learn', label: 'Learn' },
+  { id: 'basic', label: 'Basic drill' },
+  { id: 'advanced', label: 'Advanced drill' },
+  { id: 'focus', label: 'Focus drill' },
+  { id: 'chart', label: 'Chart' },
+  { id: 'progress', label: 'Progress' },
+  { id: 'settings', label: 'Settings' },
+] as const;
+
+export type ActivityId = (typeof ACTIVITIES)[number]['id'];
+
+/** One message per problem, in table order; [] when the table is valid. Pure; input untouched. */
+export function routeTableErrors(
+  routes: readonly Pick<RouteEntry, 'id' | 'label' | 'path' | 'order'>[],
+): string[] {
+  const errors: string[] = [];
+  routes.forEach((e, i) => {
+    const index = ACTIVITIES.findIndex((a) => a.id === e.id);
+    const activity = ACTIVITIES[index];
+    if (!activity) {
+      errors.push(`Route "${e.id}" (${e.path}) is not a REQ-010.1 activity`);
+    } else {
+      if (e.label !== activity.label) {
+        errors.push(
+          `Route "${e.id}" has label "${e.label}"; REQ-010.1 names it "${activity.label}"`,
+        );
+      }
+      if (e.order !== index + 1) {
+        errors.push(`Route "${e.id}" has order ${e.order}; REQ-010.1 puts it at ${index + 1}`);
+      }
+    }
+    const earlier = routes.slice(0, i);
+    if (earlier.some((r) => r.id === e.id)) {
+      errors.push(`Route "${e.id}" is registered more than once`);
+    }
+    const samePath = earlier.find((r) => r.id !== e.id && r.path === e.path);
+    if (samePath) {
+      errors.push(`Route "${e.id}" uses path "${e.path}", already used by "${samePath.id}"`);
+    }
+  });
+  return errors;
+}

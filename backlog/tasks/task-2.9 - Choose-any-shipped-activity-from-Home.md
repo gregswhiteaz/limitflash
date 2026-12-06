@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T17:06:00Z'
+updated_date: '2026-12-06T17:10:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -74,3 +74,9 @@ Plan key: E02-S03 · Dream: limit-flash
 
 Full spec: doit/TASK-2.9/spec.md
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Recorded deviation DEV-1 (approved in autopilot): added JSON import attributes to src/core/chart/full-ring.ts so Playwright (Node ESM) can import the stub route table; 2 lines, no behaviour change. See doit/TASK-2.9/fix-brief.md.
+<!-- SECTION:NOTES:END -->

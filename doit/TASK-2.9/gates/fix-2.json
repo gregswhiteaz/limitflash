@@ -1,0 +1,65 @@
+{
+  "task": "TASK-2.9",
+  "phase": "fix",
+  "run": 2,
+  "result": "PASS",
+  "changed_lines": 370,
+  "changed_files": [
+    "README.md",
+    "e2e/layout-sweep.spec.ts",
+    "e2e/support/home-fixture.ts",
+    "e2e/support/layout.ts",
+    "src/core/chart/full-ring.ts",
+    "src/ui/Home.activities.test.tsx",
+    "src/ui/route-table.test.ts",
+    "src/ui/routes.ts",
+    "src/ui/stub-routes.tsx"
+  ],
+  "checks": [
+    {
+      "name": "test command",
+      "status": "pass",
+      "detail": "$ npm test\nexit 0\ne/answer/answer-rules.test.ts > chartAnswer drops an alternative that maps onto the answer 0ms\n \u2713 src/core/answer/answer-rules.test.ts > answers are ordered Fold, Check, Call, Raise with their names 0ms\n \u2713 src/storage/progress-store.acceptance.test.ts > settings, a lesson tick, a schedule, levels, the highest rank and an unfinished deck read back unchanged after reopening 2ms\n \u2713 src/storage/progress-store.acceptance.test.ts > 10 records survive 3 launches and 5 more are added without removing or changing any 2ms\n \u2713 src/core/record/answer-record-rules.test.ts > grades every Basic and Advanced answer exactly as gradeBasic and gradeAdvanced 816ms\n \u2713 src/core/record/answer-record-rules.test.ts > the record is a fixed, versioned, plain-data shape 1ms\n \u2713 src/core/record/answer-record-rules.test.ts > rejects inconsistent or invalid cards with a RangeError 0ms\n\n Test Files  36 passed (36)\n      Tests  152 passed (152)\n   Start at  10:10:30\n   Duration  1.00s (tests 52%, environment 19%, import 15%, transform 8%, worker 6%)\n\n\u001b[34m % \u001b[39m\u001b[2mCoverage report from \u001b[22m\u001b[33mv8\u001b[39m\n-------------------|---------|----------|---------|---------|-------------------\nFile               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s \n-------------------|---------|----------|---------|---------|-------------------\nAll files          |    99.2 |    96.38 |    97.9 |   99.77 |                   \n core/chart        |     100 |    92.15 |     100 |     100 |                   \n  chart.ts         |     100 |    91.48 |     100 |     100 | 118,124,150-151   \n core/record       |     100 |    98.11 |     100 |     100 |                   \n  answer-record.ts |     100 |    98.11 |     100 |     100 | 60                \n pwa               |     100 |     87.5 |     100 |     100 |                   \n  ...ice-worker.ts |     100 |     87.5 |     100 |     100 | 22                \n storage           |   96.11 |     86.2 |    92.3 |   98.83 |                   \n  ...ress-store.ts |   94.93 |       75 |   91.42 |   98.48 | 150               \n-------------------|---------|----------|---------|---------|-------------------\n\n=============================== Coverage summary ===============================\nStatements   : 99.2% ( 497/501 )\nBranches     : 96.38% ( 267/277 )\nFunctions    : 97.9% ( 140/143 )\nLines        : 99.77% ( 434/435 )\n================================================================================\n(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:\n  - import \"./tools/pwa/install-plugin\" without a file extension (vite.config.ts:3:31). Add the file extension\n  - import \"./tools/pwa/precache-plugin\" without a file extension (vite.config.ts:4:32). Add the file extension\n  - import \"./app-icons\" without a file extension (tools/pwa/install-plugin.ts:2:53). Add the file extension\nSet `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.\n"
+    },
+    {
+      "name": "lint command",
+      "status": "pass",
+      "detail": "$ npm run lint\nexit 0\n\n> limitflash@0.1.0 lint\n> eslint . --max-warnings 0 && prettier --check .\n\nChecking formatting...\nAll matched files use Prettier code style!\n"
+    },
+    {
+      "name": "typecheck command",
+      "status": "pass",
+      "detail": "$ npm run typecheck\nexit 0\n\n> limitflash@0.1.0 typecheck\n> tsc -p tsconfig.json\n\n"
+    },
+    {
+      "name": "spec unchanged",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "scope budget (lines)",
+      "status": "pass",
+      "detail": "370 changed lines vs budget 420 (fail above 840)"
+    },
+    {
+      "name": "scope budget (files)",
+      "status": "warn",
+      "detail": "9 files vs budget 8"
+    },
+    {
+      "name": "files outside spec",
+      "status": "warn",
+      "detail": "src/core/chart/full-ring.ts"
+    },
+    {
+      "name": "all changes listed in changes.md",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test integrity",
+      "status": "pass",
+      "detail": ""
+    }
+  ]
+}

@@ -6,8 +6,8 @@ import {
   type Seat,
   type Situation,
 } from './chart';
-import raw from './full-ring.json';
-import manifest from './full-ring.manifest.json';
+import raw from './full-ring.json' with { type: 'json' };
+import manifest from './full-ring.manifest.json' with { type: 'json' };
 import type { HandClass } from './hand-class';
 
 /** The bundled full-ring chart, parsed once at module load. */

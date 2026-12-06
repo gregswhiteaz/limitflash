@@ -50,6 +50,12 @@ Home lists one entry per `ROUTES` entry in `src/ui/routes.ts` (fields `id`, `lab
 "Back to Home" link above it; browser Back also returns to Home. Unknown hashes show Home. A new screen adds one
 `ROUTES` line.
 
+Each `ROUTES` entry must be one of the seven REQ-010.1 activities listed in `ACTIVITIES` (Learn, Basic drill,
+Advanced drill, Focus drill, Chart, Progress, Settings), with the same label and `order` equal to its position
+there; otherwise `routeTableErrors`, run by `src/ui/route-table.test.ts`, fails the build and names the entry.
+The layout sweep also checks Home with all seven activities through test-only stub screens
+(`src/ui/stub-routes.tsx`), which never ship.
+
 Home's "Basic drill" entry opens `#/basic`, which deals one card through `src/core/deal/basic-deal.ts`
 with the seeded random source: a hand class picked from all 169, shown as two hole cards (suited hands
 share a suit, offsuit hands and pairs use two different suits). Under the cards are the five answers
