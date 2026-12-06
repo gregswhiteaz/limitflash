@@ -1,11 +1,11 @@
 ---
 id: TASK-2.4
 title: Launch the app with no network after the first visit
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T16:19:00Z'
+updated_date: '2026-12-06T16:25:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -17,6 +17,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-23
 parent_task_id: TASK-2
 priority: high
 type: feature
@@ -45,9 +46,9 @@ Plan key: E02-S08 · Dream: limit-flash
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 Given a first visit has finished, When the service worker's cache is compared with the build output, Then every built asset (HTML, scripts, styles, chart data, manifest and icons) is cached [REQ-045.1]
-- [ ] #2 Given a first visit has finished and the network is then turned off, When the app is launched again in Chromium and WebKit, Then Home is interactive within 2 s [REQ-045.2]
+- [x] #2 Given a first visit has finished and the network is then turned off, When the app is launched again in Chromium and WebKit, Then Home is interactive within 2 s [REQ-045.2]
 - [x] #3 Given the network is off after a first visit, When the app is launched and every screen registered in the route table is opened, Then each screen and the bundled chart data load from the cache with no failed request [REQ-045.1]
-- [ ] #4 Given the app is served under /limitflash/, When the service worker registers, Then its scope is /limitflash/ and offline launch works at that path [REQ-045.1, REQ-051.2]
+- [x] #4 Given the app is served under /limitflash/, When the service worker registers, Then its scope is /limitflash/ and offline launch works at that path [REQ-045.1, REQ-051.2]
 <!-- AC:END -->
 
 ## Definition of Done
@@ -78,4 +79,12 @@ Full spec: doit/TASK-2.4/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 From TASK-1.3: tier ids are lowercase strings ('premium'..'trash', src/core/tier/tier.ts); store them as-is or map explicitly.
+
+doit: done. Story doc doc-23. Follow-ups: none new (update notice = TASK-2.10, full offline e2e = TASK-9.6).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added a build-time service worker at /limitflash/sw.js (scope /limitflash/) that precaches every built file (HTML, JS with chart data, CSS, manifest, icons) into a versioned cache and serves cache-first. Registered in production only. No new dependency. Verified: npm test 138, tooling 32, e2e 56 passed, offline relaunch in Chromium and WebKit, live on the Pages site (33 ms and 28 ms, no failed requests). Review r1 MAJOR (SPEC-01 presence assertions) fixed; r2 clean. Judge r2 PASS. Assumptions to review: Q-1 no skipWaiting (new build after all tabs close); Q-2 permanent worker URL /limitflash/sw.js (please review); A-1..A-6. Risks: shared-origin Cache Storage on gregswhiteaz.github.io (accepted); /limitflash without slash needs network. Follow-ups: update notice is TASK-2.10, full offline e2e is TASK-9.6.
+<!-- SECTION:FINAL_SUMMARY:END -->

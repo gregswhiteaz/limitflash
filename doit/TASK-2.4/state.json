@@ -1,11 +1,11 @@
 {
   "task": "TASK-2.4",
-  "stage": "build",
+  "stage": "done",
   "branch": "doit/TASK-2.4",
   "base_commit": "672cf524deaba7515147992ac81ffbe9719ba154",
   "started": "2026-12-06T05:01:01",
   "review_round": 2,
-  "judge_round": 1,
+  "judge_round": 2,
   "sendbacks": 0,
   "gate_runs": 4,
   "questions": 0,
@@ -22,7 +22,7 @@
     "SPEC-08": 0,
     "SPEC-09": 0,
     "SPEC-10": 0,
-    "SPEC-11": 2
+    "SPEC-11": 0
   },
   "locked_tests": {
     "e2e/offline-launch.slow.spec.ts": "b58a0684f7668d3c2a5ee749d5c1c5a67ac72c2623a1af68782c16ee191e1742",
@@ -286,6 +286,8 @@
     ]
   },
   "judge_results": {
-    "1": "FAIL"
-  }
+    "1": "FAIL",
+    "2": "PASS"
+  },
+  "doc_id": "doc-23"
 }

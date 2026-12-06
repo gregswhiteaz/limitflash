@@ -1,0 +1,80 @@
+{
+ "round": 2,
+ "head": "d029b83a9a7b09f3387233abd77255d6897fef1a",
+ "test_suite": {
+  "command": "npm test && npm run test:tooling && npm run e2e",
+  "result": "PASS",
+  "passed": 226,
+  "failed": 0,
+  "notes": "npm test exit 0, coverage 100% statements/lines/functions, 97.45% branches (thresholds met); test:tooling 9 files / 32 tests; e2e 56 passed / 18 skipped; lint exit 0; typecheck exit 0; e2e:slow 2 passed (123 ms, 73 ms). Product code identical to round-1 head 3e4226c."
+ },
+ "end_to_end": {
+  "command": "Live: SPEC-11 script against https://gregswhiteaz.github.io/limitflash/ in Chromium and WebKit (online visit, go offline, relaunch, open Basic drill via deep link, grade). Local Run command verified in round 1 on identical product code.",
+  "result": "PASS",
+  "expected": "After one online visit the deployed app relaunches offline, shows Home within 2 s, and Basic drill grades with no failed request; worker scope /limitflash/, script /limitflash/sw.js.",
+  "actual": "Chromium: Home offline in 32 ms, scope/script as expected, failed []; WebKit: 28 ms, same. Offline deep-link drill graded 'Wrong — Major' in both, 0 failed requests."
+ },
+ "integrity": {
+  "result": "PASS",
+  "notes": "doit.py test-integrity TASK-2.4 exit 0, no output. Diff 3e4226c..d029b83 touches only doit/TASK-2.4 bookkeeping and the backlog task file; round-1 review of git diff 672cf52 (no special-casing, no hard-coded expectations, locked tests unchanged) still applies."
+ },
+ "items": [
+  {
+   "spec": "SPEC-01",
+   "result": "PASS",
+   "evidence": "No product or test code changed since 3e4226c (git diff --name-only 3e4226c d029b83 lists only doit/TASK-2.4/* bookkeeping and the backlog task file). Round 2 re-run at d029b83: npm test exit 0 (coverage thresholds met), test:tooling 9/32, e2e 56 passed / 18 skipped, lint 0, typecheck 0. Round-1 evidence stands: e2e/offline.spec.ts journey passes in chromium-375x667 and webkit-375x667 (npm run e2e 56/18). Test lists dist/ independently, asserts index.html, manifest, three icons, >=1 assets/*.js and *.css, then cachedUrls equals that list exactly (can fail: a missing/extra file breaks toEqual). Holdout: served a copy of the real dist/ from an independent static server; after the first visit Cache Storage held exactly one cache named limitflash-precache-<sw.js PRECACHE_VERSION> whose URLs equal every dist file except sw.js, in both Chromium and WebKit."
+  },
+  {
+   "spec": "SPEC-02",
+   "result": "PASS",
+   "evidence": "No product or test code changed since 3e4226c (git diff --name-only 3e4226c d029b83 lists only doit/TASK-2.4/* bookkeeping and the backlog task file). Round 2 re-run at d029b83: npm test exit 0 (coverage thresholds met), test:tooling 9/32, e2e 56 passed / 18 skipped, lint 0, typecheck 0. Round-1 evidence stands: Journey asserts waitForServiceWorkerControl toEqual {scope: http://localhost:4173/limitflash/, scriptURL: .../limitflash/sw.js, state: 'activated'} in both browsers; passes. Holdout: on an independent server, registration scope http://localhost:4391/limitflash/ and controller script .../limitflash/sw.js in Chromium and WebKit; offline relaunch at /limitflash/ works."
+  },
+  {
+   "spec": "SPEC-03",
+   "result": "PASS",
+   "evidence": "No product or test code changed since 3e4226c (git diff --name-only 3e4226c d029b83 lists only doit/TASK-2.4/* bookkeeping and the backlog task file). Round 2 re-run at d029b83: npm test exit 0 (coverage thresholds met), test:tooling 9/32, e2e 56 passed / 18 skipped, lint 0, typecheck 0. npm run e2e:slow re-run: 2 passed, offline launch to interactive 123 ms and 73 ms (bound 2000). Live Pages offline Home: 32 ms chromium, 28 ms webkit. Round-1 evidence: CI part: journey relaunches offline, h1 LimitFlash visible, navigator.onLine false, Basic drill entry clicked. Opt-in: npm run e2e:slow -> 2 passed, 'offline launch to interactive: 77 ms' and '70 ms' (bound 2000 ms, each locator wait timeout 2000). Holdout/e2e: offline reload Home in 16 ms (Chromium) and 24 ms (WebKit) on npm run preview."
+  },
+  {
+   "spec": "SPEC-04",
+   "result": "PASS",
+   "evidence": "No product or test code changed since 3e4226c (git diff --name-only 3e4226c d029b83 lists only doit/TASK-2.4/* bookkeeping and the backlog task file). Round 2 re-run at d029b83: npm test exit 0 (coverage thresholds met), test:tooling 9/32, e2e 56 passed / 18 skipped, lint 0, typecheck 0. Round-1 evidence stands: Journey loops every Activities link offline (URL = APP_URL+href, Back to Home + h1 visible, returns Home), grades Premium with status matching the four grades, and asserts failed == [], notFromWorker == [], >=1 request, every URL under /limitflash/. Holdout: offline deep link /limitflash/#/basic opened the drill directly, graded answers, reloaded offline, with zero failed requests and zero responses not from the service worker, in both browsers."
+  },
+  {
+   "spec": "SPEC-05",
+   "result": "PASS",
+   "evidence": "No product or test code changed since 3e4226c (git diff --name-only 3e4226c d029b83 lists only doit/TASK-2.4/* bookkeeping and the backlog task file). Round 2 re-run at d029b83: npm test exit 0 (coverage thresholds met), test:tooling 9/32, e2e 56 passed / 18 skipped, lint 0, typecheck 0. Round-1 evidence stands: src/pwa/service-worker.test.ts install/activate/install-fails tests pass and assert caches.open('limitflash-precache-v1'), Request per file in order with cache 'reload', delete called exactly with ['limitflash-precache-old'], claim once, no skipWaiting call and none in source, addAll rejection rejects install. Holdout (rendered worker in a fake scope at the Pages origin): activate deletes only own-prefix older caches and keeps tlh-precache-*, xlimitflash-precache-*, limitflash-other; deletes nothing when only the current cache exists; caches.open failure rejects install. Holdout (real browsers): a deploy with one changed byte got a new version; while a page was open the new worker waited, the old cache stayed and the open page was not switched; after closing all pages the next launch activated the new worker, Cache Storage held only the new cache, and offline served the new build. A deploy whose listed file 404s failed to install and the old worker and cache kept serving offline. Chromium and WebKit."
+  },
+  {
+   "spec": "SPEC-06",
+   "result": "PASS",
+   "evidence": "No product or test code changed since 3e4226c (git diff --name-only 3e4226c d029b83 lists only doit/TASK-2.4/* bookkeeping and the backlog task file). Round 2 re-run at d029b83: npm test exit 0 (coverage thresholds met), test:tooling 9/32, e2e 56 passed / 18 skipped, lint 0, typecheck 0. Round-1 evidence stands: Unit tests for navigation->index.html (fetch not called), cached asset with {ignoreVary:true}, uncached fallback to fetch(request), POST and cross-origin get no respondWith: all pass. Holdout: hash deep-link navigation answered with cached index.html; navigation with index.html missing from cache falls back to network; HEAD, cross-origin navigation and same-host different-scheme requests are not intercepted; no-cors same-origin GET served from cache."
+  },
+  {
+   "spec": "SPEC-07",
+   "result": "PASS",
+   "evidence": "No product or test code changed since 3e4226c (git diff --name-only 3e4226c d029b83 lists only doit/TASK-2.4/* bookkeeping and the backlog task file). Round 2 re-run at d029b83: npm test exit 0 (coverage thresholds met), test:tooling 9/32, e2e 56 passed / 18 skipped, lint 0, typecheck 0. Round-1 evidence stands: register-service-worker.test.ts (6 tests) passes: register('/limitflash/sw.js', {scope:'/limitflash/'}) once after load and not before; rejection swallowed with no unhandled rejection; production:false or container undefined never calls onLoad/register; browser host runs listener at once when complete, waits for load otherwise, baseUrl = BASE_URL. Coverage: All files 100% lines. Holdout: npm run dev page in Chromium and WebKit has 0 service-worker registrations; production preview registers at /limitflash/sw.js."
+  },
+  {
+   "spec": "SPEC-08",
+   "result": "PASS",
+   "evidence": "No product or test code changed since 3e4226c (git diff --name-only 3e4226c d029b83 lists only doit/TASK-2.4/* bookkeeping and the backlog task file). Round 2 re-run at d029b83: npm test exit 0 (coverage thresholds met), test:tooling 9/32, e2e 56 passed / 18 skipped, lint 0, typecheck 0. Round-1 evidence stands: tests/tooling/precache-plugin.test.ts (6 tests) passes inside npm run test:tooling 9/32. Holdout against the plugin module: root sw.js excluded but a nested a/b/sw.js kept, names with spaces and mixed case sorted; version 16 hex, stable, changes on one byte and on a path-only change; a template with a duplicated files marker or missing version marker throws the named marker error; odd file names/version JSON-escaped; precacheProblems empty cases; name/apply/enforce; closeBundle(error) writes nothing; closeBundle() writes sw.js whose list equals listOutputFiles and is byte-identical on a second run with sw.js present."
+  },
+  {
+   "spec": "SPEC-09",
+   "result": "PASS",
+   "evidence": "No product or test code changed since 3e4226c (git diff --name-only 3e4226c d029b83 lists only doit/TASK-2.4/* bookkeeping and the backlog task file). Round 2 re-run at d029b83: npm test exit 0 (coverage thresholds met), test:tooling 9/32, e2e 56 passed / 18 skipped, lint 0, typecheck 0. Round-1 evidence stands: npm run lint exit 0 (zero warnings, prettier clean); npm run typecheck exit 0; npm test 31 files exit 0 with thresholds met; npm run test:tooling 9 files; npm run e2e 56 passed / 18 skipped (axe, layout sweep and 44px checks inside it pass); git diff --stat 672cf52 -- src/ui e2e/layout-sweep.spec.ts e2e/support/layout.ts e2e/support/axe.ts prints nothing."
+  },
+  {
+   "spec": "SPEC-10",
+   "result": "PASS",
+   "evidence": "No product or test code changed since 3e4226c (git diff --name-only 3e4226c d029b83 lists only doit/TASK-2.4/* bookkeeping and the backlog task file). Round 2 re-run at d029b83: npm test exit 0 (coverage thresholds met), test:tooling 9/32, e2e 56 passed / 18 skipped, lint 0, typecheck 0. Round-1 evidence stands: Verification command: grep precache-plugin -> README.md:132, grep 'trailing slash' -> :134, tests/readme.test.ts 3/3 pass. Read the paragraph at the end of ## Deployment: names sw.js and tools/pwa/precache-plugin.ts, caches every built file on first visit, scoped to /limitflash/ with trailing slash, new deploy picked up on the launch after the one that downloads it, npm run dev registers no worker / try on npm run preview, npm run e2e:slow for the 2 s check."
+  },
+  {
+   "spec": "SPEC-11",
+   "result": "PASS",
+   "evidence": "Main CI run 47672286922 at 5ffdde9: conclusion success, all jobs success including 'Deploy to GitHub Pages' and 'Smoke test the deployed site' (gh run view). Judge re-ran the exact spec script (extracted from spec.md) from the repo root with LIVE_URL=https://gregswhiteaz.github.io/limitflash/ -> exit 0, chromium {scope https://gregswhiteaz.github.io/limitflash/, script .../limitflash/sw.js, offlineHomeMs 32, failed []}, webkit {same scope/script, offlineHomeMs 28, failed []}; matches orchestrator evidence in changes.md (33/28 ms). Holdout live check: live sw.js has limitflash-precache- prefix and no skipWaiting; after first visit exactly one cache limitflash-precache-f8cfcded1eec8fe5 with 7 entries incl. index.html, manifest, assets js and css, sw.js not precached; offline deep link #/basic in both browsers grades Premium ('Wrong — Major'), zero failed requests -> PASS."
+  }
+ ],
+ "findings": [],
+ "summary": "All SPEC-01..SPEC-11 PASS at d029b83. SPEC-01..10 re-verified: no product/test change since 3e4226c, full suite, lint, typecheck and e2e:slow green. SPEC-11 PASS: main CI 47672286922 deployed and smoke-tested; Judge's own run of the spec script against the live site exited 0 with correct scope/script, 32/28 ms offline Home, no failed requests; live holdout confirmed one versioned precache of the build and offline grading. No findings."
+}
