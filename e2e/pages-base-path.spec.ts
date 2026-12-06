@@ -67,7 +67,23 @@ test('picking Basic drill under /limitflash/ deals a card, grades a pick and Bac
 
   await page.getByRole('button', { name: 'Premium' }).click();
   await expect(page.getByRole('status')).toHaveText(/^(Correct|Acceptable|Wrong|Wrong — Major)$/);
-  await expect(page.getByRole('button')).toHaveCount(0);
+  const feedback = page.getByRole('region', { name: 'Feedback' });
+  await expect(feedback).toContainText(/Hand's tier\s*(Premium|Strong|Playable|Speculative|Trash)/);
+  await expect(page.getByRole('button')).toHaveText(['Continue']);
+
+  const answers = ['Premium', 'Strong', 'Playable', 'Speculative', 'Trash'];
+  await page.getByRole('button', { name: 'Continue' }).click();
+  await expect(page.getByRole('status')).toHaveCount(0);
+  await expect(cards).toHaveCount(2);
+  await expect(page.getByRole('button')).toHaveText(answers);
+
+  await page.getByRole('button', { name: 'Premium' }).focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('status')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Continue' })).toBeVisible();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('status')).toHaveCount(0);
+  await expect(page.getByRole('button')).toHaveText(answers);
 
   await page.getByRole('link', { name: 'Back to Home' }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'LimitFlash' })).toBeVisible();

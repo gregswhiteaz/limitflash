@@ -131,7 +131,7 @@ it('picking a tier grades it against the hand tier: AA picked Strong is Wrong an
   await click(buttonByText(el, 'Strong'));
   expect(el.querySelector('[role="status"]')?.textContent).toBe('Wrong');
   expect(el.textContent).not.toContain('Major');
-  expect(buttons(el)).toHaveLength(0);
+  expect(buttons(el).map((b) => b.textContent)).toEqual(['Continue']);
 
   el = drill(['AA']);
   await click(buttonByText(el, 'Premium'));

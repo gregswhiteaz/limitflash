@@ -56,6 +56,10 @@ share a suit, offsuit hands and pairs use two different suits). Under the cards 
 Premium, Strong, Playable, Speculative and Trash, and a pick is graded as Correct, Acceptable, Wrong or
 Wrong — Major.
 
+A pick replaces the answers with feedback from `src/ui/Feedback.tsx`: the grade, "Your pick" and
+"Hand's tier", and a Continue button. The next card is dealt from the same seeded stream only when the
+learner continues: Continue, a tap anywhere on the feedback, or Enter or Space. It never advances on a timer.
+
 Each screen or state also adds one `SWEEP_STATES` entry in `e2e/layout-sweep.spec.ts`. For every entry
 the sweep runs axe, checks there is no horizontal scroll at 320, 375, 390, 768, 1024, 1280 and 1440 px,
 checks every visible control is at least 44 × 44 CSS px, checks every request goes to the app's own
@@ -108,4 +112,4 @@ check leaves the published site unchanged.
 Vite's `base` is `/limitflash/`, so `npm run dev` serves at `http://localhost:5173/limitflash/` and
 `npm run preview` at `http://localhost:4173/limitflash/`; opening `/` redirects there.
 `e2e/pages-base-path.spec.ts` checks that every asset loads under `/limitflash/` and walks the
-Home → Basic drill → Home journey there.
+Home → Basic drill → Continue → Home journey there.

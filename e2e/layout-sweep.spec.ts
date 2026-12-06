@@ -44,6 +44,7 @@ const SWEEP_STATES: readonly SweepState[] = [
       await page.getByRole('link', { name: 'Basic drill' }).click();
       await page.getByRole('button', { name: 'Premium' }).click();
       await expect(page.getByRole('status')).toBeVisible();
+      await expect(page.getByRole('button', { name: 'Continue' })).toBeVisible();
     },
   },
 ];

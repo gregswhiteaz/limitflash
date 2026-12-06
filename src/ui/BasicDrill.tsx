@@ -2,9 +2,10 @@ import { useState, type JSX } from 'react';
 import { cardRank, cardSuit, formatCard, type Card } from '../core/cards/cards';
 import { HAND_CLASSES, type HandClass } from '../core/chart/hand-class';
 import { dealRandomBasicCard } from '../core/deal/basic-deal';
-import { gradeBasic, type Grade } from '../core/grade/grade';
+import { gradeBasic } from '../core/grade/grade';
 import { clockSeed, createRandom } from '../core/random/random';
-import { TIER_NAMES, TIERS, type Tier } from '../core/tier/tier';
+import { TIER_NAMES, TIERS, tierOf, type Tier } from '../core/tier/tier';
+import { Feedback } from './Feedback';
 
 export interface BasicDrillProps {
   /** Test hook; the route uses clockSeed(), read once per mount. */
@@ -33,12 +34,6 @@ const RANK_NAMES = [
 const SUIT_NAMES = ['clubs', 'diamonds', 'hearts', 'spades'];
 const SUIT_SYMBOLS = ['♣', '♦', '♥', '♠'];
 
-function gradeText({ grade, major }: Grade): string {
-  if (grade === 'correct') return 'Correct';
-  if (grade === 'acceptable') return 'Acceptable';
-  return major ? 'Wrong — Major' : 'Wrong';
-}
-
 function HoleCard({ card }: { readonly card: Card }): JSX.Element {
   const rank = cardRank(card);
   const suit = cardSuit(card);
@@ -54,10 +49,20 @@ function HoleCard({ card }: { readonly card: Card }): JSX.Element {
 }
 
 export function BasicDrill({ seed, hands }: BasicDrillProps): JSX.Element {
-  const [deal] = useState(() =>
-    dealRandomBasicCard(createRandom(seed ?? clockSeed()), hands ?? HAND_CLASSES),
-  );
+  // One stream per screen open; each Continue deals the next card from it.
+  const [drill, setDrill] = useState(() => {
+    const random = createRandom(seed ?? clockSeed());
+    return { random, card: dealRandomBasicCard(random, hands ?? HAND_CLASSES) };
+  });
   const [pick, setPick] = useState<Tier | undefined>();
+  const deal = drill.card;
+
+  // Deals in the event handler, never in a state updater (StrictMode calls updaters twice).
+  const onContinue = (): void => {
+    const card = dealRandomBasicCard(drill.random, hands ?? HAND_CLASSES);
+    setDrill({ random: drill.random, card });
+    setPick(undefined);
+  };
 
   return (
     <>
@@ -79,7 +84,14 @@ export function BasicDrill({ seed, hands }: BasicDrillProps): JSX.Element {
           ))}
         </div>
       ) : (
-        <p role="status">{gradeText(gradeBasic(deal.hand, pick))}</p>
+        <Feedback
+          grade={gradeBasic(deal.hand, pick)}
+          lines={[
+            { label: 'Your pick', value: TIER_NAMES[pick] },
+            { label: "Hand's tier", value: TIER_NAMES[tierOf(deal.hand)] },
+          ]}
+          onContinue={onContinue}
+        />
       )}
     </>
   );
