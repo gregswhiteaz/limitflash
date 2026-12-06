@@ -49,6 +49,14 @@ Pure logic (chart reading, tiers, grading, scheduling and the like) lives in `sr
 stops these files from importing React, UI or storage code and from using DOM APIs such as
 `document`, `window`, `navigator` or `localStorage`, so they run and test in plain Node.
 
+## Randomness
+
+Every random choice goes through the seeded random source in `src/core/random/random.ts`:
+`createRandom(seed)` gives a reproducible stream (`nextUint32`, `int(n)`, `pick(items)`), and the app
+seeds it with `clockSeed()`. Tests pass a fixed seed. Lint fails on `Math.random` or any
+`getRandomValues` call in every other file. The same seed always gives the same values, and a test
+pins the first values for a few seeds, so changing the generator is a deliberate change.
+
 ## Bundled chart
 
 `src/core/chart/full-ring.json` is a byte-for-byte copy of TLH Trainer's full-ring preflop chart.

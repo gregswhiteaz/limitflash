@@ -23,6 +23,12 @@ export const BROWSER_ONLY_GLOBALS = [
   ]),
 ].sort();
 
+/** The one file allowed to use Math.random and getRandomValues (REQ-048.3). */
+export const SEEDED_RANDOM_FILE = 'src/core/random/random.ts';
+
+const SEEDED_RANDOM_MESSAGE =
+  'Use the seeded random source in src/core/random/random.ts (REQ-048.3).';
+
 const FORBIDDEN_IMPORT_PATTERNS = [
   {
     group: ['react', 'react/*', 'react-dom', 'react-dom/*'],
@@ -72,6 +78,21 @@ export default defineConfig(
         })),
       ],
     },
+  },
+  {
+    name: 'seeded-random-only',
+    rules: {
+      'no-restricted-properties': [
+        'error',
+        { object: 'Math', property: 'random', message: SEEDED_RANDOM_MESSAGE },
+        { property: 'getRandomValues', message: SEEDED_RANDOM_MESSAGE },
+      ],
+    },
+  },
+  {
+    name: 'seeded-random-source',
+    files: [SEEDED_RANDOM_FILE],
+    rules: { 'no-restricted-properties': 'off' },
   },
   prettier,
 );
