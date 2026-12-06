@@ -1,11 +1,11 @@
 ---
 id: TASK-5.4
 title: Drill limpers spots with a realistic limp story before my seat
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T23:54:00Z'
+updated_date: '2026-12-06T23:55:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -18,6 +18,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-38
 parent_task_id: TASK-5
 priority: high
 type: feature
@@ -81,3 +82,9 @@ Build: limpers stories via shared limpRound helper (also used by BB re-raise, sa
 
 TASK-5.5 notes updated: plan the re-pin of unbuilt-situation assertions once blind-defence is built.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added the limpers branch to priorActionFor: a private limpRound gives 1-3 limpers (an SB limp before the BB is complete) and folds for the other seats, with no raise. bbReRaiseStory now shares that helper with identical draws. The routed drill still deals unopened cards (TASK-5.7). Verified: 275 unit tests pass, e2e, lint and typecheck pass, judge round 1 PASS, code review clean. Assumptions to review: Q-1 (a) uniform limper draws; Q-2 re-pin of one locked TASK-5.8 assertion (CO limpers changed to BB blind-defence). Risk: none known. TASK-5.5 notes cover re-pinning the unbuilt-situation assertions.
+<!-- SECTION:FINAL_SUMMARY:END -->
