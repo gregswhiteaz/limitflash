@@ -1,11 +1,11 @@
 ---
 id: TASK-3.1
 title: Read lesson 1 Hand tiers from the Learn screen
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T20:17:00Z'
+updated_date: '2026-12-06T20:22:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -59,7 +59,7 @@ Plan key: E03-S01 · Dream: limit-flash
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 The user has reviewed and signed off lesson 1's text (sign-off recorded in the story notes or PR)
+- [x] #1 The user has reviewed and signed off lesson 1's text (sign-off recorded in the story notes or PR)
 - [x] #2 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
 - [x] #3 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
 - [x] #4 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
@@ -130,6 +130,8 @@ To sum up: the five tiers run from the top of the chart to the bottom, and hands
 Sign-off notes: the fixed REQ-004.8 strings "Trash: folds everywhere" (105 trash cells call at BB behind limpers) and "Playable: opens from the middle seats" (A9s, KTs, KQo first open at UTG+1, an Early seat; all 21 Playable hands do open from a middle seat) may not match the chart. Changes belong in REQ-004.8 and the tier definitions, not lesson data.
 
 Follow-ups (Step 6a): created TASK-3.13 (spike: tier definitions vs chart). Task stays In Progress until the user signs off DoD#1 (lesson text above); merged to main in autopilot per Q-5.
+
+DoD#1: user signed off lesson 1's text on 2026-12-06 (in chat). Tier definition wording vs chart remains open in spike TASK-3.13.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

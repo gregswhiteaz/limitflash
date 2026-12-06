@@ -1,6 +1,6 @@
 {
   "task": "TASK-3.1",
-  "stage": "done-pending-signoff",
+  "stage": "done",
   "branch": "doit/TASK-3.1",
   "base_commit": "286d4e7ebd33793bfbaee6acbad2d867d7a319cc",
   "started": "2026-12-06T12:48:45",

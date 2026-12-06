@@ -1,10 +1,11 @@
 ---
 id: TASK-4.2
 title: Practise every one of the 169 hand classes in the Basic drill
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T09:02:00Z'
+updated_date: '2026-12-06T20:25:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -60,6 +61,17 @@ Plan key: E04-S02 · Dream: limit-flash
 - [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Export BASIC_CARD_SET (= HAND_CLASSES) as the default card set for dealRandomBasicCard and BasicDrill
+2. Unit tests: every class in the set; 10,000 seeded deals cover all 169 classes with valid suits (plain Vitest loop)
+3. One e2e journey: fixed clock seed, deal and answer cards, each card's class in HAND_CLASSES
+4. README paragraph
+
+Full spec: doit/TASK-4.2/spec.md
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
