@@ -3,12 +3,13 @@ File: /Users/gregwhite/Documents/claudeworkspaces/limitflash/backlog/tasks/task-
 Task TASK-2.7 - Keep drilling when my stored progress cannot be loaded or saved
 ==================================================
 
-Status: ○ To Do
+Status: ◒ In Progress
 Priority: High
 Type: feature
 Ordinal: 20000
+Assignee: @claude
 Created: 2026-12-06 05:19 (UTC)
-Updated: 2026-12-06 11:26 (UTC)
+Updated: 2026-12-06 19:29 (UTC)
 Labels: dream-limit-flash
 Milestone: m-1
 Parent: TASK-2 - Launch and choose
@@ -75,7 +76,19 @@ Definition of Done:
 - [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 
+Implementation Plan:
+--------------------------------------------------
+1. Pure validators: isAnswerRecord (src/core/record), parseSettings + DEFAULT_SETTINGS (deck 20, timer off)
+2. ProgressStore gains ready() and clearProgress(keepSettings); in-memory store with the same interface
+3. loadProgress: unavailable -> in-memory + 'won't be saved' banner; unreadable progress -> message with Retry/Reset; settings-only unreadable -> silent defaults
+4. StorageGate around <App/> in main.tsx: message, same-screen Reset confirmation, banner
+5. Unit/component tests (fake-indexeddb), one e2e journey, four layout-sweep states, README
+
+Full spec: doit/TASK-2.7/spec.md
+
 Implementation Notes:
 --------------------------------------------------
 AC#9 added from the TASK-1.9 follow-up (security NIT: the builder checks records only on write; IndexedDB data can be edited or corrupted). Consider exporting one isAnswerRecord check next to buildAnswerRecord in src/core/record.
+
+Build: storage-failure handling (unreadable-data screen, Reset with confirmation, unsaved banner, in-memory fallback store, silent settings defaults); gate PASS
 

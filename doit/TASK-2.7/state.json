@@ -1,17 +1,37 @@
 {
   "task": "TASK-2.7",
-  "stage": "build",
+  "stage": "done",
   "branch": "doit/TASK-2.7",
   "base_commit": "615df6adba61cce4154abe499c24c5488f64364e",
   "started": "2026-12-06T10:54:55",
-  "review_round": 0,
-  "judge_round": 0,
+  "review_round": 1,
+  "judge_round": 1,
   "sendbacks": 0,
   "gate_runs": 3,
   "questions": 0,
   "assumptions": 0,
   "escalations": 0,
-  "item_failures": {},
+  "item_failures": {
+    "SPEC-01": 0,
+    "SPEC-02": 0,
+    "SPEC-03": 0,
+    "SPEC-04": 0,
+    "SPEC-05": 0,
+    "SPEC-06": 0,
+    "SPEC-07": 0,
+    "SPEC-08": 0,
+    "SPEC-09": 0,
+    "SPEC-10": 0,
+    "SPEC-11": 0,
+    "SPEC-12": 0,
+    "SPEC-13": 0,
+    "SPEC-14": 0,
+    "SPEC-15": 0,
+    "SPEC-16": 0,
+    "SPEC-17": 0,
+    "SPEC-18": 0,
+    "SPEC-19": 0
+  },
   "locked_tests": {
     "e2e/layout-sweep.spec.ts": "1e3bbffda52cf1f28241694ed4cea76b7768f367a6982d6c214ca27db1c5a8c3",
     "e2e/storage-failure.spec.ts": "0a0f395a5d599319725b746138228230fe7880d50633421150a33435853c6fdb",
@@ -327,5 +347,12 @@
   },
   "history": [],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-2.7",
-  "spec_sha256": "01a9f10487dc33ce491422c1e7f5f1ebca076663c49e05715b2be54e7e499c91"
+  "spec_sha256": "01a9f10487dc33ce491422c1e7f5f1ebca076663c49e05715b2be54e7e499c91",
+  "review_findings": {
+    "1": 0
+  },
+  "judge_results": {
+    "1": "PASS"
+  },
+  "doc_id": "doc-27"
 }

@@ -1,11 +1,11 @@
 ---
 id: TASK-2.7
 title: Keep drilling when my stored progress cannot be loaded or saved
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T18:03:00Z'
+updated_date: '2026-12-06T19:38:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -16,6 +16,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-27
 parent_task_id: TASK-2
 priority: high
 type: feature
@@ -42,27 +43,27 @@ Plan key: E02-S06 · Dream: limit-flash
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given stored data that cannot be read, When the app launches, Then it shows "Your progress couldn't be loaded" with the choices Retry and Reset, and no uncaught error is raised [REQ-043.4]
-- [ ] #2 Given that message and stored data that can now be read, When the learner picks Retry, Then the data is loaded and Home is shown [REQ-043.4]
-- [ ] #3 Given that message and stored data that still cannot be read, When the learner picks Retry, Then the same message is shown again [REQ-043.4]
-- [ ] #4 Given that message, When the learner picks Reset, Then the app asks for confirmation naming what will be deleted (answers, schedules, levels, ranks, lesson ticks and any unfinished deck), and Cancel returns to the message with nothing deleted [REQ-043.7]
-- [ ] #5 Given unreadable progress but readable settings, When the learner confirms Reset, Then the progress data is cleared, the settings keep their values and Home is shown with empty progress [REQ-043.7]
-- [ ] #6 Given unreadable progress and unreadable settings, When the learner confirms Reset, Then all stored data is cleared, settings return to their defaults (deck size 20, timer Off) and Home is shown with empty progress [REQ-043.7]
-- [ ] #7 Given IndexedDB is unavailable (missing, or opening it fails), When the app launches, Then it shows "Progress won't be saved on this device" [REQ-043.5]
-- [ ] #8 Given IndexedDB is unavailable, When a drill saves an answer record and reads the session's answers through the storage interface, Then the save succeeds without error and the record is readable until the app closes, so drills keep working [REQ-043.5]
-- [ ] #9 Given a stored answer record that fails validation when read back (wrong key set, unknown schemaVersion, mode, grade or answer, or timedOut not a boolean), When progress is loaded, Then it is treated as unreadable stored data (the same message and choices as AC#1) and is never used in accuracy, mastery or rank
+- [x] #1 Given stored data that cannot be read, When the app launches, Then it shows "Your progress couldn't be loaded" with the choices Retry and Reset, and no uncaught error is raised [REQ-043.4]
+- [x] #2 Given that message and stored data that can now be read, When the learner picks Retry, Then the data is loaded and Home is shown [REQ-043.4]
+- [x] #3 Given that message and stored data that still cannot be read, When the learner picks Retry, Then the same message is shown again [REQ-043.4]
+- [x] #4 Given that message, When the learner picks Reset, Then the app asks for confirmation naming what will be deleted (answers, schedules, levels, ranks, lesson ticks and any unfinished deck), and Cancel returns to the message with nothing deleted [REQ-043.7]
+- [x] #5 Given unreadable progress but readable settings, When the learner confirms Reset, Then the progress data is cleared, the settings keep their values and Home is shown with empty progress [REQ-043.7]
+- [x] #6 Given unreadable progress and unreadable settings, When the learner confirms Reset, Then all stored data is cleared, settings return to their defaults (deck size 20, timer Off) and Home is shown with empty progress [REQ-043.7]
+- [x] #7 Given IndexedDB is unavailable (missing, or opening it fails), When the app launches, Then it shows "Progress won't be saved on this device" [REQ-043.5]
+- [x] #8 Given IndexedDB is unavailable, When a drill saves an answer record and reads the session's answers through the storage interface, Then the save succeeds without error and the record is readable until the app closes, so drills keep working [REQ-043.5]
+- [x] #9 Given a stored answer record that fails validation when read back (wrong key set, unknown schemaVersion, mode, grade or answer, or timedOut not a boolean), When progress is loaded, Then it is treated as unreadable stored data (the same message and choices as AC#1) and is never used in accuracy, mastery or rank
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
-- [ ] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
-- [ ] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
-- [ ] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
-- [ ] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
-- [ ] #6 No new request to another origin is added [REQ-049.1]
-- [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
-- [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+- [x] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [x] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [x] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [x] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [x] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [x] #6 No new request to another origin is added [REQ-049.1]
+- [x] #7 README or docs updated when a command, setting or behaviour visible to the user changes
+- [x] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -81,4 +82,12 @@ Full spec: doit/TASK-2.7/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 AC#9 added from the TASK-1.9 follow-up (security NIT: the builder checks records only on write; IndexedDB data can be edited or corrupted). Consider exporting one isAnswerRecord check next to buildAnswerRecord in src/core/record.
+
+Build: storage-failure handling (unreadable-data screen, Reset with confirmation, unsaved banner, in-memory fallback store, silent settings defaults); gate PASS
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added graceful storage failure handling. A launch gate shows 'Your progress couldn't be loaded' with Retry/Reset (confirmed Reset keeps readable settings), or 'Progress won't be saved on this device' with an in-memory store so drills continue; answer records are validated on read. Verified: 175 unit tests (99.5% coverage), 92 e2e passed, 19/19 SPEC items, review round 1 clean (no BLOCKER/MAJOR), judge PASS, branch CI green. Assumptions to review: auto-accepted Q-1 (Reset text), Q-2 (banner on every screen), Q-3 (persisted settings format {deckSize, timer}), the append-only edit to locked e2e/layout-sweep.spec.ts, and the orchestrator A-3 override (settings-only unreadable gives silent defaults, nothing deleted). Follow-ups: none; MINOR/NITs left as non-blocking.
+<!-- SECTION:FINAL_SUMMARY:END -->

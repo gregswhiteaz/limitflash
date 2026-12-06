@@ -1,12 +1,14 @@
 {
   "id": "TASK-2.7",
   "title": "Keep drilling when my stored progress cannot be loaded or saved",
-  "status": "To Do",
+  "status": "In Progress",
   "archived": false,
   "type": "feature",
   "priority": "high",
   "project": null,
-  "assignees": [],
+  "assignees": [
+    "@claude"
+  ],
   "reporter": null,
   "labels": [
     "dream-limit-flash"
@@ -21,7 +23,7 @@
   "modifiedFiles": [],
   "ordinal": 20000,
   "createdAt": "2026-12-06T05:19:00Z",
-  "updatedAt": "2026-12-06T11:26:00Z",
+  "updatedAt": "2026-12-06T19:29:00Z",
   "dueDate": null,
   "isReady": true,
   "path": "backlog/tasks/task-2.7 - Keep-drilling-when-my-stored-progress-cannot-be-loaded-or-saved.md",
@@ -35,7 +37,7 @@
       {
         "id": "TASK-2.7",
         "title": "Keep drilling when my stored progress cannot be loaded or saved",
-        "status": "To Do",
+        "status": "In Progress",
         "state": "resolved",
         "completed": false,
         "dependencyDepth": 0,
@@ -313,8 +315,8 @@
       "checked": false
     }
   ],
-  "implementationPlan": null,
-  "implementationNotes": "AC#9 added from the TASK-1.9 follow-up (security NIT: the builder checks records only on write; IndexedDB data can be edited or corrupted). Consider exporting one isAnswerRecord check next to buildAnswerRecord in src/core/record.",
+  "implementationPlan": "1. Pure validators: isAnswerRecord (src/core/record), parseSettings + DEFAULT_SETTINGS (deck 20, timer off)\n2. ProgressStore gains ready() and clearProgress(keepSettings); in-memory store with the same interface\n3. loadProgress: unavailable -> in-memory + 'won't be saved' banner; unreadable progress -> message with Retry/Reset; settings-only unreadable -> silent defaults\n4. StorageGate around <App/> in main.tsx: message, same-screen Reset confirmation, banner\n5. Unit/component tests (fake-indexeddb), one e2e journey, four layout-sweep states, README\n\nFull spec: doit/TASK-2.7/spec.md",
+  "implementationNotes": "AC#9 added from the TASK-1.9 follow-up (security NIT: the builder checks records only on write; IndexedDB data can be edited or corrupted). Consider exporting one isAnswerRecord check next to buildAnswerRecord in src/core/record.\n\nBuild: storage-failure handling (unreadable-data screen, Reset with confirmation, unsaved banner, in-memory fallback store, silent settings defaults); gate PASS",
   "comments": [],
   "finalSummary": null
 }

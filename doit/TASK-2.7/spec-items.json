@@ -3,114 +3,114 @@
     "id": "SPEC-01",
     "verifies": "AC#1, DoD#1",
     "verification": "acceptance `src/ui/StorageGate.test.tsx::unreadable progress shows the message with Retry and Reset and raises no error`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-02",
     "verifies": "AC#2",
     "verification": "acceptance `src/ui/StorageGate.test.tsx::Retry shows Home once the stored data can be read`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-03",
     "verifies": "AC#3",
     "verification": "acceptance `src/ui/StorageGate.test.tsx::Retry on still-unreadable data shows the same message again`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-04",
     "verifies": "AC#4",
     "verification": "acceptance `src/ui/StorageGate.test.tsx::Reset asks for confirmation naming what will be deleted and Cancel deletes nothing`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-05",
     "verifies": "AC#5",
     "verification": "acceptance `src/ui/StorageGate.test.tsx::confirmed Reset clears progress, keeps readable settings and shows Home`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-06",
     "verifies": "AC#6",
     "verification": "acceptance `src/storage/app-storage.acceptance.test.ts::confirmed Reset with unreadable settings clears all stored data and settings return to deck size 20 and timer Off`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-07",
     "verifies": "AC#7",
     "verification": "acceptance `src/ui/StorageGate.test.tsx::unavailable IndexedDB shows the won't-be-saved notice and Home`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-08",
     "verifies": "AC#8",
     "verification": "acceptance `src/storage/app-storage.acceptance.test.ts::with IndexedDB unavailable a drill saves and reads answers through the storage interface until the app closes`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-09",
     "verifies": "AC#9",
     "verification": "acceptance `src/storage/app-storage.acceptance.test.ts::a stored answer record that fails validation makes progress unreadable and no record is loaded`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-10",
     "verifies": "AC#9, DoD#3",
     "verification": "unit `src/core/record/is-answer-record.test.ts::isAnswerRecord accepts built records and rejects every rule break`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-11",
     "verifies": "AC#5, AC#6, DoD#3",
     "verification": "unit `src/core/settings/settings.test.ts::parseSettings defaults, accepts allowed values and rejects the rest`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-12",
     "verifies": "AC#5, AC#6, AC#8",
     "verification": "unit `src/storage/app-storage.test.ts::ready, clearProgress and the memory store behave like the IndexedDB store`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-13",
     "verifies": "AC#4",
     "verification": "unit `src/storage/app-storage.test.ts::confirmReset refuses without an unreadable load and the gate clears only once on confirm`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-14",
     "verifies": "AC#5, AC#7",
     "verification": "unit `src/storage/app-storage.test.ts::a failed Reset clear switches to the in-memory store and shows the notice`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-15",
     "verifies": "AC#1, AC#3, AC#4, AC#5, DoD#1, DoD#6",
     "verification": "acceptance `e2e/storage-failure.spec.ts::unreadable progress offers Retry and a confirmed Reset that keeps settings, with no page error`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-16",
     "verifies": "DoD#4, DoD#5, DoD#8, DoD#6",
     "verification": "acceptance `e2e/layout-sweep.spec.ts::Progress couldn't be loaded passes the layout sweep`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-17",
     "verifies": "DoD#1, DoD#2, DoD#3, DoD#6",
     "verification": "command `npm run lint && npm run typecheck && npm test && npm run e2e && npm run test:tooling`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-18",
     "verifies": "DoD#7",
     "verification": "manual `README.md` \"Storage\" section read by the Judge against this list",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-19",
     "verifies": "AC#1, AC#5, AC#6",
     "verification": "acceptance `src/ui/StorageGate.test.tsx::unreadable settings alone show Home with default settings and delete nothing`",
-    "status": "pending"
+    "status": "pass"
   }
 ]
