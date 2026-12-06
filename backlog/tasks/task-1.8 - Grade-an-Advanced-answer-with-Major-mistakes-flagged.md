@@ -1,11 +1,11 @@
 ---
 id: TASK-1.8
 title: Grade an Advanced answer with Major mistakes flagged
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T10:56:00Z'
+updated_date: '2026-12-06T11:05:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -17,6 +17,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-20
 parent_task_id: TASK-1
 priority: high
 type: task
@@ -44,26 +45,26 @@ Plan key: E01-S08 · Dream: limit-flash
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given AA in UTG unopened (cell raise), When the learner answers Raise, Then the grade is Correct [REQ-006.1]
-- [ ] #2 Given JJ in UTG+1 raise (cell `R*/C`), When the learner answers Call, Then the grade is Acceptable; and given AJo in UTG unopened (cell `R*/F`), When the learner answers Fold, Then the grade is Acceptable and not Major [REQ-006.2]
-- [ ] #3 Given KQo (Playable) in LJ unopened (cell raise), When the learner answers Call, Then the grade is Wrong and not Major [REQ-006.3]
-- [ ] #4 Given AA in UTG unopened (cell raise), When the learner answers Fold, Then the grade is Wrong and Major [REQ-006.4]
-- [ ] #5 Given 72o (Trash) in BTN unopened (cell fold), When the learner answers Raise or Call, Then the grade is Wrong and Major [REQ-006.5]
-- [ ] #6 Given the BB limpers spot, When the learner answers Check with 72o (cell call), Then the grade is Correct; When the learner answers Check with AA (cell raise), Then the grade is Wrong and not Major; When the learner answers Raise with 72o, Then the grade is Wrong and Major [REQ-006.6, REQ-005.3, REQ-006.5]
-- [ ] #7 Given all 47 drillable spots x 169 hand classes x every legal answer, When each is graded (property test), Then exactly one answer per cell is Correct, Acceptable occurs only for a borderline cell's alternative, Major occurs exactly on Wrong answers that are Fold against a raise cell or Call/Raise with a Trash hand, and no Check is Major [REQ-006.1, REQ-006.2, REQ-006.3, REQ-006.4, REQ-006.5, REQ-006.6]
-- [ ] #8 Given a synthetic test chart where 72o (Trash) has cell raise in BB limpers, When the learner answers Check, Then the grade is Wrong and not Major (the Trash rule does not apply to Check) [REQ-006.6]
+- [x] #1 Given AA in UTG unopened (cell raise), When the learner answers Raise, Then the grade is Correct [REQ-006.1]
+- [x] #2 Given JJ in UTG+1 raise (cell `R*/C`), When the learner answers Call, Then the grade is Acceptable; and given AJo in UTG unopened (cell `R*/F`), When the learner answers Fold, Then the grade is Acceptable and not Major [REQ-006.2]
+- [x] #3 Given KQo (Playable) in LJ unopened (cell raise), When the learner answers Call, Then the grade is Wrong and not Major [REQ-006.3]
+- [x] #4 Given AA in UTG unopened (cell raise), When the learner answers Fold, Then the grade is Wrong and Major [REQ-006.4]
+- [x] #5 Given 72o (Trash) in BTN unopened (cell fold), When the learner answers Raise or Call, Then the grade is Wrong and Major [REQ-006.5]
+- [x] #6 Given the BB limpers spot, When the learner answers Check with 72o (cell call), Then the grade is Correct; When the learner answers Check with AA (cell raise), Then the grade is Wrong and not Major; When the learner answers Raise with 72o, Then the grade is Wrong and Major [REQ-006.6, REQ-005.3, REQ-006.5]
+- [x] #7 Given all 47 drillable spots x 169 hand classes x every legal answer, When each is graded (property test), Then exactly one answer per cell is Correct, Acceptable occurs only for a borderline cell's alternative, Major occurs exactly on Wrong answers that are Fold against a raise cell or Call/Raise with a Trash hand, and no Check is Major [REQ-006.1, REQ-006.2, REQ-006.3, REQ-006.4, REQ-006.5, REQ-006.6]
+- [x] #8 Given a synthetic test chart where 72o (Trash) has cell raise in BB limpers, When the learner answers Check, Then the grade is Wrong and not Major (the Trash rule does not apply to Check) [REQ-006.6]
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
-- [ ] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
-- [ ] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
-- [ ] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
-- [ ] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
-- [ ] #6 No new request to another origin is added [REQ-049.1]
-- [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
-- [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+- [x] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [x] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [x] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [x] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [x] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [x] #6 No new request to another origin is added [REQ-049.1]
+- [x] #7 README or docs updated when a command, setting or behaviour visible to the user changes
+- [x] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -84,4 +85,12 @@ Full spec: doit/TASK-1.8/spec.md
 From TASK-1.4 (below tracking bar): when extending src/core/grade/grade.ts, reuse the Grade union; optionally pin 'unknown tier checked before hand lookup' in a test and rename local p -> pickIndex.
 
 Build: gradeAdvanced in src/core/grade/grade.ts (legal check, Correct/Acceptable via chartAnswer, Major rules). Property test 25 ms, kept in normal suite. Gate PASS. SPEC-12: branch CI 47641000580 green on af90341. SPEC-13: scope/network check exit 0.
+
+Step 6a: J-1-01 is below the bar (non-drillable spots are never dealt; behaviour verified by judge). No follow-ups created.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added gradeAdvanced(spot, hand, answer, chart?) to src/core/grade/grade.ts: Correct/Acceptable/Wrong with Major for Fold vs raise and Call/Raise with Trash; Check never Major; illegal answer throws RangeError. Also TASK-1.4 tidy-ups. Verified: judge PASS 13/13, independent oracle matched all 23,660 gradings, all mutants caught; review 2 rounds (r1 MAJOR on a non-independent property test, fixed). Assumptions A-1..A-8 to review (esp. A-3 RangeError on illegal answer). Follow-up: tighten non-drillable spot test (grade-advanced-rules.test.ts:56).
+<!-- SECTION:FINAL_SUMMARY:END -->

@@ -1,17 +1,31 @@
 {
   "task": "TASK-1.8",
-  "stage": "build",
+  "stage": "done",
   "branch": "doit/TASK-1.8",
   "base_commit": "505dddeb59334173f4743074a5c74a8f8299bd2c",
   "started": "2026-12-06T03:48:01",
-  "review_round": 1,
-  "judge_round": 0,
+  "review_round": 2,
+  "judge_round": 1,
   "sendbacks": 0,
   "gate_runs": 4,
   "questions": 0,
-  "assumptions": 0,
+  "assumptions": 8,
   "escalations": 0,
-  "item_failures": {},
+  "item_failures": {
+    "SPEC-01": 0,
+    "SPEC-02": 0,
+    "SPEC-03": 0,
+    "SPEC-04": 0,
+    "SPEC-05": 0,
+    "SPEC-06": 0,
+    "SPEC-07": 0,
+    "SPEC-08": 0,
+    "SPEC-09": 0,
+    "SPEC-10": 0,
+    "SPEC-11": 0,
+    "SPEC-12": 0,
+    "SPEC-13": 0
+  },
   "locked_tests": {
     "src/core/grade/grade-advanced.test.ts": "7086bc66ed1a2fb7751d253bbc646101d23051932b21655d915c6aae04c7038a"
   },
@@ -218,12 +232,17 @@
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-1.8",
   "spec_sha256": "9a6cfde87ba9b98fcf9d760d6ba43ec3ffd6ff8782d21d4b3b508cc5b696174b",
   "review_findings": {
-    "1": 1
+    "1": 1,
+    "2": 0
   },
   "relock_pending": [],
   "brief_history": {
     "src/core/grade/grade-advanced.test.ts:property-test-correct-answer-not-independent": [
       "review r1"
     ]
-  }
+  },
+  "judge_results": {
+    "1": "PASS"
+  },
+  "doc_id": "doc-20"
 }

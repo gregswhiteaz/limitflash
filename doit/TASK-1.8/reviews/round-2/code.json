@@ -1,0 +1,26 @@
+{"reviewer": "code", "round": 2,
+ "rubric": [
+  {"item": "SPEC-01 correctness", "result": "pass"}, {"item": "SPEC-01 test strength", "result": "pass"},
+  {"item": "SPEC-02 correctness", "result": "pass"}, {"item": "SPEC-02 test strength", "result": "pass"},
+  {"item": "SPEC-03 correctness", "result": "pass"}, {"item": "SPEC-03 test strength", "result": "pass"},
+  {"item": "SPEC-04 correctness", "result": "pass"}, {"item": "SPEC-04 test strength", "result": "pass"},
+  {"item": "SPEC-05 correctness", "result": "pass"}, {"item": "SPEC-05 test strength", "result": "pass"},
+  {"item": "SPEC-06 correctness", "result": "pass"}, {"item": "SPEC-06 test strength", "result": "pass"},
+  {"item": "SPEC-07 correctness", "result": "pass"}, {"item": "SPEC-07 test strength", "result": "pass"},
+  {"item": "SPEC-08 correctness", "result": "pass"}, {"item": "SPEC-08 test strength", "result": "pass"},
+  {"item": "SPEC-09 correctness", "result": "pass"}, {"item": "SPEC-09 test strength", "result": "pass"},
+  {"item": "SPEC-10 correctness", "result": "pass"}, {"item": "SPEC-10 test strength", "result": "pass"},
+  {"item": "SPEC-11 correctness", "result": "pass"}, {"item": "SPEC-11 test strength", "result": "pass"},
+  {"item": "SPEC-12 correctness", "result": "pass"}, {"item": "SPEC-12 test strength", "result": "pass"},
+  {"item": "SPEC-13 correctness", "result": "pass"}, {"item": "SPEC-13 test strength", "result": "pass"},
+  {"item": "scope", "result": "pass"}, {"item": "concision", "result": "pass"}, {"item": "clarity", "result": "pass"},
+  {"item": "lean CI rule", "result": "pass"}
+ ],
+ "findings": [
+  {"fingerprint": "src/core/grade/grade-advanced-rules.test.ts:non-drillable-spot-weak-assertion",
+   "severity": "MINOR", "file": "src/core/grade/grade-advanced-rules.test.ts", "line": 56,
+   "issue": "Carried over from round 1 and still not fixed (it was MINOR, so it was not sent back). The non-drillable spot case only asserts `toHaveProperty('grade')`.",
+   "evidence": "`expect(gradeAdvanced({ seat: 'UTG', situation: 'raise' }, 'AA', 'raise')).toHaveProperty('grade');`",
+   "fix": "Assert the exact Grade after asserting the cell's action, e.g. `.toEqual({ grade: 'correct', major: false })`."}
+ ],
+ "summary": "The round-1 MAJOR (src/core/grade/grade-advanced.test.ts:property-test-correct-answer-not-independent) is fixed. d4285c8 changes only grade-advanced.test.ts and doit bookkeeping, and grade.ts is untouched. The SPEC-07 property test now builds expectedCorrect and expectedAlt from the cell alone. It maps non-raise actions to check in BB limpers, and the alternative counts only if the cell is borderline, the alternative is non-null, and it differs from expectedCorrect after mapping. It then asserts for every legal answer that (grade==='correct') iff answer===expectedCorrect and (grade==='acceptable') iff answer===expectedAlt. No assertion was dropped. The removed block (the alternative graded Acceptable when legal and not Correct, which re-ran gradeAdvanced) is fully covered by the new iff checks, and these are stronger: they also catch Acceptable on a non-alternative answer, and they handle the BB-limpers mapped alternative that the old raw `legal.includes(cell.alternative)` guard skipped. The keys, Major, Check-never-Major, non-Wrong-never-Major, Acceptable-only-borderline, one-Correct-per-cell, gradings=23660 and totals assertions are all unchanged. I verified the fix in a scratch copy: with the swap mutant (the alternative graded Correct and the chart action graded Acceptable), SPEC-07 now fails, along with SPEC-02 and SPEC-10. Gate fix-4 shows PASS (117 tests, lint, typecheck, test integrity). Scope is 337 lines against a budget of 320, a warning well under the 640 fail line, caused by the strengthened test. Lean CI: no CI, workflow or e2e change, and the property test still runs in about 28 ms in the normal suite. One MINOR from round 1 remains. There are no BLOCKER or MAJOR findings."}

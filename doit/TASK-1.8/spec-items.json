@@ -3,78 +3,78 @@
     "id": "SPEC-01",
     "verifies": "AC#1",
     "verification": "acceptance `src/core/grade/grade-advanced.test.ts::AA in UTG unopened answered Raise is Correct`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-02",
     "verifies": "AC#2",
     "verification": "acceptance `src/core/grade/grade-advanced.test.ts::JJ in UTG+1 raise answered Call and AJo in UTG unopened answered Fold are Acceptable and not Major`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-03",
     "verifies": "AC#3",
     "verification": "acceptance `src/core/grade/grade-advanced.test.ts::KQo in LJ unopened answered Call is Wrong and not Major`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-04",
     "verifies": "AC#4",
     "verification": "acceptance `src/core/grade/grade-advanced.test.ts::AA in UTG unopened answered Fold is Wrong and Major`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-05",
     "verifies": "AC#5",
     "verification": "acceptance `src/core/grade/grade-advanced.test.ts::72o in BTN unopened answered Raise or Call is Wrong and Major`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-06",
     "verifies": "AC#6",
     "verification": "acceptance `src/core/grade/grade-advanced.test.ts::BB limpers grades Check as the call answer, never Major, and Raise with 72o as Major`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-07",
     "verifies": "AC#7",
     "verification": "acceptance `src/core/grade/grade-advanced.test.ts::grading every legal answer in all 47 drillable spots for all 169 hands gives one Correct per cell, Acceptable only for a borderline alternative, and Major exactly by the two rules`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-08",
     "verifies": "AC#8",
     "verification": "acceptance `src/core/grade/grade-advanced.test.ts::with a synthetic chart where Trash 72o raises in BB limpers, Check is Wrong and not Major`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-09",
     "verifies": "AC#6, AC#7",
     "verification": "unit `src/core/grade/grade-advanced-rules.test.ts::illegal and unknown answers throw RangeError before any chart lookup`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-10",
     "verifies": "AC#5, AC#6, AC#7",
     "verification": "unit `src/core/grade/grade-advanced-rules.test.ts::synthetic cells: fold reads as Check in BB limpers, collapsed alternatives give no credit, and Major follows the fold and Trash rules`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-11",
     "verifies": "DoD#1",
     "verification": "unit `src/core/grade/grade-rules.test.ts::an unknown tier is rejected before the hand is looked up`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-12",
     "verifies": "DoD#1, DoD#2, DoD#3",
     "verification": "command `npm run lint && npm run typecheck && npm test && npm run test:tooling`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-13",
     "verifies": "DoD#4, DoD#5, DoD#6, DoD#7, DoD#8",
     "verification": "command `test -z \"$(git diff --name-only 505dddeb59334173f4743074a5c74a8f8299bd2c -- src tests e2e .github package.json package-lock.json eslint.config.js vite.config.ts playwright.config.ts index.html README.md .prettierignore ':!src/core/grade')\" && ! grep -rnE \"fetch|XMLHttpRequest|WebSocket|EventSource|import\\(\" src/core/grade`",
-    "status": "pending"
+    "status": "pass"
   }
 ]
