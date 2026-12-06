@@ -1,0 +1,70 @@
+{
+  "task": "TASK-2.2",
+  "phase": "fix",
+  "run": 2,
+  "result": "PASS",
+  "changed_lines": 274,
+  "changed_files": [
+    ".github/workflows/ci.yml",
+    ".gitignore",
+    ".prettierignore",
+    "README.md",
+    "e2e/deployed.spec.ts",
+    "e2e/pages-base-path.spec.ts",
+    "eslint.config.js",
+    "playwright.config.ts",
+    "src/ui/build-flags.d.ts",
+    "src/ui/e2e-stub-routes.tsx",
+    "src/ui/routes.ts",
+    "tests/readme.test.ts",
+    "tests/tooling/workflows.test.ts",
+    "vite.config.ts"
+  ],
+  "checks": [
+    {
+      "name": "test command",
+      "status": "pass",
+      "detail": "$ npm test && npm run e2e && npm run test:tooling\nexit 0\n0x800] \u203a e2e/smoke.spec.ts:6:1 \u203a app shell loads with a visible root and no axe violations (1.6s)\n  \u2713  52 [webkit-1280x800] \u203a e2e/layout-sweep.spec.ts:33:3 \u203a Home passes the layout sweep (1.8s)\n  \u2713  58 [webkit-1280x800] \u203a e2e/smoke.spec.ts:17:1 \u203a axe helper fails on a violation and passes when it is fixed (1.5s)\n\n  18 skipped\n  42 passed (11.3s)\n\n> limitflash@0.1.0 test:tooling\n> TOOLING_TESTS=1 vitest run\n\n\n RUN  v5.1.0 /Users/gregwhite/Documents/claudeworkspaces/limitflash\n\n \u2713 tests/tooling/commands.test.ts > npm commands > each command runs only its own check 2421ms\n \u2713 tests/tooling/commands.test.ts > npm commands > lint fails on an ESLint error and passes when it is fixed 1215ms\n \u2713 tests/tooling/commands.test.ts > npm commands > typecheck fails on a type error and on an implicit any 1626ms\n \u2713 tests/tooling/commands.test.ts > npm commands > npm test fails when a unit test fails 1080ms\n \u2713 tests/tooling/commands.test.ts > npm commands > npm run e2e fails when an e2e spec fails 4636ms\n \u2713 tests/tooling/commands.test.ts > npm commands > lint fails on one warning and on one unformatted line 1222ms\n \u2713 tests/tooling/commands.test.ts > npm commands > tsconfig turns on strict mode 0ms\n \u2713 tests/tooling/commands.test.ts > npm commands > npm test excludes tooling and slow tests and test:slow runs only slow tests 1051ms\n \u2713 tests/tooling/pure-boundary.test.ts > pure-module boundary > covers src/core and the DOM globals of REQ-048.1 3ms\n \u2713 tests/tooling/pure-boundary.test.ts > pure-module boundary > lint names each forbidden import or DOM global in src/core 4557ms\n \u2713 tests/tooling/pure-boundary.test.ts > pure-module boundary > the boundary applies only to src/core and allows Node-safe globals 1436ms\n \u2713 tests/tooling/coverage.test.ts > coverage thresholds via npm test > npm test enforces 90% lines in src/core and 70% overall 1671ms\n \u2713 tests/tooling/seeded-random-lint.test.ts > seeded random source lint rule > lint fails on Math.random or getRandomValues in any file other than the seeded random source 584ms\n \u2713 tests/tooling/seeded-random-lint.test.ts > seeded random source lint rule > the seeded random source file may call Math.random and getRandomValues 750ms\n \u2713 tests/tooling/e2e-projects.test.ts > Playwright project matrix > smoke and layout sweep run in six projects, other specs in two 453ms\n \u2713 tests/tooling/e2e-projects.test.ts > Playwright project matrix > slow e2e specs run only under SLOW_TESTS=1 846ms\n \u2713 tests/tooling/workflows.test.ts > GitHub Actions workflows > ci.yml runs lint+typecheck, unit with coverage and e2e as parallel 30-minute jobs 2ms\n \u2713 tests/tooling/workflows.test.ts > GitHub Actions workflows > ci.yml deploys to GitHub Pages only after all checks pass on a push to main 1ms\n \u2713 tests/tooling/workflows.test.ts > GitHub Actions workflows > tooling.yml runs tooling tests on tooling path changes and on a daily schedule 0ms\n\n Test Files  6 passed (6)\n      Tests  19 passed (19)\n   Start at  01:20:16\n   Duration  24.40s (tests 98%, import 2%)\n\n"
+    },
+    {
+      "name": "lint command",
+      "status": "pass",
+      "detail": "$ npm run lint\nexit 0\n\n> limitflash@0.1.0 lint\n> eslint . --max-warnings 0 && prettier --check .\n\nChecking formatting...\nAll matched files use Prettier code style!\n"
+    },
+    {
+      "name": "typecheck command",
+      "status": "pass",
+      "detail": "$ npm run typecheck\nexit 0\n\n> limitflash@0.1.0 typecheck\n> tsc -p tsconfig.json\n\n"
+    },
+    {
+      "name": "spec unchanged",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "scope budget (lines)",
+      "status": "pass",
+      "detail": "274 changed lines vs budget 330 (fail above 660)"
+    },
+    {
+      "name": "scope budget (files)",
+      "status": "pass",
+      "detail": "14 files vs budget 14"
+    },
+    {
+      "name": "files outside spec",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "all changes listed in changes.md",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test integrity",
+      "status": "pass",
+      "detail": ""
+    }
+  ]
+}
