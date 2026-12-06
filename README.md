@@ -92,6 +92,12 @@ The code lives in `src/storage/` behind the `ProgressStore` interface (`src/stor
 which `src/core/` never imports. Unit tests run against fake-indexeddb, and
 `e2e/storage-restart.spec.ts` saves progress, restarts the browser on the same profile and reads it back.
 
+The database version is the schema version, now 1. Each new version appends one migration step to
+`APP_SCHEMA` in `src/storage/progress-store.ts`; earlier steps never change. When the app opens an older
+store, every due step runs in order inside one upgrade transaction, so a step that fails leaves the data
+and the version as they were. Each new step needs a fake-indexeddb fixture test like
+`src/storage/migrations.acceptance.test.ts`, which migrates a version 1 store with 1,000 records.
+
 ## Randomness
 
 Every random choice goes through the seeded random source in `src/core/random/random.ts`:

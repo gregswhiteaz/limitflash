@@ -1,0 +1,61 @@
+{
+  "task": "TASK-2.6",
+  "phase": "build",
+  "run": 1,
+  "result": "PASS",
+  "changed_lines": 641,
+  "changed_files": [
+    "README.md",
+    "src/storage/migrations.acceptance.test.ts",
+    "src/storage/migrations.test.ts",
+    "src/storage/migrations.ts",
+    "src/storage/progress-store.ts"
+  ],
+  "checks": [
+    {
+      "name": "test command",
+      "status": "pass",
+      "detail": "$ npm test\nexit 0\names 1ms\n \u2713 src/ui/routes.test.ts > homeEntries sorts by order, keeps ties stable and does not mutate 1ms\n \u2713 src/ui/routes.test.ts > routeForHash matches a path exactly and returns undefined for Home and unknown hashes 0ms\n \u2713 src/storage/migrations.acceptance.test.ts > a store two versions behind runs each migration step once, in order, and loses no record 242ms\n \u2713 src/storage/migrations.acceptance.test.ts > a migration step that throws part-way leaves the store at its old version with all its data unchanged 88ms\n \u2713 src/core/record/answer-record-rules.test.ts > grades every Basic and Advanced answer exactly as gradeBasic and gradeAdvanced 831ms\n \u2713 src/core/record/answer-record-rules.test.ts > the record is a fixed, versioned, plain-data shape 1ms\n \u2713 src/core/record/answer-record-rules.test.ts > rejects inconsistent or invalid cards with a RangeError 0ms\n\n Test Files  38 passed (38)\n      Tests  160 passed (160)\n   Start at  10:27:59\n   Duration  1.02s (tests 57%, environment 14%, import 14%, transform 9%, worker 6%)\n\n\u001b[34m % \u001b[39m\u001b[2mCoverage report from \u001b[22m\u001b[33mv8\u001b[39m\n-------------------|---------|----------|---------|---------|-------------------\nFile               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s \n-------------------|---------|----------|---------|---------|-------------------\nAll files          |   99.08 |       96 |   98.05 |   99.58 |                   \n core/chart        |     100 |    92.15 |     100 |     100 |                   \n  chart.ts         |     100 |    91.48 |     100 |     100 | 118,124,150-151   \n core/record       |     100 |    98.11 |     100 |     100 |                   \n  answer-record.ts |     100 |    98.11 |     100 |     100 | 60                \n pwa               |     100 |     87.5 |     100 |     100 |                   \n  ...ice-worker.ts |     100 |     87.5 |     100 |     100 | 22                \n storage           |   96.59 |    88.46 |      94 |   98.43 |                   \n  ...ress-store.ts |   95.09 |    79.31 |    92.5 |   97.75 | 115,213           \n-------------------|---------|----------|---------|---------|-------------------\n\n=============================== Coverage summary ===============================\nStatements   : 99.08% ( 540/545 )\nBranches     : 96% ( 288/300 )\nFunctions    : 98.05% ( 151/154 )\nLines        : 99.58% ( 475/477 )\n================================================================================\n(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:\n  - import \"./tools/pwa/install-plugin\" without a file extension (vite.config.ts:3:31). Add the file extension\n  - import \"./tools/pwa/precache-plugin\" without a file extension (vite.config.ts:4:32). Add the file extension\n  - import \"./app-icons\" without a file extension (tools/pwa/install-plugin.ts:2:53). Add the file extension\nSet `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.\n"
+    },
+    {
+      "name": "lint command",
+      "status": "pass",
+      "detail": "$ npm run lint\nexit 0\n\n> limitflash@0.1.0 lint\n> eslint . --max-warnings 0 && prettier --check .\n\nChecking formatting...\nAll matched files use Prettier code style!\n"
+    },
+    {
+      "name": "typecheck command",
+      "status": "pass",
+      "detail": "$ npm run typecheck\nexit 0\n\n> limitflash@0.1.0 typecheck\n> tsc -p tsconfig.json\n\n"
+    },
+    {
+      "name": "spec unchanged",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "scope budget (lines)",
+      "status": "warn",
+      "detail": "641 changed lines vs budget 560 (fail above 1120)"
+    },
+    {
+      "name": "scope budget (files)",
+      "status": "pass",
+      "detail": "5 files vs budget 5"
+    },
+    {
+      "name": "files outside spec",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "all changes listed in changes.md",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "tests locked",
+      "status": "pass",
+      "detail": "1 acceptance test file(s) locked; 55 test files snapshotted"
+    }
+  ]
+}

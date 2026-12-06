@@ -1,6 +1,8 @@
-// REQ-043.1: the app's on-device store. Database `limitflash` version 1 (TASK-2.5 Q-1); migrations are TASK-2.6.
+// REQ-043.1: the app's on-device store. Database `limitflash`; its version is the schema version (REQ-043.3), which
+// APP_SCHEMA's migration steps bring every store up to (TASK-2.6).
 
 import type { AnswerRecord } from '../core/record/answer-record';
+import { checkSchema, runMigrations, type Schema } from './migrations';
 import {
   parsePersistentStorage,
   type PersistentStorageReader,
@@ -8,7 +10,6 @@ import {
 } from './persistent-storage';
 
 export const DB_NAME = 'limitflash';
-export const DB_VERSION = 1;
 export const ANSWERS_STORE = 'answers'; // autoIncrement, out-of-line keys; value AnswerRecord.
 export const DECKS_STORE = 'decks'; // keyPath 'id'; REQ-057 deck records (E07); created empty here.
 export const SCHEDULES_STORE = 'schedules'; // Out-of-line string keys; value StoredValue.
@@ -63,26 +64,83 @@ function completed(transaction: IDBTransaction, request: IDBRequest): Promise<vo
   });
 }
 
-function openDatabase(factory: IDBFactory, name: string): Promise<IDBDatabase> {
+/** The app's schema. A new version appends one step; earlier steps never change. */
+export const APP_SCHEMA: Schema = {
+  version: 1,
+  steps: [
+    {
+      from: 0,
+      run: ({ db }, done) => {
+        db.createObjectStore(ANSWERS_STORE, { autoIncrement: true });
+        db.createObjectStore(DECKS_STORE, { keyPath: 'id' });
+        for (const store of [
+          SCHEDULES_STORE,
+          LESSON_TICKS_STORE,
+          PROGRESS_STORE,
+          SETTINGS_STORE,
+          META_STORE,
+        ]) {
+          db.createObjectStore(store);
+        }
+        done();
+      },
+    },
+  ],
+};
+export const DB_VERSION = APP_SCHEMA.version;
+
+/** Opens `name` at `schema.version`, running every due step in the one upgrade transaction. The connection closes
+ *  itself and calls `onVersionChange` when a newer version wants to upgrade (A-4). */
+function openDatabase(
+  factory: IDBFactory,
+  name: string,
+  schema: Schema,
+  onVersionChange: () => void,
+): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
-    const request = factory.open(name, DB_VERSION);
+    const request = factory.open(name, schema.version);
+    let failure: { error: unknown } | undefined;
+    let unfinished: (() => number) | undefined;
+    let finished = false;
     request.onupgradeneeded = (event) => {
-      if (event.oldVersion !== 0) return;
-      const db = request.result;
-      db.createObjectStore(ANSWERS_STORE, { autoIncrement: true });
-      db.createObjectStore(DECKS_STORE, { keyPath: 'id' });
-      for (const store of [
-        SCHEDULES_STORE,
-        LESSON_TICKS_STORE,
-        PROGRESS_STORE,
-        SETTINGS_STORE,
-        META_STORE,
-      ]) {
-        db.createObjectStore(store);
-      }
+      const transaction = request.transaction as IDBTransaction;
+      const fail = (error: unknown): void => {
+        if (failure !== undefined) return;
+        failure = { error };
+        try {
+          transaction.abort();
+        } catch (abortError) {
+          // The transaction has already finished (aborted or committed).
+          if (!(abortError instanceof DOMException && abortError.name === 'InvalidStateError')) {
+            throw abortError;
+          }
+        }
+      };
+      unfinished = runMigrations(
+        { db: request.result, transaction },
+        schema,
+        event.oldVersion,
+        fail,
+        () => {
+          finished = true;
+        },
+      );
     };
-    request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error);
+    request.onsuccess = () => {
+      const db = request.result;
+      if (unfinished !== undefined && !finished) {
+        db.close();
+        const step = unfinished();
+        reject(new Error(`Migration did not finish: step ${String(step)}→${String(step + 1)}`));
+        return;
+      }
+      db.onversionchange = () => {
+        db.close();
+        onVersionChange();
+      };
+      resolve(db);
+    };
+    request.onerror = () => reject(failure !== undefined ? failure.error : request.error);
   });
 }
 
@@ -90,17 +148,22 @@ function slotLocation(slot: ProgressSlot): [store: string, key: string] {
   return slot === 'settings' ? [SETTINGS_STORE, SETTINGS_KEY] : [PROGRESS_STORE, slot];
 }
 
-/** A store over `factory`'s database `name`; it opens on first use. Without a factory every call rejects. */
+/** A store over `factory`'s database `name` at `schema`; it opens on first use. Without a factory every call
+ *  rejects. Throws RangeError at once if `schema` is malformed (checkSchema). */
 export function openProgressStore(
   factory: IDBFactory | undefined,
   name: string = DB_NAME,
+  schema: Schema = APP_SCHEMA,
 ): ProgressStore {
+  checkSchema(schema);
   let opening: Promise<IDBDatabase> | null = null;
 
   const db = (): Promise<IDBDatabase> => {
     if (factory === undefined) return Promise.reject(new Error('IndexedDB is unavailable'));
     if (opening === null) {
-      const attempt = openDatabase(factory, name);
+      const attempt: Promise<IDBDatabase> = openDatabase(factory, name, schema, () => {
+        if (opening === attempt) opening = null;
+      });
       opening = attempt;
       attempt.catch(() => {
         if (opening === attempt) opening = null;
