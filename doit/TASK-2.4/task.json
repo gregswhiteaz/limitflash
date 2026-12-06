@@ -1,0 +1,300 @@
+{
+  "id": "TASK-2.4",
+  "title": "Launch the app with no network after the first visit",
+  "status": "To Do",
+  "archived": false,
+  "type": "feature",
+  "priority": "high",
+  "project": null,
+  "assignees": [],
+  "reporter": null,
+  "labels": [
+    "dream-limit-flash"
+  ],
+  "milestone": "m-1",
+  "parentTaskId": "TASK-2",
+  "acceptanceCriteriaCompleted": 0,
+  "acceptanceCriteriaCount": 4,
+  "references": [
+    "dreams/limit-flash/requirements.md"
+  ],
+  "modifiedFiles": [],
+  "ordinal": 11000,
+  "createdAt": "2026-12-06T05:19:00Z",
+  "updatedAt": "2026-12-06T06:59:00Z",
+  "dueDate": null,
+  "isReady": true,
+  "path": "backlog/tasks/task-2.4 - Launch-the-app-with-no-network-after-the-first-visit.md",
+  "description": "As a learner, I want to launch LimitFlash with no network after my first visit, so that I can drill anywhere, such as on a plane or in a casino with no signal.\n\nREQ-045: a service worker caches every asset the app needs on the first visit (045.1); with the network off, Home is interactive within 2 s of launch (Playwright, cached) (045.2). The full offline e2e across a deck, a lesson, the chart viewer and Progress (045.3) is E09's. Must work under the Pages project path (REQ-051.2). G-5.\n\n## Requirements covered\n- REQ-045 (Must): Offline launch \u2014 After the first visit, the app shall launch and run every screen with no network.\n- REQ-051 (Must): Hosting and deployment \u2014 The app shall be built by GitHub Actions and deployed to GitHub Pages from a public repository on every push to main whose checks pass.\n\nCovers: REQ-045, REQ-051\n\n## Notes\nTLH Trainer's precache plugin hashes the written files into the service worker (limitholdem/tools/pwa/precache-plugin.ts, src/pwa/service-worker.js, register-service-worker.ts). Same-origin only.\n\nPlan key: E02-S08 \u00b7 Dream: limit-flash",
+  "dependencies": [
+    "TASK-2.2",
+    "TASK-1.2"
+  ],
+  "dependencyGraph": {
+    "root": "TASK-2.4",
+    "nodes": [
+      {
+        "id": "TASK-2.4",
+        "title": "Launch the app with no network after the first visit",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": 0,
+        "dependentDepth": 0
+      },
+      {
+        "id": "TASK-1.1",
+        "title": "Bootstrap a self-checking project with CI",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 2,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.2",
+        "title": "Read any chart cell from the bundled full-ring chart",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 1,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-2",
+        "title": "Launch and choose",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 1
+      },
+      {
+        "id": "TASK-2.1",
+        "title": "Open Home and start a Basic drill",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 2,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-2.2",
+        "title": "Reach the app on GitHub Pages after every green push to main",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 1,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-2.10",
+        "title": "Update to a new version without losing progress",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 1
+      },
+      {
+        "id": "TASK-2.13",
+        "title": "Use every screen with assistive technology",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 2
+      },
+      {
+        "id": "TASK-2.16",
+        "title": "Record the manual app installs on Mac and iPhone",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 1
+      },
+      {
+        "id": "TASK-7",
+        "title": "Review the deck",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 3
+      },
+      {
+        "id": "TASK-7.10",
+        "title": "Keep my deck running when an app update arrives",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 2
+      },
+      {
+        "id": "TASK-9",
+        "title": "Track mastery and rank",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 2
+      },
+      {
+        "id": "TASK-9.6",
+        "title": "Use a deck, a lesson, the chart and Progress with no network",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 1
+      }
+    ],
+    "edges": [
+      {
+        "from": "TASK-1.2",
+        "to": "TASK-1.1"
+      },
+      {
+        "from": "TASK-2",
+        "to": "TASK-2.4"
+      },
+      {
+        "from": "TASK-2",
+        "to": "TASK-2.10"
+      },
+      {
+        "from": "TASK-2",
+        "to": "TASK-2.13"
+      },
+      {
+        "from": "TASK-2.1",
+        "to": "TASK-1.1"
+      },
+      {
+        "from": "TASK-2.2",
+        "to": "TASK-1.1"
+      },
+      {
+        "from": "TASK-2.2",
+        "to": "TASK-2.1"
+      },
+      {
+        "from": "TASK-2.4",
+        "to": "TASK-1.2"
+      },
+      {
+        "from": "TASK-2.4",
+        "to": "TASK-2.2"
+      },
+      {
+        "from": "TASK-2.10",
+        "to": "TASK-2.4"
+      },
+      {
+        "from": "TASK-2.13",
+        "to": "TASK-2.10"
+      },
+      {
+        "from": "TASK-2.16",
+        "to": "TASK-2.4"
+      },
+      {
+        "from": "TASK-7",
+        "to": "TASK-7.10"
+      },
+      {
+        "from": "TASK-7.10",
+        "to": "TASK-2.10"
+      },
+      {
+        "from": "TASK-9",
+        "to": "TASK-9.6"
+      },
+      {
+        "from": "TASK-9.6",
+        "to": "TASK-2.4"
+      }
+    ]
+  },
+  "readiness": {
+    "isReady": true,
+    "isBlocked": false,
+    "blockingDependencies": [],
+    "missingDependencies": []
+  },
+  "documentation": [
+    "doc-1",
+    "doc-2"
+  ],
+  "subtasks": [],
+  "acceptanceCriteria": [
+    {
+      "index": 1,
+      "text": "Given a first visit has finished, When the service worker's cache is compared with the build output, Then every built asset (HTML, scripts, styles, chart data, manifest and icons) is cached [REQ-045.1]",
+      "checked": false
+    },
+    {
+      "index": 2,
+      "text": "Given a first visit has finished and the network is then turned off, When the app is launched again in Chromium and WebKit, Then Home is interactive within 2 s [REQ-045.2]",
+      "checked": false
+    },
+    {
+      "index": 3,
+      "text": "Given the network is off after a first visit, When the app is launched and every screen registered in the route table is opened, Then each screen and the bundled chart data load from the cache with no failed request [REQ-045.1]",
+      "checked": false
+    },
+    {
+      "index": 4,
+      "text": "Given the app is served under /limitflash/, When the service worker registers, Then its scope is /limitflash/ and offline launch works at that path [REQ-045.1, REQ-051.2]",
+      "checked": false
+    }
+  ],
+  "definitionOfDone": [
+    {
+      "index": 1,
+      "text": "All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI",
+      "checked": false
+    },
+    {
+      "index": 2,
+      "text": "Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]",
+      "checked": false
+    },
+    {
+      "index": 3,
+      "text": "Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]",
+      "checked": false
+    },
+    {
+      "index": 4,
+      "text": "Every new or changed screen passes the axe scan with zero violations [REQ-046.1]",
+      "checked": false
+    },
+    {
+      "index": 5,
+      "text": "Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 \u00d7 667; no story adds its own e2e for these checks [REQ-047.2]",
+      "checked": false
+    },
+    {
+      "index": 6,
+      "text": "No new request to another origin is added [REQ-049.1]",
+      "checked": false
+    },
+    {
+      "index": 7,
+      "text": "README or docs updated when a command, setting or behaviour visible to the user changes",
+      "checked": false
+    },
+    {
+      "index": 8,
+      "text": "Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 \u00d7 44 CSS px in the shared layout sweep [REQ-046.4]",
+      "checked": false
+    }
+  ],
+  "implementationPlan": null,
+  "implementationNotes": "From TASK-1.3: tier ids are lowercase strings ('premium'..'trash', src/core/tier/tier.ts); store them as-is or map explicitly.",
+  "comments": [],
+  "finalSummary": null
+}

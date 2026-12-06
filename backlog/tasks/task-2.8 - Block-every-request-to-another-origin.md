@@ -4,7 +4,7 @@ title: Block every request to another origin
 status: To Do
 assignee: []
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T11:37:00Z'
+updated_date: '2026-12-06T12:11:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -63,4 +63,6 @@ Plan key: E02-S09 · Dream: limit-flash
 
 <!-- SECTION:NOTES:BEGIN -->
 From TASK-2.3: the CSP must allow the PWA manifest and icons (manifest-src 'self'; img-src 'self'). They are emitted at /limitflash/manifest.webmanifest and /limitflash/icons/*.png.
+
+From TASK-2.4: the service worker /limitflash/sw.js needs CSP worker-src 'self' (or script-src 'self' as the fallback). The CSP plugin must rewrite index.html in transformIndexHtml, before precachePlugin's closeBundle hashes the build; otherwise the precache version will not match the deployed HTML.
 <!-- SECTION:NOTES:END -->

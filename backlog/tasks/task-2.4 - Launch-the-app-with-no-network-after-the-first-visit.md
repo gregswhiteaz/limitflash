@@ -1,10 +1,11 @@
 ---
 id: TASK-2.4
 title: Launch the app with no network after the first visit
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T06:59:00Z'
+updated_date: '2026-12-06T12:12:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -60,6 +61,18 @@ Plan key: E02-S08 · Dream: limit-flash
 - [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. tools/pwa/precache-plugin.ts: in closeBundle, list dist/, hash it into a versioned limitflash-precache-* name and write sw.js
+2. src/pwa/service-worker.js template: install fetches every asset with cache:'reload'; activate deletes old prefixed caches; navigations get index.html; cache-first for same-origin GETs; no skipWaiting
+3. src/pwa/register-service-worker.ts: register /limitflash/sw.js with scope /limitflash/ in production only
+4. Wiring: vite.config, ESLint SW globals, sandbox copies src/pwa, Playwright blocks SWs except in the offline specs
+5. Tests: unit (worker, registration), tooling (plugin), one e2e journey (e2e/offline.spec.ts) and the opt-in 2 s slow spec; after merge, a live offline check (SPEC-11)
+
+Full spec: doit/TASK-2.4/spec.md
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 

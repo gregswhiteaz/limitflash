@@ -1,0 +1,68 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1, DoD#1",
+    "verification": "acceptance `e2e/offline.spec.ts::after one online visit the app launches offline at /limitflash/ and opens every screen from the cache`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#4, DoD#1",
+    "verification": "acceptance `e2e/offline.spec.ts::after one online visit the app launches offline at /limitflash/ and opens every screen from the cache`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#2, DoD#1",
+    "verification": "acceptance `e2e/offline-launch.slow.spec.ts::with the network off, Home is interactive within 2 s of launch` (opt-in, `npm run e2e:slow`; the CI part is in `e2e/offline.spec.ts::after one online visit the app launches offline at /limitflash/ and opens every screen from the cache`)",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#3, DoD#1, DoD#6",
+    "verification": "acceptance `e2e/offline.spec.ts::after one online visit the app launches offline at /limitflash/ and opens every screen from the cache`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#1, DoD#1",
+    "verification": "unit `src/pwa/service-worker.test.ts::activate deletes older precaches only and claims the clients once` (also `::install precaches every listed file into the versioned cache, past the HTTP cache` and `::install fails when any file cannot be cached`)",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "AC#3, DoD#6",
+    "verification": "unit `src/pwa/service-worker.test.ts::answers a navigation with the cached index.html` (also `::answers a cached asset from the cache and an uncached one from the network` and `::leaves POST and cross-origin requests alone`)",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-07",
+    "verifies": "AC#4, DoD#1, DoD#3",
+    "verification": "unit `src/pwa/register-service-worker.test.ts::registers <base>sw.js with scope <base> after load in production`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-08",
+    "verifies": "AC#1",
+    "verification": "unit `tests/tooling/precache-plugin.test.ts::lists every output file except the root sw.js, sorted, as POSIX paths`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-09",
+    "verifies": "DoD#2, DoD#3, DoD#4, DoD#5, DoD#8",
+    "verification": "command `npm run lint && npm run typecheck && npm test && npm run test:tooling && npm run e2e && git diff --stat 672cf52 -- src/ui e2e/layout-sweep.spec.ts e2e/support/layout.ts e2e/support/axe.ts`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-10",
+    "verifies": "DoD#7",
+    "verification": "command `grep -n \"precache-plugin\" README.md && grep -n \"trailing slash\" README.md && npx vitest run tests/readme.test.ts`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-11",
+    "verifies": "AC#2, AC#4",
+    "verification": "manual `cd /Users/gregwhite/Documents/claudeworkspaces/limitflash && LIVE_URL=https://gregswhiteaz.github.io/limitflash/ node --input-type=module -e \"$(cat <scratchpad>/live-offline.mjs)\"` (orchestrator only, after merge; not run by the builder or the Judge)",
+    "status": "pending"
+  }
+]
