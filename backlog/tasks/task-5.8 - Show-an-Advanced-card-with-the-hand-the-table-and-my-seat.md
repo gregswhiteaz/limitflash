@@ -7,7 +7,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T21:59:00Z'
+updated_date: '2026-12-06T23:46:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -92,6 +92,8 @@ Full spec: doit/TASK-5.8/spec.md
 Build: SeatAction model, unopened Advanced deal, AdvancedDrill screen with 9-seat TableDiagram, Home entry #3, e2e journey + sweep state, locked-test add-only edits per Q-2, README; gate PASS (718 lines, 19 files)
 
 Follow-ups (Step 6a): AC added to TASK-5.2 (rendered seat placement test).
+
+TASK-5.4 Q-2 (auto-accepted): src/core/deal/advanced-card.test.ts unlocked to re-pin the unbuilt-situation assertion from CO limpers to BB blind-defence; no check removed.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

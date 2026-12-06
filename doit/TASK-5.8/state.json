@@ -429,7 +429,14 @@
       "skips": 0
     }
   },
-  "history": [],
+  "history": [
+    {
+      "t": "2026-12-06T16:46:14",
+      "event": "unlock",
+      "file": "src/core/deal/advanced-card.test.ts",
+      "reason": "TASK-5.4 Q-2: re-pin the unbuilt-situation assertion from CO limpers to BB blind-defence; check count unchanged"
+    }
+  ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-5.8",
   "spec_sha256": "b8930c89563469b76e45df639024c4e6c3dcbfabf16c1dd381ca464e740cfef1",
   "review_findings": {
@@ -438,5 +445,8 @@
   "judge_results": {
     "1": "PASS"
   },
-  "doc_id": "doc-33"
+  "doc_id": "doc-33",
+  "relock_pending": [
+    "src/core/deal/advanced-card.test.ts"
+  ]
 }

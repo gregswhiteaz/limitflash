@@ -1,10 +1,11 @@
 ---
 id: TASK-5.4
 title: Drill limpers spots with a realistic limp story before my seat
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T06:02:00Z'
+updated_date: '2026-12-06T23:47:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -61,3 +62,14 @@ Plan key: E05-S02 · Dream: limit-flash
 - [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Private limpRound helper (extracted from bbReRaiseStory) and limpers story in priorActionFor; draws per D-4
+2. Acceptance tests: advanced-card.limpers.test.ts (AC#1–3, 10,000 draws, 30_000 ms timeouts) and AdvancedDrill.limpers.test.tsx (AC#4)
+3. Unit rules tests; re-pin one TASK-5.8 locked assertion (Q-2); update unbuilt lists; README
+4. Gates
+
+Full spec: doit/TASK-5.4/spec.md
+<!-- SECTION:PLAN:END -->

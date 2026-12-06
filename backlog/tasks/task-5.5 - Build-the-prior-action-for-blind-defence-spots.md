@@ -4,7 +4,7 @@ title: Drill blind-defence spots with a realistic raise into my blind
 status: To Do
 assignee: []
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T06:02:00Z'
+updated_date: '2026-12-06T23:46:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -59,3 +59,9 @@ Plan key: E05-S05 · Dream: limit-flash
 - [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+From TASK-5.4 spec: blind-defence and blind-defence-early are the last unbuilt situations. The unbuilt-situation assertions (src/core/deal/advanced-card.test.ts:123-125, locked by TASK-5.8, plus the unbuilt lists in advanced-card-raise-rules, -reraise-rules and -limpers-rules tests) will have nothing left to point at; plan a re-pin to another error path (e.g. an excluded spot) without dropping any check.
+<!-- SECTION:NOTES:END -->
