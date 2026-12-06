@@ -13,3 +13,6 @@
 
 ## New dependencies
 - None.
+
+## SPEC-12 CI (orchestrator)
+- Build commit 15c7200 on doit/TASK-1.4; CI run 47621317697: success.

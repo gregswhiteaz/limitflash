@@ -1,0 +1,89 @@
+{
+ "round": 1,
+ "test_suite": {
+  "command": "npm test",
+  "result": "PASS",
+  "passed": 43,
+  "failed": 0,
+  "notes": "9 files; coverage thresholds met (100% lines overall). lint and typecheck exit 0."
+ },
+ "end_to_end": {
+  "command": "spec \u00a710 scenario: awk derivation; npm test -- src/core/grade; mutations in a scratch copy; lint/typecheck/test/e2e",
+  "result": "PASS",
+  "expected": "awk prints 20 hands equal to golden list; 11 grade tests green; all-spots mutation fails SPEC-01/07/08/09; distance-1-always-acceptable mutation fails SPEC-05/07/08; all commands green",
+  "actual": "awk prints 20 hands, same set as golden list; 11/11 green; all-spots mutation failed exactly SPEC-01/07/08/09 tests; distance-1 mutation failed SPEC-05/07/08 (and SPEC-10); lint/typecheck/test(43)/e2e(24) green. Product tree untouched (mutations done in a scratch copy)."
+ },
+ "integrity": {
+  "result": "PASS",
+  "notes": "doit.py test-integrity exit 0 with no output. Diff vs base touches only the 3 spec files under src/core/grade plus doit/backlog metadata; no input recognition, hard-coded results, early exits, mocks or equality overrides. Implementation is a direct transcription of \u00a75."
+ },
+ "items": [
+  {
+   "spec": "SPEC-01",
+   "result": "PASS",
+   "evidence": "npm test grade.test.ts 'chart v1 has exactly the 20 golden boundary hands...' passes; test asserts exact toEqual against literal golden list plus per-hand membership for all 169. Independent awk over full-ring.expected.tsv prints 20 hands identical to the golden set; holdout check: boundaryHands() equals the awk set in HAND_CLASSES order and isBoundaryHand matches a TSV-derived oracle for all 169 -> PASS. Mutation (scan all CHART_SPOTS) in a scratch copy makes this test fail."
+  },
+  {
+   "spec": "SPEC-02",
+   "result": "PASS",
+   "evidence": "Test passes with toEqual({grade:'correct',major:false}); holdout: gradeBasic('AA','premium') strict-equals correct/false; also correct for K8o trash and AA trash on an all-fold chart -> PASS"
+  },
+  {
+   "spec": "SPEC-03",
+   "result": "PASS",
+   "evidence": "Test passes (asserts tier premium, boundary true, toEqual acceptable/false). Holdout: JJ strong -> acceptable/false via 845-case oracle -> PASS"
+  },
+  {
+   "spec": "SPEC-04",
+   "result": "PASS",
+   "evidence": "Test passes; holdout: K8o speculative -> acceptable/false, K8o playable -> wrong/true -> PASS"
+  },
+  {
+   "spec": "SPEC-05",
+   "result": "PASS",
+   "evidence": "Test passes; mutation 'distance-1 always acceptable' makes it fail. Holdout: AA strong -> wrong/false; 72o speculative -> wrong/false -> PASS"
+  },
+  {
+   "spec": "SPEC-06",
+   "result": "PASS",
+   "evidence": "Test passes; holdout: AA/JJ playable -> wrong/true, 72o premium -> wrong/true, synthetic boundary AA playable -> wrong/true -> PASS"
+  },
+  {
+   "spec": "SPEC-07",
+   "result": "PASS",
+   "evidence": "Exhaustive 845-case test passes and asserts keys, single correct per hand, acceptable iff d==1 && golden, major iff d>=2, totals 169/38/198/440; fails under both spec mutations and under a 'premium always correct' mutation. Holdout: all 845 results toStrictEqual an oracle whose tiers and boundary flags are computed independently from the expected TSV; totals match -> PASS"
+  },
+  {
+   "spec": "SPEC-08",
+   "result": "PASS",
+   "evidence": "Unit test passes and asserts readCell preconditions are borderline. Holdout: synthetic F*/R in SB limpers, BB limpers, UTG+1 unopened, SB unopened, MP unopened each leave AA non-boundary; real QTs/99/86s grade wrong/not-major -> PASS"
+  },
+  {
+   "spec": "SPEC-09",
+   "result": "PASS",
+   "evidence": "Unit test passes (11 single-spot charts true, 41-other-spots chart false, F*/C alternative true); fails under all-spots mutation. Holdout: R*/F and F*/C tokens in tier-setting spots make boundary; hand borderline in 3 spots listed once -> PASS"
+  },
+  {
+   "spec": "SPEC-10",
+   "result": "PASS",
+   "evidence": "Unit test passes. Holdout: on synthetic charts tier and boundary come from the given chart (AA all-fold is trash and correct for 'trash'; AA R*/F in UTG+1 raise -> boundary, strong acceptable; middle-tier 72o playable boundary gives acceptable for both strong and speculative, wrong-major for trash) -> PASS"
+  },
+  {
+   "spec": "SPEC-11",
+   "result": "PASS",
+   "evidence": "Unit test passes. Holdout: picks 'gold','Premium','',' premium','PREMIUM',undefined,null,3 throw RangeError 'Unknown tier <x>'; 20-char pick echoed whole, 21-char cut to 20 + '...'; unknown tier checked before unknown hand ('XYz','gold' -> Unknown tier gold); hands 'XYz','','aa','AKx','AA ', 50 chars throw RangeError starting 'Unknown hand class' with capped echo -> PASS"
+  },
+  {
+   "spec": "SPEC-12",
+   "result": "PASS",
+   "evidence": "npm run lint exit 0, npm run typecheck exit 0, npm test 43 passed / 9 files, coverage All files 100% lines (grade.ts not listed in uncovered = 100%). gh run view 47621317697: conclusion success, headSha 15c72006 = HEAD on doit/TASK-1.4, jobs unit/e2e/lint all green -> PASS"
+  },
+  {
+   "spec": "SPEC-13",
+   "result": "PASS",
+   "evidence": "git diff --name-only 476f491 -- protected paths prints nothing; network grep over src/core/grade finds nothing (exit 1); npm run e2e 24 passed; TASK-1.4 implementation notes record DoD#4/#5/#7/#8 met trivially -> PASS"
+  }
+ ],
+ "findings": [],
+ "summary": "All 13 SPEC items PASS. 43/43 tests, lint/typecheck clean, e2e 24/24, CI run 47621317697 green on build commit. Holdout oracle (independent from TSV) agrees on all 845 grades and the 20 boundary hands; error handling and echo caps correct. No findings."
+}

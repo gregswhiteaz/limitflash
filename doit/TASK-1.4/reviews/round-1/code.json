@@ -1,0 +1,30 @@
+{"reviewer": "code", "round": 1,
+ "rubric": [
+  {"item": "SPEC-01 correctness", "result": "pass"}, {"item": "SPEC-01 test strength", "result": "pass"},
+  {"item": "SPEC-02 correctness", "result": "pass"}, {"item": "SPEC-02 test strength", "result": "pass"},
+  {"item": "SPEC-03 correctness", "result": "pass"}, {"item": "SPEC-03 test strength", "result": "pass"},
+  {"item": "SPEC-04 correctness", "result": "pass"}, {"item": "SPEC-04 test strength", "result": "pass"},
+  {"item": "SPEC-05 correctness", "result": "pass"}, {"item": "SPEC-05 test strength", "result": "pass"},
+  {"item": "SPEC-06 correctness", "result": "pass"}, {"item": "SPEC-06 test strength", "result": "pass"},
+  {"item": "SPEC-07 correctness", "result": "pass"}, {"item": "SPEC-07 test strength", "result": "pass"},
+  {"item": "SPEC-08 correctness", "result": "pass"}, {"item": "SPEC-08 test strength", "result": "pass"},
+  {"item": "SPEC-09 correctness", "result": "pass"}, {"item": "SPEC-09 test strength", "result": "pass"},
+  {"item": "SPEC-10 correctness", "result": "pass"}, {"item": "SPEC-10 test strength", "result": "pass"},
+  {"item": "SPEC-11 correctness", "result": "pass"}, {"item": "SPEC-11 test strength", "result": "pass"},
+  {"item": "SPEC-12 correctness", "result": "pass"}, {"item": "SPEC-12 test strength", "result": "pass"},
+  {"item": "SPEC-13 correctness", "result": "pass"}, {"item": "SPEC-13 test strength", "result": "pass"},
+  {"item": "scope", "result": "pass"}, {"item": "concision", "result": "pass"}, {"item": "clarity", "result": "pass"}
+ ],
+ "findings": [
+  {"fingerprint": "src/core/grade/grade-rules.test.ts:unknown-tier-checked-first-untested", "severity": "MINOR",
+   "file": "src/core/grade/grade-rules.test.ts", "line": 86,
+   "issue": "Spec §5/§5 Error handling says the unknown-pick check runs before any chart lookup, but no test pins that order; moving the TIERS.indexOf check after tierOf would still pass all tests.",
+   "evidence": "SPEC-11 cases pair an unknown hand with a valid tier ('XYz','premium') or a valid hand with an unknown tier ('AA','gold'); none combine both.",
+   "fix": "Add expect(() => gradeBasic('XYz', 'gold' as Tier)).toThrow(new RangeError('Unknown tier gold'))."},
+  {"fingerprint": "src/core/grade/grade.ts:terse-pick-index-name", "severity": "NIT",
+   "file": "src/core/grade/grade.ts", "line": 34,
+   "issue": "Single-letter local `p` for the pick's tier index.",
+   "evidence": "const p = TIERS.indexOf(pick);",
+   "fix": "Rename to pickIndex."}
+ ],
+ "summary": "All 13 SPEC items are implemented as specified in a 48-line pure module that reuses TIER_SETTING_SPOTS, TIERS, tierOf, chartCell and HAND_CLASSES. Tests assert the specified values: golden list compared exactly and per hand, 845-case exhaustive loop with boundary membership from the golden list (not the implementation) and exact totals, synthetic charts covering each of the 11 tier-setting spots and all 41 others, and RangeError class+message (Vitest 5 toThrow(errorInstance) compares class and message). 11 new tests pass; gate fix-2 green (43 tests, lint, typecheck). No files outside the spec; only test-side duplication is the chartWith helper sanctioned by A-6. No BLOCKER or MAJOR findings."}
