@@ -1,10 +1,11 @@
 ---
 id: TASK-2.2
 title: Reach the app on GitHub Pages after every green push to main
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T06:02:00Z'
+updated_date: '2026-12-06T08:14:00Z'
 labels:
   - dream-limit-flash
 milestone: m-0
@@ -61,3 +62,15 @@ Plan key: E02-S02 · Dream: limit-flash
 - [ ] #8 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #9 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. vite base /limitflash/
+2. ci.yml: deploy job (needs checks/unit/e2e; push to main only; stock upload/deploy-pages; github-pages env) + deployed-smoke job (one spec, one project)
+3. Build-time stub route for AC#4 + base-path e2e on a second preview server
+4. Workflow-shape tooling test updated (unlocked, strengthen-only)
+5. Post-merge live proof by orchestrator
+
+Full spec: doit/TASK-2.2/spec.md
+<!-- SECTION:PLAN:END -->

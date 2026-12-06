@@ -1,0 +1,68 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1, AC#2, AC#3, DoD#2",
+    "verification": "acceptance `tests/tooling/workflows.test.ts::ci.yml deploys to GitHub Pages only after all checks pass on a push to main` (plus the updated `ci.yml runs lint+typecheck, unit with coverage and e2e as parallel 30-minute jobs`); run with `npm run test:tooling` \u2192 27 passed",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#4, DoD#7",
+    "verification": "acceptance `e2e/pages-base-path.spec.ts::production build serves Home and every asset under /limitflash/`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#4, DoD#2, DoD#7",
+    "verification": "acceptance `e2e/pages-base-path.spec.ts::with a stub Basic drill registered, picking it under /limitflash/ opens the stub screen`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#4, DoD#2",
+    "verification": "acceptance `e2e/smoke.spec.ts::app shell has no interactive controls`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#5",
+    "verification": "acceptance `e2e/deployed.spec.ts::deployed site shows Home with the LimitFlash heading`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "DoD#2, DoD#5, DoD#6, DoD#9",
+    "verification": "command `npm run e2e` \u2192 exit 0, \"42 passed\", \"18 skipped\"",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-07",
+    "verifies": "DoD#3, DoD#4",
+    "verification": "command `npm run lint && npm run typecheck && npm test`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-08",
+    "verifies": "DoD#2",
+    "verification": "command `npm run test:tooling` \u2192 exit 0, 27 passed",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-09",
+    "verifies": "DoD#1, DoD#8",
+    "verification": "acceptance `tests/readme.test.ts::README states the public site URL and when it deploys`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-10",
+    "verifies": "AC#3",
+    "verification": "manual (orchestrator-only) `gh run view <branch run id> --json conclusion,headBranch,event,jobs` \u2192 headBranch `doit/TASK-2.2`, event `push`, deploy job conclusion `skipped` (Judge verifies)",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-11",
+    "verifies": "AC#1, AC#5, DoD#2",
+    "verification": "manual (orchestrator-only, post-merge) `gh run list --workflow ci.yml --branch main --event push -L 1 --json databaseId,headSha,conclusion` \u2192 headSha = merge SHA, conclusion `success`; `gh run view <id> --json jobs` \u2192 `deploy` and `deployed-smoke` `success`; `curl -fsS https://gregswhiteaz.github.io/limitflash/ | grep -c '/limitflash/assets/'` \u2265 1",
+    "status": "pending"
+  }
+]
