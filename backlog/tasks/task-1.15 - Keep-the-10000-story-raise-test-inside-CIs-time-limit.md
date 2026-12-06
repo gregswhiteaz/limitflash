@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T22:47:00Z'
-updated_date: '2026-12-06T23:16:00Z'
+updated_date: '2026-12-06T23:18:00Z'
 labels:
   - follow-up
   - dream-limit-flash
@@ -26,8 +26,8 @@ Main CI run 47711748297 (e4db672) failed once: src/core/deal/advanced-card.raise
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given main CI's unit job with coverage, When the TASK-5.2 raise acceptance tests run, Then none can exceed its time limit at the current 10,000-stories-per-spot count (a per-test timeout with at least 3x headroom over the slowest CI time seen, or a faster implementation)
-- [ ] #2 Given the change, When the test file is diffed, Then no assertion is removed or loosened and the draw counts are unchanged (unlock under TASK-5.2 with a reason)
+- [x] #1 Given main CI's unit job with coverage, When the TASK-5.2 raise acceptance tests run, Then none can exceed its time limit at the current 10,000-stories-per-spot count (a per-test timeout with at least 3x headroom over the slowest CI time seen, or a faster implementation)
+- [x] #2 Given the change, When the test file is diffed, Then no assertion is removed or loosened and the draw counts are unchanged (unlock under TASK-5.2 with a reason)
 <!-- AC:END -->
 
 ## Implementation Plan

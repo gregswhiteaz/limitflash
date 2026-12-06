@@ -5,13 +5,17 @@
   "base_commit": "e4db6722aed7465b07770dc034bda73ddc7c7064",
   "started": "2026-12-06T16:13:11",
   "review_round": 1,
-  "judge_round": 0,
+  "judge_round": 1,
   "sendbacks": 0,
   "gate_runs": 2,
   "questions": 0,
   "assumptions": 0,
   "escalations": 0,
-  "item_failures": {},
+  "item_failures": {
+    "SPEC-01": 0,
+    "SPEC-02": 0,
+    "SPEC-03": 0
+  },
   "locked_tests": {},
   "test_snapshot": {
     "e2e/advanced-card.spec.ts": {
@@ -445,5 +449,8 @@
   "spec_sha256": "d8e01759b9b237d843071b94421e79ec83815f24efb90b55632b3523f1a3b562",
   "review_findings": {
     "1": 0
+  },
+  "judge_results": {
+    "1": "PASS"
   }
 }

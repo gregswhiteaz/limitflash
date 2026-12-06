@@ -3,18 +3,18 @@
     "id": "SPEC-01",
     "verifies": "AC#1",
     "verification": "command `grep -c \"}, 30_000);\" src/core/deal/advanced-card.raise.test.ts && grep -n \"DRAWS = 10_000\" src/core/deal/advanced-card.raise.test.ts` (expect `3`, then the DRAWS line)",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-02",
     "verifies": "AC#1",
     "verification": "command `npm test`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-03",
     "verifies": "AC#2",
     "verification": "command `git diff main -- src/core/deal/advanced-card.raise.test.ts | grep -E '^[-+][^-+]'` (expect exactly 3 `-` lines `});` and 4 `+` lines as above)",
-    "status": "pending"
+    "status": "pass"
   }
 ]

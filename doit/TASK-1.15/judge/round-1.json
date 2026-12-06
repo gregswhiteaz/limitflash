@@ -1,0 +1,12 @@
+{"round": 1,
+ "test_suite": {"command": "npm test", "result": "PASS", "passed": 257, "failed": 0,
+   "notes": "exit 0; 61 files / 257 tests passed; coverage thresholds held (99.25% stmts, 97.06% branches). The raise file's tests took 1399 ms, 1 ms, 831 ms and 102 ms locally."},
+ "end_to_end": {"command": "N/A", "result": "N/A", "expected": "Run command is N/A (test-only change)", "actual": "N/A"},
+ "integrity": {"result": "PASS", "notes": "doit.py test-integrity TASK-1.15 exit 0. git diff vs base e4db672 and main: the only product/test file changed is src/core/deal/advanced-card.raise.test.ts (7 lines). No expect, DRAWS, seed, spot list or test name changed. vite.config.ts, CI workflows and tooling are untouched. The TASK-5.2 state history records the unlock with a reason that cites TASK-1.15. TASK-5.2 has relock_pending set for the file, so the orchestrator should relock it after the merge."},
+ "items": [
+  {"spec": "SPEC-01", "result": "PASS", "evidence": "grep -c '}, 30_000);' printed 3; grep -n 'DRAWS = 10_000' printed '9:const DRAWS = 10_000;'. Holdout: parsing each it() block found that the 3 blocks referencing DRAWS end with a 30000 ms timeout (>= 16869) and the light UTG+1 test has none. Behavioural check: running the file with global --testTimeout=50 gave 4/4 passed on the branch, against 3 'Test timed out in 50ms' failures for main's version under the same flag. So the per-test 30 s limit really governs the three heavy tests."},
+  {"spec": "SPEC-02", "result": "PASS", "evidence": "npm test (vitest run --coverage) exit 0, 257/257 passed including all 4 tests in advanced-card.raise.test.ts. Coverage summary was printed with no threshold error."},
+  {"spec": "SPEC-03", "result": "PASS", "evidence": "git diff main -- file | grep -E '^[-+][^-+]' gave exactly 3 '-});' lines, 3 '+}, 30_000);' lines and 1 '+' comment line citing 5623 ms and CI run 47711748297. Assertions are unchanged (test-integrity PASS). doit/TASK-5.2/state.json history has the unlock event for the file with reason 'TASK-1.15: add per-test timeout ...'."}
+ ],
+ "findings": [],
+ "summary": "All 3 SPEC items PASS. Full suite 257/257 under coverage. The three 10,000-draw tests carry a 30,000 ms per-test timeout, and a behavioural contrast against main showed it is effective. The diff is limited to the 7 specified lines. There are no integrity concerns and no findings. Note for the orchestrator: TASK-5.2 has relock_pending for advanced-card.raise.test.ts."}
