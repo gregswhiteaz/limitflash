@@ -91,8 +91,11 @@ word (Fold, Limp, Complete, Call, Raise, Re-raise), and the whole action reads a
 table, built by `src/core/prior-action/action-line.ts`, e.g. "MP limps, HJ limps. You're on the CO." or
 "Folded to you. You're on the BTN.". Raise and raise-and-calls cards (`dealAdvancedCard` with an explicit
 spot list) get a generated story: one raiser, with limps or folds before it for raise and 1–2 callers
-after it for raise-and-calls, e.g. "UTG raises, MP calls. You're on the CO."; the drill deals them once
-level unlocking (TASK-5.7) arrives. There are no answer buttons yet: answers and the
+after it for raise-and-calls, e.g. "UTG raises, MP calls. You're on the CO.". Re-raise cards get my raise
+first in and one later re-raise, e.g. "You raise, BTN re-raises. You're on the HJ." (for the BB: 1–3
+limpers, my raise and a limper's re-raise), and re-raise-not-mine cards a raise and a later re-raise before
+me, e.g. "UTG raises, MP re-raises. You're on the HJ."; the drill deals them once level unlocking (TASK-5.7)
+arrives. There are no answer buttons yet: answers and the
 next card come later, so the screen stays on its card until Back to Home.
 
 Each screen or state also adds one `SWEEP_STATES` entry in `e2e/layout-sweep.spec.ts`. For every entry

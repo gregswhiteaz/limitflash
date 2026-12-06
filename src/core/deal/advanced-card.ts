@@ -9,7 +9,10 @@ import { dealBasicCard } from './basic-deal';
 /** A dealt Advanced card: spot, hand class, the two hole cards (first rank first), and the prior action. */
 export interface DealtAdvancedCard extends AdvancedCard {
   readonly cards: readonly [Card, Card];
-  /** Every action before the learner, in acting order, blind posts excluded. */
+  /**
+   * Every action before the learner's decision, in acting order, blind posts excluded (re-raise: includes the
+   * learner's own raise and the seats after it).
+   */
   readonly prior: readonly SeatAction[];
 }
 
@@ -49,9 +52,45 @@ function raiseAndCallsStory(random: Random, before: readonly Seat[]): SeatAction
   }));
 }
 
+/** re-raise, UTG–SB (R-1): folds before the learner, the learner raises, one later seat re-raises, the rest fold. */
+function reRaiseStory(random: Random, learner: number): SeatAction[] {
+  const reRaiser = learner + 1 + random.int(SEATS.length - learner - 1);
+  return SEATS.map((seat, i) => ({
+    seat,
+    kind: i === learner ? 'raise' : i === reRaiser ? 're-raise' : 'fold',
+  }));
+}
+
+/** re-raise, BB (R-2): 1–3 limpers (SB completes), the BB raises, one limper re-raises, the other limpers fold. */
+function bbReRaiseStory(random: Random): SeatAction[] {
+  const before = SEATS.slice(0, -1);
+  const chosen = chooseInOrder(random, before, 1 + random.int(3));
+  const limpers = before.filter((seat) => chosen.has(seat));
+  const j = random.int(limpers.length);
+  return [
+    ...before.map((seat): SeatAction => ({
+      seat,
+      kind: !chosen.has(seat) ? 'fold' : seat === 'SB' ? 'complete' : 'limp',
+    })),
+    { seat: 'BB', kind: 'raise' },
+    ...limpers.map((seat, i): SeatAction => ({ seat, kind: i === j ? 're-raise' : 'fold' })),
+  ];
+}
+
+/** re-raise-not-mine (R-3): one raiser, one re-raiser after it and before the learner, folds elsewhere. */
+function reRaiseNotMineStory(random: Random, before: readonly Seat[]): SeatAction[] {
+  const r = random.int(before.length - 1);
+  const j = r + 1 + random.int(before.length - 1 - r);
+  return before.map((seat, i) => ({
+    seat,
+    kind: i === r ? 'raise' : i === j ? 're-raise' : 'fold',
+  }));
+}
+
 /**
- * Every action before spot.seat in SEATS order. unopened: all folds, no draws. raise and raise-and-calls: a
- * random story drawn from `random` (RangeError without one). Other situations are not built yet.
+ * The prior action up to spot.seat's decision, in acting order. unopened: all folds, no draws. raise,
+ * raise-and-calls, re-raise and re-raise-not-mine: a random story drawn from `random` (RangeError without one).
+ * Other situations are not built yet.
  */
 export function priorActionFor({ seat, situation }: SpotId, random?: Random): SeatAction[] {
   if (!DRILLABLE_SPOTS.some((s) => s.seat === seat && s.situation === situation)) {
@@ -59,11 +98,19 @@ export function priorActionFor({ seat, situation }: SpotId, random?: Random): Se
   }
   const before = SEATS.slice(0, SEATS.indexOf(seat));
   if (situation === 'unopened') return before.map((s) => ({ seat: s, kind: 'fold' }));
-  if (situation === 'raise' || situation === 'raise-and-calls') {
+  if (
+    situation === 'raise' ||
+    situation === 'raise-and-calls' ||
+    situation === 're-raise' ||
+    situation === 're-raise-not-mine'
+  ) {
     if (random === undefined) {
       throw new RangeError(`A random source is needed for ${seat} ${situation}`);
     }
-    return situation === 'raise' ? raiseStory(random, before) : raiseAndCallsStory(random, before);
+    if (situation === 'raise') return raiseStory(random, before);
+    if (situation === 'raise-and-calls') return raiseAndCallsStory(random, before);
+    if (situation === 're-raise-not-mine') return reRaiseNotMineStory(random, before);
+    return seat === 'BB' ? bbReRaiseStory(random) : reRaiseStory(random, before.length);
   }
   throw new RangeError(`No prior action yet for ${seat} ${situation}`);
 }
