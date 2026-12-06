@@ -1,0 +1,64 @@
+{
+  "round": 1,
+  "test_suite": {
+    "command": "npm test",
+    "result": "PASS",
+    "passed": 201,
+    "failed": 0,
+    "notes": "48 files, 201 tests, coverage lines 99.57% overall. Full e2e (npx playwright test): 120 passed, 22 skipped (by-design project skips), 0 failed, 142 tests total, as the spec predicts. Lint (eslint --max-warnings 0 + prettier --check) exit 0, typecheck exit 0."
+  },
+  "end_to_end": {
+    "command": "npm run dev (port 5173 was held by another local app, so vite was run on port 5199), open /limitflash/, choose Basic drill at 375 x 667 in Chromium and WebKit; open src/ui/cards/__snapshots__/hole-cards-As-Kh.svg in a browser",
+    "result": "PASS",
+    "expected": "Two code-drawn cards with a big rank glyph top-left and suit symbol bottom-right, five answers below, no vertical scroll, cards named like 'Ace of spades', no image requests; snapshot opens as As Kh in TLH style",
+    "actual": "Screenshots show two TLH-style drawn cards (K clubs / 7 clubs in WebKit, K clubs / 10 clubs in Chromium) at 90 x 126, rank top-left, suit bottom-right, the question and all five answer buttons fully visible; scrollHeight 667 = clientHeight 667 in both browsers; accessible img names 'King of clubs', 'Seven of clubs' / 'Ten of clubs'; zero image-type requests. The snapshot SVG renders as a black A with spade and red K with heart on off-white faces with grey borders."
+  },
+  "integrity": {
+    "result": "PASS",
+    "notes": "doit.py test-integrity exit 0. Diff from base 5660848: no test-input recognition, hard-coded expectations or early returns in product code; ported glyph and suit path data and widths are byte-identical to limitholdem/src/ui/cards/card-art.ts (17 paths compared). Q-3: the locked BasicDrill.test.tsx:125 change replaces 'no svg/img/canvas' with 'no img/canvas' plus 'every svg is inside a [data-card]'; the same test still asserts exactly 2 role=img elements equal to the 2 cards, so seat/table graphics are still excluded; the change is the minimum needed for an SVG card, unlock recorded in TASK-4.1 and TASK-6.1 state history. Judged acceptable on substance. e2e/hole-cards.spec.ts fix-round change is append-only (one import + negative probe at the end); no assertion removed. Mutation checks in a scratch copy: changing one snapshot byte, deleting the snapshot (CI=true), turning spades red, moving the rank glyph, un-hiding the svg, or breaking a rank name each fail the unit tests; growing the card to 300 px tall fails the story e2e; reverting the helper to 375-only fails the appended probe."
+  },
+  "items": [
+    {
+      "spec": "SPEC-01",
+      "result": "PASS",
+      "evidence": "npm test → 'every card has its spoken name and a text fallback' passes; test checks the four examples, 52 distinct labels, a pattern for every card and RangeError('Invalid card: n') for 52, -1, 1.5, NaN. Holdout: all 52 labels/texts match an independent derivation; 52, 53, -1, 1.5, NaN, +/-Infinity, 51.0001 throw RangeError from cardLabel, cardText, CardFace and PlayingCard → pass. Mutating 'Ace' makes the test fail."
+    },
+    {
+      "spec": "SPEC-02",
+      "result": "PASS",
+      "evidence": "npm test → 'PlayingCard draws every card...' passes; it asserts per card the role=img span with aria-label/data-card, one aria-hidden svg with viewBox 0 0 60 84, rank group translate(6 6) with suit colour and exact glyph path, suit group translate(54-width 48) with fill and exact symbol path, visually-hidden text, no <img/<image/href=/url(/<text, card 52 throws. Holdout (happy-dom DOM render): one role=img per card, correct name/data-card, svg aria-hidden with no text/image/use/foreignObject, textContent = fallback text, red/black colour per suit; BasicDrill over 40 seeds renders exactly 2 svgs, both inside .playing-card [data-card] → pass."
+    },
+    {
+      "spec": "SPEC-03",
+      "result": "PASS",
+      "evidence": "npm test → 'the As Kh hole cards match the approved snapshot' passes via toMatchFileSnapshot. Holdout: the committed file equals the section-5 one-line composition exactly; with CI=true a one-byte change or a missing file fails the test (missing file is not written in CI); colour mutation in card-art fails it. Rendered in Chromium it shows As (black) and Kh (red) in TLH style. User approval is pending by design (Q-2)."
+    },
+    {
+      "spec": "SPEC-04",
+      "result": "PASS",
+      "evidence": "npx playwright test → hole-cards.spec.ts passes in chromium-375x667 and webkit-375x667; the test asserts the deal, codes, names, corner boxes >= 28 px in the right quarters, no img-like elements, background-image none, no image requests after Home, same-origin, cards and five answers fully in viewport. Holdout e2e (both browsers) with other deals (a ten pair, a diamonds card): cards labelled, 90x126, rank/suit corner rule per A-5, fallback text not visible (<=1 px), aria snapshot is two named imgs with no text, all five answers in viewport, no vertical scroll before and after grading, no horizontal scroll at 320 → pass."
+    },
+    {
+      "spec": "SPEC-05",
+      "result": "PASS",
+      "evidence": "npx playwright test e2e/layout-sweep.spec.ts --project=chromium-375x667 --project=webkit-375x667 → 34 passed, including the three Basic drill states and the locked 375 x 667 probe."
+    },
+    {
+      "spec": "SPEC-06",
+      "result": "PASS",
+      "evidence": "npx playwright test e2e/layout-sweep.spec.ts -g 'Basic drill' → 18 passed (3 states x 6 projects). Holdout: helper at 390x844 with content scrolling only at >=380 px throws exactly one line 'Drill card does not fit 390 x 844 on p1: scrollHeight N > clientHeight 844'; content scrolling at both sizes gives two lines, 375 x 667 first; fitting content passes; viewport restored each time; at 375x667 it measures once. Real drill at 390x844 and 1280x800 passes the helper → pass."
+    },
+    {
+      "spec": "SPEC-07",
+      "result": "PASS",
+      "evidence": "npm test (201 pass) and full e2e (120 pass, 22 skipped, 0 fail): sweep axe/touch-target/origin checks pass for all three drill states in six projects; BasicDrill.feedback.test.tsx, pages-base-path, basic-drill-seed and smoke specs pass unchanged. BasicDrill.test.tsx passes with the recorded Q-3 deviation (one assertion narrowed from 'no svg' to 'svg only inside the two [data-card] cards'), which keeps its intent; accepted on substance."
+    },
+    {
+      "spec": "SPEC-08",
+      "result": "PASS",
+      "evidence": "npm run lint exit 0 (prettier clean), npm run typecheck exit 0, npm test exit 0 with lines 99.57%; grep finds hole-cards-As-Kh.svg at README.md:68. The README paragraph names PlayingCard.tsx, no image files, 'Ace of spades', the snapshot path, the -u update command plus approval, and e2e/hole-cards.spec.ts; the drillCard sentence names 375 x 667 and the project viewport. tests/readme.test.ts passes."
+    }
+  ],
+  "findings": [],
+  "summary": "All 8 SPEC items PASS. Unit suite 201/201, e2e 120 passed / 22 by-design skips / 0 failed, lint and typecheck clean. Observed in the running app: TLH-style drawn hole cards with five answers fit 375 x 667 in Chromium and WebKit with no image requests. The snapshot mechanism catches changes and a missing file in CI. Integrity is clean. The Q-3 locked-test change and the append-only e2e probe are acceptable on substance. No blocking findings. The user's visual approval of the snapshot is still pending, as designed."
+}
