@@ -1,0 +1,5 @@
+{"reviewer":"code","round":2,
+ "rubric":[{"item":"all SPEC items correctness","result":"pass"},{"item":"all SPEC items test strength","result":"pass"},
+ {"item":"D-2/D-3 distributions test strength","result":"pass"},{"item":"scope","result":"pass"},{"item":"concision","result":"pass"},{"item":"clarity","result":"pass"}],
+ "findings":[],
+ "summary":"R1 MAJOR resolved: the new tally test checks BTN raiser uniformity, the 3-limper cap, limper counts given a late raiser, caller counts, caller-seat coverage per raiser and UTG-raise caller rates. Tolerances are about 4.4 to 6.7 sigma at 10,000 draws, so the test is not fragile. The seed is fixed. Only src/core/deal/advanced-card-raise-rules.test.ts changed under src: 71 added lines, no production or locked test change. Deal tests pass (28/28). The r1 MINOR chooseInOrder name is not addressed and is not blocking."}

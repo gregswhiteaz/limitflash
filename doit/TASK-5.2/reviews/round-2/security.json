@@ -1,0 +1,1 @@
+{"skipped": true, "reason": "Round 2 diff is test-only (one tally test in src/core/deal/advanced-card-raise-rules.test.ts); no input/storage/network/DOM-HTML surface. Round 1 security review had no findings.", "findings": []}
