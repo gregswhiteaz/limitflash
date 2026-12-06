@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T21:47:00Z'
+updated_date: '2026-12-06T21:53:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -84,3 +84,9 @@ Plan key: E05-S08 · Dream: limit-flash
 
 Full spec: doit/TASK-5.8/spec.md
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Build: SeatAction model, unopened Advanced deal, AdvancedDrill screen with 9-seat TableDiagram, Home entry #3, e2e journey + sweep state, locked-test add-only edits per Q-2, README; gate PASS (718 lines, 19 files)
+<!-- SECTION:NOTES:END -->
