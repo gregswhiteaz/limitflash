@@ -1,0 +1,25 @@
+{"reviewer": "code", "round": 1,
+ "rubric": [
+  {"item": "SPEC-01 correctness", "result": "pass"}, {"item": "SPEC-01 test strength", "result": "pass"},
+  {"item": "SPEC-02 correctness", "result": "pass"}, {"item": "SPEC-02 test strength", "result": "pass"},
+  {"item": "SPEC-03 correctness", "result": "pass"}, {"item": "SPEC-03 test strength", "result": "pass"},
+  {"item": "SPEC-04 correctness", "result": "pass"}, {"item": "SPEC-04 test strength", "result": "pass"},
+  {"item": "SPEC-05 correctness", "result": "pass"}, {"item": "SPEC-05 test strength", "result": "pass"},
+  {"item": "SPEC-06 correctness", "result": "pass"}, {"item": "SPEC-06 test strength", "result": "pass"},
+  {"item": "SPEC-07 correctness", "result": "pass"}, {"item": "SPEC-07 test strength", "result": "pass"},
+  {"item": "SPEC-08 correctness", "result": "pass"}, {"item": "SPEC-08 test strength", "result": "pass"},
+  {"item": "SPEC-09 correctness", "result": "pass"}, {"item": "SPEC-09 test strength", "result": "pass"},
+  {"item": "SPEC-10 correctness", "result": "pass"}, {"item": "SPEC-10 test strength", "result": "pass"},
+  {"item": "SPEC-11 correctness", "result": "pass"}, {"item": "SPEC-11 test strength", "result": "pass"},
+  {"item": "SPEC-12 correctness", "result": "pass"}, {"item": "SPEC-12 test strength", "result": "pass"},
+  {"item": "SPEC-13 correctness", "result": "pass"}, {"item": "SPEC-13 test strength", "result": "pass"},
+  {"item": "scope", "result": "pass"}, {"item": "concision", "result": "pass"}, {"item": "clarity", "result": "pass"}
+ ],
+ "findings": [
+  {"fingerprint": "src/core/prior-action/prior-action-rules.test.ts:helper-skips-token-validation", "severity": "NIT",
+   "file": "src/core/prior-action/prior-action-rules.test.ts", "line": 11,
+   "issue": "The unit-test actionsOf helper casts tokens to Seat/PriorActionType without checking them, unlike the acceptance helper. A typo such as 'UTG:rasie' would be passed through silently as an unknown type.",
+   "evidence": "return { seat: seat as Seat, type: type as PriorActionType };",
+   "fix": "Optional: check seat against SEATS and type against fold/call/raise and throw on a bad token, as prior-action.test.ts does. Every current literal is valid, so this is not a correctness issue today."}
+ ],
+ "summary": "classifyPriorAction follows TLH situationOf (preflop.ts:109-140) rule by rule at full ring. No raise: limpers if any call by another seat. Two or more raises: re-raise if one of them is the learner's, else re-raise-not-mine. Full ring has the re-raise-not-mine spot, so TLH's split flag is always true here. One raise with an SB or BB learner: decided only by the raiser being in EARLY_RAISERS. Any other learner: a call after the single raise's index gives raise-and-calls. EARLY_RAISERS matches TLH preflop-chart.ts:55-60 full-ring. I reran the builder's generator (it imports TLH situationOf, not the new classifier) against TLH, and cmp shows the output is byte-identical to the committed fixture. 11/11 tests pass. Mutation reasoning: counting limps before the raise as callers fails SPEC-03 (3rd case) and SPEC-09. Sending blind learners to rule 4 fails SPEC-05 and fixture rows 46-60. Classifying blinds by limps or calls fails SPEC-08. Dropping seat!==learner fails SPEC-07. Removing LJ fails SPEC-05, which hard-codes its own early list instead of importing EARLY_RAISERS, plus SPEC-11 and the fixture. Always returning re-raise fails SPEC-04 and SPEC-10. Scope is the 5 specified files. There is no UI, e2e or CI change and no extra abstraction. One NIT only."}

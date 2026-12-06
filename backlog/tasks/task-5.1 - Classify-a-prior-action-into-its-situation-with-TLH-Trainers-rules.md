@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T21:10:00Z'
+updated_date: '2026-12-06T21:12:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -71,3 +71,9 @@ Plan key: E05-S01 · Dream: limit-flash
 
 Full spec: doit/TASK-5.1/spec.md
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Build: classifyPriorAction pure module mirroring TLH situationOf, 66-row TLH-labelled parity fixture (byte-identical), acceptance + rule tests, README; gate PASS (260 lines)
+<!-- SECTION:NOTES:END -->
