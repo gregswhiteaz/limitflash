@@ -128,3 +128,41 @@ body {
   padding: 8px 16px;
   font: inherit;
 }
+
+.lesson-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lesson-list button {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 16px;
+  font: inherit;
+  text-align: left;
+}
+
+.lesson-position {
+  margin: 0;
+}
+
+.lesson-page p {
+  line-height: 1.5;
+}
+
+.lesson-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.lesson-nav button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 16px;
+  font: inherit;
+}

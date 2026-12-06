@@ -149,13 +149,15 @@ it('Home lists Basic drill, which opens a dealt card, and Back to Home returns',
   const nav = el.querySelector('nav[aria-label="Activities"]');
   const entries = [...(nav?.querySelectorAll('a') ?? [])];
   expect(entries.map((a) => [a.textContent, a.getAttribute('href')])).toEqual([
+    ['Learn', '#/learn'],
     ['Basic drill', '#/basic'],
   ]);
   expect(ROUTES.map(({ id, path, order }) => ({ id, path, order }))).toEqual([
+    { id: 'learn', path: '/learn', order: 1 },
     { id: 'basic', path: '/basic', order: 2 },
   ]);
 
-  await click(entries[0]);
+  await click(entries[1]);
 
   expect(location.hash).toBe('#/basic');
   expect(headings(el)).toEqual(['Basic drill']);

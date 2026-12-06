@@ -116,6 +116,61 @@ const SWEEP_STATES: readonly SweepState[] = [
       await expect(page.getByRole('button', { name: 'Continue' })).toBeVisible();
     },
   },
+  {
+    name: 'Learn',
+    open: async (page) => {
+      await page.goto('/');
+      await page.getByRole('link', { name: 'Learn' }).click();
+      await expect(page.getByRole('heading', { level: 1, name: 'Learn' })).toBeVisible();
+      await expect(page.getByRole('button', { name: '1 Hand tiers' })).toBeVisible();
+    },
+  },
+  {
+    name: 'Hand tiers page 1',
+    open: async (page) => {
+      await page.goto('/');
+      await page.getByRole('link', { name: 'Learn' }).click();
+      await page.getByRole('button', { name: '1 Hand tiers' }).click();
+      await expect(page.getByRole('heading', { level: 1, name: 'Hand tiers' })).toBeVisible();
+      await expect(page.getByText(/^1 \/ [3-6]$/)).toBeVisible();
+      await expect(page.getByRole('button', { name: 'Next' })).toBeVisible();
+      await expect(page.getByRole('button', { name: 'Previous' })).toHaveCount(0);
+    },
+  },
+  {
+    name: 'Hand tiers page 2',
+    open: async (page) => {
+      await page.goto('/');
+      await page.getByRole('link', { name: 'Learn' }).click();
+      await page.getByRole('button', { name: '1 Hand tiers' }).click();
+      await expect(page.getByRole('heading', { level: 1, name: 'Hand tiers' })).toBeVisible();
+      await page.getByRole('button', { name: 'Next' }).click();
+      await expect(page.getByText(/^2 \/ [3-6]$/)).toBeVisible();
+      await expect(page.getByRole('button', { name: 'Previous' })).toBeVisible();
+      await expect(page.getByRole('button', { name: 'Next' })).toBeVisible();
+    },
+  },
+  {
+    name: 'Hand tiers last page',
+    open: async (page) => {
+      await page.goto('/');
+      await page.getByRole('link', { name: 'Learn' }).click();
+      await page.getByRole('button', { name: '1 Hand tiers' }).click();
+      await expect(page.getByRole('heading', { level: 1, name: 'Hand tiers' })).toBeVisible();
+      const next = page.getByRole('button', { name: 'Next' });
+      const position = page.getByText(/^\d+ \/ \d+$/);
+      for (let clicks = 0; clicks < 5 && (await next.count()) > 0; clicks++) {
+        const before = await position.textContent();
+        await next.click();
+        // Wait for the page change so the next count sees the new controls.
+        await expect(position).not.toHaveText(before ?? '');
+      }
+      await expect(next).toHaveCount(0);
+      await expect(page.getByText(/^([3-6]) \/ \1$/)).toBeVisible();
+      await expect(page.getByRole('button', { name: 'Previous' })).toBeVisible();
+      await expect(page.getByRole('button', { name: 'All lessons' })).toBeVisible();
+    },
+  },
 ];
 
 for (const state of SWEEP_STATES) {

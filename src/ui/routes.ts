@@ -1,5 +1,6 @@
 import type { ComponentType } from 'react';
 import { BasicDrill } from './BasicDrill';
+import { Learn } from './Learn';
 
 export interface RouteEntry {
   readonly id: string;
@@ -13,6 +14,7 @@ export interface RouteEntry {
 
 // Each activity screen adds one entry here.
 export const ROUTES: readonly RouteEntry[] = [
+  { id: 'learn', label: 'Learn', path: '/learn', order: 1, Screen: Learn },
   { id: 'basic', label: 'Basic drill', path: '/basic', order: 2, Screen: BasicDrill },
 ];
 

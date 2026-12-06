@@ -75,6 +75,20 @@ helpers live in `e2e/support/layout.ts`.
 DOM component tests opt in to happy-dom with `// @vitest-environment happy-dom` as the first line of the
 file and render with `react-dom/client` and `act`.
 
+## Lessons
+
+Home's first entry, Learn (`#/learn`), lists the lessons in number order ("1 Hand tiers"). Picking one
+opens it at page 1 with its position ("1 / 4"); Previous and Next move between pages, and All lessons
+returns to the list.
+
+Lessons are data in `src/core/lesson/lessons.ts`, typed by `src/core/lesson/lesson.ts`. Each page is
+paragraphs of text and structured references: a tier example (hand class and tier), an action example
+(seat, situation, hand class and action) or a tier definition. The text shows each reference, so tier
+names, chart actions and hand classes are never typed as free text. The content test
+`src/core/lesson/lessons.content.test.ts` fails when an example disagrees with the bundled chart or tiers,
+when a lesson has fewer than 3 or more than 6 pages, when a page has more than 120 words, or when a
+lesson has no chart example.
+
 ## Pure modules
 
 Pure logic (chart reading, tiers, grading, scheduling and the like) lives in `src/core/`. A lint rule
