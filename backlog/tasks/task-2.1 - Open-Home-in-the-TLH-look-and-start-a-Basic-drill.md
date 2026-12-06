@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T09:12:00Z'
+updated_date: '2026-12-06T17:06:00Z'
 labels:
   - dream-limit-flash
 milestone: m-0
@@ -87,6 +87,8 @@ Step 6a: [infra] coverage probe follow-up created as TASK-1.13 (would plausibly 
 e2e/layout-sweep.spec.ts unlocked for TASK-4.1 (spec D-2/D-5; re-pin, check count kept).
 
 e2e/layout-sweep.spec.ts unlocked for TASK-6.1 (feedback + Continue; re-pin, check count kept).
+
+Locked test e2e/layout-sweep.spec.ts unlocked for TASK-2.9 Q-1 (append-only edit, auto-accepted in autopilot).
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

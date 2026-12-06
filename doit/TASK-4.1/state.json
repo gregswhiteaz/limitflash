@@ -199,6 +199,12 @@
       "event": "unlock",
       "file": "e2e/layout-sweep.spec.ts",
       "reason": "TASK-6.1: feedback + Continue replace the post-pick grade line (spec \u00a75); re-pin, keep check count"
+    },
+    {
+      "t": "2026-12-06T10:06:58",
+      "event": "unlock",
+      "file": "e2e/layout-sweep.spec.ts",
+      "reason": "TASK-2.9 Q-1: append-only (one sweep state, one cut-off probe, optional per-state check hook)"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-4.1",
@@ -215,6 +221,7 @@
   "relock_pending": [
     "src/ui/BasicDrill.test.tsx",
     "e2e/pages-base-path.spec.ts",
+    "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts"
   ],
   "judge_results": {
