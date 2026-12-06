@@ -1,10 +1,11 @@
 ---
 id: TASK-1.1
 title: Bootstrap a self-checking project with CI
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T06:02:00Z'
+updated_date: '2026-12-06T06:18:00Z'
 labels:
   - dream-limit-flash
 milestone: m-0
@@ -64,3 +65,16 @@ Plan key: E01-S01 · Dream: limit-flash
 - [ ] #8 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #9 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Pinned toolchain (Vite, React, TS strict, ESLint+Prettier, Vitest+coverage, Playwright+axe) mirroring TLH
+2. Pure-module boundary lint rule for src/core/**; coverage thresholds 90/70
+3. App shell + smoke e2e in 6 projects; other specs at 375x667 only
+4. CI: parallel checks/unit/e2e jobs (30 min, Playwright container), path-gated tooling workflow + daily
+5. Slow/tooling opt-in groups; README commands
+6. Live red-probe: failing commit + revert on the story branch
+
+Full spec: doit/TASK-1.1/spec.md
+<!-- SECTION:PLAN:END -->
