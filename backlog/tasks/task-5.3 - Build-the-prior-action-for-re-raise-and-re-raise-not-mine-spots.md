@@ -1,11 +1,11 @@
 ---
 id: TASK-5.3
 title: Drill re-raise and re-raise-not-mine spots with a realistic story
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T23:38:00Z'
+updated_date: '2026-12-06T23:39:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -18,6 +18,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-37
 parent_task_id: TASK-5
 priority: high
 type: feature
@@ -84,3 +85,9 @@ Build: re-raise (UTG–SB, BB with limpers) and re-raise-not-mine stories in pri
 
 Follow-up: TASK-5.7 AC#7 added (layout fit for a 3-limper BB re-raise card).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added re-raise (UTG-BB) and re-raise-not-mine (MP-BB) prior-action stories to priorActionFor, so dealAdvancedCard deals full cards the classifier reads back as the right situation and the Advanced card view draws. Verified: 10,000 draws per spot/situation, 100 cards rendered in happy-dom, 266 unit tests, 132 e2e, lint/typecheck clean, judge PASS. Review assumptions: uniform draws (Q-1 a), AC#5 reworded for the BB limp-line form (Q-2). Routed drill still deals unopened only until TASK-5.7, which gained AC#7 (BB re-raise card layout fit).
+<!-- SECTION:FINAL_SUMMARY:END -->
