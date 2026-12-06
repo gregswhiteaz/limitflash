@@ -3,66 +3,66 @@
     "id": "SPEC-01",
     "verifies": "AC#1",
     "verification": "acceptance `src/core/random/random.test.ts::the same seed gives the same 100 values and a different seed gives a different sequence`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-02",
     "verifies": "AC#2",
     "verification": "acceptance `src/core/random/random.test.ts::10,000 picks from the 169 hand classes are all members and pick every hand class at least once`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-03",
     "verifies": "AC#3, DoD#2",
     "verification": "acceptance `tests/tooling/seeded-random-lint.test.ts::lint fails on Math.random or getRandomValues in any file other than the seeded random source`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-04",
     "verifies": "AC#3",
     "verification": "acceptance `tests/tooling/seeded-random-lint.test.ts::the seeded random source file may call Math.random and getRandomValues`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-05",
     "verifies": "AC#1",
     "verification": "unit `src/core/random/random-rules.test.ts::the first five values for seeds 0, 1 and 4294967295 match the pinned vectors`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-06",
     "verifies": "AC#2",
     "verification": "unit `src/core/random/random-rules.test.ts::int(n) returns integers in [0, n) for n from 1 to 2^32`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-07",
     "verifies": "AC#2",
     "verification": "unit `src/core/random/random-rules.test.ts::int(169) over 169,000 draws is close to uniform and pick draws exactly one int`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-08",
     "verifies": "AC#1, AC#2",
     "verification": "unit `src/core/random/random-rules.test.ts::invalid seeds, bounds and empty lists throw RangeError`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-09",
     "verifies": "AC#1",
     "verification": "unit `src/core/random/random-rules.test.ts::clockSeed maps clock milliseconds to a 32-bit seed`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-10",
     "verifies": "DoD#1, DoD#2, DoD#3",
     "verification": "command `npm run lint && npm run typecheck && npm test && npm run test:tooling`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-11",
     "verifies": "DoD#4, DoD#5, DoD#6, DoD#7, DoD#8",
     "verification": "command `test -z \"$(git diff --name-only 01cb1d41198cf3d21f25bbfc2fd6cc19dc60a779 -- src/ui src/main.tsx index.html e2e .github package.json package-lock.json src/core/chart src/core/tier src/core/grade tests/tooling/support tests/tooling/pure-boundary.test.ts)\" && ! grep -rnE \"fetch|XMLHttpRequest|WebSocket|EventSource|import\\(\" src/core/random && grep -q \"src/core/random/random.ts\" README.md && grep -q \"Math.random\" README.md && grep -q \"getRandomValues\" README.md && grep -qi \"seed\" README.md && npm run e2e`",
-    "status": "pending"
+    "status": "pass"
   }
 ]

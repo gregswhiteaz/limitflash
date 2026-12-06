@@ -4,7 +4,7 @@ title: Deal Advanced spots only from the 47 drillable spots
 status: To Do
 assignee: []
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T06:02:00Z'
+updated_date: '2026-12-06T07:28:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -45,6 +45,7 @@ Plan key: E01-S05 · Dream: limit-flash
 - [ ] #1 Given the table, When its seats are listed, Then there are exactly nine, in the order UTG, UTG+1, MP, LJ, HJ, CO, BTN, SB, BB [REQ-002.1]
 - [ ] #2 Given chart version 1, When the drillable spots are listed, Then there are exactly 47: all 52 chart spots except UTG raise, UTG raise-and-calls, UTG re-raise-not-mine, UTG+1 raise-and-calls and UTG+1 re-raise-not-mine, with UTG unopened and UTG re-raise included [REQ-002.2]
 - [ ] #3 Given a fixed seed, When 10,000 Advanced cards (spot and hand class) are drawn, Then none uses UTG raise, UTG raise-and-calls, UTG re-raise-not-mine, UTG+1 raise-and-calls or UTG+1 re-raise-not-mine [REQ-002.3]
+- [ ] #4 Given a fixed seed, When int(2**31 + 1) is drawn five times from createRandom, Then the values equal TLH Trainer's nextIntUnbiased for the same seed, so removing the rejection loop in src/core/random/random.ts fails a test (pins TASK-1.5 D-1 exact uniformity)
 <!-- AC:END -->
 
 ## Definition of Done
@@ -58,3 +59,9 @@ Plan key: E01-S05 · Dream: limit-flash
 - [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+AC added from TASK-1.5 follow-up (judge J-1-01 / review MINOR: no test pinned int(n) on the rejection path).
+<!-- SECTION:NOTES:END -->

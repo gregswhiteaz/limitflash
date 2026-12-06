@@ -1,17 +1,29 @@
 {
   "task": "TASK-1.5",
-  "stage": "build",
+  "stage": "done",
   "branch": "doit/TASK-1.5",
   "base_commit": "01cb1d41198cf3d21f25bbfc2fd6cc19dc60a779",
   "started": "2026-12-06T00:14:14",
-  "review_round": 0,
-  "judge_round": 0,
+  "review_round": 1,
+  "judge_round": 1,
   "sendbacks": 0,
   "gate_runs": 2,
-  "questions": 0,
-  "assumptions": 0,
+  "questions": 3,
+  "assumptions": 7,
   "escalations": 0,
-  "item_failures": {},
+  "item_failures": {
+    "SPEC-01": 0,
+    "SPEC-02": 0,
+    "SPEC-03": 0,
+    "SPEC-04": 0,
+    "SPEC-05": 0,
+    "SPEC-06": 0,
+    "SPEC-07": 0,
+    "SPEC-08": 0,
+    "SPEC-09": 0,
+    "SPEC-10": 0,
+    "SPEC-11": 0
+  },
   "locked_tests": {
     "src/core/random/random.test.ts": "c8cc1891bbc4dd70abd5200d21ee897024e2c8ce0c47ec02484ff430002d02ca",
     "tests/tooling/seeded-random-lint.test.ts": "cb299aa97390074e48695c846b76451fa50727c65fe94b7eafcf5ab5886c6958"
@@ -115,5 +127,12 @@
   },
   "history": [],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-1.5",
-  "spec_sha256": "21b083da2cae5a2d2d2f14a1da528e46ba26e3e86b44ddc50e7e6d47109cb44d"
+  "spec_sha256": "21b083da2cae5a2d2d2f14a1da528e46ba26e3e86b44ddc50e7e6d47109cb44d",
+  "review_findings": {
+    "1": 0
+  },
+  "judge_results": {
+    "1": "PASS"
+  },
+  "doc_id": "doc-9"
 }
