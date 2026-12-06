@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T22:47:00Z'
-updated_date: '2026-12-06T23:15:00Z'
+updated_date: '2026-12-06T23:16:00Z'
 labels:
   - follow-up
   - dream-limit-flash
@@ -44,4 +44,6 @@ Full spec: doit/TASK-1.15/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Build blocked: Prettier expands it(name, fn, IDENT). Spec revised (A-2) to a bare 30_000 literal per call; recorded deviation from first locked spec.
+
+Build: 30_000 ms timeout on the three 10,000-draw tests in advanced-card.raise.test.ts; gate PASS
 <!-- SECTION:NOTES:END -->
