@@ -1,0 +1,20 @@
+{
+  "task": "TASK-1.11",
+  "stage": "build",
+  "branch": "doit/TASK-1.11",
+  "base_commit": "cc98e6bb8d50b56b1f86b4a1a944f0e04ebb49b9",
+  "started": "2026-12-06T03:31:53",
+  "review_round": 0,
+  "judge_round": 0,
+  "sendbacks": 0,
+  "gate_runs": 0,
+  "questions": 0,
+  "assumptions": 0,
+  "escalations": 0,
+  "item_failures": {},
+  "locked_tests": {},
+  "test_snapshot": {},
+  "history": [],
+  "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-1.11",
+  "spec_sha256": "6f8f45328d25c35525d8abed153aebba3067923656afdd980237c9173740bcf3"
+}

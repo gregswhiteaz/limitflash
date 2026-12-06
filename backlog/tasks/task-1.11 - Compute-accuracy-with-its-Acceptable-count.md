@@ -1,10 +1,11 @@
 ---
 id: TASK-1.11
 title: Compute accuracy with its Acceptable count
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T06:02:00Z'
+updated_date: '2026-12-06T10:36:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -59,3 +60,14 @@ Plan key: E01-S09 · Dream: limit-flash
 - [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. src/core/accuracy: accuracyOf(answers) -> counts + raw ratio (time-outs count Wrong)
+2. Integer half-away-from-zero rounding to one decimal
+3. formatPercent / formatAcceptable / formatAccuracy ('95.0% (1 Acceptable)', '— (0 Acceptable)')
+4. Acceptance + rounding/threshold unit tests
+
+Full spec: doit/TASK-1.11/spec.md
+<!-- SECTION:PLAN:END -->

@@ -1,0 +1,68 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1",
+    "verification": "acceptance `src/core/accuracy/accuracy.test.ts::18 Correct, 1 Acceptable and 1 Wrong show 95.0% with 1 Acceptable`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#2",
+    "verification": "acceptance `src/core/accuracy/accuracy.test.ts::2 of 3 shows 66.7%, 1 of 1 shows 100.0% and 0 of 5 shows 0.0%`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#3",
+    "verification": "acceptance `src/core/accuracy/accuracy.test.ts::a time-out counts as an answered Wrong card`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#4",
+    "verification": "acceptance `src/core/accuracy/accuracy.test.ts::zero answered cards show an em dash`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#5, AC#1",
+    "verification": "acceptance `src/core/accuracy/accuracy.test.ts::the Acceptable count is always shown beside the percentage`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "AC#2",
+    "verification": "unit `src/core/accuracy/accuracy-rules.test.ts::rounds to one decimal, half away from zero, exactly`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-07",
+    "verifies": "AC#1, AC#3",
+    "verification": "unit `src/core/accuracy/accuracy-rules.test.ts::keeps the raw ratio unrounded for rank thresholds`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-08",
+    "verifies": "AC#1, AC#3",
+    "verification": "unit `src/core/accuracy/accuracy-rules.test.ts::accepts grades, answer records and any iterable`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-09",
+    "verifies": "AC#5",
+    "verification": "unit `src/core/accuracy/accuracy-rules.test.ts::rejects an unknown grade`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-10",
+    "verifies": "DoD#1, DoD#2, DoD#3",
+    "verification": "command `npm run lint && npm run typecheck && npm test && npm run test:tooling`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-11",
+    "verifies": "DoD#4, DoD#5, DoD#6, DoD#7, DoD#8",
+    "verification": "command `test -z \"$(git diff --name-only cc98e6bb8d50b56b1f86b4a1a944f0e04ebb49b9 -- src tests e2e .github package.json package-lock.json eslint.config.js vite.config.ts playwright.config.ts index.html README.md .prettierignore ':!src/core/accuracy')\" && test -f src/core/accuracy/accuracy.ts && ! grep -rnE \"fetch|XMLHttpRequest|WebSocket|EventSource|import\\(\" src/core/accuracy`",
+    "status": "pending"
+  }
+]
