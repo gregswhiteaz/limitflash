@@ -39,13 +39,13 @@
     "id": "SPEC-07",
     "verifies": "AC#3",
     "verification": "command (orchestrator-only, post-merge) `curl -fsS https://gregswhiteaz.github.io/limitflash/manifest.webmanifest | node -e \"const m=JSON.parse(require('fs').readFileSync(0,'utf8'));process.exit(m.start_url==='/limitflash/'&&m.scope==='/limitflash/'&&m.id==='/limitflash/'?0:1)\"` exits 0",
-    "status": "fail"
+    "status": "pass"
   },
   {
     "id": "SPEC-08",
     "verifies": "DoD#1, DoD#2, DoD#3",
     "verification": "manual \u2014 deferred to TASK-2.16 (user-only, post-deploy). The user records the results there with the",
-    "status": "fail"
+    "status": "pass"
   },
   {
     "id": "SPEC-09",

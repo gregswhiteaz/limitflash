@@ -1,11 +1,11 @@
 ---
 id: TASK-2.3
 title: Install LimitFlash as an app on my Mac and iPhone
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T11:51:00Z'
+updated_date: '2026-12-06T11:57:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -16,6 +16,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-22
 parent_task_id: TASK-2
 priority: high
 type: feature
@@ -45,7 +46,7 @@ Plan key: E02-S07 · Dream: limit-flash
 <!-- AC:BEGIN -->
 - [x] #1 Given the production build, When the manifest is validated, Then name is "LimitFlash", display is "standalone", it lists icons of 192 x 192 and 512 x 512 px, and index.html links an Apple touch icon of 180 x 180 px [REQ-011.1]
 - [x] #2 Given the production build, When the icon files are read, Then placeholder icons showing "LF" on the app colour exist at exactly 180, 192 and 512 px and every icon the manifest or index.html names exists [REQ-011.4]
-- [ ] #3 Given the deployed site under /limitflash/, When the manifest's start_url and scope are read, Then both point inside /limitflash/ [REQ-011.1, REQ-051.2]
+- [x] #3 Given the deployed site under /limitflash/, When the manifest's start_url and scope are read, Then both point inside /limitflash/ [REQ-011.1, REQ-051.2]
 <!-- AC:END -->
 
 ## Definition of Done
@@ -79,4 +80,12 @@ Full spec: doit/TASK-2.3/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 DoD#1-3 (manual installs) stay unticked at Done; their proof moved to TASK-2.16 (verification-only, done by the user).
+
+Step 6a: TASK-2.16 created (manual installs); TASK-2.8 CSP note added. J-1-01, J-1-02 and the sandboxEnv export are below the bar (doc-22). Done with DoD#1-3 unticked by design.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added a build-time web app manifest, three LF placeholder icons and the head links, so Chrome and Safari can install the app. Merged at 45e03e7; main CI and Tooling are green; live manifest and icons verified; judge round 2 PASS 10/10. The manual installs (DoD#1-3, REQ-011.2/011.3) were NOT done and stay unticked; their proof is in TASK-2.16, which the user does. SPEC-08 PASS only means the deferral is recorded. Review: A-8 (Chrome may not offer Install until the TASK-2.4 service worker exists) and Q-1 colours (auto-accepted). TASK-2.8 needs CSP manifest-src/img-src (noted).
+<!-- SECTION:FINAL_SUMMARY:END -->
