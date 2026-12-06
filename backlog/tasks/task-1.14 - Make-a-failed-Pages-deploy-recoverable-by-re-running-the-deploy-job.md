@@ -1,11 +1,11 @@
 ---
 id: TASK-1.14
 title: Make a failed Pages deploy recoverable by re-running the deploy job
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T09:56:00Z'
-updated_date: '2026-12-06T10:12:00Z'
+updated_date: '2026-12-06T10:16:00Z'
 labels:
   - follow-up
   - dream-limit-flash
@@ -14,6 +14,8 @@ dependencies:
   - TASK-2.2
 references:
   - doc-12
+documentation:
+  - doc-17
 parent_task_id: TASK-1
 priority: high
 type: task
@@ -29,8 +31,8 @@ Why: main CI run 47635466200 (merge of TASK-1.7, a2cdf8d) failed only in 'Deploy
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 Given ci.yml, When its jobs are read, Then the Pages artifact is built and uploaded by a job with no pages or id-token permission, and the deploy job runs only actions/deploy-pages (needs that job plus checks, unit and e2e; push to main only) and holds pages: write and id-token: write
-- [ ] #2 Given a main run whose deploy job failed after the artifact upload succeeded, When only the failed jobs are re-run, Then exactly one github-pages artifact exists for the run and the re-run can deploy
-- [ ] #3 Given the change is merged, When main's CI runs, Then deploy and deployed-smoke both succeed and the live site returns 200 under /limitflash/
+- [x] #2 Given a main run whose deploy job failed after the artifact upload succeeded, When only the failed jobs are re-run, Then exactly one github-pages artifact exists for the run and the re-run can deploy
+- [x] #3 Given the change is merged, When main's CI runs, Then deploy and deployed-smoke both succeed and the live site returns 200 under /limitflash/
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -50,4 +52,12 @@ Full spec: doit/TASK-1.14/spec.md
 Build: pages-build job (build + upload, no write permissions, persist-credentials false); deploy runs only deploy-pages; workflow test re-pinned (strengthen-only, tooling 19->20); README recovery note. Gate PASS (115 lines, 3 files). SPEC-04: branch CI 47636390805 green with pages-build, deploy, deployed-smoke skipped; Tooling 47636390728 green.
 
 SPEC-08 live proof: main CI 47636926341 all six jobs success on 9cb8a1b; one github-pages artifact; live URL 200. Main green again (was red since 47635466200). SPEC-05 optional re-run not exercised.
+
+Step 6a: no follow-ups (fix story; J-2-01 recorded only). Main green again.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Split the Pages deploy into an unprivileged pages-build job (persist-credentials false; builds and uploads the github-pages artifact once) and a deploy job that only runs deploy-pages, so 'Re-run failed jobs' no longer uploads a second artifact. Also resolves TASK-2.2's security MINOR (build no longer holds pages/id-token write). Verified: npm test 94 + tooling 20 pass, judge round 2 PASS on 8 items; after merge 9cb8a1b main CI 47636926341 had all six jobs green, 1 artifact, live site 200. Assumptions A-1..A-5 to review (A-1: deploy keeps contents: read). Risk: SPEC-05 live re-run not exercised (no real failure; optional); artifact expires after one day, so push a new commit then.
+<!-- SECTION:FINAL_SUMMARY:END -->

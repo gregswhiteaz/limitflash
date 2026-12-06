@@ -1,0 +1,80 @@
+{
+  "round": 2,
+  "test_suite": {
+    "command": "npm test && npm run test:tooling",
+    "result": "PASS",
+    "passed": 114,
+    "failed": 0,
+    "notes": "Re-run in round 2. npm test: 21 files, 94 passed. test:tooling: 6 files, 20 passed (20). Lint and typecheck exit 0."
+  },
+  "end_to_end": {
+    "command": "Run command N/A (CI-only). Live check: gh run view 47636926341 --json headSha,event,headBranch,jobs; gh api .../runs/47636926341/artifacts; curl https://gregswhiteaz.github.io/limitflash/",
+    "result": "PASS",
+    "expected": "A push run on main at merge SHA 9cb8a1b, all six jobs success, exactly one github-pages artifact, live site 200 with /limitflash/assets/ references.",
+    "actual": "Run 47636926341: event push, headBranch main, headSha 9cb8a1bcbed40ad9b1605a35f2728d691a1c05bd (equal to origin/main), attempt 1, conclusion success. All six jobs are success: Lint and typecheck, Unit tests with coverage, E2E, Build the Pages artifact, Deploy to GitHub Pages, Smoke test the deployed site. Artifacts: total 1, github-pages 1, created 10:11:25Z inside the Build the Pages artifact job window (10:11:03-10:11:28), before Deploy started at 10:11:32. The latest github-pages deployment is for SHA 9cb8a1b. curl gives 200, and the HTML references /limitflash/assets/index-CZ7X_dMN.js and index-av2rGyKt.css, both 200. A missing asset path gives 404, as a control."
+  },
+  "integrity": {
+    "result": "PASS",
+    "notes": "doit.py test-integrity TASK-1.14 exits 0. git diff --stat bcb9f2c HEAD -- . ':!doit' ':!backlog' is empty, so no product, test or workflow file changed since the round-1 build commit. The full diff bcb9f2c..HEAD touches only doit/TASK-1.14 bookkeeping (changes.md evidence, round-1 judge and review files, spec-items/state status) and the backlog task file. Round-1 integrity findings carry forward: the locked workflows.test.ts sha matches, edits are strengthen-only, and there is no special-casing."
+  },
+  "items": [
+    {
+      "spec": "SPEC-01",
+      "result": "PASS",
+      "evidence": "Carried forward and re-verified: the product is unchanged since bcb9f2c, and test:tooling has 20/20 passing including the pages-build it. My independent ci.yml structure parse runs 30 checks with 0 failures. Round-1 mutations each fail the shape tests. New live evidence: in main run 47636926341 the single github-pages artifact was created during the Build the Pages artifact job, and Deploy only consumed it."
+    },
+    {
+      "spec": "SPEC-02",
+      "result": "PASS",
+      "evidence": "Carried forward and re-verified: the workflows.test.ts deploy and job-list its pass. The independent parse confirms six jobs in order, deploy needs pages-build, the only uses is actions/deploy-pages, there is no run step, and the write scopes appear once each. Live: Deploy to GitHub Pages started after Build the Pages artifact completed, and it succeeded."
+    },
+    {
+      "spec": "SPEC-03",
+      "result": "PASS",
+      "evidence": "npm run test:tooling → 'Test Files 6 passed (6)', 'Tests 20 passed (20)', exit 0."
+    },
+    {
+      "spec": "SPEC-04",
+      "result": "PASS",
+      "evidence": "Carried forward from round 1: branch CI 47636390805 on bcb9f2c is success with the three Pages jobs skipped, and Tooling 47636390728 is success. The product is unchanged since bcb9f2c, so this still holds."
+    },
+    {
+      "spec": "SPEC-05",
+      "result": "PASS",
+      "exercised": false,
+      "evidence": "NOT EXERCISED. The spec defines this item as optional, run only after a real deploy failure (A-3, and SPEC-05: 'if no real deploy failure happens, it is recorded as \"not exercised\"'). No such failure occurred. The only main CI run after the merge is 47636926341, attempt 1, success, and there is no re-run attempt. Under the spec's own wording, the item is satisfied by being recorded as not exercised, so it is scored PASS on that basis only, not on live observation. AC#2 is otherwise proven by: SPEC-01 and SPEC-02 PASS (the only upload is in pages-build; deploy has no upload, so a 'Re-run failed jobs' of deploy/deployed-smoke cannot add an artifact); the live main run, which shows exactly 1 github-pages artifact produced by pages-build before deploy; and the §3 evidence that a prior attempt's artifact is visible to a later attempt. What remains unproven live is GitHub's re-run selection behaviour, that pages-build is not re-run. That relies on GitHub's documented semantics."
+    },
+    {
+      "spec": "SPEC-06",
+      "result": "PASS",
+      "evidence": "grep '**Re-run failed jobs**' → 1. grep '`pages-build`' → 3. 'three parallel jobs' → 0. tests/readme.test.ts is in the passing npm test run, and README.md is unchanged since bcb9f2c."
+    },
+    {
+      "spec": "SPEC-07",
+      "result": "PASS",
+      "evidence": "npm run lint exits 0, npm run typecheck exits 0, and npm test passes 94 tests (same as base). The main run's e2e job is success."
+    },
+    {
+      "spec": "SPEC-08",
+      "result": "PASS",
+      "evidence": "gh run view 47636926341 → event push, headBranch main, headSha 9cb8a1bcbed4… (= git ls-remote origin main), conclusion success, and all six jobs success. gh api artifacts → total_count 1, github-pages count 1. My own curl of https://gregswhiteaz.github.io/limitflash/ → 200, with the HTML containing /limitflash/assets/ (2 references, both assets 200). The latest github-pages deployment record is for SHA 9cb8a1b. My independent live holdout check (run header, 6/6 jobs, artifact count, deployment SHA, site and assets) exits 0. The evidence in changes.md matches what I observed."
+    }
+  ],
+  "findings": [
+    {
+      "id": "J-2-01",
+      "severity": "LOW",
+      "spec": "SPEC-05",
+      "expected_vs_actual": "Expected: optionally, a live 'Re-run failed jobs' after a real deploy failure showing one artifact and no pages-build re-run. Actual: not exercised, because no deploy failure has occurred since the merge. This is permitted by the spec (A-3). AC#2 rests on the workflow shape (SPEC-01/02), the single live artifact, and GitHub's re-run semantics.",
+      "fix": "None required. If a real deploy failure happens later, run the SPEC-05 verification on that run."
+    },
+    {
+      "id": "J-1-01",
+      "severity": "LOW",
+      "spec": "SPEC-02",
+      "expected_vs_actual": "Carried from round 1: deploy keeps contents: read although it does no checkout. This follows A-1 and is not a defect.",
+      "fix": "None required."
+    }
+  ],
+  "summary": "Round 2: all eight items are recorded PASS. SPEC-08 is verified live: main CI 47636926341 at 9cb8a1b (push, attempt 1) has all six jobs success, exactly 1 github-pages artifact produced by pages-build, and the live site returns 200 with /limitflash/assets/ references. SPEC-05 was NOT EXERCISED, because no real deploy failure occurred. It is scored PASS only because the spec makes it optional and says to record it as not exercised. AC#2 is otherwise covered by SPEC-01/02 and the single-artifact live run. No product file has changed since bcb9f2c, integrity is clean, and the suites are green (94 unit, 20 tooling). There are no blocking findings."
+}

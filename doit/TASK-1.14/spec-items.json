@@ -27,7 +27,7 @@
     "id": "SPEC-05",
     "verifies": "AC#2",
     "verification": "manual (orchestrator-only, optional, post-merge) `gh api repos/gregswhiteaz/limitflash/actions/runs/<id>/artifacts --jq '[.artifacts[] | select(.name == \"github-pages\")] | length'` \u2192 `1`; `gh run view <id> --attempt 2 --json jobs --jq '.jobs[].name'` does not list \"Build the Pages artifact\"",
-    "status": "fail"
+    "status": "pass"
   },
   {
     "id": "SPEC-06",
@@ -45,6 +45,6 @@
     "id": "SPEC-08",
     "verifies": "AC#3",
     "verification": "manual (orchestrator-only, post-merge) `gh run list --workflow ci.yml --branch main --event push -L 1 --json databaseId,headSha,conclusion` \u2192 headSha = merge SHA, conclusion `success`; `gh run view <id> --json jobs --jq '.jobs[] | \"\\(.name)=\\(.conclusion)\"'` \u2192 all six `success`; `curl -sS -o /dev/null -w '%{http_code}' https://gregswhiteaz.github.io/limitflash/` \u2192 `200`; `curl -fsS https://gregswhiteaz.github.io/limitflash/ | grep -c '/limitflash/assets/'` \u2265 1",
-    "status": "fail"
+    "status": "pass"
   }
 ]
