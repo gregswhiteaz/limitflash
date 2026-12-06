@@ -1,10 +1,11 @@
 ---
 id: TASK-1.5
 title: Provide one seeded random source for every random choice
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T06:02:00Z'
+updated_date: '2026-12-06T07:19:00Z'
 labels:
   - dream-limit-flash
 milestone: m-0
@@ -57,3 +58,14 @@ Plan key: E01-S12 · Dream: limit-flash
 - [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. src/core/random/random.ts: port TLH xoshiro128** + SplitMix32, exact int(n), pick; createRandom(seed), isSeed, clockSeed
+2. Pinned first values for seeds 0/1/max; quick distribution check in normal suite
+3. ESLint no-restricted-properties for Math.random/getRandomValues outside the random module; sandbox tooling test
+4. README note
+
+Full spec: doit/TASK-1.5/spec.md
+<!-- SECTION:PLAN:END -->
