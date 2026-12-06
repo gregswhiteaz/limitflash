@@ -1,17 +1,41 @@
 {
   "task": "TASK-1.1",
-  "stage": "build",
+  "stage": "done",
   "branch": "doit/TASK-1.1",
   "base_commit": "18e13f5224c17590c6e96f06954ce2cbd8ebb8e9",
   "started": "2026-12-05T23:11:04",
-  "review_round": 0,
-  "judge_round": 0,
+  "review_round": 1,
+  "judge_round": 1,
   "sendbacks": 0,
   "gate_runs": 3,
-  "questions": 0,
-  "assumptions": 0,
+  "questions": 1,
+  "assumptions": 14,
   "escalations": 0,
-  "item_failures": {},
+  "item_failures": {
+    "SPEC-01": 0,
+    "SPEC-02": 0,
+    "SPEC-03": 0,
+    "SPEC-04": 0,
+    "SPEC-05": 0,
+    "SPEC-06": 0,
+    "SPEC-07": 0,
+    "SPEC-08": 0,
+    "SPEC-09": 0,
+    "SPEC-10": 0,
+    "SPEC-11": 0,
+    "SPEC-12": 0,
+    "SPEC-13": 0,
+    "SPEC-14": 0,
+    "SPEC-15": 0,
+    "SPEC-16": 0,
+    "SPEC-17": 0,
+    "SPEC-18": 0,
+    "SPEC-19": 0,
+    "SPEC-20": 0,
+    "SPEC-21": 0,
+    "SPEC-22": 0,
+    "SPEC-23": 0
+  },
   "locked_tests": {
     "e2e/smoke.spec.ts": "6d055538e1b55474993faa78d5f81eff6d1ab68333e62dbd4b06ea9670762c50",
     "tests/tooling/commands.test.ts": "578d1b395e2abdf5f7ae4ebe0e4f9496c9ac63765009002876bfedb8d41e7e85",
@@ -69,5 +93,12 @@
   },
   "history": [],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-1.1",
-  "spec_sha256": "7a3105a5f35a2a1389b9632b82dbdc12e3509d9c5bac1a302738dfc3f7d898b2"
+  "spec_sha256": "7a3105a5f35a2a1389b9632b82dbdc12e3509d9c5bac1a302738dfc3f7d898b2",
+  "review_findings": {
+    "1": 0
+  },
+  "judge_results": {
+    "1": "PASS"
+  },
+  "doc_id": "doc-5"
 }

@@ -36,3 +36,6 @@ runtime `react`, `react-dom` (the app); dev `vite`, `@vitejs/plugin-react` (buil
 
 ## SPEC-18 run IDs
 (recorded by the orchestrator)
+
+- R1 = 0657b1bf875dc21f30a299df97ae6968c6193cc2 (adds tests/red-probe.test.ts only), CI run 47617885577: conclusion failure; Unit tests with coverage = failure, Lint and typecheck = success, E2E = success.
+- R2 = b7953951f7d7a3f599e8822ef377ab19154da39e (`git revert --no-edit` of R1), CI run 47617995307: conclusion success (all 3 jobs green).
