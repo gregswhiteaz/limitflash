@@ -1,0 +1,62 @@
+{
+  "task": "TASK-5.2",
+  "phase": "fix",
+  "run": 2,
+  "result": "PASS",
+  "changed_lines": 440,
+  "changed_files": [
+    "README.md",
+    "e2e/raise-action.spec.ts",
+    "src/core/deal/advanced-card-raise-rules.test.ts",
+    "src/core/deal/advanced-card.raise.test.ts",
+    "src/core/deal/advanced-card.ts",
+    "src/ui/AdvancedDrill.raise.test.tsx"
+  ],
+  "checks": [
+    {
+      "name": "test command",
+      "status": "pass",
+      "detail": "$ npm test && npm run e2e\nexit 0\n.ts:189:3 \u203a Hand tiers page 2 passes the layout sweep (1.1s)\n  -  148 [webkit-1280x800] \u203a e2e/layout-sweep.spec.ts:253:1 \u203a drill-card check fails on a page taller than 375 x 667 and passes when it fits\n  \u2713  145 [webkit-1280x800] \u203a e2e/layout-sweep.spec.ts:189:3 \u203a Advanced drill card passes the layout sweep (1.0s)\n  \u2713  144 [webkit-1280x800] \u203a e2e/layout-sweep.spec.ts:189:3 \u203a Hand tiers last page passes the layout sweep (1.2s)\n  -  150 [webkit-1280x800] \u203a e2e/layout-sweep.spec.ts:287:1 \u203a in-view check fails on a cut-off link, names it and passes when it fits\n  -  149 [webkit-1280x800] \u203a e2e/layout-sweep.spec.ts:270:1 \u203a origin check fails on a request to another origin and names it\n  \u2713  153 [webkit-1280x800] \u203a e2e/smoke.spec.ts:29:1 \u203a app shell requests only its own origin (548ms)\n  \u2713  154 [webkit-1280x800] \u203a e2e/smoke.spec.ts:39:1 \u203a Home's only interactive controls are the registered activity entries (499ms)\n  \u2713  151 [webkit-1280x800] \u203a e2e/smoke.spec.ts:6:1 \u203a app shell loads with a visible root and no axe violations (1.0s)\n  \u2713  152 [webkit-1280x800] \u203a e2e/smoke.spec.ts:17:1 \u203a axe helper fails on a violation and passes when it is fixed (1.1s)\n\n  22 skipped\n  132 passed (23.8s)\n(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:\n  - import \"./tools/pwa/install-plugin\" without a file extension (vite.config.ts:3:31). Add the file extension\n  - import \"./tools/pwa/precache-plugin\" without a file extension (vite.config.ts:4:32). Add the file extension\n  - import \"./app-icons\" without a file extension (tools/pwa/install-plugin.ts:2:53). Add the file extension\nSet `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.\n[WebServer] (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:\n[WebServer]   - import \"./tools/pwa/install-plugin\" without a file extension (vite.config.ts:3:31). Add the file extension\n[WebServer]   - import \"./tools/pwa/precache-plugin\" without a file extension (vite.config.ts:4:32). Add the file extension\n[WebServer]   - import \"./app-icons\" without a file extension (tools/pwa/install-plugin.ts:2:53). Add the file extension\n[WebServer] Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.\n[WebServer] (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:\n[WebServer]   - import \"./tools/pwa/install-plugin\" without a file extension (vite.config.ts:3:31). Add the file extension\n[WebServer]   - import \"./tools/pwa/precache-plugin\" without a file extension (vite.config.ts:4:32). Add the file extension\n[WebServer]   - import \"./app-icons\" without a file extension (tools/pwa/install-plugin.ts:2:53). Add the file extension\n[WebServer] Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.\n"
+    },
+    {
+      "name": "lint command",
+      "status": "pass",
+      "detail": "$ npm run lint\nexit 0\n\n> limitflash@0.1.0 lint\n> eslint . --max-warnings 0 && prettier --check .\n\nChecking formatting...\nAll matched files use Prettier code style!\n"
+    },
+    {
+      "name": "typecheck command",
+      "status": "pass",
+      "detail": "$ npm run typecheck\nexit 0\n\n> limitflash@0.1.0 typecheck\n> tsc -p tsconfig.json\n\n"
+    },
+    {
+      "name": "spec unchanged",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "scope budget (lines)",
+      "status": "pass",
+      "detail": "440 changed lines vs budget 520 (fail above 1040)"
+    },
+    {
+      "name": "scope budget (files)",
+      "status": "pass",
+      "detail": "6 files vs budget 6"
+    },
+    {
+      "name": "files outside spec",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "all changes listed in changes.md",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test integrity",
+      "status": "pass",
+      "detail": ""
+    }
+  ]
+}

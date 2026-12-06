@@ -89,7 +89,10 @@ prior action is an ordered list of `{seat, kind}` (`src/core/prior-action/seat-a
 every dealt list against the prior-action classifier. Each prior action shows on its seat as a marker
 word (Fold, Limp, Complete, Call, Raise, Re-raise), and the whole action reads as one line below the
 table, built by `src/core/prior-action/action-line.ts`, e.g. "MP limps, HJ limps. You're on the CO." or
-"Folded to you. You're on the BTN.". There are no answer buttons yet: answers and the
+"Folded to you. You're on the BTN.". Raise and raise-and-calls cards (`dealAdvancedCard` with an explicit
+spot list) get a generated story: one raiser, with limps or folds before it for raise and 1–2 callers
+after it for raise-and-calls, e.g. "UTG raises, MP calls. You're on the CO."; the drill deals them once
+level unlocking (TASK-5.7) arrives. There are no answer buttons yet: answers and the
 next card come later, so the screen stays on its card until Back to Home.
 
 Each screen or state also adds one `SWEEP_STATES` entry in `e2e/layout-sweep.spec.ts`. For every entry
