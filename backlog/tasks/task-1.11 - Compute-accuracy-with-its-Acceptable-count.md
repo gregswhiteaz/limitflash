@@ -1,11 +1,11 @@
 ---
 id: TASK-1.11
 title: Compute accuracy with its Acceptable count
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T10:36:00Z'
+updated_date: '2026-12-06T10:45:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -16,6 +16,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-19
 parent_task_id: TASK-1
 priority: high
 type: task
@@ -42,23 +43,23 @@ Plan key: E01-S09 · Dream: limit-flash
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given 18 Correct, 1 Acceptable and 1 Wrong answers, When accuracy is computed and formatted, Then it shows "95.0%" with "1 Acceptable" next to it [REQ-009.1, REQ-009.3]
-- [ ] #2 Given 2 Correct and 1 Wrong answers, When accuracy is formatted, Then it shows "66.7%"; given 1 Correct of 1 it shows "100.0%"; given 0 Correct of 5 it shows "0.0%" [REQ-009.1]
-- [ ] #3 Given 19 Correct answers and 1 time-out, When accuracy is computed, Then the time-out counts as an answered Wrong card and accuracy is "95.0%" [REQ-009.2]
-- [ ] #4 Given zero answered cards, When accuracy is formatted, Then it shows "—" [REQ-009.4]
-- [ ] #5 Given any set of graded answers, When the formatted accuracy is produced, Then the output always carries the Acceptable count alongside the percentage (for example "0 Acceptable" when there are none) [REQ-009.3]
+- [x] #1 Given 18 Correct, 1 Acceptable and 1 Wrong answers, When accuracy is computed and formatted, Then it shows "95.0%" with "1 Acceptable" next to it [REQ-009.1, REQ-009.3]
+- [x] #2 Given 2 Correct and 1 Wrong answers, When accuracy is formatted, Then it shows "66.7%"; given 1 Correct of 1 it shows "100.0%"; given 0 Correct of 5 it shows "0.0%" [REQ-009.1]
+- [x] #3 Given 19 Correct answers and 1 time-out, When accuracy is computed, Then the time-out counts as an answered Wrong card and accuracy is "95.0%" [REQ-009.2]
+- [x] #4 Given zero answered cards, When accuracy is formatted, Then it shows "—" [REQ-009.4]
+- [x] #5 Given any set of graded answers, When the formatted accuracy is produced, Then the output always carries the Acceptable count alongside the percentage (for example "0 Acceptable" when there are none) [REQ-009.3]
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
-- [ ] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
-- [ ] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
-- [ ] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
-- [ ] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
-- [ ] #6 No new request to another origin is added [REQ-049.1]
-- [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
-- [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+- [x] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [x] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [x] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [x] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [x] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [x] #6 No new request to another origin is added [REQ-049.1]
+- [x] #7 README or docs updated when a command, setting or behaviour visible to the user changes
+- [x] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -71,3 +72,17 @@ Plan key: E01-S09 · Dream: limit-flash
 
 Full spec: doit/TASK-1.11/spec.md
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Build: src/core/accuracy (accuracyOf, formatPercent, formatAcceptable, formatAccuracy; exact integer rounding). Gate PASS. SPEC-10: branch CI 47639516454 green on b9bc262. SPEC-11: diff/network check exit 0.
+
+Step 6a: no follow-ups (4 non-blocking items below the bar, in doc-19).
+<!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added pure module src/core/accuracy/accuracy.ts: accuracyOf, formatPercent, formatAcceptable, formatAccuracy. Accuracy is (Correct+Acceptable)/answered, rounded half away from zero to one decimal with exact integer math. Time-outs count as Wrong, 0 answered shows an em dash, and the Acceptable count is always shown. Verified by judge round 1 PASS 11/11 (BigInt rounding check over 1M cases, all mutants caught), npm test 106 pass, tooling 20 pass. Review assumptions A-1..A-8 and the auto-accepted Q-1/Q-2 joined strings. TASK-1.9 must name its record fields grade and timedOut (note added). Four non-blocking nits are not tracked.
+<!-- SECTION:FINAL_SUMMARY:END -->

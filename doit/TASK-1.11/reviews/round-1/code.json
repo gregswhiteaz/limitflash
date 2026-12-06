@@ -1,0 +1,29 @@
+{"reviewer": "code", "round": 1,
+ "rubric": [
+  {"item": "SPEC-01 correctness", "result": "pass"}, {"item": "SPEC-01 test strength", "result": "pass"},
+  {"item": "SPEC-02 correctness", "result": "pass"}, {"item": "SPEC-02 test strength", "result": "pass"},
+  {"item": "SPEC-03 correctness", "result": "pass"}, {"item": "SPEC-03 test strength", "result": "pass"},
+  {"item": "SPEC-04 correctness", "result": "pass"}, {"item": "SPEC-04 test strength", "result": "pass"},
+  {"item": "SPEC-05 correctness", "result": "pass"}, {"item": "SPEC-05 test strength", "result": "pass"},
+  {"item": "SPEC-06 correctness", "result": "pass"}, {"item": "SPEC-06 test strength", "result": "pass"},
+  {"item": "SPEC-07 correctness", "result": "pass"}, {"item": "SPEC-07 test strength", "result": "pass"},
+  {"item": "SPEC-08 correctness", "result": "pass"}, {"item": "SPEC-08 test strength", "result": "pass"},
+  {"item": "SPEC-09 correctness", "result": "pass"}, {"item": "SPEC-09 test strength", "result": "pass"},
+  {"item": "SPEC-10 correctness", "result": "pass"}, {"item": "SPEC-10 test strength", "result": "pass"},
+  {"item": "SPEC-11 correctness", "result": "pass"}, {"item": "SPEC-11 test strength", "result": "pass"},
+  {"item": "scope", "result": "pass"}, {"item": "concision", "result": "pass"}, {"item": "clarity", "result": "pass"},
+  {"item": "lean CI rule", "result": "pass"}
+ ],
+ "findings": [
+  {"fingerprint": "src/core/accuracy/accuracy-rules.test.ts:null-ratio-passes-false-threshold-lines", "severity": "NIT",
+   "file": "src/core/accuracy/accuracy-rules.test.ts", "line": 52,
+   "issue": "With `ratio ?? NaN`, a null ratio makes every `>= t` comparison false, so the expected-false lines (47, 54, 56) would pass on their own if ratio were null.",
+   "evidence": "Mutant `ratio: null` is still killed: line 46 toBe(1899/2000), line 60 toBe(0.85) and the expected-true lines 53/55/57 fail (3 tests fail). So a null ratio cannot get through the test as a whole.",
+   "fix": "Optional: in ratioOf, add `expect(r).not.toBeNull()` before returning, so each threshold line fails on null by itself."},
+  {"fingerprint": "src/core/accuracy/accuracy.ts:timed-out-unknown-grade-not-rejected", "severity": "NIT",
+   "file": "src/core/accuracy/accuracy.ts", "line": 28,
+   "issue": "`{grade: <corrupt>, timedOut: true}` counts as Wrong without the A-7 RangeError, because the time-out check runs before the grade check.",
+   "evidence": "A-3 says a time-out counts as Wrong 'whatever its grade says', so this matches the spec. It is only noted because A-7's fail-closed intent does not cover corrupt grades on time-out records.",
+   "fix": "None needed under the current spec. If fail-closed should take precedence, check the grade first and override afterwards."}
+ ],
+ "summary": "Clean. Rounding: tenths = floor((2000c+a)/(2a)) = floor(1000c/a + 1/2), using non-negative safe integers, so `%`-based floor is exact and half-up equals half away from zero. SPEC-06 loop calls the real formatPercent against an independent BigInt reference and is not circular. It sets ratio = c/a correctly, so ratio-based formatters are also tested, and they fail (toFixed and Math.round mutants killed, as is a half-even mutant). acceptable=0 in the loop is covered by SPEC-05 (onlyCorrect mutant killed). The `ratio ?? NaN` change still fails on a null ratio (mutant killed in SPEC-01/03/07). Time-out override `timedOut === true || grade === 'wrong'` matches A-3 (ignore-timeout mutant killed by SPEC-03). Ratio-rounding mutants (to 0.001 or 0.1) are killed. Lean CI: there is no CI, tooling or e2e change, and the 80,600-case loop runs in about 10 ms, so it is not a slow test. Two NITs only."}

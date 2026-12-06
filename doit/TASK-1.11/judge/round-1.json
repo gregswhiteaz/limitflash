@@ -1,0 +1,31 @@
+{"round": 1,
+ "test_suite": {"command": "npm test", "result": "PASS", "passed": 106, "failed": 0,
+   "notes": "On HEAD b9bc262: Test Files 25 passed (25), Tests 106 passed (106); coverage 100% lines overall. npm run lint (eslint --max-warnings 0 + prettier) exit 0, npm run typecheck exit 0, npm run test:tooling 20 passed (20). CI run 47639516454: conclusion success, headSha b9bc262edeaaf97cafddf521fb4da5d749e165f5 (Pages deploy jobs skipped on non-main branch)."},
+ "end_to_end": {"command": "Fresh Node script importing src/core/accuracy/accuracy.ts directly, plus npx vitest run src/core/accuracy, plus the spec section-10 mutation scenario run in a throwaway worktree",
+   "result": "PASS",
+   "expected": "Exact counts/ratio and one-decimal half-away-from-zero percent text for every count, em dash and '— (0 Acceptable)' when empty, '<pct> (<n> Acceptable)' joined text, RangeError for unknown grades; each spec mutant fails the suite",
+   "actual": "All 117 holdout assertions passed. Independent BigInt quotient/remainder rounding reference matched formatPercent on all 721,800 (c, a) pairs with a <= 1200 and nonzero Acceptable counts, on every (c, a) with a <= 250 driven through accuracyOf with varying Correct/Acceptable splits, and on 300,330 large-count cases (a up to MAX_SAFE_INTEGER/2000, plus exact-half constructions). Mutants: toFixed -> SPEC-06 fails (23/80); Math.round*1000/10 -> SPEC-06 fails (201/400); ignore timedOut -> SPEC-03 fails; credit only Correct -> SPEC-01, SPEC-05, SPEC-07 fail; ratio rounded to 0.1 -> SPEC-01, SPEC-03, SPEC-07 fail; half-down rounding -> SPEC-06, SPEC-07 fail."},
+ "integrity": {"result": "PASS",
+   "notes": "doit.py test-integrity TASK-1.11 exit 0, no output. git diff cc98e6b..b9bc262 touches only src/core/accuracy/** under product paths plus doit/backlog metadata. Module has no special-casing of test inputs, no hard-coded expected values, no early returns dodging checks; tests import the real module with no mocks; SPEC-06 reference is an independent BigInt computation, not the unit under test."},
+ "items": [
+  {"spec": "SPEC-01", "result": "PASS", "evidence": "vitest test passes and asserts toEqual on the full Accuracy value plus all three exact strings; holdout: 18C/1A/1W (also reversed order) -> {20,18,1,1,0.95}, '95.0%', '1 Acceptable', '95.0% (1 Acceptable)'; credit-only-Correct mutant fails it."},
+  {"spec": "SPEC-02", "result": "PASS", "evidence": "Test asserts '66.7%', '100.0%', '0.0%'; holdout confirms these plus all-Acceptable 1/1 -> '100.0%' and 2A+1W -> '66.7%'."},
+  {"spec": "SPEC-03", "result": "PASS", "evidence": "Test covers time-out as grade wrong and as grade correct; holdout adds timedOut with grade acceptable, all-time-out lists ('0.0% (0 Acceptable)'), and timedOut:false letting grade decide. Ignore-timedOut mutant fails the suite."},
+  {"spec": "SPEC-04", "result": "PASS", "evidence": "Test asserts ratio null, '—' and '— (0 Acceptable)'; holdout: empty array, Set, generator and Map iterator all give zero counts, ratio null, a single U+2014 character, and '— (0 Acceptable)'."},
+  {"spec": "SPEC-05", "result": "PASS", "evidence": "Test checks the four listed literals and the composition; holdout also checks '100.0% (1234 Acceptable)' and a mixed list with time-outs and 3 Acceptable."},
+  {"spec": "SPEC-06", "result": "PASS", "evidence": "Test pins the 9 worked examples and loops a<=400 against BigInt; holdout independent reference matched on 721,800 pairs (a<=1200, Acceptable nonzero), all a<=250 through accuracyOf with mixed splits, and 300k+ large counts up to MAX_SAFE_INTEGER/2000. toFixed, Math.round and half-down mutants all fail SPEC-06."},
+  {"spec": "SPEC-07", "result": "PASS", "evidence": "1899/2000 ratio === 0.9495, >= 0.95 false, text '95.0%'; all threshold edges hold; holdout asserts ratio non-null and ratio === c/a for every a<=200 with Acceptable mixed in, plus 1C+89A of 100 >= 0.9 true and 1C+88A false. Ratio-rounding mutant fails."},
+  {"spec": "SPEC-08", "result": "PASS", "evidence": "Test covers Grade objects, records with extra fields, generator; holdout additionally: Set input, frozen input, duplicate references count again; counts sum to answered in every case."},
+  {"spec": "SPEC-09", "result": "PASS", "evidence": "Test asserts RangeError and exact messages for 'timeout' and 25 x; holdout: exactly-20-char grade echoed without '...', 21 chars truncated, undefined/null/''/'Correct'/42/'major' all throw RangeError with 'Unknown grade <value>'."},
+  {"spec": "SPEC-10", "result": "PASS", "evidence": "npm run lint && typecheck && npm test && npm run test:tooling exit 0; 25 files / 106 tests; tooling 20 tests; accuracy.ts 100% lines/branches/functions; CI 47639516454 green on b9bc262."},
+  {"spec": "SPEC-11", "result": "PASS", "evidence": "Re-ran the spec command on b9bc262: exit 0 (no out-of-scope product/config files changed, module exists, no network API in src/core/accuracy)."}
+ ],
+ "findings": [
+  {"id": "J-1-01", "severity": "LOW", "spec": "SPEC-09",
+   "expected_vs_actual": "Product behaviour is correct (a grade of exactly 20 characters is echoed without '...'), but the suite does not pin that boundary: changing the truncation condition so exactly-20 values get '...' leaves all 9 tests green.",
+   "fix": "Optional: add an assertion that a 20-character unknown grade is echoed in full without '...'."},
+  {"id": "J-1-02", "severity": "LOW", "spec": "SPEC-09",
+   "expected_vs_actual": "A grade that is a null-prototype object makes accuracyOf throw TypeError ('Cannot convert object to primitive value') instead of RangeError('Unknown grade ...'). Still fails closed; only reachable with non-JSON input, so not blocking.",
+   "fix": "Optional: produce the echo text in a way that cannot throw for any value."}
+ ],
+ "summary": "All 11 SPEC items PASS. Suite 106/106, tooling 20/20, lint/typecheck clean, CI green on b9bc262. Independent BigInt rounding reference agrees with formatPercent across a<=1200 exhaustively, nonzero Acceptable splits, and large counts up to MAX_SAFE_INTEGER/2000. All spec mutation steps are caught. Integrity clean. Two LOW non-blocking findings; no blocking findings."}

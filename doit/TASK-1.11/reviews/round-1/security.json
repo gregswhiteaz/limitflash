@@ -1,0 +1,9 @@
+{"reviewer": "security", "round": 1,
+ "findings": [
+  {"fingerprint": "src/core/accuracy/accuracy.ts:string-coercion-of-corrupt-grade",
+   "severity": "NIT", "file": "src/core/accuracy/accuracy.ts", "line": 32,
+   "issue": "String(grade) on a corrupt non-string grade (e.g. an object whose toString is missing or throws) raises a TypeError instead of the documented RangeError. It still fails closed and no value is echoed, so this only changes the error type.",
+   "evidence": "future E02 storage record {grade: <object without a callable toString>} -> accuracyOf loop -> else branch -> String(grade) throws TypeError before the RangeError is built. Records parsed from JSON storage give plain objects whose toString works, so this is practically unreachable today.",
+   "fix": "Optional: use typeof grade === 'string' ? grade : typeof grade for the echo. No action needed for this task."}
+ ],
+ "summary": "accuracy.ts is pure, synchronous code with no I/O, randomness, secrets, logging, regex, recursion or new dependencies. The trust boundary in spec section 8 (records from on-device storage) fails closed: an unknown grade throws a RangeError and its echo is capped at 20 characters. A record with a corrupt grade but timedOut === true is counted as Wrong, which is the safe direction. The work is O(n) with no amplification. The output is plain text that React escapes. No BLOCKER or MAJOR findings; one NIT."}
