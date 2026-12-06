@@ -171,6 +171,18 @@ const SWEEP_STATES: readonly SweepState[] = [
       await expect(page.getByRole('button', { name: 'All lessons' })).toBeVisible();
     },
   },
+  {
+    name: 'Advanced drill card',
+    drillCard: true,
+    open: async (page) => {
+      await page.goto('/');
+      await page.getByRole('link', { name: 'Advanced drill' }).click();
+      await expect(page.getByRole('heading', { level: 1, name: 'Advanced drill' })).toBeVisible();
+      await expect(page.locator('ul[aria-label="Hole cards"] [data-card]')).toHaveCount(2);
+      await expect(page.locator('ul[aria-label="Table"] li')).toHaveCount(9);
+    },
+    check: (page, name) => expectInView(page, 'ul[aria-label="Table"] li', name),
+  },
 ];
 
 for (const state of SWEEP_STATES) {

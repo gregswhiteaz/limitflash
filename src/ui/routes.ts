@@ -1,4 +1,5 @@
 import type { ComponentType } from 'react';
+import { AdvancedDrill } from './AdvancedDrill';
 import { BasicDrill } from './BasicDrill';
 import { Learn } from './Learn';
 
@@ -16,6 +17,7 @@ export interface RouteEntry {
 export const ROUTES: readonly RouteEntry[] = [
   { id: 'learn', label: 'Learn', path: '/learn', order: 1, Screen: Learn },
   { id: 'basic', label: 'Basic drill', path: '/basic', order: 2, Screen: BasicDrill },
+  { id: 'advanced', label: 'Advanced drill', path: '/advanced', order: 3, Screen: AdvancedDrill },
 ];
 
 export const HOME_HREF = '#/';

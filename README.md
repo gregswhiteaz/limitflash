@@ -80,6 +80,15 @@ suit pair in every family, and that one seed always deals the same cards. `e2e/b
 fixes the page clock with `page.clock.setFixedTime`, so `clockSeed()` gives a known seed, and checks that
 30 answered cards are exactly that seed's sequence.
 
+Home's "Advanced drill" entry opens `#/advanced`, which deals one card in an unopened spot (UTG to BTN
+and SB, level 1) through `src/core/deal/advanced-card.ts` with the seeded random source: a spot, a hand
+class and its two hole cards (Basic suit rules). The screen shows the hole cards and a 9-seat table
+diagram (`src/ui/TableDiagram.tsx`) with the learner's seat highlighted at the bottom, the dealer button
+on the BTN, the SB and BB blinds posted, and the seat named as "<seat> (<group>)", e.g. "CO (Late)". The
+prior action is an ordered list of `{seat, kind}` (`src/core/prior-action/seat-action.ts`); tests check
+every dealt list against the prior-action classifier. There are no answer buttons yet: answers and the
+next card come later, so the screen stays on its card until Back to Home.
+
 Each screen or state also adds one `SWEEP_STATES` entry in `e2e/layout-sweep.spec.ts`. For every entry
 the sweep runs axe, checks there is no horizontal scroll at 320, 375, 390, 768, 1024, 1280 and 1440 px,
 checks every visible control is at least 44 × 44 CSS px, checks every request goes to the app's own
