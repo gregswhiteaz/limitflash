@@ -1,0 +1,15 @@
+{"reviewer": "code", "round": 3,
+ "rubric": [
+  {"item": "SPEC-01..SPEC-16 correctness (unchanged since r1)", "result": "pass"},
+  {"item": "SPEC-01..SPEC-16 test strength (unchanged since r1)", "result": "pass"},
+  {"item": "SPEC-17 correctness (draft prose factual accuracy against the bundled chart)", "result": "pass"},
+  {"item": "SPEC-17 test strength", "result": "pass"},
+  {"item": "r2 MAJOR lessons.ts:a9s-opens-only-from-middle-seats-false resolved", "result": "pass"},
+  {"item": "D-4 free-text rule holds (freeTextProblems(lesson 1) == [])", "result": "pass"},
+  {"item": "REQ-012.2 word limit holds (page words 88/67/69/70, max 120); lessonProblems(LESSONS) == []", "result": "pass"},
+  {"item": "scope", "result": "pass"},
+  {"item": "concision", "result": "pass"},
+  {"item": "clarity", "result": "pass"}
+ ],
+ "findings": [],
+ "summary": "The only source change since r2 (commit 6d0e691) is two string literals in src/core/lesson/lessons.ts. The r2 MAJOR is resolved. Page 3 now reads 'In a middle seat the chart opens it: A9s at HJ, unopened: Raise'. HJ is a Middle seat (src/core/seat/seat-group.ts:21), and the sentence says nothing about earlier seats. Page 1 now reads 'Hands the chart opens from the first seat sit in the top two tiers'. I re-audited every prose claim with a throwaway vitest file over FULL_RING_CHART and computeTiers, kept in the scratchpad and outside the repo. Results: UTG unopened raisers (and all UTG non-fold hands) are exactly premium 6 + strong 14. Hands that fold unopened at every seat UTG..HJ but have a non-fold somewhere are speculative 32 + trash 96, so 'plays only from late seats or behind other players sit lower' holds. All 20 premium and strong hands play from every unopened seat ('glad to play from any seat'). All 6 premium hands raise in every 'raise' spot. No playable or speculative hand plays at UTG unopened ('middle tiers need help'). A9s unopened is UTG fold, then raise from UTG+1 to SB. 76s limpers is a call at CO/BTN/SB/BB and a fold at UTG+1..HJ ('cheap look from a good seat'). The first unopened raise seat by tier is UTG for premium/strong, UTG+1..HJ for playable, CO/BTN for speculative and never for trash, so the recap's 'tend to sit in higher tiers' holds. No prose sentence makes a claim the chart contradicts. freeTextProblems(lesson 1) = [], lessonProblems(LESSONS) = [], and page words are 88/67/69/70 (limit 120). The lesson and Learn tests pass (3 files, 18 tests), and gate fix-7 is PASS (193 tests, lint, typecheck). Not raised, as instructed: the fixed REQ-004.8 strings 'Trash: folds everywhere' (105 trash cells call at BB/limpers) and 'Playable: opens from the middle seats' (3 playable hands first open at UTG+1). These are for the user's DoD#1 sign-off. No findings."}
