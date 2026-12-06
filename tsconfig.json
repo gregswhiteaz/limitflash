@@ -20,5 +20,5 @@
     "noEmit": true,
     "skipLibCheck": true
   },
-  "include": ["src", "tests", "e2e", "*.config.ts", "*.config.js"]
+  "include": ["src", "tests", "e2e", "tools", "*.config.ts", "*.config.js"]
 }

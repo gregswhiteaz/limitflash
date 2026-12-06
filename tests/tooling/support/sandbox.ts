@@ -41,9 +41,10 @@ const SANDBOX_FILES = [
   'e2e/smoke.spec.ts',
 ];
 
-// Copied whole (tests and data included) so new screens, the core modules they import and e2e
-// helpers reach the sandbox; probes add their own files next to them. Other e2e specs stay out.
-const SANDBOX_DIRS = ['src/ui', 'src/core', 'e2e/support'];
+// Copied whole (tests and data included) so new screens, the core modules they import, e2e helpers
+// and the install plugin that vite.config.ts loads reach the sandbox; probes add their own files
+// next to them. Other e2e specs stay out.
+const SANDBOX_DIRS = ['src/ui', 'src/core', 'e2e/support', 'tools/pwa'];
 
 // Variables that would make the nested run act as a Vitest worker, a test group or CI.
 const SCRUBBED_ENV_PREFIXES = ['VITEST', 'NODE_V8_COVERAGE', 'TEST', 'TOOLING_TESTS', 'SLOW_TESTS'];
@@ -54,7 +55,7 @@ function writeFile(root: string, relativePath: string, content: string): void {
   writeFileSync(target, content);
 }
 
-function sandboxEnv(env: Record<string, string>): NodeJS.ProcessEnv {
+export function sandboxEnv(env: Record<string, string>): NodeJS.ProcessEnv {
   const inherited = Object.entries(process.env).filter(
     ([key]) => key !== 'CI' && !SCRUBBED_ENV_PREFIXES.some((prefix) => key.startsWith(prefix)),
   );
