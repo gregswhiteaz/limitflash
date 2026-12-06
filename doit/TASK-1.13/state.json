@@ -1,17 +1,22 @@
 {
   "task": "TASK-1.13",
-  "stage": "build",
+  "stage": "done",
   "branch": "doit/TASK-1.13",
   "base_commit": "d6182c92610d22c3d292e221cad99bab6c4fec44",
   "started": "2026-12-06T00:56:27",
-  "review_round": 0,
-  "judge_round": 0,
+  "review_round": 1,
+  "judge_round": 1,
   "sendbacks": 0,
   "gate_runs": 2,
   "questions": 0,
-  "assumptions": 0,
+  "assumptions": 3,
   "escalations": 0,
-  "item_failures": {},
+  "item_failures": {
+    "SPEC-01": 0,
+    "SPEC-02": 0,
+    "SPEC-03": 0,
+    "SPEC-04": 0
+  },
   "locked_tests": {},
   "test_snapshot": {
     "e2e/layout-sweep.spec.ts": {
@@ -127,5 +132,12 @@
   },
   "history": [],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-1.13",
-  "spec_sha256": "e080b93a98005c872f4cc6f2a2af37b04bdf85a73dbcbd5e64931b0a20823e2f"
+  "spec_sha256": "e080b93a98005c872f4cc6f2a2af37b04bdf85a73dbcbd5e64931b0a20823e2f",
+  "review_findings": {
+    "1": 0
+  },
+  "judge_results": {
+    "1": "PASS"
+  },
+  "doc_id": "doc-11"
 }

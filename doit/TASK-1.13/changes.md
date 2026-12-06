@@ -7,3 +7,5 @@ No new dependencies.
 ## Runtime (SPEC §9), `npm run test:tooling -- tests/tooling/coverage.test.ts`, local
 - Before: 1500 ms, 1505 ms, 1511 ms (test time; median 1505 ms)
 - After (APP_LINES = 87): 1523 ms, 1517 ms, 1799 ms, 1529 ms (median ~1526 ms, +1.4%; the 1799 ms run was a one-off outlier)
+- CI run 47625711477 on 636156b
+- Tooling run 47625711625 on 636156b

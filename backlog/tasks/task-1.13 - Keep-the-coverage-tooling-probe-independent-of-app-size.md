@@ -1,11 +1,11 @@
 ---
 id: TASK-1.13
 title: Keep the coverage tooling probe independent of app size
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T07:54:00Z'
-updated_date: '2026-12-06T07:59:00Z'
+updated_date: '2026-12-06T08:06:00Z'
 labels:
   - follow-up
   - dream-limit-flash
@@ -14,6 +14,8 @@ dependencies:
   - TASK-2.1
 references:
   - doc-10
+documentation:
+  - doc-11
 parent_task_id: TASK-1
 priority: high
 type: task
@@ -28,8 +30,8 @@ Why: TASK-2.1 made the tooling sandbox copy all of src/ui. tests/tooling/coverag
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given the tooling sandbox copies all of src/ui, When the 'overall below 70%' coverage probe runs, Then it fails the 70% overall threshold regardless of how many covered src/ui lines exist (the probe's uncovered code is sized relative to the app or large enough with a stated margin, and its comments are accurate)
-- [ ] #2 Given the probe change, When npm run test:tooling runs locally and in the Tooling workflow, Then all tooling tests pass and no assertion is weakened
+- [x] #1 Given the tooling sandbox copies all of src/ui, When the 'overall below 70%' coverage probe runs, Then it fails the 70% overall threshold regardless of how many covered src/ui lines exist (the probe's uncovered code is sized relative to the app or large enough with a stated margin, and its comments are accurate)
+- [x] #2 Given the probe change, When npm run test:tooling runs locally and in the Tooling workflow, Then all tooling tests pass and no assertion is weakened
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -41,3 +43,17 @@ Why: TASK-2.1 made the tooling sandbox copy all of src/ui. tests/tooling/coverag
 
 Full spec: doit/TASK-1.13/spec.md
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Build: coverage probe fixtures scale with APP_LINES (physical src/ui lines); 10 expects byte-identical; gate PASS; runs recorded in doit/TASK-1.13/changes.md.
+
+Step 6a: no follow-ups.
+<!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+The coverage tooling probe now sizes its fixtures from the app's src/ui line count (APP_LINES), so the overall-below-70% probe keeps failing at any app size and the coreLow/met probes stay at 80% or more whatever the app's coverage. Only tests/tooling/coverage.test.ts changed (31 lines). All 10 expects are unchanged and the comments are corrected. Verified: npm test 58 passed, test:tooling 18 passed, lint and typecheck clean, Judge PASS (covered and uncovered 1000-function growth checks), CI and Tooling runs green on 636156b, review round 1 had no findings. Assumptions to review: A-1..A-3 (fixtures scale with APP_LINES, multipliers 2 and 3, no guard assertion). No follow-ups.
+<!-- SECTION:FINAL_SUMMARY:END -->

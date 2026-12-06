@@ -1,0 +1,16 @@
+{"reviewer": "code", "round": 1,
+ "rubric": [
+  {"item": "SPEC-01 correctness", "result": "pass"},
+  {"item": "SPEC-01 test strength", "result": "pass"},
+  {"item": "SPEC-02 correctness", "result": "pass"},
+  {"item": "SPEC-02 test strength", "result": "pass"},
+  {"item": "SPEC-03 correctness", "result": "pass"},
+  {"item": "SPEC-03 test strength", "result": "pass"},
+  {"item": "SPEC-04 correctness", "result": "pass"},
+  {"item": "SPEC-04 test strength", "result": "pass"},
+  {"item": "scope", "result": "pass"},
+  {"item": "concision", "result": "pass"},
+  {"item": "clarity", "result": "pass"}
+ ],
+ "findings": [],
+ "summary": "Only tests/tooling/coverage.test.ts changed among code, test, config and workflow files (24+/7-). APP_LINES matches spec section 5: a recursive readdirSync of REPO_ROOT/src/ui, filtered to /\\.tsx?$/ and not /\\.test\\.tsx?$/, summing split('\\n').length. It reuses REPO_ROOT and the unchanged module()/moduleTest(). FILLER_FUNCTIONS = 40 + 2A and GAP_FUNCTIONS = 80 + 3A, as specified. CORE_HALF and CORE_FULL are unchanged. I rechecked the arithmetic. coreLow worst case is (90+4A)/(100+5A) >= 80%. overallLow worst case is (100+5A)/(260+11A) < 46%. met worst case is >= 80%. The comments state exactly these bounds and add no unsupported claim. Strengthen-only check: no line of the diff that starts with +/- contains 'expect', so all 10 expect calls are byte-identical and in their original order. The single it keeps its name and TOOLING_TIMEOUT_MS. Lean CI: no workflow, job, script, package.json or vite.config.ts change, and no new it or CI step. I ran npm run test:tooling -- tests/tooling/coverage.test.ts locally: it passed in 1523 ms, about the same as the baseline in changes.md. Gate fix-2: test, lint and typecheck pass, and scope is 31/40 lines in 1 file. I did not run Judge scenario steps 2 and 3 (temporary 1000-function src/ui module); they belong to the Judge."}
