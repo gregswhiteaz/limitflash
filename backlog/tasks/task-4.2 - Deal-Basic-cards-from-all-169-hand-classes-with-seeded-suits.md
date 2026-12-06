@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T20:25:00Z'
+updated_date: '2026-12-06T20:28:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -77,4 +77,6 @@ Full spec: doit/TASK-4.2/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 AC#13 added from TASK-4.1 follow-up (review MINOR: second-suit distribution untested; doc-13).
+
+Build: BASIC_CARD_SET default for dealRandomBasicCard/BasicDrill, seeded 10,000-deal coverage tests, one seeded e2e journey (page.clock), README; gate PASS (186 lines)
 <!-- SECTION:NOTES:END -->
