@@ -1,10 +1,11 @@
 ---
 id: TASK-5.6
 title: Unlock the next situation level at 90% accuracy on the newest level
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T06:02:00Z'
+updated_date: '2026-12-06T21:26:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -62,3 +63,12 @@ Plan key: E05-S06 · Dream: limit-flash
 - [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Pure module src/core/level/level.ts: levels 1-6 over situations, levelOf, newestUnlockedLevel/unlockedLevels by replaying answer history (last 50 in the newest level, >=45 correct or acceptable)
+2. Acceptance + rule unit tests
+
+Full spec: doit/TASK-5.6/spec.md
+<!-- SECTION:PLAN:END -->
