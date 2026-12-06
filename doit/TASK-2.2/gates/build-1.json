@@ -1,0 +1,65 @@
+{
+  "task": "TASK-2.2",
+  "phase": "build",
+  "run": 1,
+  "result": "FAIL",
+  "changed_lines": 274,
+  "changed_files": [
+    ".github/workflows/ci.yml",
+    ".gitignore",
+    ".prettierignore",
+    "README.md",
+    "e2e/deployed.spec.ts",
+    "e2e/pages-base-path.spec.ts",
+    "eslint.config.js",
+    "playwright.config.ts",
+    "src/ui/build-flags.d.ts",
+    "src/ui/e2e-stub-routes.tsx",
+    "src/ui/routes.ts",
+    "tests/readme.test.ts",
+    "tests/tooling/workflows.test.ts",
+    "vite.config.ts"
+  ],
+  "checks": [
+    {
+      "name": "test command",
+      "status": "fail",
+      "detail": "$ npm test && npm run e2e && npm run test:tooling\nexit 1\nes a hand Trash 8ms\n \u2713 src/core/tier/tier-rules.test.ts > a borderline alternative never changes a tier 9ms\n \u2713 src/core/tier/tier-rules.test.ts > chart v1 borderline alternatives and big-blind calls do not change K8o, KTs, AQo, 72o or Q7s 0ms\n \u2713 src/core/tier/tier-rules.test.ts > computeTiers gives all 169 hand classes in grid order for any chart 4ms\n \u2713 src/core/tier/tier-rules.test.ts > tierOf throws RangeError for an unknown hand class 1ms\n \u2713 src/core/chart/full-ring.test.ts > all 8,788 cells match the expected-values fixture 231ms\n \u2713 src/core/chart/full-ring.test.ts > UTG unopened AJo written R*/F reads raise, borderline, alternative fold 0ms\n \u2713 src/core/chart/full-ring.test.ts > UTG unopened AA written R and 72o written F read raise and fold, not borderline, no alternative 0ms\n \u2713 src/core/chart/full-ring.test.ts > loading the chart and reading all 8,788 cells makes no network request 26ms\n \u2713 src/ui/App.routing.test.tsx > Home shows LimitFlash and one entry per registered activity in route order 11ms\n \u2713 src/ui/App.routing.test.tsx > Home lists exactly the activities in the app route table 1ms\n \u2713 src/ui/App.routing.test.tsx > picking Basic drill opens its screen and Back to Home returns to Home 12ms\n \u2713 src/ui/App.routing.test.tsx > browser Back from a screen returns to Home 9ms\n \u2713 src/ui/App.routing.test.tsx > opening the app at a registered screen URL shows that screen 1ms\n \u2713 src/ui/App.routing.test.tsx > unknown or empty URLs show Home 5ms\n\n Test Files  13 passed (13)\n      Tests  59 passed (59)\n   Start at  01:17:55\n   Duration  647ms (tests 38%, transform 23%, import 22%, environment 10%, worker 7%)\n\n\u001b[34m % \u001b[39m\u001b[2mCoverage report from \u001b[22m\u001b[33mv8\u001b[39m\n-------------------|---------|----------|---------|---------|-------------------\nFile               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s \n-------------------|---------|----------|---------|---------|-------------------\nAll files          |   99.49 |    94.62 |   98.07 |   99.42 |                   \n core/chart        |     100 |    92.15 |     100 |     100 |                   \n  chart.ts         |     100 |    91.48 |     100 |     100 | 118,124,150-151   \n ui                |   95.65 |    88.88 |    92.3 |      95 |                   \n  ...ub-routes.tsx |      50 |      100 |       0 |      50 | 10                \n  routes.ts        |     100 |       75 |     100 |     100 | 16                \n-------------------|---------|----------|---------|---------|-------------------\n\n=============================== Coverage summary ===============================\nStatements   : 99.49% ( 197/198 )\nBranches     : 94.62% ( 88/93 )\nFunctions    : 98.07% ( 51/52 )\nLines        : 99.42% ( 174/175 )\n================================================================================\n\n> limitflash@0.1.0 e2e\n> playwright test\n\nError: http://localhost:4173/limitflash/ is already used, make sure that nothing is running on the port/url or set reuseExistingServer:true in config.webServer.\n\n"
+    },
+    {
+      "name": "lint command",
+      "status": "pass",
+      "detail": "$ npm run lint\nexit 0\n\n> limitflash@0.1.0 lint\n> eslint . --max-warnings 0 && prettier --check .\n\nChecking formatting...\nAll matched files use Prettier code style!\n"
+    },
+    {
+      "name": "typecheck command",
+      "status": "pass",
+      "detail": "$ npm run typecheck\nexit 0\n\n> limitflash@0.1.0 typecheck\n> tsc -p tsconfig.json\n\n"
+    },
+    {
+      "name": "spec unchanged",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "scope budget (lines)",
+      "status": "pass",
+      "detail": "274 changed lines vs budget 330 (fail above 660)"
+    },
+    {
+      "name": "scope budget (files)",
+      "status": "pass",
+      "detail": "14 files vs budget 14"
+    },
+    {
+      "name": "files outside spec",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "all changes listed in changes.md",
+      "status": "pass",
+      "detail": ""
+    }
+  ]
+}

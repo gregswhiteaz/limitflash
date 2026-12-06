@@ -38,3 +38,17 @@ it('README describes the bundled chart and its manifest', () => {
   const ignored = readFileSync(new URL('../.prettierignore', import.meta.url), 'utf8').split('\n');
   expect(ignored).toContain('src/core/chart/full-ring.json');
 });
+
+it('README states the public site URL and when it deploys', () => {
+  const readme = readFileSync(new URL('../README.md', import.meta.url), 'utf8');
+  for (const text of [
+    'https://gregswhiteaz.github.io/limitflash/',
+    'only from a push to main whose checks pass',
+    'pull requests and other branches never deploy',
+    'http://localhost:5173/limitflash/',
+    'deployed-smoke',
+  ]) {
+    expect(readme).toContain(text);
+  }
+  expect(readme).not.toContain('three parallel jobs');
+});

@@ -41,10 +41,24 @@ export default defineConfig({
   reporter: [['list'], ['html', { open: 'never' }]],
   use: { baseURL: 'http://localhost:4173' },
   projects,
-  webServer: {
-    command: 'npm run build && npm run preview -- --port 4173 --strictPort',
-    url: 'http://localhost:4173',
-    reuseExistingServer: false,
-    timeout: 120_000,
-  },
+  // DEPLOYED_URL runs e2e/deployed.spec.ts against a deployed site, so no local server starts.
+  webServer: process.env.DEPLOYED_URL
+    ? undefined
+    : [
+        {
+          command: 'npm run build && npm run preview -- --port 4173 --strictPort',
+          url: 'http://localhost:4173/limitflash/',
+          reuseExistingServer: false,
+          timeout: 120_000,
+        },
+        {
+          // Production build with the stub Basic drill registered (e2e/pages-base-path.spec.ts).
+          command:
+            'npm run build -- --outDir dist-e2e-stub && npm run preview -- --outDir dist-e2e-stub --port 4174 --strictPort',
+          url: 'http://localhost:4174/limitflash/',
+          env: { LIMITFLASH_E2E_STUB_ROUTES: '1' },
+          reuseExistingServer: false,
+          timeout: 120_000,
+        },
+      ],
 });

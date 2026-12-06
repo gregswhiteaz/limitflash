@@ -18,7 +18,7 @@ Each check is one command that exits non-zero when it fails.
 
 | Command                | What it does                                                                          |
 | ---------------------- | ------------------------------------------------------------------------------------- |
-| `npm run dev`          | Start the Vite dev server.                                                            |
+| `npm run dev`          | Start the Vite dev server at `http://localhost:5173/limitflash/`.                     |
 | `npm run build`        | Build the app into `dist/`.                                                           |
 | `npm run preview`      | Serve the built app.                                                                  |
 | `npm run lint`         | ESLint with zero warnings allowed, then Prettier in check mode.                       |
@@ -87,5 +87,18 @@ and a test checks that the reader in `src/core/chart/` returns the same values.
 
 ## CI
 
-GitHub Actions runs three parallel jobs on every push and pull request: lint and typecheck, unit
-tests with coverage, and e2e. Any failing job fails the run.
+GitHub Actions runs lint and typecheck, unit tests with coverage, and e2e as parallel jobs on every
+push and pull request. Any failing job fails the run. On a push to `main`, two more jobs follow once
+all three pass: `deploy` and `deployed-smoke` (see Deployment).
+
+## Deployment
+
+The app is published to GitHub Pages at https://gregswhiteaz.github.io/limitflash/. It deploys
+only from a push to main whose checks pass: the `deploy` job needs the lint and typecheck, unit and
+e2e jobs, builds the app and publishes `dist/`. Then the `deployed-smoke` job opens the live site and
+checks that Home shows "LimitFlash". Runs for pull requests and other branches never deploy, and a failing
+check leaves the published site unchanged.
+
+Vite's `base` is `/limitflash/`, so `npm run dev` serves at `http://localhost:5173/limitflash/` and
+`npm run preview` at `http://localhost:4173/limitflash/`; opening `/` redirects there.
+`e2e/pages-base-path.spec.ts` checks that every asset loads under `/limitflash/`.

@@ -1,4 +1,5 @@
 import type { ComponentType } from 'react';
+import { E2E_STUB_ROUTES } from './e2e-stub-routes';
 
 export interface RouteEntry {
   readonly id: string;
@@ -11,7 +12,9 @@ export interface RouteEntry {
 }
 
 // Each activity screen adds one entry here.
-export const ROUTES: readonly RouteEntry[] = [];
+export const ROUTES: readonly RouteEntry[] = [
+  ...(__LIMITFLASH_E2E_STUB_ROUTES__ ? E2E_STUB_ROUTES : []),
+];
 
 export const HOME_HREF = '#/';
 

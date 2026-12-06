@@ -24,6 +24,11 @@ function groupOptions() {
 }
 
 export default defineConfig({
+  // GitHub Pages serves the app at https://gregswhiteaz.github.io/limitflash/.
+  base: '/limitflash/',
+  define: {
+    __LIMITFLASH_E2E_STUB_ROUTES__: JSON.stringify(process.env.LIMITFLASH_E2E_STUB_ROUTES === '1'),
+  },
   plugins: [react()],
   test: {
     environment: 'node',

@@ -67,10 +67,15 @@ describe('GitHub Actions workflows', () => {
     expect(on).not.toMatch(/paths:|paths-ignore:|branches:/);
 
     const jobs = jobsOf(ci);
-    expect([...jobs.keys()]).toEqual(['checks', 'unit', 'e2e']);
+    expect([...jobs.keys()]).toEqual(['checks', 'unit', 'e2e', 'deploy', 'deployed-smoke']);
     for (const [id, text] of jobs) {
-      expect(text, id).not.toContain('needs:');
       expect(text, id).toMatch(/^ {4}timeout-minutes: 30$/m);
+    }
+    for (const id of ['checks', 'unit', 'e2e']) {
+      const text = jobs.get(id) ?? '';
+      expect(text, id).not.toContain('needs:');
+      expect(text, id).not.toMatch(/^ {4}if:/m);
+      expect(text, id).not.toMatch(/^ {4}permissions:/m);
     }
 
     const checks = jobs.get('checks') ?? '';
@@ -102,6 +107,49 @@ describe('GitHub Actions workflows', () => {
     ]) {
       expect(ci).not.toContain(banned);
     }
+    expectUsesPinnedBySha(ci);
+    expect(section(ci, 'permissions')).toBe('  contents: read\n\n');
+  });
+
+  it('ci.yml deploys to GitHub Pages only after all checks pass on a push to main', () => {
+    const jobs = jobsOf(ci);
+    const deploy = jobs.get('deploy') ?? '';
+    const smoke = jobs.get('deployed-smoke') ?? '';
+
+    expect(deploy).toMatch(/^ {4}needs: \[checks, unit, e2e\]$/m);
+    expect(deploy).toMatch(
+      /^ {4}if: github\.event_name == 'push' && github\.ref == 'refs\/heads\/main'$/m,
+    );
+    expect(deploy).toMatch(
+      /^ {4}permissions:\n {6}contents: read\n {6}pages: write\n {6}id-token: write\n {4}\S/m,
+    );
+    expect(deploy).toMatch(/^ {8}run: npm run build$/m);
+    expect(deploy).toMatch(
+      /^ {8}uses: actions\/upload-pages-artifact@[0-9a-f]{40} # v\S+\n {8}with:\n {10}path: dist$/m,
+    );
+    expect(deploy).toMatch(
+      /^ {8}id: deployment\n {8}uses: actions\/deploy-pages@[0-9a-f]{40} # v\S+$/m,
+    );
+    expect(deploy).toMatch(/^ {6}name: github-pages$/m);
+    expect(deploy).toMatch(/^ {6}page_url: \$\{\{ steps\.deployment\.outputs\.page_url \}\}$/m);
+    for (const banned of ['always()', 'failure()', 'cancelled()', 'LIMITFLASH_E2E_STUB_ROUTES']) {
+      expect(deploy).not.toContain(banned);
+    }
+    expect([...ci.matchAll(/pages: write/g)]).toHaveLength(1);
+    expect([...ci.matchAll(/id-token: write/g)]).toHaveLength(1);
+
+    expect(smoke).toMatch(/^ {4}needs: deploy$/m);
+    expect(smoke).not.toMatch(/^ {4}if:/m);
+    expect(smoke).not.toMatch(/^ {4}permissions:/m);
+    for (const banned of ['always()', 'failure()', 'cancelled()']) {
+      expect(smoke).not.toContain(banned);
+    }
+    expect(containerImages(smoke)).toEqual(containerImages(jobs.get('e2e') ?? ''));
+    expect(smoke).toMatch(
+      /^ {8}run: npx playwright test e2e\/deployed\.spec\.ts --project=chromium-375x667$/m,
+    );
+    expect(smoke).toMatch(/^ {10}DEPLOYED_URL: \$\{\{ needs\.deploy\.outputs\.page_url \}\}$/m);
+
     expectUsesPinnedBySha(ci);
     expect(section(ci, 'permissions')).toBe('  contents: read\n\n');
   });

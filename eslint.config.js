@@ -52,6 +52,7 @@ export default defineConfig(
   {
     ignores: [
       'dist',
+      'dist-e2e-stub',
       'coverage',
       'playwright-report',
       'test-results',
