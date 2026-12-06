@@ -3,11 +3,11 @@ id: TASK-5.8
 title: >-
   Drill an Advanced card in an unopened spot and see my hand, the table and my
   seat
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T21:53:00Z'
+updated_date: '2026-12-06T21:59:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -21,6 +21,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-33
 parent_task_id: TASK-5
 priority: high
 type: feature
@@ -51,27 +52,27 @@ Plan key: E05-S08 · Dream: limit-flash
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given the Advanced drill screen is registered in the route table, When Home opens, Then Advanced drill is listed after Basic drill and before Focus drill (REQ-010.1 order: Learn, Basic drill, Advanced drill, Focus drill, Chart, Progress, Settings), and picking it opens the Advanced drill screen from which the learner can return to Home [REQ-010.1]
-- [ ] #2 Given each drillable unopened spot (UTG to BTN and SB) and a fixed seed, When the Advanced drill deals 10,000 cards, Then every card's prior action has every seat before the learner folding and no seat limping or raising [REQ-017.1]
-- [ ] #3 Given a fixed seed, When 10,000 unopened Advanced cards are dealt, Then the classifier returns unopened for every card's prior action [REQ-017.9, REQ-017.1]
-- [ ] #4 Given a fixed seed, When 10,000 Advanced cards are dealt (property test), Then each deal has two distinct cards with the hand class's ranks, suited classes share one suit, offsuit classes and pairs have two different suits, and every suit occurs [REQ-016.1]
-- [ ] #5 Given an Advanced card for AKo dealt as Ah Kd in a CO spot, When the card is shown, Then exactly two hole cards Ah and Kd are drawn [REQ-016.1]
-- [ ] #6 Given an Advanced card in a CO spot, When the card is shown, Then the table diagram shows nine seats labelled UTG, UTG+1, MP, LJ, HJ, CO, BTN, SB, BB, only the CO is highlighted as the learner's seat, the dealer button sits on the BTN, and the SB and BB show their posted blinds [REQ-016.2]
-- [ ] #7 Given fixture Advanced cards (fixed prior actions, not dealt by this story) in the UTG+1 unopened spot and the BB limpers spot, When each is shown in Chromium and WebKit, Then the learner's seat reads "UTG+1 (Early)" and "BB (Blinds)" respectively [REQ-016.3, REQ-003.2]
-- [ ] #8 Given a fixture Advanced card for each of the 9 seats (the BB one a fixture limpers card), When the card is shown, Then the seat label is "<seat> (<group>)" with the group from the seat-group mapping (for example "HJ (Middle)", "BTN (Late)") [REQ-016.3, REQ-003.2]
+- [x] #1 Given the Advanced drill screen is registered in the route table, When Home opens, Then Advanced drill is listed after Basic drill and before Focus drill (REQ-010.1 order: Learn, Basic drill, Advanced drill, Focus drill, Chart, Progress, Settings), and picking it opens the Advanced drill screen from which the learner can return to Home [REQ-010.1]
+- [x] #2 Given each drillable unopened spot (UTG to BTN and SB) and a fixed seed, When the Advanced drill deals 10,000 cards, Then every card's prior action has every seat before the learner folding and no seat limping or raising [REQ-017.1]
+- [x] #3 Given a fixed seed, When 10,000 unopened Advanced cards are dealt, Then the classifier returns unopened for every card's prior action [REQ-017.9, REQ-017.1]
+- [x] #4 Given a fixed seed, When 10,000 Advanced cards are dealt (property test), Then each deal has two distinct cards with the hand class's ranks, suited classes share one suit, offsuit classes and pairs have two different suits, and every suit occurs [REQ-016.1]
+- [x] #5 Given an Advanced card for AKo dealt as Ah Kd in a CO spot, When the card is shown, Then exactly two hole cards Ah and Kd are drawn [REQ-016.1]
+- [x] #6 Given an Advanced card in a CO spot, When the card is shown, Then the table diagram shows nine seats labelled UTG, UTG+1, MP, LJ, HJ, CO, BTN, SB, BB, only the CO is highlighted as the learner's seat, the dealer button sits on the BTN, and the SB and BB show their posted blinds [REQ-016.2]
+- [x] #7 Given fixture Advanced cards (fixed prior actions, not dealt by this story) in the UTG+1 unopened spot and the BB limpers spot, When each is shown in Chromium and WebKit, Then the learner's seat reads "UTG+1 (Early)" and "BB (Blinds)" respectively [REQ-016.3, REQ-003.2]
+- [x] #8 Given a fixture Advanced card for each of the 9 seats (the BB one a fixture limpers card), When the card is shown, Then the seat label is "<seat> (<group>)" with the group from the seat-group mapping (for example "HJ (Middle)", "BTN (Late)") [REQ-016.3, REQ-003.2]
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 An Advanced card with its hole cards and the table diagram fits a 375 x 667 viewport without vertical scrolling in Chromium and WebKit (the fit with answer buttons is checked in TASK-5.10) [REQ-047.3]
-- [ ] #2 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
-- [ ] #3 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
-- [ ] #4 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
-- [ ] #5 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
-- [ ] #6 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
-- [ ] #7 No new request to another origin is added [REQ-049.1]
-- [ ] #8 README or docs updated when a command, setting or behaviour visible to the user changes
-- [ ] #9 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+- [x] #1 An Advanced card with its hole cards and the table diagram fits a 375 x 667 viewport without vertical scrolling in Chromium and WebKit (the fit with answer buttons is checked in TASK-5.10) [REQ-047.3]
+- [x] #2 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [x] #3 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [x] #4 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [x] #5 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [x] #6 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [x] #7 No new request to another origin is added [REQ-049.1]
+- [x] #8 README or docs updated when a command, setting or behaviour visible to the user changes
+- [x] #9 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -89,4 +90,12 @@ Full spec: doit/TASK-5.8/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Build: SeatAction model, unopened Advanced deal, AdvancedDrill screen with 9-seat TableDiagram, Home entry #3, e2e journey + sweep state, locked-test add-only edits per Q-2, README; gate PASS (718 lines, 19 files)
+
+Follow-ups (Step 6a): AC added to TASK-5.2 (rendered seat placement test).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added the Advanced drill: Home lists it third and opens a card in an unopened spot (UTG to BTN/SB) with two code-drawn hole cards, a 9-seat table with the learner's seat highlighted, dealer button, posted blinds and a '<seat> (<group>)' label. New pure modules seat-action.ts and advanced-card.ts (seeded deal, classifier reads unopened). Verified: 236 unit tests, 128 e2e passed, lint/typecheck clean, 99.6% coverage, branch CI green, judge PASS 17/17 incl. all 9 seats in Chromium and WebKit; review round 1 had no BLOCKER/MAJOR. Assumptions to review (auto-accepted): Q-1 table look and text (user-visible), Q-2 add-only edits to other stories' locked tests, A-1..A-9. Risk: deployed Home now shows Advanced drill with no answer buttons or next card until TASK-5.10. Follow-up: pin rendered seat positions in a test (AC on TASK-5.2).
+<!-- SECTION:FINAL_SUMMARY:END -->

@@ -4,7 +4,7 @@ title: Drill raise and raise-and-calls spots with a realistic story before my se
 status: To Do
 assignee: []
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T06:02:00Z'
+updated_date: '2026-12-06T21:58:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -46,6 +46,7 @@ Plan key: E05-S03 · Dream: limit-flash
 - [ ] #3 Given each drillable raise-and-calls spot (MP to BTN) and a fixed seed, When 10,000 prior actions are generated, Then exactly one seat raises, 1 to 2 seats after the raiser and before the learner call (exactly 1 for MP), no seat re-raises, and the other seats fold [REQ-017.4]
 - [ ] #4 Given a fixed seed, When 10,000 prior actions are generated for each of the raise and raise-and-calls situations across their drillable spots, Then the classifier returns the card's situation for every one [REQ-017.9, REQ-017.3, REQ-017.4]
 - [ ] #5 Given a fixed seed, When 50 raise and 50 raise-and-calls cards are generated and each is shown on the Advanced drill screen, Then the raiser's seat shows a raise marker, each caller a call marker, and the text names the raise then the calls and ends "You're on the <seat>." [REQ-017.3, REQ-017.4, REQ-016.4]
+- [ ] #6 Given the Advanced drill screen with the learner in the CO, When the table diagram renders, Then the learner's seat box is placed at left 50% / top 90% and the BTN at left 25.6% / top 80.6% (rendered placement, not only seatSlot) [REQ-016.2]
 <!-- AC:END -->
 
 ## Definition of Done
@@ -59,3 +60,9 @@ Plan key: E05-S03 · Dream: limit-flash
 - [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+AC added from TASK-5.8 follow-up (code review MINOR): no test checked TableDiagram's rendered seat positions; this story changes the table (raise/call markers), so it pins them.
+<!-- SECTION:NOTES:END -->
