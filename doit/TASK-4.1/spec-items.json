@@ -1,0 +1,110 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1",
+    "verification": "acceptance `src/core/deal/basic-deal.test.ts::a deal has the hand class ranks with the first rank first and two different cards`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#2",
+    "verification": "acceptance `src/core/deal/basic-deal.test.ts::suited deals share one suit`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#3",
+    "verification": "acceptance `src/core/deal/basic-deal.test.ts::offsuit and pair deals use two different suits`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#5",
+    "verification": "acceptance `src/core/deal/basic-deal.test.ts::the same seed deals the same suits and no Math.random or crypto is used`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#1, AC#2, AC#3",
+    "verification": "acceptance `src/ui/BasicDrill.test.tsx::a dealt card shows two hole cards with the class ranks and the suit rule`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "AC#4",
+    "verification": "acceptance `src/ui/BasicDrill.test.tsx::the five tier answers are Premium, Strong, Playable, Speculative and Trash in order`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-07",
+    "verifies": "AC#6",
+    "verification": "acceptance `src/ui/BasicDrill.test.tsx::a Basic card shows no seat, seat group, table or prior action`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-08",
+    "verifies": "AC#7",
+    "verification": "acceptance `src/ui/BasicDrill.test.tsx::picking a tier grades it against the hand tier: AA picked Strong is Wrong and not Major`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-09",
+    "verifies": "AC#1",
+    "verification": "unit `src/core/cards/cards.test.ts::makeCard, cardRank, cardSuit and formatCard round-trip every card`, unit `src/core/cards/cards.test.ts::makeCard and formatCard reject out-of-range values`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-10",
+    "verifies": "AC#5",
+    "verification": "unit `src/core/deal/basic-deal.test.ts::unknown hand classes throw and dealRandomBasicCard picks the class from its list`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-11",
+    "verifies": "AC#8",
+    "verification": "acceptance `src/ui/BasicDrill.test.tsx::Home lists Basic drill, which opens a dealt card, and Back to Home returns`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-12",
+    "verifies": "AC#8, AC#1, AC#4, DoD#6",
+    "verification": "acceptance `e2e/pages-base-path.spec.ts::picking Basic drill under /limitflash/ deals a card, grades a pick and Back to Home returns`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-13",
+    "verifies": "AC#8",
+    "verification": "unit `src/ui/App.test.tsx::App renders the app root with its heading and the Basic drill entry`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-14",
+    "verifies": "AC#8",
+    "verification": "acceptance `e2e/smoke.spec.ts::Home's only interactive controls are the registered activity entries`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-15",
+    "verifies": "DoD#4, DoD#5, DoD#6, DoD#8",
+    "verification": "acceptance `e2e/layout-sweep.spec.ts::Basic drill card passes the layout sweep`, acceptance `e2e/layout-sweep.spec.ts::Basic drill graded passes the layout sweep`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-16",
+    "verifies": "DoD#2",
+    "verification": "command `npm run lint && npm run typecheck`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-17",
+    "verifies": "DoD#1, DoD#3",
+    "verification": "command `npm test && npm run e2e && npm run test:tooling`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-18",
+    "verifies": "DoD#7",
+    "verification": "command `grep -q \"src/core/deal/basic-deal.ts\" README.md && grep -q \"#/basic\" README.md && grep -q \"Speculative\" README.md && grep -q \"Home \u2192 Basic drill \u2192 Home\" README.md`",
+    "status": "pending"
+  }
+]

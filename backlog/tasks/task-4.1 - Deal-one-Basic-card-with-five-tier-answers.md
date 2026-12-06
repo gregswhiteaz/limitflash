@@ -1,10 +1,11 @@
 ---
 id: TASK-4.1
 title: Deal one Basic card with five tier answers
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T06:02:00Z'
+updated_date: '2026-12-06T08:46:00Z'
 labels:
   - dream-limit-flash
 milestone: m-0
@@ -67,3 +68,15 @@ Plan key: E04-S01 · Dream: limit-flash
 - [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Pure card model (src/core/cards) + seeded basic deal (src/core/basic)
+2. BasicDrill screen: two cards, five tier buttons, grade line; route /basic order 2
+3. Remove TASK-2.2 stub; re-pin base-path journey to the real Basic drill
+4. Register Basic states in the layout sweep; re-pin smoke/App tests
+5. Sandbox copies src/core; coverage probe counts src/ui + src/core
+
+Full spec: doit/TASK-4.1/spec.md
+<!-- SECTION:PLAN:END -->
