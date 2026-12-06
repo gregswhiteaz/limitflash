@@ -1,11 +1,11 @@
 ---
 id: TASK-4.2
 title: Practise every one of the 169 hand classes in the Basic drill
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T20:28:00Z'
+updated_date: '2026-12-06T20:34:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -16,6 +16,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-29
 parent_task_id: TASK-4
 priority: high
 type: feature
@@ -43,23 +44,23 @@ Plan key: E04-S02 · Dream: limit-flash
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given the Basic card set, When it is listed, Then it contains exactly 169 distinct hand classes: 13 pairs, 78 suited and 78 offsuit, and each class's tier is defined [REQ-015.4]
-- [ ] #2 Given a fixed seed, When 10,000 Basic cards are dealt across all 169 hand classes (property test), Then every deal has two distinct cards with the class's ranks, suited classes share one suit, offsuit classes and pairs use two different suits, and each of the 4 suits appears as the first card's suit in every family (pair, suited, offsuit) [REQ-015.1]
-- [ ] #3 Given the Basic drill opened with a fixed test seed (e2e), When the learner answers and continues through 30 cards, Then every card shown is one of the 169 classes and the 30 cards are exactly the sequence that seed yields, which includes at least one pair, one suited and one offsuit class [REQ-015.4]
-- [ ] #4 Given the same seed twice, When 100 Basic cards are dealt each time, Then both sequences of hand classes and suits are identical [REQ-048.3]
-- [ ] #5 Given seeded Basic deals of offsuit hands and pairs, When many cards are dealt per class family, Then all 12 ordered (first, second) suit pairs occur, and for suited hands all 4 suits occur
+- [x] #1 Given the Basic card set, When it is listed, Then it contains exactly 169 distinct hand classes: 13 pairs, 78 suited and 78 offsuit, and each class's tier is defined [REQ-015.4]
+- [x] #2 Given a fixed seed, When 10,000 Basic cards are dealt across all 169 hand classes (property test), Then every deal has two distinct cards with the class's ranks, suited classes share one suit, offsuit classes and pairs use two different suits, and each of the 4 suits appears as the first card's suit in every family (pair, suited, offsuit) [REQ-015.1]
+- [x] #3 Given the Basic drill opened with a fixed test seed (e2e), When the learner answers and continues through 30 cards, Then every card shown is one of the 169 classes and the 30 cards are exactly the sequence that seed yields, which includes at least one pair, one suited and one offsuit class [REQ-015.4]
+- [x] #4 Given the same seed twice, When 100 Basic cards are dealt each time, Then both sequences of hand classes and suits are identical [REQ-048.3]
+- [x] #5 Given seeded Basic deals of offsuit hands and pairs, When many cards are dealt per class family, Then all 12 ordered (first, second) suit pairs occur, and for suited hands all 4 suits occur
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
-- [ ] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
-- [ ] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
-- [ ] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
-- [ ] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
-- [ ] #6 No new request to another origin is added [REQ-049.1]
-- [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
-- [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+- [x] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [x] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [x] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [x] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [x] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [x] #6 No new request to another origin is added [REQ-049.1]
+- [x] #7 README or docs updated when a command, setting or behaviour visible to the user changes
+- [x] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -79,4 +80,14 @@ Full spec: doit/TASK-4.2/spec.md
 AC#13 added from TASK-4.1 follow-up (review MINOR: second-suit distribution untested; doc-13).
 
 Build: BASIC_CARD_SET default for dealRandomBasicCard/BasicDrill, seeded 10,000-deal coverage tests, one seeded e2e journey (page.clock), README; gate PASS (186 lines)
+
+Correction (doc): "fast-check is available" above is wrong; fast-check is not installed and was not added (see spec A-1). "AC#13 added from TASK-4.1 follow-up" should read AC#5.
+
+Follow-ups (Step 6a): none.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added BASIC_CARD_SET (the 169 hand classes, same array as HAND_CLASSES) as the Basic deal default, and proved it: set equals an independent 169-class reference with a tier each; 10,000 seeded deals keep the suit rule and use every first suit and all 12 ordered suit pairs; the same seed gives the same 100 cards; one e2e fixes the page clock and checks 30 answered cards equal that seed's sequence. No screen or dependency change. Verified: npm test 198 passed, e2e 118 passed, CI run 47697808470 green, judge round 1 PASS on all 9 SPEC items, review no blocker or major. Assumptions to review: A-1 no fast-check (not installed), A-2 e2e seed via page.clock, A-3..A-5 in doc. Pre-existing, not from this story: classes are dealt uniformly over the 169, so pairs are about 7.7% of cards vs about 5.9% in real deals (TASK-4.1 D-1, never user-approved). No follow-ups.
+<!-- SECTION:FINAL_SUMMARY:END -->

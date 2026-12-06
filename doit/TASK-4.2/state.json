@@ -1,17 +1,27 @@
 {
   "task": "TASK-4.2",
-  "stage": "build",
+  "stage": "done",
   "branch": "doit/TASK-4.2",
   "base_commit": "1493b43619259e9022819f8fb25a08fdff662583",
   "started": "2026-12-06T13:21:14",
   "review_round": 1,
-  "judge_round": 0,
+  "judge_round": 1,
   "sendbacks": 0,
   "gate_runs": 3,
   "questions": 0,
   "assumptions": 0,
   "escalations": 0,
-  "item_failures": {},
+  "item_failures": {
+    "SPEC-01": 0,
+    "SPEC-02": 0,
+    "SPEC-03": 0,
+    "SPEC-04": 0,
+    "SPEC-05": 0,
+    "SPEC-06": 0,
+    "SPEC-07": 0,
+    "SPEC-08": 0,
+    "SPEC-09": 0
+  },
   "locked_tests": {
     "e2e/basic-drill-seed.spec.ts": "dc366cf75ce8146724ba53ab4fe3267da00de481ea4f14bce8f21ec6348ed0c4",
     "src/core/deal/basic-card-set.test.ts": "8d02a3a9b55bcc786fbe3b28ef54179b471180eb097ba7757254749a215f9dd3"
@@ -353,5 +363,9 @@
   "spec_sha256": "861b6c687ca810a70d5d0fa2ea27da7f9ba82054dfc06fed1f7d58155bac5744",
   "review_findings": {
     "1": 0
-  }
+  },
+  "judge_results": {
+    "1": "PASS"
+  },
+  "doc_id": "doc-29"
 }
