@@ -98,16 +98,23 @@ and a test checks that the reader in `src/core/chart/` returns the same values.
 ## CI
 
 GitHub Actions runs lint and typecheck, unit tests with coverage, and e2e as parallel jobs on every
-push and pull request. Any failing job fails the run. On a push to `main`, two more jobs follow once
-all three pass: `deploy` and `deployed-smoke` (see Deployment).
+push and pull request. Any failing job fails the run. On a push to `main`, three more jobs follow once
+all three pass: `pages-build`, `deploy` and `deployed-smoke` (see Deployment).
 
 ## Deployment
 
 The app is published to GitHub Pages at https://gregswhiteaz.github.io/limitflash/. It deploys
-only from a push to main whose checks pass: the `deploy` job needs the lint and typecheck, unit and
-e2e jobs, builds the app and publishes `dist/`. Then the `deployed-smoke` job opens the live site and
-checks that Home shows "LimitFlash". Runs for pull requests and other branches never deploy, and a failing
-check leaves the published site unchanged.
+only from a push to main whose checks pass: the `pages-build` job needs the lint and typecheck, unit
+and e2e jobs, builds the app and uploads `dist/` as the `github-pages` artifact. It has no Pages or
+OIDC permission. The `deploy` job then publishes that artifact and is the only job that can write to
+Pages. Then the `deployed-smoke` job opens the live site and checks that Home shows "LimitFlash".
+Runs for pull requests and other branches never deploy, and a failing check leaves the published site
+unchanged.
+
+If `deploy` fails after `pages-build` succeeded, for example with a Pages service error, use
+**Re-run failed jobs** on that run. It deploys the artifact that is already uploaded. Do not use
+**Re-run all jobs**: it uploads a second `github-pages` artifact and the deploy then fails. The
+artifact expires after one day; after that, push a new commit to `main` instead.
 
 Vite's `base` is `/limitflash/`, so `npm run dev` serves at `http://localhost:5173/limitflash/` and
 `npm run preview` at `http://localhost:4173/limitflash/`; opening `/` redirects there.

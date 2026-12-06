@@ -7,13 +7,176 @@
   "review_round": 0,
   "judge_round": 0,
   "sendbacks": 0,
-  "gate_runs": 0,
+  "gate_runs": 1,
   "questions": 0,
   "assumptions": 0,
   "escalations": 0,
   "item_failures": {},
-  "locked_tests": {},
-  "test_snapshot": {},
+  "locked_tests": {
+    "tests/tooling/workflows.test.ts": "de8c343812ddf760935392c9792a3e626c476e41659bfaf7eca86e97e15b9967"
+  },
+  "test_snapshot": {
+    "e2e/deployed.spec.ts": {
+      "sha": "0b876bb37383ba3c6375f099d21c9129e96e2446f9a7b9e84414faaadf9e964b",
+      "asserts": 2,
+      "skips": 1
+    },
+    "e2e/layout-sweep.spec.ts": {
+      "sha": "711a954296417ea2fd93cd045b1b56da38f1b1503c6a1e3ebc4f5f6e56a37102",
+      "asserts": 14,
+      "skips": 1
+    },
+    "e2e/pages-base-path.spec.ts": {
+      "sha": "89948847cc1a13e6574f2436167c030d35b5b668853b37e2137baaef2ad064cf",
+      "asserts": 24,
+      "skips": 0
+    },
+    "e2e/smoke.spec.ts": {
+      "sha": "e92d7348a10cdaad0b0dd408050500622830dc44c856dbb1a6b1259d44170d2f",
+      "asserts": 11,
+      "skips": 0
+    },
+    "src/core/answer/answer-rules.test.ts": {
+      "sha": "853da9574f98dbfe79b07ba5ab16a96f0900974bf9e1988e248f66e55fe24046",
+      "asserts": 8,
+      "skips": 0
+    },
+    "src/core/answer/answer.test.ts": {
+      "sha": "a0eb5ee1ebdb16d4419b67dda0cca483406382e86a32f87519fffdceaee0ce02",
+      "asserts": 19,
+      "skips": 0
+    },
+    "src/core/cards/cards.test.ts": {
+      "sha": "55939b7677d4ebef322d81578273313c6ee7ceaa8ea6e33a72b8ea4f0502165a",
+      "asserts": 10,
+      "skips": 0
+    },
+    "src/core/chart/chart.test.ts": {
+      "sha": "9473ff3b9f4fe573056efabd31619b70e374772192438ffcf78c995f5d71879a",
+      "asserts": 42,
+      "skips": 0
+    },
+    "src/core/chart/full-ring.manifest.test.ts": {
+      "sha": "fc72f4af1ce43190433fdc72858afb2c72f88c9076beff873c9cb3cf43f1b4e9",
+      "asserts": 8,
+      "skips": 0
+    },
+    "src/core/chart/full-ring.test.ts": {
+      "sha": "dd616a4c958f0d8b87d28730c543b0f476e2e8b53158c2e48f244aba5414174b",
+      "asserts": 18,
+      "skips": 0
+    },
+    "src/core/deal/advanced-deal.test.ts": {
+      "sha": "2ea72a58e1b5b8e136228e5657d69c1e825d75a9d2969beab57727ec65aabb07",
+      "asserts": 19,
+      "skips": 0
+    },
+    "src/core/deal/basic-deal.test.ts": {
+      "sha": "043b35f8bfe716cb6a97b3b08da39f04382fbf6a57381403b5522c407ade4391",
+      "asserts": 21,
+      "skips": 0
+    },
+    "src/core/grade/grade-rules.test.ts": {
+      "sha": "ff9c26b676a2175e9b56aeaaaad0581a225874d286eadd83b57518adbe94b7c3",
+      "asserts": 32,
+      "skips": 0
+    },
+    "src/core/grade/grade.test.ts": {
+      "sha": "4a25d6a1176a32ad18ad5bd3f2d9dbe20029992c791c5f15d4de9fcfdd4261f5",
+      "asserts": 26,
+      "skips": 0
+    },
+    "src/core/random/random-rules.test.ts": {
+      "sha": "0e4a91e416e029b0fbbafcccd6608c45c016afb5debe000b5319596dd6cbf7d7",
+      "asserts": 25,
+      "skips": 0
+    },
+    "src/core/random/random.test.ts": {
+      "sha": "c8cc1891bbc4dd70abd5200d21ee897024e2c8ce0c47ec02484ff430002d02ca",
+      "asserts": 10,
+      "skips": 0
+    },
+    "src/core/tier/tier-rules.test.ts": {
+      "sha": "c5424d8f46ee94f3723c8390a35d7f5e2c53fb4bece3411fa39153b13f821266",
+      "asserts": 39,
+      "skips": 0
+    },
+    "src/core/tier/tier.test.ts": {
+      "sha": "09cc3f7907211f616a5897ef9dc2233c5ff6005ded202a2866ee7f4214273e75",
+      "asserts": 27,
+      "skips": 0
+    },
+    "src/ui/App.routing.test.tsx": {
+      "sha": "b0d0788b16b996ce4338c4b2302542f6eb0b1739d34ee3488558611e6b120447",
+      "asserts": 22,
+      "skips": 0
+    },
+    "src/ui/App.test.tsx": {
+      "sha": "cecbb024e15232f9dee33dd916b63f376121bd74e2176439307e30e50f4046eb",
+      "asserts": 1,
+      "skips": 0
+    },
+    "src/ui/BasicDrill.feedback.test.tsx": {
+      "sha": "1c238842dc3b4266da214d85712be52f690c516997c6d0edac0d77f9e822f789",
+      "asserts": 41,
+      "skips": 0
+    },
+    "src/ui/BasicDrill.test.tsx": {
+      "sha": "18f5fd239233c54459e484a50612f44e73f2bbdbe8bc195f3a7f541d3e802b13",
+      "asserts": 38,
+      "skips": 0
+    },
+    "src/ui/Feedback.test.tsx": {
+      "sha": "b13f5b3a8d341a28b043ecc84968e91afffc2f11948b56bdbc98e3287e447f90",
+      "asserts": 10,
+      "skips": 0
+    },
+    "src/ui/routes.test.ts": {
+      "sha": "2aa829ec0e82b5d5818d9cc718da8beab11f5fcc845a203c9d42cd89e2964d3a",
+      "asserts": 7,
+      "skips": 0
+    },
+    "tests/readme.test.ts": {
+      "sha": "aa8f3d48b2fd02eb98d61838ba5af0a4d05f91d2c0f49ee92b89c6be8da7d311",
+      "asserts": 5,
+      "skips": 0
+    },
+    "tests/tooling/commands.test.ts": {
+      "sha": "578d1b395e2abdf5f7ae4ebe0e4f9496c9ac63765009002876bfedb8d41e7e85",
+      "asserts": 34,
+      "skips": 0
+    },
+    "tests/tooling/coverage.test.ts": {
+      "sha": "ee9e493607b237667f9affa194371e38bf5a61599f5750e1cab5c2ed4fae6d31",
+      "asserts": 10,
+      "skips": 0
+    },
+    "tests/tooling/e2e-projects.test.ts": {
+      "sha": "28cc16cabdf1776c1a23670afb36e22fe2d49f8dda750229b7c34008087eb34d",
+      "asserts": 15,
+      "skips": 0
+    },
+    "tests/tooling/pure-boundary.test.ts": {
+      "sha": "cd48008ef02c99edca74cd64e05a7c1a7b3224ec8a11b55ce6f341f9754d2457",
+      "asserts": 7,
+      "skips": 0
+    },
+    "tests/tooling/seeded-random-lint.test.ts": {
+      "sha": "cb299aa97390074e48695c846b76451fa50727c65fe94b7eafcf5ab5886c6958",
+      "asserts": 7,
+      "skips": 0
+    },
+    "tests/tooling/support/sandbox.ts": {
+      "sha": "e09b031ba8c892b8df3025df5a1a4b570fe2ddf78d15eb02865ae99d5ed1ebf4",
+      "asserts": 0,
+      "skips": 0
+    },
+    "tests/tooling/workflows.test.ts": {
+      "sha": "de8c343812ddf760935392c9792a3e626c476e41659bfaf7eca86e97e15b9967",
+      "asserts": 63,
+      "skips": 0
+    }
+  },
   "history": [],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-1.14",
   "spec_sha256": "5575b5beebd46bb558d84bd9c0ffbbf831b9661285010ec3584001a6accd5d10"

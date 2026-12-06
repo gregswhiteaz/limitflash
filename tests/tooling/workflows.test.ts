@@ -67,7 +67,14 @@ describe('GitHub Actions workflows', () => {
     expect(on).not.toMatch(/paths:|paths-ignore:|branches:/);
 
     const jobs = jobsOf(ci);
-    expect([...jobs.keys()]).toEqual(['checks', 'unit', 'e2e', 'deploy', 'deployed-smoke']);
+    expect([...jobs.keys()]).toEqual([
+      'checks',
+      'unit',
+      'e2e',
+      'pages-build',
+      'deploy',
+      'deployed-smoke',
+    ]);
     for (const [id, text] of jobs) {
       expect(text, id).toMatch(/^ {4}timeout-minutes: 30$/m);
     }
@@ -116,17 +123,19 @@ describe('GitHub Actions workflows', () => {
     const deploy = jobs.get('deploy') ?? '';
     const smoke = jobs.get('deployed-smoke') ?? '';
 
-    expect(deploy).toMatch(/^ {4}needs: \[checks, unit, e2e\]$/m);
+    expect(deploy).toMatch(/^ {4}needs: \[checks, unit, e2e, pages-build\]$/m);
     expect(deploy).toMatch(
       /^ {4}if: github\.event_name == 'push' && github\.ref == 'refs\/heads\/main'$/m,
     );
     expect(deploy).toMatch(
       /^ {4}permissions:\n {6}contents: read\n {6}pages: write\n {6}id-token: write\n {4}\S/m,
     );
-    expect(deploy).toMatch(/^ {8}run: npm run build$/m);
-    expect(deploy).toMatch(
-      /^ {8}uses: actions\/upload-pages-artifact@[0-9a-f]{40} # v\S+\n {8}with:\n {10}path: dist$/m,
-    );
+    expect(deploy).not.toContain('npm run build');
+    expect(deploy).not.toContain('upload-pages-artifact');
+    expect([...deploy.matchAll(/uses: ([\w-]+\/[\w.-]+)@/g)].map((m) => m[1])).toEqual([
+      'actions/deploy-pages',
+    ]);
+    expect(deploy).not.toMatch(/^ {8}run:/m);
     expect(deploy).toMatch(
       /^ {8}id: deployment\n {8}uses: actions\/deploy-pages@[0-9a-f]{40} # v\S+$/m,
     );
@@ -152,6 +161,43 @@ describe('GitHub Actions workflows', () => {
 
     expectUsesPinnedBySha(ci);
     expect(section(ci, 'permissions')).toBe('  contents: read\n\n');
+  });
+
+  it('ci.yml builds and uploads the Pages artifact once, in a job with no Pages or OIDC permission', () => {
+    const jobs = jobsOf(ci);
+    const build = jobs.get('pages-build') ?? '';
+
+    expect(build).toMatch(/^ {4}needs: \[checks, unit, e2e\]$/m);
+    expect(build).toMatch(
+      /^ {4}if: github\.event_name == 'push' && github\.ref == 'refs\/heads\/main'$/m,
+    );
+    expect(build).not.toMatch(/^ {4}(permissions|environment|concurrency):/m);
+    expect(build).not.toMatch(/pages: write|id-token: write/);
+    expect(build).toMatch(
+      /^ {8}uses: actions\/checkout@[0-9a-f]{40} # v\S+\n {8}with:\n {10}persist-credentials: false$/m,
+    );
+    expect(build).toMatch(/^ {8}run: npm run build$/m);
+    expect(build).toMatch(
+      /^ {8}uses: actions\/upload-pages-artifact@[0-9a-f]{40} # v\S+\n {8}with:\n {10}path: dist$/m,
+    );
+    for (const banned of [
+      'always()',
+      'failure()',
+      'cancelled()',
+      'continue-on-error',
+      'LIMITFLASH_E2E_STUB_ROUTES',
+    ]) {
+      expect(build).not.toContain(banned);
+    }
+
+    for (const [id, text] of jobs) {
+      if (id !== 'pages-build') {
+        expect(text, id).not.toContain('upload-pages-artifact');
+      }
+    }
+    expect([...ci.matchAll(/actions\/upload-pages-artifact@/g)]).toHaveLength(1);
+
+    expectUsesPinnedBySha(ci);
   });
 
   it('tooling.yml runs tooling tests on tooling path changes and on a daily schedule', () => {

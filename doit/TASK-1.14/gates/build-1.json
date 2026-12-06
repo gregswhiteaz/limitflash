@@ -1,0 +1,59 @@
+{
+  "task": "TASK-1.14",
+  "phase": "build",
+  "run": 1,
+  "result": "PASS",
+  "changed_lines": 115,
+  "changed_files": [
+    ".github/workflows/ci.yml",
+    "README.md",
+    "tests/tooling/workflows.test.ts"
+  ],
+  "checks": [
+    {
+      "name": "test command",
+      "status": "pass",
+      "detail": "$ npm test && npm run test:tooling\nexit 0\n86/286 )\nBranches     : 97.27% ( 143/147 )\nFunctions    : 100% ( 80/80 )\nLines        : 100% ( 255/255 )\n================================================================================\n\n> limitflash@0.1.0 test:tooling\n> TOOLING_TESTS=1 vitest run\n\n\n RUN  v5.1.0 /Users/gregwhite/Documents/claudeworkspaces/limitflash\n\n \u2713 tests/tooling/commands.test.ts > npm commands > each command runs only its own check 3673ms\n \u2713 tests/tooling/commands.test.ts > npm commands > lint fails on an ESLint error and passes when it is fixed 1962ms\n \u2713 tests/tooling/commands.test.ts > npm commands > typecheck fails on a type error and on an implicit any 2041ms\n \u2713 tests/tooling/commands.test.ts > npm commands > npm test fails when a unit test fails 1686ms\n \u2713 tests/tooling/commands.test.ts > npm commands > npm run e2e fails when an e2e spec fails 3779ms\n \u2713 tests/tooling/commands.test.ts > npm commands > lint fails on one warning and on one unformatted line 1994ms\n \u2713 tests/tooling/commands.test.ts > npm commands > tsconfig turns on strict mode 0ms\n \u2713 tests/tooling/commands.test.ts > npm commands > npm test excludes tooling and slow tests and test:slow runs only slow tests 1426ms\n \u2713 tests/tooling/pure-boundary.test.ts > pure-module boundary > covers src/core and the DOM globals of REQ-048.1 2ms\n \u2713 tests/tooling/pure-boundary.test.ts > pure-module boundary > lint names each forbidden import or DOM global in src/core 7213ms\n \u2713 tests/tooling/pure-boundary.test.ts > pure-module boundary > the boundary applies only to src/core and allows Node-safe globals 2616ms\n \u2713 tests/tooling/coverage.test.ts > coverage thresholds via npm test > npm test enforces 90% lines in src/core and 70% overall 3558ms\n \u2713 tests/tooling/seeded-random-lint.test.ts > seeded random source lint rule > lint fails on Math.random or getRandomValues in any file other than the seeded random source 866ms\n \u2713 tests/tooling/seeded-random-lint.test.ts > seeded random source lint rule > the seeded random source file may call Math.random and getRandomValues 1114ms\n \u2713 tests/tooling/e2e-projects.test.ts > Playwright project matrix > smoke and layout sweep run in six projects, other specs in two 468ms\n \u2713 tests/tooling/e2e-projects.test.ts > Playwright project matrix > slow e2e specs run only under SLOW_TESTS=1 879ms\n \u2713 tests/tooling/workflows.test.ts > GitHub Actions workflows > ci.yml runs lint+typecheck, unit with coverage and e2e as parallel 30-minute jobs 2ms\n \u2713 tests/tooling/workflows.test.ts > GitHub Actions workflows > ci.yml deploys to GitHub Pages only after all checks pass on a push to main 1ms\n \u2713 tests/tooling/workflows.test.ts > GitHub Actions workflows > ci.yml builds and uploads the Pages artifact once, in a job with no Pages or OIDC permission 0ms\n \u2713 tests/tooling/workflows.test.ts > GitHub Actions workflows > tooling.yml runs tooling tests on tooling path changes and on a daily schedule 0ms\n\n Test Files  6 passed (6)\n      Tests  20 passed (20)\n   Start at  03:02:57\n   Duration  34.18s (tests 98%, import 2%)\n\n"
+    },
+    {
+      "name": "lint command",
+      "status": "pass",
+      "detail": "$ npm run lint\nexit 0\n\n> limitflash@0.1.0 lint\n> eslint . --max-warnings 0 && prettier --check .\n\nChecking formatting...\nAll matched files use Prettier code style!\n"
+    },
+    {
+      "name": "typecheck command",
+      "status": "pass",
+      "detail": "$ npm run typecheck\nexit 0\n\n> limitflash@0.1.0 typecheck\n> tsc -p tsconfig.json\n\n"
+    },
+    {
+      "name": "spec unchanged",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "scope budget (lines)",
+      "status": "warn",
+      "detail": "115 changed lines vs budget 100 (fail above 200)"
+    },
+    {
+      "name": "scope budget (files)",
+      "status": "pass",
+      "detail": "3 files vs budget 3"
+    },
+    {
+      "name": "files outside spec",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "all changes listed in changes.md",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "tests locked",
+      "status": "pass",
+      "detail": "1 acceptance test file(s) locked; 32 test files snapshotted"
+    }
+  ]
+}
