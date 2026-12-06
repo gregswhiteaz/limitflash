@@ -1,0 +1,60 @@
+{
+  "task": "TASK-1.9",
+  "phase": "build",
+  "run": 1,
+  "result": "PASS",
+  "changed_lines": 517,
+  "changed_files": [
+    "src/core/chart/full-ring.ts",
+    "src/core/record/answer-record-rules.test.ts",
+    "src/core/record/answer-record.test.ts",
+    "src/core/record/answer-record.ts"
+  ],
+  "checks": [
+    {
+      "name": "test command",
+      "status": "pass",
+      "detail": "$ npm test\nexit 0\nWrong with Major 9ms\n \u2713 src/ui/BasicDrill.feedback.test.tsx > JJ picked Strong is Acceptable and shows only the picked tier and the hand tier 7ms\n \u2713 src/ui/BasicDrill.feedback.test.tsx > feedback stays and no new card is dealt after 10 seconds with no input 8ms\n \u2713 src/ui/BasicDrill.feedback.test.tsx > Continue deals exactly one new Basic card with five unanswered tier answers 11ms\n \u2713 src/ui/BasicDrill.feedback.test.tsx > a tap anywhere on the feedback deals a new card and a tap outside it does not 29ms\n \u2713 tests/readme.test.ts > README lists setup and every npm command 1ms\n \u2713 tests/readme.test.ts > README describes the bundled chart and its manifest 0ms\n \u2713 tests/readme.test.ts > README states the public site URL and when it deploys 0ms\n \u2713 src/core/answer/answer-rules.test.ts > answerFor turns fold and call into check only in BB limpers 1ms\n \u2713 src/core/answer/answer-rules.test.ts > chartAnswer drops an alternative that maps onto the answer 0ms\n \u2713 src/core/answer/answer-rules.test.ts > answers are ordered Fold, Check, Call, Raise with their names 0ms\n \u2713 src/core/seat/seat-group-rules.test.ts > seat groups are ordered Early, Middle, Late, Blinds with their names 1ms\n \u2713 src/ui/BasicDrill.feedback.test.tsx > Enter or Space on the feedback deals exactly one new card 18ms\n \u2713 src/ui/BasicDrill.feedback.test.tsx > the key press that answered does not continue and Enter on Continue deals once 16ms\n \u2713 src/core/record/answer-record-rules.test.ts > grades every Basic and Advanced answer exactly as gradeBasic and gradeAdvanced 710ms\n \u2713 src/core/record/answer-record-rules.test.ts > the record is a fixed, versioned, plain-data shape 1ms\n \u2713 src/core/record/answer-record-rules.test.ts > rejects inconsistent or invalid cards with a RangeError 0ms\n\n Test Files  29 passed (29)\n      Tests  126 passed (126)\n   Start at  04:20:21\n   Duration  927ms (tests 51%, environment 16%, import 15%, transform 11%, worker 7%)\n\n\u001b[34m % \u001b[39m\u001b[2mCoverage report from \u001b[22m\u001b[33mv8\u001b[39m\n-------------------|---------|----------|---------|---------|-------------------\nFile               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s \n-------------------|---------|----------|---------|---------|-------------------\nAll files          |     100 |     97.8 |     100 |     100 |                   \n core/chart        |     100 |    92.15 |     100 |     100 |                   \n  chart.ts         |     100 |    91.48 |     100 |     100 | 118,124,150-151   \n core/record       |     100 |    98.11 |     100 |     100 |                   \n  answer-record.ts |     100 |    98.11 |     100 |     100 | 60                \n-------------------|---------|----------|---------|---------|-------------------\n\n=============================== Coverage summary ===============================\nStatements   : 100% ( 364/364 )\nBranches     : 97.8% ( 223/228 )\nFunctions    : 100% ( 92/92 )\nLines        : 100% ( 322/322 )\n================================================================================\n"
+    },
+    {
+      "name": "lint command",
+      "status": "pass",
+      "detail": "$ npm run lint\nexit 0\n\n> limitflash@0.1.0 lint\n> eslint . --max-warnings 0 && prettier --check .\n\nChecking formatting...\nAll matched files use Prettier code style!\n"
+    },
+    {
+      "name": "typecheck command",
+      "status": "pass",
+      "detail": "$ npm run typecheck\nexit 0\n\n> limitflash@0.1.0 typecheck\n> tsc -p tsconfig.json\n\n"
+    },
+    {
+      "name": "spec unchanged",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "scope budget (lines)",
+      "status": "warn",
+      "detail": "517 changed lines vs budget 420 (fail above 840)"
+    },
+    {
+      "name": "scope budget (files)",
+      "status": "pass",
+      "detail": "4 files vs budget 4"
+    },
+    {
+      "name": "files outside spec",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "all changes listed in changes.md",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "tests locked",
+      "status": "pass",
+      "detail": "1 acceptance test file(s) locked; 40 test files snapshotted"
+    }
+  ]
+}
