@@ -1,0 +1,41 @@
+{"round": 1,
+ "test_suite": {"command": "npm test", "result": "PASS", "passed": 126, "failed": 0,
+   "notes": "Test Files 29 passed (29), Tests 126 passed (126); coverage All files 100% lines, answer-record.ts 100% lines / 98.11% branches. Also lint, typecheck, test:tooling (20 passed) all exit 0. CI run 47643295346 on c0147b6 green (unit, lint/typecheck, e2e Chromium+WebKit with axe; deploy jobs skipped on branch)."},
+ "end_to_end": {"command": "Fresh holdout script (vitest, real module imports): build the six AC records, JSON.stringify/parse and structuredClone each, pass records unchanged to accuracyOf",
+   "result": "PASS",
+   "expected": "Six records with every AC field; each round-trips deep-equal; accuracyOf accepts them unconverted and counts the two time-outs as wrong",
+   "actual": "All six records deep-equal after JSON and structuredClone round-trip; AC#1 record exactly {schemaVersion:1, mode:'advanced', hand:'AKs', cards:['Ah','Kh'], spot:{HJ,raise}, answer:'raise', grade:'correct', major:false, answerMs:1840, timedOut:false, chartVersion:1, deckId:'D', lessonId:null}; time-outs answer 'Time-out', wrong, not Major, timedOut true; accuracyOf -> {answered:6, correct:4, acceptable:0, wrong:2, ratio:0.667}, identical for original and round-tripped records."},
+ "integrity": {"result": "PASS",
+   "notes": "doit.py test-integrity exit 0. Diff vs 376577f touches only src/core/chart/full-ring.ts (+4: manifest import, FULL_RING_CHART_VERSION), src/core/record/** (module + 2 tests), plus doit/backlog metadata. No test-input recognition, hard-coded expected values, early returns, mocks of the unit or overridden equality. Grades come from gradeBasic/gradeAdvanced. Working tree has no src/tests changes vs c0147b6."},
+ "items": [
+  {"spec": "SPEC-01", "result": "PASS", "evidence": "Named test passes and uses toStrictEqual on the full 14-key record. Holdout: AC#1 record matched every field; mutants 'cards as numbers' and 'rename timedOut' make this test fail."},
+  {"spec": "SPEC-02", "result": "PASS", "evidence": "Named test passes (KQo playable correct, cards ['Kc','Qd'], spot null; AA strong wrong not Major). Holdout: Basic JJ premium record matches gradeBasic, spot null, answer is the tier."},
+  {"spec": "SPEC-03", "result": "PASS", "evidence": "Named test passes. Holdout: focus T9s BTN unopened record has mode focus, spot set, deckId 'F', lessonId null, grade equal to gradeAdvanced."},
+  {"spec": "SPEC-04", "result": "PASS", "evidence": "Named test passes with toStrictEqual on the full record (answerMs 2300, deckId null, lessonId 'L'). Mutant 'lesson always gradeBasic' fails it with 'Unknown tier raise' as predicted. Holdout: lesson record with low card first keeps ['Qh','Kc']."},
+  {"spec": "SPEC-05", "result": "PASS", "evidence": "Named test passes (full toStrictEqual). Mutants 'time-out graded as fold' and 'lowercase time-out' both fail it. Holdout: every drillable spot x every hand timed out -> 'Time-out', wrong, major false, timedOut true, including cells where Fold would be Major; answerMs 2999.6 stored 3000."},
+  {"spec": "SPEC-06", "result": "PASS", "evidence": "Named test passes, including accuracyOf on the unchanged records (answered 2, correct 1, wrong 1). Holdout: Basic 72o time-out record correct; accuracyOf works on records directly."},
+  {"spec": "SPEC-07", "result": "PASS", "evidence": "Test passes; asserts 845 Basic and 23,660 Advanced cases against gradeBasic/gradeAdvanced plus invariants. Holdout: all 23,660 spot/hand/answer combos with cards in reversed order, rotating advanced/focus/lesson modes, agree with gradeAdvanced."},
+  {"spec": "SPEC-08", "result": "PASS", "evidence": "Test passes; key order, JSON/structuredClone round-trip, versions, rounding 1840.4/1840.5/0 asserted. Mutant 'drop Math.round' fails only this test. Holdout: 14 keys; input not mutated; spot copy independent of input; answerMs 0.4 -> 0."},
+  {"spec": "SPEC-09", "result": "PASS", "evidence": "Test passes; every listed message asserted. Mutant 'drop cards check' fails it. Holdout: boundaries MAX_SAFE_INTEGER accepted, +1 rejected; answerMs NaN and -0.4 rejected; 25-char hand echoed as 20 chars + '...', 20-char hand echoed in full; focus/lesson id errors, advanced missing spot, card -1, 'Cards Ah Qh are not AKs', 'Cards Kc Qc are not KQo', tier on a spot card -> RangeError; all exact messages match."},
+  {"spec": "SPEC-10", "result": "PASS", "evidence": "npm run lint && npm run typecheck && npm test && npm run test:tooling -> exit 0; 29 files / 126 tests; tooling 6 files / 20 tests; coverage thresholds pass, answer-record.ts 100% lines; CI 47643295346 green."},
+  {"spec": "SPEC-11", "result": "PASS", "evidence": "Re-ran the exact command -> exit 0. Diff stat confirms only full-ring.ts and src/core/record/** changed in product paths."}
+ ],
+ "mutants": [
+  {"id": 2, "mutation": "time-out graded as Fold / Trash", "predicted": "SPEC-05, SPEC-06 fail", "observed": "SPEC-05, SPEC-06 fail (2 failed)", "correct": true},
+  {"id": 3, "mutation": "time-out stored as 'time-out'", "predicted": "SPEC-05, SPEC-06 fail", "observed": "SPEC-05, SPEC-06 and also SPEC-08 fail; typecheck also fails (TS2322)", "correct": true, "correction": "Also kills SPEC-08 and typecheck"},
+  {"id": 4, "mutation": "cards stored as numbers", "predicted": "SPEC-01 fails", "observed": "7 of 9 fail (SPEC-01, 02, 04, 05, 07, 08, 09)", "correct": true, "correction": "Kills far more than SPEC-01"},
+  {"id": 5, "mutation": "lesson cards always graded with gradeBasic", "predicted": "SPEC-04 throws Unknown tier raise", "observed": "SPEC-04 throws RangeError Unknown tier raise; SPEC-07 also fails", "correct": true, "correction": "Also kills SPEC-07"},
+  {"id": 6, "mutation": "drop Math.round", "predicted": "SPEC-08 fails", "observed": "Only SPEC-08 fails", "correct": true},
+  {"id": 7, "mutation": "drop cards-match-hand check", "predicted": "SPEC-09 fails", "observed": "Only SPEC-09 fails", "correct": true},
+  {"id": 8, "mutation": "rename timedOut to timeout", "predicted": "typecheck fails, SPEC-01/08 fail", "observed": "typecheck fails (TS2561); 6 tests fail incl. SPEC-01, 08, 04, 05, 06, 07", "correct": true, "correction": "Kills more tests than listed"},
+  {"id": "extra", "mutation": "remove 20-character echo truncation", "predicted": "n/a", "observed": "All 9 product tests still pass (survives)", "correct": null}
+ ],
+ "findings": [
+  {"id": "J-1-01", "severity": "LOW", "spec": "SPEC-09",
+   "expected_vs_actual": "Spec §5 requires untrusted text in error messages cut to 20 characters plus '...'. The behaviour is correct when observed, but the product tests never exercise a value over 20 characters, so removing the truncation leaves the suite green.",
+   "fix": "Add an assertion that a hand class (or mode) longer than 20 characters is echoed as its first 20 characters followed by '...'."},
+  {"id": "J-1-02", "severity": "LOW", "spec": "SPEC-08",
+   "expected_vs_actual": "§5 says mode is one of basic/advanced/focus/lesson. An unknown mode string with a deck id and no spot is accepted, and the result is a record whose mode is outside RECORD_MODES. The spec defines no error for this case, so this is a hardening gap, not a spec violation.",
+   "fix": "Optionally reject a mode not in RECORD_MODES with a RangeError (a spec change in a later task)."}
+ ],
+ "summary": "All 11 SPEC items PASS. Suite 126/126, tooling 20/20, lint/typecheck clean, CI green. End-to-end holdout: the six AC records round-trip through JSON and structuredClone deep-equal and go straight into accuracyOf. Integrity is clean. All seven §10 mutant predictions hold (several kill more tests than predicted). Two LOW, non-blocking findings: the echo truncation is untested, and an unknown mode is accepted."}

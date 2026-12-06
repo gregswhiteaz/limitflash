@@ -4,7 +4,7 @@ title: Keep drilling when my stored progress cannot be loaded or saved
 status: To Do
 assignee: []
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T06:02:00Z'
+updated_date: '2026-12-06T11:26:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -49,6 +49,7 @@ Plan key: E02-S06 · Dream: limit-flash
 - [ ] #6 Given unreadable progress and unreadable settings, When the learner confirms Reset, Then all stored data is cleared, settings return to their defaults (deck size 20, timer Off) and Home is shown with empty progress [REQ-043.7]
 - [ ] #7 Given IndexedDB is unavailable (missing, or opening it fails), When the app launches, Then it shows "Progress won't be saved on this device" [REQ-043.5]
 - [ ] #8 Given IndexedDB is unavailable, When a drill saves an answer record and reads the session's answers through the storage interface, Then the save succeeds without error and the record is readable until the app closes, so drills keep working [REQ-043.5]
+- [ ] #9 Given a stored answer record that fails validation when read back (wrong key set, unknown schemaVersion, mode, grade or answer, or timedOut not a boolean), When progress is loaded, Then it is treated as unreadable stored data (the same message and choices as AC#1) and is never used in accuracy, mastery or rank
 <!-- AC:END -->
 
 ## Definition of Done
@@ -62,3 +63,9 @@ Plan key: E02-S06 · Dream: limit-flash
 - [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+AC#9 added from the TASK-1.9 follow-up (security NIT: the builder checks records only on write; IndexedDB data can be edited or corrupted). Consider exporting one isAnswerRecord check next to buildAnswerRecord in src/core/record.
+<!-- SECTION:NOTES:END -->

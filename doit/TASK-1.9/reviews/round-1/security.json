@@ -1,0 +1,19 @@
+{"reviewer": "security", "round": 1,
+ "findings": [
+  {"fingerprint": "src/core/record/answer-record.ts:mode-not-validated",
+   "severity": "MINOR", "file": "src/core/record/answer-record.ts", "line": 83,
+   "issue": "mode is never checked against RECORD_MODES. An out-of-set mode (e.g. 'xyz' from an untyped caller or a cast) goes into the non-lesson branch, skips both spot checks, is graded as Basic or Advanced depending on spot, and is returned and persisted with that invalid mode. Spec §8 says the builder 'fails closed so a bug cannot persist a malformed record', and the §5 invariants depend on mode being one of the four values.",
+   "evidence": "No untrusted path: AnsweredCard.mode comes from typed in-app drill code (spec §8). Path if a caller bug occurs: card.mode -> else-if branch line 87 (deck id check only) -> lines 90-93 do not apply -> record.mode = 'xyz' -> E02 IndexedDB store. When E02 reads it back, filters or aggregations keyed on mode would silently miss the record.",
+   "fix": "Add `if (!RECORD_MODES.includes(mode)) throw new RangeError(`Unknown mode ${echo(mode)}`)` as the first check, plus one SPEC-09 case for it."},
+  {"fingerprint": "src/core/record/answer-record.ts:answerms-not-safe-integer",
+   "severity": "NIT", "file": "src/core/record/answer-record.ts", "line": 97,
+   "issue": "answerMs only has to be finite and >= 0, so a value like 1e300 is accepted and stored, and -0 is stored as -0. The §5 invariant 'answerMs is an integer >= 0' technically holds, but the value can be far outside any real answer time.",
+   "evidence": "The value comes from caller timer arithmetic (performance.now deltas) and no attacker controls it. Readers would only get an odd statistic.",
+   "fix": "Optional. Check `Number.isSafeInteger(Math.round(answerMs))` after rounding, or normalise -0 with `Math.round(answerMs) + 0`."},
+  {"fingerprint": "src/core/record/answer-record.ts:e02-must-revalidate-on-read",
+   "severity": "NIT", "file": "src/core/record/answer-record.ts", "line": 37,
+   "issue": "Note for E02, not a defect in this change. The builder's checks protect the write side only. Records read back from IndexedDB come from a device-local store that the user, devtools, older schema versions, or corruption can change, so they cannot be trusted because the builder once validated them. AnswerRecord is a TypeScript type, not a runtime guard.",
+   "evidence": "IndexedDB (stored record) -> E02 reader -> statistics and UI. This task has no reachable path.",
+   "fix": "In E02, validate on read: check schemaVersion and chartVersion, and check mode, grade and timedOut against the constant sets. Either re-grade or skip records that fail. Render the stored strings (deckId, lessonId, cards, answer) only as text, never as HTML. Consider exporting a small isAnswerRecord guard next to the builder so both sides share one definition."}
+ ],
+ "summary": "No BLOCKER or MAJOR findings. The new module is pure: no network, storage, logging, randomness, secrets or new dependencies. Inputs come from typed in-app code. The builder grades the answer itself (gradeBasic and gradeAdvanced validate the tier or answer against constant sets), checks ids, spot and mode, timestamps, hand class and card consistency, and copies spot and cards into new objects, so input objects cannot inject extra or prototype properties into the persisted record. Untrusted values in its own error messages are cut to 20 characters. FULL_RING_CHART_VERSION is read from the bundled manifest at build time. The one gap is that mode is not checked against RECORD_MODES (MINOR, no reachable untrusted path). The IndexedDB read side (E02) must validate again on read."}
