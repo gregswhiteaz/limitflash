@@ -1,0 +1,86 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1",
+    "verification": "acceptance `src/ui/AdvancedDrill.actions.test.tsx::a CO limpers card shows MP and HJ limping, UTG, UTG+1 and LJ folding, and reads \"MP limps, HJ limps. You're on the CO.\"`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#2",
+    "verification": "acceptance `src/ui/AdvancedDrill.actions.test.tsx::a CO raise-and-calls card shows UTG raising and MP calling and reads \"UTG raises, MP calls. You're on the CO.\"`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#3",
+    "verification": "acceptance `src/ui/AdvancedDrill.actions.test.tsx::an HJ re-raise card shows my raise on the HJ and the BTN's re-raise and reads \"You raise, BTN re-raises. You're on the HJ.\"`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#4",
+    "verification": "acceptance `src/ui/AdvancedDrill.actions.test.tsx::an HJ re-raise-not-mine card shows UTG raising and MP re-raising and reads \"UTG raises, MP re-raises. You're on the HJ.\"`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#5",
+    "verification": "acceptance `src/ui/AdvancedDrill.actions.test.tsx::a BTN unopened card shows UTG to CO folding and reads \"Folded to you. You're on the BTN.\"`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "AC#6",
+    "verification": "acceptance `src/ui/AdvancedDrill.actions.test.tsx::a BB limpers card shows the SB completing and reads \"SB completes. You're on the BB.\"`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-07",
+    "verifies": "AC#7",
+    "verification": "acceptance `src/ui/AdvancedDrill.actions.test.tsx::for a card in each of the 8 situations every non-fold marker is in the text and every action in the text has its marker`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-08",
+    "verifies": "AC#5, AC#7",
+    "verification": "acceptance `src/ui/AdvancedDrill.actions.test.tsx::the Advanced drill screen shows a fold on every seat before mine and the line for the card it dealt`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-09",
+    "verifies": "AC#1, AC#2, AC#3, AC#4, AC#5, AC#6",
+    "verification": "unit `src/core/prior-action/action-line.test.ts::actionLine names non-fold actions in acting order, the learner as You, and ends with the learner's seat`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-10",
+    "verifies": "AC#5, AC#7",
+    "verification": "unit `src/core/prior-action/action-line.test.ts::actionLine handles no prior action, folds only, the learner not first and a seat acting twice`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-11",
+    "verifies": "AC#7",
+    "verification": "unit `src/ui/AdvancedDrill.actions.test.tsx::a seat that acts twice shows both of its actions in order`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-12",
+    "verifies": "AC#1, AC#7, DoD#1",
+    "verification": "acceptance `e2e/prior-action.spec.ts::a CO limpers card shows limp and fold markers that match \"MP limps, HJ limps. You're on the CO.\"`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-13",
+    "verifies": "DoD#7",
+    "verification": "command `grep -n \"src/core/prior-action/action-line.ts\" README.md && grep -n \"Folded to you\" README.md`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-14",
+    "verifies": "DoD#1, DoD#2, DoD#3, DoD#4, DoD#5, DoD#6, DoD#8",
+    "verification": "command `npm run lint && npm run typecheck && npm test && npm run e2e && git diff --exit-code b9df3b9 -- src/ui/AdvancedDrill.test.tsx e2e/advanced-card.spec.ts src/ui/TableDiagram.test.ts e2e/layout-sweep.spec.ts e2e/smoke.spec.ts`",
+    "status": "pending"
+  }
+]
