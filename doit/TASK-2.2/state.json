@@ -171,6 +171,12 @@
       "event": "unlock",
       "file": "e2e/pages-base-path.spec.ts",
       "reason": "TASK-6.1: feedback + Continue replace the post-pick grade line (spec \u00a75); re-pin, keep check count"
+    },
+    {
+      "t": "2026-12-06T03:01:25",
+      "event": "unlock",
+      "file": "tests/tooling/workflows.test.ts",
+      "reason": "TASK-1.14 splits deploy into pages-build + deploy (spec D-1); re-pin strengthen-only, keep check count"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-2.2",
@@ -186,6 +192,7 @@
   "relock_pending": [
     "e2e/smoke.spec.ts",
     "e2e/pages-base-path.spec.ts",
-    "e2e/pages-base-path.spec.ts"
+    "e2e/pages-base-path.spec.ts",
+    "tests/tooling/workflows.test.ts"
   ]
 }

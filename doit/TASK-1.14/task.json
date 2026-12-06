@@ -1,0 +1,122 @@
+{
+  "id": "TASK-1.14",
+  "title": "Make a failed Pages deploy recoverable by re-running the deploy job",
+  "status": "To Do",
+  "archived": false,
+  "type": "task",
+  "priority": "high",
+  "project": null,
+  "assignees": [],
+  "reporter": null,
+  "labels": [
+    "follow-up",
+    "dream-limit-flash"
+  ],
+  "milestone": "m-1",
+  "parentTaskId": "TASK-1",
+  "acceptanceCriteriaCompleted": 0,
+  "acceptanceCriteriaCount": 3,
+  "references": [
+    "doc-12"
+  ],
+  "modifiedFiles": [],
+  "ordinal": 105000,
+  "createdAt": "2026-12-06T09:56:00Z",
+  "updatedAt": null,
+  "dueDate": null,
+  "isReady": true,
+  "path": "backlog/tasks/task-1.14 - Make-a-failed-Pages-deploy-recoverable-by-re-running-the-deploy-job.md",
+  "description": "Why: main CI run 47635466200 (merge of TASK-1.7, a2cdf8d) failed only in 'Deploy to GitHub Pages' with the Pages service error 'Deployment failed, try again later'; all code checks were green. The flaky-CI policy says re-run the failed job once, but the re-run failed with 'Multiple artifacts named \"github-pages\" were unexpectedly found for this workflow run. Artifact count is 2', because the deploy job both uploads the Pages artifact and deploys it, so every re-run uploads a second copy. Main is red until a fresh deploy succeeds. Splitting the build/upload into its own unprivileged job and leaving only actions/deploy-pages in the privileged deploy job fixes re-runs and also resolves TASK-2.2's security MINOR (build ran while holding pages/id-token write).",
+  "dependencies": [
+    "TASK-2.2"
+  ],
+  "dependencyGraph": {
+    "root": "TASK-1.14",
+    "nodes": [
+      {
+        "id": "TASK-1.14",
+        "title": "Make a failed Pages deploy recoverable by re-running the deploy job",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": 0,
+        "dependentDepth": 0
+      },
+      {
+        "id": "TASK-1.1",
+        "title": "Bootstrap a self-checking project with CI",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 2,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-2.1",
+        "title": "Open Home and start a Basic drill",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 2,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-2.2",
+        "title": "Reach the app on GitHub Pages after every green push to main",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 1,
+        "dependentDepth": null
+      }
+    ],
+    "edges": [
+      {
+        "from": "TASK-1.14",
+        "to": "TASK-2.2"
+      },
+      {
+        "from": "TASK-2.1",
+        "to": "TASK-1.1"
+      },
+      {
+        "from": "TASK-2.2",
+        "to": "TASK-1.1"
+      },
+      {
+        "from": "TASK-2.2",
+        "to": "TASK-2.1"
+      }
+    ]
+  },
+  "readiness": {
+    "isReady": true,
+    "isBlocked": false,
+    "blockingDependencies": [],
+    "missingDependencies": []
+  },
+  "documentation": [],
+  "subtasks": [],
+  "acceptanceCriteria": [
+    {
+      "index": 1,
+      "text": "Given ci.yml, When its jobs are read, Then the Pages artifact is built and uploaded by a job with no pages or id-token permission, and the deploy job runs only actions/deploy-pages (needs that job plus checks, unit and e2e; push to main only) and holds pages: write and id-token: write",
+      "checked": false
+    },
+    {
+      "index": 2,
+      "text": "Given a main run whose deploy job failed after the artifact upload succeeded, When only the failed jobs are re-run, Then exactly one github-pages artifact exists for the run and the re-run can deploy",
+      "checked": false
+    },
+    {
+      "index": 3,
+      "text": "Given the change is merged, When main's CI runs, Then deploy and deployed-smoke both succeed and the live site returns 200 under /limitflash/",
+      "checked": false
+    }
+  ],
+  "definitionOfDone": [],
+  "implementationPlan": null,
+  "implementationNotes": null,
+  "comments": [],
+  "finalSummary": null
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1, AC#2",
+    "verification": "acceptance `tests/tooling/workflows.test.ts::ci.yml builds and uploads the Pages artifact once, in a job with no Pages or OIDC permission`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#1, AC#2",
+    "verification": "acceptance `tests/tooling/workflows.test.ts::ci.yml deploys to GitHub Pages only after all checks pass on a push to main` (plus `ci.yml runs lint+typecheck, unit with coverage and e2e as parallel 30-minute jobs`)",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#1",
+    "verification": "command `npm run test:tooling` \u2192 exit 0, \"Tests  20 passed (20)\"",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#1",
+    "verification": "manual (orchestrator-only) `gh run list --workflow ci.yml --branch doit/TASK-1.14 --event push -L 1 --json databaseId,headSha,conclusion` then `gh run view <id> --json jobs --jq '.jobs[] | \"\\(.name)=\\(.conclusion)\"'` \u2192 \"Build the Pages artifact=skipped\", \"Deploy to GitHub Pages=skipped\", \"Smoke test the deployed site=skipped\", and the other three `success` (Judge verifies)",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#2",
+    "verification": "manual (orchestrator-only, optional, post-merge) `gh api repos/gregswhiteaz/limitflash/actions/runs/<id>/artifacts --jq '[.artifacts[] | select(.name == \"github-pages\")] | length'` \u2192 `1`; `gh run view <id> --attempt 2 --json jobs --jq '.jobs[].name'` does not list \"Build the Pages artifact\"",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "AC#2",
+    "verification": "command `grep -c -F '**Re-run failed jobs**' README.md` \u2192 `1`; `grep -c -F '`pages-build`' README.md` \u2192 `3`; `npx vitest run tests/readme.test.ts` \u2192 exit 0",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-07",
+    "verifies": "AC#1",
+    "verification": "command `npm run lint && npm run typecheck && npm test`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-08",
+    "verifies": "AC#3",
+    "verification": "manual (orchestrator-only, post-merge) `gh run list --workflow ci.yml --branch main --event push -L 1 --json databaseId,headSha,conclusion` \u2192 headSha = merge SHA, conclusion `success`; `gh run view <id> --json jobs --jq '.jobs[] | \"\\(.name)=\\(.conclusion)\"'` \u2192 all six `success`; `curl -sS -o /dev/null -w '%{http_code}' https://gregswhiteaz.github.io/limitflash/` \u2192 `200`; `curl -fsS https://gregswhiteaz.github.io/limitflash/ | grep -c '/limitflash/assets/'` \u2265 1",
+    "status": "pending"
+  }
+]

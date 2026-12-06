@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T09:12:00Z'
+updated_date: '2026-12-06T10:01:00Z'
 labels:
   - dream-limit-flash
 milestone: m-0
@@ -90,6 +90,8 @@ e2e/smoke.spec.ts unlocked for TASK-4.1 (spec D-2/D-5; re-pin, check count kept)
 e2e/pages-base-path.spec.ts unlocked for TASK-4.1 (spec D-2/D-5; re-pin, check count kept).
 
 e2e/pages-base-path.spec.ts unlocked for TASK-6.1 (feedback + Continue; re-pin, check count kept).
+
+tests/tooling/workflows.test.ts unlocked for TASK-1.14 (deploy split; strengthen-only).
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

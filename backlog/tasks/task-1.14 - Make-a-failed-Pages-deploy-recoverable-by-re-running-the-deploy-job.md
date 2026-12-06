@@ -1,9 +1,11 @@
 ---
 id: TASK-1.14
 title: Make a failed Pages deploy recoverable by re-running the deploy job
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-06T09:56:00Z'
+updated_date: '2026-12-06T10:01:00Z'
 labels:
   - follow-up
   - dream-limit-flash
@@ -30,3 +32,14 @@ Why: main CI run 47635466200 (merge of TASK-1.7, a2cdf8d) failed only in 'Deploy
 - [ ] #2 Given a main run whose deploy job failed after the artifact upload succeeded, When only the failed jobs are re-run, Then exactly one github-pages artifact exists for the run and the re-run can deploy
 - [ ] #3 Given the change is merged, When main's CI runs, Then deploy and deployed-smoke both succeed and the live site returns 200 under /limitflash/
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. ci.yml: new pages-build job (build + upload, no write permissions, persist-credentials false); deploy runs only deploy-pages
+2. Re-pin workflows.test.ts (unlocked under TASK-1.1, TASK-2.2): new it for pages-build; deploy has no build/upload
+3. README: how to recover a failed deploy (Re-run failed jobs)
+4. Post-merge: fresh main run green and live site 200 (orchestrator)
+
+Full spec: doit/TASK-1.14/spec.md
+<!-- SECTION:PLAN:END -->
