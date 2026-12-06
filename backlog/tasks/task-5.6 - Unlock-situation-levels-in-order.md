@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T21:26:00Z'
+updated_date: '2026-12-06T21:28:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -72,3 +72,9 @@ Plan key: E05-S06 · Dream: limit-flash
 
 Full spec: doit/TASK-5.6/spec.md
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Build: pure level module (6 levels, replayed unlocks at 45/50 on the newest level), acceptance + rule tests; gate PASS (322 lines)
+<!-- SECTION:NOTES:END -->

@@ -1,0 +1,12 @@
+{"reviewer": "security", "round": 1,
+ "findings": [
+  {"fingerprint": "src/core/level/level.ts:one-corrupt-record-throws-whole-replay", "severity": "MINOR", "file": "src/core/level/level.ts", "line": 54,
+   "issue": "newestUnlockedLevel throws on the first record with an unknown situation (levelOf) or grade (accuracyOf). That fails closed as §8 intends, but one corrupt stored record will make every later level computation throw, so the player cannot get past it until storage is repaired. There is no caller yet, so nothing can reach this today.",
+   "evidence": "IndexedDB record (corrupt) -> future caller -> newestUnlockedLevel(history) -> levelOf(answer.spot.situation) throws RangeError -> level calculation aborts every time it runs",
+   "fix": "No change needed in this story. When TASK wiring reads records from storage, filter them through isAnswerRecord (which already checks situation, grade, mode and spot shape) before calling newestUnlockedLevel, and catch or report the RangeError rather than letting it break the screen."},
+  {"fingerprint": "src/core/level/level.ts:retains-full-history-per-level", "severity": "NIT", "file": "src/core/level/level.ts", "line": 51,
+   "issue": "The per-level arrays keep every counted record, but only the last UNLOCK_WINDOW entries are ever read. Memory grows linearly with history size, even after level 6 is reached.",
+   "evidence": "history iterable (could be a streamed cursor later) -> cards[level].push(answer) with no cap -> O(n) retained memory; work stays O(50n) and is bounded",
+   "fix": "Optional: once a level's array is longer than UNLOCK_WINDOW, trim it (e.g. shift) or use a 50-slot ring buffer; and stop pushing once newest === 6 if nothing else reads the arrays."}
+ ],
+ "summary": "This change is a pure, synchronous module with no I/O, rendering, randomness or new dependency. Malformed input is handled safely. Basic and lesson records and spotless records are skipped. An unknown situation or grade throws a RangeError that echoes at most 20 characters of the value, through String(), which is safe on structured-clone data. Work is O(50·n) with no recursion or regex, and the while-cascade is capped at 5 steps per record. A spot that is undefined or not an object would throw a TypeError, but isAnswerRecord (src/core/record/answer-record.ts) already rejects that shape for callers that validate. No BLOCKER or MAJOR findings."}
