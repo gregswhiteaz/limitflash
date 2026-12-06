@@ -1,17 +1,30 @@
 {
   "task": "TASK-5.2",
-  "stage": "build",
+  "stage": "done",
   "branch": "doit/TASK-5.2",
   "base_commit": "636fb58d7737b9f5e6276ffa677806142b2e0108",
   "started": "2026-12-06T15:23:09",
   "review_round": 2,
-  "judge_round": 0,
+  "judge_round": 1,
   "sendbacks": 0,
   "gate_runs": 4,
-  "questions": 0,
+  "questions": 2,
   "assumptions": 0,
   "escalations": 0,
-  "item_failures": {},
+  "item_failures": {
+    "SPEC-01": 0,
+    "SPEC-02": 0,
+    "SPEC-03": 0,
+    "SPEC-04": 0,
+    "SPEC-05": 0,
+    "SPEC-06": 0,
+    "SPEC-07": 0,
+    "SPEC-08": 0,
+    "SPEC-09": 0,
+    "SPEC-10": 0,
+    "SPEC-11": 0,
+    "SPEC-12": 0
+  },
   "locked_tests": {
     "e2e/raise-action.spec.ts": "e52ed4e5e62fb62392d28a5e68494f4fc55b71ce9398f1ce66f244fe91901e46",
     "src/core/deal/advanced-card.raise.test.ts": "13c8341d63d04edfdd02e6d34dac02e1ff853e61dc9bed576033d55ee5fd7503",
@@ -455,5 +468,9 @@
     "src/core/deal/advanced-card-raise-rules.test.ts:distribution-and-limper-cap-untested": [
       "review r1"
     ]
-  }
+  },
+  "judge_results": {
+    "1": "PASS"
+  },
+  "doc_id": "doc-35"
 }

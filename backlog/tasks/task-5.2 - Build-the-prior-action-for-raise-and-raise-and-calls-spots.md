@@ -1,11 +1,11 @@
 ---
 id: TASK-5.2
 title: Drill raise and raise-and-calls spots with a realistic story before my seat
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T22:32:00Z'
+updated_date: '2026-12-06T22:42:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -18,6 +18,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-35
 parent_task_id: TASK-5
 priority: high
 type: feature
@@ -42,24 +43,24 @@ Plan key: E05-S03 · Dream: limit-flash
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given each drillable raise spot and a fixed seed, When 10,000 prior actions are generated, Then exactly one seat before the learner raises, no seat between the raiser and the learner calls, no seat re-raises, and every seat before the raiser folds or limps [REQ-017.3]
-- [ ] #2 Given the UTG+1 raise spot, When a prior action is generated, Then UTG raises and no other seat has acted [REQ-017.3]
-- [ ] #3 Given each drillable raise-and-calls spot (MP to BTN) and a fixed seed, When 10,000 prior actions are generated, Then exactly one seat raises, 1 to 2 seats after the raiser and before the learner call (exactly 1 for MP), no seat re-raises, and the other seats fold [REQ-017.4]
-- [ ] #4 Given a fixed seed, When 10,000 prior actions are generated for each of the raise and raise-and-calls situations across their drillable spots, Then the classifier returns the card's situation for every one [REQ-017.9, REQ-017.3, REQ-017.4]
-- [ ] #5 Given a fixed seed, When 50 raise and 50 raise-and-calls cards are generated and each is shown on the Advanced drill screen, Then the raiser's seat shows a raise marker, each caller a call marker, and the text names the raise then the calls and ends "You're on the <seat>." [REQ-017.3, REQ-017.4, REQ-016.4]
-- [ ] #6 Given the Advanced drill screen with the learner in the CO, When the table diagram renders, Then the learner's seat box is placed at left 50% / top 90% and the BTN at left 25.6% / top 80.6% (rendered placement, not only seatSlot) [REQ-016.2]
+- [x] #1 Given each drillable raise spot and a fixed seed, When 10,000 prior actions are generated, Then exactly one seat before the learner raises, no seat between the raiser and the learner calls, no seat re-raises, and every seat before the raiser folds or limps [REQ-017.3]
+- [x] #2 Given the UTG+1 raise spot, When a prior action is generated, Then UTG raises and no other seat has acted [REQ-017.3]
+- [x] #3 Given each drillable raise-and-calls spot (MP to BTN) and a fixed seed, When 10,000 prior actions are generated, Then exactly one seat raises, 1 to 2 seats after the raiser and before the learner call (exactly 1 for MP), no seat re-raises, and the other seats fold [REQ-017.4]
+- [x] #4 Given a fixed seed, When 10,000 prior actions are generated for each of the raise and raise-and-calls situations across their drillable spots, Then the classifier returns the card's situation for every one [REQ-017.9, REQ-017.3, REQ-017.4]
+- [x] #5 Given a fixed seed, When 50 raise and 50 raise-and-calls cards are generated and each is shown on the Advanced drill screen, Then the raiser's seat shows a raise marker, each caller a call marker, and the text names the raise then the calls and ends "You're on the <seat>." [REQ-017.3, REQ-017.4, REQ-016.4]
+- [x] #6 Given the Advanced drill screen with the learner in the CO, When the table diagram renders, Then the learner's seat box is placed at left 50% / top 90% and the BTN at left 25.6% / top 80.6% (rendered placement, not only seatSlot) [REQ-016.2]
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
-- [ ] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
-- [ ] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
-- [ ] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
-- [ ] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
-- [ ] #6 No new request to another origin is added [REQ-049.1]
-- [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
-- [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+- [x] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [x] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [x] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [x] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [x] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [x] #6 No new request to another origin is added [REQ-049.1]
+- [x] #7 README or docs updated when a command, setting or behaviour visible to the user changes
+- [x] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -79,4 +80,12 @@ Full spec: doit/TASK-5.2/spec.md
 AC added from TASK-5.8 follow-up (code review MINOR): no test checked TableDiagram's rendered seat positions; this story changes the table (raise/call markers), so it pins them.
 
 Build: raise and raise-and-calls story generators in priorActionFor (D-2/D-3), acceptance/unit/card-view tests, one e2e journey incl. rendered seat placement, README; gate PASS
+
+Follow-ups (Step 6a): none new; raise-card layout fit already an AC on TASK-5.7.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Raise and raise-and-calls prior actions are built in priorActionFor(spot, random?), and dealAdvancedCard now deals full raise and raise-and-calls cards. Each story is read back by the classifier as its situation. Seat placement for the CO learner and the BTN is pinned. Verified by 10,000-per-spot property tests, a D-2/D-3 tally test, happy-dom and Chromium/WebKit tests, CI run 47711067182 green, and judge PASS on 12/12 items. Assumptions to review (auto-accepted): D-2 even draws of raiser, callers and caller count; D-3 0..min(3, seats before the raiser) limpers; D-1 the routed app still deals unopened only until TASK-5.7; A-1..A-6. Risks: the layout fit of raise cards is tracked as an AC on TASK-5.7. Open MINOR: rename chooseInOrder (not tracked).
+<!-- SECTION:FINAL_SUMMARY:END -->
