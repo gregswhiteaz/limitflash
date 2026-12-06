@@ -1,10 +1,11 @@
 ---
 id: TASK-1.9
 title: Build the answer record for every answered card
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T10:36:00Z'
+updated_date: '2026-12-06T11:16:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -61,6 +62,18 @@ Plan key: E01-S10 · Dream: limit-flash
 - [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. src/core/record/answer-record.ts: AnswerRecord (14 keys, schemaVersion 1, extends GradedAnswer) and buildAnswerRecord(card)
+2. Grade through gradeBasic/gradeAdvanced; a time-out is answer 'Time-out', Wrong, not Major
+3. Caller passes in the clock and the ids; check mode, spot and deckId/lessonId agree
+4. Export FULL_RING_CHART_VERSION from full-ring.ts
+5. Acceptance tests, property test over the whole chart, rejection-path tests
+
+Full spec: doit/TASK-1.9/spec.md
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 

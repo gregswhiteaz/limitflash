@@ -1,0 +1,68 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1",
+    "verification": "acceptance `src/core/record/answer-record.test.ts::an Advanced answer records time, mode, hand, cards, spot, answer, grade, Major, answer time, time-out, chart version and deck id`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#2",
+    "verification": "acceptance `src/core/record/answer-record.test.ts::a Basic answer has no spot and records the picked tier`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#3",
+    "verification": "acceptance `src/core/record/answer-record.test.ts::a Focus answer records its spot and the Focus deck id`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#4",
+    "verification": "acceptance `src/core/record/answer-record.test.ts::a lesson practice answer records mode Lesson, its spot and the lesson id`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#5",
+    "verification": "acceptance `src/core/record/answer-record.test.ts::a timed-out Advanced card is recorded Wrong, not Major, with answer Time-out`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "AC#6",
+    "verification": "acceptance `src/core/record/answer-record.test.ts::a timed-out Basic card is recorded Wrong, not Major, with answer Time-out`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-07",
+    "verifies": "AC#1, AC#2, AC#3, AC#4",
+    "verification": "unit `src/core/record/answer-record-rules.test.ts::grades every Basic and Advanced answer exactly as gradeBasic and gradeAdvanced`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-08",
+    "verifies": "AC#1, AC#5",
+    "verification": "unit `src/core/record/answer-record-rules.test.ts::the record is a fixed, versioned, plain-data shape`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-09",
+    "verifies": "AC#2, AC#3, AC#4",
+    "verification": "unit `src/core/record/answer-record-rules.test.ts::rejects inconsistent or invalid cards with a RangeError`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-10",
+    "verifies": "DoD#1, DoD#2, DoD#3",
+    "verification": "command `npm run lint && npm run typecheck && npm test && npm run test:tooling`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-11",
+    "verifies": "DoD#4, DoD#5, DoD#6, DoD#7, DoD#8",
+    "verification": "command `test -z \"$(git diff --name-only 376577f73444b1fd65fc8f5ecec1782d6303966b -- src tests e2e .github package.json package-lock.json eslint.config.js vite.config.ts playwright.config.ts index.html README.md .prettierignore ':!src/core/record' ':!src/core/chart/full-ring.ts')\" && test -f src/core/record/answer-record.ts && ! grep -rnE \"fetch|XMLHttpRequest|WebSocket|EventSource|import\\(|Date\\.now|new Date|performance\\.\" src/core/record`",
+    "status": "pending"
+  }
+]
