@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { legalAnswers } from '../answer/answer';
+import { legalAnswers, type Answer } from '../answer/answer';
 import { chartCell, type Chart, type ChartCell, type SpotId } from '../chart/chart';
 import { FULL_RING_CHART, readCell } from '../chart/full-ring';
 import { HAND_CLASSES, type HandClass } from '../chart/hand-class';
@@ -115,6 +115,14 @@ it('grading every legal answer in all 47 drillable spots for all 169 hands gives
     for (const hand of HAND_CLASSES) {
       const cell = readCell(spot.seat, spot.situation, hand);
       const tier = tierOf(hand);
+      // Expected answers derived from the cell alone, independent of gradeAdvanced and chartAnswer.
+      const bbLimpers = spot.seat === 'BB' && spot.situation === 'limpers';
+      const shown = (a: Answer): Answer => (bbLimpers && a !== 'raise' ? 'check' : a);
+      const expectedCorrect = shown(cell.action);
+      const expectedAlt =
+        cell.borderline && cell.alternative !== null && shown(cell.alternative) !== expectedCorrect
+          ? shown(cell.alternative)
+          : null;
       let corrects = 0;
       for (const answer of legal) {
         const where = `${spot.seat} ${spot.situation} ${hand} ${answer}`;
@@ -122,6 +130,12 @@ it('grading every legal answer in all 47 drillable spots for all 169 hands gives
         gradings += 1;
         const keys = Object.keys(result).sort();
         if (keys.join() !== 'grade,major') failures.push(`${where}: keys ${keys.join()}`);
+        if ((result.grade === 'correct') !== (answer === expectedCorrect)) {
+          failures.push(`${where}: graded ${result.grade}, chart answer is ${expectedCorrect}`);
+        }
+        if ((result.grade === 'acceptable') !== (answer === expectedAlt)) {
+          failures.push(`${where}: graded ${result.grade}, alternative is ${String(expectedAlt)}`);
+        }
         const expectMajor =
           result.grade === 'wrong' &&
           ((cell.action === 'raise' && answer === 'fold') ||
@@ -144,13 +158,6 @@ it('grading every legal answer in all 47 drillable spots for all 169 hands gives
       }
       const where = `${spot.seat} ${spot.situation} ${hand}`;
       if (corrects !== 1) failures.push(`${where}: ${corrects} Correct answers`);
-      if (cell.borderline && cell.alternative !== null && legal.includes(cell.alternative)) {
-        const altGrade = gradeAdvanced(spot, hand, cell.alternative);
-        const correct = legal.find((a) => gradeAdvanced(spot, hand, a).grade === 'correct');
-        if (cell.alternative !== correct && altGrade.grade !== 'acceptable') {
-          failures.push(`${where}: alternative ${cell.alternative} graded ${altGrade.grade}`);
-        }
-      }
     }
   }
   expect(failures).toEqual([]);

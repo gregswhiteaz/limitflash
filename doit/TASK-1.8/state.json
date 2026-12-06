@@ -4,16 +4,16 @@
   "branch": "doit/TASK-1.8",
   "base_commit": "505dddeb59334173f4743074a5c74a8f8299bd2c",
   "started": "2026-12-06T03:48:01",
-  "review_round": 0,
+  "review_round": 1,
   "judge_round": 0,
   "sendbacks": 0,
-  "gate_runs": 2,
+  "gate_runs": 4,
   "questions": 0,
   "assumptions": 0,
   "escalations": 0,
   "item_failures": {},
   "locked_tests": {
-    "src/core/grade/grade-advanced.test.ts": "b21fe1b36c0287b4bf78759f9b64e408134070980406fcc52e039fe1b84f5592"
+    "src/core/grade/grade-advanced.test.ts": "7086bc66ed1a2fb7751d253bbc646101d23051932b21655d915c6aae04c7038a"
   },
   "test_snapshot": {
     "src/core/grade/grade-advanced-rules.test.ts": {
@@ -22,7 +22,7 @@
       "skips": 0
     },
     "src/core/grade/grade-advanced.test.ts": {
-      "sha": "b21fe1b36c0287b4bf78759f9b64e408134070980406fcc52e039fe1b84f5592",
+      "sha": "7086bc66ed1a2fb7751d253bbc646101d23051932b21655d915c6aae04c7038a",
       "asserts": 29,
       "skips": 0
     },
@@ -207,7 +207,23 @@
       "skips": 0
     }
   },
-  "history": [],
+  "history": [
+    {
+      "t": "2026-12-06T03:58:12",
+      "event": "unlock",
+      "file": "src/core/grade/grade-advanced.test.ts",
+      "reason": "Review r1 MAJOR: SPEC-07 property test must compute the expected Correct/Acceptable answer from the cell, not by calling gradeAdvanced (strengthen only)"
+    }
+  ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-1.8",
-  "spec_sha256": "9a6cfde87ba9b98fcf9d760d6ba43ec3ffd6ff8782d21d4b3b508cc5b696174b"
+  "spec_sha256": "9a6cfde87ba9b98fcf9d760d6ba43ec3ffd6ff8782d21d4b3b508cc5b696174b",
+  "review_findings": {
+    "1": 1
+  },
+  "relock_pending": [],
+  "brief_history": {
+    "src/core/grade/grade-advanced.test.ts:property-test-correct-answer-not-independent": [
+      "review r1"
+    ]
+  }
 }

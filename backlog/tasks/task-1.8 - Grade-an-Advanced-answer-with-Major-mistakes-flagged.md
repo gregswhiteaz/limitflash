@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T10:51:00Z'
+updated_date: '2026-12-06T10:56:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -82,4 +82,6 @@ Full spec: doit/TASK-1.8/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 From TASK-1.4 (below tracking bar): when extending src/core/grade/grade.ts, reuse the Grade union; optionally pin 'unknown tier checked before hand lookup' in a test and rename local p -> pickIndex.
+
+Build: gradeAdvanced in src/core/grade/grade.ts (legal check, Correct/Acceptable via chartAnswer, Major rules). Property test 25 ms, kept in normal suite. Gate PASS. SPEC-12: branch CI 47641000580 green on af90341. SPEC-13: scope/network check exit 0.
 <!-- SECTION:NOTES:END -->

@@ -1,0 +1,31 @@
+{"reviewer": "code", "round": 1,
+ "rubric": [
+  {"item": "SPEC-01 correctness", "result": "pass"}, {"item": "SPEC-01 test strength", "result": "pass"},
+  {"item": "SPEC-02 correctness", "result": "pass"}, {"item": "SPEC-02 test strength", "result": "pass"},
+  {"item": "SPEC-03 correctness", "result": "pass"}, {"item": "SPEC-03 test strength", "result": "pass"},
+  {"item": "SPEC-04 correctness", "result": "pass"}, {"item": "SPEC-04 test strength", "result": "pass"},
+  {"item": "SPEC-05 correctness", "result": "pass"}, {"item": "SPEC-05 test strength", "result": "pass"},
+  {"item": "SPEC-06 correctness", "result": "pass"}, {"item": "SPEC-06 test strength", "result": "pass"},
+  {"item": "SPEC-07 correctness", "result": "pass"}, {"item": "SPEC-07 test strength", "result": "fail"},
+  {"item": "SPEC-08 correctness", "result": "pass"}, {"item": "SPEC-08 test strength", "result": "pass"},
+  {"item": "SPEC-09 correctness", "result": "pass"}, {"item": "SPEC-09 test strength", "result": "pass"},
+  {"item": "SPEC-10 correctness", "result": "pass"}, {"item": "SPEC-10 test strength", "result": "pass"},
+  {"item": "SPEC-11 correctness", "result": "pass"}, {"item": "SPEC-11 test strength", "result": "pass"},
+  {"item": "SPEC-12 correctness", "result": "pass"}, {"item": "SPEC-12 test strength", "result": "pass"},
+  {"item": "SPEC-13 correctness", "result": "pass"}, {"item": "SPEC-13 test strength", "result": "pass"},
+  {"item": "scope", "result": "pass"}, {"item": "concision", "result": "pass"}, {"item": "clarity", "result": "pass"},
+  {"item": "lean CI rule", "result": "pass"}
+ ],
+ "findings": [
+  {"fingerprint": "src/core/grade/grade-advanced.test.ts:property-test-correct-answer-not-independent",
+   "severity": "MAJOR", "file": "src/core/grade/grade-advanced.test.ts", "line": 149,
+   "issue": "The AC#7 property test never checks independently which answer is Correct. It only checks that one answer per cell is Correct, and it finds 'the correct answer' for the alternative check by calling gradeAdvanced again (line 149), which re-runs the product logic. Because of this, an implementation that swaps Correct and Acceptable on borderline cells (grades the alternative Correct and the chart action Acceptable) passes SPEC-07: one Correct per cell still holds, Acceptable still lands on a borderline cell, the alternative check is skipped because the alternative now 'is' the correct answer, the Wrong/Major set is unchanged, and every total (7943/91/6097/9529) comes out the same. The AC#7 claims 'Acceptable occurs only for a borderline cell's alternative' and REQ-006.1 Correct = the chart's action are therefore not pinned across the 47x169 grid.",
+   "evidence": "Mutant in a scratch copy: in gradeAdvanced, `if (alternative !== null && answer === alternative) return correct; if (alternative !== null && answer === correct) return acceptable;` placed before the existing checks. `npx vitest run src/core/grade` gave SPEC-07 passing (25ms); only the SPEC-02 and SPEC-10 spot tests failed. The other judge mutants (raw cell.action instead of chartAnswer; every Wrong fold Major; Acceptable removed) do fail SPEC-07.",
+   "fix": "Compute the expected answers in the test from the cell, without gradeAdvanced or chartAnswer: `const bbLimpers = spot.seat === 'BB' && spot.situation === 'limpers'; const shown = (a) => bbLimpers && a !== 'raise' ? 'check' : a; const expectedCorrect = shown(cell.action); const expectedAlt = cell.borderline && cell.alternative !== null && shown(cell.alternative) !== expectedCorrect ? shown(cell.alternative) : null;`. Then for each answer assert `(result.grade === 'correct') === (answer === expectedCorrect)` and `(result.grade === 'acceptable') === (answer === expectedAlt)`, and drop the gradeAdvanced calls at lines 148-149. The keys, Major, Check and totals checks stay as they are."},
+  {"fingerprint": "src/core/grade/grade-advanced-rules.test.ts:non-drillable-spot-weak-assertion",
+   "severity": "MINOR", "file": "src/core/grade/grade-advanced-rules.test.ts", "line": 56,
+   "issue": "The non-drillable spot case only asserts `toHaveProperty('grade')`, so a wrong grade there would still pass.",
+   "evidence": "`expect(gradeAdvanced({ seat: 'UTG', situation: 'raise' }, 'AA', 'raise')).toHaveProperty('grade');`",
+   "fix": "Assert the exact Grade, e.g. `.toEqual({ grade: 'correct', major: false })` after asserting `readCell('UTG', 'raise', 'AA').action === 'raise'`."}
+ ],
+ "summary": "gradeAdvanced follows the spec's rules exactly. It checks legality first, uses chartAnswer for Correct and Acceptable, and sets Major = (raise cell && fold) || (call/raise && trash tier), with tierOf called only on the Wrong path. Check can never meet either Major clause, so REQ-006.4/006.5/006.6 hold. The echo helper and the pickIndex rename do not change behaviour. SPEC-11 pins the tier-before-hand order. AC#8: the test asserts the replaced chartCell and tierOf('72o', chart) === 'trash' on the synthetic chart, and BB limpers is not a tier-setting spot, so 72o really stays Trash. The `{ grade: GradeLevel; major: boolean }` annotation only widens the static type (Grade can be assigned to it). It changes nothing at runtime and does not weaken any check. AC#7: the Major expectation is computed independently from the cell and the tier, and the totals are hard-coded from the spec's independent Python count, so the test does not re-derive them. However, which answer is Correct is never pinned independently, and line 149 re-runs gradeAdvanced. A mutant that swaps Correct and Acceptable passes SPEC-07 with identical totals (MAJOR). The spec's judge step 3 says the 'Trash clause includes check' mutant fails SPEC-07, but it fails only SPEC-08: no Trash hand has a raise cell in BB limpers in chart v1. This is a spec inaccuracy, not a code defect, and SPEC-08 exists to cover exactly that case. Lean CI: no CI, tooling or e2e change, and the property test runs in about 25 ms in the normal suite. Scope: 4 files and 330 lines against a budget of 320, within tolerance. The withCells helper appears in both test files, which A-6 allows."}
