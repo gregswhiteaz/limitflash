@@ -127,3 +127,12 @@ install the deployed site with Chrome's Install (address bar, or ⋮ > Cast, sav
 page as app) or with Safari's File > Add to Dock; on iOS, use Safari's Share > Add to Home Screen.
 The app then opens in its own window without browser controls. `npm run dev` has no manifest; try
 installs on `npm run preview` or the live site.
+
+Offline: the production build includes a service worker, `sw.js`, written by
+`tools/pwa/precache-plugin.ts`. On the first visit it caches every built file (HTML, scripts with the
+bundled chart, styles, manifest and icons), so the app opens and runs with no network afterwards. It
+is scoped to `/limitflash/`, so open the URL with the trailing slash. A new deploy is picked up on the
+next launch after the one that downloads it, once every LimitFlash window has closed; it then
+replaces the old cache. `npm run dev` registers no worker; try offline on `npm run preview` (visit,
+switch DevTools to Offline, reload). `npm run e2e:slow` checks that Home is interactive within 2 s
+of an offline launch.

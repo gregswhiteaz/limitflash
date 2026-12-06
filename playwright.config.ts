@@ -39,7 +39,9 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   retries: 0,
   reporter: [['list'], ['html', { open: 'never' }]],
-  use: { baseURL: 'http://localhost:4173' },
+  // Service workers stay off so specs see the network; only e2e/offline.spec.ts and
+  // e2e/offline-launch.slow.spec.ts allow them (TASK-2.4 D-4).
+  use: { baseURL: 'http://localhost:4173', serviceWorkers: 'block' },
   projects,
   // DEPLOYED_URL runs e2e/deployed.spec.ts against a deployed site, so no local server starts.
   webServer: process.env.DEPLOYED_URL

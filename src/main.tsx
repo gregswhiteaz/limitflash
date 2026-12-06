@@ -1,5 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import { browserServiceWorkerHost, registerServiceWorker } from './pwa/register-service-worker';
 import { App } from './ui/App';
 import './ui/app.css';
 
@@ -12,3 +13,5 @@ createRoot(root).render(
     <App />
   </StrictMode>,
 );
+
+registerServiceWorker(browserServiceWorkerHost());

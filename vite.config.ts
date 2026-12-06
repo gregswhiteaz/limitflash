@@ -1,6 +1,7 @@
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vitest/config';
 import { installPlugin } from './tools/pwa/install-plugin';
+import { precachePlugin } from './tools/pwa/precache-plugin';
 
 // Test groups (README): SLOW_TESTS=1 runs only *.slow.test files, TOOLING_TESTS=1 only tests/tooling.
 const slow = process.env.SLOW_TESTS === '1';
@@ -27,7 +28,7 @@ function groupOptions() {
 export default defineConfig({
   // GitHub Pages serves the app at https://gregswhiteaz.github.io/limitflash/.
   base: '/limitflash/',
-  plugins: [react(), installPlugin()],
+  plugins: [react(), installPlugin(), precachePlugin()],
   test: {
     environment: 'node',
     reporters: ['verbose'],

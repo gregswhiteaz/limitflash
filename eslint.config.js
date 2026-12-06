@@ -65,6 +65,7 @@ export default defineConfig(
   tseslint.configs.strict,
   tseslint.configs.stylistic,
   { files: ['src/ui/**/*.{ts,tsx}'], extends: [reactHooks.configs.flat.recommended] },
+  { files: ['src/pwa/service-worker.js'], languageOptions: { globals: globals.serviceworker } },
   {
     name: 'pure-modules',
     files: PURE_MODULE_FILES,
