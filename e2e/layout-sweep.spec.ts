@@ -2,6 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { SEVEN_STUB_ROUTES } from '../src/ui/stub-routes';
 import { expectNoAxeViolations } from './support/axe';
 import { homeFixtureHtml } from './support/home-fixture';
+import { seedUnreadableProgress, withoutIndexedDB } from './support/storage-faults';
 import {
   expectDrillCardFits,
   expectInView,
@@ -69,6 +70,51 @@ const SWEEP_STATES: readonly SweepState[] = [
       ]);
     },
     check: (page, name) => expectInView(page, 'nav[aria-label="Activities"] a', name),
+  },
+  {
+    name: "Progress couldn't be loaded",
+    open: async (page) => {
+      await page.goto('/');
+      await expect(page.getByRole('heading', { level: 1, name: 'LimitFlash' })).toBeVisible();
+      await seedUnreadableProgress(page);
+      await page.reload();
+      await expect(
+        page.getByRole('heading', { level: 1, name: "Your progress couldn't be loaded" }),
+      ).toBeVisible();
+    },
+  },
+  {
+    name: 'Reset progress confirmation',
+    open: async (page) => {
+      await page.goto('/');
+      await expect(page.getByRole('heading', { level: 1, name: 'LimitFlash' })).toBeVisible();
+      await seedUnreadableProgress(page);
+      await page.reload();
+      await page.getByRole('button', { name: 'Reset' }).click();
+      await expect(page.getByRole('heading', { level: 1, name: 'Reset progress?' })).toBeVisible();
+      await expect(page.getByRole('button', { name: 'Reset' })).toBeVisible();
+    },
+  },
+  {
+    name: "Home, progress won't be saved",
+    open: async (page) => {
+      await withoutIndexedDB(page);
+      await page.goto('/');
+      await expect(page.getByText("Progress won't be saved on this device")).toBeVisible();
+      await expect(page.getByRole('heading', { level: 1, name: 'LimitFlash' })).toBeVisible();
+    },
+  },
+  {
+    name: "Basic drill graded, progress won't be saved",
+    drillCard: true,
+    open: async (page) => {
+      await withoutIndexedDB(page);
+      await page.goto('/');
+      await page.getByRole('link', { name: 'Basic drill' }).click();
+      await page.getByRole('button', { name: 'Premium' }).click();
+      await expect(page.locator('#app-root').getByRole('status')).toBeVisible();
+      await expect(page.getByRole('button', { name: 'Continue' })).toBeVisible();
+    },
   },
 ];
 

@@ -104,3 +104,27 @@ body {
   padding: 8px 16px;
   font: inherit;
 }
+
+.storage-notice {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 8px 16px 0;
+}
+
+.storage-notice p {
+  margin: 0;
+  font-weight: bold;
+}
+
+.storage-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.storage-actions button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 16px;
+  font: inherit;
+}

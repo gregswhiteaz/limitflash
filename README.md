@@ -98,6 +98,17 @@ store, every due step runs in order inside one upgrade transaction, so a step th
 and the version as they were. Each new step needs a fake-indexeddb fixture test like
 `src/storage/migrations.acceptance.test.ts`, which migrates a version 1 store with 1,000 records.
 
+On launch, `StorageGate` (`src/ui/StorageGate.tsx`) loads the stored progress before Home appears, and
+every answer record read back must pass `isAnswerRecord`. If IndexedDB is missing or the database cannot
+be opened (including a newer schema version or a failed migration), the app shows "Progress won't be
+saved on this device" above every screen and runs on an in-memory store with the same `ProgressStore`
+interface, so drills still work; answers saved there last only until the app closes. If the database opens
+but progress cannot be read or a record is invalid, the app shows "Your progress couldn't be loaded" with
+Retry, which loads again, and Reset, which first asks for confirmation naming what will be deleted. Reset
+keeps settings that can be read; otherwise they return to the defaults (deck size 20, timer Off). Settings
+that can't be read while progress can are replaced by the defaults without a message, and nothing is
+deleted. `e2e/support/storage-faults.ts` puts a browser into either state for the e2e tests.
+
 ## Randomness
 
 Every random choice goes through the seeded random source in `src/core/random/random.ts`:

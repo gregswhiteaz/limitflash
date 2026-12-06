@@ -1,11 +1,11 @@
 import type { GradedAnswer } from '../accuracy/accuracy';
-import type { Answer } from '../answer/answer';
+import { ANSWERS, type Answer } from '../answer/answer';
 import { cardRank, cardSuit, formatCard, RANK_CHARS, type Card } from '../cards/cards';
-import { chartCell, type SpotId } from '../chart/chart';
+import { chartCell, SEATS, SITUATIONS, type SpotId } from '../chart/chart';
 import { FULL_RING_CHART, FULL_RING_CHART_VERSION } from '../chart/full-ring';
 import { HAND_CLASSES, type HandClass } from '../chart/hand-class';
 import { gradeAdvanced, gradeBasic, type Grade, type GradeLevel } from '../grade/grade';
-import type { Tier } from '../tier/tier';
+import { TIERS, type Tier } from '../tier/tier';
 
 export type RecordMode = 'basic' | 'advanced' | 'focus' | 'lesson';
 export const RECORD_MODES: readonly RecordMode[] = ['basic', 'advanced', 'focus', 'lesson'];
@@ -51,6 +51,25 @@ export interface AnswerRecord extends GradedAnswer {
   readonly deckId: string | null;
   readonly lessonId: string | null;
 }
+
+export const GRADE_LEVELS: readonly GradeLevel[] = ['correct', 'acceptable', 'wrong'];
+
+export const ANSWER_RECORD_KEYS: readonly (keyof AnswerRecord)[] = [
+  'schemaVersion',
+  'answeredAt',
+  'mode',
+  'hand',
+  'cards',
+  'spot',
+  'answer',
+  'grade',
+  'major',
+  'answerMs',
+  'timedOut',
+  'chartVersion',
+  'deckId',
+  'lessonId',
+];
 
 const ECHO_CHARS = 20;
 
@@ -129,4 +148,49 @@ export function buildAnswerRecord(card: AnsweredCard): AnswerRecord {
     deckId,
     lessonId,
   };
+}
+
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function hasExactKeys(value: Record<string, unknown>, keys: readonly string[]): boolean {
+  const own = Object.keys(value);
+  return own.length === keys.length && keys.every((key) => Object.hasOwn(value, key));
+}
+
+const includes = (list: readonly unknown[], value: unknown): boolean => list.includes(value);
+const isStringOrNull = (value: unknown): boolean => value === null || typeof value === 'string';
+
+/** True when `value` (e.g. read back from storage) has exactly the AnswerRecord keys, each of an allowed type or
+ *  value. Cross-field consistency is not checked (A-11). Never throws. */
+export function isAnswerRecord(value: unknown): value is AnswerRecord {
+  if (!isPlainObject(value) || !hasExactKeys(value, ANSWER_RECORD_KEYS)) return false;
+  const v = value;
+  const { spot, cards } = v;
+  return (
+    v.schemaVersion === ANSWER_RECORD_VERSION &&
+    Number.isSafeInteger(v.answeredAt) &&
+    (v.answeredAt as number) >= 0 &&
+    Number.isFinite(v.answerMs) &&
+    (v.answerMs as number) >= 0 &&
+    includes(RECORD_MODES, v.mode) &&
+    includes(HAND_CLASSES, v.hand) &&
+    Array.isArray(cards) &&
+    cards.length === 2 &&
+    cards.every((card) => typeof card === 'string') &&
+    (spot === null ||
+      (isPlainObject(spot) &&
+        hasExactKeys(spot, ['seat', 'situation']) &&
+        includes(SEATS, spot.seat) &&
+        includes(SITUATIONS, spot.situation))) &&
+    (includes(TIERS, v.answer) || includes(ANSWERS, v.answer) || v.answer === TIME_OUT_ANSWER) &&
+    includes(GRADE_LEVELS, v.grade) &&
+    typeof v.major === 'boolean' &&
+    typeof v.timedOut === 'boolean' &&
+    Number.isSafeInteger(v.chartVersion) &&
+    (v.chartVersion as number) >= 1 &&
+    isStringOrNull(v.deckId) &&
+    isStringOrNull(v.lessonId)
+  );
 }

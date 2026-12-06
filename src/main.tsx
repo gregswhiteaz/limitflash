@@ -4,6 +4,7 @@ import { browserServiceWorkerHost, registerServiceWorker } from './pwa/register-
 import { browserPersist, requestPersistenceOnce } from './storage/persistent-storage';
 import { sharedProgressStore } from './storage/progress-store';
 import { App } from './ui/App';
+import { StorageGate } from './ui/StorageGate';
 import './ui/app.css';
 
 const root = document.getElementById('root');
@@ -12,7 +13,9 @@ if (!root) {
 }
 createRoot(root).render(
   <StrictMode>
-    <App />
+    <StorageGate>
+      <App />
+    </StorageGate>
   </StrictMode>,
 );
 

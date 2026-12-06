@@ -43,9 +43,23 @@ export interface ProgressStore extends PersistentStorageReader, PersistentStorag
   writeSlot(slot: ProgressSlot, value: StoredValue): Promise<void>;
   /** The value in `slot`, or undefined if none was written. */
   readSlot(slot: ProgressSlot): Promise<StoredValue | undefined>;
+  /** Resolves once the database is open; rejects with the open error when it cannot open (TASK-2.7 A-10). */
+  ready(): Promise<void>;
+  /** Clears every progress store in one transaction, and the settings too unless `keepSettings`. Never clears the
+   *  meta store (TASK-2.7 A-6). */
+  clearProgress(keepSettings: boolean): Promise<void>;
   /** Closes the connection; the next call opens a new one (A-9). */
   close(): void;
 }
+
+/** The stores clearProgress always clears. */
+export const PROGRESS_STORES = [
+  ANSWERS_STORE,
+  DECKS_STORE,
+  SCHEDULES_STORE,
+  LESSON_TICKS_STORE,
+  PROGRESS_STORE,
+] as const;
 
 function requested<T>(request: IDBRequest<T>): Promise<T> {
   return new Promise((resolve, reject) => {
@@ -55,9 +69,9 @@ function requested<T>(request: IDBRequest<T>): Promise<T> {
 }
 
 /** Resolves when `transaction` completes; rejects with `request`'s error, else the transaction's. */
-function completed(transaction: IDBTransaction, request: IDBRequest): Promise<void> {
+function completed(transaction: IDBTransaction, request?: IDBRequest): Promise<void> {
   return new Promise((resolve, reject) => {
-    const fail = () => reject(request.error ?? transaction.error);
+    const fail = () => reject(request?.error ?? transaction.error);
     transaction.oncomplete = () => resolve();
     transaction.onerror = fail;
     transaction.onabort = fail;
@@ -205,6 +219,15 @@ export function openProgressStore(
     readPersistentStorage: async () =>
       parsePersistentStorage(await read(META_STORE, (meta) => meta.get(PERSISTENT_STORAGE_KEY))),
     writePersistentStorage: (granted) => write(META_STORE, { granted }, PERSISTENT_STORAGE_KEY),
+    ready: async () => {
+      await db();
+    },
+    clearProgress: async (keepSettings) => {
+      const stores = keepSettings ? [...PROGRESS_STORES] : [...PROGRESS_STORES, SETTINGS_STORE];
+      const transaction = (await db()).transaction(stores, 'readwrite', { durability: 'strict' });
+      for (const store of stores) transaction.objectStore(store).clear();
+      await completed(transaction);
+    },
     close: () => {
       const closing = opening;
       opening = null;
