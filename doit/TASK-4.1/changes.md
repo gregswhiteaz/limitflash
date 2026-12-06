@@ -6,7 +6,7 @@
 - `src/core/deal/basic-deal.ts` — pure seeded Basic deal (`BasicCard`, `dealBasicCard`, `dealRandomBasicCard`), D-6 suit draw.
 - `src/core/deal/basic-deal.test.ts` — SPEC-01..04 acceptance, SPEC-10 unit tests.
 - `src/ui/BasicDrill.tsx` — Basic drill screen: heading, two text hole cards, prompt, five tier buttons, grade line.
-- `src/ui/BasicDrill.test.tsx` — SPEC-05..08, SPEC-11 happy-dom acceptance tests.
+- `src/ui/BasicDrill.test.tsx` — SPEC-05..08, SPEC-11 happy-dom acceptance tests; AC#6 text check also matches per text node (fix round 1).
 
 ## Modified
 - `src/ui/routes.ts` — registers Basic drill (`basic`, `/basic`, order 2); stub import and build flag removed.
@@ -30,3 +30,5 @@
 
 ## Dependencies
 - None added.
+- CI run 47629963218 on e528693
+- Tooling run 47629963207 on e528693

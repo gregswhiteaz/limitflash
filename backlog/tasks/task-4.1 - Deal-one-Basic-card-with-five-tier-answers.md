@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T08:46:00Z'
+updated_date: '2026-12-06T08:52:00Z'
 labels:
   - dream-limit-flash
 milestone: m-0
@@ -80,3 +80,9 @@ Plan key: E04-S01 · Dream: limit-flash
 
 Full spec: doit/TASK-4.1/spec.md
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Build: pure card model + seeded Basic deal in src/core; BasicDrill screen (two cards, five tier buttons, grade line) at /basic; TASK-2.2 stub removed and base-path journey re-pinned to the real entry; Basic states in the layout sweep; sandbox copies src/core. Gate PASS (650 lines, 22 files). Branch CI 47629963218 and Tooling 47629963207 green on e528693. Builder also deleted the stale dist-e2e-stub/ output folder (untracked build output).
+<!-- SECTION:NOTES:END -->

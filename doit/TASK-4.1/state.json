@@ -4,10 +4,10 @@
   "branch": "doit/TASK-4.1",
   "base_commit": "2d236129de2472da42020de23631af557ddb0cfc",
   "started": "2026-12-06T01:36:28",
-  "review_round": 0,
+  "review_round": 1,
   "judge_round": 0,
   "sendbacks": 0,
-  "gate_runs": 2,
+  "gate_runs": 4,
   "questions": 0,
   "assumptions": 0,
   "escalations": 0,
@@ -17,7 +17,7 @@
     "e2e/pages-base-path.spec.ts": "a2bd78a1a4c32840415163cab8ed6ee36831fed23c6ba0c6a45a8a245eb14b04",
     "e2e/smoke.spec.ts": "e92d7348a10cdaad0b0dd408050500622830dc44c856dbb1a6b1259d44170d2f",
     "src/core/deal/basic-deal.test.ts": "043b35f8bfe716cb6a97b3b08da39f04382fbf6a57381403b5522c407ade4391",
-    "src/ui/BasicDrill.test.tsx": "92838044bbdaec34939cc802140e7786e8603832f1d3c28abc611ab11735bc84"
+    "src/ui/BasicDrill.test.tsx": "8b19916f071d9accedee533a38d2d0b2956bb007df14a8af59bed0bda15d2481"
   },
   "test_snapshot": {
     "src/core/cards/cards.test.ts": {
@@ -31,8 +31,8 @@
       "skips": 0
     },
     "src/ui/BasicDrill.test.tsx": {
-      "sha": "92838044bbdaec34939cc802140e7786e8603832f1d3c28abc611ab11735bc84",
-      "asserts": 37,
+      "sha": "8b19916f071d9accedee533a38d2d0b2956bb007df14a8af59bed0bda15d2481",
+      "asserts": 38,
       "skips": 0
     },
     "e2e/deployed.spec.ts": {
@@ -156,7 +156,23 @@
       "skips": 0
     }
   },
-  "history": [],
+  "history": [
+    {
+      "t": "2026-12-06T01:54:06",
+      "event": "unlock",
+      "file": "src/ui/BasicDrill.test.tsx",
+      "reason": "Review r1 MAJOR: AC#6 check misses banned words in their own element; strengthen-only (TreeWalker text join)"
+    }
+  ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-4.1",
-  "spec_sha256": "78586e1201fe3fbf34fd3fff60e28f4ed2552a4fbc73c561c0a7de342056deb0"
+  "spec_sha256": "78586e1201fe3fbf34fd3fff60e28f4ed2552a4fbc73c561c0a7de342056deb0",
+  "review_findings": {
+    "1": 1
+  },
+  "brief_history": {
+    "src/ui/BasicDrill.test.tsx:ac6-textcontent-word-boundary-blind-spot": [
+      "review r1"
+    ]
+  },
+  "relock_pending": []
 }

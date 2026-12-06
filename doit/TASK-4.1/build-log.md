@@ -11,3 +11,8 @@
   `npx playwright test --list` → 72 tests in 4 files; `npm run e2e` → 54 passed, 18 skipped;
   `npm run test:tooling` → 6 files, 19 tests passed (no tooling test added or removed).
 - Note: the judge-scenario grep (spec §10 step 6) still matches `STUB_ROUTES` in `src/ui/App.routing.test.tsx` (its own local test fixture, TASK-2.1, spec says unchanged) and `LIMITFLASH_E2E_STUB_ROUTES` in `tests/tooling/workflows.test.ts:135` (the spec says it stays). No app/config references remain.
+
+## FIX round 1
+- Item 1 (ac6-textcontent-word-boundary-blind-spot): fixed. `src/ui/BasicDrill.test.tsx` AC#6 test now also walks text nodes with `document.createTreeWalker(el, NodeFilter.SHOW_TEXT)`, joins them with a space and matches the same banned regex. The original `el.textContent` assertion, role=img and svg/img/canvas checks are kept; test count unchanged (5 in file).
+  - Proof: a planted `<span>BTN</span>` after the h1, a `<span>Seat</span>` before the cards, and a sixth `Call` button after `Trash` each made the AC#6 test fail. Each plant was reverted, and `BasicDrill.tsx` matched its backup after every revert.
+  - `npm test`: 16 files, 71 tests passed.

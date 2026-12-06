@@ -114,6 +114,11 @@ it('a Basic card shows no seat, seat group, table or prior action', () => {
   for (let seed = 0; seed < 10; seed++) {
     const el = drill(undefined, seed);
     expect(el.textContent, `seed ${seed}`).not.toMatch(banned);
+    // textContent glues sibling elements together with no word boundary, so match per text node.
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    const textNodes: string[] = [];
+    while (walker.nextNode()) textNodes.push(walker.currentNode.textContent ?? '');
+    expect(textNodes.join(' '), `seed ${seed}`).not.toMatch(banned);
     const images = [...el.querySelectorAll('[role="img"]')];
     expect(images).toHaveLength(2);
     expect(images).toEqual(cards(el));
