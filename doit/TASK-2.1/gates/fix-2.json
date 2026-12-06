@@ -1,0 +1,68 @@
+{
+  "task": "TASK-2.1",
+  "phase": "fix",
+  "run": 2,
+  "result": "PASS",
+  "changed_lines": 575,
+  "changed_files": [
+    "README.md",
+    "e2e/layout-sweep.spec.ts",
+    "e2e/support/layout.ts",
+    "package-lock.json",
+    "package.json",
+    "src/main.tsx",
+    "src/ui/App.routing.test.tsx",
+    "src/ui/App.tsx",
+    "src/ui/Home.tsx",
+    "src/ui/app.css",
+    "src/ui/routes.test.ts",
+    "src/ui/routes.ts"
+  ],
+  "checks": [
+    {
+      "name": "test command",
+      "status": "pass",
+      "detail": "$ npm test\nexit 0\nIER_SETTING_SPOTS list the tiers and the 11 tier-setting spots in order 2ms\n \u2713 src/core/tier/tier-rules.test.ts > each tier-setting spot alone sets the tier its rule names 55ms\n \u2713 src/core/tier/tier-rules.test.ts > a call in the UTG+1 raise, UTG unopened or HJ unopened spot leaves an otherwise folding hand Trash 7ms\n \u2713 src/core/tier/tier-rules.test.ts > the strongest matching rule wins 9ms\n \u2713 src/core/tier/tier-rules.test.ts > raising or calling in all 41 other spots leaves a hand Trash 5ms\n \u2713 src/core/tier/tier-rules.test.ts > a borderline alternative never changes a tier 6ms\n \u2713 src/core/tier/tier-rules.test.ts > chart v1 borderline alternatives and big-blind calls do not change K8o, KTs, AQo, 72o or Q7s 0ms\n \u2713 src/core/tier/tier-rules.test.ts > computeTiers gives all 169 hand classes in grid order for any chart 3ms\n \u2713 src/core/tier/tier-rules.test.ts > tierOf throws RangeError for an unknown hand class 1ms\n \u2713 src/core/chart/full-ring.test.ts > all 8,788 cells match the expected-values fixture 139ms\n \u2713 src/core/chart/full-ring.test.ts > UTG unopened AJo written R*/F reads raise, borderline, alternative fold 0ms\n \u2713 src/core/chart/full-ring.test.ts > UTG unopened AA written R and 72o written F read raise and fold, not borderline, no alternative 0ms\n \u2713 src/core/chart/full-ring.test.ts > loading the chart and reading all 8,788 cells makes no network request 13ms\n \u2713 src/ui/App.routing.test.tsx > Home shows LimitFlash and one entry per registered activity in route order 10ms\n \u2713 src/ui/App.routing.test.tsx > Home lists exactly the activities in the app route table 1ms\n \u2713 src/ui/App.routing.test.tsx > picking Basic drill opens its screen and Back to Home returns to Home 6ms\n \u2713 src/ui/App.routing.test.tsx > browser Back from a screen returns to Home 4ms\n \u2713 src/ui/App.routing.test.tsx > opening the app at a registered screen URL shows that screen 1ms\n \u2713 src/ui/App.routing.test.tsx > unknown or empty URLs show Home 2ms\n\n Test Files  13 passed (13)\n      Tests  58 passed (58)\n   Start at  00:42:22\n   Duration  290ms (tests 49%, import 18%, transform 11%, environment 11%, worker 11%)\n\n\u001b[34m % \u001b[39m\u001b[2mCoverage report from \u001b[22m\u001b[33mv8\u001b[39m\n----------------|---------|----------|---------|---------|-------------------\nFile            | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s \n----------------|---------|----------|---------|---------|-------------------\nAll files       |     100 |     95.6 |     100 |     100 |                   \n core/chart     |     100 |    92.15 |     100 |     100 |                   \n  chart.ts      |     100 |    91.48 |     100 |     100 | 118,124,150-151   \n----------------|---------|----------|---------|---------|-------------------\n\n=============================== Coverage summary ===============================\nStatements   : 100% ( 196/196 )\nBranches     : 95.6% ( 87/91 )\nFunctions    : 100% ( 51/51 )\nLines        : 100% ( 173/173 )\n================================================================================\n"
+    },
+    {
+      "name": "lint command",
+      "status": "pass",
+      "detail": "$ npm run lint\nexit 0\n\n> limitflash@0.1.0 lint\n> eslint . --max-warnings 0 && prettier --check .\n\nChecking formatting...\nAll matched files use Prettier code style!\n"
+    },
+    {
+      "name": "typecheck command",
+      "status": "pass",
+      "detail": "$ npm run typecheck\nexit 0\n\n> limitflash@0.1.0 typecheck\n> tsc -p tsconfig.json\n\n"
+    },
+    {
+      "name": "spec unchanged",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "scope budget (lines)",
+      "status": "pass",
+      "detail": "575 changed lines vs budget 620 (fail above 1240)"
+    },
+    {
+      "name": "scope budget (files)",
+      "status": "pass",
+      "detail": "12 files vs budget 12"
+    },
+    {
+      "name": "files outside spec",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "all changes listed in changes.md",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test integrity",
+      "status": "pass",
+      "detail": ""
+    }
+  ]
+}

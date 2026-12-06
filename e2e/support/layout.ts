@@ -1,0 +1,123 @@
+import type { Page } from '@playwright/test';
+
+export const SWEEP_WIDTHS = [320, 375, 390, 768, 1024, 1280, 1440] as const;
+export const MIN_TARGET_PX = 44;
+export const DRILL_CARD_VIEWPORT = { width: 375, height: 667 } as const;
+
+const INTERACTIVE_SELECTOR = [
+  'a[href]',
+  'button',
+  'input:not([type=hidden])',
+  'select',
+  'textarea',
+  'summary',
+  '[role=button]',
+  '[role=link]',
+  '[role=checkbox]',
+  '[role=radio]',
+  '[role=switch]',
+  '[role=tab]',
+  '[role=menuitem]',
+  '[tabindex]:not([tabindex="-1"])',
+].join(', ');
+
+function viewportOf(page: Page): { width: number; height: number } {
+  const viewport = page.viewportSize();
+  if (!viewport) {
+    throw new Error('The layout sweep needs a fixed viewport');
+  }
+  return viewport;
+}
+
+/** Fails when the page scrolls horizontally at any of `widths` (project height kept, viewport restored). */
+export async function expectNoHorizontalScroll(
+  page: Page,
+  label: string,
+  widths: readonly number[] = SWEEP_WIDTHS,
+): Promise<void> {
+  const original = viewportOf(page);
+  const failures: string[] = [];
+  try {
+    for (const width of widths) {
+      await page.setViewportSize({ width, height: original.height });
+      const [scrollWidth, clientWidth] = await page.evaluate(() => [
+        document.documentElement.scrollWidth,
+        document.documentElement.clientWidth,
+      ]);
+      if (scrollWidth > clientWidth) {
+        failures.push(
+          `Horizontal scroll on ${label} at ${width} px: scrollWidth ${scrollWidth} > clientWidth ${clientWidth}`,
+        );
+      }
+    }
+  } finally {
+    await page.setViewportSize(original);
+  }
+  if (failures.length > 0) {
+    throw new Error(failures.join('\n'));
+  }
+}
+
+/** Fails when a visible interactive element is under 44 x 44 CSS px (43.99 float tolerance). */
+export async function expectTouchTargets(page: Page, label: string): Promise<void> {
+  const small = await page.evaluate(
+    ({ selector, min }) =>
+      [...document.querySelectorAll(selector)].flatMap((el) => {
+        const rect = el.getBoundingClientRect();
+        const visible =
+          rect.width > 0 && rect.height > 0 && getComputedStyle(el).visibility !== 'hidden';
+        if (!visible || (rect.width >= min && rect.height >= min)) {
+          return [];
+        }
+        const name = (el.getAttribute('aria-label') ?? el.textContent ?? '').trim();
+        return [
+          {
+            tag: el.tagName.toLowerCase().slice(0, 40),
+            name: name.slice(0, 40),
+            width: Math.round(rect.width * 10) / 10,
+            height: Math.round(rect.height * 10) / 10,
+          },
+        ];
+      }),
+    { selector: INTERACTIVE_SELECTOR, min: MIN_TARGET_PX - 0.01 },
+  );
+  if (small.length > 0) {
+    const lines = small.map((t) => `- ${t.tag} "${t.name}" (${t.width} x ${t.height})`);
+    throw new Error([`Touch targets under 44 x 44 CSS px on ${label}:`, ...lines].join('\n'));
+  }
+}
+
+/** Fails when the page scrolls vertically at 375 x 667 (viewport restored). */
+export async function expectDrillCardFits(page: Page, label: string): Promise<void> {
+  const original = viewportOf(page);
+  let sizes: number[];
+  try {
+    await page.setViewportSize(DRILL_CARD_VIEWPORT);
+    sizes = await page.evaluate(() => [
+      document.documentElement.scrollHeight,
+      document.documentElement.clientHeight,
+    ]);
+  } finally {
+    await page.setViewportSize(original);
+  }
+  const [scrollHeight = 0, clientHeight = 0] = sizes;
+  if (scrollHeight > clientHeight) {
+    throw new Error(
+      `Drill card does not fit 375 x 667 on ${label}: scrollHeight ${scrollHeight} > clientHeight ${clientHeight}`,
+    );
+  }
+}
+
+/** Returns a live array of the origin of every request the page makes from now on. */
+export function recordRequestOrigins(page: Page): string[] {
+  const origins: string[] = [];
+  page.on('request', (request) => origins.push(new URL(request.url()).origin));
+  return origins;
+}
+
+export function expectOnlyOrigin(origins: readonly string[], origin: string, label: string): void {
+  const foreign = [...new Set(origins.filter((o) => o !== origin))];
+  if (foreign.length > 0) {
+    throw new Error(`Requests to another origin on ${label}: ${foreign.join(', ')}`);
+  }
+}

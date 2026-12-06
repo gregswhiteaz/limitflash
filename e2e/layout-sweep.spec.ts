@@ -1,0 +1,128 @@
+import { expect, test, type Page } from '@playwright/test';
+import { expectNoAxeViolations } from './support/axe';
+import {
+  expectDrillCardFits,
+  expectNoHorizontalScroll,
+  expectOnlyOrigin,
+  expectTouchTargets,
+  recordRequestOrigins,
+} from './support/layout';
+
+// Shared layout sweep (REQ-046.1, REQ-046.4, REQ-047.2, REQ-047.3, REQ-049.1).
+// Each story adds one SWEEP_STATES entry per new screen or state it ships. `open` navigates and sets up the
+// state, then waits until it is visible. Set `drillCard: true` for states that must fit 375 x 667 without
+// vertical scrolling.
+
+interface SweepState {
+  readonly name: string;
+  readonly open: (page: Page) => Promise<void>;
+  readonly drillCard?: boolean;
+}
+
+const SWEEP_STATES: readonly SweepState[] = [
+  {
+    name: 'Home',
+    open: async (page) => {
+      await page.goto('/');
+      await expect(page.getByRole('heading', { level: 1, name: 'LimitFlash' })).toBeVisible();
+    },
+  },
+];
+
+for (const state of SWEEP_STATES) {
+  test(`${state.name} passes the layout sweep`, async ({ page }) => {
+    const origins = recordRequestOrigins(page);
+    await state.open(page);
+    expectOnlyOrigin(origins, new URL(page.url()).origin, state.name);
+    try {
+      await expectNoAxeViolations(page);
+    } catch (error) {
+      throw new Error(`axe on ${state.name}:\n${(error as Error).message}`, { cause: error });
+    }
+    await expectTouchTargets(page, state.name);
+    await expectNoHorizontalScroll(page, state.name);
+    if (state.drillCard) {
+      await expectDrillCardFits(page, state.name);
+    }
+  });
+}
+
+// Self-test probes: each check fails on a bad fixture and passes on a good one. They run only at 375x667.
+const PROBE_PROJECTS = ['chromium-375x667', 'webkit-375x667'];
+
+function skipOutsideProbeProjects(): void {
+  test.skip(
+    !PROBE_PROJECTS.includes(test.info().project.name),
+    'probes run only in the 375x667 projects',
+  );
+}
+
+test('scroll-width check fails on content wider than the viewport and passes when it fits', async ({
+  page,
+}) => {
+  skipOutsideProbeProjects();
+
+  await page.setContent('<div style="width:400px;height:10px"></div>');
+  const error = await expectNoHorizontalScroll(page, 'probe').then(
+    () => null,
+    (e: unknown) => e as Error,
+  );
+  expect(error?.message).toContain('Horizontal scroll on probe at 320 px');
+  expect(error?.message).toContain('at 375 px');
+  expect(error?.message).toContain('at 390 px');
+  expect(error?.message).not.toContain('at 768 px');
+
+  await page.setContent('<div style="max-width:100%;height:10px"></div>');
+  await expectNoHorizontalScroll(page, 'probe');
+});
+
+test('touch-target check fails on a 40 x 40 button, names it and skips hidden controls', async ({
+  page,
+}) => {
+  skipOutsideProbeProjects();
+
+  await page.setContent('<button style="width:40px;height:40px;padding:0">Go</button>');
+  await expect(expectTouchTargets(page, 'probe')).rejects.toThrow(
+    'Touch targets under 44 x 44 CSS px on probe',
+  );
+  await expect(expectTouchTargets(page, 'probe')).rejects.toThrow('button "Go" (40 x 40)');
+
+  await page.setContent(
+    '<button style="width:44px;height:44px;padding:0">Go</button><button hidden>Hidden</button>',
+  );
+  await expectTouchTargets(page, 'probe');
+});
+
+test('drill-card check fails on a page taller than 375 x 667 and passes when it fits', async ({
+  page,
+}) => {
+  skipOutsideProbeProjects();
+  const projectViewport = page.viewportSize();
+
+  // The doctype gives standards mode, as the app has; in quirks mode clientHeight is the page height.
+  await page.setContent('<!doctype html><div style="height:900px"></div>');
+  await expect(expectDrillCardFits(page, 'probe')).rejects.toThrow(
+    'Drill card does not fit 375 x 667 on probe',
+  );
+
+  await page.setContent('<!doctype html><div style="height:300px"></div>');
+  await expectDrillCardFits(page, 'probe');
+  expect(page.viewportSize()).toEqual(projectViewport);
+});
+
+test('origin check fails on a request to another origin and names it', async ({ page }) => {
+  skipOutsideProbeProjects();
+  const origins = recordRequestOrigins(page);
+
+  // Not port 9: WebKit blocks Fetch "bad ports" before any request event fires.
+  await page.setContent('<img src="http://127.0.0.1:65535/probe.gif" alt="">', {
+    waitUntil: 'load',
+  });
+  expect(() => expectOnlyOrigin(origins, 'http://localhost:4173', 'probe')).toThrow(
+    'Requests to another origin on probe: http://127.0.0.1:65535',
+  );
+
+  expect(() =>
+    expectOnlyOrigin(['http://localhost:4173'], 'http://localhost:4173', 'probe'),
+  ).not.toThrow();
+});

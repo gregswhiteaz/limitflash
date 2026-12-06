@@ -43,6 +43,22 @@ Each check is one command that exits non-zero when it fails.
 E2E projects: `e2e/smoke.spec.ts` and `e2e/layout-sweep.spec.ts` run in Chromium and WebKit at
 375×667, 390×844 and 1280×800. Every other spec runs in Chromium and WebKit at 375×667 only.
 
+## Screens and the layout sweep
+
+Home lists one entry per `ROUTES` entry in `src/ui/routes.ts` (fields `id`, `label`, `path`, `order`,
+`Screen`), sorted by `order`. A screen opens at `#<path>` (for example `#/basic`) and shows a
+"Back to Home" link above it; browser Back also returns to Home. Unknown hashes show Home. A new screen adds one
+`ROUTES` line.
+
+Each screen or state also adds one `SWEEP_STATES` entry in `e2e/layout-sweep.spec.ts`. For every entry
+the sweep runs axe, checks there is no horizontal scroll at 320, 375, 390, 768, 1024, 1280 and 1440 px,
+checks every visible control is at least 44 × 44 CSS px, checks every request goes to the app's own
+origin, and (for `drillCard` states) checks the page fits 375 × 667 without vertical scrolling. The
+helpers live in `e2e/support/layout.ts`.
+
+DOM component tests opt in to happy-dom with `// @vitest-environment happy-dom` as the first line of the
+file and render with `react-dom/client` and `act`.
+
 ## Pure modules
 
 Pure logic (chart reading, tiers, grading, scheduling and the like) lives in `src/core/`. A lint rule
