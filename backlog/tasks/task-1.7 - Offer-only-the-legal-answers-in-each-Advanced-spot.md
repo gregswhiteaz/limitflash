@@ -1,10 +1,11 @@
 ---
 id: TASK-1.7
 title: Offer only the legal answers in each Advanced spot
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T06:02:00Z'
+updated_date: '2026-12-06T09:46:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -59,3 +60,14 @@ Plan key: E01-S07 · Dream: limit-flash
 - [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. src/core/answer: Answer union, ANSWERS order, ANSWER_NAMES
+2. legalAnswers(spot): BB limpers Check/Raise, else Fold/Call/Raise
+3. answerFor / chartAnswer(spot, cell): call (and fold) to Check in BB limpers; same-answer alternative to null
+4. Acceptance tests over all 47x169 cells
+
+Full spec: doit/TASK-1.7/spec.md
+<!-- SECTION:PLAN:END -->
