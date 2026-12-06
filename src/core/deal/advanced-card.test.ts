@@ -120,8 +120,8 @@ it('priorActionFor rejects a non-drillable spot and situations not built yet', (
   expect(() => priorActionFor({ seat: 'BB', situation: 'unopened' })).toThrow(
     new RangeError('Not a drillable spot: BB unopened'),
   );
-  expect(() => priorActionFor({ seat: 'CO', situation: 'limpers' })).toThrow(
-    new RangeError('No prior action yet for CO limpers'),
+  expect(() => priorActionFor({ seat: 'BB', situation: 'blind-defence' })).toThrow(
+    new RangeError('No prior action yet for BB blind-defence'),
   );
   expect(() => dealAdvancedCard(createRandom(1), [])).toThrow(
     new RangeError('pick needs a non-empty list'),

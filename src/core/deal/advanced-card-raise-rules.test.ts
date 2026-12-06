@@ -31,7 +31,7 @@ it('priorActionFor rejects a missing random source, excluded spots and situation
     );
   }
   const unbuilt: SpotId[] = [
-    { seat: 'CO', situation: 'limpers' },
+    { seat: 'BB', situation: 'blind-defence-early' },
     { seat: 'SB', situation: 'blind-defence-early' },
     { seat: 'BB', situation: 'blind-defence' },
   ];

@@ -61,17 +61,22 @@ function reRaiseStory(random: Random, learner: number): SeatAction[] {
   }));
 }
 
+/** limpers (L-1) and the BB re-raise first round: 1–min(3, L) of `before` limp (SB completes), the rest fold. */
+function limpRound(random: Random, before: readonly Seat[]): SeatAction[] {
+  const chosen = chooseInOrder(random, before, 1 + random.int(Math.min(3, before.length)));
+  return before.map((seat) => ({
+    seat,
+    kind: !chosen.has(seat) ? 'fold' : seat === 'SB' ? 'complete' : 'limp',
+  }));
+}
+
 /** re-raise, BB (R-2): 1–3 limpers (SB completes), the BB raises, one limper re-raises, the other limpers fold. */
 function bbReRaiseStory(random: Random): SeatAction[] {
-  const before = SEATS.slice(0, -1);
-  const chosen = chooseInOrder(random, before, 1 + random.int(3));
-  const limpers = before.filter((seat) => chosen.has(seat));
+  const round1 = limpRound(random, SEATS.slice(0, -1));
+  const limpers = round1.filter((a) => a.kind !== 'fold').map((a) => a.seat);
   const j = random.int(limpers.length);
   return [
-    ...before.map((seat): SeatAction => ({
-      seat,
-      kind: !chosen.has(seat) ? 'fold' : seat === 'SB' ? 'complete' : 'limp',
-    })),
+    ...round1,
     { seat: 'BB', kind: 'raise' },
     ...limpers.map((seat, i): SeatAction => ({ seat, kind: i === j ? 're-raise' : 'fold' })),
   ];
@@ -88,7 +93,7 @@ function reRaiseNotMineStory(random: Random, before: readonly Seat[]): SeatActio
 }
 
 /**
- * The prior action up to spot.seat's decision, in acting order. unopened: all folds, no draws. raise,
+ * The prior action up to spot.seat's decision, in acting order. unopened: all folds, no draws. limpers, raise,
  * raise-and-calls, re-raise and re-raise-not-mine: a random story drawn from `random` (RangeError without one).
  * Other situations are not built yet.
  */
@@ -99,6 +104,7 @@ export function priorActionFor({ seat, situation }: SpotId, random?: Random): Se
   const before = SEATS.slice(0, SEATS.indexOf(seat));
   if (situation === 'unopened') return before.map((s) => ({ seat: s, kind: 'fold' }));
   if (
+    situation === 'limpers' ||
     situation === 'raise' ||
     situation === 'raise-and-calls' ||
     situation === 're-raise' ||
@@ -107,6 +113,7 @@ export function priorActionFor({ seat, situation }: SpotId, random?: Random): Se
     if (random === undefined) {
       throw new RangeError(`A random source is needed for ${seat} ${situation}`);
     }
+    if (situation === 'limpers') return limpRound(random, before);
     if (situation === 'raise') return raiseStory(random, before);
     if (situation === 'raise-and-calls') return raiseAndCallsStory(random, before);
     if (situation === 're-raise-not-mine') return reRaiseNotMineStory(random, before);

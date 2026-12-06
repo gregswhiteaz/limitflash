@@ -33,7 +33,7 @@ it('priorActionFor rejects a missing random source for re-raise stories, the exc
     );
   }
   const unbuilt: SpotId[] = [
-    { seat: 'CO', situation: 'limpers' },
+    { seat: 'SB', situation: 'blind-defence' },
     { seat: 'BB', situation: 'blind-defence' },
     { seat: 'SB', situation: 'blind-defence-early' },
   ];
