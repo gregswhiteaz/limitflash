@@ -7,13 +7,77 @@
   "review_round": 0,
   "judge_round": 0,
   "sendbacks": 0,
-  "gate_runs": 0,
+  "gate_runs": 3,
   "questions": 0,
   "assumptions": 0,
   "escalations": 0,
   "item_failures": {},
-  "locked_tests": {},
-  "test_snapshot": {},
+  "locked_tests": {
+    "src/core/chart/full-ring.manifest.test.ts": "fc72f4af1ce43190433fdc72858afb2c72f88c9076beff873c9cb3cf43f1b4e9",
+    "src/core/chart/full-ring.test.ts": "dd616a4c958f0d8b87d28730c543b0f476e2e8b53158c2e48f244aba5414174b"
+  },
+  "test_snapshot": {
+    "src/core/chart/chart.test.ts": {
+      "sha": "9473ff3b9f4fe573056efabd31619b70e374772192438ffcf78c995f5d71879a",
+      "asserts": 42,
+      "skips": 0
+    },
+    "src/core/chart/full-ring.manifest.test.ts": {
+      "sha": "fc72f4af1ce43190433fdc72858afb2c72f88c9076beff873c9cb3cf43f1b4e9",
+      "asserts": 8,
+      "skips": 0
+    },
+    "src/core/chart/full-ring.test.ts": {
+      "sha": "dd616a4c958f0d8b87d28730c543b0f476e2e8b53158c2e48f244aba5414174b",
+      "asserts": 18,
+      "skips": 0
+    },
+    "e2e/smoke.spec.ts": {
+      "sha": "6d055538e1b55474993faa78d5f81eff6d1ab68333e62dbd4b06ea9670762c50",
+      "asserts": 9,
+      "skips": 0
+    },
+    "src/ui/App.test.tsx": {
+      "sha": "3df047cc6365ad817362c25720969cbfc3c52f4f54096abec8f4bb9c0f0a6146",
+      "asserts": 1,
+      "skips": 0
+    },
+    "tests/readme.test.ts": {
+      "sha": "78d46ca38cd058d06c11cbc940ef052a3017fd731e97acccb1be631a0df9e026",
+      "asserts": 3,
+      "skips": 0
+    },
+    "tests/tooling/commands.test.ts": {
+      "sha": "578d1b395e2abdf5f7ae4ebe0e4f9496c9ac63765009002876bfedb8d41e7e85",
+      "asserts": 34,
+      "skips": 0
+    },
+    "tests/tooling/coverage.test.ts": {
+      "sha": "46726f753746220131f7e9896c299d5aea899ede80e65b1565f74309ea9b3f91",
+      "asserts": 10,
+      "skips": 0
+    },
+    "tests/tooling/e2e-projects.test.ts": {
+      "sha": "28cc16cabdf1776c1a23670afb36e22fe2d49f8dda750229b7c34008087eb34d",
+      "asserts": 15,
+      "skips": 0
+    },
+    "tests/tooling/pure-boundary.test.ts": {
+      "sha": "cd48008ef02c99edca74cd64e05a7c1a7b3224ec8a11b55ce6f341f9754d2457",
+      "asserts": 7,
+      "skips": 0
+    },
+    "tests/tooling/support/sandbox.ts": {
+      "sha": "925fc51cbb48a455169f05e25565680c9805cfc1948951f99de491e52d1d955a",
+      "asserts": 0,
+      "skips": 0
+    },
+    "tests/tooling/workflows.test.ts": {
+      "sha": "c51ee6dabdb5103b52d3eaed0bec04832384bd9d21e468135705ecc74262b626",
+      "asserts": 30,
+      "skips": 0
+    }
+  },
   "history": [],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-1.2",
   "spec_sha256": "1c11e8f89668885d16238d19f83c3d959f5f1c67f5fd2bf6ca98fb27dfc947be"

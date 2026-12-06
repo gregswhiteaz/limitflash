@@ -1,0 +1,68 @@
+{
+  "task": "TASK-1.2",
+  "phase": "build",
+  "run": 1,
+  "result": "PASS",
+  "changed_lines": 10401,
+  "changed_files": [
+    ".prettierignore",
+    "README.md",
+    "src/core/chart/chart.test.ts",
+    "src/core/chart/chart.ts",
+    "src/core/chart/full-ring.expected.tsv",
+    "src/core/chart/full-ring.json",
+    "src/core/chart/full-ring.manifest.json",
+    "src/core/chart/full-ring.manifest.test.ts",
+    "src/core/chart/full-ring.test.ts",
+    "src/core/chart/full-ring.ts",
+    "src/core/chart/hand-class.ts",
+    "tests/readme.test.ts"
+  ],
+  "checks": [
+    {
+      "name": "test command",
+      "status": "pass",
+      "detail": "$ npm test\nexit 0\n\n> limitflash@0.1.0 test\n> vitest run --coverage\n\n\n RUN  v5.1.0 /Users/gregwhite/Documents/claudeworkspaces/limitflash\n      Coverage enabled with v8\n\n \u2713 tests/readme.test.ts > README lists setup and every npm command 1ms\n \u2713 tests/readme.test.ts > README describes the bundled chart and its manifest 0ms\n \u2713 src/core/chart/full-ring.manifest.test.ts > bundled chart is format tlh-preflop-chart version 1 and matches the manifest SHA-256 1ms\n \u2713 src/core/chart/full-ring.manifest.test.ts > a one-byte change to the chart fails the checksum check 1ms\n \u2713 src/ui/App.test.tsx > App renders only the app root with its heading 4ms\n \u2713 src/core/chart/chart.test.ts > HAND_CLASSES lists the 169 hand classes in grid order 2ms\n \u2713 src/core/chart/chart.test.ts > CHART_SPOTS lists the 52 full-ring spots in chart order 1ms\n \u2713 src/core/chart/chart.test.ts > parseChart decodes X and X*/Y tokens 7ms\n \u2713 src/core/chart/chart.test.ts > parseChart rejects a wrong format, version or reference size 0ms\n \u2713 src/core/chart/chart.test.ts > parseChart lists every malformed grid and cell problem 6ms\n \u2713 src/core/chart/chart.test.ts > parseChart rejects missing, duplicate and unknown spots 3ms\n \u2713 src/core/chart/chart.test.ts > chartCell throws RangeError for an absent spot or an unknown hand class 1ms\n \u2713 src/core/chart/full-ring.test.ts > all 8,788 cells match the expected-values fixture 122ms\n \u2713 src/core/chart/full-ring.test.ts > UTG unopened AJo written R*/F reads raise, borderline, alternative fold 0ms\n \u2713 src/core/chart/full-ring.test.ts > UTG unopened AA written R and 72o written F read raise and fold, not borderline, no alternative 0ms\n \u2713 src/core/chart/full-ring.test.ts > loading the chart and reading all 8,788 cells makes no network request 11ms\n\n Test Files  5 passed (5)\n      Tests  16 passed (16)\n   Start at  23:42:28\n   Duration  237ms (tests 61%, import 18%, worker 13%, transform 8%)\n\n\u001b[34m % \u001b[39m\u001b[2mCoverage report from \u001b[22m\u001b[33mv8\u001b[39m\n----------------|---------|----------|---------|---------|-------------------\nFile            | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s \n----------------|---------|----------|---------|---------|-------------------\nAll files       |     100 |    92.15 |     100 |     100 |                   \n core/chart     |     100 |    92.15 |     100 |     100 |                   \n  chart.ts      |     100 |    91.48 |     100 |     100 | 118,124,150-151   \n----------------|---------|----------|---------|---------|-------------------\n\n=============================== Coverage summary ===============================\nStatements   : 100% ( 99/99 )\nBranches     : 92.15% ( 47/51 )\nFunctions    : 100% ( 21/21 )\nLines        : 100% ( 85/85 )\n================================================================================\n"
+    },
+    {
+      "name": "lint command",
+      "status": "pass",
+      "detail": "$ npm run lint\nexit 0\n\n> limitflash@0.1.0 lint\n> eslint . --max-warnings 0 && prettier --check .\n\nChecking formatting...\nAll matched files use Prettier code style!\n"
+    },
+    {
+      "name": "typecheck command",
+      "status": "pass",
+      "detail": "$ npm run typecheck\nexit 0\n\n> limitflash@0.1.0 typecheck\n> tsc -p tsconfig.json\n\n"
+    },
+    {
+      "name": "spec unchanged",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "scope budget (lines)",
+      "status": "pass",
+      "detail": "10401 changed lines vs budget 10450 (fail above 20900)"
+    },
+    {
+      "name": "scope budget (files)",
+      "status": "pass",
+      "detail": "12 files vs budget 12"
+    },
+    {
+      "name": "files outside spec",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "all changes listed in changes.md",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "tests locked",
+      "status": "pass",
+      "detail": "2 acceptance test file(s) locked; 12 test files snapshotted"
+    }
+  ]
+}
