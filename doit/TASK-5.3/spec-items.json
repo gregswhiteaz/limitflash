@@ -1,0 +1,68 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1, DoD#1",
+    "verification": "acceptance `src/core/deal/advanced-card.reraise.test.ts::10,000 prior actions per re-raise spot from UTG to SB have my raise first in, one later re-raise and folds elsewhere`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#2, DoD#1",
+    "verification": "acceptance `src/core/deal/advanced-card.reraise.test.ts::10,000 BB re-raise prior actions have one to three limpers, my raise and one limper re-raising`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#3, DoD#1",
+    "verification": "acceptance `src/core/deal/advanced-card.reraise.test.ts::10,000 prior actions per re-raise-not-mine spot have a raise and a later re-raise before me and no action of mine`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#4, DoD#1",
+    "verification": "acceptance `src/core/deal/advanced-card.reraise.test.ts::the classifier returns re-raise or re-raise-not-mine for 10,000 dealt cards of each`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#5, DoD#1",
+    "verification": "acceptance `src/ui/AdvancedDrill.reraise.test.tsx::50 re-raise and 50 re-raise-not-mine cards show the raise and re-raise markers and the matching line`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "AC#1, AC#3",
+    "verification": "unit `src/core/deal/advanced-card-reraise-rules.test.ts::priorActionFor rejects a missing random source for re-raise stories, the excluded re-raise-not-mine spots and situations not built yet`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-07",
+    "verifies": "AC#4, DoD#1",
+    "verification": "unit `src/core/deal/advanced-card-reraise-rules.test.ts::re-raise cards draw spot, hand, suits, then the prior action from one stream and repeat for the same seed`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-08",
+    "verifies": "AC#1, AC#2, AC#3",
+    "verification": "unit `src/core/deal/advanced-card-reraise-rules.test.ts::every re-raiser, raiser and limper count occurs`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-09",
+    "verifies": "AC#1, AC#2, AC#3",
+    "verification": "unit `src/core/deal/advanced-card-reraise-rules.test.ts::UTG re-raise, BB re-raise and BB re-raise-not-mine tallies match the approved distributions`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-10",
+    "verifies": "DoD#2, DoD#3, DoD#6, DoD#7",
+    "verification": "command `npm run lint && npm run typecheck && npm test`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-11",
+    "verifies": "DoD#4, DoD#5, DoD#8",
+    "verification": "command `npm run e2e`",
+    "status": "pending"
+  }
+]

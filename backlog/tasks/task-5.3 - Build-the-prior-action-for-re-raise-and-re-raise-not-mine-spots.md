@@ -1,10 +1,11 @@
 ---
 id: TASK-5.3
 title: Drill re-raise and re-raise-not-mine spots with a realistic story
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T06:02:00Z'
+updated_date: '2026-12-06T23:29:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -48,7 +49,7 @@ Plan key: E05-S04 · Dream: limit-flash
 - [ ] #2 Given the BB re-raise spot and a fixed seed, When 10,000 prior actions are generated, Then 1 to 3 seats limped, the BB raised, exactly one of those limpers re-raised, the other limpers folded, and the next to act is the BB [REQ-017.5]
 - [ ] #3 Given each drillable re-raise-not-mine spot (MP to BB) and a fixed seed, When 10,000 prior actions are generated, Then one seat before the learner raised, a later seat before the learner re-raised, and the learner has not acted [REQ-017.6]
 - [ ] #4 Given a fixed seed, When 10,000 prior actions are generated for each of the re-raise and re-raise-not-mine situations across their drillable spots, Then the classifier returns the card's situation for every one [REQ-017.9, REQ-017.5, REQ-017.6]
-- [ ] #5 Given a fixed seed, When 50 re-raise and 50 re-raise-not-mine cards are generated and each is shown on the Advanced drill screen, Then the raise and re-raise seats show their markers and the text reads "You raise, <seat> re-raises. You're on the <seat>." for re-raise and "<seat> raises, <seat> re-raises. You're on the <seat>." for re-raise-not-mine [REQ-017.5, REQ-017.6, REQ-016.4]
+- [ ] #5 Given a fixed seed, When 50 re-raise and 50 re-raise-not-mine cards are generated and each is shown on the Advanced drill screen, Then the raise and re-raise seats show their markers and the text reads "You raise, <seat> re-raises. You're on the <seat>." for UTG to SB re-raise, the limps then "you raise, <seat> re-raises. You're on the BB." for BB re-raise (TASK-5.9 Q-2 wording), and "<seat> raises, <seat> re-raises. You're on the <seat>." for re-raise-not-mine [REQ-017.5, REQ-017.6, REQ-016.4]
 <!-- AC:END -->
 
 ## Definition of Done
@@ -62,3 +63,20 @@ Plan key: E05-S04 · Dream: limit-flash
 - [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. priorActionFor builds re-raise stories (UTG–SB, BB with limpers) and re-raise-not-mine (MP–BB) via private helpers in advanced-card.ts, draws per D-4
+2. Acceptance tests: advanced-card.reraise.test.ts (AC#1–4, 10,000 draws each, 30_000 ms timeouts) and AdvancedDrill.reraise.test.tsx (AC#5)
+3. Unit tests for rules, seeds, shape coverage, distributions; README paragraph
+4. Gates: lint, typecheck, coverage, no network
+
+Full spec: doit/TASK-5.3/spec.md
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+AC#5 reworded (doit Q-2, auto-accepted): BB re-raise line keeps the limps before 'you raise', as approved in TASK-5.9 Q-2 and asserted by AdvancedDrill.actions.test.tsx:242.
+<!-- SECTION:NOTES:END -->
