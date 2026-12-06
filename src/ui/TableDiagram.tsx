@@ -1,5 +1,6 @@
 import type { JSX } from 'react';
 import { SEATS, type Seat } from '../core/chart/chart';
+import type { ActionKind, SeatAction } from '../core/prior-action/seat-action';
 import { seatLabel } from '../core/seat/seat-group';
 
 /** Rounds to one decimal; -0 becomes 0. */
@@ -15,7 +16,22 @@ export function seatSlot(seat: Seat, learner: Seat): { left: number; top: number
 
 const BLINDS: Partial<Record<Seat, string>> = { SB: '½ BB', BB: '1 BB' };
 
-export function TableDiagram({ learner }: { readonly learner: Seat }): JSX.Element {
+export const ACTION_LABELS: Readonly<Record<ActionKind, string>> = {
+  fold: 'Fold',
+  limp: 'Limp',
+  complete: 'Complete',
+  call: 'Call',
+  raise: 'Raise',
+  're-raise': 'Re-raise',
+};
+
+export function TableDiagram({
+  learner,
+  prior,
+}: {
+  readonly learner: Seat;
+  readonly prior: readonly SeatAction[];
+}): JSX.Element {
   return (
     <div className="table-diagram">
       <div className="table-felt" aria-hidden="true"></div>
@@ -46,6 +62,14 @@ export function TableDiagram({ learner }: { readonly learner: Seat }): JSX.Eleme
                   {blind}
                   <span className="visually-hidden"> posted</span>
                 </span>
+              )}
+              {prior.map(
+                (a, i) =>
+                  a.seat === seat && (
+                    <span key={i} className="seat-action" data-action={a.kind}>
+                      {ACTION_LABELS[a.kind]}
+                    </span>
+                  ),
               )}
             </li>
           );

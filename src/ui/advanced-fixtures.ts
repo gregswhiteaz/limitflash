@@ -1,7 +1,8 @@
 // Test-only: one AKo (Ah Kd) Advanced card per learner seat. Never import from production code.
 import { makeCard } from '../core/cards/cards';
-import { SEATS, type Seat } from '../core/chart/chart';
+import { SEATS, type Seat, type Situation } from '../core/chart/chart';
 import { priorActionFor, type DealtAdvancedCard } from '../core/deal/advanced-card';
+import type { ActionKind, SeatAction } from '../core/prior-action/seat-action';
 
 const AH_KD = [makeCard(12, 2), makeCard(11, 1)] as const;
 
@@ -26,4 +27,69 @@ export const ADVANCED_FIXTURES: Readonly<Record<Seat, DealtAdvancedCard>> = {
     cards: AH_KD,
     prior: SEATS.slice(0, 8).map((seat) => ({ seat, kind: seat === 'MP' ? 'limp' : 'fold' })),
   },
+};
+
+export type ActionFixtureId =
+  | 'CO limpers'
+  | 'CO raise-and-calls'
+  | 'HJ re-raise'
+  | 'HJ re-raise-not-mine'
+  | 'BTN unopened'
+  | 'BB limpers'
+  | 'HJ raise'
+  | 'BB blind-defence'
+  | 'SB blind-defence-early';
+
+/** Seats from `from` up to (not including) `to`, in SEATS order, all folding. */
+const folds = (from: Seat, to: Seat): SeatAction[] =>
+  SEATS.slice(SEATS.indexOf(from), SEATS.indexOf(to)).map((seat) => ({ seat, kind: 'fold' }));
+
+const act = (seat: Seat, kind: ActionKind): SeatAction => ({ seat, kind });
+
+const card = (
+  seat: Seat,
+  situation: Situation,
+  prior: readonly SeatAction[],
+): DealtAdvancedCard => ({ spot: { seat, situation }, hand: 'AKo', cards: AH_KD, prior });
+
+/** Prior-action fixtures for all 8 situations (TASK-5.9). Keys name the learner's seat and situation. */
+export const ACTION_FIXTURES: Readonly<Record<ActionFixtureId, DealtAdvancedCard>> = {
+  'CO limpers': card('CO', 'limpers', [
+    ...folds('UTG', 'MP'),
+    act('MP', 'limp'),
+    act('LJ', 'fold'),
+    act('HJ', 'limp'),
+  ]),
+  'CO raise-and-calls': card('CO', 'raise-and-calls', [
+    act('UTG', 'raise'),
+    act('UTG+1', 'fold'),
+    act('MP', 'call'),
+    ...folds('LJ', 'CO'),
+  ]),
+  'HJ re-raise': card('HJ', 're-raise', [
+    ...folds('UTG', 'HJ'),
+    act('HJ', 'raise'),
+    act('CO', 'fold'),
+    act('BTN', 're-raise'),
+    act('SB', 'fold'),
+    act('BB', 'fold'),
+  ]),
+  'HJ re-raise-not-mine': card('HJ', 're-raise-not-mine', [
+    act('UTG', 'raise'),
+    act('UTG+1', 'fold'),
+    act('MP', 're-raise'),
+    act('LJ', 'fold'),
+  ]),
+  'BTN unopened': unopened('BTN'),
+  'BB limpers': card('BB', 'limpers', [...folds('UTG', 'SB'), act('SB', 'complete')]),
+  'HJ raise': card('HJ', 'raise', [...folds('UTG', 'MP'), act('MP', 'raise'), act('LJ', 'fold')]),
+  'BB blind-defence': card('BB', 'blind-defence', [
+    ...folds('UTG', 'BTN'),
+    act('BTN', 'raise'),
+    act('SB', 'fold'),
+  ]),
+  'SB blind-defence-early': card('SB', 'blind-defence-early', [
+    act('UTG', 'raise'),
+    ...folds('UTG+1', 'SB'),
+  ]),
 };

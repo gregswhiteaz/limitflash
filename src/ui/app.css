@@ -258,3 +258,11 @@ body {
 .blind-chip {
   font-size: 0.6875rem;
 }
+
+.seat-action {
+  font-size: 0.6875rem;
+}
+
+.action-line {
+  margin: 0 0 16px;
+}

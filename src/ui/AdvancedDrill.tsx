@@ -1,5 +1,6 @@
 import { useState, type JSX } from 'react';
 import { dealAdvancedCard, type DealtAdvancedCard } from '../core/deal/advanced-card';
+import { actionLine } from '../core/prior-action/action-line';
 import { clockSeed, createRandom } from '../core/random/random';
 import { PlayingCard } from './cards/PlayingCard';
 import { TableDiagram } from './TableDiagram';
@@ -15,7 +16,10 @@ export function AdvancedCardView({ card }: { readonly card: DealtAdvancedCard })
           </li>
         ))}
       </ul>
-      <TableDiagram learner={card.spot.seat} />
+      <TableDiagram learner={card.spot.seat} prior={card.prior} />
+      <p className="action-line" data-part="action-line">
+        {actionLine(card.prior, card.spot.seat)}
+      </p>
     </>
   );
 }

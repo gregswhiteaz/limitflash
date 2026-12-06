@@ -86,7 +86,10 @@ class and its two hole cards (Basic suit rules). The screen shows the hole cards
 diagram (`src/ui/TableDiagram.tsx`) with the learner's seat highlighted at the bottom, the dealer button
 on the BTN, the SB and BB blinds posted, and the seat named as "<seat> (<group>)", e.g. "CO (Late)". The
 prior action is an ordered list of `{seat, kind}` (`src/core/prior-action/seat-action.ts`); tests check
-every dealt list against the prior-action classifier. There are no answer buttons yet: answers and the
+every dealt list against the prior-action classifier. Each prior action shows on its seat as a marker
+word (Fold, Limp, Complete, Call, Raise, Re-raise), and the whole action reads as one line below the
+table, built by `src/core/prior-action/action-line.ts`, e.g. "MP limps, HJ limps. You're on the CO." or
+"Folded to you. You're on the BTN.". There are no answer buttons yet: answers and the
 next card come later, so the screen stays on its card until Back to Home.
 
 Each screen or state also adds one `SWEEP_STATES` entry in `e2e/layout-sweep.spec.ts`. For every entry
