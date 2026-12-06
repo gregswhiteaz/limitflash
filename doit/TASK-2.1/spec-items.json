@@ -1,0 +1,98 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1",
+    "verification": "acceptance `src/ui/App.routing.test.tsx::Home shows LimitFlash and one entry per registered activity in route order`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#1",
+    "verification": "acceptance `src/ui/App.routing.test.tsx::Home lists exactly the activities in the app route table`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#2",
+    "verification": "acceptance `src/ui/App.routing.test.tsx::picking Basic drill opens its screen and Back to Home returns to Home`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#2",
+    "verification": "acceptance `src/ui/App.routing.test.tsx::browser Back from a screen returns to Home`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#2",
+    "verification": "acceptance `src/ui/App.routing.test.tsx::opening the app at a registered screen URL shows that screen`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "AC#1",
+    "verification": "acceptance `src/ui/App.routing.test.tsx::unknown or empty URLs show Home`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-07",
+    "verifies": "AC#1, AC#2",
+    "verification": "unit `src/ui/routes.test.ts::homeEntries sorts by order, keeps ties stable and does not mutate`, unit `src/ui/routes.test.ts::routeForHash matches a path exactly and returns undefined for Home and unknown hashes`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-08",
+    "verifies": "AC#1",
+    "verification": "unit `src/ui/App.test.tsx::App renders only the app root with its heading`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-09",
+    "verifies": "DoD#1, DoD#2, DoD#6, DoD#7, DoD#8, DoD#10, AC#1",
+    "verification": "acceptance `e2e/layout-sweep.spec.ts::Home passes the layout sweep`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-10",
+    "verifies": "DoD#1, DoD#7",
+    "verification": "acceptance `e2e/layout-sweep.spec.ts::scroll-width check fails on content wider than the viewport and passes when it fits`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-11",
+    "verifies": "DoD#1, DoD#10",
+    "verification": "acceptance `e2e/layout-sweep.spec.ts::touch-target check fails on a 40 x 40 button, names it and skips hidden controls`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-12",
+    "verifies": "DoD#7",
+    "verification": "acceptance `e2e/layout-sweep.spec.ts::drill-card check fails on a page taller than 375 x 667 and passes when it fits`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-13",
+    "verifies": "DoD#2, DoD#8",
+    "verification": "acceptance `e2e/layout-sweep.spec.ts::origin check fails on a request to another origin and names it`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-14",
+    "verifies": "DoD#4",
+    "verification": "command `npm run lint && npm run typecheck`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-15",
+    "verifies": "DoD#3, DoD#5",
+    "verification": "command `npm test && npm run e2e`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-16",
+    "verifies": "DoD#9",
+    "verification": "command `grep -q \"src/ui/routes.ts\" README.md && grep -q \"SWEEP_STATES\" README.md && grep -q \"happy-dom\" README.md && grep -q \"Back to Home\" README.md`",
+    "status": "pending"
+  }
+]

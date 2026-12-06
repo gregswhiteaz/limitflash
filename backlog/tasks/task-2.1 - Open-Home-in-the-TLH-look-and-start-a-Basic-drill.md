@@ -1,10 +1,11 @@
 ---
 id: TASK-2.1
 title: Open Home and start a Basic drill
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T06:02:00Z'
+updated_date: '2026-12-06T07:38:00Z'
 labels:
   - dream-limit-flash
 milestone: m-0
@@ -61,3 +62,14 @@ Plan key: E02-S01 · Dream: limit-flash
 - [ ] #9 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #10 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Route table (ROUTES, empty in production) + hash routing via useSyncExternalStore; shell-drawn Back to Home
+2. Home: h1 + Activities nav of full-width >=44 px link rows, omitted when empty; layout CSS only
+3. happy-dom component tests for pick-and-return with a stub table
+4. e2e/layout-sweep.spec.ts: axe, scroll width 320-1440, 44 px controls, drill-card fit flag, same-origin requests; Home registered; self-test probes at 375x667 only
+
+Full spec: doit/TASK-2.1/spec.md
+<!-- SECTION:PLAN:END -->
