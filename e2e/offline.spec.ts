@@ -38,8 +38,16 @@ test.describe('with the service worker', () => {
     });
     const built = builtAssetUrls();
     expect(built).toEqual(
-      expect.arrayContaining([`${APP_URL}index.html`, `${APP_URL}manifest.webmanifest`]),
+      expect.arrayContaining([
+        `${APP_URL}index.html`,
+        `${APP_URL}manifest.webmanifest`,
+        `${APP_URL}icons/apple-touch-icon-180.png`,
+        `${APP_URL}icons/icon-192.png`,
+        `${APP_URL}icons/icon-512.png`,
+      ]),
     );
+    expect(built.some((url) => /\/assets\/[^/]+\.js$/.test(url))).toBe(true);
+    expect(built.some((url) => /\/assets\/[^/]+\.css$/.test(url))).toBe(true);
     expect(await cachedUrls(page)).toEqual(built);
     await page.close();
 

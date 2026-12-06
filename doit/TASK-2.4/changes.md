@@ -8,7 +8,7 @@
 - `src/pwa/register-service-worker.test.ts` — unit tests for registration (SPEC-07).
 - `tests/tooling/precache-plugin.test.ts` — unit tests for the plugin helpers and hooks (SPEC-08).
 - `e2e/support/offline.ts` — shared e2e helpers: `APP_URL`, `waitForServiceWorkerControl`, `cachedUrls`, `recordNetwork`, `relaunchOffline`.
-- `e2e/offline.spec.ts` — acceptance journey: cache equals build, worker scope/script, offline relaunch, every screen and a grade from the cache (SPEC-01..04).
+- `e2e/offline.spec.ts` — acceptance journey: build holds index.html, manifest, the three icons, assets/*.js and assets/*.css; cache equals build, worker scope/script, offline relaunch, every screen and a grade from the cache (SPEC-01..04).
 - `e2e/offline-launch.slow.spec.ts` — opt-in 2 s offline launch timing (SPEC-03).
 
 ## Modified
@@ -21,3 +21,5 @@
 
 ## Dependencies
 - None.
+- CI run 47648462058 on 955db38
+- Tooling run 47648462102 on 955db38
