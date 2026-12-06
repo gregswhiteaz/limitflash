@@ -1,0 +1,31 @@
+{"reviewer": "code", "round": 1,
+ "rubric": [
+  {"item": "SPEC-01 correctness", "result": "pass"},
+  {"item": "SPEC-01 test strength", "result": "pass"},
+  {"item": "SPEC-02 correctness", "result": "pass"},
+  {"item": "SPEC-02 test strength", "result": "pass"},
+  {"item": "SPEC-03 correctness", "result": "pass"},
+  {"item": "SPEC-03 test strength", "result": "pass"},
+  {"item": "SPEC-04 correctness", "result": "pass"},
+  {"item": "SPEC-04 test strength", "result": "pass"},
+  {"item": "SPEC-05 correctness", "result": "pass"},
+  {"item": "SPEC-05 test strength", "result": "pass"},
+  {"item": "SPEC-06 correctness", "result": "pass"},
+  {"item": "SPEC-06 test strength", "result": "pass"},
+  {"item": "SPEC-07 correctness", "result": "pass"},
+  {"item": "SPEC-07 test strength", "result": "pass"},
+  {"item": "SPEC-08 correctness", "result": "pass"},
+  {"item": "SPEC-08 test strength", "result": "pass"},
+  {"item": "locked test strengthen-only", "result": "pass"},
+  {"item": "lean CI rule", "result": "pass"},
+  {"item": "scope", "result": "pass"},
+  {"item": "concision", "result": "pass"},
+  {"item": "clarity", "result": "pass"}
+ ],
+ "findings": [
+  {"fingerprint": ".github/workflows/ci.yml:deploy-keeps-unused-contents-read", "severity": "NIT", "file": ".github/workflows/ci.yml", "line": 98,
+   "issue": "deploy no longer checks out code but still declares contents: read. A strict reading of 'minimal permissions' would drop it.",
+   "evidence": "deploy has one step (actions/deploy-pages), and the deploy-pages README example lists only pages: write and id-token: write. The spec keeps it on purpose (A-1) so the locked permissions pin at workflows.test.ts:129-131 stays unchanged. It grants no write scope.",
+   "fix": "None needed for this story. If the user rejects A-1, drop 'contents: read' from deploy and change the permissions regex at workflows.test.ts:129-131 to match pages/id-token only."}
+ ],
+ "summary": "ci.yml matches the spec's exact YAML for pages-build and deploy. pages-build has no job permissions (inherits contents: read), checks out with persist-credentials: false, and uploads as its last step. deploy has needs [checks, unit, e2e, pages-build], the push-to-main if:, the only pages/id-token write, and a single SHA-pinned actions/deploy-pages step, so 'Re-run failed jobs' after a deploy-only failure re-runs deploy and deployed-smoke but not pages-build, and there is no second upload. Both gating jobs keep the push && refs/heads/main if:, so deploy cannot run on a PR or branch (branch CI 47636390805 shows the three Pages jobs skipped). Lean CI: one added job, justified by run 47635466200. It reuses existing SHA pins, adds no new actions or scripts, and has timeout-minutes: 30. workflows.test.ts is strengthen-only: the only lines removed are the two positive build/upload asserts on deploy. They come back as positives in the new pages-build it and as not.toContain negatives on deploy, with two more deploy asserts (uses list == [actions/deploy-pages], no run:). No other assertion changed. Mutation check in a scratch copy: the old ci.yml fails 3 of the 4 workflow tests, removing persist-credentials fails the new it, adding pages: write to pages-build fails 2 tests, and dropping pages-build's if: fails the new it. Gates: tooling 20/20, lint, typecheck and npm test all pass. README text matches the spec. Only finding is a NIT on A-1."}

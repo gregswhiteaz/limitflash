@@ -1,0 +1,79 @@
+{
+  "round": 1,
+  "test_suite": {
+    "command": "npm test && npm run test:tooling",
+    "result": "PASS",
+    "passed": 114,
+    "failed": 0,
+    "notes": "npm test: 21 files, 94 passed. test:tooling: 6 files, 20 passed (was 19). Exit 0."
+  },
+  "end_to_end": {
+    "command": "Run command N/A (CI-only). Spec section 10 judge scenario: npm run test:tooling; read ci.yml deploy; SPEC-06 greps; gh run view 47636390805 / 47636390728",
+    "result": "PASS",
+    "expected": "Tooling reports 20 passed (20). deploy has one step. README greps give 1 and 3. Branch CI is success with checks/unit/e2e success and the three Pages jobs skipped. Tooling run is success.",
+    "actual": "Tooling 20 passed (20). deploy has a single actions/deploy-pages step with id: deployment. README greps give 1 and 3, and 'three parallel jobs' is absent. CI 47636390805 (push, doit/TASK-1.14, bcb9f2c) is success: Lint and typecheck, Unit tests with coverage and E2E are success; Build the Pages artifact, Deploy to GitHub Pages and Smoke test the deployed site are skipped; 0 artifacts. Tooling 47636390728 (same SHA) is success, and its log shows 6 test files passed."
+  },
+  "integrity": {
+    "result": "PASS",
+    "notes": "doit.py test-integrity TASK-1.14 exits 0. The locked workflows.test.ts sha matches state (de8c3438...). Its assert-like call count rose from 51 to 63, and the edits are strengthen-only: two positive build/upload asserts on deploy became negatives, and the positives moved to the new pages-build it. The diff vs base 3434019 touches only ci.yml, README.md and workflows.test.ts among product/test files. tests/readme.test.ts, src/, e2e/, tooling.yml and package files are unchanged. There is no special-casing, no early return and no mock."
+  },
+  "items": [
+    {
+      "spec": "SPEC-01",
+      "result": "PASS",
+      "evidence": "The new it 'ci.yml builds and uploads the Pages artifact once, in a job with no Pages or OIDC permission' passes. It asserts needs/if, no permissions/environment/concurrency, no write scopes, checkout+persist-credentials:false, build, upload with path dist, the banned strings, no upload in other jobs, exactly one upload in the file, and SHA pins. Holdout mutation run in a sandbox copy: the control passes. The test suite catches each of these: upload duplicated into deploy, pages: write or id-token: write added to pages-build, persist-credentials removed or set to true, pages-build needs dropping e2e, pages-build if removed, continue-on-error, upload path changed, upload pinned by tag, environment added. An independent indentation-based parse of ci.yml confirms pages-build steps checkout, setup-node, npm ci, build, upload (upload last), no write scope, and one upload in the file."
+    },
+    {
+      "spec": "SPEC-02",
+      "result": "PASS",
+      "evidence": "Its 1 and 2 pass. Six-job list, deploy needs [checks, unit, e2e, pages-build], same if, the contents/pages/id-token permissions, a single deploy-pages step, uses == ['actions/deploy-pages'], no run:, and pages: write / id-token: write once each. deployed-smoke is unchanged. Holdout mutations are caught: deploy needs without pages-build, deploy gaining a run step, deploy gaining a checkout, deploy gaining the upload, deploy before pages-build. The pre-change ci.yml from the base commit fails 3 of the 4 workflow tests. The independent parse confirms the invariants and all 10 uses are pinned by 40-hex SHA."
+    },
+    {
+      "spec": "SPEC-03",
+      "result": "PASS",
+      "evidence": "npm run test:tooling exits 0 with 'Test Files 6 passed (6)' and 'Tests 20 passed (20)'."
+    },
+    {
+      "spec": "SPEC-04",
+      "result": "PASS",
+      "evidence": "gh run list --workflow ci.yml --branch doit/TASK-1.14 --event push -L 1 returns 47636390805, headSha bcb9f2c87e8b (current HEAD), conclusion success. Jobs: Lint and typecheck=success, Unit tests with coverage=success, E2E in Chromium and WebKit with axe=success, Build the Pages artifact=skipped, Deploy to GitHub Pages=skipped, Smoke test the deployed site=skipped. Tooling 47636390728 on the same SHA: success (Tooling tests=success). Both run ids are recorded in changes.md."
+    },
+    {
+      "spec": "SPEC-05",
+      "result": "NOT YET PROVABLE",
+      "evidence": "Optional and post-merge. It is exercised only on a real deploy failure followed by 'Re-run failed jobs' (A-3). It cannot be observed on the branch, because the Pages jobs are skipped there. Until then, AC#2 rests on SPEC-01/SPEC-02, both PASS, and on the re-run semantics."
+    },
+    {
+      "spec": "SPEC-06",
+      "result": "PASS",
+      "evidence": "grep -c -F '**Re-run failed jobs**' README.md → 1. grep -c -F '`pages-build`' README.md → 3. 'three parallel jobs' → 0. npx vitest run tests/readme.test.ts → 3 passed, and the file is unchanged vs base. The README text describes pages-build (no Pages/OIDC permission), deploy as the only Pages writer, use of Re-run failed jobs and not Re-run all jobs, and the one-day artifact expiry."
+    },
+    {
+      "spec": "SPEC-07",
+      "result": "PASS",
+      "evidence": "npm run lint exits 0 (ESLint and prettier --check). npm run typecheck exits 0. npm test: 94 passed in 21 files. No unit, e2e or src file changed vs base, so the count matches base. The branch CI e2e job is success."
+    },
+    {
+      "spec": "SPEC-08",
+      "result": "NOT YET PROVABLE",
+      "evidence": "Post-merge by design: the main CI run with all six jobs success, one github-pages artifact, and the live site returning 200 with /limitflash/assets/. To be checked by the orchestrator after merge and confirmed in judge round 2."
+    }
+  ],
+  "findings": [
+    {
+      "id": "J-1-01",
+      "severity": "LOW",
+      "spec": "SPEC-02",
+      "expected_vs_actual": "deploy keeps contents: read although it no longer checks out code. This matches spec assumption A-1 and the locked permissions pin, so it is not a defect. It is the review NIT, carried for the user's review of A-1.",
+      "fix": "None required. Optionally drop contents: read from deploy in a later hardening, if A-1 is reversed."
+    },
+    {
+      "id": "J-1-02",
+      "severity": "LOW",
+      "spec": "SPEC-01",
+      "expected_vs_actual": "The build gate warned at 115 changed lines against a budget of 100 (the fail threshold is 200). That comes from prettier wrapping the job-list array. It has no behavioural impact.",
+      "fix": "None required."
+    }
+  ],
+  "summary": "Round 1: SPEC-01, 02, 03, 04, 06 and 07 PASS. SPEC-05 (optional live re-run) and SPEC-08 (post-merge main deploy, AC#3) are NOT YET PROVABLE by design. The test suite is green (94 unit, 20 tooling). The pre-change ci.yml and 15 further holdout mutations of ci.yml each fail the shape tests. Branch CI 47636390805 is success with the three Pages jobs skipped, and Tooling 47636390728 is success. Integrity is clean. There are no blocking findings."
+}

@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T09:56:00Z'
-updated_date: '2026-12-06T10:01:00Z'
+updated_date: '2026-12-06T10:09:00Z'
 labels:
   - follow-up
   - dream-limit-flash
@@ -28,7 +28,7 @@ Why: main CI run 47635466200 (merge of TASK-1.7, a2cdf8d) failed only in 'Deploy
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given ci.yml, When its jobs are read, Then the Pages artifact is built and uploaded by a job with no pages or id-token permission, and the deploy job runs only actions/deploy-pages (needs that job plus checks, unit and e2e; push to main only) and holds pages: write and id-token: write
+- [x] #1 Given ci.yml, When its jobs are read, Then the Pages artifact is built and uploaded by a job with no pages or id-token permission, and the deploy job runs only actions/deploy-pages (needs that job plus checks, unit and e2e; push to main only) and holds pages: write and id-token: write
 - [ ] #2 Given a main run whose deploy job failed after the artifact upload succeeded, When only the failed jobs are re-run, Then exactly one github-pages artifact exists for the run and the re-run can deploy
 - [ ] #3 Given the change is merged, When main's CI runs, Then deploy and deployed-smoke both succeed and the live site returns 200 under /limitflash/
 <!-- AC:END -->
@@ -43,3 +43,9 @@ Why: main CI run 47635466200 (merge of TASK-1.7, a2cdf8d) failed only in 'Deploy
 
 Full spec: doit/TASK-1.14/spec.md
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Build: pages-build job (build + upload, no write permissions, persist-credentials false); deploy runs only deploy-pages; workflow test re-pinned (strengthen-only, tooling 19->20); README recovery note. Gate PASS (115 lines, 3 files). SPEC-04: branch CI 47636390805 green with pages-build, deploy, deployed-smoke skipped; Tooling 47636390728 green.
+<!-- SECTION:NOTES:END -->

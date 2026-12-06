@@ -5,3 +5,5 @@
 - `README.md` — CI and Deployment sections describe `pages-build`/`deploy` and the "Re-run failed jobs" recovery (SPEC-06).
 
 No new dependencies.
+- CI run 47636390805 on bcb9f2c
+- Tooling run 47636390728 on bcb9f2c
