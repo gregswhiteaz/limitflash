@@ -103,3 +103,74 @@ it('every raiser seat and every caller count occurs', () => {
     expect([...callerCounts].sort(), key(spot)).toEqual(spot.seat === 'MP' ? [1] : [1, 2]);
   }
 });
+
+it('BTN raise and raise-and-calls tallies match the approved distributions (D-2, D-3)', () => {
+  const random = createRandom(43);
+  const near = (count: number, total: number, p: number, label: string) =>
+    expect(Math.abs(count / total - p), `${label}: ${count}/${total}`).toBeLessThanOrEqual(
+      0.15 * p,
+    );
+  const before = SEATS.slice(0, SEATS.indexOf('BTN'));
+
+  const raisers = new Map<string, number>();
+  const limpersGivenLateRaiser = [0, 0, 0, 0];
+  let lateRaisers = 0;
+  let maxLimpers = 0;
+  let limperAfterUtg = false;
+  for (let i = 0; i < DRAWS; i++) {
+    const prior = priorActionFor({ seat: 'BTN', situation: 'raise' }, random);
+    const r = prior.findIndex((a) => a.kind === 'raise');
+    const limpers = prior.filter((a) => a.kind === 'limp');
+    raisers.set(before[r] ?? '?', (raisers.get(before[r] ?? '?') ?? 0) + 1);
+    maxLimpers = Math.max(maxLimpers, limpers.length);
+    if (limpers.some((a) => a.seat !== 'UTG')) limperAfterUtg = true;
+    if (r >= 3) {
+      lateRaisers++;
+      limpersGivenLateRaiser[limpers.length] = (limpersGivenLateRaiser[limpers.length] ?? 0) + 1;
+    }
+  }
+  expect(maxLimpers).toBeLessThanOrEqual(3);
+  expect(limperAfterUtg).toBe(true);
+  for (const seat of before) near(raisers.get(seat) ?? 0, DRAWS, 1 / 6, `BTN raise raiser ${seat}`);
+  limpersGivenLateRaiser.forEach((n, k) => near(n, lateRaisers, 1 / 4, `BTN raise ${k} limpers`));
+
+  const callRaisers = new Map<string, number>();
+  const callerCounts = [0, 0, 0];
+  let roomyRaisers = 0;
+  const callsAfterUtgRaise = new Map<string, number>();
+  let utgRaises = 0;
+  const callerSeatsByRaiser = new Map<number, Set<string>>();
+  let callerNotNextToRaiser = false;
+  for (let i = 0; i < DRAWS; i++) {
+    const prior = priorActionFor({ seat: 'BTN', situation: 'raise-and-calls' }, random);
+    const r = prior.findIndex((a) => a.kind === 'raise');
+    const callers = prior.filter((a) => a.kind === 'call').map((a) => a.seat);
+    callRaisers.set(before[r] ?? '?', (callRaisers.get(before[r] ?? '?') ?? 0) + 1);
+    if (before.length - r - 1 >= 2) {
+      roomyRaisers++;
+      callerCounts[callers.length] = (callerCounts[callers.length] ?? 0) + 1;
+    }
+    const seen = callerSeatsByRaiser.get(r) ?? new Set<string>();
+    callers.forEach((seat) => seen.add(seat));
+    callerSeatsByRaiser.set(r, seen);
+    if (callers.some((seat) => seat !== before[r + 1])) callerNotNextToRaiser = true;
+    if (r === 0) {
+      utgRaises++;
+      for (const seat of callers)
+        callsAfterUtgRaise.set(seat, (callsAfterUtgRaise.get(seat) ?? 0) + 1);
+    }
+  }
+  expect(callerNotNextToRaiser).toBe(true);
+  for (const seat of before.slice(0, -1)) {
+    near(callRaisers.get(seat) ?? 0, DRAWS, 1 / 5, `BTN raise-and-calls raiser ${seat}`);
+  }
+  near(callerCounts[1] ?? 0, roomyRaisers, 1 / 2, 'BTN raise-and-calls 1 caller');
+  near(callerCounts[2] ?? 0, roomyRaisers, 1 / 2, 'BTN raise-and-calls 2 callers');
+  for (const [r, seen] of callerSeatsByRaiser) {
+    expect([...seen].sort(), `callers after ${before[r]}`).toEqual(before.slice(r + 1).sort());
+  }
+  // UTG raises: 1 or 2 of the 5 seats between call, so each calls 1.5 / 5 of the time.
+  for (const seat of before.slice(1)) {
+    near(callsAfterUtgRaise.get(seat) ?? 0, utgRaises, 0.3, `calls after UTG raise: ${seat}`);
+  }
+});

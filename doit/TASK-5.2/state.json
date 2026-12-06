@@ -4,10 +4,10 @@
   "branch": "doit/TASK-5.2",
   "base_commit": "636fb58d7737b9f5e6276ffa677806142b2e0108",
   "started": "2026-12-06T15:23:09",
-  "review_round": 0,
+  "review_round": 1,
   "judge_round": 0,
   "sendbacks": 0,
-  "gate_runs": 2,
+  "gate_runs": 4,
   "questions": 0,
   "assumptions": 0,
   "escalations": 0,
@@ -446,5 +446,13 @@
   },
   "history": [],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-5.2",
-  "spec_sha256": "029eb2dae77a71494a22e659e2f911f79c00b78b88fc7de7aa19738a077788b8"
+  "spec_sha256": "029eb2dae77a71494a22e659e2f911f79c00b78b88fc7de7aa19738a077788b8",
+  "review_findings": {
+    "1": 1
+  },
+  "brief_history": {
+    "src/core/deal/advanced-card-raise-rules.test.ts:distribution-and-limper-cap-untested": [
+      "review r1"
+    ]
+  }
 }
