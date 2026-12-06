@@ -1,0 +1,260 @@
+{
+ "scope": "E07",
+ "round": 3,
+ "clauses": [
+  {
+   "clause": "REQ-010.3",
+   "verdict": "covered",
+   "evidence": "TASK-7.6#AC1, #AC4; TASK-7.12#AC5"
+  },
+  {
+   "clause": "REQ-018.1",
+   "verdict": "covered",
+   "evidence": "TASK-7.11#AC6"
+  },
+  {
+   "clause": "REQ-018.2",
+   "verdict": "covered",
+   "evidence": "TASK-7.11#AC6"
+  },
+  {
+   "clause": "REQ-019.3",
+   "verdict": "covered",
+   "evidence": "TASK-7.5#AC8 (retry exclusion); TASK-7.8#AC1 (90% of last 50)"
+  },
+  {
+   "clause": "REQ-019.6",
+   "verdict": "covered",
+   "evidence": "TASK-7.8#AC1-AC4"
+  },
+  {
+   "clause": "REQ-023.1",
+   "verdict": "covered",
+   "evidence": "TASK-7.3#AC1, #AC6; TASK-7.13#AC1-AC4"
+  },
+  {
+   "clause": "REQ-023.2",
+   "verdict": "covered",
+   "evidence": "TASK-7.3#AC1, #AC2; TASK-7.5#AC1; TASK-7.13#AC4"
+  },
+  {
+   "clause": "REQ-023.3",
+   "verdict": "covered",
+   "evidence": "TASK-7.7#AC1, #AC2, #AC4"
+  },
+  {
+   "clause": "REQ-023.4",
+   "verdict": "covered",
+   "evidence": "TASK-7.5#AC1-AC4; TASK-7.16#AC2"
+  },
+  {
+   "clause": "REQ-023.5",
+   "verdict": "covered",
+   "evidence": "TASK-7.5#AC5-AC8"
+  },
+  {
+   "clause": "REQ-023.6",
+   "verdict": "covered",
+   "evidence": "TASK-7.5#AC2"
+  },
+  {
+   "clause": "REQ-023.7",
+   "verdict": "covered",
+   "evidence": "TASK-7.5#AC6; TASK-9.5#AC5"
+  },
+  {
+   "clause": "REQ-024.1",
+   "verdict": "covered",
+   "evidence": "TASK-7.1#AC1; TASK-7.3#AC4, #AC5"
+  },
+  {
+   "clause": "REQ-024.2",
+   "verdict": "covered",
+   "evidence": "TASK-7.1#AC2, #AC3"
+  },
+  {
+   "clause": "REQ-024.3",
+   "verdict": "covered",
+   "evidence": "TASK-7.1#AC4, #AC5"
+  },
+  {
+   "clause": "REQ-024.4",
+   "verdict": "covered",
+   "evidence": "TASK-7.1#AC6"
+  },
+  {
+   "clause": "REQ-024.5",
+   "verdict": "covered",
+   "evidence": "TASK-7.1#AC7, #AC8"
+  },
+  {
+   "clause": "REQ-025.1",
+   "verdict": "covered",
+   "evidence": "TASK-7.2#AC1-AC3; TASK-7.12#AC1; TASK-7.13#AC2"
+  },
+  {
+   "clause": "REQ-025.2",
+   "verdict": "covered",
+   "evidence": "TASK-7.2#AC1, #AC2, #AC4"
+  },
+  {
+   "clause": "REQ-025.3",
+   "verdict": "covered",
+   "evidence": "TASK-7.2#AC5, #AC6"
+  },
+  {
+   "clause": "REQ-025.4",
+   "verdict": "covered",
+   "evidence": "TASK-7.2#AC4, #AC5, #AC8"
+  },
+  {
+   "clause": "REQ-025.5",
+   "verdict": "covered",
+   "evidence": "TASK-7.2#AC6; TASK-7.12#AC2; TASK-7.11 (hand pick)"
+  },
+  {
+   "clause": "REQ-025.6",
+   "verdict": "covered",
+   "evidence": "TASK-7.2#AC7"
+  },
+  {
+   "clause": "REQ-026.1",
+   "verdict": "covered",
+   "evidence": "TASK-7.11#AC1, #AC2"
+  },
+  {
+   "clause": "REQ-026.2",
+   "verdict": "covered",
+   "evidence": "TASK-7.11#AC1, #AC2"
+  },
+  {
+   "clause": "REQ-026.3",
+   "verdict": "covered",
+   "evidence": "TASK-7.11#AC3, #AC4"
+  },
+  {
+   "clause": "REQ-026.4",
+   "verdict": "covered",
+   "evidence": "TASK-7.11#AC5"
+  },
+  {
+   "clause": "REQ-027.1",
+   "verdict": "covered",
+   "evidence": "TASK-7.4#AC1, #AC2 (tie fixed: median 1.8), #AC5"
+  },
+  {
+   "clause": "REQ-027.2",
+   "verdict": "covered",
+   "evidence": "TASK-7.4#AC3, #AC4"
+  },
+  {
+   "clause": "REQ-027.3",
+   "verdict": "covered",
+   "evidence": "TASK-7.8#AC2 (level); TASK-9.10 (rank)"
+  },
+  {
+   "clause": "REQ-027.4",
+   "verdict": "covered",
+   "evidence": "TASK-7.4#AC6; TASK-7.12#AC4"
+  },
+  {
+   "clause": "REQ-028.1",
+   "verdict": "covered",
+   "evidence": "TASK-7.15#AC2, #AC3; TASK-7.6#AC2"
+  },
+  {
+   "clause": "REQ-028.2",
+   "verdict": "covered",
+   "evidence": "TASK-7.6#AC2, #AC3, #AC5"
+  },
+  {
+   "clause": "REQ-028.3",
+   "verdict": "covered",
+   "evidence": "TASK-7.9#AC1-AC5"
+  },
+  {
+   "clause": "REQ-033.2",
+   "verdict": "covered",
+   "evidence": "TASK-7.16#AC1"
+  },
+  {
+   "clause": "REQ-042.4",
+   "verdict": "covered",
+   "evidence": "TASK-7.15#AC2, #AC3"
+  },
+  {
+   "clause": "REQ-044.1",
+   "verdict": "covered",
+   "evidence": "TASK-7.14#AC1"
+  },
+  {
+   "clause": "REQ-044.2",
+   "verdict": "covered",
+   "evidence": "TASK-7.14#AC2"
+  },
+  {
+   "clause": "REQ-044.3",
+   "verdict": "covered",
+   "evidence": "TASK-7.14#AC3"
+  },
+  {
+   "clause": "REQ-053.2",
+   "verdict": "covered",
+   "evidence": "TASK-7.10#AC1, #AC2"
+  },
+  {
+   "clause": "REQ-057.1",
+   "verdict": "covered",
+   "evidence": "TASK-7.15#AC1; TASK-7.12#AC3; TASK-7.13#AC1"
+  },
+  {
+   "clause": "REQ-057.2",
+   "verdict": "covered",
+   "evidence": "TASK-7.4#AC7; TASK-7.7#AC3; TASK-7.9#AC3"
+  },
+  {
+   "clause": "REQ-057.3",
+   "verdict": "covered",
+   "evidence": "TASK-7.4#AC8"
+  }
+ ],
+ "findings": [
+  {
+   "id": "J-E07-TASK-7.5-too-big",
+   "severity": "MEDIUM",
+   "class": "too-big",
+   "owner": "weaver",
+   "location": "TASK-7.5 (E07-S06), DoD#1",
+   "evidence": "Round-2 finding only partly fixed: AC8 is now learner-visible, but the story still builds the cross-epic 'counted-answers selector' (DoD#1, Notes) that TASK-5.6, TASK-9.1-9.5 and E03 read through. TASK-5.6 (wave 3) has no dependency on 7.5, so its retry exclusion is retrofitted by reopening it.",
+   "fix": "Move the selector into its own enabler task that 5.6 and 7.5 depend on, or state that 7.5 amends 5.6 and add a 5.6 AC for the retry exclusion."
+  },
+  {
+   "id": "J-E07-TASK-7.15-not-vertical",
+   "severity": "MEDIUM",
+   "class": "not-vertical",
+   "owner": "weaver",
+   "location": "TASK-7.15 (E07-S16), #AC1-AC3",
+   "evidence": "Unchanged since round 2: every AC asserts stored records or write ordering ('storage write observed completing before the feedback renders'); nothing the learner sees. AC1 also says 'mode Advanced (or Basic)', which is not an exact value.",
+   "fix": "Fold into TASK-7.3, or add a learner-visible AC (answers given before closing count in the next summary or Progress). Make AC1 two concrete examples."
+  },
+  {
+   "id": "J-E07-REQ-023.4-requirement-ambiguity",
+   "severity": "LOW",
+   "class": "requirement-ambiguity",
+   "owner": "user",
+   "location": "TASK-7.5#AC4",
+   "evidence": "REQ-023.4 does not say whether a retry answered Wrong is retried again. AC4 and the story text assume not and say the requirement states it.",
+   "fix": "Confirm: a retry answered Wrong is not retried again."
+  },
+  {
+   "id": "J-E07-TASK-7.2-REQ-018-gap-in-MVP",
+   "severity": "LOW",
+   "class": "milestone",
+   "owner": "weaver",
+   "location": "TASK-7.2 (m-1) vs TASK-7.11 (m-2)",
+   "evidence": "Until the M3 story 7.11, level-5 re-raise cards are dealt with a uniformly drawn never-answered hand, including hands the learner's raise could not hold (REQ-018, a Should). 7.2 does not say this, and no AC in 7.2 constrains re-raise hands.",
+   "fix": "State the deferral in 7.2 AC6's scope note, or move the REQ-018 filter into 7.2."
+  }
+ ],
+ "summary": "All 43 E07 clauses covered. Round-2 tie-rounding LOW fixed (median now 1.8). Open: 2 MEDIUM (7.5 selector bundling, 7.15 not vertical), 2 LOW. No CRITICAL/HIGH."
+}

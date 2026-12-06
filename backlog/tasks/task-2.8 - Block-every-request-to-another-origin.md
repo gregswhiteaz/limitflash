@@ -1,0 +1,60 @@
+---
+id: TASK-2.8
+title: Block every request to another origin
+status: To Do
+assignee: []
+created_date: '2026-12-06T05:19:00Z'
+updated_date: '2026-12-06T06:02:00Z'
+labels:
+  - dream-limit-flash
+milestone: m-1
+dependencies:
+  - TASK-2.2
+references:
+  - dreams/limit-flash/requirements.md
+documentation:
+  - doc-1
+  - doc-2
+parent_task_id: TASK-2
+priority: medium
+type: feature
+ordinal: 21000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+As a learner, I want the app to load nothing from any other website, so that nobody can track my practice and nothing leaks off my device.
+
+REQ-049: no network request other than loading and updating the app's own files from its own origin. No analytics, tracking, fonts or scripts from other origins (049.1). A Content Security Policy limits scripts, styles, images and connections to the app's origin (049.2). GitHub Pages cannot set headers, so the CSP is a meta tag. Fit: e2e records all requests during a deck and finds only same-origin ones.
+
+## Requirements covered
+- REQ-049 (Should): Privacy — The app shall make no network request other than loading and updating its own files from its own origin.
+
+Covers: REQ-049
+
+## Notes
+See limitholdem/tools/privacy/csp-plugin.ts (CSP injected before the precache hashes files) and its CSP-free e2e server switch. Inline styles from React need style-src handling; prefer CSS files over inline style attributes.
+
+Plan key: E02-S09 · Dream: limit-flash
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Given the production build, When index.html is read, Then its Content Security Policy limits script-src, style-src, img-src and connect-src to 'self' with no other origin allowed [REQ-049.2]
+- [ ] #2 Given the deployed build, When a page script tries to fetch from another origin or load a script or image from another origin, Then the browser blocks it and reports a CSP violation [REQ-049.2]
+- [ ] #3 Given every request is recorded, When the learner opens Home and every screen registered in the route table (stub screens in this story's tests), Then every request is to the app's own origin; later screen stories keep this through the global DoD [REQ-049.1]
+- [ ] #4 Given the production build output, When it is scanned for references to other origins, Then it contains no analytics, tracking, font or script URL from another origin [REQ-049.1]
+<!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [ ] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [ ] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [ ] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [ ] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [ ] #6 No new request to another origin is added [REQ-049.1]
+- [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
+- [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+<!-- DOD:END -->

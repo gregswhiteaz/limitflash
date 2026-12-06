@@ -1,0 +1,256 @@
+{
+ "scope": "E07",
+ "round": 1,
+ "clauses": [
+  {
+   "clause": "REQ-010.3",
+   "verdict": "covered",
+   "evidence": "TASK-7.6#AC1, #AC4"
+  },
+  {
+   "clause": "REQ-019.6",
+   "verdict": "covered",
+   "evidence": "TASK-7.8#AC1-AC4"
+  },
+  {
+   "clause": "REQ-023.1",
+   "verdict": "covered",
+   "evidence": "TASK-7.13#AC1-AC3 (sizes 10/50/30, default 20 in 7.3#AC1); delivered only in M3, see finding"
+  },
+  {
+   "clause": "REQ-023.2",
+   "verdict": "covered",
+   "evidence": "TASK-7.3#AC1, #AC2; TASK-7.5#AC1"
+  },
+  {
+   "clause": "REQ-023.3",
+   "verdict": "covered",
+   "evidence": "TASK-7.7#AC1, #AC2, #AC4"
+  },
+  {
+   "clause": "REQ-023.4",
+   "verdict": "covered",
+   "evidence": "TASK-7.5#AC1-AC4; TASK-7.13#AC5"
+  },
+  {
+   "clause": "REQ-023.5",
+   "verdict": "covered",
+   "evidence": "TASK-7.5#AC5-AC8"
+  },
+  {
+   "clause": "REQ-024.1",
+   "verdict": "covered",
+   "evidence": "TASK-7.1#AC1; 7.3#AC5"
+  },
+  {
+   "clause": "REQ-024.2",
+   "verdict": "covered",
+   "evidence": "TASK-7.1#AC2, #AC3"
+  },
+  {
+   "clause": "REQ-024.3",
+   "verdict": "covered",
+   "evidence": "TASK-7.1#AC4, #AC5"
+  },
+  {
+   "clause": "REQ-024.4",
+   "verdict": "covered",
+   "evidence": "TASK-7.1#AC6"
+  },
+  {
+   "clause": "REQ-024.5",
+   "verdict": "covered",
+   "evidence": "TASK-7.1#AC7, #AC8"
+  },
+  {
+   "clause": "REQ-025.1",
+   "verdict": "covered",
+   "evidence": "TASK-7.2#AC1-AC3; TASK-7.12#AC1; TASK-7.13#AC2"
+  },
+  {
+   "clause": "REQ-025.2",
+   "verdict": "covered",
+   "evidence": "TASK-7.2#AC1, #AC2, #AC4"
+  },
+  {
+   "clause": "REQ-025.3",
+   "verdict": "covered",
+   "evidence": "TASK-7.2#AC5, #AC6"
+  },
+  {
+   "clause": "REQ-025.4",
+   "verdict": "partial",
+   "evidence": "TASK-7.2#AC5 only requires every one of 169 classes to appear across 1,000 decks; a non-uniform draw would still pass. Contrast #AC6 which checks within 20% of uniform share for spots"
+  },
+  {
+   "clause": "REQ-025.5",
+   "verdict": "covered",
+   "evidence": "TASK-7.2#AC6; TASK-7.12#AC2"
+  },
+  {
+   "clause": "REQ-025.6",
+   "verdict": "covered",
+   "evidence": "TASK-7.2#AC7"
+  },
+  {
+   "clause": "REQ-026.1",
+   "verdict": "covered",
+   "evidence": "TASK-7.11#AC1, #AC2"
+  },
+  {
+   "clause": "REQ-026.2",
+   "verdict": "covered",
+   "evidence": "TASK-7.11#AC1, #AC2"
+  },
+  {
+   "clause": "REQ-026.3",
+   "verdict": "covered",
+   "evidence": "TASK-7.11#AC3, #AC4"
+  },
+  {
+   "clause": "REQ-026.4",
+   "verdict": "covered",
+   "evidence": "TASK-7.11#AC5"
+  },
+  {
+   "clause": "REQ-027.1",
+   "verdict": "covered",
+   "evidence": "TASK-7.4#AC1, #AC2, #AC5; 7.5#AC6"
+  },
+  {
+   "clause": "REQ-027.2",
+   "verdict": "covered",
+   "evidence": "TASK-7.4#AC3, #AC4"
+  },
+  {
+   "clause": "REQ-027.4",
+   "verdict": "covered",
+   "evidence": "TASK-7.4#AC6; 7.12#AC4"
+  },
+  {
+   "clause": "REQ-028.1",
+   "verdict": "covered",
+   "evidence": "TASK-7.3#AC4; 7.6#AC2"
+  },
+  {
+   "clause": "REQ-028.2",
+   "verdict": "covered",
+   "evidence": "TASK-7.6#AC2, #AC3, #AC5"
+  },
+  {
+   "clause": "REQ-028.3",
+   "verdict": "covered",
+   "evidence": "TASK-7.9#AC1-AC5"
+  },
+  {
+   "clause": "REQ-044.1",
+   "verdict": "covered",
+   "evidence": "TASK-7.14#AC1"
+  },
+  {
+   "clause": "REQ-044.2",
+   "verdict": "covered",
+   "evidence": "TASK-7.14#AC2"
+  },
+  {
+   "clause": "REQ-044.3",
+   "verdict": "covered",
+   "evidence": "TASK-7.14#AC3"
+  },
+  {
+   "clause": "REQ-053.2",
+   "verdict": "covered",
+   "evidence": "TASK-7.10#AC1, #AC2"
+  },
+  {
+   "clause": "REQ-057.1",
+   "verdict": "covered",
+   "evidence": "TASK-7.3#AC3; 7.12#AC3; 7.13#AC1"
+  },
+  {
+   "clause": "REQ-057.2",
+   "verdict": "covered",
+   "evidence": "TASK-7.4#AC7; 7.7#AC3; 7.9#AC3"
+  },
+  {
+   "clause": "REQ-057.3",
+   "verdict": "covered",
+   "evidence": "TASK-7.4#AC8"
+  }
+ ],
+ "findings": [
+  {
+   "id": "J-E07-REQ-025.4-partial",
+   "severity": "CRITICAL",
+   "class": "partial-must",
+   "owner": "weaver",
+   "location": "TASK-7.2#AC5",
+   "evidence": "REQ-025.4 (Must) requires Basic new cards drawn uniformly from never-answered hand classes. AC5 only asserts every one of the 169 classes appears across 1,000 decks and no repeat; a biased draw passes.",
+   "fix": "Add AC: Given a fixed seed and an empty Basic history, When 1,000 Basic decks are built, Then each of the 169 classes is drawn as a new card within 20% of the uniform share [REQ-025.4]; and a case with only k never-answered classes drawn uniformly among them."
+  },
+  {
+   "id": "J-E07-E07-S01-not-vertical",
+   "severity": "HIGH",
+   "class": "not-vertical",
+   "owner": "weaver",
+   "location": "TASK-7.1",
+   "evidence": "Story is 'a pure scheduling module' (description); all 8 ACs are fake-clock unit assertions on box and due time, nothing the learner can observe. It is a single-layer enabler written as a user story.",
+   "fix": "Fold the schedule rules into TASK-7.3 (observed as the card returning in the next deck), or retype as task/chore inside E07 as a declared dependency of 7.3, or reword ACs to learner-visible outcomes (a card missed today is in tomorrow's deck, a card known waits 21 days)."
+  },
+  {
+   "id": "J-E07-E07-S02-story-shape",
+   "severity": "MEDIUM",
+   "class": "not-vertical",
+   "owner": "weaver",
+   "location": "TASK-7.2",
+   "evidence": "Description 'Pure, seeded deck builder'; ACs assert builder output over 1,000 simulated decks, not a deck the learner plays.",
+   "fix": "Keep property tests as DoD and add a user-observable AC (a learner with 4 due Basic cards starts a deck and sees those 4 first), or merge with 7.3."
+  },
+  {
+   "id": "J-E07-REQ-023.1-milestone",
+   "severity": "MEDIUM",
+   "class": "milestone-sanity",
+   "owner": "weaver",
+   "location": "TASK-7.13 (m-2)",
+   "evidence": "REQ-023.1 is Must and M2 is described as 'All Must requirements', but the only AC proving chosen sizes 10/30/50 is in TASK-7.13, milestone M3, because it depends on Settings (Should).",
+   "fix": "Either move a minimal deck-size read into M2, or record explicitly that REQ-023.1 ships fixed at 20 in M2 and raise the priority/milestone mismatch with the user."
+  },
+  {
+   "id": "J-E07-E07-S03-too-many-requirements",
+   "severity": "MEDIUM",
+   "class": "too-big",
+   "owner": "weaver",
+   "location": "TASK-7.3",
+   "evidence": "Covers REQ-023, 024, 028, 042, 057 (5 requirements) in one story: start deck, progress count, deck record, save-before-feedback, box update.",
+   "fix": "Split: 'Play a deck with progress count' vs 'Store the deck record and answers as I play' (REQ-057.1, 028.1, 042.4)."
+  },
+  {
+   "id": "J-E07-E07-S11-mixed-capabilities",
+   "severity": "MEDIUM",
+   "class": "too-big",
+   "owner": "weaver",
+   "location": "TASK-7.13",
+   "evidence": "One story wires deck size (REQ-023.1/025/057) and the answer timer snapshot and time-out retry (REQ-033.2, 023.4): two capabilities, 4 requirements.",
+   "fix": "Split deck-size from timer-at-deck-start."
+  },
+  {
+   "id": "J-E07-REQ-023.4-ambiguity",
+   "severity": "LOW",
+   "class": "requirement-ambiguity",
+   "owner": "user",
+   "location": "TASK-7.5#AC2",
+   "evidence": "REQ-023.4 says a Wrong card returns 'after 3 other cards'; AC2 and the description invent 'at the end of the deck if fewer than 3 remain' and 'a retry is never retried'. Reasonable but not stated in the requirement.",
+   "fix": "Confirm with the user: retry placement when fewer than 3 cards remain, and that a retry answered Wrong is not retried again."
+  },
+  {
+   "id": "J-E07-REQ-027.3-tag",
+   "severity": "LOW",
+   "class": "tagging",
+   "owner": "weaver",
+   "location": "TASK-7.8#AC2",
+   "evidence": "AC2 confirms the summary naming a level unlock, which is half of REQ-027.3, but is tagged only REQ-019.6.",
+   "fix": "Tag TASK-7.8#AC2 [REQ-019.6, REQ-027.3]."
+  }
+ ],
+ "summary": "All 35 E07 clauses covered except REQ-025.4 (partial, uniformity unchecked). TASK-7.1 is a single-layer module story; 7.3 and 7.13 are oversized; REQ-023.1 (Must) ships only in M3."
+}

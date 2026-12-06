@@ -1,0 +1,63 @@
+---
+id: TASK-3.7
+title: Learn play behind limpers and facing a raise in lessons 4 and 5
+status: To Do
+assignee: []
+created_date: '2026-12-06T05:19:00Z'
+updated_date: '2026-12-06T06:02:00Z'
+labels:
+  - dream-limit-flash
+milestone: m-1
+dependencies:
+  - TASK-3.6
+  - TASK-5.4
+  - TASK-5.2
+references:
+  - dreams/limit-flash/requirements.md
+documentation:
+  - doc-1
+  - doc-2
+parent_task_id: TASK-3
+priority: high
+type: feature
+ordinal: 48000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+As a learner, I want to study lessons 4–5 on playing behind limps or a raise, each ending in 5 practice cards from its situations, so that I understand how earlier limps and raises change my play before drilling those spots.
+
+Adds lessons 4 and 5 as data in the E03-S01 format, checked by the same content test. Practice scope (REQ-012.3 'that lesson's situations'): lesson 4 = limpers; lesson 5 = raise and raise-and-calls (the lesson title includes raise and callers). Cards are in drillable spots only (E01-S05), with prior actions from E05-S02 (limpers) and E05-S03 (raise, raise-and-calls); BB limpers cards offer Check and Raise (E01-S07). Drawn regardless of unlocked levels, no repeat within the 5; graded, recorded and scheduled as in E03-S06.
+
+## Requirements covered
+- REQ-012 (Must): Lessons — The app shall provide 7 short lessons, each ending in practice cards.
+- REQ-013 (Should): Lesson examples match the chart — The app shall state in lessons only chart actions and tiers that match the bundled chart.
+- REQ-014 (Should): Lessons never block drills — The app shall keep every drill available whether or not lessons are completed.
+
+Covers: REQ-012, REQ-013, REQ-014
+
+Plan key: E03-S07 · Dream: limit-flash
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Given lessons 4 and 5, When the content test runs, Then each has 3 to 6 pages, no page over 120 words, at least one chart example, and every example is a structured reference whose stated action matches the chart [REQ-012.2, REQ-013.1, REQ-013.2]
+- [ ] #2 Given a fixed seed, When lesson 4's practice is run 1,000 times (property test), Then every run deals 5 Advanced cards, all in drillable limpers spots, with no card repeated within a run [REQ-012.3]
+- [ ] #3 Given a fixed seed, When lesson 5's practice is run 1,000 times (property test), Then every run deals 5 Advanced cards, all in drillable raise or raise-and-calls spots (never UTG raise, UTG raise-and-calls or UTG+1 raise-and-calls), and both situations appear across the runs [REQ-012.3]
+- [ ] #4 Given only level 1 unlocked, When lesson 5's practice runs, Then it deals raise and raise-and-calls cards and is not blocked [REQ-012.3]
+- [ ] #5 Given a lesson 4 practice card in BB limpers, When it is shown, Then the answers offered are Check and Raise, and the answer is graded, recorded with mode Lesson and lesson 4's id, and scheduled like an Advanced drill card [REQ-014.2]
+<!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 The user has reviewed and signed off the text of lessons 4 and 5 (sign-off recorded in the story notes or PR)
+- [ ] #2 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [ ] #3 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [ ] #4 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [ ] #5 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [ ] #6 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [ ] #7 No new request to another origin is added [REQ-049.1]
+- [ ] #8 README or docs updated when a command, setting or behaviour visible to the user changes
+- [ ] #9 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+<!-- DOD:END -->

@@ -1,0 +1,20 @@
+{
+  "scope": "GLOBAL",
+  "round": 2,
+  "clauses": [],
+  "findings": [
+    {"id": "J-GLOBAL-TASK-4.1-hidden-dependency", "severity": "HIGH", "class": "hidden-dependency", "owner": "weaver", "location": "TASK-4.1#AC8, TASK-6.1#AC8 (M1)",
+     "evidence": "TASK-4.1#AC8 ('When Home opens, Then Basic drill is registered ... activating it opens the Basic drill screen') and TASK-6.1#AC8 (deployed e2e: 'opens Home, picks Basic drill, answers ... Continue') both need Home and the route table from TASK-2.1 (and the deploy from TASK-2.2 for AC8). TASK-4.1 depends only on 1.4 and 1.5; TASK-6.1 only on 4.1 and 1.4. Ordinals are 4.1=6000, 6.1=7000, 2.1=8000, 2.2=9000, so in backlog order the skeleton stories are worked before the Home they assert against. The round-1 fix made TASK-2.1 independent of 4.1 (stub screen), which reversed the link instead of declaring it.",
+    "fix": "Add TASK-2.1 as dependency of TASK-4.1 and TASK-2.2 as dependency of TASK-6.1 (or move the Home/route-table AC to TASK-2.1 and the deployed e2e to TASK-2.2), and reorder ordinals so 2.1 precedes 4.1 and 6.1."},
+    {"id": "J-GLOBAL-TASK-5.8-hidden-dependency", "severity": "MEDIUM", "class": "incomplete-dependency", "owner": "weaver", "location": "TASK-5.8#AC1, TASK-8.1#AC8",
+     "evidence": "TASK-5.8#AC1 (Advanced drill listed on Home after Basic drill, picking it opens the screen) and TASK-8.1#AC8 (Chart registered in the route table, picking Chart opens it) need Home and the route table built in TASK-2.1/2.9. Dependencies are 5.1,1.6,1.10 (5.8) and 1.6,1.7 (8.1); neither lists TASK-2.1 or TASK-2.9 (compare TASK-3.1, 9.1, 10.2, 10.7 which declare 2.9).",
+    "fix": "Add TASK-2.9 (which brings 2.1) to the dependencies of TASK-5.8 and TASK-8.1."},
+    {"id": "J-GLOBAL-priority-inconsistent", "severity": "LOW", "class": "priority-sanity", "owner": "weaver", "location": "TASK-1.5",
+     "evidence": "TASK-1.5 (seeded random source) is still priority medium while it is an M1 prerequisite of high stories TASK-4.1, 1.6 and 7.2. Round-1 finding not fixed; the other round-1 priority items (10.1, 7.12, 10.2, 7.13) are now justified by the Must clauses they cover.",
+    "fix": "Set TASK-1.5 to high."},
+    {"id": "J-GLOBAL-stale-story-map", "severity": "LOW", "class": "terminology-drift", "owner": "weaver", "location": "story-map.md header and release grid",
+     "evidence": "story-map.md still says 'requirements v1.1 (50 requirements, 198 active clauses)' (baseline is v1.4, 207 clauses). The grid puts resume deck + discard prompt (TASK-7.6, 7.9), reset (TASK-9.12 is m-2, ok), full offline e2e (TASK-9.6) and deck size (TASK-10.2, 7.13) in or out of the wrong columns: 9.6, 7.6, 7.9, 10.2, 7.13 are in M2 (m-1) in the backlog, but the grid lists resume/discard and the offline e2e under M3 and shows '—' for E10 in M2. Round-1 finding only partly fixed.",
+    "fix": "Regenerate story-map.md from the live backlog (baseline v1.4, 207 clauses, M2/M3 columns as in Backlog.md)."}
+  ],
+  "summary": "Round-1 findings: TASK-9.6 hidden dependency FIXED (deps now include 3.3 and 7.3); TASK-2.1 vs 4.1 and the M1 end-to-end path FIXED in content (TASK-6.1#AC8 runs Home -> Basic drill -> answer -> Continue on the deployed build), but the fix left TASK-4.1/6.1 depending on later-ordered 2.1/2.2 without declaring it (new HIGH); G-2 eviction note (REQ-030.8) and G-3 target (REQ-030.9, TASK-9.4#AC7) now have clauses and ACs, closed; priority and story-map staleness only partly fixed (LOW). A script check of all dependencies found none pointing to a later milestone or higher ordinal. M1 is a real path (1.1-1.5, 4.1, 6.1, 2.1, 2.2). Goals G-1 to G-5 map to stories (1.2/1.3/1.8, 9.3, 9.4#AC7, 7.14, 2.4/9.6); no new requirement gaps. 6 C3-NOM1 warnings remain expected."
+}

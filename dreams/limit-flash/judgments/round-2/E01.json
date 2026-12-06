@@ -1,0 +1,253 @@
+{
+ "scope": "E01",
+ "round": 2,
+ "clauses": [
+  {
+   "clause": "REQ-001.1",
+   "verdict": "covered",
+   "evidence": "E01-S02#AC1 (SHA-256 985159dc... and manifest fields)"
+  },
+  {
+   "clause": "REQ-001.2",
+   "verdict": "covered",
+   "evidence": "E01-S02#AC2"
+  },
+  {
+   "clause": "REQ-001.3",
+   "verdict": "covered",
+   "evidence": "E01-S02#AC3"
+  },
+  {
+   "clause": "REQ-001.4",
+   "verdict": "covered",
+   "evidence": "E01-S02#AC4, AC5"
+  },
+  {
+   "clause": "REQ-001.5",
+   "verdict": "covered",
+   "evidence": "E01-S02#AC6"
+  },
+  {
+   "clause": "REQ-002.1",
+   "verdict": "covered",
+   "evidence": "E01-S05#AC1"
+  },
+  {
+   "clause": "REQ-002.2",
+   "verdict": "covered",
+   "evidence": "E01-S05#AC2"
+  },
+  {
+   "clause": "REQ-002.3",
+   "verdict": "covered",
+   "evidence": "E01-S05#AC3 (now names all 5 excluded spots; round-1 HIGH fixed)"
+  },
+  {
+   "clause": "REQ-003.1",
+   "verdict": "covered",
+   "evidence": "E01-S06#AC1"
+  },
+  {
+   "clause": "REQ-003.2",
+   "verdict": "covered",
+   "evidence": "E01-S06#AC2"
+  },
+  {
+   "clause": "REQ-004.1",
+   "verdict": "covered",
+   "evidence": "E01-S03#AC1, AC6"
+  },
+  {
+   "clause": "REQ-004.2",
+   "verdict": "covered",
+   "evidence": "E01-S03#AC2, AC6"
+  },
+  {
+   "clause": "REQ-004.3",
+   "verdict": "covered",
+   "evidence": "E01-S03#AC3, AC6"
+  },
+  {
+   "clause": "REQ-004.4",
+   "verdict": "covered",
+   "evidence": "E01-S03#AC4, AC6"
+  },
+  {
+   "clause": "REQ-004.5",
+   "verdict": "covered",
+   "evidence": "E01-S03#AC5, AC6"
+  },
+  {
+   "clause": "REQ-004.6",
+   "verdict": "covered",
+   "evidence": "E01-S03#AC6"
+  },
+  {
+   "clause": "REQ-004.7",
+   "verdict": "covered",
+   "evidence": "E01-S04#AC1"
+  },
+  {
+   "clause": "REQ-004.8",
+   "verdict": "covered",
+   "evidence": "E01-S03#AC7"
+  },
+  {
+   "clause": "REQ-005.1",
+   "verdict": "covered",
+   "evidence": "E01-S07#AC1, AC5"
+  },
+  {
+   "clause": "REQ-005.2",
+   "verdict": "covered",
+   "evidence": "E01-S07#AC2 (now 46 other spots), AC5"
+  },
+  {
+   "clause": "REQ-005.3",
+   "verdict": "covered",
+   "evidence": "E01-S07#AC3, AC4, AC5; E01-S08#AC6"
+  },
+  {
+   "clause": "REQ-005.4",
+   "verdict": "covered",
+   "evidence": "E01-S07#AC1, AC2"
+  },
+  {
+   "clause": "REQ-006.1",
+   "verdict": "covered",
+   "evidence": "E01-S08#AC1, AC7"
+  },
+  {
+   "clause": "REQ-006.2",
+   "verdict": "covered",
+   "evidence": "E01-S08#AC2, AC7"
+  },
+  {
+   "clause": "REQ-006.3",
+   "verdict": "covered",
+   "evidence": "E01-S08#AC3, AC7"
+  },
+  {
+   "clause": "REQ-006.4",
+   "verdict": "covered",
+   "evidence": "E01-S08#AC4, AC7"
+  },
+  {
+   "clause": "REQ-006.5",
+   "verdict": "covered",
+   "evidence": "E01-S08#AC5, AC7"
+  },
+  {
+   "clause": "REQ-006.6",
+   "verdict": "covered",
+   "evidence": "E01-S08#AC8 (synthetic chart: Trash raise cell, Check -> Wrong not Major), AC6, AC7"
+  },
+  {
+   "clause": "REQ-007.1",
+   "verdict": "covered",
+   "evidence": "E01-S04#AC2, AC7"
+  },
+  {
+   "clause": "REQ-007.2",
+   "verdict": "covered",
+   "evidence": "E01-S04#AC3, AC4, AC7"
+  },
+  {
+   "clause": "REQ-007.3",
+   "verdict": "covered",
+   "evidence": "E01-S04#AC5, AC7"
+  },
+  {
+   "clause": "REQ-007.4",
+   "verdict": "covered",
+   "evidence": "E01-S04#AC6, AC7"
+  },
+  {
+   "clause": "REQ-008.1",
+   "verdict": "covered",
+   "evidence": "E01-S10#AC5, AC6 (record side; timer in E10-S03)"
+  },
+  {
+   "clause": "REQ-009.1",
+   "verdict": "covered",
+   "evidence": "E01-S11#AC1, AC2"
+  },
+  {
+   "clause": "REQ-009.2",
+   "verdict": "covered",
+   "evidence": "E01-S11#AC3"
+  },
+  {
+   "clause": "REQ-009.3",
+   "verdict": "covered",
+   "evidence": "E01-S11#AC1, AC5"
+  },
+  {
+   "clause": "REQ-009.4",
+   "verdict": "covered",
+   "evidence": "E01-S11#AC4"
+  },
+  {
+   "clause": "REQ-042.1",
+   "verdict": "covered",
+   "evidence": "E01-S10#AC1-AC4"
+  },
+  {
+   "clause": "REQ-042.2",
+   "verdict": "covered",
+   "evidence": "E01-S10#AC1 (chart version 1)"
+  },
+  {
+   "clause": "REQ-042.4",
+   "verdict": "covered",
+   "evidence": "E01-S10#AC1, AC3, AC4 (deck/lesson id)"
+  },
+  {
+   "clause": "REQ-047.1",
+   "verdict": "covered",
+   "evidence": "E01-S01#AC4"
+  },
+  {
+   "clause": "REQ-048.1",
+   "verdict": "covered",
+   "evidence": "E01-S01#AC6"
+  },
+  {
+   "clause": "REQ-048.2",
+   "verdict": "covered",
+   "evidence": "E01-S01#AC7"
+  },
+  {
+   "clause": "REQ-048.3",
+   "verdict": "covered",
+   "evidence": "E01-S12#AC1-AC3"
+  },
+  {
+   "clause": "REQ-048.4",
+   "verdict": "covered",
+   "evidence": "E01-S01#AC5"
+  },
+  {
+   "clause": "REQ-052.1",
+   "verdict": "covered",
+   "evidence": "E01-S01#AC3"
+  },
+  {
+   "clause": "REQ-052.2",
+   "verdict": "covered",
+   "evidence": "E01-S01#AC1, AC2"
+  },
+  {
+   "clause": "REQ-056.1",
+   "verdict": "covered",
+   "evidence": "E01-S11 (TASK-1.12)#AC1"
+  },
+  {
+   "clause": "REQ-056.2",
+   "verdict": "covered",
+   "evidence": "E01-S11 (TASK-1.12)#AC2, AC3"
+  }
+ ],
+ "findings": [],
+ "summary": "All 9 round-1 findings are resolved in the live backlog: S05#AC3 names all 5 excluded spots, S07#AC2 says 46, S01 now includes an app shell and smoke e2e spec with axe, S02#AC1 asserts the SHA-256 and manifest fields, S12 and the other enablers state the learner benefit and the stories they unblock, S08#AC8 adds a synthetic-chart case for REQ-006.6, S10 has exact record values. I re-checked AKs in HJ raise against full-ring.json: it is R, so S10#AC1 (Correct, not Major) is right. No new findings."
+}

@@ -1,0 +1,59 @@
+---
+id: TASK-7.9
+title: Choose to discard an unfinished deck when starting a new one
+status: To Do
+assignee: []
+created_date: '2026-12-06T05:19:00Z'
+updated_date: '2026-12-06T06:02:00Z'
+labels:
+  - dream-limit-flash
+milestone: m-1
+dependencies:
+  - TASK-7.6
+references:
+  - dreams/limit-flash/requirements.md
+documentation:
+  - doc-1
+  - doc-2
+parent_task_id: TASK-7
+priority: high
+type: feature
+ordinal: 66000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+As a learner, I want to be asked before an unfinished deck is replaced by a new one, so that I never lose a deck by accident.
+
+Pulled into M2 with E07-S08 so that starting a drill while a deck is unfinished has defined behaviour in the MVP. Starting any new deck (Basic, Advanced, later Focus) while one is unfinished asks 'Discard the unfinished deck?'. Yes: the unfinished deck ends without a summary, its deck record gets status discarded, its answers stay recorded (and keep counting), and the new deck starts. No: nothing changes and the learner stays where they were (Home still offers Resume deck).
+
+## Requirements covered
+- REQ-028 (Should): Resume an unfinished deck — When the app closes during a deck, the app shall keep every answer given and allow the rest of the deck to be resumed.
+- REQ-057 (Must): Stored deck record — When a deck starts, the app shall store a deck record on the device and update it when the deck ends.
+
+Covers: REQ-028, REQ-057
+
+Plan key: E07-S09 · Dream: limit-flash
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Given an unfinished Basic deck, When the learner starts an Advanced drill, Then the app asks "Discard the unfinished deck?" before dealing any card [REQ-028.3]
+- [ ] #2 Given that question, When the learner answers Yes, Then no summary is shown, the new Advanced deck starts at "0 / 20", and the unfinished deck's 4 answer records are still stored [REQ-028.3]
+- [ ] #3 Given an unfinished deck discarded with Yes, When its deck record is read, Then its status is discarded [REQ-057.2]
+- [ ] #4 Given that question, When the learner answers No, Then no new deck starts, the unfinished deck's record stays in progress and Home still shows "Resume deck" [REQ-028.3]
+- [ ] #5 Given no unfinished deck, When the learner starts a drill, Then no question is asked and the deck starts [REQ-028.3]
+<!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [ ] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [ ] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [ ] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [ ] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [ ] #6 No new request to another origin is added [REQ-049.1]
+- [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
+- [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+<!-- DOD:END -->

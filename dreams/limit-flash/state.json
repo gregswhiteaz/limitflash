@@ -1,0 +1,17 @@
+{
+ "slug": "limit-flash",
+ "title": "LimitFlash",
+ "stage": "done",
+ "g1_vision_approved": "2026-12-05",
+ "g2_baseline_approved": "2026-12-05",
+ "baseline_version": "1.6",
+ "judge_round": 4,
+ "waves_done": [
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "notes": "Round 4 is a user-approved extra round (Q-45a). E04-E10 judgments carried forward unchanged from round 3 (those epics were not edited after round 3 apart from the global DoD additions)."
+}

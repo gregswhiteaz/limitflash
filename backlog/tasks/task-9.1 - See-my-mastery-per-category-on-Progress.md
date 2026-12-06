@@ -1,0 +1,71 @@
+---
+id: TASK-9.1
+title: See my mastery per category on Progress
+status: To Do
+assignee: []
+created_date: '2026-12-06T05:19:00Z'
+updated_date: '2026-12-06T06:02:00Z'
+labels:
+  - dream-limit-flash
+milestone: m-1
+dependencies:
+  - TASK-2.9
+  - TASK-2.5
+  - TASK-1.11
+  - TASK-1.10
+  - TASK-5.6
+  - TASK-7.5
+references:
+  - dreams/limit-flash/requirements.md
+documentation:
+  - doc-1
+  - doc-2
+parent_task_id: TASK-9
+priority: high
+type: feature
+ordinal: 56000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+As a learner, I want to see my recent accuracy per category on a Progress screen, so that I know honestly which parts of the chart I have mastered.
+
+Ships the Progress screen and adds its Home entry (one registration in E02-S03's route table; REQ-010.1 order: Learn, Basic drill, Advanced drill, Focus drill, Chart, Progress, Settings). Mastery for a category (REQ-030.1) = accuracy (E01-S09: (Correct + Acceptable) / answered, one decimal, Acceptable count beside it, time-outs count as Wrong) over the category's last 50 answered cards, or all of them if fewer, shown with the number of cards it is based on. Categories (REQ-030.2): Basic, Advanced overall, Early, Middle, Late, Blinds (E01-S06 groups) and Level 1 to Level 6 (E05-S06 level table: 1 unopened; 2 limpers; 3 raise; 4 raise-and-calls; 5 re-raise and re-raise-not-mine; 6 blind-defence-early and blind-defence). Seat-group and level categories hold Advanced cards only. A category with fewer than 10 answered cards shows "Not enough cards yet" (REQ-030.3). The screen states "Progress is stored on this device only." (REQ-030.6). Answer records come from on-device storage (E02-S04). Retry-flagged records (E07-S06) are excluded from every mastery figure (REQ-023.5). Lesson practice answers (mode Lesson) are excluded from every mastery figure, like retries (REQ-014.3, E03). Focus records counting as Advanced is E09-S11 (M3). The screen also shows the warning "Safari can clear this data when the app goes unopened for weeks." (REQ-030.8) and which levels are unlocked (REQ-030 statement; E05-S06 levels). Answers are read through E07-S06's counted-answers selector.
+
+## Requirements covered
+- REQ-010 (Must): Home screen — When the app opens, the app shall show Home with an entry to each activity.
+- REQ-030 (Must): Progress screen — When the user opens Progress, the app shall show accuracy by mode, seat group and level, the levels unlocked and the rank.
+
+Covers: REQ-010, REQ-030
+
+## Notes
+Reuse E07-S06's shared 'counted answers' selector and extend it to drop mode Lesson as well as retry-flagged records (REQ-014.3); every Progress and rank figure uses it.
+
+Plan key: E09-S01 · Dream: limit-flash
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Given the Progress screen is registered, When Home opens, Then Progress is listed after Chart (and before Settings when Settings is registered), and picking it opens Progress, from which the learner can return to Home [REQ-010.1]
+- [ ] #2 Given a fresh install, When Progress opens, Then it lists the categories Basic, Advanced overall, Early, Middle, Late, Blinds and Level 1 to Level 6, every one shows "Not enough cards yet", and the screen states "Progress is stored on this device only." and "Safari can clear this data when the app goes unopened for weeks." [REQ-030.2, REQ-030.3, REQ-030.6, REQ-030.8]
+- [ ] #3 Given 60 Basic answers where the earliest 10 are Wrong and the last 50 are 45 Correct, 2 Acceptable and 3 Wrong, When Progress opens, Then Basic mastery reads "94.0%" with "2 Acceptable" and is based on 50 cards [REQ-030.1]
+- [ ] #4 Given 12 Advanced answers with 9 Correct and 3 Wrong, When Progress opens, Then Advanced overall reads "75.0%" with "0 Acceptable" and is based on 12 cards [REQ-030.1]
+- [ ] #5 Given 10 Advanced answers in LJ unopened, all Correct, and 10 Advanced answers in BB limpers, all Wrong, When Progress opens, Then Middle and Level 1 read "100.0%" based on 10 cards, Blinds and Level 2 read "0.0%" based on 10 cards, Advanced overall reads "50.0%" based on 20 cards, and Early, Late and Levels 3 to 6 show "Not enough cards yet" [REQ-030.1, REQ-030.2, REQ-030.3]
+- [ ] #6 Given 9 answered Basic cards, When Progress opens, Then Basic shows "Not enough cards yet"; and given a 10th answered Basic card, Then Basic shows a percentage based on 10 cards [REQ-030.3]
+- [ ] #7 Given 10 Basic deck answers all Correct plus 2 retry-flagged Basic answers and 5 lesson practice Basic answers, all Wrong, When Progress opens, Then Basic mastery reads "100.0%" based on 10 cards [REQ-030.1]
+- [ ] #8 Given levels 1 to 3 are unlocked, When Progress opens, Then it shows levels 1, 2 and 3 as unlocked and levels 4, 5 and 6 as locked [REQ-030.2]
+<!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 Mastery figures are a pure function of the answer history with unit tests for every category and the 10-card boundary [REQ-030.1, REQ-030.3]
+- [ ] #2 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [ ] #3 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [ ] #4 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [ ] #5 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [ ] #6 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [ ] #7 No new request to another origin is added [REQ-049.1]
+- [ ] #8 README or docs updated when a command, setting or behaviour visible to the user changes
+- [ ] #9 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+<!-- DOD:END -->

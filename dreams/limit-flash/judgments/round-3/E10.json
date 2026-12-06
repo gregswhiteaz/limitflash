@@ -1,0 +1,110 @@
+{
+ "scope": "E10",
+ "round": 3,
+ "clauses": [
+  {
+   "clause": "REQ-020.1",
+   "verdict": "covered",
+   "evidence": "E10-S07#AC2,AC3; E10-S05#AC1-AC4 (group/level filter verified against drillable spots)"
+  },
+  {
+   "clause": "REQ-020.2",
+   "verdict": "covered",
+   "evidence": "E10-S06#AC1,AC5,AC6"
+  },
+  {
+   "clause": "REQ-020.3",
+   "verdict": "covered",
+   "evidence": "E10-S06#AC2-AC5,AC7"
+  },
+  {
+   "clause": "REQ-020.5",
+   "verdict": "covered",
+   "evidence": "E10-S06#AC5"
+  },
+  {
+   "clause": "REQ-033.1",
+   "verdict": "covered",
+   "evidence": "E10-S01#AC2,AC3,AC5"
+  },
+  {
+   "clause": "REQ-033.2",
+   "verdict": "covered",
+   "evidence": "E10-S02#AC1,AC2,AC4"
+  },
+  {
+   "clause": "REQ-033.3",
+   "verdict": "covered",
+   "evidence": "E10-S01#AC4; E10-S02#AC3,AC4"
+  },
+  {
+   "clause": "REQ-034.1",
+   "verdict": "covered",
+   "evidence": "E10-S03#AC1,AC2,AC7"
+  },
+  {
+   "clause": "REQ-034.2",
+   "verdict": "covered",
+   "evidence": "E10-S03#AC3-AC6"
+  },
+  {
+   "clause": "REQ-034.3",
+   "verdict": "covered",
+   "evidence": "E10-S04#AC1-AC3"
+  },
+  {
+   "clause": "REQ-008.1",
+   "verdict": "covered",
+   "evidence": "E10-S03#AC4,AC5"
+  },
+  {
+   "clause": "REQ-042.1",
+   "verdict": "covered",
+   "evidence": "E10-S05#AC5 (mode Focus; full record in E01-S10)"
+  },
+  {
+   "clause": "REQ-010.1",
+   "verdict": "covered",
+   "evidence": "E10-S01#AC1, E10-S07#AC1 (see milestone finding)"
+  }
+ ],
+ "findings": [
+  {
+   "id": "J-E10-TASK-10.7-milestone-priority",
+   "severity": "MEDIUM",
+   "class": "priority-milestone",
+   "owner": "user",
+   "location": "TASK-10.7 (m-2/M3, High) / TASK-10.1",
+   "evidence": "Round-2 finding not resolved: REQ-010 is Must and REQ-010.1 lists the Focus drill entry, but the Focus entry ships in M3 while M2 is defined as all Must requirements; 10.7 and 10.1 stay High although REQ-020 is Should, and neither story states the deviation.",
+   "fix": "User decides: accept Focus entry in M3 (record it in the story map and in TASK-10.7 text) or move 10.7/10.1 into M2; then align priority."
+  },
+  {
+   "id": "J-E10-TASK-10.1-hidden-dep",
+   "severity": "MEDIUM",
+   "class": "hidden-dependency",
+   "owner": "weaver",
+   "location": "TASK-10.1#AC1",
+   "evidence": "AC1 e2e needs 'every card dealt' across several cards, but 10.1 depends only on 10.7, 2.5, 5.7, 5.10; the answer-then-next-card flow and feedback are E06/E07-S12 (TASK-6.2, TASK-7.12), and the description says Focus decks are E07. Which loop the learner sees between 10.1 and 7.12 is unspecified.",
+   "fix": "Add dependency on the Advanced feedback story (TASK-6.2) or restate AC1 as the first card and AC2-AC4 as dealer-level property tests; state that TASK-7.12 later wraps the drill in a deck."
+  },
+  {
+   "id": "J-E10-TASK-10.4#AC-focus-untested",
+   "severity": "LOW",
+   "class": "weak-ac",
+   "owner": "weaver",
+   "location": "TASK-10.4",
+   "evidence": "Description says Basic, Advanced and Focus cards are timed but ACs test only Basic and Advanced; no dependency on TASK-10.1.",
+   "fix": "Add one AC with a Focus card at 3 s, or state Focus uses the Advanced screen."
+  },
+  {
+   "id": "J-E10-TASK-10.6#AC1-scope",
+   "severity": "LOW",
+   "class": "wording",
+   "owner": "weaver",
+   "location": "TASK-10.6#AC1",
+   "evidence": "AC1 does not name the group chosen; with a No-spots combination the 'can be chosen' statement for level 1/2 depends on the group (Any default).",
+   "fix": "Say 'with seat group Any'."
+  }
+ ],
+ "summary": "All clauses covered; 6 empty group/level combinations and the 47-spot counts in TASK-10.6/10.1 check out against the chart spot list. Round-2 milestone/priority finding on TASK-10.7 persists (MEDIUM, user decision). No CRITICAL or HIGH."
+}

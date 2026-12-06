@@ -1,0 +1,66 @@
+---
+id: TASK-7.12
+title: Play Focus drills as decks
+status: To Do
+assignee: []
+created_date: '2026-12-06T05:19:00Z'
+updated_date: '2026-12-06T06:02:00Z'
+labels:
+  - dream-limit-flash
+milestone: m-2
+dependencies:
+  - TASK-10.1
+  - TASK-7.9
+  - TASK-7.2
+references:
+  - dreams/limit-flash/requirements.md
+documentation:
+  - doc-1
+  - doc-2
+parent_task_id: TASK-7
+priority: high
+type: feature
+ordinal: 99000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+As a learner, I want a Focus drill to deal a deck limited to my chosen focus, so that my reviews and new cards target the area I want to work on.
+
+Starting a Focus drill (E10-S05 chooser) starts a deck like Basic/Advanced (size, progress, retry, End deck, summary, resume, discard prompt). Composition per E07-S02 with the Focus filter: due Advanced cards count only if in an unlocked level and passing the filter (seat group, level); new cards pick a drillable spot uniformly from the allowed levels that pass the filter. Focus cards share Advanced cards' schedules (a Focus card is a hand class in a drillable spot). The deck record has mode Focus and the filter. 'Another deck' on the summary starts a Focus deck with the same filter.
+
+## Requirements covered
+- REQ-010 (Must): Home screen — When the app opens, the app shall show Home with an entry to each activity.
+- REQ-025 (Must): Deck composition — When the app builds a deck, the app shall fill it with due cards first and then new cards.
+- REQ-027 (Must): Deck summary — When a deck ends, the app shall show a summary of the deck.
+- REQ-057 (Must): Stored deck record — When a deck starts, the app shall store a deck record on the device and update it when the deck ends.
+
+Covers: REQ-010, REQ-025, REQ-027, REQ-057
+
+## Notes
+Use E10-S05's optional filter on E05-S07's dealer and apply the same filter in the deck builder's due-card query.
+
+Plan key: E07-S12 · Dream: limit-flash
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Given levels 1 to 3 unlocked and Advanced cards due in BTN raise, CO limpers and UTG+1 raise, When a Focus deck for Late + level 3 is built, Then BTN raise due cards are included and CO limpers and UTG+1 raise due cards are not [REQ-025.1]
+- [ ] #2 Given levels 1 and 2 unlocked, an empty history and a fixed seed, When 1,000 Focus decks for Late + Any unlocked level are built, Then every new card is in CO or BTN unopened or limpers, and each of those 4 spots is picked within 20% of the uniform share [REQ-025.5]
+- [ ] #3 Given a Focus deck for Late + level 2 starts, When its deck record is read, Then mode is Focus, the Focus filter is Late and level 2, and status is in progress [REQ-057.1]
+- [ ] #4 Given the summary of a Focus deck for Late + level 2, When the learner picks "Another deck", Then a new Focus deck for Late + level 2 starts [REQ-027.4]
+- [ ] #5 Given an unfinished Focus deck closed after 3 answers, When Home opens, Then "Resume deck" shows mode Focus and the cards remaining [REQ-010.3]
+<!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [ ] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [ ] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [ ] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [ ] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [ ] #6 No new request to another origin is added [REQ-049.1]
+- [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
+- [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+<!-- DOD:END -->

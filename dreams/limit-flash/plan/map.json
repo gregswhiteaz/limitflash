@@ -1,0 +1,480 @@
+{
+  "dream": "limit-flash",
+  "title": "LimitFlash",
+  "dod_global": [
+    {
+      "text": "All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI",
+      "tags": []
+    },
+    {
+      "text": "Lint, typecheck and Prettier pass with zero warnings",
+      "tags": [
+        "REQ-048.4"
+      ]
+    },
+    {
+      "text": "Pure-module coverage stays >= 90% lines and overall >= 70%",
+      "tags": [
+        "REQ-048.2"
+      ]
+    },
+    {
+      "text": "Every new or changed screen passes the axe scan with zero violations",
+      "tags": [
+        "REQ-046.1"
+      ]
+    },
+    {
+      "text": "Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 \u00d7 667; no story adds its own e2e for these checks",
+      "tags": [
+        "REQ-047.2"
+      ]
+    },
+    {
+      "text": "No new request to another origin is added",
+      "tags": [
+        "REQ-049.1"
+      ]
+    },
+    {
+      "text": "README or docs updated when a command, setting or behaviour visible to the user changes",
+      "tags": []
+    },
+    {
+      "text": "Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 \u00d7 44 CSS px in the shared layout sweep",
+      "tags": [
+        "REQ-046.4"
+      ]
+    }
+  ],
+  "milestones": [
+    {
+      "key": "M1",
+      "title": "M1 Walking skeleton",
+      "description": "Project bootstrap (strict TS, one-command checks, CI, Pages deploy) and the thinnest visible path: open Home, start Basic drill, get one Basic card dealt from the bundled chart, answer it, see it graded with the chart tier."
+    },
+    {
+      "key": "M2",
+      "title": "M2 MVP",
+      "description": "All Must requirements: verified chart and tiers, full Basic and Advanced drills over all 47 drillable spots with levels, full answer feedback, spaced-repetition decks with summary, lessons, chart viewer, Progress and rank, on-device storage, installable offline PWA."
+    },
+    {
+      "key": "M3",
+      "title": "M3 Release 1",
+      "description": "Should and Could requirements: seat-group labels, reachable re-raise hands, edge-weighted new cards, Focus drill, settings and answer timer, resume and reset, app updates, speed budget, accessibility and look-and-feel polish, licence/README, chart refresh tool."
+    }
+  ],
+  "epics": [
+    {
+      "key": "E01",
+      "title": "Trust every answer to the chart",
+      "goal": "Every answer, tier and grade the learner sees comes from one bundled, verified copy of TLH Trainer's full-ring chart, on a project that checks itself in one command and in CI.",
+      "outcomes": [
+        {
+          "text": "The bundled chart is verified against its manifest checksum and decodes all 52 grids x 169 cells",
+          "tags": [
+            "G-1"
+          ]
+        },
+        {
+          "text": "All 169 tiers and every grade over 47 drillable spots x 169 hands x legal answers match the chart",
+          "tags": [
+            "G-1"
+          ]
+        },
+        {
+          "text": "Lint, typecheck, unit tests with coverage and e2e run with one command each and in CI on every push",
+          "tags": []
+        }
+      ],
+      "wave": 1,
+      "clauses": [
+        "REQ-001.1",
+        "REQ-001.2",
+        "REQ-001.3",
+        "REQ-001.4",
+        "REQ-001.5",
+        "REQ-002.1",
+        "REQ-002.2",
+        "REQ-002.3",
+        "REQ-003.1",
+        "REQ-003.2",
+        "REQ-004.1",
+        "REQ-004.2",
+        "REQ-004.3",
+        "REQ-004.4",
+        "REQ-004.5",
+        "REQ-004.6",
+        "REQ-004.7",
+        "REQ-004.8",
+        "REQ-005.1",
+        "REQ-005.2",
+        "REQ-005.3",
+        "REQ-005.4",
+        "REQ-006.1",
+        "REQ-006.2",
+        "REQ-006.3",
+        "REQ-006.4",
+        "REQ-006.5",
+        "REQ-006.6",
+        "REQ-007.1",
+        "REQ-007.2",
+        "REQ-007.3",
+        "REQ-007.4",
+        "REQ-008.1",
+        "REQ-009.1",
+        "REQ-009.2",
+        "REQ-009.3",
+        "REQ-009.4",
+        "REQ-042.1",
+        "REQ-042.2",
+        "REQ-047.1",
+        "REQ-048.1",
+        "REQ-048.2",
+        "REQ-048.3",
+        "REQ-048.4",
+        "REQ-052.1",
+        "REQ-052.2",
+        "REQ-056.1",
+        "REQ-056.2",
+        "REQ-042.4"
+      ]
+    },
+    {
+      "key": "E02",
+      "title": "Launch and choose",
+      "goal": "The learner opens LimitFlash as an installed, offline-capable app on a Mac or iPhone, sees Home and picks an activity; progress is kept privately on the device.",
+      "outcomes": [
+        {
+          "text": "Home lists every activity and opens each one",
+          "tags": []
+        },
+        {
+          "text": "After the first visit the app installs and launches with no network on Mac and iPhone",
+          "tags": [
+            "G-5"
+          ]
+        },
+        {
+          "text": "Progress survives restarts, migrates across updates and never leaves the device",
+          "tags": []
+        }
+      ],
+      "wave": 2,
+      "clauses": [
+        "REQ-010.1",
+        "REQ-011.1",
+        "REQ-011.2",
+        "REQ-011.3",
+        "REQ-042.3",
+        "REQ-043.1",
+        "REQ-043.2",
+        "REQ-043.3",
+        "REQ-043.4",
+        "REQ-043.5",
+        "REQ-043.6",
+        "REQ-045.1",
+        "REQ-045.2",
+        "REQ-046.1",
+        "REQ-046.4",
+        "REQ-047.2",
+        "REQ-049.1",
+        "REQ-049.2",
+        "REQ-050.1",
+        "REQ-050.3",
+        "REQ-051.1",
+        "REQ-051.2",
+        "REQ-053.1",
+        "REQ-053.3",
+        "REQ-054.1",
+        "REQ-054.2",
+        "REQ-055.1",
+        "REQ-011.4",
+        "REQ-043.7"
+      ]
+    },
+    {
+      "key": "E03",
+      "title": "Learn the chart",
+      "goal": "The learner works through 7 short lessons, each ending in 5 practice cards, with every example checked against the chart.",
+      "outcomes": [
+        {
+          "text": "All 7 lessons can be completed and replayed, and completion shows a tick",
+          "tags": []
+        },
+        {
+          "text": "Every lesson example matches the bundled chart",
+          "tags": [
+            "G-1"
+          ]
+        }
+      ],
+      "wave": 6,
+      "clauses": [
+        "REQ-010.4",
+        "REQ-012.1",
+        "REQ-012.2",
+        "REQ-012.3",
+        "REQ-012.4",
+        "REQ-012.5",
+        "REQ-013.1",
+        "REQ-013.2",
+        "REQ-014.1",
+        "REQ-014.2",
+        "REQ-014.3",
+        "REQ-034.4",
+        "REQ-010.5"
+      ]
+    },
+    {
+      "key": "E04",
+      "title": "Drill Basic: name the tier",
+      "goal": "The learner sees two hole cards and names the hand's tier from five answers.",
+      "outcomes": [
+        {
+          "text": "A Basic card deals any of the 169 hand classes with correct suits and five tier answers",
+          "tags": []
+        }
+      ],
+      "wave": 3,
+      "clauses": [
+        "REQ-015.1",
+        "REQ-015.2",
+        "REQ-015.3",
+        "REQ-015.4",
+        "REQ-046.3",
+        "REQ-047.3",
+        "REQ-050.2"
+      ]
+    },
+    {
+      "key": "E05",
+      "title": "Drill Advanced: make the play",
+      "goal": "The learner sees the hand, their exact seat and group, and a realistic action before them, and picks only a legal action; situations unlock level by level.",
+      "outcomes": [
+        {
+          "text": "Every drillable situation produces a concrete prior action that classifies back to its situation",
+          "tags": [
+            "G-1"
+          ]
+        },
+        {
+          "text": "Situation levels unlock in order at 90% over the last 50 cards in the newest level",
+          "tags": [
+            "G-2"
+          ]
+        }
+      ],
+      "wave": 3,
+      "clauses": [
+        "REQ-016.1",
+        "REQ-016.2",
+        "REQ-016.3",
+        "REQ-016.4",
+        "REQ-016.5",
+        "REQ-017.1",
+        "REQ-017.2",
+        "REQ-017.3",
+        "REQ-017.4",
+        "REQ-017.5",
+        "REQ-017.6",
+        "REQ-017.7",
+        "REQ-017.8",
+        "REQ-017.9",
+        "REQ-018.1",
+        "REQ-018.2",
+        "REQ-019.1",
+        "REQ-019.2",
+        "REQ-019.3",
+        "REQ-019.4",
+        "REQ-019.5",
+        "REQ-046.3"
+      ]
+    },
+    {
+      "key": "E06",
+      "title": "Learn from each answer",
+      "goal": "After every answer the learner sees the grade, the chart answer, a one-line reason and the chart grid with the hand highlighted.",
+      "outcomes": [
+        {
+          "text": "Every Correct, Acceptable, Wrong and Major answer shows grade, chart answer, reason and highlighted grid",
+          "tags": []
+        },
+        {
+          "text": "Every reason template fills for all 49 x 169 Advanced cells and 169 Basic cards",
+          "tags": [
+            "G-1"
+          ]
+        }
+      ],
+      "wave": 4,
+      "clauses": [
+        "REQ-008.2",
+        "REQ-021.1",
+        "REQ-021.2",
+        "REQ-021.3",
+        "REQ-021.4",
+        "REQ-021.5",
+        "REQ-021.6",
+        "REQ-022.1",
+        "REQ-022.2",
+        "REQ-022.3",
+        "REQ-046.2",
+        "REQ-050.4",
+        "REQ-021.7"
+      ]
+    },
+    {
+      "key": "E07",
+      "title": "Review the deck",
+      "goal": "The learner plays short spaced-repetition decks that bring mistakes back, end with a summary, and can be resumed after an interruption.",
+      "outcomes": [
+        {
+          "text": "Decks fill with due cards first and then edge-weighted new cards, and end with a summary",
+          "tags": [
+            "G-3"
+          ]
+        },
+        {
+          "text": "The next card appears within 100 ms p95 of Continue",
+          "tags": [
+            "G-4"
+          ]
+        }
+      ],
+      "wave": 5,
+      "clauses": [
+        "REQ-010.3",
+        "REQ-019.6",
+        "REQ-023.1",
+        "REQ-023.2",
+        "REQ-023.3",
+        "REQ-023.4",
+        "REQ-023.5",
+        "REQ-024.1",
+        "REQ-024.2",
+        "REQ-024.3",
+        "REQ-024.4",
+        "REQ-024.5",
+        "REQ-025.1",
+        "REQ-025.2",
+        "REQ-025.3",
+        "REQ-025.4",
+        "REQ-025.5",
+        "REQ-025.6",
+        "REQ-026.1",
+        "REQ-026.2",
+        "REQ-026.3",
+        "REQ-026.4",
+        "REQ-027.1",
+        "REQ-027.2",
+        "REQ-027.4",
+        "REQ-028.1",
+        "REQ-028.2",
+        "REQ-028.3",
+        "REQ-044.1",
+        "REQ-044.2",
+        "REQ-044.3",
+        "REQ-053.2",
+        "REQ-057.1",
+        "REQ-057.2",
+        "REQ-057.3",
+        "REQ-023.6",
+        "REQ-023.7"
+      ]
+    },
+    {
+      "key": "E08",
+      "title": "Browse the chart",
+      "goal": "The learner studies the 13x13 chart for any drillable seat and situation, and the tier view.",
+      "outcomes": [
+        {
+          "text": "Any drillable spot and the tier view can be opened and every cell inspected",
+          "tags": []
+        }
+      ],
+      "wave": 3,
+      "clauses": [
+        "REQ-029.1",
+        "REQ-029.2",
+        "REQ-029.3",
+        "REQ-029.4",
+        "REQ-029.5"
+      ]
+    },
+    {
+      "key": "E09",
+      "title": "Track mastery and rank",
+      "goal": "The learner sees honest mastery by mode, seat group and level, and a readiness rank up to Casino-ready, and can reset progress.",
+      "outcomes": [
+        {
+          "text": "Progress shows mastery per category, missed-card recall and the rank with conditions for the next rank",
+          "tags": [
+            "G-2",
+            "G-3"
+          ]
+        },
+        {
+          "text": "Every screen and a full deck work offline",
+          "tags": [
+            "G-5"
+          ]
+        }
+      ],
+      "wave": 6,
+      "clauses": [
+        "REQ-010.2",
+        "REQ-020.4",
+        "REQ-027.3",
+        "REQ-030.1",
+        "REQ-030.2",
+        "REQ-030.3",
+        "REQ-030.4",
+        "REQ-030.5",
+        "REQ-030.6",
+        "REQ-030.7",
+        "REQ-031.1",
+        "REQ-031.2",
+        "REQ-031.3",
+        "REQ-031.4",
+        "REQ-031.5",
+        "REQ-031.6",
+        "REQ-031.7",
+        "REQ-032.1",
+        "REQ-032.2",
+        "REQ-032.3",
+        "REQ-045.3",
+        "REQ-030.8",
+        "REQ-030.9"
+      ]
+    },
+    {
+      "key": "E10",
+      "title": "Tune the drills",
+      "goal": "The learner sets deck size and an answer timer, and focuses Advanced drills on a seat group and level.",
+      "outcomes": [
+        {
+          "text": "Deck size and timer settings persist and apply from the next deck",
+          "tags": []
+        },
+        {
+          "text": "A Focus drill can be configured for any seat group and unlocked level",
+          "tags": []
+        }
+      ],
+      "wave": 4,
+      "clauses": [
+        "REQ-020.1",
+        "REQ-020.2",
+        "REQ-020.3",
+        "REQ-033.1",
+        "REQ-033.2",
+        "REQ-033.3",
+        "REQ-034.1",
+        "REQ-034.2",
+        "REQ-034.3",
+        "REQ-020.5"
+      ]
+    }
+  ]
+}

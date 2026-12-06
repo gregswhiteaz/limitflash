@@ -1,0 +1,68 @@
+---
+id: TASK-7.5
+title: Retry a card I got wrong later in the same deck
+status: To Do
+assignee: []
+created_date: '2026-12-06T05:19:00Z'
+updated_date: '2026-12-06T06:02:00Z'
+labels:
+  - dream-limit-flash
+milestone: m-1
+dependencies:
+  - TASK-7.4
+  - TASK-5.6
+references:
+  - dreams/limit-flash/requirements.md
+documentation:
+  - doc-1
+  - doc-2
+parent_task_id: TASK-7
+priority: high
+type: feature
+ordinal: 53000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+As a learner, I want a card I answered Wrong to come back once later in the same deck, so that I correct a mistake while it is still fresh.
+
+A card answered Wrong (including a time-out) comes back once in the same deck after 3 other cards (REQ-023.4), or at the end of the deck when fewer than 3 cards are left (REQ-023.6), as an extra retry card; a deck has at most 5 retry cards. The same hand (and spot) is shown again; suits may differ. Adding a retry card raises the progress total by one ('<answered> / <total>'). A retry card is itself never retried. A retry card is graded and shown with its feedback, and is listed in the summary marked 'Retry'. It does not change accuracy (deck summary and everywhere else), mastery, levels, rank or the card's box: its answer record is stored with a retry flag, and every accuracy, level (E05-S06), mastery and rank computation (E09) excludes retry-flagged records. The summary's accuracy and grade counts cover non-retry cards only. Retry cards are left out of the summary's Correct/Acceptable/Wrong/Major counts, accuracy, median answer time and the cards-answered total (Progress, E09-S02), and are listed separately marked 'Retry' (REQ-023.7). This story adds the retry exclusion to the level-unlock window built in E05-S06 (which predates retry records) and routes summary accuracy through one shared counted-answers selector (see DoD) that E09 and E03-S12 also read through; E03-S12 adds the mode Lesson exclusion. A retry card answered Wrong is not retried again: REQ-023.4 says a Wrong card comes back once.
+
+## Requirements covered
+- REQ-019 (Must): Situation levels — The app shall deal Advanced cards only from unlocked levels, unlocking levels in order.
+- REQ-023 (Must): Decks — When the user starts a drill, the app shall deal a deck of the chosen size and end it with a summary.
+- REQ-027 (Must): Deck summary — When a deck ends, the app shall show a summary of the deck.
+
+Covers: REQ-019, REQ-023, REQ-027
+
+## Notes
+Extend E01-S10's record with an optional retry flag (schema migration via E02-S05 if records already exist). Export the counted-answers selector from one module; E05-S06 level unlocking, E09 and E03-S12 consume it.
+
+Plan key: E07-S06 · Dream: limit-flash
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Given a 10-card deck, When card 2 is answered Wrong and the other cards Correct (e2e), Then 11 cards are dealt before the summary, the retry of card 2 appears as card 6 (after 3 other cards), and the progress reads "2 / 11" after card 2 [REQ-023.4, REQ-023.2]
+- [ ] #2 Given a 10-card deck, When card 9 is answered Wrong (1 card left), Then its retry is dealt as card 11, at the end of the deck after card 10, and the summary follows it [REQ-023.4, REQ-023.6]
+- [ ] #3 Given a 20-card deck, When 7 different cards in the first 12 are answered Wrong, Then exactly 5 retry cards are added and the progress total stops at 25 [REQ-023.4]
+- [ ] #4 Given a retry card, When it is answered Wrong again, Then it does not come back a second time [REQ-023.4]
+- [ ] #5 Given a retry card, When it is answered, Then its grade feedback is shown and the summary lists it marked "Retry" with its grade [REQ-023.5]
+- [ ] #6 Given a 10-card deck with 9 Correct and 1 Wrong whose retry is answered Wrong in 9.0 s while every other answer takes 1.0 s, When the summary shows, Then accuracy reads "90.0%", Correct 9, Acceptable 0, Wrong 1, Major 0 and median answer time "1.0 s", and the retry is listed separately marked "Retry" [REQ-023.5, REQ-023.7, REQ-027.1]
+- [ ] #7 Given a card that went to box 1 when answered Wrong, When its retry is answered Correct, Then the card stays in box 1 with the same due time [REQ-023.5]
+- [ ] #8 Given level 1 is newest with 49 counted level-1 answers all Correct, When a level-1 retry card is answered Correct, Then that answer is stored with the retry flag, it does not move the level-unlock window, level 2 stays locked and the next Advanced deck still deals only level-1 cards [REQ-019.3, REQ-023.5]
+<!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 Every accuracy, level-unlock, mastery, rank and cards-answered computation reads answers through one shared counted-answers selector that drops retry-flagged records; a unit test shows it returns no retry-flagged record [REQ-023.5]
+- [ ] #2 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [ ] #3 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [ ] #4 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [ ] #5 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [ ] #6 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [ ] #7 No new request to another origin is added [REQ-049.1]
+- [ ] #8 README or docs updated when a command, setting or behaviour visible to the user changes
+- [ ] #9 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+<!-- DOD:END -->

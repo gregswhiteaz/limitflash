@@ -1,0 +1,68 @@
+---
+id: TASK-7.15
+title: Keep my deck and each answer stored as I play
+status: To Do
+assignee: []
+created_date: '2026-12-06T05:30:00Z'
+updated_date: '2026-12-06T06:02:00Z'
+labels:
+  - dream-limit-flash
+milestone: m-1
+dependencies:
+  - TASK-7.1
+  - TASK-7.2
+  - TASK-2.5
+  - TASK-2.9
+  - TASK-6.1
+  - TASK-6.2
+  - TASK-1.9
+references:
+  - dreams/limit-flash/requirements.md
+documentation:
+  - doc-1
+  - doc-2
+  - doc-3
+parent_task_id: TASK-7
+priority: high
+type: feature
+ordinal: 45000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+As a learner, I want each answer saved on my device before I see its feedback, so that closing the app mid-deck never loses an answer I gave.
+
+Starting Basic drill or Advanced drill from Home starts a deck built by E07-S02 and dealt through the existing card screens (E04, E05) and feedback with Continue (E06). On start a deck record is stored (E02-S04): id, mode (Basic or Advanced), deck size, start time, no end time, status in progress (Focus filter is added by E07-S12). Each answer record (E01-S10) carries the deck id (REQ-042.4) and is saved before its feedback is shown (REQ-028.1); then the card's schedule is updated (E07-S01). Progress count and deck end are E07-S03; summary E07-S04.
+
+## Requirements covered
+- REQ-028 (Should): Resume an unfinished deck — When the app closes during a deck, the app shall keep every answer given and allow the rest of the deck to be resumed.
+- REQ-042 (Must): Stored answer record — When a card is answered, the app shall store an answer record on the device.
+- REQ-057 (Must): Stored deck record — When a deck starts, the app shall store a deck record on the device and update it when the deck ends.
+
+Covers: REQ-028, REQ-042, REQ-057
+
+## Notes
+Keep the unfinished deck (card list, position, retry queue) in the store's unfinished-deck slot so E07-S08 can resume it.
+
+Plan key: E07-S16 · Dream: limit-flash
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Given a deck has started, When the deck record is read from storage, Then it holds a deck id, mode Advanced (or Basic), deck size 20, the start time, no end time and status in progress [REQ-057.1]
+- [ ] #2 Given a deck in progress, When the learner answers a card, Then the answer record holding the deck's id is stored before the feedback is shown (storage write observed completing before the feedback renders) [REQ-028.1, REQ-042.4]
+- [ ] #3 Given a deck in progress with 3 cards answered, When the page is closed and the stored answers are read, Then all 3 answer records are present with the deck's id [REQ-028.1, REQ-042.4]
+<!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [ ] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [ ] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [ ] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [ ] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [ ] #6 No new request to another origin is added [REQ-049.1]
+- [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
+- [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+<!-- DOD:END -->

@@ -1,0 +1,83 @@
+{
+ "scope": "E06",
+ "round": 3,
+ "clauses": [
+  {
+   "clause": "REQ-008.2",
+   "verdict": "covered",
+   "evidence": "E06-S08#AC1-2"
+  },
+  {
+   "clause": "REQ-021.1",
+   "verdict": "covered",
+   "evidence": "E06-S01#AC1-3, E06-S02#AC1-4"
+  },
+  {
+   "clause": "REQ-021.2",
+   "verdict": "covered",
+   "evidence": "E06-S01#AC1-3, E06-S05#AC1-4"
+  },
+  {
+   "clause": "REQ-021.3",
+   "verdict": "covered",
+   "evidence": "E06-S03#AC4-5, E06-S06#AC4"
+  },
+  {
+   "clause": "REQ-021.4",
+   "verdict": "covered",
+   "evidence": "E06-S04#AC1-3"
+  },
+  {
+   "clause": "REQ-021.5",
+   "verdict": "covered",
+   "evidence": "E06-S07#AC1-2"
+  },
+  {
+   "clause": "REQ-021.6",
+   "verdict": "covered",
+   "evidence": "E06-S01#AC4-7, E06-S02#AC6"
+  },
+  {
+   "clause": "REQ-021.7",
+   "verdict": "covered",
+   "evidence": "E06-S01#AC3"
+  },
+  {
+   "clause": "REQ-022.1",
+   "verdict": "covered",
+   "evidence": "E06-S03#AC1-3"
+  },
+  {
+   "clause": "REQ-022.2",
+   "verdict": "covered",
+   "evidence": "E06-S06#AC1-3"
+  },
+  {
+   "clause": "REQ-022.3",
+   "verdict": "covered",
+   "evidence": "E06-S03#AC4, E06-S06#AC4"
+  },
+  {
+   "clause": "REQ-046.2",
+   "verdict": "covered",
+   "evidence": "E06-S02#AC5, E06-S04#AC4, E06-S05#AC5, E06-S07#AC3"
+  },
+  {
+   "clause": "REQ-050.4",
+   "verdict": "covered",
+   "evidence": "E06-S09#AC1-3"
+  }
+ ],
+ "findings": [
+  {
+   "id": "J-E06-E06-S04-fit-no-ac",
+   "severity": "LOW",
+   "class": "missing-ac",
+   "owner": "weaver",
+   "location": "E06-S04 description / TASK-6.4",
+   "evidence": "The description says feedback with the 13x13 grid must still fit 375 x 667 without vertical scrolling, but no AC asserts it and REQ-047 is listed in Covers. Only the generic DoD line covers it.",
+   "fix": "Add AC: Given Advanced feedback with the grid at 375 x 667 in Chromium and WebKit, When measured, Then the page does not scroll vertically [REQ-047.3]. Same for E06-S07 if feedback is meant to fit."
+  }
+ ],
+ "summary": "All 13 clauses covered. Round-2 HIGH (E06-S01#AC8 hidden dependency on Home and deploy) is fixed: TASK-6.1 depends on TASK-2.1 and TASK-2.2 (ordinals 6000 and 7000 before 9000). Dependency order of the other stories (5.10, 8.1, 8.4, 1.9) checks out."
+}

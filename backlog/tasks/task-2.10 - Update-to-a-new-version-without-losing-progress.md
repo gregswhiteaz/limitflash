@@ -1,0 +1,62 @@
+---
+id: TASK-2.10
+title: Update to a new version without losing progress
+status: To Do
+assignee: []
+created_date: '2026-12-06T05:19:00Z'
+updated_date: '2026-12-06T06:02:00Z'
+labels:
+  - dream-limit-flash
+milestone: m-2
+dependencies:
+  - TASK-2.6
+  - TASK-2.4
+references:
+  - dreams/limit-flash/requirements.md
+documentation:
+  - doc-1
+  - doc-2
+parent_task_id: TASK-2
+priority: medium
+type: feature
+ordinal: 79000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+As a learner, I want to be told on Home when a new version is ready to load, so that I get fixes on both devices and keep all my progress.
+
+REQ-053.1: when the service worker finds a new version, Home shows "Update available" with a Reload button. REQ-053.3: data stored by the older version is kept (REQ-043.3 migration, E02-S05). Never reloading during a deck (REQ-053.2) is E07's. Fit: e2e serves two builds in turn and checks the notice and kept data.
+
+## Requirements covered
+- REQ-053 (Should): App updates — When a new version is deployed, the app shall offer an update without interrupting a deck.
+
+Covers: REQ-053
+
+## Notes
+TLH Trainer has the same flow: limitholdem/src/pwa/update-notice.ts and tools/e2e/serve-updates.ts / update-server.ts serve builds N and N+1.
+
+Plan key: E02-S11 · Dream: limit-flash
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Given build N is installed and build N+1 is then served, When the service worker finds N+1 and the learner is on Home, Then Home shows "Update available" with a Reload button [REQ-053.1]
+- [ ] #2 Given no newer build is served, When the learner opens Home, Then no update notice is shown [REQ-053.1]
+- [ ] #3 Given the update notice, When the learner picks Reload, Then the app reloads as build N+1 and Home no longer shows the notice [REQ-053.1]
+- [ ] #4 Given answers, lesson ticks and settings stored by build N, When the learner reloads into build N+1, Then all of them are still present with the same values [REQ-053.3]
+- [ ] #5 Given build N+1 has a newer schema version than build N, When the learner reloads into N+1, Then the stored data is migrated and no record is lost [REQ-053.3]
+<!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [ ] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [ ] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [ ] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [ ] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [ ] #6 No new request to another origin is added [REQ-049.1]
+- [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
+- [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+<!-- DOD:END -->

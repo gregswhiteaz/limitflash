@@ -1,0 +1,58 @@
+---
+id: TASK-1.10
+title: Name every seat with its seat group
+status: To Do
+assignee: []
+created_date: '2026-12-06T05:19:00Z'
+updated_date: '2026-12-06T06:02:00Z'
+labels:
+  - dream-limit-flash
+milestone: m-1
+dependencies:
+  - TASK-1.6
+references:
+  - dreams/limit-flash/requirements.md
+documentation:
+  - doc-1
+  - doc-2
+parent_task_id: TASK-1
+priority: high
+type: task
+ordinal: 24000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+As a learner, I want each seat shown with its seat group, like "UTG+1 (Early)", so that I can link the exact chart seat to the early/middle/late/blinds way I think about position.
+
+Groups: Early = UTG, UTG+1; Middle = MP, LJ, HJ; Late = CO, BTN; Blinds = SB, BB. Label format "<seat> (<group>)". The label is shown on Advanced cards (E05), Focus chooser (E10) and Progress (E09); this story provides the single mapping and formatter they use. Enabler (pure logic, no UI): the learner sees this through E03-S06, E05-S08, E06-S04, E07-S04, E09-S01; learner benefit: I can link the exact chart seat to the early/middle/late/blinds way I think about position.
+
+## Requirements covered
+- REQ-003 (Must): Seat groups — The app shall assign every seat to exactly one seat group and show it with the seat name.
+
+Covers: REQ-003
+
+## Notes
+Seat list comes from E01-S05. The e2e check of the label on an Advanced card is E05's.
+
+Plan key: E01-S06 · Dream: limit-flash
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Given the nine seats, When each seat's group is looked up, Then UTG and UTG+1 are Early, MP, LJ and HJ are Middle, CO and BTN are Late, SB and BB are Blinds, and every seat is in exactly one group [REQ-003.1]
+- [ ] #2 Given each of the nine seats, When its label is formatted, Then it reads "<seat> (<group>)", for example "UTG+1 (Early)", "HJ (Middle)", "BTN (Late)" and "BB (Blinds)" [REQ-003.2]
+<!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [ ] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [ ] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [ ] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [ ] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [ ] #6 No new request to another origin is added [REQ-049.1]
+- [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
+- [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+<!-- DOD:END -->

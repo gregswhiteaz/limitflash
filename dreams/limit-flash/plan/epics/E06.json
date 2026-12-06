@@ -1,0 +1,474 @@
+{
+  "epic": "E06",
+  "stories": [
+    {
+      "key": "E06-S01",
+      "title": "See my Basic answer graded with the hand's tier, then continue",
+      "type": "feature",
+      "milestone": "M1",
+      "priority": "High",
+      "risk": "high",
+      "skeleton": true,
+      "role": "learner",
+      "want": "to see how my tier pick was graded against the hand's chart tier",
+      "benefit": "I learn the right tier at the moment I get it wrong",
+      "context": "Walking-skeleton feedback for a Basic card dealt by E04-S01 and graded by E01-S04. After the pick the feedback replaces the answer buttons and shows the grade as text (Correct, Acceptable or Wrong; \"Major\" next to a Major Wrong), the learner's picked tier and the hand's tier (the chart answer for a Basic card). For a boundary hand Basic feedback shows only these two tiers; no \"also OK\" tier is shown (REQ-021.7). The next card appears only when the learner continues: a Continue control, a tap anywhere on the feedback, or Enter or Space on a keyboard. It never advances on its own. Colour, icon, reason, tier grid and motion come in later E06 stories.",
+      "acs": [
+        {
+          "text": "Given a Basic card for AA (tier Premium), When the learner picks Premium, Then the feedback shows the grade text \"Correct\", the picked tier Premium and the hand's tier Premium",
+          "tags": [
+            "REQ-021.1",
+            "REQ-021.2"
+          ]
+        },
+        {
+          "text": "Given a Basic card for AA (tier Premium), When the learner picks Strong, Then the feedback shows \"Wrong\" without \"Major\", the picked tier Strong and the hand's tier Premium; and in a second run picking Playable, Then it shows \"Wrong\" with \"Major\" next to it",
+          "tags": [
+            "REQ-021.1",
+            "REQ-021.2"
+          ]
+        },
+        {
+          "text": "Given a Basic card for JJ (Premium, boundary hand), When the learner picks Strong, Then the feedback shows \"Acceptable\", the picked tier Strong and the hand's tier Premium, and no other tier and no \"also OK\" text appears",
+          "tags": [
+            "REQ-021.1",
+            "REQ-021.2",
+            "REQ-021.7"
+          ]
+        },
+        {
+          "text": "Given the feedback is shown, When 10 seconds pass with no input, Then the same feedback is still shown and no new card has been dealt",
+          "tags": [
+            "REQ-021.6"
+          ]
+        },
+        {
+          "text": "Given the feedback is shown, When the learner activates Continue, Then a new Basic card with five unanswered tier answers is shown",
+          "tags": [
+            "REQ-021.6"
+          ]
+        },
+        {
+          "text": "Given the feedback is shown, When the learner taps anywhere on the feedback area outside Continue, Then a new Basic card is shown",
+          "tags": [
+            "REQ-021.6"
+          ]
+        },
+        {
+          "text": "Given the feedback is shown, When the learner presses Enter, or in a second run presses Space, Then a new Basic card is shown exactly once (one key press deals one card)",
+          "tags": [
+            "REQ-021.6"
+          ]
+        },
+        {
+          "text": "Given the deployed preview build (e2e smoke), When the learner opens Home, picks Basic drill, answers the dealt card and activates Continue, Then graded feedback with the hand's tier was shown and a new Basic card with five unanswered tier answers is dealt",
+          "tags": [
+            "REQ-021.1",
+            "REQ-021.6"
+          ]
+        }
+      ],
+      "dod": [],
+      "deps": [
+        "E04-S01",
+        "E01-S04",
+        "E02-S01",
+        "E02-S02"
+      ],
+      "notes": "Build one feedback component that takes the shared grade object {grade, major} from E01-S04/E01-S08 so the Advanced feedback (E06-S02) reuses it. Ignore the key press that submitted the answer so it does not also continue."
+    },
+    {
+      "key": "E06-S02",
+      "title": "See the grade of an Advanced answer with colour, icon and Major flag",
+      "type": "feature",
+      "milestone": "M2",
+      "priority": "High",
+      "risk": "medium",
+      "skeleton": false,
+      "role": "learner",
+      "want": "each grade shown with its own word, colour, icon",
+      "benefit": "I can tell at a glance how I did, even without relying on colour",
+      "context": "Extends E06-S01's feedback to Advanced cards (answered via E05-S10, graded by E01-S08) and adds the visual grade: Correct, Acceptable and Wrong each have a distinct colour from the TLH palette and a distinct icon, and the grade word is always shown as text. \"Major\" appears next to a Major Wrong. Continue behaves as on Basic cards (Continue, tap anywhere, Enter or Space; never automatic).",
+      "acs": [
+        {
+          "text": "Given an Advanced card AA in UTG unopened, When the learner answers Raise, Then the feedback shows the text \"Correct\" with the Correct colour and icon",
+          "tags": [
+            "REQ-021.1"
+          ]
+        },
+        {
+          "text": "Given an Advanced card JJ in UTG+1 raise (cell raise, also call), When the learner answers Call, Then the feedback shows the text \"Acceptable\" with the Acceptable colour and icon",
+          "tags": [
+            "REQ-021.1"
+          ]
+        },
+        {
+          "text": "Given an Advanced card AA in UTG unopened, When the learner answers Fold, Then the feedback shows the text \"Wrong\" with the Wrong colour and icon and \"Major\" next to it; and given KQo in LJ unopened answered Call, Then \"Wrong\" is shown without \"Major\"",
+          "tags": [
+            "REQ-021.1"
+          ]
+        },
+        {
+          "text": "Given a Basic card and an Advanced card each graded Correct, Acceptable and Wrong, When the feedback is shown, Then the three grades use three different colours and three different icons on both card types",
+          "tags": [
+            "REQ-021.1"
+          ]
+        },
+        {
+          "text": "Given feedback for each grade, When the page is rendered in greyscale and through the accessibility tree, Then the grade word (and \"Major\" when Major) is present as text and each icon has a text alternative, so the grade is not conveyed by colour alone",
+          "tags": [
+            "REQ-046.2"
+          ]
+        },
+        {
+          "text": "Given Advanced feedback is shown, When 10 seconds pass with no input, Then no new card is dealt; When the learner activates Continue, taps the feedback, or presses Enter or Space, Then the next Advanced card is shown",
+          "tags": [
+            "REQ-021.6"
+          ]
+        }
+      ],
+      "dod": [],
+      "deps": [
+        "E06-S01",
+        "E05-S10"
+      ],
+      "notes": "Grade colours and icons from TLH Trainer's palette (REQ-050.1 is E02's)."
+    },
+    {
+      "key": "E06-S03",
+      "title": "Compare my answer with the chart answer and its also-OK alternative",
+      "type": "feature",
+      "milestone": "M2",
+      "priority": "High",
+      "risk": "low",
+      "skeleton": false,
+      "role": "learner",
+      "want": "to see my answer next to the chart answer, with any borderline alternative marked \"also OK\"",
+      "benefit": "I learn the exact play and where the chart allows a second choice",
+      "context": "Advanced feedback shows 'Your answer: <action>' and 'Chart: <action>'. In the BB limpers spot the chart's call is shown as Check (REQ-005.3). For a borderline cell the alternative is shown as \"<action> also OK\" whatever the learner answered; non-borderline cells show no \"also OK\". Basic feedback already shows the picked tier and the hand's tier (E06-S01). Actions are words, not colour alone.",
+      "acs": [
+        {
+          "text": "Given an Advanced card KQo in LJ unopened (cell raise, not borderline), When the learner answers Call, Then the feedback shows the learner's answer Call and the chart answer Raise, and no \"also OK\" text",
+          "tags": [
+            "REQ-021.2"
+          ]
+        },
+        {
+          "text": "Given an Advanced card JJ in UTG+1 raise (cell raise, also call), When the learner answers Raise, Then the feedback shows the learner's answer Raise, the chart answer Raise and \"Call also OK\"",
+          "tags": [
+            "REQ-021.2"
+          ]
+        },
+        {
+          "text": "Given an Advanced card AJo in UTG unopened (cell raise, also fold), When the learner answers Fold, Then the feedback shows the learner's answer Fold, the chart answer Raise and \"Fold also OK\"",
+          "tags": [
+            "REQ-021.2"
+          ]
+        },
+        {
+          "text": "Given an Advanced card 72o in BB limpers (cell call), When the learner answers Raise, Then the chart answer is shown as Check and the word Call does not appear",
+          "tags": [
+            "REQ-021.2",
+            "REQ-005.3"
+          ]
+        },
+        {
+          "text": "Given any Advanced feedback, When the answers are read in greyscale or by a screen reader, Then the learner's answer, the chart answer and any alternative are given as action words, not by colour alone",
+          "tags": [
+            "REQ-046.2"
+          ]
+        }
+      ],
+      "dod": [],
+      "deps": [
+        "E06-S02"
+      ],
+      "notes": "Cell action and alternative come from E01-S02's decoded cell; Check mapping from E01-S07."
+    },
+    {
+      "key": "E06-S04",
+      "title": "Read why the chart plays an Advanced hand this way",
+      "type": "feature",
+      "milestone": "M2",
+      "priority": "High",
+      "risk": "medium",
+      "skeleton": false,
+      "role": "learner",
+      "want": "a one-sentence reason in the feedback of every Advanced card",
+      "benefit": "I remember the rule behind the play, not just the answer",
+      "context": "Pure template module: reason(spot, handClass, cell) -> sentence. The sentence names the situation, the seat, the chart action and the hand in words, for example \"Facing a raise in HJ (Middle), re-raise with ace-king suited.\" The seat is always the exact seat with its REQ-003.2 label \"<seat> (<group>)\". Situation phrases cover all 8 situations (unopened, limpers, raise, raise-and-calls, re-raise, re-raise-not-mine, blind-defence-early, blind-defence); the action word fits the situation (raise vs re-raise; Check for the BB limpers call); hand in words: ranks spelled out plus suited/offsuit, pairs as \"a pair of sevens\" (TLH Trainer's hand names in limitholdem/src/advice/explain.ts; equivalents allowed). At most 200 characters, no empty or unfilled slot, for all 47 drillable spots x 169 hand classes. Shown in the feedback of every Advanced card.",
+      "acs": [
+        {
+          "text": "Given AKs in HJ raise whose chart action is raise, When its reason is built, Then it is \"Facing a raise in HJ (Middle), re-raise with ace-king suited.\"",
+          "tags": [
+            "REQ-022.1",
+            "REQ-003.2"
+          ]
+        },
+        {
+          "text": "Given each of the 8 situations, When a reason is built for one of its drillable spots, Then the sentence contains a phrase specific to that situation, the exact seat as its \"<seat> (<group>)\" label (for example \"UTG+1 (Early)\", \"BB (Blinds)\"), the chart action in words and the hand in words (for example \"ace-king offsuit\", \"a pair of sevens\" or equivalent)",
+          "tags": [
+            "REQ-022.1",
+            "REQ-003.2"
+          ]
+        },
+        {
+          "text": "Given 72o in BB limpers (chart call), When its reason is built, Then the action is named as check, not call",
+          "tags": [
+            "REQ-022.1",
+            "REQ-005.3"
+          ]
+        },
+        {
+          "text": "Given all 47 drillable spots x 169 hand classes, When every reason is generated, Then each is one sentence of 1-200 characters with no empty slot, no placeholder token, no \"undefined\", \"null\" or doubled space",
+          "tags": [
+            "REQ-022.3",
+            "REQ-021.3"
+          ]
+        },
+        {
+          "text": "Given an Advanced card is answered, When the feedback is shown, Then exactly one reason sentence for that card's spot and hand is shown",
+          "tags": [
+            "REQ-021.3"
+          ]
+        }
+      ],
+      "dod": [],
+      "deps": [
+        "E06-S02",
+        "E01-S06"
+      ],
+      "notes": "Keep the template module pure (REQ-048.1 lint rule) so the all-cells test is a fast unit test. Seat label from E01-S06; hand names can follow limitholdem/src/advice/explain.ts."
+    },
+    {
+      "key": "E06-S05",
+      "title": "Read what a Basic hand's tier means",
+      "type": "feature",
+      "milestone": "M2",
+      "priority": "High",
+      "risk": "low",
+      "skeleton": false,
+      "role": "learner",
+      "want": "a one-sentence reason in Basic feedback that explains the hand's tier",
+      "benefit": "I connect each tier to where the hand is played",
+      "context": "Pure template: '<Tier>: <definition>.' with the REQ-004.8 definitions: Premium \"re-raises even an early raise\", Strong \"opens from under the gun\", Playable \"opens from the middle seats\", Speculative \"plays only from late seats or behind limpers\", Trash \"folds everywhere\". The tier is the hand's chart tier (not the learner's pick). At most 200 characters, no empty slot, for all 169 Basic cards.",
+      "acs": [
+        {
+          "text": "Given a Basic card for a Strong hand, When the feedback is shown, Then the reason is \"Strong: opens from under the gun.\"",
+          "tags": [
+            "REQ-022.2",
+            "REQ-021.3"
+          ]
+        },
+        {
+          "text": "Given AA answered Trash, When the feedback is shown, Then the reason names the hand's tier, \"Premium: re-raises even an early raise.\", not the picked tier",
+          "tags": [
+            "REQ-022.2"
+          ]
+        },
+        {
+          "text": "Given one hand of each tier, When reasons are built, Then Playable reads \"Playable: opens from the middle seats.\", Speculative \"Speculative: plays only from late seats or behind limpers.\" and Trash \"Trash: folds everywhere.\"",
+          "tags": [
+            "REQ-022.2"
+          ]
+        },
+        {
+          "text": "Given all 169 hand classes, When every Basic reason is generated, Then each is one sentence of 1-200 characters with no empty slot or placeholder token",
+          "tags": [
+            "REQ-022.3",
+            "REQ-021.3"
+          ]
+        }
+      ],
+      "dod": [],
+      "deps": [
+        "E06-S01",
+        "E01-S03"
+      ],
+      "notes": "Share the tier-definition strings with E08-S04's legend."
+    },
+    {
+      "key": "E06-S06",
+      "title": "See the spot's chart grid with my hand highlighted after an Advanced answer",
+      "type": "feature",
+      "milestone": "M2",
+      "priority": "High",
+      "risk": "medium",
+      "skeleton": false,
+      "role": "learner",
+      "want": "the spot's 13x13 chart grid with my hand's cell highlighted in Advanced feedback",
+      "benefit": "I see my hand in the context of the whole range for that spot",
+      "context": "Reuses E08-S01's grid: 13x13, pairs on the diagonal, suited above, offsuit below; each cell shows hand class and action letter (R, C, F; K for the chart's call in BB limpers) on its action colour, borderline cells marked. The card's cell is highlighted by an outline/marker that does not depend on colour and is named in its accessible label. The feedback with the grid must still fit 375 x 667 without vertical scrolling (DoD).",
+      "acs": [
+        {
+          "text": "Given an Advanced card AKs in HJ raise is answered, When the feedback is shown, Then the HJ raise 13x13 grid is shown with 169 cells and only the AKs cell highlighted",
+          "tags": [
+            "REQ-021.4"
+          ]
+        },
+        {
+          "text": "Given an Advanced card 72o in BB limpers is answered, When the feedback grid is shown, Then it is the BB limpers grid, the 72o cell shows K and is highlighted",
+          "tags": [
+            "REQ-021.4"
+          ]
+        },
+        {
+          "text": "Given an Advanced card dealt in CO limpers, When the feedback grid is read, Then each cell shows its action letter and borderline cells such as K9s carry the borderline mark, matching the chart viewer's CO limpers grid",
+          "tags": [
+            "REQ-021.4",
+            "REQ-046.2"
+          ]
+        },
+        {
+          "text": "Given the feedback grid, When it is viewed in greyscale or read by a screen reader, Then the highlighted cell is identifiable by a non-colour marker and an accessible name such as \"AKs, raise, your hand\"",
+          "tags": [
+            "REQ-046.2"
+          ]
+        }
+      ],
+      "dod": [
+        {
+          "text": "e2e: Advanced feedback with the grid has no horizontal scroll at 320 px and passes axe in Chromium and WebKit",
+          "tags": [
+            "REQ-021.4"
+          ]
+        },
+        {
+          "text": "e2e: Advanced feedback with the grid fits a 375 x 667 viewport without vertical scrolling in Chromium and WebKit",
+          "tags": [
+            "REQ-047.3"
+          ]
+        }
+      ],
+      "deps": [
+        "E06-S02",
+        "E08-S01"
+      ],
+      "notes": "Factor E08-S01's grid into a shared component taking a highlight prop."
+    },
+    {
+      "key": "E06-S07",
+      "title": "See the tier grid with my hand highlighted after a Basic answer",
+      "type": "feature",
+      "milestone": "M2",
+      "priority": "High",
+      "risk": "low",
+      "skeleton": false,
+      "role": "learner",
+      "want": "the 13x13 tier grid with my hand's cell highlighted in Basic feedback",
+      "benefit": "I see where my hand sits among all 169 hands",
+      "context": "Reuses E08-S04's Tiers grid: each cell coloured by tier and showing its tier number 1-5 (1 Premium, 2 Strong, 3 Playable, 4 Speculative, 5 Trash) beside the hand class, with the tier name in its accessible label. The hand's cell (the class, not the concrete suits) is highlighted with a non-colour marker.",
+      "acs": [
+        {
+          "text": "Given a Basic card for AhKd (AKo) is answered, When the feedback is shown, Then a 13x13 tier grid of 169 cells is shown with only the AKo cell highlighted",
+          "tags": [
+            "REQ-021.5"
+          ]
+        },
+        {
+          "text": "Given the Basic feedback tier grid, When its cells are read, Then each shows its tier number beside the hand class (for example AA 1, 22 4, 72o 5) on its tier colour, and the counts are 6, 14, 21, 32 and 96 for tiers 1-5",
+          "tags": [
+            "REQ-021.5",
+            "REQ-046.2"
+          ]
+        },
+        {
+          "text": "Given the Basic feedback tier grid, When it is viewed in greyscale or read by a screen reader, Then each cell's tier is given by its number and accessible tier name and the highlighted cell by a non-colour marker and the words \"your hand\"",
+          "tags": [
+            "REQ-046.2"
+          ]
+        }
+      ],
+      "dod": [
+        {
+          "text": "e2e: Basic feedback with the grid has no horizontal scroll at 320 px and passes axe in Chromium and WebKit",
+          "tags": [
+            "REQ-021.5"
+          ]
+        },
+        {
+          "text": "e2e: Basic feedback with the tier grid fits a 375 x 667 viewport without vertical scrolling in Chromium and WebKit",
+          "tags": [
+            "REQ-047.3"
+          ]
+        }
+      ],
+      "deps": [
+        "E06-S01",
+        "E08-S04"
+      ],
+      "notes": "Same shared grid component as E06-S06."
+    },
+    {
+      "key": "E06-S08",
+      "title": "See Time's up and the chart answer when a card times out",
+      "type": "feature",
+      "milestone": "M3",
+      "priority": "Medium",
+      "risk": "low",
+      "skeleton": false,
+      "role": "learner",
+      "want": "the feedback to show \"Time's up\" with the chart answer when my timer runs out",
+      "benefit": "I still learn the right play when I was too slow",
+      "context": "When a card is graded as timed out (E01-S10: answer \"Time-out\", Wrong, not Major; the countdown itself is E10's), the feedback shows \"Time's up\" instead of a learner answer, the grade Wrong without \"Major\", and the chart answer (Advanced: chart action, plus any \"also OK\" alternative; Basic: the hand's tier), with the reason and grid as for any answer. Continue rules are unchanged. Tests may drive the time-out through the grading entry point without the E10 timer.",
+      "acs": [
+        {
+          "text": "Given an Advanced card AA in UTG unopened that times out, When the feedback is shown, Then it shows \"Time's up\", the grade \"Wrong\" without \"Major\" and the chart answer Raise",
+          "tags": [
+            "REQ-008.2"
+          ]
+        },
+        {
+          "text": "Given a Basic card for a Strong hand that times out, When the feedback is shown, Then it shows \"Time's up\", \"Wrong\" without \"Major\" and the hand's tier Strong",
+          "tags": [
+            "REQ-008.2"
+          ]
+        }
+      ],
+      "dod": [],
+      "deps": [
+        "E06-S03",
+        "E01-S10"
+      ],
+      "notes": "End-to-end check with a real 3 s timer belongs with E10's timer story; this story proves the feedback for a timed-out grade."
+    },
+    {
+      "key": "E06-S09",
+      "title": "Keep card and feedback motion short and off when I ask for reduced motion",
+      "type": "feature",
+      "milestone": "M3",
+      "priority": "Medium",
+      "risk": "low",
+      "skeleton": false,
+      "role": "learner",
+      "want": "short drill transitions that switch off with my reduced-motion setting",
+      "benefit": "drilling stays fast and comfortable",
+      "context": "Only two kinds of motion are allowed in the app: the card deal transition (Basic and Advanced cards) and the feedback transition. Each lasts at most 200 ms. When the system's prefers-reduced-motion is reduce, both are off (instant). No other screen animates.",
+      "acs": [
+        {
+          "text": "Given default motion settings, When a card is dealt and when feedback appears, Then each transition's total duration (delay + duration) is at most 200 ms",
+          "tags": [
+            "REQ-050.4"
+          ]
+        },
+        {
+          "text": "Given the browser emulates prefers-reduced-motion: reduce, When a card is dealt and feedback appears, Then no transition or animation runs (computed durations are 0)",
+          "tags": [
+            "REQ-050.4"
+          ]
+        },
+        {
+          "text": "Given every screen other than the drill card and feedback, When the page's running animations are listed, Then there are none",
+          "tags": [
+            "REQ-050.4"
+          ]
+        }
+      ],
+      "dod": [],
+      "deps": [
+        "E06-S02"
+      ],
+      "notes": "Use CSS transitions with a single duration token and a prefers-reduced-motion media query; Playwright can emulate reducedMotion and read document.getAnimations()."
+    }
+  ]
+}

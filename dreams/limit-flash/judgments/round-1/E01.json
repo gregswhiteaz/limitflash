@@ -1,0 +1,335 @@
+{
+  "scope": "E01",
+  "round": 1,
+  "clauses": [
+    {
+      "clause": "REQ-001.1",
+      "verdict": "covered",
+      "evidence": "E01-S02#AC1 (manifest fields and byte identity; see finding on how identity is tested)"
+    },
+    {
+      "clause": "REQ-001.2",
+      "verdict": "covered",
+      "evidence": "E01-S02#AC2"
+    },
+    {
+      "clause": "REQ-001.3",
+      "verdict": "covered",
+      "evidence": "E01-S02#AC3 (8,788 cells vs fixture)"
+    },
+    {
+      "clause": "REQ-001.4",
+      "verdict": "covered",
+      "evidence": "E01-S02#AC4, AC5 (verified against chart: UTG AJo = R*/F, AA = R, 72o = F)"
+    },
+    {
+      "clause": "REQ-001.5",
+      "verdict": "covered",
+      "evidence": "E01-S02#AC6"
+    },
+    {
+      "clause": "REQ-002.1",
+      "verdict": "covered",
+      "evidence": "E01-S05#AC1"
+    },
+    {
+      "clause": "REQ-002.2",
+      "verdict": "covered",
+      "evidence": "E01-S05#AC2"
+    },
+    {
+      "clause": "REQ-002.3",
+      "verdict": "partial",
+      "evidence": "E01-S05#AC3 names only 3 of the 5 excluded spots; full clause is only confirmed by E05-S07#AC3"
+    },
+    {
+      "clause": "REQ-003.1",
+      "verdict": "covered",
+      "evidence": "E01-S06#AC1"
+    },
+    {
+      "clause": "REQ-003.2",
+      "verdict": "covered",
+      "evidence": "E01-S06#AC2"
+    },
+    {
+      "clause": "REQ-004.1",
+      "verdict": "covered",
+      "evidence": "E01-S03#AC1, AC6 (golden table)"
+    },
+    {
+      "clause": "REQ-004.2",
+      "verdict": "covered",
+      "evidence": "E01-S03#AC2, AC6 (golden table)"
+    },
+    {
+      "clause": "REQ-004.3",
+      "verdict": "covered",
+      "evidence": "E01-S03#AC3, AC6 (golden table)"
+    },
+    {
+      "clause": "REQ-004.4",
+      "verdict": "covered",
+      "evidence": "E01-S03#AC4, AC6 (golden table)"
+    },
+    {
+      "clause": "REQ-004.5",
+      "verdict": "covered",
+      "evidence": "E01-S03#AC5, AC6 (golden table)"
+    },
+    {
+      "clause": "REQ-004.6",
+      "verdict": "covered",
+      "evidence": "E01-S03#AC6 (6/14/21/32/96 re-computed from chart and confirmed)"
+    },
+    {
+      "clause": "REQ-004.7",
+      "verdict": "covered",
+      "evidence": "E01-S04#AC1 (20 boundary hands re-computed from chart and confirmed)"
+    },
+    {
+      "clause": "REQ-004.8",
+      "verdict": "covered",
+      "evidence": "E01-S03#AC7"
+    },
+    {
+      "clause": "REQ-005.1",
+      "verdict": "covered",
+      "evidence": "E01-S07#AC1, AC5"
+    },
+    {
+      "clause": "REQ-005.2",
+      "verdict": "covered",
+      "evidence": "E01-S07#AC2 (count 48 is wrong, see finding), AC5"
+    },
+    {
+      "clause": "REQ-005.3",
+      "verdict": "covered",
+      "evidence": "E01-S07#AC3, AC4, AC5; E01-S08#AC6"
+    },
+    {
+      "clause": "REQ-005.4",
+      "verdict": "covered",
+      "evidence": "E01-S07#AC1, AC2"
+    },
+    {
+      "clause": "REQ-006.1",
+      "verdict": "covered",
+      "evidence": "E01-S08#AC1, AC7"
+    },
+    {
+      "clause": "REQ-006.2",
+      "verdict": "covered",
+      "evidence": "E01-S08#AC2, AC7"
+    },
+    {
+      "clause": "REQ-006.3",
+      "verdict": "covered",
+      "evidence": "E01-S08#AC3, AC7"
+    },
+    {
+      "clause": "REQ-006.4",
+      "verdict": "covered",
+      "evidence": "E01-S08#AC4, AC7"
+    },
+    {
+      "clause": "REQ-006.5",
+      "verdict": "covered",
+      "evidence": "E01-S08#AC5, AC7"
+    },
+    {
+      "clause": "REQ-006.6",
+      "verdict": "covered",
+      "evidence": "E01-S08#AC6, AC7 (see LOW finding: clause is vacuous on chart v1 data)"
+    },
+    {
+      "clause": "REQ-007.1",
+      "verdict": "covered",
+      "evidence": "E01-S04#AC2, AC7"
+    },
+    {
+      "clause": "REQ-007.2",
+      "verdict": "covered",
+      "evidence": "E01-S04#AC3, AC7"
+    },
+    {
+      "clause": "REQ-007.3",
+      "verdict": "covered",
+      "evidence": "E01-S04#AC5, AC7"
+    },
+    {
+      "clause": "REQ-007.4",
+      "verdict": "covered",
+      "evidence": "E01-S04#AC6, AC7"
+    },
+    {
+      "clause": "REQ-008.1",
+      "verdict": "covered",
+      "evidence": "E01-S09#AC5, AC6"
+    },
+    {
+      "clause": "REQ-009.1",
+      "verdict": "covered",
+      "evidence": "E01-S11#AC1, AC2"
+    },
+    {
+      "clause": "REQ-009.2",
+      "verdict": "covered",
+      "evidence": "E01-S11#AC3"
+    },
+    {
+      "clause": "REQ-009.3",
+      "verdict": "covered",
+      "evidence": "E01-S11#AC1, AC5"
+    },
+    {
+      "clause": "REQ-009.4",
+      "verdict": "covered",
+      "evidence": "E01-S11#AC4"
+    },
+    {
+      "clause": "REQ-042.1",
+      "verdict": "covered",
+      "evidence": "E01-S09#AC1-AC4"
+    },
+    {
+      "clause": "REQ-042.2",
+      "verdict": "covered",
+      "evidence": "E01-S09#AC1"
+    },
+    {
+      "clause": "REQ-042.4",
+      "verdict": "covered",
+      "evidence": "E01-S09#AC1, AC3, AC4"
+    },
+    {
+      "clause": "REQ-047.1",
+      "verdict": "covered",
+      "evidence": "E01-S01#AC4"
+    },
+    {
+      "clause": "REQ-048.1",
+      "verdict": "covered",
+      "evidence": "E01-S01#AC6"
+    },
+    {
+      "clause": "REQ-048.2",
+      "verdict": "covered",
+      "evidence": "E01-S01#AC7"
+    },
+    {
+      "clause": "REQ-048.3",
+      "verdict": "covered",
+      "evidence": "E01-S12#AC1-AC3"
+    },
+    {
+      "clause": "REQ-048.4",
+      "verdict": "covered",
+      "evidence": "E01-S01#AC5"
+    },
+    {
+      "clause": "REQ-052.1",
+      "verdict": "covered",
+      "evidence": "E01-S01#AC3"
+    },
+    {
+      "clause": "REQ-052.2",
+      "verdict": "covered",
+      "evidence": "E01-S01#AC1, AC2"
+    },
+    {
+      "clause": "REQ-056.1",
+      "verdict": "covered",
+      "evidence": "E01-S11#AC1 (plan key E01-S11, TASK-1.12)"
+    },
+    {
+      "clause": "REQ-056.2",
+      "verdict": "covered",
+      "evidence": "E01-S11#AC2, AC3 (TASK-1.12)"
+    }
+  ],
+  "findings": [
+    {
+      "id": "J-E01-E01-S05#AC3-partial",
+      "severity": "HIGH",
+      "class": "partial-must",
+      "owner": "weaver",
+      "location": "E01-S05#AC3 (TASK-1.6)",
+      "evidence": "REQ-002.3 (Must) says no card uses one of the 5 excluded spots. AC3 lists only UTG raise, UTG raise-and-calls and UTG re-raise-not-mine, while AC2 of the same story names all 5. An implementation that dealt UTG+1 raise-and-calls or UTG+1 re-raise-not-mine would still pass. The full check exists only in E05-S07#AC3. This would be CRITICAL if E05-S07 did not cover it.",
+      "fix": "Change AC3 to: Given a fixed seed, When 10,000 Advanced cards are drawn, Then none uses UTG raise, UTG raise-and-calls, UTG re-raise-not-mine, UTG+1 raise-and-calls or UTG+1 re-raise-not-mine [REQ-002.3]"
+    },
+    {
+      "id": "J-E01-E01-S07#AC2-wrong-count",
+      "severity": "HIGH",
+      "class": "ac-contradicts-requirement",
+      "owner": "weaver",
+      "location": "E01-S07#AC2 (TASK-1.7)",
+      "evidence": "AC2 says 'each of the other 48 drillable spots'. REQ-002.2 gives 47 drillable spots, so the others besides BB limpers number 46. The AC cannot be satisfied as written and contradicts E01-S05#AC2.",
+      "fix": "Replace '48' with '46' (every drillable spot except BB limpers)"
+    },
+    {
+      "id": "J-E01-E01-S01#AC1-e2e-no-screen",
+      "severity": "MEDIUM",
+      "class": "hidden-dependency",
+      "owner": "weaver",
+      "location": "E01-S01#AC1, AC4 (TASK-1.1)",
+      "evidence": "S01 requires `npm run e2e` to exit 0 and every spec to run in two browsers at 3 viewports, but the description says Home and every screen come from E02. With no page or spec, Playwright exits non-zero. The story cannot meet its own AC alone.",
+      "fix": "Add a minimal app shell and one smoke e2e spec to S01, or make the smoke page part of the AC, so the e2e command has something to run"
+    },
+    {
+      "id": "J-E01-E01-S02#AC1-byte-identity-test",
+      "severity": "MEDIUM",
+      "class": "not-implementable-as-written",
+      "owner": "weaver",
+      "location": "E01-S02#AC1 (TASK-1.2)",
+      "evidence": "AC1 says the 'chart test' shows the bundled file is byte-identical to TLH Trainer's file, but CI has no access to the limitholdem repo. The only testable form is the checksum against the manifest. The planned SHA 985159dc...edcf5 is in the Notes, not in the AC. I recomputed it from limitholdem and it matches.",
+      "fix": "Rewrite AC1: the bundled file's SHA-256 equals 985159dcadaa124f6abd45b1eb0cc90be4ead99472f9e2a544685c86e40edcf5 and the manifest records that value, the source path and version 1"
+    },
+    {
+      "id": "J-E01-E01-S12-no-benefit",
+      "severity": "MEDIUM",
+      "class": "vague-benefit",
+      "owner": "weaver",
+      "location": "E01-S12 (TASK-1.5), E01-S01 (TASK-1.1)",
+      "evidence": "S01 and S12 are typed task and have no 'As a ... I want ... so that' text. They are valid enablers, but the user value is only implied. S12 is needed by E04-S01 in M1; its stated benefit is 'tests are deterministic'.",
+      "fix": "Add a so-that clause naming the user outcome (reproducible card dealing and decks, trustworthy tests), or state in the description the user story each enabler unblocks"
+    },
+    {
+      "id": "J-E01-E01-pure-logic-slices",
+      "severity": "MEDIUM",
+      "class": "not-vertical",
+      "owner": "weaver",
+      "location": "E01-S02, S03, S05, S06, S07, S09, S11",
+      "evidence": "These stories are typed feature and written as learner stories, but each is a pure module with no user-observable AC (S03 Notes: 'Pure module, no UI'; S07: 'buttons are E05's'; S06: formatter used by E05/E09/E10). The epic is effectively a domain layer. Value is realised only via E04-E10. Acceptable only because E04+ stories depend on them.",
+      "fix": "Keep, but type them task/chore (enablers) or fold each into the first user story that shows it. Make sure each is a dependency of a user story (already true for most)"
+    },
+    {
+      "id": "J-E01-E01-S09-record-values",
+      "severity": "LOW",
+      "class": "imprecise-ac",
+      "owner": "weaver",
+      "location": "E01-S09#AC1, AC4 (TASK-1.9)",
+      "evidence": "AC1 says 'grade, Major flag' without values, although AKs in HJ raise answered Raise has a determinable grade. AC4 does not state the spot for a lesson card, though lessons 2-7 use Advanced spots. REQ-042.1 includes 'spot (Advanced)'.",
+      "fix": "State exact grade and Major in AC1 (Correct, false if the chart cell is raise), and state in AC4 that the spot is present for an Advanced lesson card"
+    },
+    {
+      "id": "J-E01-E01-S08#AC6-REQ-006.6-vacuous",
+      "severity": "LOW",
+      "class": "weak-ac",
+      "owner": "weaver",
+      "location": "E01-S08#AC6, AC7 (TASK-1.8)",
+      "evidence": "REQ-006.6 'A Check is never Major'. On chart v1 no Trash hand has a raise cell in BB limpers (checked), so Check-on-raise-cell is Wrong but already non-Major under REQ-006.4 (Fold only) and REQ-006.5. The AC would pass even if the clause were ignored.",
+      "fix": "Add a synthetic-chart case (Trash hand, BB limpers, cell raise, answer Check -> Wrong, not Major) or tag the AC as a regression guard only"
+    },
+    {
+      "id": "J-E01-E01-S01#AC3-axe",
+      "severity": "LOW",
+      "class": "wording",
+      "owner": "weaver",
+      "location": "E01-S01#AC3 (TASK-1.1)",
+      "evidence": "REQ-052's statement includes 'e2e ... with axe'. S01's CI AC does not mention axe. REQ-046.1 is confirmed in E02-S13, so there is no real gap.",
+      "fix": "Add 'including the axe scan' to S01#AC3 or note E02-S13 as the owner"
+    }
+  ],
+  "summary": "E01 covers its clauses well. I recomputed the chart-derived values from limitholdem full-ring.json: tier counts 6/14/21/32/96, 20 boundary hands, and the AJo, JJ, QJs, AQs and KQo examples are all correct. Defects: S05#AC3 omits two excluded spots (REQ-002.3 partial), S07#AC2 says 48 other spots where 46 is correct, S01 needs a screen to run e2e, and most stories are pure-logic with no observable behaviour."
+}

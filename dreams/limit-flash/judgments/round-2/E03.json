@@ -1,0 +1,111 @@
+{
+ "scope": "E03",
+ "round": 2,
+ "clauses": [
+  {
+   "clause": "REQ-010.1",
+   "verdict": "covered",
+   "evidence": "E03-S01#AC1 Learn listed first, before Basic drill; opens Learn and returns"
+  },
+  {
+   "clause": "REQ-010.4",
+   "verdict": "covered",
+   "evidence": "E03-S05#AC1,AC4,AC5"
+  },
+  {
+   "clause": "REQ-010.5",
+   "verdict": "covered",
+   "evidence": "E03-S05#AC2 (drill card), AC3 (one lesson practice card, lesson not completed), AC5 (persists across restart)"
+  },
+  {
+   "clause": "REQ-012.1",
+   "verdict": "covered",
+   "evidence": "E03-S08#AC1 exactly 7 titles in order; E03-S01#AC2, E03-S06#AC1"
+  },
+  {
+   "clause": "REQ-012.2",
+   "verdict": "covered",
+   "evidence": "E03-S01#AC6 boundary test (2/7 pages, 121 words, no example fail; 3/6, 120 pass), AC7; E03-S06#AC2, S07#AC1, S08#AC2"
+  },
+  {
+   "clause": "REQ-012.3",
+   "verdict": "covered",
+   "evidence": "E03-S02#AC1-2,6; S06#AC3-4; S07#AC2-4; S08#AC3-4 with scope and no repeats per lesson"
+  },
+  {
+   "clause": "REQ-012.4",
+   "verdict": "covered",
+   "evidence": "E03-S03#AC1-5 (all Wrong still completes, 4 of 5 does not, survives restart)"
+  },
+  {
+   "clause": "REQ-012.5",
+   "verdict": "covered",
+   "evidence": "E03-S04#AC1-5"
+  },
+  {
+   "clause": "REQ-013.1",
+   "verdict": "covered",
+   "evidence": "E03-S01#AC3; S06#AC2; S07#AC1; S08#AC2"
+  },
+  {
+   "clause": "REQ-013.2",
+   "verdict": "covered",
+   "evidence": "E03-S01#AC4-5 (mutated test chart fails and names lesson, page, reference)"
+  },
+  {
+   "clause": "REQ-014.1",
+   "verdict": "covered",
+   "evidence": "E03-S09#AC1-2 Basic/Advanced fresh install; E03-S11#AC1-2 Focus"
+  },
+  {
+   "clause": "REQ-014.2",
+   "verdict": "covered",
+   "evidence": "E03-S02#AC3-5; S06#AC5; S07#AC5; S08#AC5; S04#AC2; S12#AC4"
+  },
+  {
+   "clause": "REQ-014.3",
+   "verdict": "covered",
+   "evidence": "E03-S12#AC1-3 (selector drops mode Lesson: accuracy 80.0% over 10, level 2 stays locked, totals 0); E05-S06#AC8; recall in E09-S04#AC8. E03-S12#AC4 itself only checks record kept and due, see LOW finding"
+  },
+  {
+   "clause": "REQ-034.4",
+   "verdict": "covered",
+   "evidence": "E03-S10#AC1-4 (no countdown at 3 s, not timed out at 5 s, records timed-out false, Basic drill afterwards timed)"
+  },
+  {
+   "clause": "REQ-042.4",
+   "verdict": "covered",
+   "evidence": "E03-S02#AC4 (mode Lesson, lesson id, no deck id), E03-S06#AC5"
+  }
+ ],
+ "findings": [
+  {
+   "id": "J-E03-E03-S09#AC3-mention-tag",
+   "severity": "LOW",
+   "class": "mention-tag",
+   "owner": "weaver",
+   "location": "E03-S09#AC3",
+   "evidence": "AC3 tags REQ-010.4 but only uses 'Start here' as a precondition and asserts no lesson prompt appears; REQ-010.4 is confirmed by E03-S05#AC1,AC4. The tag would not make AC3 fail if the marker logic were wrong.",
+   "fix": "Drop REQ-010.4 from E03-S09#AC3's tags."
+  },
+  {
+   "id": "J-E03-E03-S12#AC4-recall-not-exercised",
+   "severity": "LOW",
+   "class": "weak-ac",
+   "owner": "weaver",
+   "location": "E03-S12#AC4",
+   "evidence": "AC4 tags REQ-014.3 (recall half) but only checks the lesson record is retained unflagged and the card is due in the next deck; the recall figure is not computed. E09-S04#AC8 does cover the recall computation with lesson records, so the clause is covered overall.",
+   "fix": "Note E09-S04#AC8 as the recall check, or add TASK-9.4 as dependency and assert recall in AC4."
+  },
+  {
+   "id": "J-E03-REQ-012.1-ambiguity",
+   "severity": "LOW",
+   "class": "ambiguity",
+   "owner": "user",
+   "location": "REQ-012.1",
+   "evidence": "REQ-012.1 names lesson 5 'Facing a raise (with raise and callers)'; E03-S08#AC1 uses the title 'Facing a raise' and treats the parenthesis as a scope note (E03-S07 scopes lesson 5 to raise and raise-and-calls). Reasonable but a guess.",
+   "fix": "User to confirm the exact lesson 5 title shown on the Learn screen."
+  }
+ ],
+ "summary": "All 15 E03 clauses covered. All round-1 HIGH findings fixed: lesson-vs-progress ACs split into E03-S12 with deps on selector and levels, E03-S05 now depends on TASK-7.3, E03-S08 on TASK-3.7, replay-seed AC made deterministic, and REQ-010.5 resolves the Start-here ambiguity. Only three LOW items remain."
+}

@@ -1,0 +1,58 @@
+---
+id: TASK-7.7
+title: End a deck early and see the summary so far
+status: To Do
+assignee: []
+created_date: '2026-12-06T05:19:00Z'
+updated_date: '2026-12-06T06:02:00Z'
+labels:
+  - dream-limit-flash
+milestone: m-1
+dependencies:
+  - TASK-7.4
+references:
+  - dreams/limit-flash/requirements.md
+documentation:
+  - doc-1
+  - doc-2
+parent_task_id: TASK-7
+priority: high
+type: feature
+ordinal: 64000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+As a learner, I want to end my deck at any point, so that I can stop when I am short of time and still see how I did.
+
+An 'End deck' control is available on every card and feedback screen of a deck. It ends the deck at once, with no confirmation, and shows the E07-S04 summary computed over the answered cards only. The deck record is set to status finished with its end time. Unanswered and pending retry cards are dropped and their boxes are unchanged.
+
+## Requirements covered
+- REQ-023 (Must): Decks — When the user starts a drill, the app shall deal a deck of the chosen size and end it with a summary.
+- REQ-057 (Must): Stored deck record — When a deck starts, the app shall store a deck record on the device and update it when the deck ends.
+
+Covers: REQ-023, REQ-057
+
+Plan key: E07-S05 · Dream: limit-flash
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Given a 20-card deck with 6 cards answered (5 Correct, 1 Wrong), When the learner picks "End deck", Then the summary shows at once with accuracy "83.3%", Correct 5 and Wrong 1, and no further card is dealt [REQ-023.3]
+- [ ] #2 Given a deck with 0 cards answered, When the learner picks "End deck", Then the summary shows accuracy "—" and all counts 0 [REQ-023.3]
+- [ ] #3 Given a deck ended by "End deck", When its deck record is read, Then its status is finished and its end time is set [REQ-057.2]
+- [ ] #4 Given a deck ended by "End deck" after 6 cards, When the schedules are read, Then only the 6 answered cards changed box or due time [REQ-023.3]
+<!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [ ] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [ ] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [ ] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [ ] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [ ] #6 No new request to another origin is added [REQ-049.1]
+- [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
+- [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+<!-- DOD:END -->

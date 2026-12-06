@@ -1,0 +1,62 @@
+---
+id: TASK-2.4
+title: Launch the app with no network after the first visit
+status: To Do
+assignee: []
+created_date: '2026-12-06T05:19:00Z'
+updated_date: '2026-12-06T06:02:00Z'
+labels:
+  - dream-limit-flash
+milestone: m-1
+dependencies:
+  - TASK-2.2
+  - TASK-1.2
+references:
+  - dreams/limit-flash/requirements.md
+documentation:
+  - doc-1
+  - doc-2
+parent_task_id: TASK-2
+priority: high
+type: feature
+ordinal: 11000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+As a learner, I want to launch LimitFlash with no network after my first visit, so that I can drill anywhere, such as on a plane or in a casino with no signal.
+
+REQ-045: a service worker caches every asset the app needs on the first visit (045.1); with the network off, Home is interactive within 2 s of launch (Playwright, cached) (045.2). The full offline e2e across a deck, a lesson, the chart viewer and Progress (045.3) is E09's. Must work under the Pages project path (REQ-051.2). G-5.
+
+## Requirements covered
+- REQ-045 (Must): Offline launch — After the first visit, the app shall launch and run every screen with no network.
+- REQ-051 (Must): Hosting and deployment — The app shall be built by GitHub Actions and deployed to GitHub Pages from a public repository on every push to main whose checks pass.
+
+Covers: REQ-045, REQ-051
+
+## Notes
+TLH Trainer's precache plugin hashes the written files into the service worker (limitholdem/tools/pwa/precache-plugin.ts, src/pwa/service-worker.js, register-service-worker.ts). Same-origin only.
+
+Plan key: E02-S08 · Dream: limit-flash
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Given a first visit has finished, When the service worker's cache is compared with the build output, Then every built asset (HTML, scripts, styles, chart data, manifest and icons) is cached [REQ-045.1]
+- [ ] #2 Given a first visit has finished and the network is then turned off, When the app is launched again in Chromium and WebKit, Then Home is interactive within 2 s [REQ-045.2]
+- [ ] #3 Given the network is off after a first visit, When the app is launched and every screen registered in the route table is opened, Then each screen and the bundled chart data load from the cache with no failed request [REQ-045.1]
+- [ ] #4 Given the app is served under /limitflash/, When the service worker registers, Then its scope is /limitflash/ and offline launch works at that path [REQ-045.1, REQ-051.2]
+<!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [ ] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [ ] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [ ] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [ ] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [ ] #6 No new request to another origin is added [REQ-049.1]
+- [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
+- [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+<!-- DOD:END -->

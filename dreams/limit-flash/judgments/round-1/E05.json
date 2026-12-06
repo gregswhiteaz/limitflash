@@ -1,0 +1,196 @@
+{
+ "scope": "E05",
+ "round": 1,
+ "clauses": [
+  {
+   "clause": "REQ-016.1",
+   "verdict": "covered",
+   "evidence": "E05-S07#AC4 (suit rules), E05-S08#AC1"
+  },
+  {
+   "clause": "REQ-016.2",
+   "verdict": "covered",
+   "evidence": "E05-S08#AC2"
+  },
+  {
+   "clause": "REQ-016.3",
+   "verdict": "covered",
+   "evidence": "E05-S08#AC3, AC4"
+  },
+  {
+   "clause": "REQ-016.4",
+   "verdict": "covered",
+   "evidence": "E05-S09#AC1-AC5"
+  },
+  {
+   "clause": "REQ-016.5",
+   "verdict": "covered",
+   "evidence": "E05-S10#AC1-AC3"
+  },
+  {
+   "clause": "REQ-017.1",
+   "verdict": "covered",
+   "evidence": "E05-S02#AC1"
+  },
+  {
+   "clause": "REQ-017.2",
+   "verdict": "covered",
+   "evidence": "E05-S02#AC2, AC3"
+  },
+  {
+   "clause": "REQ-017.3",
+   "verdict": "covered",
+   "evidence": "E05-S03#AC1, AC2"
+  },
+  {
+   "clause": "REQ-017.4",
+   "verdict": "covered",
+   "evidence": "E05-S03#AC3"
+  },
+  {
+   "clause": "REQ-017.5",
+   "verdict": "covered",
+   "evidence": "E05-S04#AC1, AC2"
+  },
+  {
+   "clause": "REQ-017.6",
+   "verdict": "covered",
+   "evidence": "E05-S04#AC3"
+  },
+  {
+   "clause": "REQ-017.7",
+   "verdict": "covered",
+   "evidence": "E05-S05#AC1"
+  },
+  {
+   "clause": "REQ-017.8",
+   "verdict": "covered",
+   "evidence": "E05-S05#AC2, AC3"
+  },
+  {
+   "clause": "REQ-017.9",
+   "verdict": "covered",
+   "evidence": "E05-S01#AC1-AC6, generators' classifier ACs"
+  },
+  {
+   "clause": "REQ-018.1",
+   "verdict": "covered",
+   "evidence": "E05-S11#AC1, AC3"
+  },
+  {
+   "clause": "REQ-018.2",
+   "verdict": "covered",
+   "evidence": "E05-S11#AC2"
+  },
+  {
+   "clause": "REQ-019.1",
+   "verdict": "covered",
+   "evidence": "E05-S06#AC1, E05-S07#AC2"
+  },
+  {
+   "clause": "REQ-019.2",
+   "verdict": "covered",
+   "evidence": "E05-S06#AC2"
+  },
+  {
+   "clause": "REQ-019.3",
+   "verdict": "covered",
+   "evidence": "E05-S06#AC3, AC4 (44/50 locked, 45/50 unlocks, time-outs Wrong), AC8"
+  },
+  {
+   "clause": "REQ-019.4",
+   "verdict": "covered",
+   "evidence": "E05-S06#AC5"
+  },
+  {
+   "clause": "REQ-019.5",
+   "verdict": "covered",
+   "evidence": "E05-S06#AC6, AC7"
+  },
+  {
+   "clause": "REQ-046.3",
+   "verdict": "covered",
+   "evidence": "E05-S12#AC1-AC5 (and E04-S04 for tiers)"
+  },
+  {
+   "clause": "REQ-019.6",
+   "verdict": "covered",
+   "evidence": "owned by E07 (E07-S07#AC1-AC4); not in E05 scope"
+  }
+ ],
+ "findings": [
+  {
+   "id": "J-E05-TASK-5.1-not-vertical",
+   "severity": "HIGH",
+   "class": "not-vertical",
+   "owner": "weaver",
+   "location": "E05-S01 (TASK-5.1)",
+   "evidence": "TASK-5.1 has Type: task, no 'As a ... so that' statement, and delivers only a pure classifier; all six ACs are function-level and nothing a learner can see changes.",
+   "fix": "Fold the classifier into the first vertical slice (for example an unopened-spot Advanced card dealt end to end with its classifier check), or make it an enabler that is a dependency of that user story with a stated learner benefit."
+  },
+  {
+   "id": "J-E05-E05-S02..S07-horizontal-layers",
+   "severity": "MEDIUM",
+   "class": "single-layer",
+   "owner": "weaver",
+   "location": "E05-S02, S03, S04, S05, S06, S07 (TASK-5.4, 5.2, 5.3, 5.5, 5.6, 5.7)",
+   "evidence": "Six of twelve stories are pure-module logic (generators by situation family, level unlock function, dealer); the first learner-visible story is TASK-5.8. All ACs are property tests on functions.",
+   "fix": "Re-slice by learner outcome: first Level 1 end to end (generator + card + answer), then add limpers, raise, and so on, each carrying its generator and level rule. Keep pure modules but attach them to a visible slice."
+  },
+  {
+   "id": "J-E05-E05-S07-oversized",
+   "severity": "MEDIUM",
+   "class": "multi-capability",
+   "owner": "weaver",
+   "location": "E05-S07 (TASK-5.7)",
+   "evidence": "Story covers REQ-002, 016, 017, 019, 048 (5 requirements, rule is 1-3) and mixes spot choice, level gating, concrete suit deal and determinism.",
+   "fix": "Split concrete-deal (suit rules) from spot/level selection, or trim the Covers list to the clauses its ACs confirm."
+  },
+  {
+   "id": "J-E05-E05-S08-hidden-dep",
+   "severity": "MEDIUM",
+   "class": "hidden-dependency",
+   "owner": "weaver",
+   "location": "E05-S08 (TASK-5.8)",
+   "evidence": "Description uses 'E04's card component' for the hole cards, but TASK-5.8 depends only on TASK-1.10 and TASK-5.7; no edge to the E04 card story. Same for E05-S07 note on dealBasic and E05-S10 'mirror E04-S01'.",
+   "fix": "Add the E04 card-drawing story as a dependency of TASK-5.8, or state that the story draws its own cards."
+  },
+  {
+   "id": "J-E05-E05-S09-inexact-text",
+   "severity": "MEDIUM",
+   "class": "ac-inexact",
+   "owner": "weaver",
+   "location": "E05-S09#AC2-AC4",
+   "evidence": "AC2 and AC3 say the text 'names UTG's raise and MP's call' and AC4 'says the action has folded to the learner'; no exact string, while AC1 gives one. Description admits wording beyond the example is 'not a requirement'.",
+   "fix": "Pin exact strings for raise, call, re-raise and folded-to-you in the ACs (for example 'UTG raises, MP calls. You're on the CO.'), flagging them as the chosen wording."
+  },
+  {
+   "id": "J-E05-E05-S10#AC3-unobservable",
+   "severity": "MEDIUM",
+   "class": "ac-observability",
+   "owner": "weaver",
+   "location": "E05-S10#AC3, AC4",
+   "evidence": "ACs assert the answer 'is graded Correct' and 'no second answer is graded', but the feedback that shows grades is E06 and TASK-5.10 has no dependency on it; the learner sees nothing in this story after answering.",
+   "fix": "Phrase as the observable outcome available in this story (answer recorded/handed to feedback with grade) and state the E06 hand-off in an AC, or order after the feedback story."
+  },
+  {
+   "id": "J-E05-E05-S10#AC4-tag",
+   "severity": "LOW",
+   "class": "tag-overreach",
+   "owner": "weaver",
+   "location": "E05-S10#AC4, E05-S12#AC5",
+   "evidence": "'First answer stands' is tagged REQ-016.5 / REQ-046.3, but those clauses (answer buttons, keyboard shortcuts) would be met without it; no requirement asks for one-answer-per-card.",
+   "fix": "Remove the tag or add a requirement suggestion; REQ-016.5 and REQ-046.3 remain covered by other ACs."
+  },
+  {
+   "id": "J-E05-plan-keys-in-text",
+   "severity": "LOW",
+   "class": "wording",
+   "owner": "weaver",
+   "location": "E05 story descriptions",
+   "evidence": "Descriptions refer to 'E05-S09', 'E01-S05' while backlog IDs differ (Plan key E05-S03 is TASK-5.2, E05-S02 is TASK-5.4).",
+   "fix": "Reference backlog TASK IDs in descriptions."
+  }
+ ],
+ "summary": "22 E05 clauses covered; 0 CRITICAL; main weakness is horizontal slicing and a hidden dependency."
+}

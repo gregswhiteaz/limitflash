@@ -1,0 +1,63 @@
+---
+id: TASK-7.6
+title: Resume an unfinished deck from Home
+status: To Do
+assignee: []
+created_date: '2026-12-06T05:19:00Z'
+updated_date: '2026-12-06T06:02:00Z'
+labels:
+  - dream-limit-flash
+milestone: m-1
+dependencies:
+  - TASK-7.4
+  - TASK-7.5
+references:
+  - dreams/limit-flash/requirements.md
+documentation:
+  - doc-1
+  - doc-2
+parent_task_id: TASK-7
+priority: high
+type: feature
+ordinal: 55000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+As a learner, I want to continue a deck I left unfinished, so that an interrupted phone session does not lose my place.
+
+REQ-010.3 (Must) puts 'Resume deck' on Home in the MVP, so resuming ships in M2 (story map placed REQ-028 in M3). While an unfinished deck exists (deck record status in progress, stored in E02-S04's unfinished-deck slot), Home shows 'Resume deck' with its mode and cards remaining (total including retry cards added so far, minus answered). Picking it continues with the next unanswered card of the same deck; every answer given before closing stays recorded (saved before feedback, E07-S03). A finished or discarded deck shows no Resume entry.
+
+## Requirements covered
+- REQ-010 (Must): Home screen — When the app opens, the app shall show Home with an entry to each activity.
+- REQ-028 (Should): Resume an unfinished deck — When the app closes during a deck, the app shall keep every answer given and allow the rest of the deck to be resumed.
+
+Covers: REQ-010, REQ-028
+
+## Notes
+Store the deck's full card list (keys, suits, prior actions) at deck start so resuming is deterministic.
+
+Plan key: E07-S08 · Dream: limit-flash
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Given an Advanced deck of 20 with 5 cards answered and the page closed (e2e), When the app is launched again, Then Home shows "Resume deck" with mode Advanced and 15 cards remaining [REQ-010.3]
+- [ ] #2 Given that Home, When the learner picks "Resume deck", Then card 6 of the same deck is shown, the progress reads "5 / 20" and the 5 earlier answers are still recorded with the deck's id [REQ-028.2, REQ-028.1]
+- [ ] #3 Given a deck where card 2 was answered Wrong and the app closed after card 3, When the deck is resumed, Then the retry of card 2 still comes after 3 other cards and the total reads 21 [REQ-028.2]
+- [ ] #4 Given no deck in progress (fresh install, or the last deck finished), When Home opens, Then no "Resume deck" entry is shown [REQ-010.3]
+- [ ] #5 Given a resumed deck played to its last card, When the summary shows, Then it covers all 20 answers including the 5 from before closing [REQ-028.2]
+<!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [ ] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [ ] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [ ] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [ ] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [ ] #6 No new request to another origin is added [REQ-049.1]
+- [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
+- [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+<!-- DOD:END -->

@@ -1,0 +1,87 @@
+{
+ "scope": "E10",
+ "round": 2,
+ "clauses": [
+  {
+   "clause": "REQ-020.1",
+   "verdict": "covered",
+   "evidence": "E10-S07#AC2,AC3; E10-S05#AC1-AC4"
+  },
+  {
+   "clause": "REQ-020.2",
+   "verdict": "covered",
+   "evidence": "E10-S06#AC1,AC5,AC6"
+  },
+  {
+   "clause": "REQ-020.3",
+   "verdict": "covered",
+   "evidence": "E10-S06#AC2-AC4,AC7"
+  },
+  {
+   "clause": "REQ-020.5",
+   "verdict": "covered",
+   "evidence": "E10-S06#AC5 (round-1 user gap resolved by baseline v1.4)"
+  },
+  {
+   "clause": "REQ-033.1",
+   "verdict": "covered",
+   "evidence": "E10-S01#AC2,AC3,AC5"
+  },
+  {
+   "clause": "REQ-033.2",
+   "verdict": "covered",
+   "evidence": "E10-S02#AC1,AC2,AC4"
+  },
+  {
+   "clause": "REQ-033.3",
+   "verdict": "covered",
+   "evidence": "E10-S01#AC4, E10-S02#AC3"
+  },
+  {
+   "clause": "REQ-034.1",
+   "verdict": "covered",
+   "evidence": "E10-S03#AC1,AC2,AC7"
+  },
+  {
+   "clause": "REQ-034.2",
+   "verdict": "covered",
+   "evidence": "E10-S03#AC3-AC6"
+  },
+  {
+   "clause": "REQ-034.3",
+   "verdict": "covered",
+   "evidence": "E10-S04#AC1-AC3"
+  },
+  {
+   "clause": "REQ-008.1",
+   "verdict": "covered",
+   "evidence": "E10-S03#AC4,AC5"
+  },
+  {
+   "clause": "REQ-042.1",
+   "verdict": "covered",
+   "evidence": "E10-S05#AC5 (Focus mode)"
+  }
+ ],
+ "findings": [
+  {
+   "id": "J-E10-TASK-10.7-milestone-priority",
+   "severity": "MEDIUM",
+   "class": "milestone-sanity",
+   "owner": "weaver",
+   "location": "TASK-10.7 / TASK-10.1",
+   "evidence": "TASK-10.7 and TASK-10.1 are priority High but milestone m-2 (M3 Release 1) because REQ-010 (Must) and REQ-042 (Must) are tagged; the Focus clauses are Should. REQ-010.1 (Must) lists the Focus drill entry on Home, so the M2 MVP (described as all Must requirements) ships a Home without it.",
+   "fix": "Set priority to Medium to match REQ-020, and state that the Focus entry on Home is deliberately M3 (or record the REQ-010.1 deviation in the story map); or keep the entry in M2 as a disabled placeholder."
+  },
+  {
+   "id": "J-E10-TASK-10.6#AC2-count",
+   "severity": "LOW",
+   "class": "wording",
+   "owner": "weaver",
+   "location": "TASK-10.6#AC2",
+   "evidence": "'the other 24 group and level combinations can be chosen' while the AC iterates the four seat groups x 6 levels (24 combinations, 18 enabled); 24 only holds if Any is counted (5 x 6 = 30, 6 empty). Ambiguous for the test author.",
+   "fix": "Say 'the other 18 combinations of Early, Middle, Late and Blinds with levels 1-6' (Any group is AC3)."
+  }
+ ],
+ "summary": "Round-1 findings fixed: REQ-020.5 now covered by E10-S06#AC5, Focus chooser (10.7) split from start (10.1), Settings deck size in M2 with rationale. Two non-blocking issues remain."
+}

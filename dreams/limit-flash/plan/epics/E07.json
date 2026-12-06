@@ -1,0 +1,865 @@
+{
+ "epic": "E07",
+ "stories": [
+  {
+   "key": "E07-S01",
+   "title": "Schedule each card in five Leitner boxes",
+   "type": "task",
+   "milestone": "M2",
+   "priority": "High",
+   "risk": "high",
+   "skeleton": false,
+   "benefit": "cards I get wrong come back sooner and cards I know wait longer",
+   "context": "Enabler (pure scheduling module) for the deck stories E07-S02, E07-S03 and E07-S16. Learner benefit: cards answered Wrong return in the next deck and cards known wait up to 21 days; the learner observes this through E07-S03 (a card missed in one deck is dealt first in the next). Tested with an injectable fake clock for every transition (REQ-024 fit). A card is a hand class in Basic mode and a hand class in a drillable spot in Advanced mode (Focus cards are Advanced cards). First answer: Correct -> box 2, Acceptable or Wrong (including time-out) -> box 1. Later answers: Correct moves up one box (max 5), Acceptable keeps the box, Wrong moves to box 1. Due after: box 1 at once, box 2 after 1 day, box 3 after 3 days, box 4 after 7 days, box 5 after 21 days. Scheduling uses the device clock; a clock moved backwards never makes a card due earlier than it was. Retry cards (REQ-023.5, E07-S06) never change a box; the caller skips them. Grades come from E01-S04 / E01-S08; schedules are stored through E02-S04.",
+   "acs": [
+    {
+     "text": "Given a Basic card never answered, When it is answered Correct, Then it goes to box 2; and When a different never-answered card is answered Acceptable or Wrong, Then it goes to box 1",
+     "tags": [
+      "REQ-024.1"
+     ]
+    },
+    {
+     "text": "Given a card in box 3, When it is answered Correct, Then it moves to box 4; Acceptable keeps it in box 3; Wrong moves it to box 1",
+     "tags": [
+      "REQ-024.2"
+     ]
+    },
+    {
+     "text": "Given a card in box 5, When it is answered Correct, Then it stays in box 5",
+     "tags": [
+      "REQ-024.2"
+     ]
+    },
+    {
+     "text": "Given a fake clock at 2026-01-10 12:00, When a card lands in box 1, 2, 3, 4 or 5, Then it is due at 2026-01-10 12:00, 2026-01-11 12:00, 2026-01-13 12:00, 2026-01-17 12:00 or 2026-01-31 12:00 respectively",
+     "tags": [
+      "REQ-024.3"
+     ]
+    },
+    {
+     "text": "Given a card in box 2 due 2026-01-11 12:00, When the fake clock reads 2026-01-11 11:59, Then the card is not due; and at 2026-01-11 12:00, Then it is due",
+     "tags": [
+      "REQ-024.3"
+     ]
+    },
+    {
+     "text": "Given AKs answered as a Basic card and AKs answered in HJ raise and in CO unopened as Advanced cards, When their schedules are read, Then there are three separate cards (Basic AKs, HJ raise AKs, CO unopened AKs), each with its own box and due time",
+     "tags": [
+      "REQ-024.4"
+     ]
+    },
+    {
+     "text": "Given a card answered Correct into box 3 at 2026-01-10 12:00 (due 2026-01-13 12:00), When the device clock is moved back to 2026-01-08 and the card is answered Correct again, Then it moves to box 4 with a due time no earlier than 2026-01-17 12:00",
+     "tags": [
+      "REQ-024.5"
+     ]
+    },
+    {
+     "text": "Given stored schedules and the device clock moved back 5 days, When the due cards are listed, Then no card has a due time earlier than before the clock moved",
+     "tags": [
+      "REQ-024.5"
+     ]
+    }
+   ],
+   "dod": [],
+   "deps": [
+    "E01-S04",
+    "E01-S08",
+    "E01-S05"
+   ],
+   "notes": "Compute the next due time from the later of now and the card's last answer time. Card key: 'basic:<class>' or 'adv:<seat>:<situation>:<class>'. Keep the module free of storage imports (REQ-048.1)."
+  },
+  {
+   "key": "E07-S02",
+   "title": "Build a deck with due cards first, then new cards",
+   "type": "task",
+   "milestone": "M2",
+   "priority": "High",
+   "risk": "high",
+   "skeleton": false,
+   "benefit": "I revisit what I am forgetting while still meeting new hands",
+   "context": "Enabler (seeded deck builder) for E07-S03, E07-S16, E07-S11 and E07-S12; the learner sees its output as the cards dealt in a deck (E07-S03 AC3: due cards dealt first). Seeded deck builder (E01-S12's seeded source) over the stored schedules (E07-S01) and answer history. Due cards of the deck's mode, oldest due first, fill up to 60% of the deck rounded down (20 -> 12, 10 -> 6, 30 -> 18, 50 -> 30); for Advanced decks only cards in unlocked levels (E05-S06) count. New cards fill the rest. Basic new cards are drawn uniformly from hand classes never answered in Basic (E04-S02 card set). Advanced new cards pick a drillable spot (E01-S05) uniformly from the unlocked levels, then a hand class; in M2 the hand class is drawn uniformly from the spot's never-answered classes, and E07-S13 (M3) replaces that with the REQ-026 edge mix and limits re-raise spots to reachable hands (REQ-018, a Should delivered in M3). When new cards run out, cards due soonest fill the remainder. No card appears twice in a deck (retry cards of REQ-023.4 excepted). Concrete suits and prior actions come from E04-S02 / E05-S07's dealer for the chosen card. Same seed and same stored state give the same deck.",
+   "acs": [
+    {
+     "text": "Given 15 Basic cards due and a deck size of 20, When a Basic deck is built, Then its first 12 cards are due cards in order of due time, oldest first, and the other 8 are new cards",
+     "tags": [
+      "REQ-025.1",
+      "REQ-025.2"
+     ]
+    },
+    {
+     "text": "Given 4 Basic cards due and a deck size of 20, When a Basic deck is built, Then it holds those 4 due cards and 16 new cards",
+     "tags": [
+      "REQ-025.1",
+      "REQ-025.2"
+     ]
+    },
+    {
+     "text": "Given Advanced cards due in levels 1 and 3 while only levels 1 and 2 are unlocked, When an Advanced deck is built, Then no due level-3 card is in the deck, and Basic due cards are never in an Advanced deck",
+     "tags": [
+      "REQ-025.1"
+     ]
+    },
+    {
+     "text": "Given 160 of the 169 hand classes already answered in Basic and none due, When a 20-card Basic deck is built, Then it holds the 9 never-answered classes followed by the 11 cards due soonest",
+     "tags": [
+      "REQ-025.2",
+      "REQ-025.4"
+     ]
+    },
+    {
+     "text": "Given a fixed seed and an empty Basic history, When 10,000 Basic decks of 20 are built (property test, 200,000 new-card draws), Then no deck repeats a card and each of the 169 hand classes is drawn as a new card within 20% of the uniform share (1,183 draws, so between 947 and 1,420)",
+     "tags": [
+      "REQ-025.3",
+      "REQ-025.4"
+     ]
+    },
+    {
+     "text": "Given levels 1 and 2 are unlocked, an empty history and a fixed seed, When 1,000 Advanced decks are built, Then every new card is in a drillable unopened or limpers spot, each of those spots is picked within 20% of the uniform share, and no deck repeats a card",
+     "tags": [
+      "REQ-025.5",
+      "REQ-025.3"
+     ]
+    },
+    {
+     "text": "Given the same seed and the same stored schedules and history, When a deck is built twice, Then both decks hold the same cards with the same suits and prior actions in the same order; and a different seed gives a different deck",
+     "tags": [
+      "REQ-025.6"
+     ]
+    },
+    {
+     "text": "Given a fixed seed, no due cards and exactly 30 Basic hand classes never answered, When 3,000 Basic decks of 10 are built from that same stored state, Then every new card is one of those 30 classes, no already-answered class is drawn as a new card, and each of the 30 classes is drawn within 20% of the uniform share (1,000 draws, so between 800 and 1,200)",
+     "tags": [
+      "REQ-025.4"
+     ]
+    }
+   ],
+   "dod": [],
+   "deps": [
+    "E07-S01",
+    "E04-S02",
+    "E05-S07",
+    "E05-S06",
+    "E01-S12"
+   ],
+   "notes": "Build the card list first (keys), then ask the dealers for concrete cards so seeds stay stable. Seed comes from the clock in the app and is fixed in tests."
+  },
+  {
+   "key": "E07-S16",
+   "title": "Keep my deck and each answer stored as I play",
+   "type": "feature",
+   "milestone": "M2",
+   "priority": "High",
+   "risk": "high",
+   "skeleton": false,
+   "role": "learner",
+   "want": "each answer saved on my device before I see its feedback",
+   "benefit": "closing the app mid-deck never loses an answer I gave",
+   "context": "Starting Basic drill or Advanced drill from Home starts a deck built by E07-S02 and dealt through the existing card screens (E04, E05) and feedback with Continue (E06). On start a deck record is stored (E02-S04): id, mode (Basic or Advanced), deck size, start time, no end time, status in progress (Focus filter is added by E07-S12). Each answer record (E01-S10) carries the deck id (REQ-042.4) and is saved before its feedback is shown (REQ-028.1); then the card's schedule is updated (E07-S01). Progress count and deck end are E07-S03; summary E07-S04.",
+   "acs": [
+    {
+     "text": "Given a deck has started, When the deck record is read from storage, Then it holds a deck id, mode Advanced (or Basic), deck size 20, the start time, no end time and status in progress",
+     "tags": [
+      "REQ-057.1"
+     ]
+    },
+    {
+     "text": "Given a deck in progress, When the learner answers a card, Then the answer record holding the deck's id is stored before the feedback is shown (storage write observed completing before the feedback renders)",
+     "tags": [
+      "REQ-028.1",
+      "REQ-042.4"
+     ]
+    },
+    {
+     "text": "Given a deck in progress with 3 cards answered, When the page is closed and the stored answers are read, Then all 3 answer records are present with the deck's id",
+     "tags": [
+      "REQ-028.1",
+      "REQ-042.4"
+     ]
+    }
+   ],
+   "deps": [
+    "E07-S01",
+    "E07-S02",
+    "E02-S04",
+    "E02-S03",
+    "E06-S01",
+    "E06-S02",
+    "E01-S10"
+   ],
+   "notes": "Keep the unfinished deck (card list, position, retry queue) in the store's unfinished-deck slot so E07-S08 can resume it."
+  },
+  {
+   "key": "E07-S03",
+   "title": "Play a 20-card deck with a progress count",
+   "type": "feature",
+   "milestone": "M2",
+   "priority": "High",
+   "risk": "high",
+   "skeleton": false,
+   "role": "learner",
+   "want": "each Basic or Advanced drill dealt as a 20-card deck with my progress shown",
+   "benefit": "I practise in short sessions with a clear end in sight",
+   "context": "A deck started from Home (E07-S16 stores it and its answers) is dealt card by card; its default size is 20 (E07-S11 reads the Settings size in M2). The progress indicator reads '<answered> / <total>', where total is the deck size plus the extra retry cards added so far (retry cards are E07-S06). Due cards come first (E07-S02 composition: up to 60% of the deck, rounded down). Each answer updates the card's box (E07-S01): first answer Correct -> box 2 due in 1 day, otherwise box 1 due at once; so a card missed in one deck is dealt among the due cards of the next deck. After the last card the summary follows (E07-S04).",
+   "acs": [
+    {
+     "text": "Given a fresh install with no deck size stored, When the learner starts a Basic drill, Then a deck of 20 Basic cards is dealt and the progress indicator reads \"0 / 20\"",
+     "tags": [
+      "REQ-023.1",
+      "REQ-023.2"
+     ]
+    },
+    {
+     "text": "Given an Advanced deck of 20, When the learner has answered 7 cards, Then the progress indicator reads \"7 / 20\"",
+     "tags": [
+      "REQ-023.2"
+     ]
+    },
+    {
+     "text": "Given 4 Basic cards are due, When the learner starts a Basic drill, Then the first 4 cards dealt are those 4 due cards, oldest due first, and the other 16 are new cards",
+     "tags": [
+      "REQ-025.1",
+      "REQ-025.2"
+     ]
+    },
+    {
+     "text": "Given a Basic card never answered before, When it is answered Correct in a deck, Then the stored schedule puts it in box 2 due 1 day later",
+     "tags": [
+      "REQ-024.1",
+      "REQ-024.3"
+     ]
+    },
+    {
+     "text": "Given a Basic card answered Wrong in a finished deck, When the learner starts the next Basic drill straight away, Then that card is dealt among the due cards at the start of the deck",
+     "tags": [
+      "REQ-024.1",
+      "REQ-024.3"
+     ]
+    },
+    {
+     "text": "Given a deck in progress, When the learner continues after the 20th card's feedback, Then no further card is dealt and the deck ends",
+     "tags": [
+      "REQ-023.1"
+     ]
+    }
+   ],
+   "dod": [],
+   "deps": [
+    "E07-S16",
+    "E07-S02",
+    "E07-S01"
+   ]
+  },
+  {
+   "key": "E07-S04",
+   "title": "See a summary of my deck when it ends",
+   "type": "feature",
+   "milestone": "M2",
+   "priority": "High",
+   "risk": "medium",
+   "skeleton": false,
+   "role": "learner",
+   "want": "a summary of how I did when my deck ends",
+   "benefit": "I can review my mistakes and decide whether to keep going",
+   "context": "Shown when the last card's feedback is continued. Shows accuracy with its Acceptable count (E01-S09 formatter: (Correct + Acceptable) / answered, one decimal), counts of Correct, Acceptable, Wrong and Major, and the median answer time in seconds with one decimal place (median of an even count = mean of the two middle values). Lists every Wrong card: hand, spot (Advanced, '<seat> (<group>) <situation>'), the learner's answer and the chart answer (Basic: tiers). Offers 'Another deck' (same mode and filter) and 'Home'. Finishing the deck by its last card sets the deck record's status finished and its end time. Deck records are kept until a progress reset (the reset is E09's). Level unlock notice is E07-S07; rank change is E09.",
+   "acs": [
+    {
+     "text": "Given a 20-card Advanced deck answered with 15 Correct, 2 Acceptable and 3 Wrong of which 1 is Major, When the summary shows, Then it reads accuracy \"85.0%\" with \"2 Acceptable\", Correct 15, Acceptable 2, Wrong 3 and Major 1",
+     "tags": [
+      "REQ-027.1"
+     ]
+    },
+    {
+     "text": "Given a 10-card deck with answer times 1.0, 1.2, 1.4, 1.5, 1.6, 2.0, 2.2, 2.9, 3.1 and 4.0 s, When the summary shows, Then the median answer time reads \"1.8 s\"",
+     "tags": [
+      "REQ-027.1"
+     ]
+    },
+    {
+     "text": "Given an Advanced deck where KQo in LJ unopened was answered Call (chart Fold), When the summary shows, Then its Wrong list holds KQo, \"LJ (Middle)\" unopened, answer Call and chart answer Fold",
+     "tags": [
+      "REQ-027.2"
+     ]
+    },
+    {
+     "text": "Given a Basic deck where AA was answered Playable (chart Premium), When the summary shows, Then its Wrong list holds AA, answer Playable and chart answer Premium, with no spot",
+     "tags": [
+      "REQ-027.2"
+     ]
+    },
+    {
+     "text": "Given a deck with no Wrong answers, When the summary shows, Then no Wrong card is listed and Wrong and Major read 0",
+     "tags": [
+      "REQ-027.1",
+      "REQ-027.2"
+     ]
+    },
+    {
+     "text": "Given the summary of an Advanced deck, When the learner picks \"Another deck\", Then a new Advanced deck starts at \"0 / 20\"; and When the learner picks \"Home\" instead, Then Home is shown",
+     "tags": [
+      "REQ-027.4"
+     ]
+    },
+    {
+     "text": "Given the last card of a deck is answered and continued, When the deck record is read, Then its status is finished and its end time is set",
+     "tags": [
+      "REQ-057.2"
+     ]
+    },
+    {
+     "text": "Given 40 finished deck records, When the app is closed and launched again and 3 more decks are played, Then all 43 deck records are still stored unchanged",
+     "tags": [
+      "REQ-057.3"
+     ]
+    }
+   ],
+   "dod": [],
+   "deps": [
+    "E07-S03",
+    "E07-S16",
+    "E01-S09",
+    "E01-S06"
+   ],
+   "notes": "Compute the summary from the deck's stored answer records (by deck id) so a resumed deck's summary includes answers from before the restart."
+  },
+  {
+   "key": "E07-S05",
+   "title": "End a deck early and see the summary so far",
+   "type": "feature",
+   "milestone": "M2",
+   "priority": "High",
+   "risk": "low",
+   "skeleton": false,
+   "role": "learner",
+   "want": "to end my deck at any point",
+   "benefit": "I can stop when I am short of time and still see how I did",
+   "context": "An 'End deck' control is available on every card and feedback screen of a deck. It ends the deck at once, with no confirmation, and shows the E07-S04 summary computed over the answered cards only. The deck record is set to status finished with its end time. Unanswered and pending retry cards are dropped and their boxes are unchanged.",
+   "acs": [
+    {
+     "text": "Given a 20-card deck with 6 cards answered (5 Correct, 1 Wrong), When the learner picks \"End deck\", Then the summary shows at once with accuracy \"83.3%\", Correct 5 and Wrong 1, and no further card is dealt",
+     "tags": [
+      "REQ-023.3"
+     ]
+    },
+    {
+     "text": "Given a deck with 0 cards answered, When the learner picks \"End deck\", Then the summary shows accuracy \"—\" and all counts 0",
+     "tags": [
+      "REQ-023.3"
+     ]
+    },
+    {
+     "text": "Given a deck ended by \"End deck\", When its deck record is read, Then its status is finished and its end time is set",
+     "tags": [
+      "REQ-057.2"
+     ]
+    },
+    {
+     "text": "Given a deck ended by \"End deck\" after 6 cards, When the schedules are read, Then only the 6 answered cards changed box or due time",
+     "tags": [
+      "REQ-023.3"
+     ]
+    }
+   ],
+   "dod": [],
+   "deps": [
+    "E07-S04"
+   ],
+   "notes": ""
+  },
+  {
+   "key": "E07-S06",
+   "title": "Retry a card I got wrong later in the same deck",
+   "type": "feature",
+   "milestone": "M2",
+   "priority": "High",
+   "risk": "medium",
+   "skeleton": false,
+   "role": "learner",
+   "want": "a card I answered Wrong to come back once later in the same deck",
+   "benefit": "I correct a mistake while it is still fresh",
+   "context": "A card answered Wrong (including a time-out) comes back once in the same deck after 3 other cards (REQ-023.4), or at the end of the deck when fewer than 3 cards are left (REQ-023.6), as an extra retry card; a deck has at most 5 retry cards. The same hand (and spot) is shown again; suits may differ. Adding a retry card raises the progress total by one ('<answered> / <total>'). A retry card is itself never retried. A retry card is graded and shown with its feedback, and is listed in the summary marked 'Retry'. It does not change accuracy (deck summary and everywhere else), mastery, levels, rank or the card's box: its answer record is stored with a retry flag, and every accuracy, level (E05-S06), mastery and rank computation (E09) excludes retry-flagged records. The summary's accuracy and grade counts cover non-retry cards only. Retry cards are left out of the summary's Correct/Acceptable/Wrong/Major counts, accuracy, median answer time and the cards-answered total (Progress, E09-S02), and are listed separately marked 'Retry' (REQ-023.7). This story adds the retry exclusion to the level-unlock window built in E05-S06 (which predates retry records) and routes summary accuracy through one shared counted-answers selector (see DoD) that E09 and E03-S12 also read through; E03-S12 adds the mode Lesson exclusion. A retry card answered Wrong is not retried again: REQ-023.4 says a Wrong card comes back once.",
+   "acs": [
+    {
+     "text": "Given a 10-card deck, When card 2 is answered Wrong and the other cards Correct (e2e), Then 11 cards are dealt before the summary, the retry of card 2 appears as card 6 (after 3 other cards), and the progress reads \"2 / 11\" after card 2",
+     "tags": [
+      "REQ-023.4",
+      "REQ-023.2"
+     ]
+    },
+    {
+     "text": "Given a 10-card deck, When card 9 is answered Wrong (1 card left), Then its retry is dealt as card 11, at the end of the deck after card 10, and the summary follows it",
+     "tags": [
+      "REQ-023.4",
+      "REQ-023.6"
+     ]
+    },
+    {
+     "text": "Given a 20-card deck, When 7 different cards in the first 12 are answered Wrong, Then exactly 5 retry cards are added and the progress total stops at 25",
+     "tags": [
+      "REQ-023.4"
+     ]
+    },
+    {
+     "text": "Given a retry card, When it is answered Wrong again, Then it does not come back a second time",
+     "tags": [
+      "REQ-023.4"
+     ]
+    },
+    {
+     "text": "Given a retry card, When it is answered, Then its grade feedback is shown and the summary lists it marked \"Retry\" with its grade",
+     "tags": [
+      "REQ-023.5"
+     ]
+    },
+    {
+     "text": "Given a 10-card deck with 9 Correct and 1 Wrong whose retry is answered Wrong in 9.0 s while every other answer takes 1.0 s, When the summary shows, Then accuracy reads \"90.0%\", Correct 9, Acceptable 0, Wrong 1, Major 0 and median answer time \"1.0 s\", and the retry is listed separately marked \"Retry\"",
+     "tags": [
+      "REQ-023.5",
+      "REQ-023.7",
+      "REQ-027.1"
+     ]
+    },
+    {
+     "text": "Given a card that went to box 1 when answered Wrong, When its retry is answered Correct, Then the card stays in box 1 with the same due time",
+     "tags": [
+      "REQ-023.5"
+     ]
+    },
+    {
+     "text": "Given level 1 is newest with 49 counted level-1 answers all Correct, When a level-1 retry card is answered Correct, Then that answer is stored with the retry flag, it does not move the level-unlock window, level 2 stays locked and the next Advanced deck still deals only level-1 cards",
+     "tags": [
+      "REQ-019.3",
+      "REQ-023.5"
+     ]
+    }
+   ],
+   "dod": [
+    {
+     "text": "Every accuracy, level-unlock, mastery, rank and cards-answered computation reads answers through one shared counted-answers selector that drops retry-flagged records; a unit test shows it returns no retry-flagged record",
+     "tags": [
+      "REQ-023.5"
+     ]
+    }
+   ],
+   "deps": [
+    "E07-S04",
+    "E05-S06"
+   ],
+   "notes": "Extend E01-S10's record with an optional retry flag (schema migration via E02-S05 if records already exist). Export the counted-answers selector from one module; E05-S06 level unlocking, E09 and E03-S12 consume it."
+  },
+  {
+   "key": "E07-S07",
+   "title": "Hear when a new situation level unlocks",
+   "type": "feature",
+   "milestone": "M2",
+   "priority": "High",
+   "risk": "low",
+   "skeleton": false,
+   "role": "learner",
+   "want": "to be told when my answers unlock a new situation level",
+   "benefit": "I know new kinds of spots will now appear in my decks",
+   "context": "Level rules are E05-S06 (levels: 1 unopened; 2 limpers; 3 raise; 4 raise-and-calls; 5 re-raise and re-raise-not-mine; 6 blind-defence-early and blind-defence). When an answer unlocks a level, that answer's feedback shows 'Level <n> unlocked: <situations>' and the deck summary names it the same way. Retry answers never unlock (E07-S06). Unlocks take effect from the next deck built.",
+   "acs": [
+    {
+     "text": "Given level 1 is newest with 49 answered level-1 cards of which 44 are Correct, When the learner answers a level-1 card Correct in a deck, Then the feedback shows \"Level 2 unlocked: limpers\"",
+     "tags": [
+      "REQ-019.6"
+     ]
+    },
+    {
+     "text": "Given level 2 unlocked during a deck, When the deck's summary shows, Then it shows \"Level 2 unlocked: limpers\"",
+     "tags": [
+      "REQ-019.6",
+      "REQ-027.3"
+     ]
+    },
+    {
+     "text": "Given an answer unlocks level 5, When its feedback shows, Then it reads \"Level 5 unlocked: re-raise, re-raise-not-mine\"",
+     "tags": [
+      "REQ-019.6"
+     ]
+    },
+    {
+     "text": "Given an answer that does not unlock a level, When its feedback and the deck summary show, Then neither shows a level-unlocked notice",
+     "tags": [
+      "REQ-019.6"
+     ]
+    }
+   ],
+   "dod": [],
+   "deps": [
+    "E07-S04",
+    "E05-S06",
+    "E06-S02"
+   ],
+   "notes": "Situation names as used elsewhere in the UI (E05-S09 / E08-S01); keep one formatter."
+  },
+  {
+   "key": "E07-S08",
+   "title": "Resume an unfinished deck from Home",
+   "type": "feature",
+   "milestone": "M2",
+   "priority": "High",
+   "risk": "medium",
+   "skeleton": false,
+   "role": "learner",
+   "want": "to continue a deck I left unfinished",
+   "benefit": "an interrupted phone session does not lose my place",
+   "context": "REQ-010.3 (Must) puts 'Resume deck' on Home in the MVP, so resuming ships in M2 (story map placed REQ-028 in M3). While an unfinished deck exists (deck record status in progress, stored in E02-S04's unfinished-deck slot), Home shows 'Resume deck' with its mode and cards remaining (total including retry cards added so far, minus answered). Picking it continues with the next unanswered card of the same deck; every answer given before closing stays recorded (saved before feedback, E07-S03). A finished or discarded deck shows no Resume entry.",
+   "acs": [
+    {
+     "text": "Given an Advanced deck of 20 with 5 cards answered and the page closed (e2e), When the app is launched again, Then Home shows \"Resume deck\" with mode Advanced and 15 cards remaining",
+     "tags": [
+      "REQ-010.3"
+     ]
+    },
+    {
+     "text": "Given that Home, When the learner picks \"Resume deck\", Then card 6 of the same deck is shown, the progress reads \"5 / 20\" and the 5 earlier answers are still recorded with the deck's id",
+     "tags": [
+      "REQ-028.2",
+      "REQ-028.1"
+     ]
+    },
+    {
+     "text": "Given a deck where card 2 was answered Wrong and the app closed after card 3, When the deck is resumed, Then the retry of card 2 still comes after 3 other cards and the total reads 21",
+     "tags": [
+      "REQ-028.2"
+     ]
+    },
+    {
+     "text": "Given no deck in progress (fresh install, or the last deck finished), When Home opens, Then no \"Resume deck\" entry is shown",
+     "tags": [
+      "REQ-010.3"
+     ]
+    },
+    {
+     "text": "Given a resumed deck played to its last card, When the summary shows, Then it covers all 20 answers including the 5 from before closing",
+     "tags": [
+      "REQ-028.2"
+     ]
+    }
+   ],
+   "dod": [],
+   "deps": [
+    "E07-S04",
+    "E07-S06"
+   ],
+   "notes": "Store the deck's full card list (keys, suits, prior actions) at deck start so resuming is deterministic."
+  },
+  {
+   "key": "E07-S09",
+   "title": "Choose to discard an unfinished deck when starting a new one",
+   "type": "feature",
+   "milestone": "M2",
+   "priority": "High",
+   "risk": "low",
+   "skeleton": false,
+   "role": "learner",
+   "want": "to be asked before an unfinished deck is replaced by a new one",
+   "benefit": "I never lose a deck by accident",
+   "context": "Pulled into M2 with E07-S08 so that starting a drill while a deck is unfinished has defined behaviour in the MVP. Starting any new deck (Basic, Advanced, later Focus) while one is unfinished asks 'Discard the unfinished deck?'. Yes: the unfinished deck ends without a summary, its deck record gets status discarded, its answers stay recorded (and keep counting), and the new deck starts. No: nothing changes and the learner stays where they were (Home still offers Resume deck).",
+   "acs": [
+    {
+     "text": "Given an unfinished Basic deck, When the learner starts an Advanced drill, Then the app asks \"Discard the unfinished deck?\" before dealing any card",
+     "tags": [
+      "REQ-028.3"
+     ]
+    },
+    {
+     "text": "Given that question, When the learner answers Yes, Then no summary is shown, the new Advanced deck starts at \"0 / 20\", and the unfinished deck's 4 answer records are still stored",
+     "tags": [
+      "REQ-028.3"
+     ]
+    },
+    {
+     "text": "Given an unfinished deck discarded with Yes, When its deck record is read, Then its status is discarded",
+     "tags": [
+      "REQ-057.2"
+     ]
+    },
+    {
+     "text": "Given that question, When the learner answers No, Then no new deck starts, the unfinished deck's record stays in progress and Home still shows \"Resume deck\"",
+     "tags": [
+      "REQ-028.3"
+     ]
+    },
+    {
+     "text": "Given no unfinished deck, When the learner starts a drill, Then no question is asked and the deck starts",
+     "tags": [
+      "REQ-028.3"
+     ]
+    }
+   ],
+   "dod": [],
+   "deps": [
+    "E07-S08"
+   ],
+   "notes": ""
+  },
+  {
+   "key": "E07-S10",
+   "title": "Keep my deck running when an app update arrives",
+   "type": "feature",
+   "milestone": "M3",
+   "priority": "Medium",
+   "risk": "medium",
+   "skeleton": false,
+   "role": "learner",
+   "want": "a new app version never to reload the app while I am in a deck",
+   "benefit": "an update never interrupts my practice",
+   "context": "E02-S11 shows 'Update available' with Reload on Home. During a deck (cards, feedback, summary not yet reached) the app never reloads itself, whatever the service worker finds; the new version is offered on Home after the deck. Fit: e2e serves build N then N+1 mid-deck (TLH serve-updates tooling).",
+   "acs": [
+    {
+     "text": "Given build N is running a deck at card 5 and build N+1 is then served, When the service worker finds N+1, Then the page does not reload, the deck continues at card 5 with the same progress, and every later card is dealt by build N",
+     "tags": [
+      "REQ-053.2"
+     ]
+    },
+    {
+     "text": "Given a new build was found during a deck, When the deck ends and the learner returns to Home, Then Home shows \"Update available\" with Reload",
+     "tags": [
+      "REQ-053.2"
+     ]
+    }
+   ],
+   "dod": [],
+   "deps": [
+    "E02-S11",
+    "E07-S03"
+   ],
+   "notes": "Use a skipWaiting-on-request service worker; never call skipWaiting or location.reload automatically."
+  },
+  {
+   "key": "E07-S11",
+   "title": "Get decks of the size I chose in Settings",
+   "type": "feature",
+   "milestone": "M2",
+   "priority": "High",
+   "risk": "low",
+   "skeleton": false,
+   "role": "learner",
+   "want": "each new deck to use the deck size from Settings",
+   "benefit": "I can match a session to the time I have",
+   "context": "Wires E10-S01's deck-size setting (Settings ships in M2 with E10-S01) into deck start. Deck size 10, 20 (default), 30 or 50 is read when a deck starts and kept for that deck, so a change applies from the next deck (REQ-033). The deck record stores the size used. Due-card cap follows E07-S02 (60% rounded down: 10 -> 6, 30 -> 18, 50 -> 30). The answer-timer snapshot is E07-S15 (M3).",
+   "acs": [
+    {
+     "text": "Given Settings deck size 10, When the learner starts a Basic drill, Then the deck has 10 cards, progress reads \"0 / 10\" and the deck record's size is 10",
+     "tags": [
+      "REQ-023.1",
+      "REQ-057.1"
+     ]
+    },
+    {
+     "text": "Given Settings deck size 50 and 40 Advanced cards due, When an Advanced deck starts, Then it has 50 cards of which the first 30 are due cards",
+     "tags": [
+      "REQ-023.1",
+      "REQ-025.1"
+     ]
+    },
+    {
+     "text": "Given a 20-card deck in progress, When the learner changes deck size to 30 in Settings and returns to the deck, Then the deck still totals 20; and the next deck has 30 cards",
+     "tags": [
+      "REQ-023.1"
+     ]
+    },
+    {
+     "text": "Given Settings deck size 30, When the learner starts an Advanced drill, Then the progress reads \"0 / 30\" and the deck ends after the 30th card (plus any retry cards)",
+     "tags": [
+      "REQ-023.1",
+      "REQ-023.2"
+     ]
+    }
+   ],
+   "dod": [],
+   "deps": [
+    "E10-S01",
+    "E07-S03",
+    "E07-S16"
+   ],
+   "notes": ""
+  },
+  {
+   "key": "E07-S15",
+   "title": "Keep the answer timer fixed for the whole deck",
+   "type": "feature",
+   "milestone": "M3",
+   "priority": "High",
+   "risk": "low",
+   "skeleton": false,
+   "role": "learner",
+   "want": "the answer timer kept fixed from the start of each deck",
+   "benefit": "changing the timer never alters a deck I am already playing",
+   "context": "The answer timer (E10-S02/S03: Off, 3 s, 5 s or 10 s) is read when a deck starts and kept for that deck, like the deck size (E07-S11); a change applies from the next deck. A card that times out counts as answered Wrong (REQ-008, E10-S03) and gets a retry card like any Wrong answer (REQ-023.4, E07-S06). Priority High because AC2 confirms the Must clause REQ-023.4 for time-outs.",
+   "acs": [
+    {
+     "text": "Given the timer is Off when a deck starts, When the learner sets the timer to 3 s during the deck, Then the rest of that deck shows no countdown and the next deck's cards count down from 3",
+     "tags": [
+      "REQ-033.2"
+     ]
+    },
+    {
+     "text": "Given a Basic deck with a 3 s timer, When card 2 times out, Then it counts as answered Wrong and its retry appears as card 6",
+     "tags": [
+      "REQ-023.4"
+     ]
+    }
+   ],
+   "deps": [
+    "E10-S03",
+    "E07-S11",
+    "E07-S06"
+   ]
+  },
+  {
+   "key": "E07-S12",
+   "title": "Play Focus drills as decks",
+   "type": "feature",
+   "milestone": "M3",
+   "priority": "High",
+   "risk": "medium",
+   "skeleton": false,
+   "role": "learner",
+   "want": "a Focus drill to deal a deck limited to my chosen focus",
+   "benefit": "my reviews and new cards target the area I want to work on",
+   "context": "Starting a Focus drill (E10-S05 chooser) starts a deck like Basic/Advanced (size, progress, retry, End deck, summary, resume, discard prompt). Composition per E07-S02 with the Focus filter: due Advanced cards count only if in an unlocked level and passing the filter (seat group, level); new cards pick a drillable spot uniformly from the allowed levels that pass the filter. Focus cards share Advanced cards' schedules (a Focus card is a hand class in a drillable spot). The deck record has mode Focus and the filter. 'Another deck' on the summary starts a Focus deck with the same filter.",
+   "acs": [
+    {
+     "text": "Given levels 1 to 3 unlocked and Advanced cards due in BTN raise, CO limpers and UTG+1 raise, When a Focus deck for Late + level 3 is built, Then BTN raise due cards are included and CO limpers and UTG+1 raise due cards are not",
+     "tags": [
+      "REQ-025.1"
+     ]
+    },
+    {
+     "text": "Given levels 1 and 2 unlocked, an empty history and a fixed seed, When 1,000 Focus decks for Late + Any unlocked level are built, Then every new card is in CO or BTN unopened or limpers, and each of those 4 spots is picked within 20% of the uniform share",
+     "tags": [
+      "REQ-025.5"
+     ]
+    },
+    {
+     "text": "Given a Focus deck for Late + level 2 starts, When its deck record is read, Then mode is Focus, the Focus filter is Late and level 2, and status is in progress",
+     "tags": [
+      "REQ-057.1"
+     ]
+    },
+    {
+     "text": "Given the summary of a Focus deck for Late + level 2, When the learner picks \"Another deck\", Then a new Focus deck for Late + level 2 starts",
+     "tags": [
+      "REQ-027.4"
+     ]
+    },
+    {
+     "text": "Given an unfinished Focus deck closed after 3 answers, When Home opens, Then \"Resume deck\" shows mode Focus and the cards remaining",
+     "tags": [
+      "REQ-010.3"
+     ]
+    }
+   ],
+   "dod": [],
+   "deps": [
+    "E10-S05",
+    "E07-S09",
+    "E07-S02"
+   ],
+   "notes": "Use E10-S05's optional filter on E05-S07's dealer and apply the same filter in the deck builder's due-card query."
+  },
+  {
+   "key": "E07-S13",
+   "title": "Favour hands near the decision edge in new Advanced cards",
+   "type": "feature",
+   "milestone": "M3",
+   "priority": "Medium",
+   "risk": "medium",
+   "skeleton": false,
+   "role": "learner",
+   "want": "new Advanced cards to favour hands near the spot's decision edge",
+   "benefit": "I spend my reps on real decisions instead of trivial folds",
+   "context": "Replaces E07-S02's uniform hand pick for new Advanced and Focus cards (REQ-025.5 'then a hand class by REQ-026'). In a spot, an edge hand has chart action call or raise, or its tier (E01-S03) is the weakest tier the spot plays (weakest tier among hands with call/raise) or one tier weaker. Every other hand in the spot is an obvious fold. Obvious folds are at most 20% rounded down of the deck's new Advanced cards (20 new -> max 4; 8 new -> max 1; 4 new -> 0). Edge hands are drawn uniformly within the spot. Fit: seeded test over 1,000 decks. For re-raise spots, both edge and fold picks are drawn only from the reachable hands E05-S11 exposes (REQ-018).",
+   "acs": [
+    {
+     "text": "Given the CO unopened spot, When its hands are classified, Then every hand whose action is call or raise is an edge hand, every folded hand whose tier is the weakest tier CO unopened plays or one tier weaker is an edge hand, and every other hand is an obvious fold",
+     "tags": [
+      "REQ-026.1",
+      "REQ-026.2"
+     ]
+    },
+    {
+     "text": "Given UTG unopened (raises only Premium and Strong), When its hands are classified, Then folded Playable hands are edge hands and folded Speculative and Trash hands are obvious folds",
+     "tags": [
+      "REQ-026.1",
+      "REQ-026.2"
+     ]
+    },
+    {
+     "text": "Given a fixed seed and all levels unlocked, When 1,000 Advanced decks are built from an empty history, Then in every deck obvious folds are at most 20% (rounded down) of its new Advanced cards",
+     "tags": [
+      "REQ-026.3"
+     ]
+    },
+    {
+     "text": "Given a deck with 4 new Advanced cards, When it is built, Then none of them is an obvious fold",
+     "tags": [
+      "REQ-026.3"
+     ]
+    },
+    {
+     "text": "Given a fixed seed, When 100,000 new edge-hand picks are made in BTN unopened, Then every edge hand of that spot is picked and each within 20% of the uniform share",
+     "tags": [
+      "REQ-026.4"
+     ]
+    },
+    {
+     "text": "Given a fixed seed and all levels unlocked, When deck building picks 10,000 new Advanced cards in re-raise spots, Then every hand class picked for UTG to BTN or SB is one whose action is raise in that seat's unopened spot, and every hand class picked for BB is one whose action is raise in the BB limpers spot",
+     "tags": [
+      "REQ-018.1",
+      "REQ-018.2"
+     ]
+    }
+   ],
+   "dod": [],
+   "deps": [
+    "E07-S02",
+    "E01-S03",
+    "E05-S11"
+   ],
+   "notes": "Pick a spot first (REQ-025.5), then draw edge vs fold under the remaining fold budget."
+  },
+  {
+   "key": "E07-S14",
+   "title": "Get the next card and the feedback without waiting",
+   "type": "feature",
+   "milestone": "M3",
+   "priority": "Medium",
+   "risk": "medium",
+   "skeleton": false,
+   "role": "learner",
+   "want": "the drill to respond to every tap within 100 ms",
+   "benefit": "a 20-card deck takes about two minutes",
+   "context": "REQ-044: `npm run e2e:slow` plays 50 cards in a deck in Playwright Chromium and WebKit on the developer's Mac and reports p95 Continue-to-card and answer-to-feedback times; both must be <= 100 ms. CI runs the same measurement with a 500 ms p95 bound. Measure from the input event to the new card / feedback being painted (Performance marks).",
+   "acs": [
+    {
+     "text": "Given a 50-card deck in Chromium and in WebKit, When `npm run e2e:slow` runs on the developer's Mac, Then it reports the Continue-to-card p95 and fails if it is above 100 ms",
+     "tags": [
+      "REQ-044.1"
+     ]
+    },
+    {
+     "text": "Given the same run, When it finishes, Then it reports the answer-to-feedback p95 and fails if it is above 100 ms",
+     "tags": [
+      "REQ-044.2"
+     ]
+    },
+    {
+     "text": "Given a push to main, When CI runs the same 50-card measurement, Then the job fails if either p95 is above 500 ms",
+     "tags": [
+      "REQ-044.3"
+     ]
+    }
+   ],
+   "dod": [],
+   "deps": [
+    "E07-S11"
+   ],
+   "notes": "Build the next card while feedback is shown; keep storage writes off the paint path except the REQ-028.1 save, which is awaited before feedback."
+  }
+ ]
+}

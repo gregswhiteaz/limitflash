@@ -1,0 +1,61 @@
+---
+id: TASK-5.5
+title: Drill blind-defence spots with a realistic raise into my blind
+status: To Do
+assignee: []
+created_date: '2026-12-06T05:19:00Z'
+updated_date: '2026-12-06T06:02:00Z'
+labels:
+  - dream-limit-flash
+milestone: m-1
+dependencies:
+  - TASK-5.9
+  - TASK-5.1
+  - TASK-1.6
+references:
+  - dreams/limit-flash/requirements.md
+documentation:
+  - doc-1
+  - doc-2
+parent_task_id: TASK-5
+priority: high
+type: feature
+ordinal: 36000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+As a learner, I want a realistic single raise into my blind in blind-defence spots, so that I practise defending the blinds against early and late raisers.
+
+blind-defence-early: the learner is SB or BB facing a single raise from UTG, UTG+1, MP or LJ; every other seat before the learner folds (no limpers, no callers). blind-defence: SB or BB facing a single raise from HJ, CO, BTN or (BB only) SB; every other seat before the learner folds (no limpers, no callers). Each family is added to the Advanced drill screen built in TASK-5.8/S09, so the learner sees these cards rendered as soon as this story is done (the level-aware dealer TASK-5.7 decides when they are dealt in normal play).
+
+## Requirements covered
+- REQ-016 (Must): Advanced card — While an Advanced or Focus deck is running, the app shall show each card as the hand, the table and the action before the user.
+- REQ-017 (Must): Concrete prior action per situation — When the app builds an Advanced card, the app shall generate a random prior action that matches the card's situation.
+
+Covers: REQ-016, REQ-017
+
+Plan key: E05-S05 · Dream: limit-flash
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Given the SB and BB blind-defence-early spots and a fixed seed, When 10,000 prior actions are generated, Then exactly one seat raises, the raiser is UTG, UTG+1, MP or LJ, each of the four appears, and every other seat before the learner folds (no limp, no call) [REQ-017.7]
+- [ ] #2 Given the SB blind-defence spot and a fixed seed, When 10,000 prior actions are generated, Then exactly one seat raises, the raiser is HJ, CO or BTN, and every other seat before the learner folds (no limp, no call) [REQ-017.8]
+- [ ] #3 Given the BB blind-defence spot and a fixed seed, When 10,000 prior actions are generated, Then exactly one seat raises, the raiser is HJ, CO, BTN or SB, each of the four appears, and every other seat before the learner folds (no limp, no call) [REQ-017.8]
+- [ ] #4 Given a fixed seed, When 10,000 prior actions are generated for each of the blind-defence-early and blind-defence situations, Then the classifier returns the card's situation for every one [REQ-017.9, REQ-017.7, REQ-017.8]
+- [ ] #5 Given a fixed seed, When 50 blind-defence-early and 50 blind-defence cards are generated and each is shown on the Advanced drill screen, Then only the raiser's seat shows a raise marker, every other seat before the learner shows a fold marker, and the text reads "<raiser> raises. You're on the <SB or BB>." [REQ-017.7, REQ-017.8, REQ-016.4]
+<!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [ ] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [ ] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [ ] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [ ] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [ ] #6 No new request to another origin is added [REQ-049.1]
+- [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
+- [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+<!-- DOD:END -->

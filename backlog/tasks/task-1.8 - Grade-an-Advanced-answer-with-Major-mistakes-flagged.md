@@ -1,0 +1,66 @@
+---
+id: TASK-1.8
+title: Grade an Advanced answer with Major mistakes flagged
+status: To Do
+assignee: []
+created_date: '2026-12-06T05:19:00Z'
+updated_date: '2026-12-06T06:02:00Z'
+labels:
+  - dream-limit-flash
+milestone: m-1
+dependencies:
+  - TASK-1.4
+  - TASK-1.7
+references:
+  - dreams/limit-flash/requirements.md
+documentation:
+  - doc-1
+  - doc-2
+parent_task_id: TASK-1
+priority: high
+type: task
+ordinal: 15000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+As a learner, I want my Advanced answer graded against the spot's chart cell, with costly mistakes marked Major, so that my grades follow the chart and I know which mistakes cost the most.
+
+Correct = answer equals the cell's action (call read as Check in BB limpers). Acceptable = answer equals a borderline cell's alternative. Otherwise Wrong. A Wrong answer is Major when the cell's action is raise and the answer is Fold, or when the hand's tier is Trash and the answer is Call or Raise. A Check is never Major. Acceptable and Correct are never Major. Fit examples: AA UTG unopened Fold -> Wrong, Major; 72o BTN unopened Raise -> Wrong, Major; JJ UTG+1 raise Call -> Acceptable; KQo LJ unopened Call -> Wrong, not Major. Enabler (pure logic, no UI): the learner sees this through E05-S10, E07-S01; learner benefit: my grades follow the chart and I know which mistakes cost the most.
+
+## Requirements covered
+- REQ-005 (Must): Legal answers per spot — The app shall offer in each Advanced card only the actions that are legal in its spot.
+- REQ-006 (Must): Grading an Advanced answer — When the user answers an Advanced card, the app shall grade the answer against the spot's chart cell.
+
+Covers: REQ-005, REQ-006
+
+## Notes
+Share the grade shape with E01-S04. Tier lookup from E01-S03.
+
+Plan key: E01-S08 · Dream: limit-flash
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Given AA in UTG unopened (cell raise), When the learner answers Raise, Then the grade is Correct [REQ-006.1]
+- [ ] #2 Given JJ in UTG+1 raise (cell `R*/C`), When the learner answers Call, Then the grade is Acceptable; and given AJo in UTG unopened (cell `R*/F`), When the learner answers Fold, Then the grade is Acceptable and not Major [REQ-006.2]
+- [ ] #3 Given KQo (Playable) in LJ unopened (cell raise), When the learner answers Call, Then the grade is Wrong and not Major [REQ-006.3]
+- [ ] #4 Given AA in UTG unopened (cell raise), When the learner answers Fold, Then the grade is Wrong and Major [REQ-006.4]
+- [ ] #5 Given 72o (Trash) in BTN unopened (cell fold), When the learner answers Raise or Call, Then the grade is Wrong and Major [REQ-006.5]
+- [ ] #6 Given the BB limpers spot, When the learner answers Check with 72o (cell call), Then the grade is Correct; When the learner answers Check with AA (cell raise), Then the grade is Wrong and not Major; When the learner answers Raise with 72o, Then the grade is Wrong and Major [REQ-006.6, REQ-005.3, REQ-006.5]
+- [ ] #7 Given all 47 drillable spots x 169 hand classes x every legal answer, When each is graded (property test), Then exactly one answer per cell is Correct, Acceptable occurs only for a borderline cell's alternative, Major occurs exactly on Wrong answers that are Fold against a raise cell or Call/Raise with a Trash hand, and no Check is Major [REQ-006.1, REQ-006.2, REQ-006.3, REQ-006.4, REQ-006.5, REQ-006.6]
+- [ ] #8 Given a synthetic test chart where 72o (Trash) has cell raise in BB limpers, When the learner answers Check, Then the grade is Wrong and not Major (the Trash rule does not apply to Check) [REQ-006.6]
+<!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [ ] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [ ] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [ ] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [ ] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [ ] #6 No new request to another origin is added [REQ-049.1]
+- [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
+- [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+<!-- DOD:END -->

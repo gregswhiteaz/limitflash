@@ -1,0 +1,657 @@
+{
+  "epic": "E03",
+  "stories": [
+    {
+      "key": "E03-S01",
+      "title": "Read lesson 1 Hand tiers from the Learn screen",
+      "type": "feature",
+      "milestone": "M2",
+      "priority": "High",
+      "risk": "high",
+      "skeleton": false,
+      "role": "learner",
+      "want": "to read the Hand tiers lesson page by page from a Learn screen opened from Home",
+      "benefit": "I understand what makes a hand Premium, Strong, Playable, Speculative or Trash before I drill it",
+      "context": "First vertical slice of lessons: the Learn screen, its Home entry and the lesson data format, with lesson 1 (Hand tiers) as the first content. Lessons are data, not hard-coded screens (REQ-013.1): each lesson has an id, its number and title, and 3 to 6 pages; each page holds at most 120 words of text and may embed chart examples. Each chart example is a structured reference, never free text: an Advanced example is (seat, situation, hand class, stated action); a tier example is (hand class, stated tier). The page text shows the example from the reference. An automated content test (REQ-013.2) resolves every structured example in every lesson against the bundled chart (E01-S02 cells, E01-S03 tiers) and fails when the stated action or tier differs; the fit criterion is that changing one referenced cell in a test chart makes the test fail. The same test enforces REQ-012.2 for every lesson in the data: 3 to 6 pages, each page at most 120 words, at least one chart example per lesson. Tier definitions come from E01-S03. The Learn screen lists the lessons present in the data in lesson-number order (lessons 2 to 7 are added by E03-S06..S08). Home gets its Learn entry through E02-S03's route table (Learn is first in REQ-010.1 order). Lesson prose is drafted by the builder and reviewed by the user.",
+      "acs": [
+        {
+          "text": "Given the Learn screen is registered in the route table, When Home opens, Then Learn is listed as the first entry, before Basic drill, and picking it opens the Learn screen, from which the learner can return to Home",
+          "tags": [
+            "REQ-010.1"
+          ]
+        },
+        {
+          "text": "Given the Learn screen, When it opens, Then it lists \"1 Hand tiers\" and picking it shows page 1 of the lesson with its page position (for example \"1 / 4\") and a way to move to the next and previous page",
+          "tags": [
+            "REQ-012.1",
+            "REQ-012.2"
+          ]
+        },
+        {
+          "text": "Given lesson 1's data, When it is inspected, Then every chart example on its pages is a structured reference (hand class and stated tier, or seat, situation, hand class and stated action) and the lesson text contains no chart action or tier typed as free text outside a reference",
+          "tags": [
+            "REQ-013.1"
+          ]
+        },
+        {
+          "text": "Given every lesson in the data, When the content test runs, Then each structured example resolves against the bundled chart and its stated action or tier matches the chart cell or tier",
+          "tags": [
+            "REQ-013.2"
+          ]
+        },
+        {
+          "text": "Given a test chart in which one cell referenced by a lesson example has a different action (and a test tier table in which one referenced hand has a different tier), When the content test runs against it, Then the test fails and names the lesson, page and reference",
+          "tags": [
+            "REQ-013.2"
+          ]
+        },
+        {
+          "text": "Given test lessons with 2 pages, 7 pages, a page of 121 words or no chart example, When the content test runs, Then each one fails; and a lesson with 3 pages, 6 pages, pages of exactly 120 words and one example passes",
+          "tags": [
+            "REQ-012.2"
+          ]
+        },
+        {
+          "text": "Given lesson 1 Hand tiers, When the content test runs, Then it has 3 to 6 pages, no page over 120 words and at least one chart example",
+          "tags": [
+            "REQ-012.2"
+          ]
+        },
+        {
+          "text": "Given lesson 1 Hand tiers, When its pages are read, Then they show all five tier definitions word for word: Premium \"re-raises even an early raise\", Strong \"opens from under the gun\", Playable \"opens from the middle seats\", Speculative \"plays only from late seats or behind limpers\", Trash \"folds everywhere\"",
+          "tags": [
+            "REQ-004.8"
+          ]
+        }
+      ],
+      "dod": [
+        {
+          "text": "The user has reviewed and signed off lesson 1's text (sign-off recorded in the story notes or PR)",
+          "tags": []
+        }
+      ],
+      "deps": [
+        "E02-S03",
+        "E01-S03"
+      ],
+      "notes": "Suggested shape: lessons/*.ts or JSON with pages: Array<Array<TextRun | ExampleRef>>. Word count counts the rendered words of a page, examples included. Put the resolver in a pure module (REQ-048.1) so the content test is a plain unit test."
+    },
+    {
+      "key": "E03-S02",
+      "title": "Practise 5 Basic cards at the end of lesson 1",
+      "type": "feature",
+      "milestone": "M2",
+      "priority": "High",
+      "risk": "high",
+      "skeleton": false,
+      "role": "learner",
+      "want": "to answer 5 Basic practice cards after the last page of the Hand tiers lesson",
+      "benefit": "I check straight away that I can name the tiers I just read about",
+      "context": "After lesson 1's last page the learner starts its practice: 5 Basic cards (REQ-012.3, lesson 1 scope), each answered with the five tier answers (E04-S01) and shown the same feedback as a Basic drill card (E06-S01 and later E06 Basic feedback). The 5 hand classes are drawn with the seeded random source (E01-S12) from the 169-class Basic card set (E04-S02), with no class repeated within the 5. Lesson practice cards are graded, recorded and scheduled like drill cards (REQ-014.2): graded by E01-S04; an answer record is built by E01-S10 with mode Lesson and the lesson id (REQ-042.4) and stored through E02-S04; the card's Leitner schedule (E07-S01, key basic:<class>) is updated exactly as for a Basic drill card. Lessons have no retry cards (REQ-023.4 is a deck rule); lesson records are never retry-flagged (E07-S06). A progress count \"<answered> / 5\" shows during practice. Lesson practice is not a deck: no deck record is written. Keeping lesson answers out of accuracy, levels, mastery, rank and totals (REQ-014.3) is E03-S12.",
+      "acs": [
+        {
+          "text": "Given lesson 1's last page, When the learner continues, Then a Basic practice card is shown with the five tier answers and a count \"1 / 5\"",
+          "tags": [
+            "REQ-012.3"
+          ]
+        },
+        {
+          "text": "Given a fixed seed, When lesson 1's practice is run 1,000 times (property test), Then every run deals exactly 5 Basic cards from the 169 hand classes with no hand class repeated within a run",
+          "tags": [
+            "REQ-012.3"
+          ]
+        },
+        {
+          "text": "Given a practice card AA (Premium, not a boundary hand), When the learner answers Strong, Then the grade is Wrong and not Major, exactly as in a Basic drill, and the Basic feedback is shown before the next card",
+          "tags": [
+            "REQ-014.2"
+          ]
+        },
+        {
+          "text": "Given a practice card in lesson 1 answered in 2,300 ms, When the answer is saved, Then the stored record has mode Lesson, lesson id of lesson 1, no deck id, the hand class, cards, answer, grade, Major flag, answer time 2300 and timed-out false",
+          "tags": [
+            "REQ-014.2",
+            "REQ-042.4"
+          ]
+        },
+        {
+          "text": "Given Basic card 72o never answered, When it is answered Wrong as a lesson 1 practice card, Then its Basic schedule is box 1 and due at once; and Given Basic card QQ in box 2, When it is answered Correct as a practice card, Then it moves to box 3, due after 3 days",
+          "tags": [
+            "REQ-014.2"
+          ]
+        },
+        {
+          "text": "Given lesson 1 practice with a card answered Wrong, When the 5th card is answered and the learner continues, Then no retry card is dealt and the practice ends after 5 cards",
+          "tags": [
+            "REQ-012.3"
+          ]
+        }
+      ],
+      "dod": [],
+      "deps": [
+        "E03-S01",
+        "E04-S02",
+        "E06-S01",
+        "E01-S10",
+        "E02-S04",
+        "E07-S01"
+      ],
+      "notes": "Reuse the drill card and feedback components; the lesson practice runner is a thin wrapper that supplies 5 cards and the lesson id."
+    },
+    {
+      "key": "E03-S03",
+      "title": "See a tick on a lesson once I finish its practice cards",
+      "type": "feature",
+      "milestone": "M2",
+      "priority": "High",
+      "risk": "medium",
+      "skeleton": false,
+      "role": "learner",
+      "want": "a lesson marked completed with a tick on the Learn screen when I finish its 5 practice cards",
+      "benefit": "I can see which lessons I have done",
+      "context": "Finishing a lesson's practice cards means answering all 5, whatever their grades (REQ-012.4). The tick is stored with the lesson ticks in the on-device store (E02-S04) and survives restarts. Leaving a lesson before the 5th practice card is answered does not complete it. After finishing, the learner sees that the lesson is completed and returns to the Learn screen. Ticks are deleted only by a progress reset (REQ-032, E09).",
+      "acs": [
+        {
+          "text": "Given lesson 1 not completed, When the learner answers all 5 practice cards and continues past the last feedback (e2e), Then the Learn screen shows lesson 1 with a tick",
+          "tags": [
+            "REQ-012.4"
+          ]
+        },
+        {
+          "text": "Given lesson 1's practice with all 5 cards answered Wrong, When the 5th card is answered, Then lesson 1 is still marked completed with a tick",
+          "tags": [
+            "REQ-012.4"
+          ]
+        },
+        {
+          "text": "Given lesson 1's practice with 4 of 5 cards answered, When the learner leaves the lesson for the Learn screen, Then lesson 1 shows no tick",
+          "tags": [
+            "REQ-012.4"
+          ]
+        },
+        {
+          "text": "Given lesson 1 completed, When the app is closed and launched again (e2e restart), Then the Learn screen still shows lesson 1 with a tick",
+          "tags": [
+            "REQ-012.4"
+          ]
+        },
+        {
+          "text": "Given only lesson 1 completed, When the Learn screen opens, Then only lesson 1 has a tick and the tick is not conveyed by colour alone (it has a text label such as \"Completed\" for assistive technology)",
+          "tags": [
+            "REQ-012.4"
+          ]
+        }
+      ],
+      "dod": [],
+      "deps": [
+        "E03-S02",
+        "E02-S04"
+      ],
+      "notes": "Store ticks as {lessonId, completedAt}; the first completion time is kept on replays."
+    },
+    {
+      "key": "E03-S04",
+      "title": "Replay a lesson at any time",
+      "type": "feature",
+      "milestone": "M2",
+      "priority": "High",
+      "risk": "low",
+      "skeleton": false,
+      "role": "learner",
+      "want": "to replay any lesson from its first page through its practice cards",
+      "benefit": "I can refresh a concept whenever I feel shaky on it",
+      "context": "Any lesson can be reopened and replayed at any time, completed or not (REQ-012.5). A replay starts at page 1 and ends with 5 fresh practice cards drawn from the lesson's scope with a new seed; those answers are graded, recorded with the lesson id and scheduled like any practice card (E03-S02). Replaying a completed lesson keeps its tick, whether or not the replay is finished.",
+      "acs": [
+        {
+          "text": "Given lesson 1 completed, When the learner opens it again from the Learn screen, Then it starts at page 1 and its pages and practice can be gone through again",
+          "tags": [
+            "REQ-012.5"
+          ]
+        },
+        {
+          "text": "Given lesson 1 completed, When the learner replays it and finishes its 5 practice cards, Then 5 new answer records with lesson 1's id are stored and lesson 1 keeps one tick",
+          "tags": [
+            "REQ-012.5",
+            "REQ-014.2"
+          ]
+        },
+        {
+          "text": "Given lesson 1 completed, When the learner replays it and leaves after page 2, Then lesson 1 still shows its tick",
+          "tags": [
+            "REQ-012.5",
+            "REQ-012.4"
+          ]
+        },
+        {
+          "text": "Given lesson 1 not completed and left on page 3, When the learner opens it again, Then it opens at page 1",
+          "tags": [
+            "REQ-012.5"
+          ]
+        },
+        {
+          "text": "Given lesson 1 replayed twice, When each replay's practice cards are dealt, Then each replay takes a new seed from the seeded random source (the second replay's seed differs from the first's) and its 5 hand classes are exactly those the practice deal returns for that seed",
+          "tags": [
+            "REQ-012.5"
+          ]
+        }
+      ],
+      "dod": [],
+      "deps": [
+        "E03-S03"
+      ],
+      "notes": ""
+    },
+    {
+      "key": "E03-S05",
+      "title": "See Learn marked \"Start here\" until I have learned or answered any card",
+      "type": "feature",
+      "milestone": "M2",
+      "priority": "High",
+      "risk": "low",
+      "skeleton": false,
+      "role": "learner",
+      "want": "Home to point me to Learn with \"Start here\" while I have not completed a lesson or answered a card",
+      "benefit": "on a fresh install I know where to begin",
+      "context": "While no lesson is completed and no card is answered, Home marks the Learn entry \"Start here\" (REQ-010.4). The marker disappears once any card is answered, lesson practice cards included (REQ-010.5): any stored answer record counts, whatever its mode (Basic, Advanced, Focus or Lesson), even when the lesson is not completed. Drill answer records are stored by the deck loop (E07-S03); lesson practice records by E03-S02. Both facts are read from the on-device store (E02-S04). After a progress reset the marker returns (REQ-032.2, tested by E09). If storage is unreadable (E02-S06) the app treats progress as empty.",
+      "acs": [
+        {
+          "text": "Given a fresh install (e2e), When Home opens, Then the Learn entry is marked \"Start here\"",
+          "tags": [
+            "REQ-010.4"
+          ]
+        },
+        {
+          "text": "Given no lesson completed and no card answered, When one Basic drill card is answered in a deck and the learner returns to Home, Then Learn is not marked \"Start here\"",
+          "tags": [
+            "REQ-010.4",
+            "REQ-010.5"
+          ]
+        },
+        {
+          "text": "Given no lesson completed and no card answered, When exactly one lesson 1 practice card is answered and the learner leaves to Home before the lesson is completed, Then Learn is not marked \"Start here\"",
+          "tags": [
+            "REQ-010.5"
+          ]
+        },
+        {
+          "text": "Given stored state with a completed lesson tick and no answer records, When Home opens, Then Learn is not marked \"Start here\"",
+          "tags": [
+            "REQ-010.4"
+          ]
+        },
+        {
+          "text": "Given one Basic drill card answered in a deck and the app closed, When the app is launched again, Then Learn is still not marked \"Start here\"",
+          "tags": [
+            "REQ-010.4",
+            "REQ-010.5"
+          ]
+        }
+      ],
+      "dod": [],
+      "deps": [
+        "E03-S03",
+        "E04-S01",
+        "E02-S04",
+        "E07-S03"
+      ],
+      "notes": "Derive the marker from storage queries (any answer record? any lesson tick?) rather than a separate flag, so reset (E09) restores it automatically."
+    },
+    {
+      "key": "E03-S06",
+      "title": "Learn position and folded-to-you play in lessons 2 and 3",
+      "type": "feature",
+      "milestone": "M2",
+      "priority": "High",
+      "risk": "medium",
+      "skeleton": false,
+      "role": "learner",
+      "want": "to study lessons 2–3 on position, each ending in 5 Advanced unopened practice cards",
+      "benefit": "I learn how my seat changes which hands I open before drilling it",
+      "context": "Adds lessons 2 and 3 as data in the E03-S01 format, checked by the same content test (REQ-012.2 limits, REQ-013 structured examples resolved against the chart). Seats and seat groups as in E01-S06 (\"<seat> (<group>)\"). Each lesson's practice is 5 Advanced cards in drillable unopened spots (E01-S05), with a concrete prior action from E05-S02 (every seat before the user folds), shown and answered as Advanced cards (E05-S08..S10) with Advanced feedback (E06-S02 onward). Practice cards are drawn from the lesson's scope regardless of which levels are unlocked (lessons never depend on level progress); no card repeats within the 5. Graded, recorded with mode Lesson and the lesson id, and scheduled like Advanced drill cards (E07-S01 key adv:<seat>:<situation>:<class>), exactly as in E03-S02. Completion tick and replay come from E03-S03/S04.",
+      "acs": [
+        {
+          "text": "Given the Learn screen, When it opens, Then it lists \"1 Hand tiers\", \"2 Position and seat groups\" and \"3 Folded to you\" in that order",
+          "tags": [
+            "REQ-012.1"
+          ]
+        },
+        {
+          "text": "Given lessons 2 and 3, When the content test runs, Then each has 3 to 6 pages, no page over 120 words, at least one chart example, and every example is a structured reference whose stated action matches the chart",
+          "tags": [
+            "REQ-012.2",
+            "REQ-013.1",
+            "REQ-013.2"
+          ]
+        },
+        {
+          "text": "Given a fixed seed, When the practice of lesson 2 and of lesson 3 is each run 1,000 times (property test), Then every run deals 5 Advanced cards, each in a drillable unopened spot, with every seat before the user folding and no card repeated within a run",
+          "tags": [
+            "REQ-012.3"
+          ]
+        },
+        {
+          "text": "Given only level 1 unlocked, When lesson 3's practice runs, Then it deals unopened cards and is not blocked",
+          "tags": [
+            "REQ-012.3"
+          ]
+        },
+        {
+          "text": "Given a lesson 3 practice card AJo in UTG unopened, When the learner answers, Then it is graded as an Advanced card in UTG unopened, the Advanced feedback is shown, the record has mode Lesson, spot UTG unopened and lesson 3's id, and the card's schedule for UTG unopened AJo is updated by the Leitner rules",
+          "tags": [
+            "REQ-014.2",
+            "REQ-042.4"
+          ]
+        },
+        {
+          "text": "Given lesson 2 opened (e2e), When the learner reads its pages and answers its 5 practice cards, Then the Learn screen shows lesson 2 with a tick",
+          "tags": [
+            "REQ-012.4"
+          ]
+        }
+      ],
+      "dod": [
+        {
+          "text": "The user has reviewed and signed off the text of lessons 2 and 3 (sign-off recorded in the story notes or PR)",
+          "tags": []
+        }
+      ],
+      "deps": [
+        "E03-S03",
+        "E05-S02",
+        "E05-S10",
+        "E06-S02",
+        "E01-S06",
+        "E07-S01"
+      ],
+      "notes": "Lesson practice dealer: give it the list of allowed situations per lesson; it picks a drillable spot in those situations uniformly, a hand class, suits and prior action via the E05 builders and the seeded source."
+    },
+    {
+      "key": "E03-S07",
+      "title": "Learn play behind limpers and facing a raise in lessons 4 and 5",
+      "type": "feature",
+      "milestone": "M2",
+      "priority": "High",
+      "risk": "medium",
+      "skeleton": false,
+      "role": "learner",
+      "want": "to study lessons 4–5 on playing behind limps or a raise, each ending in 5 practice cards from its situations",
+      "benefit": "I understand how earlier limps and raises change my play before drilling those spots",
+      "context": "Adds lessons 4 and 5 as data in the E03-S01 format, checked by the same content test. Practice scope (REQ-012.3 'that lesson's situations'): lesson 4 = limpers; lesson 5 = raise and raise-and-calls (the lesson title includes raise and callers). Cards are in drillable spots only (E01-S05), with prior actions from E05-S02 (limpers) and E05-S03 (raise, raise-and-calls); BB limpers cards offer Check and Raise (E01-S07). Drawn regardless of unlocked levels, no repeat within the 5; graded, recorded and scheduled as in E03-S06.",
+      "acs": [
+        {
+          "text": "Given lessons 4 and 5, When the content test runs, Then each has 3 to 6 pages, no page over 120 words, at least one chart example, and every example is a structured reference whose stated action matches the chart",
+          "tags": [
+            "REQ-012.2",
+            "REQ-013.1",
+            "REQ-013.2"
+          ]
+        },
+        {
+          "text": "Given a fixed seed, When lesson 4's practice is run 1,000 times (property test), Then every run deals 5 Advanced cards, all in drillable limpers spots, with no card repeated within a run",
+          "tags": [
+            "REQ-012.3"
+          ]
+        },
+        {
+          "text": "Given a fixed seed, When lesson 5's practice is run 1,000 times (property test), Then every run deals 5 Advanced cards, all in drillable raise or raise-and-calls spots (never UTG raise, UTG raise-and-calls or UTG+1 raise-and-calls), and both situations appear across the runs",
+          "tags": [
+            "REQ-012.3"
+          ]
+        },
+        {
+          "text": "Given only level 1 unlocked, When lesson 5's practice runs, Then it deals raise and raise-and-calls cards and is not blocked",
+          "tags": [
+            "REQ-012.3"
+          ]
+        },
+        {
+          "text": "Given a lesson 4 practice card in BB limpers, When it is shown, Then the answers offered are Check and Raise, and the answer is graded, recorded with mode Lesson and lesson 4's id, and scheduled like an Advanced drill card",
+          "tags": [
+            "REQ-014.2"
+          ]
+        }
+      ],
+      "dod": [
+        {
+          "text": "The user has reviewed and signed off the text of lessons 4 and 5 (sign-off recorded in the story notes or PR)",
+          "tags": []
+        }
+      ],
+      "deps": [
+        "E03-S06",
+        "E05-S02",
+        "E05-S03"
+      ],
+      "notes": ""
+    },
+    {
+      "key": "E03-S08",
+      "title": "Learn re-raises and blind play in lessons 6 and 7",
+      "type": "feature",
+      "milestone": "M2",
+      "priority": "High",
+      "risk": "medium",
+      "skeleton": false,
+      "role": "learner",
+      "want": "to study the last lessons, 6 Re-raises then 7 Playing the blinds, each ending in 5 practice cards from its situations",
+      "benefit": "I learn the hardest spots before meeting them in drills",
+      "context": "Adds lessons 6 and 7 as data in the E03-S01 format, completing the 7 lessons of REQ-012.1, checked by the same content test. Practice scope: lesson 6 = re-raise and re-raise-not-mine (prior actions from E05-S04); lesson 7 = blind-defence-early and blind-defence (prior actions from E05-S05; the user is SB or BB). Drillable spots only (never UTG re-raise-not-mine or UTG+1 re-raise-not-mine). Drawn regardless of unlocked levels, no repeat within the 5; graded, recorded and scheduled as in E03-S06.",
+      "acs": [
+        {
+          "text": "Given the Learn screen, When it opens, Then it lists exactly 7 lessons in this order: 1 Hand tiers, 2 Position and seat groups, 3 Folded to you, 4 Behind limpers, 5 Facing a raise, 6 Re-raises, 7 Playing the blinds",
+          "tags": [
+            "REQ-012.1"
+          ]
+        },
+        {
+          "text": "Given lessons 6 and 7, When the content test runs, Then each has 3 to 6 pages, no page over 120 words, at least one chart example, and every example is a structured reference whose stated action matches the chart",
+          "tags": [
+            "REQ-012.2",
+            "REQ-013.1",
+            "REQ-013.2"
+          ]
+        },
+        {
+          "text": "Given a fixed seed, When lesson 6's practice is run 1,000 times (property test), Then every run deals 5 Advanced cards, all in drillable re-raise or re-raise-not-mine spots, and both situations appear across the runs",
+          "tags": [
+            "REQ-012.3"
+          ]
+        },
+        {
+          "text": "Given a fixed seed, When lesson 7's practice is run 1,000 times (property test), Then every run deals 5 Advanced cards, each with the user in SB or BB in a blind-defence-early or blind-defence spot, and both situations appear across the runs",
+          "tags": [
+            "REQ-012.3"
+          ]
+        },
+        {
+          "text": "Given only level 1 unlocked, When lesson 7's practice is finished (e2e), Then its answers are recorded with lesson 7's id and the Learn screen shows lesson 7 with a tick",
+          "tags": [
+            "REQ-012.3",
+            "REQ-012.4",
+            "REQ-014.2"
+          ]
+        }
+      ],
+      "dod": [
+        {
+          "text": "The user has reviewed and signed off the text of lessons 6 and 7 (sign-off recorded in the story notes or PR)",
+          "tags": []
+        }
+      ],
+      "deps": [
+        "E03-S06",
+        "E03-S07",
+        "E05-S04",
+        "E05-S05"
+      ],
+      "notes": ""
+    },
+    {
+      "key": "E03-S09",
+      "title": "Open the Basic and Advanced drills without doing any lesson",
+      "type": "feature",
+      "milestone": "M2",
+      "priority": "High",
+      "risk": "low",
+      "skeleton": false,
+      "role": "learner",
+      "want": "to start the Basic or Advanced drill on a fresh install before completing any lesson",
+      "benefit": "I decide when to learn and when to just get reps",
+      "context": "Lessons never block drills (REQ-014.1). This story adds the e2e guard for Basic and Advanced; Focus drill ships in M3 and is guarded by E03-S11. No drill shows a lock, gate or prompt that requires a lesson; Home's \"Start here\" marker (E03-S05) is a hint only.",
+      "acs": [
+        {
+          "text": "Given a fresh install with no lesson completed (e2e in Chromium and WebKit), When the learner opens Basic drill from Home, Then a Basic card is dealt and can be answered",
+          "tags": [
+            "REQ-014.1"
+          ]
+        },
+        {
+          "text": "Given a fresh install with no lesson completed (e2e in Chromium and WebKit), When the learner opens Advanced drill from Home, Then a level 1 Advanced card is dealt and can be answered",
+          "tags": [
+            "REQ-014.1"
+          ]
+        },
+        {
+          "text": "Given Learn marked \"Start here\" on Home, When the learner picks Basic drill instead, Then no prompt or block about lessons appears before the first card",
+          "tags": [
+            "REQ-014.1",
+            "REQ-010.4"
+          ]
+        }
+      ],
+      "dod": [],
+      "deps": [
+        "E03-S05",
+        "E07-S03",
+        "E05-S10"
+      ],
+      "notes": ""
+    },
+    {
+      "key": "E03-S10",
+      "title": "Answer lesson practice cards without a countdown",
+      "type": "feature",
+      "milestone": "M3",
+      "priority": "Medium",
+      "risk": "low",
+      "skeleton": false,
+      "role": "learner",
+      "want": "lesson practice cards never to be timed even when the answer timer is on",
+      "benefit": "I can think a new concept through before answering",
+      "context": "REQ-034.4: lesson practice cards are never timed. The answer timer and its countdown are E10-S03 (M3); this story makes the lesson practice runner opt out of it for Basic (lesson 1) and Advanced (lessons 2–7) practice cards. A lesson practice record therefore always has timed-out false.",
+      "acs": [
+        {
+          "text": "Given the answer timer is set to 3 s, When a lesson 1 practice card appears, Then no countdown is shown",
+          "tags": [
+            "REQ-034.4"
+          ]
+        },
+        {
+          "text": "Given the answer timer is set to 3 s, When a lesson 5 practice card is left unanswered for 5 s (e2e), Then it is not timed out and the learner can still answer it",
+          "tags": [
+            "REQ-034.4"
+          ]
+        },
+        {
+          "text": "Given the answer timer is set to 3 s and lesson 3's practice is finished, When the stored records are read, Then all 5 have timed-out false and none has answer \"Time-out\"",
+          "tags": [
+            "REQ-034.4"
+          ]
+        },
+        {
+          "text": "Given the answer timer is set to 3 s and a lesson was just practised, When the learner then starts a Basic drill, Then its cards show the countdown",
+          "tags": [
+            "REQ-034.4"
+          ]
+        }
+      ],
+      "dod": [],
+      "deps": [
+        "E10-S03",
+        "E03-S07"
+      ],
+      "notes": ""
+    },
+    {
+      "key": "E03-S11",
+      "title": "Open the Focus drill without doing any lesson",
+      "type": "feature",
+      "milestone": "M3",
+      "priority": "Medium",
+      "risk": "low",
+      "skeleton": false,
+      "role": "learner",
+      "want": "to start a Focus drill on a fresh install before completing any lesson",
+      "benefit": "a focused practice session is never held back by the lessons",
+      "context": "Completes REQ-014.1 for Focus drill, which ships in M3 (E10-S05). On a fresh install only level 1 is unlocked, so a Focus drill on any seat group with level 1 is available.",
+      "acs": [
+        {
+          "text": "Given a fresh install with no lesson completed (e2e in Chromium and WebKit), When the learner opens Focus drill from Home and chooses seat group Late with level 1, Then a Focus card is dealt and can be answered",
+          "tags": [
+            "REQ-014.1"
+          ]
+        },
+        {
+          "text": "Given a fresh install with no lesson completed, When the Focus drill chooser opens, Then no choice is disabled or prompted because of lessons",
+          "tags": [
+            "REQ-014.1"
+          ]
+        }
+      ],
+      "dod": [],
+      "deps": [
+        "E10-S05",
+        "E03-S09"
+      ],
+      "notes": ""
+    },
+    {
+      "key": "E03-S12",
+      "title": "Keep lesson practice out of my accuracy, levels, mastery, rank and totals",
+      "type": "feature",
+      "milestone": "M2",
+      "priority": "High",
+      "risk": "medium",
+      "skeleton": false,
+      "role": "learner",
+      "want": "lesson practice answers left out of the figures that measure my drill progress",
+      "benefit": "my accuracy, levels and rank reflect drills, not the guided practice inside lessons",
+      "context": "REQ-014.3: lesson practice cards (answer records with mode Lesson, written by E03-S02) count for scheduling only. They are left out of accuracy figures, level unlocks, mastery, rank and the cards-answered total. All of those read the answer history through the shared counted-answers selector introduced with retry exclusion (E07-S06); this story makes the selector also drop mode Lesson records, so every consumer (E05-S06 levels, E07 summaries, E09 Progress, mastery and rank) inherits the rule. A lesson card answered Wrong still counts toward missed-card recall when it is next reviewed in a drill: the lesson record stays in the full answer history (not deleted, not retry-flagged) and the card's Leitner schedule makes it due, so the next deck reviews it. The recall figure itself is computed and shown by E09-S03 (its AC8 covers a lesson Wrong event); this story proves the inputs it needs. Accuracy is E01-S09: (Correct + Acceptable) / answered, one decimal.",
+      "acs": [
+        {
+          "text": "Given 10 stored Basic drill records (8 Correct, 2 Wrong) and 5 stored lesson 1 practice records all Correct, When the counted-answers selector reads the answer history, Then it returns exactly the 10 drill records, so Basic accuracy computes to 80.0% over 10 cards and the cards-answered total is 10",
+          "tags": [
+            "REQ-014.3"
+          ]
+        },
+        {
+          "text": "Given level 1 is newest with 49 counted Advanced answers all Correct, When 5 lesson 2 practice cards in unopened spots are answered Correct and levels are computed, Then level 2 stays locked",
+          "tags": [
+            "REQ-014.3"
+          ]
+        },
+        {
+          "text": "Given 3 stored lesson 1 practice records and 2 retry-flagged drill records and no other answers, When the counted-answers selector reads the answer history, Then it returns no records, so every accuracy, mastery and rank input is empty and the cards-answered total is 0",
+          "tags": [
+            "REQ-014.3"
+          ]
+        },
+        {
+          "text": "Given Basic card 72o answered Wrong as a lesson 1 practice card and never answered since, When the full answer history is read and the next Basic deck is built, Then the lesson record is present with grade Wrong and no retry flag, and 72o is dealt in that deck as a due card",
+          "tags": [
+            "REQ-014.3",
+            "REQ-014.2"
+          ]
+        }
+      ],
+      "dod": [],
+      "deps": [
+        "E03-S02",
+        "E07-S06",
+        "E05-S06",
+        "E07-S03"
+      ],
+      "notes": "The recall query (E09-S03) reads the full history, not the counted-answers selector. Exclude by mode, not by a separate flag."
+    }
+  ]
+}

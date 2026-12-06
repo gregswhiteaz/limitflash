@@ -1,0 +1,190 @@
+{
+ "scope": "E02",
+ "round": 2,
+ "clauses": [
+  {
+   "clause": "REQ-010.1",
+   "verdict": "covered",
+   "evidence": "E04-S01#AC8, E02-S01#AC1, E02-S01#AC2, E08-S01#AC8, E05-S08#AC1, E02-S03#AC1, E02-S03#AC2, E02-S03#AC3, E02-S03#AC4, E03-S01#AC1, E09-S01#AC1, E10-S01#AC1, E10-S07#AC1"
+  },
+  {
+   "clause": "REQ-011.1",
+   "verdict": "covered",
+   "evidence": "E02-S07#AC1, E02-S07#AC3"
+  },
+  {
+   "clause": "REQ-011.2",
+   "verdict": "covered",
+   "evidence": "E02-S07#DoD1 (manual DoD check, accepted)"
+  },
+  {
+   "clause": "REQ-011.3",
+   "verdict": "covered",
+   "evidence": "E02-S07#DoD2, E02-S07#DoD3 (manual DoD check, accepted)"
+  },
+  {
+   "clause": "REQ-042.3",
+   "verdict": "covered",
+   "evidence": "E02-S04#AC1, E02-S04#AC5"
+  },
+  {
+   "clause": "REQ-043.1",
+   "verdict": "covered",
+   "evidence": "E02-S04#AC1, E02-S04#AC2, E02-S04#AC3"
+  },
+  {
+   "clause": "REQ-043.2",
+   "verdict": "covered",
+   "evidence": "E02-S04#AC4"
+  },
+  {
+   "clause": "REQ-043.3",
+   "verdict": "covered",
+   "evidence": "E02-S05#AC1, E02-S05#AC2, E02-S05#AC3, E02-S05#AC4"
+  },
+  {
+   "clause": "REQ-043.4",
+   "verdict": "covered",
+   "evidence": "E02-S06#AC1, E02-S06#AC2, E02-S06#AC3"
+  },
+  {
+   "clause": "REQ-043.5",
+   "verdict": "covered",
+   "evidence": "E02-S06#AC7, E02-S06#AC8"
+  },
+  {
+   "clause": "REQ-043.6",
+   "verdict": "covered",
+   "evidence": "E02-S04#AC6"
+  },
+  {
+   "clause": "REQ-045.1",
+   "verdict": "covered",
+   "evidence": "E02-S08#AC1, E02-S08#AC3, E02-S08#AC4"
+  },
+  {
+   "clause": "REQ-045.2",
+   "verdict": "covered",
+   "evidence": "E02-S08#AC2"
+  },
+  {
+   "clause": "REQ-046.1",
+   "verdict": "covered",
+   "evidence": "DoD-global#4, E02-S01#DoD1, E02-S03#AC5, E02-S13#AC1, E02-S13#AC2, E02-S13#AC3"
+  },
+  {
+   "clause": "REQ-046.4",
+   "verdict": "covered",
+   "evidence": "E02-S12#AC1, E02-S12#AC2, E02-S12#AC3"
+  },
+  {
+   "clause": "REQ-047.2",
+   "verdict": "covered",
+   "evidence": "DoD-global#5, E02-S01#DoD1, E02-S03#AC4"
+  },
+  {
+   "clause": "REQ-049.1",
+   "verdict": "covered",
+   "evidence": "DoD-global#6, E02-S01#DoD2, E02-S09#AC3, E02-S09#AC4, E02-S15#AC4"
+  },
+  {
+   "clause": "REQ-049.2",
+   "verdict": "covered",
+   "evidence": "E02-S09#AC1, E02-S09#AC2"
+  },
+  {
+   "clause": "REQ-050.1",
+   "verdict": "covered",
+   "evidence": "E02-S15#AC1, E02-S15#AC2, E02-S15#AC3, E02-S15#AC4"
+  },
+  {
+   "clause": "REQ-050.3",
+   "verdict": "covered",
+   "evidence": "E02-S10#AC1, E02-S10#AC3, E02-S10#AC4"
+  },
+  {
+   "clause": "REQ-051.1",
+   "verdict": "covered",
+   "evidence": "E02-S02#AC1, E02-S02#AC2, E02-S02#AC3"
+  },
+  {
+   "clause": "REQ-051.2",
+   "verdict": "covered",
+   "evidence": "E02-S02#AC4, E02-S02#AC5, E02-S07#AC3, E02-S08#AC4"
+  },
+  {
+   "clause": "REQ-053.1",
+   "verdict": "covered",
+   "evidence": "E02-S11#AC1, E02-S11#AC2, E02-S11#AC3"
+  },
+  {
+   "clause": "REQ-053.3",
+   "verdict": "covered",
+   "evidence": "E02-S11#AC4, E02-S11#AC5"
+  },
+  {
+   "clause": "REQ-054.1",
+   "verdict": "covered",
+   "evidence": "E02-S14#AC1"
+  },
+  {
+   "clause": "REQ-054.2",
+   "verdict": "covered",
+   "evidence": "E02-S14#AC2, E02-S14#AC3"
+  },
+  {
+   "clause": "REQ-055.1",
+   "verdict": "covered",
+   "evidence": "E02-S10#AC2, E02-S10#AC3"
+  },
+  {
+   "clause": "REQ-011.4",
+   "verdict": "covered",
+   "evidence": "E02-S07#AC2"
+  },
+  {
+   "clause": "REQ-043.7",
+   "verdict": "covered",
+   "evidence": "E02-S06#AC4, E02-S06#AC5, E02-S06#AC6"
+  }
+ ],
+ "findings": [
+  {
+   "id": "J-E02-E02-S12-states-not-routes",
+   "severity": "MEDIUM",
+   "class": "coverage-gap",
+   "owner": "weaver",
+   "location": "E02-S12#AC1, E02-S13#AC1",
+   "evidence": "Both scans visit 'every screen registered in the route table' plus (S13 only) error messages and update notice. Drill card, feedback, deck summary and resume states are not route entries, and REQ-046.4 (44 px targets, the answer buttons) is not in dod_global, so answer buttons in a dealt card are only checked if a later story's DoD does it.",
+   "fix": "Add a DoD item to the drill/feedback stories, or make S12 AC1 also measure the answer buttons of a dealt Basic and Advanced card, and the S13 state list reuse the same mechanism."
+  },
+  {
+   "id": "J-E02-E02-S01-covers-list",
+   "severity": "LOW",
+   "class": "story-size",
+   "owner": "weaver",
+   "location": "E02-S01 (TASK-2.1)",
+   "evidence": "Covers lists REQ-010, 046, 047, 049 (4, rule 1-3) but ACs tag only REQ-010.1; 046/047/049 appear only via DoD and the helper DoD items.",
+   "fix": "Trim 'Covers' to REQ-010, or accept as skeleton-with-helpers."
+  },
+  {
+   "id": "J-E02-E02-S08-chart-dep",
+   "severity": "LOW",
+   "class": "dependency",
+   "owner": "weaver",
+   "location": "E02-S08#AC1 (TASK-2.4)",
+   "evidence": "AC1 requires bundled chart data in the cache but TASK-2.4 depends only on TASK-2.2, not on the E01 story that bundles the chart.",
+   "fix": "Add dep on E01-S02 (or phrase against a fixture asset)."
+  },
+  {
+   "id": "J-E02-E02-S07-manual-vs-dod",
+   "severity": "LOW",
+   "class": "ac-style",
+   "owner": "weaver",
+   "location": "E02-S07 DoD#1-3 vs DoD#4",
+   "evidence": "REQ-011.2/011.3 are covered only by manual release-check DoD items while DoD#4 says every AC is automated; acceptable, but the manual checks cannot run in CI.",
+   "fix": "State that DoD#1-3 are the exception to the automation rule."
+  }
+ ],
+ "summary": "All round-1 HIGH findings fixed (S09/S12/S13 now route-table based, E08-S01 AC8 added). All clauses covered; no CRITICAL/HIGH."
+}

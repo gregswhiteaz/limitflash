@@ -1,0 +1,64 @@
+---
+id: TASK-3.5
+title: See Learn marked "Start here" until I have learned or answered any card
+status: To Do
+assignee: []
+created_date: '2026-12-06T05:19:00Z'
+updated_date: '2026-12-06T06:02:00Z'
+labels:
+  - dream-limit-flash
+milestone: m-1
+dependencies:
+  - TASK-3.3
+  - TASK-4.1
+  - TASK-2.5
+  - TASK-7.3
+references:
+  - dreams/limit-flash/requirements.md
+documentation:
+  - doc-1
+  - doc-2
+parent_task_id: TASK-3
+priority: high
+type: feature
+ordinal: 60000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+As a learner, I want Home to point me to Learn with "Start here" while I have not completed a lesson or answered a card, so that on a fresh install I know where to begin.
+
+While no lesson is completed and no card is answered, Home marks the Learn entry "Start here" (REQ-010.4). The marker disappears once any card is answered, lesson practice cards included (REQ-010.5): any stored answer record counts, whatever its mode (Basic, Advanced, Focus or Lesson), even when the lesson is not completed. Drill answer records are stored by the deck loop (E07-S03); lesson practice records by E03-S02. Both facts are read from the on-device store (E02-S04). After a progress reset the marker returns (REQ-032.2, tested by E09). If storage is unreadable (E02-S06) the app treats progress as empty.
+
+## Requirements covered
+- REQ-010 (Must): Home screen — When the app opens, the app shall show Home with an entry to each activity.
+
+Covers: REQ-010
+
+## Notes
+Derive the marker from storage queries (any answer record? any lesson tick?) rather than a separate flag, so reset (E09) restores it automatically.
+
+Plan key: E03-S05 · Dream: limit-flash
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Given a fresh install (e2e), When Home opens, Then the Learn entry is marked "Start here" [REQ-010.4]
+- [ ] #2 Given no lesson completed and no card answered, When one Basic drill card is answered in a deck and the learner returns to Home, Then Learn is not marked "Start here" [REQ-010.4, REQ-010.5]
+- [ ] #3 Given no lesson completed and no card answered, When exactly one lesson 1 practice card is answered and the learner leaves to Home before the lesson is completed, Then Learn is not marked "Start here" [REQ-010.5]
+- [ ] #4 Given stored state with a completed lesson tick and no answer records, When Home opens, Then Learn is not marked "Start here" [REQ-010.4]
+- [ ] #5 Given one Basic drill card answered in a deck and the app closed, When the app is launched again, Then Learn is still not marked "Start here" [REQ-010.4, REQ-010.5]
+<!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [ ] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [ ] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [ ] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [ ] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [ ] #6 No new request to another origin is added [REQ-049.1]
+- [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
+- [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+<!-- DOD:END -->

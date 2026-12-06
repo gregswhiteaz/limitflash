@@ -1,0 +1,59 @@
+---
+id: TASK-7.10
+title: Keep my deck running when an app update arrives
+status: To Do
+assignee: []
+created_date: '2026-12-06T05:19:00Z'
+updated_date: '2026-12-06T06:02:00Z'
+labels:
+  - dream-limit-flash
+milestone: m-2
+dependencies:
+  - TASK-2.10
+  - TASK-7.3
+references:
+  - dreams/limit-flash/requirements.md
+documentation:
+  - doc-1
+  - doc-2
+parent_task_id: TASK-7
+priority: medium
+type: feature
+ordinal: 80000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+As a learner, I want a new app version never to reload the app while I am in a deck, so that an update never interrupts my practice.
+
+E02-S11 shows 'Update available' with Reload on Home. During a deck (cards, feedback, summary not yet reached) the app never reloads itself, whatever the service worker finds; the new version is offered on Home after the deck. Fit: e2e serves build N then N+1 mid-deck (TLH serve-updates tooling).
+
+## Requirements covered
+- REQ-053 (Should): App updates — When a new version is deployed, the app shall offer an update without interrupting a deck.
+
+Covers: REQ-053
+
+## Notes
+Use a skipWaiting-on-request service worker; never call skipWaiting or location.reload automatically.
+
+Plan key: E07-S10 · Dream: limit-flash
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Given build N is running a deck at card 5 and build N+1 is then served, When the service worker finds N+1, Then the page does not reload, the deck continues at card 5 with the same progress, and every later card is dealt by build N [REQ-053.2]
+- [ ] #2 Given a new build was found during a deck, When the deck ends and the learner returns to Home, Then Home shows "Update available" with Reload [REQ-053.2]
+<!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [ ] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [ ] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [ ] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [ ] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [ ] #6 No new request to another origin is added [REQ-049.1]
+- [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
+- [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+<!-- DOD:END -->

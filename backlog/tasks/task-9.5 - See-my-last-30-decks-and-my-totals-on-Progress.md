@@ -1,0 +1,67 @@
+---
+id: TASK-9.5
+title: See my last 30 decks and my totals on Progress
+status: To Do
+assignee: []
+created_date: '2026-12-06T05:19:00Z'
+updated_date: '2026-12-06T06:02:00Z'
+labels:
+  - dream-limit-flash
+milestone: m-1
+dependencies:
+  - TASK-9.1
+  - TASK-7.4
+  - TASK-7.7
+  - TASK-7.5
+  - TASK-7.9
+references:
+  - dreams/limit-flash/requirements.md
+documentation:
+  - doc-1
+  - doc-2
+parent_task_id: TASK-9
+priority: high
+type: feature
+ordinal: 71000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+As a learner, I want to see a line chart of my recent deck scores with my lifetime totals, so that I can see whether I am improving over time.
+
+REQ-030.4: a line chart shows the accuracy of each of the last 30 decks. REQ-030.5: totals show cards answered and decks finished. Deck records (REQ-057, written by E07-S03/S04/S05/S09) hold id, mode, filter, size, start/end time and status (in progress, finished, discarded); answers carry their deck id (REQ-042.4). The chart plots finished decks only (a discarded deck ends without a summary, an in-progress deck has no result), oldest to newest by start time; a deck's accuracy is computed like its summary (E07-S04): non-retry answers with that deck id, E01-S09 accuracy. Decks finished = deck records with status finished. Cards answered = answer records that are neither retry-flagged nor mode Lesson (REQ-014.3); answers of discarded decks stay recorded and count (REQ-028.3). Retry answers are left out of the cards-answered total (REQ-023.7).
+
+## Requirements covered
+- REQ-023 (Must): Decks — When the user starts a drill, the app shall deal a deck of the chosen size and end it with a summary.
+- REQ-030 (Must): Progress screen — When the user opens Progress, the app shall show accuracy by mode, seat group and level, the levels unlocked and the rank.
+
+Covers: REQ-023, REQ-030
+
+## Notes
+Draw the chart with inline SVG (no chart library request to another origin). A finished deck with zero answered cards (End deck at once) has accuracy "—" and plots no point.
+
+Plan key: E09-S02 · Dream: limit-flash
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Given 35 finished decks with known accuracies, When Progress opens, Then the line chart has 30 points, one for each of the 30 most recently started finished decks, in start order from oldest to newest, and the first point is the 6th deck's accuracy [REQ-030.4]
+- [ ] #2 Given 3 finished decks scoring 80.0%, 90.0% and 100.0% in that order, When Progress opens, Then the chart shows exactly 3 points with those values in that order [REQ-030.4]
+- [ ] #3 Given a finished 10-card deck with 9 Correct and 1 Wrong whose retry card was answered Wrong, When Progress opens, Then that deck's point reads 90.0% [REQ-030.4]
+- [ ] #4 Given 2 finished decks, 1 discarded deck and 1 deck in progress, When Progress opens, Then the chart has 2 points and decks finished reads 2 [REQ-030.4, REQ-030.5]
+- [ ] #5 Given 120 Basic and Advanced non-retry answers across finished, discarded and in-progress decks plus 3 retry answers and 5 lesson practice answers, When Progress opens, Then cards answered reads 120 [REQ-030.5, REQ-023.7]
+- [ ] #6 Given a fresh install, When Progress opens, Then the chart shows no points, cards answered reads 0 and decks finished reads 0 [REQ-030.4, REQ-030.5]
+<!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [ ] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [ ] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [ ] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [ ] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [ ] #6 No new request to another origin is added [REQ-049.1]
+- [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
+- [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+<!-- DOD:END -->

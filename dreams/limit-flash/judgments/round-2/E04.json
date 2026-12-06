@@ -1,0 +1,86 @@
+{
+ "scope": "E04",
+ "round": 2,
+ "clauses": [
+  {
+   "clause": "REQ-007.3",
+   "verdict": "covered",
+   "evidence": "E04-S01#AC7"
+  },
+  {
+   "clause": "REQ-010.1",
+   "verdict": "covered",
+   "evidence": "E04-S01#AC8 (Basic drill entry only; see finding)"
+  },
+  {
+   "clause": "REQ-015.1",
+   "verdict": "covered",
+   "evidence": "E04-S01#AC1-3, E04-S02#AC2"
+  },
+  {
+   "clause": "REQ-015.2",
+   "verdict": "covered",
+   "evidence": "E04-S01#AC4"
+  },
+  {
+   "clause": "REQ-015.3",
+   "verdict": "covered",
+   "evidence": "E04-S01#AC6"
+  },
+  {
+   "clause": "REQ-015.4",
+   "verdict": "covered",
+   "evidence": "E04-S02#AC1, AC3"
+  },
+  {
+   "clause": "REQ-046.3",
+   "verdict": "covered",
+   "evidence": "E04-S04#AC1-AC4"
+  },
+  {
+   "clause": "REQ-047.3",
+   "verdict": "covered",
+   "evidence": "E04-S03#AC3, AC4"
+  },
+  {
+   "clause": "REQ-048.3",
+   "verdict": "covered",
+   "evidence": "E04-S01#AC5, E04-S02#AC4"
+  },
+  {
+   "clause": "REQ-050.2",
+   "verdict": "covered",
+   "evidence": "E04-S03#AC1, AC2"
+  }
+ ],
+ "findings": [
+  {
+   "id": "J-E04-E04-S01#AC8-hidden-dependency",
+   "severity": "HIGH",
+   "class": "hidden-dependency",
+   "owner": "weaver",
+   "location": "E04-S01#AC8 (TASK-4.1)",
+   "evidence": "AC8 needs Home to open with Basic drill 'as the second entry (after Learn, before Advanced drill)' and a back control to Home. Home is built by E02-S01 (TASK-2.1, ordinal 8000), and TASK-4.1 (ordinal 6000) depends only on TASK-1.4 and TASK-1.5. E02-S01's description says 'in M1 only the Basic drill entry is registered' and tests Basic drill with a stub, so AC8 contradicts it: Learn is not registered in M1, so Basic drill cannot be second. E02-S01#AC2 already confirms the same entry-and-back behaviour for REQ-010.1.",
+   "fix": "Drop the order claim from AC8, or add TASK-2.1 as a dependency of E04-S01 and make AC8 only 'Given Home, When the learner picks Basic drill, Then the Basic drill screen opens with a dealt card and back returns to Home'. Let E02-S03 own the full ordered list. Avoid naming the route table in the AC [REQ-010.1]"
+  },
+  {
+   "id": "J-E04-E04-S02#AC3-e2e-seed-and-deck",
+   "severity": "MEDIUM",
+   "class": "not-implementable-as-written",
+   "owner": "weaver",
+   "location": "E04-S02#AC3 (TASK-4.2)",
+   "evidence": "AC3 runs an e2e through 30 cards with 'a fixed test seed', but E01-S12 says the app seeds from the clock and no story defines how an e2e injects a seed. 'Continues' needs the E06-S01 feedback and Continue control, which is not a dependency of TASK-4.2. Once E07 deck stories land, a deck is 20 cards and ends with a summary, so a 30-card run would stop at 20.",
+   "fix": "Define the test-seed hook in E01-S12 or this story, add TASK-6.1 as a dependency, and run the e2e for 20 cards (or state it is a deck-free drill). Keep REQ-015.4 tagged."
+  },
+  {
+   "id": "J-E04-E04-S03-label-no-ac",
+   "severity": "LOW",
+   "class": "missing-ac",
+   "owner": "weaver",
+   "location": "E04-S03 description",
+   "evidence": "The description requires each drawn card to carry a text label such as 'Ace of spades' but no AC checks it (the round-1 AC5 was removed). The requirement is not lost: no clause is tagged for it, and REQ-046 is covered in E02-S13.",
+   "fix": "Add an AC: Given a dealt As Kh, When the card is read by an accessibility snapshot, Then the labels are 'Ace of spades' and 'King of hearts' (untagged or REQ-046.1)"
+  }
+ ],
+ "summary": "Round-1 items are fixed: E04-S02 now widens to all 169 classes with an e2e and property test (no longer a duplicate of S01), and the weak AC5 on S03 is gone. All 10 clauses are covered. One HIGH remains: E04-S01#AC8 depends on Home from E02-S01 without an edge and contradicts E02-S01's 'only Basic drill registered in M1'. Plus a MEDIUM on E04-S02#AC3 (seed hook, Continue dependency, 20-card deck) and a LOW."
+}

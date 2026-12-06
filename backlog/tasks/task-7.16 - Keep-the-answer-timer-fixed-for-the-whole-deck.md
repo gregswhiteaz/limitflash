@@ -1,0 +1,59 @@
+---
+id: TASK-7.16
+title: Keep the answer timer fixed for the whole deck
+status: To Do
+assignee: []
+created_date: '2026-12-06T05:30:00Z'
+updated_date: '2026-12-06T06:02:00Z'
+labels:
+  - dream-limit-flash
+milestone: m-2
+dependencies:
+  - TASK-10.4
+  - TASK-7.13
+  - TASK-7.5
+references:
+  - dreams/limit-flash/requirements.md
+documentation:
+  - doc-1
+  - doc-2
+  - doc-3
+parent_task_id: TASK-7
+priority: high
+type: feature
+ordinal: 96000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+As a learner, I want the answer timer kept fixed from the start of each deck, so that changing the timer never alters a deck I am already playing.
+
+The answer timer (E10-S02/S03: Off, 3 s, 5 s or 10 s) is read when a deck starts and kept for that deck, like the deck size (E07-S11); a change applies from the next deck. A card that times out counts as answered Wrong (REQ-008, E10-S03) and gets a retry card like any Wrong answer (REQ-023.4, E07-S06). Priority High because AC2 confirms the Must clause REQ-023.4 for time-outs.
+
+## Requirements covered
+- REQ-023 (Must): Decks — When the user starts a drill, the app shall deal a deck of the chosen size and end it with a summary.
+- REQ-033 (Should): Settings — When the user changes a setting, the app shall save it at once and apply it from the next deck.
+
+Covers: REQ-023, REQ-033
+
+Plan key: E07-S15 · Dream: limit-flash
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Given the timer is Off when a deck starts, When the learner sets the timer to 3 s during the deck, Then the rest of that deck shows no countdown and the next deck's cards count down from 3 [REQ-033.2]
+- [ ] #2 Given a Basic deck with a 3 s timer, When card 2 times out, Then it counts as answered Wrong and its retry appears as card 6 [REQ-023.4]
+<!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [ ] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [ ] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [ ] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [ ] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [ ] #6 No new request to another origin is added [REQ-049.1]
+- [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
+- [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+<!-- DOD:END -->

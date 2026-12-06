@@ -1,0 +1,272 @@
+{
+ "scope": "E01",
+ "round": 4,
+ "clauses": [
+  {
+   "clause": "REQ-001.1",
+   "verdict": "covered",
+   "evidence": "E01-S02#AC1"
+  },
+  {
+   "clause": "REQ-001.2",
+   "verdict": "covered",
+   "evidence": "E01-S02#AC2"
+  },
+  {
+   "clause": "REQ-001.3",
+   "verdict": "covered",
+   "evidence": "E01-S02#AC3"
+  },
+  {
+   "clause": "REQ-001.4",
+   "verdict": "covered",
+   "evidence": "E01-S02#AC4, E01-S02#AC5"
+  },
+  {
+   "clause": "REQ-001.5",
+   "verdict": "covered",
+   "evidence": "E01-S02#AC6"
+  },
+  {
+   "clause": "REQ-002.1",
+   "verdict": "covered",
+   "evidence": "E01-S05#AC1"
+  },
+  {
+   "clause": "REQ-002.2",
+   "verdict": "covered",
+   "evidence": "E01-S05#AC2"
+  },
+  {
+   "clause": "REQ-002.3",
+   "verdict": "covered",
+   "evidence": "E01-S05#AC3"
+  },
+  {
+   "clause": "REQ-003.1",
+   "verdict": "covered",
+   "evidence": "E01-S06#AC1"
+  },
+  {
+   "clause": "REQ-003.2",
+   "verdict": "covered",
+   "evidence": "E01-S06#AC2"
+  },
+  {
+   "clause": "REQ-004.1",
+   "verdict": "covered",
+   "evidence": "E01-S03#AC1, E01-S03#AC6"
+  },
+  {
+   "clause": "REQ-004.2",
+   "verdict": "covered",
+   "evidence": "E01-S03#AC2, E01-S03#AC6"
+  },
+  {
+   "clause": "REQ-004.3",
+   "verdict": "covered",
+   "evidence": "E01-S03#AC3, E01-S03#AC6"
+  },
+  {
+   "clause": "REQ-004.4",
+   "verdict": "covered",
+   "evidence": "E01-S03#AC4, E01-S03#AC6"
+  },
+  {
+   "clause": "REQ-004.5",
+   "verdict": "covered",
+   "evidence": "E01-S03#AC5, E01-S03#AC6"
+  },
+  {
+   "clause": "REQ-004.6",
+   "verdict": "covered",
+   "evidence": "E01-S03#AC6"
+  },
+  {
+   "clause": "REQ-004.7",
+   "verdict": "covered",
+   "evidence": "E01-S04#AC1"
+  },
+  {
+   "clause": "REQ-004.8",
+   "verdict": "covered",
+   "evidence": "E01-S03#AC7 (definitions word for word), E03-S01#AC8 (lesson 1 pages show all five), E08-S04#AC3; round-3 HIGH fixed"
+  },
+  {
+   "clause": "REQ-005.1",
+   "verdict": "covered",
+   "evidence": "E01-S07#AC1, E01-S07#AC5"
+  },
+  {
+   "clause": "REQ-005.2",
+   "verdict": "covered",
+   "evidence": "E01-S07#AC2, E01-S07#AC5"
+  },
+  {
+   "clause": "REQ-005.3",
+   "verdict": "covered",
+   "evidence": "E01-S07#AC3, E01-S07#AC4, E01-S07#AC5, E01-S08#AC6"
+  },
+  {
+   "clause": "REQ-005.4",
+   "verdict": "covered",
+   "evidence": "E01-S07#AC1, E01-S07#AC2"
+  },
+  {
+   "clause": "REQ-006.1",
+   "verdict": "covered",
+   "evidence": "E01-S08#AC1, E01-S08#AC7"
+  },
+  {
+   "clause": "REQ-006.2",
+   "verdict": "covered",
+   "evidence": "E01-S08#AC2, E01-S08#AC7"
+  },
+  {
+   "clause": "REQ-006.3",
+   "verdict": "covered",
+   "evidence": "E01-S08#AC3, E01-S08#AC7"
+  },
+  {
+   "clause": "REQ-006.4",
+   "verdict": "covered",
+   "evidence": "E01-S08#AC4, E01-S08#AC7"
+  },
+  {
+   "clause": "REQ-006.5",
+   "verdict": "covered",
+   "evidence": "E01-S08#AC5, E01-S08#AC6, E01-S08#AC7"
+  },
+  {
+   "clause": "REQ-006.6",
+   "verdict": "covered",
+   "evidence": "E01-S08#AC6, E01-S08#AC7, E01-S08#AC8"
+  },
+  {
+   "clause": "REQ-007.1",
+   "verdict": "covered",
+   "evidence": "E01-S04#AC2, E01-S04#AC7"
+  },
+  {
+   "clause": "REQ-007.2",
+   "verdict": "covered",
+   "evidence": "E01-S04#AC3, E01-S04#AC4, E01-S04#AC7"
+  },
+  {
+   "clause": "REQ-007.3",
+   "verdict": "covered",
+   "evidence": "E01-S04#AC5, E01-S04#AC7"
+  },
+  {
+   "clause": "REQ-007.4",
+   "verdict": "covered",
+   "evidence": "E01-S04#AC6, E01-S04#AC7"
+  },
+  {
+   "clause": "REQ-008.1",
+   "verdict": "covered",
+   "evidence": "E01-S10#AC5, E01-S10#AC6"
+  },
+  {
+   "clause": "REQ-009.1",
+   "verdict": "covered",
+   "evidence": "E01-S09#AC1, E01-S09#AC2"
+  },
+  {
+   "clause": "REQ-009.2",
+   "verdict": "covered",
+   "evidence": "E01-S09#AC3"
+  },
+  {
+   "clause": "REQ-009.3",
+   "verdict": "covered",
+   "evidence": "E01-S09#AC1, E01-S09#AC5"
+  },
+  {
+   "clause": "REQ-009.4",
+   "verdict": "covered",
+   "evidence": "E01-S09#AC4"
+  },
+  {
+   "clause": "REQ-042.1",
+   "verdict": "covered",
+   "evidence": "E01-S10#AC1, E01-S10#AC2, E01-S10#AC3, E01-S10#AC4"
+  },
+  {
+   "clause": "REQ-042.2",
+   "verdict": "covered",
+   "evidence": "E01-S10#AC1"
+  },
+  {
+   "clause": "REQ-042.4",
+   "verdict": "covered",
+   "evidence": "E01-S10#AC1, E01-S10#AC3, E01-S10#AC4"
+  },
+  {
+   "clause": "REQ-047.1",
+   "verdict": "covered",
+   "evidence": "E01-S01#AC4"
+  },
+  {
+   "clause": "REQ-048.1",
+   "verdict": "covered",
+   "evidence": "E01-S01#AC6"
+  },
+  {
+   "clause": "REQ-048.2",
+   "verdict": "covered",
+   "evidence": "E01-S01#AC7"
+  },
+  {
+   "clause": "REQ-048.3",
+   "verdict": "covered",
+   "evidence": "E01-S12#AC1, E01-S12#AC2, E01-S12#AC3"
+  },
+  {
+   "clause": "REQ-048.4",
+   "verdict": "covered",
+   "evidence": "E01-S01#AC5"
+  },
+  {
+   "clause": "REQ-052.1",
+   "verdict": "covered",
+   "evidence": "E01-S01#AC3"
+  },
+  {
+   "clause": "REQ-052.2",
+   "verdict": "covered",
+   "evidence": "E01-S01#AC1, E01-S01#AC2"
+  },
+  {
+   "clause": "REQ-056.1",
+   "verdict": "covered",
+   "evidence": "E01-S11#AC1"
+  },
+  {
+   "clause": "REQ-056.2",
+   "verdict": "covered",
+   "evidence": "E01-S11#AC2, E01-S11#AC3"
+  }
+ ],
+ "findings": [
+  {
+   "id": "J-E01-E01-S02#AC1-hardcoded-sha",
+   "severity": "LOW",
+   "class": "wording",
+   "owner": "weaver",
+   "location": "E01-S02#AC1",
+   "evidence": "AC1 pins SHA-256 985159dc... as a literal; E01-S11 (chart refresh) legitimately changes it, so the AC would fail after any refresh",
+   "fix": "State the SHA as \"the value recorded in the manifest equals the file hash\" and keep the literal only in the initial copy note"
+  },
+  {
+   "id": "J-E01-E01-S12-benefit-wording",
+   "severity": "LOW",
+   "class": "wording",
+   "owner": "weaver",
+   "location": "E01-S12 description",
+   "evidence": "\"so that ... reproducible in tests, so dealing bugs are caught before they reach me\" is a doubled, clumsy benefit",
+   "fix": "Rewrite as one so-that clause"
+  }
+ ],
+ "summary": "Round-3 HIGH (REQ-004.8 lesson 1) is fixed by E03-S01#AC8. All 49 E01 clauses covered; no CRITICAL/HIGH. Stories remain pure-logic enablers with a named learner-visible consumer (accepted in earlier rounds)."
+}

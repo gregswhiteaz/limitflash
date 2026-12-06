@@ -1,0 +1,64 @@
+---
+id: TASK-6.2
+title: See the grade of an Advanced answer with colour, icon and Major flag
+status: To Do
+assignee: []
+created_date: '2026-12-06T05:19:00Z'
+updated_date: '2026-12-06T06:02:00Z'
+labels:
+  - dream-limit-flash
+milestone: m-1
+dependencies:
+  - TASK-6.1
+  - TASK-5.10
+references:
+  - dreams/limit-flash/requirements.md
+documentation:
+  - doc-1
+  - doc-2
+parent_task_id: TASK-6
+priority: high
+type: feature
+ordinal: 44000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+As a learner, I want each grade shown with its own word, colour, icon, so that I can tell at a glance how I did, even without relying on colour.
+
+Extends E06-S01's feedback to Advanced cards (answered via E05-S10, graded by E01-S08) and adds the visual grade: Correct, Acceptable and Wrong each have a distinct colour from the TLH palette and a distinct icon, and the grade word is always shown as text. "Major" appears next to a Major Wrong. Continue behaves as on Basic cards (Continue, tap anywhere, Enter or Space; never automatic).
+
+## Requirements covered
+- REQ-021 (Must): Answer feedback — When the user answers a card, the app shall show the grade, the chart answer, a reason and the chart before the next card.
+- REQ-046 (Should): Accessibility — The app shall meet WCAG 2.1 AA on every screen.
+
+Covers: REQ-021, REQ-046
+
+## Notes
+Grade colours and icons from TLH Trainer's palette (REQ-050.1 is E02's).
+
+Plan key: E06-S02 · Dream: limit-flash
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Given an Advanced card AA in UTG unopened, When the learner answers Raise, Then the feedback shows the text "Correct" with the Correct colour and icon [REQ-021.1]
+- [ ] #2 Given an Advanced card JJ in UTG+1 raise (cell raise, also call), When the learner answers Call, Then the feedback shows the text "Acceptable" with the Acceptable colour and icon [REQ-021.1]
+- [ ] #3 Given an Advanced card AA in UTG unopened, When the learner answers Fold, Then the feedback shows the text "Wrong" with the Wrong colour and icon and "Major" next to it; and given KQo in LJ unopened answered Call, Then "Wrong" is shown without "Major" [REQ-021.1]
+- [ ] #4 Given a Basic card and an Advanced card each graded Correct, Acceptable and Wrong, When the feedback is shown, Then the three grades use three different colours and three different icons on both card types [REQ-021.1]
+- [ ] #5 Given feedback for each grade, When the page is rendered in greyscale and through the accessibility tree, Then the grade word (and "Major" when Major) is present as text and each icon has a text alternative, so the grade is not conveyed by colour alone [REQ-046.2]
+- [ ] #6 Given Advanced feedback is shown, When 10 seconds pass with no input, Then no new card is dealt; When the learner activates Continue, taps the feedback, or presses Enter or Space, Then the next Advanced card is shown [REQ-021.6]
+<!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [ ] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [ ] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [ ] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [ ] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [ ] #6 No new request to another origin is added [REQ-049.1]
+- [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
+- [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+<!-- DOD:END -->

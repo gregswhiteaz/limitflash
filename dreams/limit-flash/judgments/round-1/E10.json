@@ -1,0 +1,81 @@
+{
+ "scope": "E10",
+ "round": 1,
+ "clauses": [
+  {
+   "clause": "REQ-020.1",
+   "verdict": "covered",
+   "evidence": "E10-S05#AC2-AC7"
+  },
+  {
+   "clause": "REQ-020.2",
+   "verdict": "covered",
+   "evidence": "E10-S06#AC1, AC5"
+  },
+  {
+   "clause": "REQ-020.3",
+   "verdict": "covered",
+   "evidence": "E10-S06#AC2-AC4, AC7 (six empty combinations, 'No spots')"
+  },
+  {
+   "clause": "REQ-033.1",
+   "verdict": "covered",
+   "evidence": "E10-S01#AC2, AC3, AC5"
+  },
+  {
+   "clause": "REQ-033.2",
+   "verdict": "covered",
+   "evidence": "E10-S02#AC1, AC2"
+  },
+  {
+   "clause": "REQ-033.3",
+   "verdict": "covered",
+   "evidence": "E10-S01#AC4, E10-S02#AC3"
+  },
+  {
+   "clause": "REQ-034.1",
+   "verdict": "covered",
+   "evidence": "E10-S03#AC1, AC2, AC7"
+  },
+  {
+   "clause": "REQ-034.2",
+   "verdict": "covered",
+   "evidence": "E10-S03#AC3-AC6"
+  },
+  {
+   "clause": "REQ-034.3",
+   "verdict": "covered",
+   "evidence": "E10-S04#AC1-AC3"
+  }
+ ],
+ "findings": [
+  {
+   "id": "J-E10-REQ-020.2-020.3-locked-and-empty",
+   "severity": "MEDIUM",
+   "class": "requirement-ambiguity",
+   "owner": "user",
+   "location": "E10-S06#AC5; REQ-020.2/REQ-020.3",
+   "evidence": "A combination that is both locked and has no drillable spot (Early + level 6 with level 6 locked) satisfies both clauses; the story resolves it as 'No spots' via a coordinator answer with no baseline change (Notes of TASK-10.6).",
+   "fix": "User to confirm in requirements which reason shows when a level is both locked and empty."
+  },
+  {
+   "id": "J-E10-E10-S05-bundled",
+   "severity": "MEDIUM",
+   "class": "multi-capability",
+   "owner": "weaver",
+   "location": "E10-S05 (TASK-10.1)",
+   "evidence": "One story ships the Home entry, the chooser and the dealer filter, with 8 ACs and 3 requirements (REQ-010, 020, 042); priority High (from REQ-010 Must) but milestone M3, while the M2 description says 'all Home entries'.",
+   "fix": "Split Home entry+chooser from filtered dealing, or set priority to match the Should clause and milestone; state in the story map that Focus and Settings Home entries arrive in M3."
+  },
+  {
+   "id": "J-E10-E10-S01-bundled",
+   "severity": "LOW",
+   "class": "priority-milestone",
+   "owner": "weaver",
+   "location": "E10-S01 (TASK-10.2)",
+   "evidence": "Priority High and milestone M3 (REQ-010 Must tag only for the Settings Home entry); the story also ships the Settings screen.",
+   "fix": "Align priority to Medium (REQ-033 Should) or move the Home-entry AC to a Must-aligned story."
+  }
+ ],
+ "summary": "All 9 E10 clauses covered with exact values; one user-owned ambiguity and some bundling."
+}

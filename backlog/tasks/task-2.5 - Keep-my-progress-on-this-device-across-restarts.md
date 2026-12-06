@@ -1,0 +1,63 @@
+---
+id: TASK-2.5
+title: Keep my progress on this device across restarts
+status: To Do
+assignee: []
+created_date: '2026-12-06T05:19:00Z'
+updated_date: '2026-12-06T06:02:00Z'
+labels:
+  - dream-limit-flash
+milestone: m-1
+dependencies:
+  - TASK-1.9
+references:
+  - dreams/limit-flash/requirements.md
+documentation:
+  - doc-1
+  - doc-2
+parent_task_id: TASK-2
+priority: high
+type: feature
+ordinal: 18000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+As a learner, I want my answers kept on this device after I close the app or restart the device, so that my mastery builds up over many sessions.
+
+REQ-043: answers, schedules, levels, highest rank reached, lesson ticks, settings and any unfinished deck are stored in IndexedDB on the device. Data survives closing the app and restarting the device (043.1). The app requests persistent storage with navigator.storage.persist on first launch (043.2). Progress is never sent off the device (043.6). Answer records (shape from E01-S10, REQ-042) are kept until a progress reset (042.3); the reset itself is E09's. Deck records (REQ-057) are written by E07 using this store. Fit: fake-indexeddb tests; storage round-trips 1,000 records; e2e restart test with fixture records written through the storage interface (no drill needed). The in-app restart e2e (answer a card in a drill, restart, record still stored) belongs to E07-S16, which writes answer records.
+
+## Requirements covered
+- REQ-042 (Must): Stored answer record — When a card is answered, the app shall store an answer record on the device.
+- REQ-043 (Must): On-device storage — The app shall store answers, schedules, levels, highest rank reached, lesson ticks, settings and any unfinished deck in IndexedDB on the device.
+
+Covers: REQ-042, REQ-043
+
+## Notes
+Reuse the pattern of limitholdem/src/storage (hand-store.ts, persistent-storage.ts, migrations.ts). Keep the storage module behind an interface so pure modules never import it (REQ-048.1). Record 'already requested persist' in the store so later launches skip the call. All ACs use fixture records through the storage interface; the drill-driven restart e2e is owned by E07-S16.
+
+Plan key: E02-S04 · Dream: limit-flash
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Given 1,000 answer records saved, When the store is closed and opened again, Then all 1,000 records read back identical and in answer order [REQ-043.1, REQ-042.3]
+- [ ] #2 Given 3 fixture answer records saved through the storage interface, When the browser context is closed and the app is launched again (e2e restart), Then the same 3 records read back through the storage interface unchanged [REQ-043.1]
+- [ ] #3 Given a settings value, a lesson tick, a schedule, a level, the highest rank and an unfinished deck saved through the storage interface, When the store is closed and opened again, Then each reads back with the same value [REQ-043.1]
+- [ ] #4 Given a first launch on a device, When the app starts, Then it calls navigator.storage.persist exactly once, and the app works whether the browser grants or refuses it [REQ-043.2]
+- [ ] #5 Given 10 fixture answer records stored, When the store is opened and closed over 3 simulated launches and 5 further fixture records are saved through the storage interface, Then all 15 records are present and none of the first 10 is removed or changed [REQ-042.3]
+- [ ] #6 Given every request is recorded in the e2e, When the app is launched and fixture answer records, a schedule and a setting are saved through the storage interface, Then no request leaves the app's origin and no request body carries stored progress [REQ-043.6]
+<!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [ ] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [ ] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [ ] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [ ] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [ ] #6 No new request to another origin is added [REQ-049.1]
+- [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
+- [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+<!-- DOD:END -->

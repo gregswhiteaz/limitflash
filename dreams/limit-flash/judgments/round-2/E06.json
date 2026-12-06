@@ -1,0 +1,98 @@
+{
+ "scope": "E06",
+ "round": 2,
+ "clauses": [
+  {
+   "clause": "REQ-003.2",
+   "verdict": "covered",
+   "evidence": "E06-S04#AC1-2 exact '<seat> (<group>)' in the reason (HJ (Middle), BB (Blinds))"
+  },
+  {
+   "clause": "REQ-005.3",
+   "verdict": "covered",
+   "evidence": "E06-S03#AC4 Check shown, Call absent; E06-S04#AC3"
+  },
+  {
+   "clause": "REQ-008.2",
+   "verdict": "covered",
+   "evidence": "E06-S08#AC1-2 'Time's up' plus chart action or tier, Wrong without Major"
+  },
+  {
+   "clause": "REQ-021.1",
+   "verdict": "covered",
+   "evidence": "E06-S01#AC1-3 Basic text and Major; E06-S02#AC1-4 colour/icon, both card types"
+  },
+  {
+   "clause": "REQ-021.2",
+   "verdict": "covered",
+   "evidence": "E06-S01#AC1-3 (Basic); E06-S03#AC1-3 'also OK' exact strings"
+  },
+  {
+   "clause": "REQ-021.3",
+   "verdict": "covered",
+   "evidence": "E06-S04#AC4-5, E06-S05#AC1,AC4 (one sentence, <=200 chars)"
+  },
+  {
+   "clause": "REQ-021.4",
+   "verdict": "covered",
+   "evidence": "E06-S06#AC1-3, DoD1"
+  },
+  {
+   "clause": "REQ-021.5",
+   "verdict": "covered",
+   "evidence": "E06-S07#AC1-2, DoD1"
+  },
+  {
+   "clause": "REQ-021.6",
+   "verdict": "covered",
+   "evidence": "E06-S01#AC4-7 (no auto advance after 10 s, Continue, tap, Enter/Space once), E06-S02#AC6"
+  },
+  {
+   "clause": "REQ-021.7",
+   "verdict": "covered",
+   "evidence": "E06-S01#AC3 (JJ, picks Strong: Acceptable, only two tiers, no 'also OK' text)"
+  },
+  {
+   "clause": "REQ-022.1",
+   "verdict": "covered",
+   "evidence": "E06-S04#AC1-3 exact example sentence and per-situation checks"
+  },
+  {
+   "clause": "REQ-022.2",
+   "verdict": "covered",
+   "evidence": "E06-S05#AC1-3 exact strings for all five tiers"
+  },
+  {
+   "clause": "REQ-022.3",
+   "verdict": "covered",
+   "evidence": "E06-S04#AC4 (47x169), E06-S05#AC4 (169)"
+  },
+  {
+   "clause": "REQ-046.2",
+   "verdict": "covered",
+   "evidence": "E06-S02#AC5, S03#AC5, S06#AC4, S07#AC3"
+  },
+  {
+   "clause": "REQ-047.3",
+   "verdict": "covered",
+   "evidence": "E06-S06#DoD2 and E06-S07#DoD2 (375x667 no vertical scroll, Chromium and WebKit)"
+  },
+  {
+   "clause": "REQ-050.4",
+   "verdict": "covered",
+   "evidence": "E06-S09#AC1-3 (<=200 ms, reduced motion = 0, no other animation)"
+  }
+ ],
+ "findings": [
+  {
+   "id": "J-E06-E06-S01#AC8-hidden-dependency",
+   "severity": "HIGH",
+   "class": "hidden-dependency",
+   "owner": "weaver",
+   "location": "E06-S01#AC8",
+   "evidence": "AC8 requires 'the deployed preview build' where the learner 'opens Home, picks Basic drill'. TASK-6.1 (ord 7000) depends only on TASK-4.1 (6000) and TASK-1.4. Home is TASK-2.1 (ord 8000) and the GitHub Pages deploy is TASK-2.2 (ord 9000, whose own e2e only checks the heading). Neither is a dependency, so AC8 cannot pass when 6.1 is built and the walking-skeleton smoke path is unverifiable.",
+   "fix": "Add TASK-2.1 and TASK-2.2 as dependencies of E06-S01 (the merge will then order it after them), or move AC8 into a skeleton smoke AC on E02-S02 and keep E06-S01 to feedback."
+  }
+ ],
+ "summary": "All 16 E06 clauses covered with exact strings; REQ-021.7 resolves the round-1 Basic 'also OK' question and the 375x667 claim is now a DoD item. One new HIGH: skeleton story E06-S01 AC8 needs Home and the deploy (TASK-2.1/2.2) which are neither dependencies nor ordered before it."
+}

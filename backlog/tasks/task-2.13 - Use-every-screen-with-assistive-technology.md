@@ -1,0 +1,61 @@
+---
+id: TASK-2.13
+title: Use every screen with assistive technology
+status: To Do
+assignee: []
+created_date: '2026-12-06T05:19:00Z'
+updated_date: '2026-12-06T06:02:00Z'
+labels:
+  - dream-limit-flash
+milestone: m-2
+dependencies:
+  - TASK-2.9
+  - TASK-2.7
+  - TASK-2.10
+references:
+  - dreams/limit-flash/requirements.md
+documentation:
+  - doc-1
+  - doc-2
+parent_task_id: TASK-2
+priority: medium
+type: feature
+ordinal: 85000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+As a learner, I want every LimitFlash screen to pass an accessibility scan, so that I can use the app with VoiceOver, zoom or keyboard on either device.
+
+REQ-046.1: an axe scan of every screen reports zero violations (WCAG 2.1 AA). Each story scans its own screens through the global DoD; this story adds one route-table-driven e2e that walks every screen registered in the route table, plus the states E02 owns (storage error messages, update notice), in one run so a regression anywhere fails CI. Proven with stub screens; later screens join the run when registered.
+
+## Requirements covered
+- REQ-046 (Should): Accessibility — The app shall meet WCAG 2.1 AA on every screen.
+
+Covers: REQ-046
+
+## Notes
+Reuse the axe helper from E02-S01 and the exported route table from E02-S03.
+
+Plan key: E02-S13 · Dream: limit-flash
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Given every screen registered in the route table plus the storage error messages and the update notice, When the all-screen axe scan runs in Chromium and WebKit, Then it reports zero violations [REQ-046.1]
+- [ ] #2 Given a stub screen with one deliberate axe violation registered in a test route table, When the all-screen scan runs, Then the run fails and names the screen and rule [REQ-046.1]
+- [ ] #3 Given a stub screen registered in a test route table, When the all-screen scan runs, Then that screen is scanned without any change to the scan [REQ-046.1]
+<!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [ ] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [ ] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [ ] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [ ] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [ ] #6 No new request to another origin is added [REQ-049.1]
+- [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
+- [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+<!-- DOD:END -->

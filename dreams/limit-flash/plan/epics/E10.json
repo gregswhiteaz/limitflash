@@ -1,0 +1,366 @@
+{
+  "epic": "E10",
+  "stories": [
+    {
+      "key": "E10-S01",
+      "title": "Choose my deck size in Settings",
+      "type": "feature",
+      "milestone": "M2",
+      "priority": "High",
+      "risk": "low",
+      "skeleton": false,
+      "role": "learner",
+      "want": "to set how many cards a deck holds",
+      "benefit": "I can fit a session to the time I have",
+      "context": "Ships the Settings screen and adds its Home entry (REQ-010.1 order: Learn, Basic drill, Advanced drill, Focus drill, Chart, Progress, Settings; Home is built from E02-S03's route table, so this is one registration). Deck size choices: 10, 20, 30 or 50; default 20 (REQ-033.1). A change is saved at once (no Save button) in on-device storage (E02-S04) and survives closing the app (REQ-033.3). REQ-033 says a change applies from the next deck; decks are built in E07, which reads this value when a deck starts (REQ-023.1). Ships in M2 because the deck size it sets is required by REQ-023.1 (Must); the answer timer stories stay in M3.",
+      "acs": [
+        {
+          "text": "Given the Settings screen is registered, When Home opens, Then Settings is listed as the last Home entry, and picking it opens the Settings screen from which the learner can return to Home",
+          "tags": [
+            "REQ-010.1"
+          ]
+        },
+        {
+          "text": "Given a fresh install, When the learner opens Settings, Then deck size offers exactly 10, 20, 30 and 50, in that order, with 20 selected",
+          "tags": [
+            "REQ-033.1"
+          ]
+        },
+        {
+          "text": "Given Settings shows deck size 20, When the learner picks 50, Then 50 is selected and the stored deck size is 50 at once, without any Save step",
+          "tags": [
+            "REQ-033.1"
+          ]
+        },
+        {
+          "text": "Given the learner picked deck size 10, When the app is closed and launched again (e2e restart), Then Settings shows deck size 10 and the stored deck size is 10",
+          "tags": [
+            "REQ-033.3"
+          ]
+        },
+        {
+          "text": "Given a stored deck size of 30, When the deck size setting is read by a caller starting a deck, Then it returns 30; and with no stored value it returns 20",
+          "tags": [
+            "REQ-033.1"
+          ]
+        }
+      ],
+      "dod": [],
+      "deps": [
+        "E02-S03",
+        "E02-S04"
+      ],
+      "notes": "Expose a small settings reader (deckSize, answerTimer) that E07 calls at deck start and snapshots for the deck, so a mid-deck change applies from the next deck. If settings cannot be read, defaults apply (E02-S06)."
+    },
+    {
+      "key": "E10-S02",
+      "title": "Choose an answer timer in Settings",
+      "type": "feature",
+      "milestone": "M3",
+      "priority": "Medium",
+      "risk": "low",
+      "skeleton": false,
+      "role": "learner",
+      "want": "to set how long I get to answer each card",
+      "benefit": "I can practise deciding at table speed",
+      "context": "Answer timer choices: Off (default), 3 s, 5 s or 10 s (REQ-033.2), on the Settings screen from E10-S01, saved at once and kept across restarts (REQ-033.3). The countdown itself is E10-S03.",
+      "acs": [
+        {
+          "text": "Given a fresh install, When the learner opens Settings, Then the answer timer offers exactly Off, 3 s, 5 s and 10 s, in that order, with Off selected",
+          "tags": [
+            "REQ-033.2"
+          ]
+        },
+        {
+          "text": "Given the answer timer is Off, When the learner picks 5 s, Then 5 s is selected and the stored timer is 5 s at once, without any Save step",
+          "tags": [
+            "REQ-033.2"
+          ]
+        },
+        {
+          "text": "Given the learner picked deck size 30 and timer 3 s, When the app is closed and launched again (e2e restart), Then Settings shows deck size 30 and timer 3 s",
+          "tags": [
+            "REQ-033.3"
+          ]
+        },
+        {
+          "text": "Given the timer was set to 10 s, When the learner sets it back to Off and reloads the app, Then Settings shows Off",
+          "tags": [
+            "REQ-033.2",
+            "REQ-033.3"
+          ]
+        }
+      ],
+      "dod": [],
+      "deps": [
+        "E10-S01"
+      ],
+      "notes": ""
+    },
+    {
+      "key": "E10-S03",
+      "title": "Answer against a countdown that times the card out at zero",
+      "type": "feature",
+      "milestone": "M3",
+      "priority": "Medium",
+      "risk": "medium",
+      "skeleton": false,
+      "role": "learner",
+      "want": "a countdown on each drill card that ends the card when it reaches zero",
+      "benefit": "I train to decide as fast as the table demands",
+      "context": "While the timer setting (E10-S02) is 3, 5 or 10 s, each Basic, Advanced and Focus drill card shows a countdown that starts when the card appears and shows whole seconds remaining, rounded up (REQ-034.1). At zero the card is graded by REQ-008: recorded Wrong, not Major, answer \"Time-out\", timed-out true (E01-S10 builds that record). The \"Time's up\" feedback is E06 (REQ-008.2). Lesson practice cards are never timed (REQ-034.4, E03). The timer value is read when the drill starts; E07 snapshots it per deck. Fit: e2e with a 3 s timer times out at 3.0 s +/- 0.2 s.",
+      "acs": [
+        {
+          "text": "Given the timer is 3 s, When a Basic card appears, Then a countdown shows 3, then 2, then 1, each value showing the whole seconds remaining rounded up",
+          "tags": [
+            "REQ-034.1"
+          ]
+        },
+        {
+          "text": "Given the timer is 5 s, When an Advanced card appears, Then the countdown starts at 5 at the moment the card is shown, not when the drill screen opened",
+          "tags": [
+            "REQ-034.1"
+          ]
+        },
+        {
+          "text": "Given the timer is 3 s and the learner does not answer, When the countdown reaches zero (e2e in Chromium and WebKit), Then the card times out 3.0 s +/- 0.2 s after it appeared and no answer can be picked for it any more",
+          "tags": [
+            "REQ-034.2"
+          ]
+        },
+        {
+          "text": "Given an Advanced card AA in UTG unopened with the timer at 3 s, When it times out, Then its stored record has answer \"Time-out\", grade Wrong, Major false and timed-out true",
+          "tags": [
+            "REQ-034.2",
+            "REQ-008.1"
+          ]
+        },
+        {
+          "text": "Given a Basic card with the timer at 3 s, When it times out, Then its stored record has answer \"Time-out\", grade Wrong and Major false",
+          "tags": [
+            "REQ-034.2",
+            "REQ-008.1"
+          ]
+        },
+        {
+          "text": "Given the timer is 5 s, When the learner answers 2 s after the card appears, Then the countdown stops, the answer is graded against the chart and no time-out is recorded for that card",
+          "tags": [
+            "REQ-034.2"
+          ]
+        },
+        {
+          "text": "Given the timer is Off, When any drill card appears, Then no countdown is shown and the card never times out",
+          "tags": [
+            "REQ-034.1",
+            "REQ-033.2"
+          ]
+        }
+      ],
+      "dod": [],
+      "deps": [
+        "E10-S02",
+        "E04-S01",
+        "E05-S10",
+        "E01-S10"
+      ],
+      "notes": "Drive the countdown from an injectable clock so unit tests use a fake clock; e2e uses Playwright's clock control where possible."
+    },
+    {
+      "key": "E10-S04",
+      "title": "Pause the countdown while the app is hidden",
+      "type": "feature",
+      "milestone": "M3",
+      "priority": "Medium",
+      "risk": "medium",
+      "skeleton": false,
+      "role": "learner on an iPhone",
+      "want": "the countdown to wait while I switch away from the app",
+      "benefit": "a phone call or app switch never costs me a card",
+      "context": "REQ-034.3: the countdown pauses while the app is hidden (page visibility hidden: app switched away, tab in background, phone locked) and resumes from the same remaining time when the app is shown again.",
+      "acs": [
+        {
+          "text": "Given the timer is 5 s and a card has shown for 1.2 s, When the app is hidden for 10 s and then shown again, Then the countdown resumes with 3.8 s remaining (showing 4) and the card times out 3.8 s +/- 0.2 s later",
+          "tags": [
+            "REQ-034.3"
+          ]
+        },
+        {
+          "text": "Given the timer is 3 s and a card has shown for 2.5 s, When the app is hidden for 5 s, Then the card has not timed out while hidden and, once shown, times out 0.5 s +/- 0.2 s later",
+          "tags": [
+            "REQ-034.3"
+          ]
+        },
+        {
+          "text": "Given a card's countdown was paused and resumed, When the learner answers before zero, Then the answer is graded against the chart and no time-out is recorded",
+          "tags": [
+            "REQ-034.3"
+          ]
+        }
+      ],
+      "dod": [],
+      "deps": [
+        "E10-S03"
+      ],
+      "notes": "Use the Page Visibility API (visibilitychange); in Playwright emulate hidden/visible and use clock control."
+    },
+    {
+      "key": "E10-S07",
+      "title": "Open the Focus drill chooser from Home",
+      "type": "feature",
+      "milestone": "M3",
+      "priority": "High",
+      "risk": "low",
+      "skeleton": false,
+      "role": "learner",
+      "want": "to open the Focus drill chooser from Home",
+      "benefit": "I can pick the weak area I want to target",
+      "context": "Ships the Focus drill chooser and adds its Home entry (REQ-010.1 order: Learn, Basic drill, Advanced drill, Focus drill, Chart, Progress, Settings; one registration in E02-S03's route table). Seat groups: Any, Early, Middle, Late, Blinds (groups from E01-S06). Levels: Any unlocked level, then levels 1-6 (levels from E05-S06). Defaults: Any group, Any unlocked level. Starting the drill with the chosen filter is E10-S05; disabled locked levels and \"No spots\" combinations are E10-S06.",
+      "acs": [
+        {
+          "text": "Given the Focus drill screen is registered, When Home opens, Then Focus drill is listed after Advanced drill and before Chart, and picking it opens the Focus drill chooser from which the learner can return to Home",
+          "tags": [
+            "REQ-010.1"
+          ]
+        },
+        {
+          "text": "Given the Focus drill chooser, When the learner reads the choices, Then the seat groups are Any, Early, Middle, Late and Blinds, and the levels are Any unlocked level followed by levels 1 to 6",
+          "tags": [
+            "REQ-020.1"
+          ]
+        },
+        {
+          "text": "Given the learner opens the Focus drill chooser, When it appears, Then seat group Any and level Any unlocked level are selected",
+          "tags": [
+            "REQ-020.1"
+          ]
+        }
+      ],
+      "dod": [],
+      "deps": [
+        "E02-S03",
+        "E05-S06"
+      ],
+      "notes": ""
+    },
+    {
+      "key": "E10-S05",
+      "title": "Start a Focus drill dealt only from my chosen seat group and level",
+      "type": "feature",
+      "milestone": "M3",
+      "priority": "High",
+      "risk": "medium",
+      "skeleton": false,
+      "role": "learner",
+      "want": "to drill Advanced cards dealt only from my chosen Focus filter",
+      "benefit": "I can target my weak areas on purpose",
+      "context": "The learner starts the drill from the chooser (E10-S07) with a seat group (Any, Early, Middle, Late, Blinds) and a level (Any unlocked level, or one unlocked level 1-6; levels from E05-S06 over the stored answer history). Focus cards are Advanced cards (E05-S08..S10 screen) dealt by E05-S07's dealer restricted to drillable spots in the chosen group and level. Answer records have mode Focus (E01-S10). Disabled locked levels and \"No spots\" combinations are E10-S06; Focus decks (size, record, summary) are E07; Focus counting toward accuracy, levels, mastery and rank is E09 (REQ-020.4). Fit: e2e drills \"Late + Level 2\" and every card is a CO or BTN limpers spot.",
+      "acs": [
+        {
+          "text": "Given levels 1 and 2 are unlocked, When the learner starts a Focus drill with Late and level 2 (e2e), Then every card dealt is a CO limpers or BTN limpers spot and its seat reads \"CO (Late)\" or \"BTN (Late)\"",
+          "tags": [
+            "REQ-020.1"
+          ]
+        },
+        {
+          "text": "Given levels 1 to 3 are unlocked and a fixed seed, When 10,000 Focus cards are dealt for Early with Any unlocked level, Then every card is a UTG or UTG+1 spot in unopened, limpers or raise, each of UTG unopened, UTG+1 unopened, UTG+1 limpers and UTG+1 raise occurs, and none is UTG raise",
+          "tags": [
+            "REQ-020.1"
+          ]
+        },
+        {
+          "text": "Given only level 1 is unlocked and a fixed seed, When 10,000 Focus cards are dealt for Blinds with Any unlocked level, Then every card is the SB unopened spot",
+          "tags": [
+            "REQ-020.1"
+          ]
+        },
+        {
+          "text": "Given levels 1 and 2 are unlocked and a fixed seed, When 10,000 Focus cards are dealt for Any group with Any unlocked level, Then every card is an unopened or limpers spot and every seat group occurs",
+          "tags": [
+            "REQ-020.1"
+          ]
+        },
+        {
+          "text": "Given a Focus drill on Middle and level 1, When the learner answers a card, Then the stored answer record has mode Focus and the card's spot",
+          "tags": [
+            "REQ-042.1"
+          ]
+        }
+      ],
+      "dod": [],
+      "deps": [
+        "E10-S07",
+        "E02-S04",
+        "E05-S07",
+        "E05-S10"
+      ],
+      "notes": "Add an optional {group, level} filter to E05-S07's dealer rather than a second dealer, so drillable-spot and level rules stay in one place. Drillable spots per group and level (chart v1): L1 unopened UTG..SB; L2 limpers UTG+1..BB; L3 raise UTG+1..BTN; L4 raise-and-calls MP..BTN; L5 re-raise all 9 + re-raise-not-mine MP..BB; L6 blind-defence(-early) SB, BB."
+    },
+    {
+      "key": "E10-S06",
+      "title": "See which Focus choices are locked or have no spots",
+      "type": "feature",
+      "milestone": "M3",
+      "priority": "Medium",
+      "risk": "low",
+      "skeleton": false,
+      "role": "learner",
+      "want": "Focus choices I cannot drill shown disabled with the reason",
+      "benefit": "I never start a Focus drill that cannot deal a card",
+      "context": "REQ-020.2: locked levels (E05-S06) are shown disabled. REQ-020.3: a seat group and level combination with no drillable spot is disabled with the note \"No spots\". With chart v1's 47 drillable spots the empty combinations are Early + level 4, Early + level 6, Middle + level 6, Late + level 6, Blinds + level 3 and Blinds + level 4; every other combination (including Any group, and Any unlocked level) has spots. Compute emptiness from the drillable-spot list (E01-S05), never a hard-coded table. REQ-020.5: a combination that is both locked and has no drillable spot shows \"No spots\", disabled.",
+      "acs": [
+        {
+          "text": "Given levels 1 and 2 are unlocked, When the learner opens the Focus drill chooser, Then levels 1 and 2 can be chosen and levels 3, 4, 5 and 6 are shown disabled and cannot be chosen",
+          "tags": [
+            "REQ-020.2"
+          ]
+        },
+        {
+          "text": "Given all six levels are unlocked, When the learner chooses each seat group in turn, Then exactly Early + level 4, Early + level 6, Middle + level 6, Late + level 6, Blinds + level 3 and Blinds + level 4 are disabled with the note \"No spots\", and the other 24 group and level combinations can be chosen",
+          "tags": [
+            "REQ-020.3"
+          ]
+        },
+        {
+          "text": "Given all six levels are unlocked, When the seat group is Any, Then every level 1 to 6 and Any unlocked level can be chosen and no \"No spots\" note is shown",
+          "tags": [
+            "REQ-020.3"
+          ]
+        },
+        {
+          "text": "Given all six levels are unlocked and level 6 is chosen with Blinds, When the learner changes the seat group to Early, Then level 6 shows \"No spots\" and no Focus drill can be started with Early and level 6",
+          "tags": [
+            "REQ-020.3"
+          ]
+        },
+        {
+          "text": "Given levels 1 to 5 are unlocked, When the learner chooses Early, Then level 6 (locked and with no Early spot) is disabled with the note \"No spots\"",
+          "tags": [
+            "REQ-020.5",
+            "REQ-020.3",
+            "REQ-020.2"
+          ]
+        },
+        {
+          "text": "Given only level 1 is unlocked, When any seat group is chosen with Any unlocked level, Then the combination can be started",
+          "tags": [
+            "REQ-020.2",
+            "REQ-020.3"
+          ]
+        },
+        {
+          "text": "Given the drillable-spot list, When the chooser's empty combinations are computed, Then they equal the group and level pairs with zero drillable spots in that list",
+          "tags": [
+            "REQ-020.3"
+          ]
+        }
+      ],
+      "dod": [],
+      "deps": [
+        "E10-S05",
+        "E10-S07",
+        "E01-S05"
+      ],
+      "notes": ""
+    }
+  ]
+}

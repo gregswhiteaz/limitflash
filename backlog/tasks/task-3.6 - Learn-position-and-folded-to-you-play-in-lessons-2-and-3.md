@@ -1,0 +1,71 @@
+---
+id: TASK-3.6
+title: Learn position and folded-to-you play in lessons 2 and 3
+status: To Do
+assignee: []
+created_date: '2026-12-06T05:19:00Z'
+updated_date: '2026-12-06T06:02:00Z'
+labels:
+  - dream-limit-flash
+milestone: m-1
+dependencies:
+  - TASK-3.3
+  - TASK-5.4
+  - TASK-5.10
+  - TASK-6.2
+  - TASK-1.10
+  - TASK-7.1
+references:
+  - dreams/limit-flash/requirements.md
+documentation:
+  - doc-1
+  - doc-2
+parent_task_id: TASK-3
+priority: high
+type: feature
+ordinal: 47000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+As a learner, I want to study lessons 2–3 on position, each ending in 5 Advanced unopened practice cards, so that I learn how my seat changes which hands I open before drilling it.
+
+Adds lessons 2 and 3 as data in the E03-S01 format, checked by the same content test (REQ-012.2 limits, REQ-013 structured examples resolved against the chart). Seats and seat groups as in E01-S06 ("<seat> (<group>)"). Each lesson's practice is 5 Advanced cards in drillable unopened spots (E01-S05), with a concrete prior action from E05-S02 (every seat before the user folds), shown and answered as Advanced cards (E05-S08..S10) with Advanced feedback (E06-S02 onward). Practice cards are drawn from the lesson's scope regardless of which levels are unlocked (lessons never depend on level progress); no card repeats within the 5. Graded, recorded with mode Lesson and the lesson id, and scheduled like Advanced drill cards (E07-S01 key adv:<seat>:<situation>:<class>), exactly as in E03-S02. Completion tick and replay come from E03-S03/S04.
+
+## Requirements covered
+- REQ-012 (Must): Lessons — The app shall provide 7 short lessons, each ending in practice cards.
+- REQ-013 (Should): Lesson examples match the chart — The app shall state in lessons only chart actions and tiers that match the bundled chart.
+- REQ-014 (Should): Lessons never block drills — The app shall keep every drill available whether or not lessons are completed.
+- REQ-042 (Must): Stored answer record — When a card is answered, the app shall store an answer record on the device.
+
+Covers: REQ-012, REQ-013, REQ-014, REQ-042
+
+## Notes
+Lesson practice dealer: give it the list of allowed situations per lesson; it picks a drillable spot in those situations uniformly, a hand class, suits and prior action via the E05 builders and the seeded source.
+
+Plan key: E03-S06 · Dream: limit-flash
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Given the Learn screen, When it opens, Then it lists "1 Hand tiers", "2 Position and seat groups" and "3 Folded to you" in that order [REQ-012.1]
+- [ ] #2 Given lessons 2 and 3, When the content test runs, Then each has 3 to 6 pages, no page over 120 words, at least one chart example, and every example is a structured reference whose stated action matches the chart [REQ-012.2, REQ-013.1, REQ-013.2]
+- [ ] #3 Given a fixed seed, When the practice of lesson 2 and of lesson 3 is each run 1,000 times (property test), Then every run deals 5 Advanced cards, each in a drillable unopened spot, with every seat before the user folding and no card repeated within a run [REQ-012.3]
+- [ ] #4 Given only level 1 unlocked, When lesson 3's practice runs, Then it deals unopened cards and is not blocked [REQ-012.3]
+- [ ] #5 Given a lesson 3 practice card AJo in UTG unopened, When the learner answers, Then it is graded as an Advanced card in UTG unopened, the Advanced feedback is shown, the record has mode Lesson, spot UTG unopened and lesson 3's id, and the card's schedule for UTG unopened AJo is updated by the Leitner rules [REQ-014.2, REQ-042.4]
+- [ ] #6 Given lesson 2 opened (e2e), When the learner reads its pages and answers its 5 practice cards, Then the Learn screen shows lesson 2 with a tick [REQ-012.4]
+<!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 The user has reviewed and signed off the text of lessons 2 and 3 (sign-off recorded in the story notes or PR)
+- [ ] #2 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [ ] #3 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [ ] #4 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [ ] #5 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [ ] #6 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [ ] #7 No new request to another origin is added [REQ-049.1]
+- [ ] #8 README or docs updated when a command, setting or behaviour visible to the user changes
+- [ ] #9 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+<!-- DOD:END -->

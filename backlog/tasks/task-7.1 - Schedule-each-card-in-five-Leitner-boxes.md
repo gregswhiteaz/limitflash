@@ -1,0 +1,64 @@
+---
+id: TASK-7.1
+title: Schedule each card in five Leitner boxes
+status: To Do
+assignee: []
+created_date: '2026-12-06T05:19:00Z'
+updated_date: '2026-12-06T06:02:00Z'
+labels:
+  - dream-limit-flash
+milestone: m-1
+dependencies:
+  - TASK-1.4
+  - TASK-1.8
+  - TASK-1.6
+references:
+  - dreams/limit-flash/requirements.md
+documentation:
+  - doc-1
+  - doc-2
+parent_task_id: TASK-7
+priority: high
+type: task
+ordinal: 16000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Enabler (pure scheduling module) for the deck stories E07-S02, E07-S03 and E07-S16. Learner benefit: cards answered Wrong return in the next deck and cards known wait up to 21 days; the learner observes this through E07-S03 (a card missed in one deck is dealt first in the next). Tested with an injectable fake clock for every transition (REQ-024 fit). A card is a hand class in Basic mode and a hand class in a drillable spot in Advanced mode (Focus cards are Advanced cards). First answer: Correct -> box 2, Acceptable or Wrong (including time-out) -> box 1. Later answers: Correct moves up one box (max 5), Acceptable keeps the box, Wrong moves to box 1. Due after: box 1 at once, box 2 after 1 day, box 3 after 3 days, box 4 after 7 days, box 5 after 21 days. Scheduling uses the device clock; a clock moved backwards never makes a card due earlier than it was. Retry cards (REQ-023.5, E07-S06) never change a box; the caller skips them. Grades come from E01-S04 / E01-S08; schedules are stored through E02-S04.
+
+## Requirements covered
+- REQ-024 (Must): Spaced-repetition schedule — The app shall schedule each card with 5 Leitner boxes.
+
+Covers: REQ-024
+
+## Notes
+Compute the next due time from the later of now and the card's last answer time. Card key: 'basic:<class>' or 'adv:<seat>:<situation>:<class>'. Keep the module free of storage imports (REQ-048.1).
+
+Plan key: E07-S01 · Dream: limit-flash
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Given a Basic card never answered, When it is answered Correct, Then it goes to box 2; and When a different never-answered card is answered Acceptable or Wrong, Then it goes to box 1 [REQ-024.1]
+- [ ] #2 Given a card in box 3, When it is answered Correct, Then it moves to box 4; Acceptable keeps it in box 3; Wrong moves it to box 1 [REQ-024.2]
+- [ ] #3 Given a card in box 5, When it is answered Correct, Then it stays in box 5 [REQ-024.2]
+- [ ] #4 Given a fake clock at 2026-01-10 12:00, When a card lands in box 1, 2, 3, 4 or 5, Then it is due at 2026-01-10 12:00, 2026-01-11 12:00, 2026-01-13 12:00, 2026-01-17 12:00 or 2026-01-31 12:00 respectively [REQ-024.3]
+- [ ] #5 Given a card in box 2 due 2026-01-11 12:00, When the fake clock reads 2026-01-11 11:59, Then the card is not due; and at 2026-01-11 12:00, Then it is due [REQ-024.3]
+- [ ] #6 Given AKs answered as a Basic card and AKs answered in HJ raise and in CO unopened as Advanced cards, When their schedules are read, Then there are three separate cards (Basic AKs, HJ raise AKs, CO unopened AKs), each with its own box and due time [REQ-024.4]
+- [ ] #7 Given a card answered Correct into box 3 at 2026-01-10 12:00 (due 2026-01-13 12:00), When the device clock is moved back to 2026-01-08 and the card is answered Correct again, Then it moves to box 4 with a due time no earlier than 2026-01-17 12:00 [REQ-024.5]
+- [ ] #8 Given stored schedules and the device clock moved back 5 days, When the due cards are listed, Then no card has a due time earlier than before the clock moved [REQ-024.5]
+<!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [ ] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [ ] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [ ] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [ ] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [ ] #6 No new request to another origin is added [REQ-049.1]
+- [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
+- [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+<!-- DOD:END -->

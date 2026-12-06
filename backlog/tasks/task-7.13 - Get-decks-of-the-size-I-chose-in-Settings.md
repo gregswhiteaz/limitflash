@@ -1,0 +1,61 @@
+---
+id: TASK-7.13
+title: Get decks of the size I chose in Settings
+status: To Do
+assignee: []
+created_date: '2026-12-06T05:19:00Z'
+updated_date: '2026-12-06T06:02:00Z'
+labels:
+  - dream-limit-flash
+milestone: m-1
+dependencies:
+  - TASK-10.2
+  - TASK-7.3
+  - TASK-7.15
+references:
+  - dreams/limit-flash/requirements.md
+documentation:
+  - doc-1
+  - doc-2
+parent_task_id: TASK-7
+priority: high
+type: feature
+ordinal: 78000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+As a learner, I want each new deck to use the deck size from Settings, so that I can match a session to the time I have.
+
+Wires E10-S01's deck-size setting (Settings ships in M2 with E10-S01) into deck start. Deck size 10, 20 (default), 30 or 50 is read when a deck starts and kept for that deck, so a change applies from the next deck (REQ-033). The deck record stores the size used. Due-card cap follows E07-S02 (60% rounded down: 10 -> 6, 30 -> 18, 50 -> 30). The answer-timer snapshot is E07-S15 (M3).
+
+## Requirements covered
+- REQ-023 (Must): Decks — When the user starts a drill, the app shall deal a deck of the chosen size and end it with a summary.
+- REQ-025 (Must): Deck composition — When the app builds a deck, the app shall fill it with due cards first and then new cards.
+- REQ-057 (Must): Stored deck record — When a deck starts, the app shall store a deck record on the device and update it when the deck ends.
+
+Covers: REQ-023, REQ-025, REQ-057
+
+Plan key: E07-S11 · Dream: limit-flash
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Given Settings deck size 10, When the learner starts a Basic drill, Then the deck has 10 cards, progress reads "0 / 10" and the deck record's size is 10 [REQ-023.1, REQ-057.1]
+- [ ] #2 Given Settings deck size 50 and 40 Advanced cards due, When an Advanced deck starts, Then it has 50 cards of which the first 30 are due cards [REQ-023.1, REQ-025.1]
+- [ ] #3 Given a 20-card deck in progress, When the learner changes deck size to 30 in Settings and returns to the deck, Then the deck still totals 20; and the next deck has 30 cards [REQ-023.1]
+- [ ] #4 Given Settings deck size 30, When the learner starts an Advanced drill, Then the progress reads "0 / 30" and the deck ends after the 30th card (plus any retry cards) [REQ-023.1, REQ-023.2]
+<!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [ ] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [ ] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [ ] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [ ] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [ ] #6 No new request to another origin is added [REQ-049.1]
+- [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
+- [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+<!-- DOD:END -->

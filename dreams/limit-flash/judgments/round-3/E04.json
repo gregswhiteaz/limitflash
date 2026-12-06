@@ -1,0 +1,62 @@
+{
+ "scope": "E04",
+ "round": 3,
+ "clauses": [
+  {
+   "clause": "REQ-015.1",
+   "verdict": "covered",
+   "evidence": "E04-S01#AC1-3, E04-S02#AC2"
+  },
+  {
+   "clause": "REQ-015.2",
+   "verdict": "covered",
+   "evidence": "E04-S01#AC4"
+  },
+  {
+   "clause": "REQ-015.3",
+   "verdict": "covered",
+   "evidence": "E04-S01#AC6"
+  },
+  {
+   "clause": "REQ-015.4",
+   "verdict": "covered",
+   "evidence": "E04-S02#AC1, AC3"
+  },
+  {
+   "clause": "REQ-046.3",
+   "verdict": "covered",
+   "evidence": "E04-S04#AC1-4 (Basic; Advanced keys are E05)"
+  },
+  {
+   "clause": "REQ-047.3",
+   "verdict": "covered",
+   "evidence": "E04-S03#AC3-4"
+  },
+  {
+   "clause": "REQ-050.2",
+   "verdict": "covered",
+   "evidence": "E04-S03#AC1-2"
+  }
+ ],
+ "findings": [
+  {
+   "id": "J-E04-E04-S02#AC3-not-implementable-as-written",
+   "severity": "MEDIUM",
+   "class": "not-implementable-as-written",
+   "owner": "weaver",
+   "location": "E04-S02#AC3 (TASK-4.2)",
+   "evidence": "Still open from round 2. AC3 runs an e2e with 'a fixed test seed' through 30 cards, but E01-S12 (TASK-1.5) only says the app seeds from the clock and tests use fixed seeds; no story defines how an e2e injects a seed. 'Continues' needs the TASK-6.1 Continue control, which is not a declared dependency of TASK-4.2. A deck is 20 cards in E07, so a 30-card run may stop at a summary.",
+   "fix": "Define the e2e seed hook (for example a URL parameter) in E01-S12 or here, add TASK-6.1 as a dependency, and run the e2e for 20 cards or state it is deck-free. Keep REQ-015.4 tagged."
+  },
+  {
+   "id": "J-E04-E04-S03-label-no-ac",
+   "severity": "LOW",
+   "class": "missing-ac",
+   "owner": "weaver",
+   "location": "E04-S03 description",
+   "evidence": "Still open. The description requires a text label such as 'Ace of spades' on each drawn card but no AC checks it.",
+   "fix": "Add AC: Given a dealt As Kh, When read by an accessibility snapshot, Then the labels are 'Ace of spades' and 'King of hearts' [REQ-046.2]"
+  }
+ ],
+ "summary": "All 7 clauses covered. Round-2 HIGH (E04-S01#AC8 hidden Home dependency) is fixed: TASK-4.1 now depends on TASK-2.1 (ordinal 6000 before 8000) and AC8 no longer claims a position it cannot have in M1. Two open items: e2e seed hook and card label AC."
+}

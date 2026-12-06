@@ -1,0 +1,64 @@
+---
+id: TASK-9.10
+title: See a rank change in the deck summary
+status: To Do
+assignee: []
+created_date: '2026-12-06T05:19:00Z'
+updated_date: '2026-12-06T06:02:00Z'
+labels:
+  - dream-limit-flash
+milestone: m-1
+dependencies:
+  - TASK-9.2
+  - TASK-7.4
+  - TASK-7.7
+  - TASK-7.8
+references:
+  - dreams/limit-flash/requirements.md
+documentation:
+  - doc-1
+  - doc-2
+parent_task_id: TASK-9
+priority: high
+type: feature
+ordinal: 76000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+As a learner, I want the deck summary to name any rank change during the deck, so that I notice the moment I move up or slip down.
+
+REQ-027.3: the summary (E07-S04, also after End deck E07-S05) names any level unlocked (E07-S07) and any rank change during the deck. The rank is re-evaluated after every answer (REQ-031); every change of the current rank caused by an answer in the deck is named in order, as from-rank and to-rank. Retry answers never change the rank (REQ-023.5).
+
+## Requirements covered
+- REQ-027 (Must): Deck summary — When a deck ends, the app shall show a summary of the deck.
+
+Covers: REQ-027
+
+## Notes
+Record the rank before and after each counted answer of the deck (or recompute from the deck's answers in history order) so a resumed deck's summary still names changes made before the restart.
+
+Plan key: E09-S09 · Dream: limit-flash
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Given 95 Basic answers all Correct and a current rank of Novice, When the learner plays a 20-card Basic deck all Correct, Then the summary names the rank change from Novice to Apprentice [REQ-027.3]
+- [ ] #2 Given a current rank of Regular, When an Advanced deck brings the last 100 Advanced cards below 85.0%, Then the summary names the rank change from Regular to Apprentice [REQ-027.3]
+- [ ] #3 Given an answer in the deck raises the rank from Novice to Apprentice and a later answer in the same deck drops it back to Novice, When the summary shows, Then it names both changes, Novice to Apprentice then Apprentice to Novice [REQ-027.3]
+- [ ] #4 Given a deck during which the rank does not change, When the summary shows, Then it names no rank change [REQ-027.3]
+- [ ] #5 Given an answer raises the rank from Novice to Apprentice, When the learner picks End deck after it, Then the summary names the rank change from Novice to Apprentice [REQ-027.3]
+<!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [ ] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [ ] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [ ] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [ ] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [ ] #6 No new request to another origin is added [REQ-049.1]
+- [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
+- [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+<!-- DOD:END -->

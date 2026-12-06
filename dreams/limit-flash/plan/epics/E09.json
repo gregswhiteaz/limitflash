@@ -1,0 +1,777 @@
+{
+  "epic": "E09",
+  "stories": [
+    {
+      "key": "E09-S01",
+      "title": "See my mastery per category on Progress",
+      "type": "feature",
+      "milestone": "M2",
+      "priority": "High",
+      "risk": "medium",
+      "skeleton": false,
+      "role": "learner",
+      "want": "to see my recent accuracy per category on a Progress screen",
+      "benefit": "I know honestly which parts of the chart I have mastered",
+      "context": "Ships the Progress screen and adds its Home entry (one registration in E02-S03's route table; REQ-010.1 order: Learn, Basic drill, Advanced drill, Focus drill, Chart, Progress, Settings). Mastery for a category (REQ-030.1) = accuracy (E01-S09: (Correct + Acceptable) / answered, one decimal, Acceptable count beside it, time-outs count as Wrong) over the category's last 50 answered cards, or all of them if fewer, shown with the number of cards it is based on. Categories (REQ-030.2): Basic, Advanced overall, Early, Middle, Late, Blinds (E01-S06 groups) and Level 1 to Level 6 (E05-S06 level table: 1 unopened; 2 limpers; 3 raise; 4 raise-and-calls; 5 re-raise and re-raise-not-mine; 6 blind-defence-early and blind-defence). Seat-group and level categories hold Advanced cards only. A category with fewer than 10 answered cards shows \"Not enough cards yet\" (REQ-030.3). The screen states \"Progress is stored on this device only.\" (REQ-030.6). Answer records come from on-device storage (E02-S04). Retry-flagged records (E07-S06) are excluded from every mastery figure (REQ-023.5). Lesson practice answers (mode Lesson) are excluded from every mastery figure, like retries (REQ-014.3, E03). Focus records counting as Advanced is E09-S11 (M3). The screen also shows the warning \"Safari can clear this data when the app goes unopened for weeks.\" (REQ-030.8) and which levels are unlocked (REQ-030 statement; E05-S06 levels). Answers are read through E07-S06's counted-answers selector.",
+      "acs": [
+        {
+          "text": "Given the Progress screen is registered, When Home opens, Then Progress is listed after Chart (and before Settings when Settings is registered), and picking it opens Progress, from which the learner can return to Home",
+          "tags": [
+            "REQ-010.1"
+          ]
+        },
+        {
+          "text": "Given a fresh install, When Progress opens, Then it lists the categories Basic, Advanced overall, Early, Middle, Late, Blinds and Level 1 to Level 6, every one shows \"Not enough cards yet\", and the screen states \"Progress is stored on this device only.\" and \"Safari can clear this data when the app goes unopened for weeks.\"",
+          "tags": [
+            "REQ-030.2",
+            "REQ-030.3",
+            "REQ-030.6",
+            "REQ-030.8"
+          ]
+        },
+        {
+          "text": "Given 60 Basic answers where the earliest 10 are Wrong and the last 50 are 45 Correct, 2 Acceptable and 3 Wrong, When Progress opens, Then Basic mastery reads \"94.0%\" with \"2 Acceptable\" and is based on 50 cards",
+          "tags": [
+            "REQ-030.1"
+          ]
+        },
+        {
+          "text": "Given 12 Advanced answers with 9 Correct and 3 Wrong, When Progress opens, Then Advanced overall reads \"75.0%\" with \"0 Acceptable\" and is based on 12 cards",
+          "tags": [
+            "REQ-030.1"
+          ]
+        },
+        {
+          "text": "Given 10 Advanced answers in LJ unopened, all Correct, and 10 Advanced answers in BB limpers, all Wrong, When Progress opens, Then Middle and Level 1 read \"100.0%\" based on 10 cards, Blinds and Level 2 read \"0.0%\" based on 10 cards, Advanced overall reads \"50.0%\" based on 20 cards, and Early, Late and Levels 3 to 6 show \"Not enough cards yet\"",
+          "tags": [
+            "REQ-030.1",
+            "REQ-030.2",
+            "REQ-030.3"
+          ]
+        },
+        {
+          "text": "Given 9 answered Basic cards, When Progress opens, Then Basic shows \"Not enough cards yet\"; and given a 10th answered Basic card, Then Basic shows a percentage based on 10 cards",
+          "tags": [
+            "REQ-030.3"
+          ]
+        },
+        {
+          "text": "Given 10 Basic deck answers all Correct plus 2 retry-flagged Basic answers and 5 lesson practice Basic answers, all Wrong, When Progress opens, Then Basic mastery reads \"100.0%\" based on 10 cards",
+          "tags": [
+            "REQ-030.1"
+          ]
+        },
+        {
+          "text": "Given levels 1 to 3 are unlocked, When Progress opens, Then it shows levels 1, 2 and 3 as unlocked and levels 4, 5 and 6 as locked",
+          "tags": [
+            "REQ-030.2"
+          ]
+        }
+      ],
+      "dod": [
+        {
+          "text": "Mastery figures are a pure function of the answer history with unit tests for every category and the 10-card boundary",
+          "tags": [
+            "REQ-030.1",
+            "REQ-030.3"
+          ]
+        }
+      ],
+      "deps": [
+        "E02-S03",
+        "E02-S04",
+        "E01-S09",
+        "E01-S06",
+        "E05-S06",
+        "E07-S06"
+      ],
+      "notes": "Reuse E07-S06's shared 'counted answers' selector and extend it to drop mode Lesson as well as retry-flagged records (REQ-014.3); every Progress and rank figure uses it."
+    },
+    {
+      "key": "E09-S02",
+      "title": "See my last 30 decks and my totals on Progress",
+      "type": "feature",
+      "milestone": "M2",
+      "priority": "High",
+      "risk": "low",
+      "skeleton": false,
+      "role": "learner",
+      "want": "to see a line chart of my recent deck scores with my lifetime totals",
+      "benefit": "I can see whether I am improving over time",
+      "context": "REQ-030.4: a line chart shows the accuracy of each of the last 30 decks. REQ-030.5: totals show cards answered and decks finished. Deck records (REQ-057, written by E07-S03/S04/S05/S09) hold id, mode, filter, size, start/end time and status (in progress, finished, discarded); answers carry their deck id (REQ-042.4). The chart plots finished decks only (a discarded deck ends without a summary, an in-progress deck has no result), oldest to newest by start time; a deck's accuracy is computed like its summary (E07-S04): non-retry answers with that deck id, E01-S09 accuracy. Decks finished = deck records with status finished. Cards answered = answer records that are neither retry-flagged nor mode Lesson (REQ-014.3); answers of discarded decks stay recorded and count (REQ-028.3). Retry answers are left out of the cards-answered total (REQ-023.7).",
+      "acs": [
+        {
+          "text": "Given 35 finished decks with known accuracies, When Progress opens, Then the line chart has 30 points, one for each of the 30 most recently started finished decks, in start order from oldest to newest, and the first point is the 6th deck's accuracy",
+          "tags": [
+            "REQ-030.4"
+          ]
+        },
+        {
+          "text": "Given 3 finished decks scoring 80.0%, 90.0% and 100.0% in that order, When Progress opens, Then the chart shows exactly 3 points with those values in that order",
+          "tags": [
+            "REQ-030.4"
+          ]
+        },
+        {
+          "text": "Given a finished 10-card deck with 9 Correct and 1 Wrong whose retry card was answered Wrong, When Progress opens, Then that deck's point reads 90.0%",
+          "tags": [
+            "REQ-030.4"
+          ]
+        },
+        {
+          "text": "Given 2 finished decks, 1 discarded deck and 1 deck in progress, When Progress opens, Then the chart has 2 points and decks finished reads 2",
+          "tags": [
+            "REQ-030.4",
+            "REQ-030.5"
+          ]
+        },
+        {
+          "text": "Given 120 Basic and Advanced non-retry answers across finished, discarded and in-progress decks plus 3 retry answers and 5 lesson practice answers, When Progress opens, Then cards answered reads 120",
+          "tags": [
+            "REQ-030.5",
+            "REQ-023.7"
+          ]
+        },
+        {
+          "text": "Given a fresh install, When Progress opens, Then the chart shows no points, cards answered reads 0 and decks finished reads 0",
+          "tags": [
+            "REQ-030.4",
+            "REQ-030.5"
+          ]
+        }
+      ],
+      "dod": [],
+      "deps": [
+        "E09-S01",
+        "E07-S04",
+        "E07-S05",
+        "E07-S06",
+        "E07-S09"
+      ],
+      "notes": "Draw the chart with inline SVG (no chart library request to another origin). A finished deck with zero answered cards (End deck at once) has accuracy \"—\" and plots no point."
+    },
+    {
+      "key": "E09-S03",
+      "title": "See how well I recall cards I once missed",
+      "type": "feature",
+      "milestone": "M2",
+      "priority": "High",
+      "risk": "medium",
+      "skeleton": false,
+      "role": "learner",
+      "want": "to see my accuracy on the first review of cards I got wrong",
+      "benefit": "I know whether my mistakes stop repeating (G-3)",
+      "context": "REQ-030.7: Progress shows \"Missed-card recall\": accuracy on the first scheduled review of each card after it was answered Wrong, excluding retry cards, with the number of reviews it is based on. A card is a hand class (Basic) or a hand class in a drillable spot (Advanced). For each non-retry Wrong answer of a card (time-outs count as Wrong), its first review is the next non-retry answer of the same card. Accuracy uses E01-S09 (one decimal, Acceptable count beside it, \"—\" over zero). Retry records (E07-S06) are neither Wrong events nor reviews. Lesson practice answers (mode Lesson) are Wrong events (a lesson card answered Wrong counts) but never reviews; the review is the card's next non-retry drill answer (REQ-014.3). REQ-030.9: the figure is shown with its 80% target and marked \"Target met\" (accuracy >= 80.0%, raw ratio) or \"Below target\". With 0 reviews the figure reads \"—\" and no target mark is shown.",
+      "acs": [
+        {
+          "text": "Given AKo (Basic) answered Wrong and later answered Correct, and 72o (Basic) answered Wrong and later answered Wrong, When Progress opens, Then Missed-card recall reads \"50.0%\" with \"0 Acceptable\" based on 2 reviews",
+          "tags": [
+            "REQ-030.7"
+          ]
+        },
+        {
+          "text": "Given a card answered Wrong whose retry card in the same deck was answered Correct and which has not been answered since, When Progress opens, Then Missed-card recall reads \"—\" based on 0 reviews",
+          "tags": [
+            "REQ-030.7"
+          ]
+        },
+        {
+          "text": "Given a card answered Wrong, then Correct, then Correct again, When Progress opens, Then Missed-card recall is based on 1 review",
+          "tags": [
+            "REQ-030.7"
+          ]
+        },
+        {
+          "text": "Given a card answered Wrong, then Wrong, then Correct, When Progress opens, Then Missed-card recall reads \"50.0%\" based on 2 reviews",
+          "tags": [
+            "REQ-030.7"
+          ]
+        },
+        {
+          "text": "Given KQo in LJ unopened answered Wrong and later KQo in CO unopened answered Correct, When Progress opens, Then Missed-card recall is based on 0 reviews",
+          "tags": [
+            "REQ-030.7"
+          ]
+        },
+        {
+          "text": "Given one card answered Wrong whose first review is Acceptable and another card that timed out whose first review is Correct, When Progress opens, Then Missed-card recall reads \"100.0%\" with \"1 Acceptable\" based on 2 reviews",
+          "tags": [
+            "REQ-030.7"
+          ]
+        },
+        {
+          "text": "Given 10 first reviews of missed cards with 8 Correct, When Progress opens, Then Missed-card recall reads \"80.0%\" with the target \"80%\" and is marked \"Target met\"; and with 7 Correct of 10, Then it reads \"70.0%\" and is marked \"Below target\"; and with 0 reviews, Then it reads \"—\" with no target mark",
+          "tags": [
+            "REQ-030.9"
+          ]
+        },
+        {
+          "text": "Given AKo answered Wrong as a lesson practice card, then answered Correct as a lesson practice card, then answered Wrong in a Basic deck, When Progress opens, Then Missed-card recall reads \"0.0%\" based on 1 review",
+          "tags": [
+            "REQ-030.7"
+          ]
+        }
+      ],
+      "dod": [],
+      "deps": [
+        "E09-S01",
+        "E07-S06"
+      ],
+      "notes": "Pure function over the answer history in time order, keyed by card identity (hand class, or hand class + spot)."
+    },
+    {
+      "key": "E09-S04",
+      "title": "Earn the Apprentice and Regular ranks",
+      "type": "feature",
+      "milestone": "M2",
+      "priority": "High",
+      "risk": "high",
+      "skeleton": false,
+      "role": "learner",
+      "want": "my readiness rank computed from my recent accuracy",
+      "benefit": "I see objectively how far my preflop play has come",
+      "context": "REQ-031: the current rank is the highest rank whose rule is met, re-evaluated after every answer. Novice: no rule (starting rank). Apprentice: accuracy >= 85.0% over the last 100 Basic cards, with at least 100 Basic cards answered. Regular: Apprentice met, levels 1-3 unlocked (E05-S06) and accuracy >= 85.0% over the last 100 Advanced cards. Accuracy is E01-S09; compare the raw ratio with the threshold, never the rounded figure. Retry records (E07-S06, REQ-023.5) and lesson practice records (mode Lesson, REQ-014.3) are excluded. Pure rank function over the answer history. This story shows the current rank on Progress; Solid and Casino-ready are E09-S05, the best rank E09-S06, next-rank conditions E09-S07, Home E09-S08. Unlocking level 3 needs 50 level-1 and 50 level-2 cards, so Regular always has at least 100 Advanced cards.",
+      "acs": [
+        {
+          "text": "Given a fresh install, When Progress opens, Then the rank reads \"Novice\"",
+          "tags": [
+            "REQ-031.1"
+          ]
+        },
+        {
+          "text": "Given 100 Basic answers with 85 Correct or Acceptable (85.0%), When the rank is computed, Then it is Apprentice; and with 84 of 100 (84.0%), Then it is Novice",
+          "tags": [
+            "REQ-031.2"
+          ]
+        },
+        {
+          "text": "Given 99 Basic answers, all Correct, When the rank is computed, Then it is Novice",
+          "tags": [
+            "REQ-031.2"
+          ]
+        },
+        {
+          "text": "Given 150 Basic answers whose earliest 50 are Wrong and whose last 100 have 85 Correct, When the rank is computed, Then it is Apprentice",
+          "tags": [
+            "REQ-031.2"
+          ]
+        },
+        {
+          "text": "Given 99 Basic answers all Correct, When the learner answers a 100th Basic card Correct in a deck, Then the rank computed straight after that answer is Apprentice and Progress shows \"Apprentice\"",
+          "tags": [
+            "REQ-031.2"
+          ]
+        },
+        {
+          "text": "Given 100 Basic answers with 84 Correct plus 5 retry-flagged Basic answers and 5 lesson practice Basic answers that are all Correct, When the rank is computed, Then it is Novice",
+          "tags": [
+            "REQ-031.2"
+          ]
+        },
+        {
+          "text": "Given Apprentice is met and levels 1 to 3 are unlocked, When the last 100 Advanced cards have 85 Correct or Acceptable, Then the rank is Regular; with 84 of 100, Then it is Apprentice; and with only levels 1 and 2 unlocked and 100 of 100, Then it is Apprentice",
+          "tags": [
+            "REQ-031.3"
+          ]
+        },
+        {
+          "text": "Given levels 1 to 3 are unlocked and the last 100 Advanced cards are all Correct but only 99 Basic cards are answered, When the rank is computed, Then it is Novice",
+          "tags": [
+            "REQ-031.3"
+          ]
+        }
+      ],
+      "dod": [
+        {
+          "text": "Unit tests cover every threshold edge of Apprentice and Regular (84.9%/85.0%, 99/100 cards, level 3 locked/unlocked)",
+          "tags": [
+            "REQ-031.2",
+            "REQ-031.3"
+          ]
+        }
+      ],
+      "deps": [
+        "E09-S01",
+        "E01-S09",
+        "E05-S06",
+        "E07-S06"
+      ],
+      "notes": "Keep the rank rules as data (rank, conditions) so E09-S07 can list each condition with its current value from the same evaluation."
+    },
+    {
+      "key": "E09-S05",
+      "title": "Reach the Solid and Casino-ready ranks",
+      "type": "feature",
+      "milestone": "M2",
+      "priority": "High",
+      "risk": "high",
+      "skeleton": false,
+      "role": "learner",
+      "want": "to reach Casino-ready only when my recent Advanced play meets the full rule",
+      "benefit": "I know my preflop play is ready for a casino table (G-2)",
+      "context": "REQ-031.4 Solid: Regular met, all 6 levels unlocked and accuracy >= 90.0% over the last 200 Advanced cards. REQ-031.5 Casino-ready: Solid met, accuracy >= 95.0% over the last 200 Advanced cards, each of the 8 drillable situations (unopened, limpers, raise, raise-and-calls, re-raise, re-raise-not-mine, blind-defence-early, blind-defence) appears in those 200 cards, and no Major error in the last 100 Advanced cards. Raw-ratio comparison; retry records excluded. Extends E09-S04's rank function; Progress shows the resulting rank.",
+      "acs": [
+        {
+          "text": "Given Regular is met and all 6 levels are unlocked, When the last 200 Advanced cards have 180 Correct or Acceptable (90.0%), Then the rank is Solid; and with 179 of 200 (89.5%), Then it is Regular",
+          "tags": [
+            "REQ-031.4"
+          ]
+        },
+        {
+          "text": "Given Regular is met, levels 1 to 5 are unlocked and the last 200 Advanced cards are all Correct, When the rank is computed, Then it is Regular",
+          "tags": [
+            "REQ-031.4"
+          ]
+        },
+        {
+          "text": "Given Solid is met, the last 200 Advanced cards hold all 8 situations and no Major error is in the last 100, When those 200 cards have 190 Correct or Acceptable (95.0%), Then the rank is Casino-ready and Progress shows \"Casino-ready\"; and with 189 of 200 (94.5%), Then it is Solid",
+          "tags": [
+            "REQ-031.5"
+          ]
+        },
+        {
+          "text": "Given Solid is met and the last 200 Advanced cards are 196 Correct with no Major error but include no blind-defence-early card, When the rank is computed, Then it is Solid",
+          "tags": [
+            "REQ-031.5"
+          ]
+        },
+        {
+          "text": "Given Solid is met and the last 200 Advanced cards are 196 Correct and hold all 8 situations, When the single Major error is the 100th most recent Advanced card, Then the rank is Solid; and when it is the 101st most recent, Then the rank is Casino-ready",
+          "tags": [
+            "REQ-031.5"
+          ]
+        },
+        {
+          "text": "Given Casino-ready is met except that a retry-flagged answer with a Major error is among the last 100 answers, When the rank is computed, Then it is Casino-ready",
+          "tags": [
+            "REQ-031.5"
+          ]
+        }
+      ],
+      "dod": [
+        {
+          "text": "Unit tests cover every threshold edge of Solid and Casino-ready (89.5%/90.0%, 94.5%/95.0%, 7/8 situations, Major at the 100th/101st most recent card, 5/6 levels)",
+          "tags": [
+            "REQ-031.4",
+            "REQ-031.5"
+          ]
+        }
+      ],
+      "deps": [
+        "E09-S04"
+      ],
+      "notes": "Unlocking level 6 needs at least 250 Advanced cards, so Solid always has 200 Advanced cards to measure."
+    },
+    {
+      "key": "E09-S06",
+      "title": "Keep my best rank when my current rank drops",
+      "type": "feature",
+      "milestone": "M2",
+      "priority": "High",
+      "risk": "medium",
+      "skeleton": false,
+      "role": "learner",
+      "want": "to see the highest rank I ever reached beside my current rank",
+      "benefit": "a bad run does not erase what I achieved, while my current rank stays honest",
+      "context": "REQ-031.6: the current rank can drop when its rule stops being met; the highest rank ever reached is stored (REQ-043 store: highest rank reached, E02-S04) and shown beside the current rank wherever the rank is shown (Progress, and Home from E09-S08). After every answer the rank is re-evaluated and the stored best is raised when the current rank exceeds it. A progress reset clears it (E09-S12).",
+      "acs": [
+        {
+          "text": "Given the learner reached Regular and the last 100 Advanced cards then fall to 80.0%, When Progress opens, Then the current rank reads \"Apprentice\" and the best rank \"Regular\" is shown beside it",
+          "tags": [
+            "REQ-031.6"
+          ]
+        },
+        {
+          "text": "Given a stored best rank of Regular and a current rank of Apprentice, When the app is closed and launched again (e2e restart), Then Progress and Home still show best rank Regular",
+          "tags": [
+            "REQ-031.6"
+          ]
+        },
+        {
+          "text": "Given a stored best rank of Apprentice, When an answer makes the current rank Regular, Then the stored best rank becomes Regular straight after that answer",
+          "tags": [
+            "REQ-031.6"
+          ]
+        },
+        {
+          "text": "Given a stored best rank of Solid, When the current rank drops to Novice, Then the stored best rank stays Solid",
+          "tags": [
+            "REQ-031.6"
+          ]
+        },
+        {
+          "text": "Given a current rank of Apprentice and a best rank of Regular, When Home opens, Then it shows rank Apprentice with best rank Regular beside it",
+          "tags": [
+            "REQ-031.6",
+            "REQ-010.2"
+          ]
+        },
+        {
+          "text": "Given a fresh install, When Progress opens, Then the current rank and the best rank both read \"Novice\"",
+          "tags": [
+            "REQ-031.6",
+            "REQ-031.1"
+          ]
+        }
+      ],
+      "dod": [],
+      "deps": [
+        "E09-S04",
+        "E09-S08",
+        "E02-S04"
+      ],
+      "notes": "Update the stored best in the same write as the answer record so a crash cannot leave them out of step."
+    },
+    {
+      "key": "E09-S07",
+      "title": "See what I need for the next rank",
+      "type": "feature",
+      "milestone": "M2",
+      "priority": "High",
+      "risk": "low",
+      "skeleton": false,
+      "role": "learner",
+      "want": "to see each condition of the next rank with my current value",
+      "benefit": "I know exactly what to practise to move up",
+      "context": "REQ-031.7: Progress shows, for the next rank (the rank above the current rank), each condition with its current value. Conditions per rank are the REQ-031 rules (E09-S04/S05): Apprentice: Basic accuracy over the last 100 Basic cards (>= 85.0%) and Basic cards answered (>= 100). Regular: Apprentice met, levels 1-3 unlocked, Advanced accuracy over the last 100 Advanced cards (>= 85.0%). Solid: Regular met, all 6 levels unlocked, Advanced accuracy over the last 200 (>= 90.0%). Casino-ready: Solid met, Advanced accuracy over the last 200 (>= 95.0%), situations present in the last 200 (8 of 8), Major errors in the last 100 Advanced cards (0). Accuracy values use E01-S09 formatting.",
+      "acs": [
+        {
+          "text": "Given a fresh install, When Progress opens, Then the next rank is Apprentice with the conditions Basic accuracy over the last 100 cards: \"—\" (needs 85.0%) and Basic cards answered: 0 (needs 100)",
+          "tags": [
+            "REQ-031.7"
+          ]
+        },
+        {
+          "text": "Given a current rank of Apprentice, levels 1 and 2 unlocked and the last 100 Advanced cards at 80.0%, When Progress opens, Then the next rank is Regular with the conditions Apprentice met: yes, levels 1 to 3 unlocked: no (2 of 3), and Advanced accuracy over the last 100 cards: 80.0% (needs 85.0%)",
+          "tags": [
+            "REQ-031.7"
+          ]
+        },
+        {
+          "text": "Given a current rank of Regular, 5 levels unlocked and the last 200 Advanced cards at 88.0%, When Progress opens, Then the next rank is Solid with the conditions all 6 levels unlocked: no (5 of 6) and Advanced accuracy over the last 200 cards: 88.0% (needs 90.0%)",
+          "tags": [
+            "REQ-031.7"
+          ]
+        },
+        {
+          "text": "Given a current rank of Solid with the last 200 Advanced cards at 93.5% covering 7 of 8 situations and 1 Major error in the last 100, When Progress opens, Then the next rank is Casino-ready with Advanced accuracy over the last 200 cards 93.5% (needs 95.0%), situations 7 of 8 (needs 8) and Major errors in the last 100: 1 (needs 0)",
+          "tags": [
+            "REQ-031.7"
+          ]
+        },
+        {
+          "text": "Given a current rank of Apprentice and a best rank of Solid, When Progress opens, Then the conditions shown are those of Regular",
+          "tags": [
+            "REQ-031.7"
+          ]
+        },
+        {
+          "text": "Given a current rank of Casino-ready, When Progress opens, Then it shows \"Top rank reached\" instead of next-rank conditions",
+          "tags": [
+            "REQ-031.7"
+          ]
+        }
+      ],
+      "dod": [],
+      "deps": [
+        "E09-S05",
+        "E09-S06"
+      ],
+      "notes": "Exact wording and layout of the condition rows is negotiable; the values and thresholds are not."
+    },
+    {
+      "key": "E09-S08",
+      "title": "See my current rank on Home",
+      "type": "feature",
+      "milestone": "M2",
+      "priority": "High",
+      "risk": "low",
+      "skeleton": false,
+      "role": "learner",
+      "want": "to see my current rank as soon as the app opens",
+      "benefit": "I know where I stand before I pick an activity",
+      "context": "REQ-010.2: Home shows the current rank (E09-S04/S05 rank function over stored answers). Fit: fresh install shows rank Novice. The best rank beside it is E09-S06.",
+      "acs": [
+        {
+          "text": "Given a fresh install, When Home opens, Then it shows rank \"Novice\"",
+          "tags": [
+            "REQ-010.2"
+          ]
+        },
+        {
+          "text": "Given 99 Basic answers all Correct, When the learner answers a 100th Basic card Correct, ends the deck and returns Home, Then Home shows rank \"Apprentice\"",
+          "tags": [
+            "REQ-010.2"
+          ]
+        },
+        {
+          "text": "Given the learner reached Regular and the last 100 Advanced cards fall to 80.0%, When Home opens, Then it shows rank \"Apprentice\"",
+          "tags": [
+            "REQ-010.2"
+          ]
+        },
+        {
+          "text": "Given Home with a rank shown, When it is rendered at 320 px wide, Then the rank and every entry are visible without horizontal scroll",
+          "tags": [
+            "REQ-010.2"
+          ]
+        }
+      ],
+      "dod": [],
+      "deps": [
+        "E09-S04",
+        "E02-S03",
+        "E07-S05"
+      ],
+      "notes": ""
+    },
+    {
+      "key": "E09-S09",
+      "title": "See a rank change in the deck summary",
+      "type": "feature",
+      "milestone": "M2",
+      "priority": "High",
+      "risk": "low",
+      "skeleton": false,
+      "role": "learner",
+      "want": "the deck summary to name any rank change during the deck",
+      "benefit": "I notice the moment I move up or slip down",
+      "context": "REQ-027.3: the summary (E07-S04, also after End deck E07-S05) names any level unlocked (E07-S07) and any rank change during the deck. The rank is re-evaluated after every answer (REQ-031); every change of the current rank caused by an answer in the deck is named in order, as from-rank and to-rank. Retry answers never change the rank (REQ-023.5).",
+      "acs": [
+        {
+          "text": "Given 95 Basic answers all Correct and a current rank of Novice, When the learner plays a 20-card Basic deck all Correct, Then the summary names the rank change from Novice to Apprentice",
+          "tags": [
+            "REQ-027.3"
+          ]
+        },
+        {
+          "text": "Given a current rank of Regular, When an Advanced deck brings the last 100 Advanced cards below 85.0%, Then the summary names the rank change from Regular to Apprentice",
+          "tags": [
+            "REQ-027.3"
+          ]
+        },
+        {
+          "text": "Given an answer in the deck raises the rank from Novice to Apprentice and a later answer in the same deck drops it back to Novice, When the summary shows, Then it names both changes, Novice to Apprentice then Apprentice to Novice",
+          "tags": [
+            "REQ-027.3"
+          ]
+        },
+        {
+          "text": "Given a deck during which the rank does not change, When the summary shows, Then it names no rank change",
+          "tags": [
+            "REQ-027.3"
+          ]
+        },
+        {
+          "text": "Given an answer raises the rank from Novice to Apprentice, When the learner picks End deck after it, Then the summary names the rank change from Novice to Apprentice",
+          "tags": [
+            "REQ-027.3"
+          ]
+        }
+      ],
+      "dod": [],
+      "deps": [
+        "E09-S04",
+        "E07-S04",
+        "E07-S05",
+        "E07-S07"
+      ],
+      "notes": "Record the rank before and after each counted answer of the deck (or recompute from the deck's answers in history order) so a resumed deck's summary still names changes made before the restart."
+    },
+    {
+      "key": "E09-S10",
+      "title": "Use a deck, a lesson, the chart and Progress with no network",
+      "type": "feature",
+      "milestone": "M2",
+      "priority": "High",
+      "risk": "medium",
+      "skeleton": false,
+      "role": "learner",
+      "want": "every screen to work offline after my first visit",
+      "benefit": "I can practise anywhere, even with no signal (G-5)",
+      "context": "REQ-045.3: with the network off, a full deck, a lesson, the chart viewer and Progress all work. E02-S08 already caches every asset and checks offline launch and one Basic card; this story is the end-to-end offline check across the four screens, in Playwright Chromium and WebKit with the browser context offline after a first visit, served under the Pages path. The lesson AC needs E03's lesson screen and practice cards (E03-S03, which brings E03-S01/S02) and the Advanced deck loop (E07-S03). Fix any screen that fails offline here.",
+      "acs": [
+        {
+          "text": "Given a first visit has finished and the network is then off, When the learner plays a full 20-card Basic deck to its summary, Then every card is dealt and graded, the summary shows and no request fails",
+          "tags": [
+            "REQ-045.3"
+          ]
+        },
+        {
+          "text": "Given the network is off after a first visit, When the learner plays a full 20-card Advanced deck to its summary, Then every card is dealt and graded, the summary shows and no request fails",
+          "tags": [
+            "REQ-045.3"
+          ]
+        },
+        {
+          "text": "Given the network is off after a first visit, When the learner opens Learn, reads lesson 1 and answers its 5 practice cards, Then each card is graded and lesson 1 shows its tick",
+          "tags": [
+            "REQ-045.3"
+          ]
+        },
+        {
+          "text": "Given the network is off after a first visit, When the learner opens Chart and picks BTN raise and then the Tiers view, Then the BTN raise grid and the 169-hand tier grid show",
+          "tags": [
+            "REQ-045.3"
+          ]
+        },
+        {
+          "text": "Given the network is off and an offline deck has been finished, When the learner opens Progress, Then mastery, totals and the last-decks chart include that deck's answers and no request fails",
+          "tags": [
+            "REQ-045.3"
+          ]
+        }
+      ],
+      "dod": [
+        {
+          "text": "The offline e2e runs in CI in Chromium and WebKit",
+          "tags": [
+            "REQ-045.3"
+          ]
+        }
+      ],
+      "deps": [
+        "E02-S08",
+        "E07-S04",
+        "E08-S01",
+        "E08-S04",
+        "E09-S01",
+        "E09-S02",
+        "E03-S03",
+        "E07-S03"
+      ]
+    },
+    {
+      "key": "E09-S11",
+      "title": "Count Focus cards toward my levels, mastery and rank",
+      "type": "feature",
+      "milestone": "M3",
+      "priority": "Medium",
+      "risk": "medium",
+      "skeleton": false,
+      "role": "learner",
+      "want": "my Focus drill answers to count as Advanced answers",
+      "benefit": "targeted practice moves my levels, mastery and rank like any Advanced drill",
+      "context": "REQ-020.4: Focus cards count toward accuracy, levels, mastery and rank as Advanced cards. Focus answer records have mode Focus (E10-S05) and Focus decks are E07-S12. Every 'Advanced cards' selection becomes Advanced-or-Focus: level unlocking (E05-S06), Advanced overall, seat-group and level mastery (E09-S01), missed-card recall (E09-S03, a Focus card is the same card as the Advanced card for that hand and spot), rank rules (E09-S04/S05), the last-decks chart and decks finished (E09-S02). Retry-flagged Focus answers stay excluded, as do lesson practice answers (REQ-014.3).",
+      "acs": [
+        {
+          "text": "Given only level 1 is unlocked and 50 level-1 answers of which 45 are Correct were all made in Focus drills, When levels are computed, Then level 2 unlocks",
+          "tags": [
+            "REQ-020.4"
+          ]
+        },
+        {
+          "text": "Given 6 Advanced answers in CO unopened and 6 Focus answers in BTN limpers, all Correct, When Progress opens, Then Advanced overall and Late read \"100.0%\" based on 12 cards and Level 2 shows \"Not enough cards yet\"",
+          "tags": [
+            "REQ-020.4"
+          ]
+        },
+        {
+          "text": "Given Apprentice is met, levels 1 to 3 are unlocked and the last 100 Advanced-type cards are 60 Advanced and 40 Focus answers with 85 Correct, When the rank is computed, Then it is Regular",
+          "tags": [
+            "REQ-020.4"
+          ]
+        },
+        {
+          "text": "Given KQo in LJ unopened answered Wrong in a Focus deck and later answered Correct in an Advanced deck, When Progress opens, Then Missed-card recall reads \"100.0%\" based on 1 review",
+          "tags": [
+            "REQ-020.4"
+          ]
+        },
+        {
+          "text": "Given 2 finished Advanced decks and 1 finished Focus deck, When Progress opens, Then the last-decks chart has 3 points and decks finished reads 3",
+          "tags": [
+            "REQ-020.4"
+          ]
+        },
+        {
+          "text": "Given a Focus deck in which a retry card is answered Wrong, When levels, mastery and rank are computed, Then that retry answer is not counted",
+          "tags": [
+            "REQ-020.4"
+          ]
+        }
+      ],
+      "dod": [],
+      "deps": [
+        "E10-S05",
+        "E07-S12",
+        "E05-S06",
+        "E09-S02",
+        "E09-S03",
+        "E09-S05"
+      ],
+      "notes": "Change the shared 'Advanced answers' selector once rather than each consumer."
+    },
+    {
+      "key": "E09-S12",
+      "title": "Reset my progress to a fresh start",
+      "type": "feature",
+      "milestone": "M3",
+      "priority": "Medium",
+      "risk": "medium",
+      "skeleton": false,
+      "role": "learner",
+      "want": "to reset all my progress on this device from Settings",
+      "benefit": "I can start again from Novice when I choose",
+      "context": "REQ-032: when the learner confirms Reset progress in Settings (Settings screen is E10-S01), the app deletes all answers, schedules, levels, ranks (including the stored best rank), lesson ticks and any unfinished deck, and all deck records (REQ-057.3: kept until a progress reset; REQ-042.3 the same for answers). The confirmation names what will be deleted; Cancel deletes nothing (032.1). After reset Home shows rank Novice, no Resume deck, and Learn marked \"Start here\" (E03, REQ-010.4), and only level 1 is unlocked (E05-S06 over the empty history; REQ-019.5) (032.2). Settings values (deck size, answer timer) are kept (032.3). Lesson ticks come from E03-S03 and \"Start here\" from E03-S05 (both dependencies).",
+      "acs": [
+        {
+          "text": "Given Settings, When the learner picks Reset progress, Then a confirmation names what will be deleted (answers, schedules, levels, ranks, lesson ticks, deck history and any unfinished deck) and offers Cancel and Reset",
+          "tags": [
+            "REQ-032.1"
+          ]
+        },
+        {
+          "text": "Given a seeded history and the reset confirmation, When the learner picks Cancel, Then every stored answer, deck record, schedule, level, best rank, lesson tick and the unfinished deck are unchanged",
+          "tags": [
+            "REQ-032.1"
+          ]
+        },
+        {
+          "text": "Given 300 answers, 12 deck records, schedules, levels 1 to 4 unlocked, best rank Solid, 3 lesson ticks and an unfinished deck, When the learner confirms the reset, Then no answer, deck record, schedule, stored best rank, lesson tick or unfinished deck remains",
+          "tags": [
+            "REQ-032.1",
+            "REQ-032.2"
+          ]
+        },
+        {
+          "text": "Given that seeded history has been reset, When Home opens, Then it shows rank Novice, no \"Resume deck\" entry and Learn marked \"Start here\"",
+          "tags": [
+            "REQ-032.2"
+          ]
+        },
+        {
+          "text": "Given that seeded history has been reset, When the unlocked levels are read (Focus drill chooser and Progress), Then only level 1 is unlocked, and Progress shows 0 cards answered, 0 decks finished and best rank Novice",
+          "tags": [
+            "REQ-032.2"
+          ]
+        },
+        {
+          "text": "Given deck size 30 and answer timer 5 s are set, When the learner confirms the reset, Then Settings still shows deck size 30 and timer 5 s and the next deck has 30 cards",
+          "tags": [
+            "REQ-032.3"
+          ]
+        },
+        {
+          "text": "Given a confirmed reset, When the app is closed and launched again (e2e restart), Then Home still shows rank Novice and none of the deleted data reappears",
+          "tags": [
+            "REQ-032.2"
+          ]
+        }
+      ],
+      "dod": [],
+      "deps": [
+        "E10-S01",
+        "E10-S02",
+        "E10-S06",
+        "E07-S08",
+        "E07-S11",
+        "E09-S06",
+        "E09-S02",
+        "E03-S03",
+        "E03-S05"
+      ],
+      "notes": "Clear the stores in one IndexedDB transaction so a crash cannot leave half the progress. E02-S06's Reset choice on unreadable data may reuse this delete, but must keep settings only if they are readable."
+    }
+  ]
+}

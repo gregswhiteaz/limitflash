@@ -1,0 +1,17 @@
+{
+  "scope": "GLOBAL",
+  "round": 4,
+  "clauses": [],
+  "findings": [
+    {"id": "J-GLOBAL-TASK-1.5-priority-sanity", "severity": "LOW", "class": "priority-sanity", "owner": "weaver", "location": "TASK-1.5",
+     "evidence": "TASK-1.5 (seeded random source, m-0, ordinal 5000) is still priority Medium although TASK-4.1, 1.6 and 7.2 (all High) depend on it. Raised in rounds 1-3.",
+     "fix": "Set TASK-1.5 to High."},
+    {"id": "J-GLOBAL-story-map-stale", "severity": "LOW", "class": "terminology-drift", "owner": "weaver", "location": "story-map.md",
+     "evidence": "Header still says baseline v1.4; the baseline is now v1.5. The release grid still places resume deck, deck size and the full offline e2e (TASK-7.6, 7.9, 10.2, 7.13, 9.6; all m-1) in the M3 column. The header says the grid is indicative only.",
+     "fix": "Update the baseline version, and regenerate the grid from the live backlog or drop it."},
+    {"id": "J-GLOBAL-TASK-2.12-touch-target-tooling-late", "severity": "LOW", "class": "ordering-note", "owner": "weaver", "location": "TASK-2.12 vs global DoD",
+     "evidence": "The global DoD 44 x 44 px item applies to M1 stories (TASK-4.1, 6.1) and M2 screens. The route-table touch-target helper and stub states are built in TASK-2.12, which is m-2 (M3), ordinal 84000. By contrast TASK-2.1 (M1) already creates the axe and 320-1440 px helpers. Each story must therefore measure its own controls ad hoc until M3. This is not a hidden dependency, because the DoD binds each story, but the shared tooling arrives late.",
+     "fix": "Optionally move TASK-2.12 to M2, or let TASK-2.1 create the 44 px measuring helper alongside the axe and scroll helpers."}
+  ],
+  "summary": "No regression found. A script over all 103 stories found no dependency on a missing task, a later ordinal or a later milestone (epic-parent tasks excluded). M1 (1.1-1.5, 2.1, 2.2, 4.1, 6.1) is still an end-to-end path: deployed Home, Basic drill, graded feedback with the chart tier, Continue. The changed E02 and E03 stories (2.9, 2.12, 2.13, 3.x) depend only on earlier work. The two new global DoD items (44 px, 320-1440 px) are consistent with REQ-046.4 and REQ-047.2. TASK-2.1 builds the scroll-width and axe helpers in M1. Goals G-1 to G-5 still trace to stories (1.2/1.8, 9.3, 9.4, 7.14, 2.4/9.6). All 207 clauses are covered mechanically with 0 errors. The 6 C3-NOM1 warnings (E03, E05, E07, E08, E09, E10 have no M1 story) are expected and not escalated. No cross-epic duplication, contradiction or scope creep was found."
+}

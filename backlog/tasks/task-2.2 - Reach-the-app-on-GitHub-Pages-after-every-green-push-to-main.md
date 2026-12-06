@@ -1,0 +1,63 @@
+---
+id: TASK-2.2
+title: Reach the app on GitHub Pages after every green push to main
+status: To Do
+assignee: []
+created_date: '2026-12-06T05:19:00Z'
+updated_date: '2026-12-06T06:02:00Z'
+labels:
+  - dream-limit-flash
+milestone: m-0
+dependencies:
+  - TASK-1.1
+  - TASK-2.1
+references:
+  - dreams/limit-flash/requirements.md
+documentation:
+  - doc-1
+  - doc-2
+parent_task_id: TASK-2
+priority: high
+type: feature
+ordinal: 7000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+As a learner, I want to open the latest checked build of LimitFlash at its public GitHub Pages address, so that I can use it on my Mac and iPhone without running anything locally.
+
+REQ-051: GitHub Actions builds the app and deploys it to GitHub Pages from the public repository on every push to main whose checks pass. The deploy job runs only after lint, typecheck, unit tests and e2e pass on main (REQ-051.1). The built app works under the Pages project path, for example /limitflash/ (REQ-051.2). CI itself is E01-S01.
+
+## Requirements covered
+- REQ-051 (Must): Hosting and deployment — The app shall be built by GitHub Actions and deployed to GitHub Pages from a public repository on every push to main whose checks pass.
+
+Covers: REQ-051
+
+## Notes
+Vite base '/limitflash/' (or from env for local preview). Use actions/upload-pages-artifact + actions/deploy-pages, pinned by SHA like TLH's ci.yml, with `needs:` on the check jobs and `if: github.ref == 'refs/heads/main' && github.event_name == 'push'`.
+
+Plan key: E02-S02 · Dream: limit-flash
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Given a push to main on which lint, typecheck, unit tests and e2e all pass, When the workflow runs, Then the deploy job publishes the build to GitHub Pages [REQ-051.1]
+- [ ] #2 Given a push to main on which any of lint, typecheck, unit tests or e2e fails, When the workflow runs, Then the deploy job does not run and the published site is unchanged [REQ-051.1]
+- [ ] #3 Given a push to a branch other than main or a pull request, When the workflow runs, Then nothing is deployed [REQ-051.1]
+- [ ] #4 Given the production build served under the path /limitflash/ with a stub Basic drill screen registered in the route table, When Home opens and the learner picks that entry, Then every asset loads from under /limitflash/ with no 404 and the stub screen opens (the real deployed Home-to-drill path is checked by TASK-6.1) [REQ-051.2]
+- [ ] #5 Given a successful deploy, When the e2e smoke spec runs against the deployed URL, Then Home shows the heading "LimitFlash" [REQ-051.2]
+<!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 README states the public site URL and that deploys happen only from green pushes to main
+- [ ] #2 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [ ] #3 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [ ] #4 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [ ] #5 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [ ] #6 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [ ] #7 No new request to another origin is added [REQ-049.1]
+- [ ] #8 README or docs updated when a command, setting or behaviour visible to the user changes
+- [ ] #9 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+<!-- DOD:END -->

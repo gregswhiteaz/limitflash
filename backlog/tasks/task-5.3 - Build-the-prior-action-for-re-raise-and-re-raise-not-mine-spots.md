@@ -1,0 +1,64 @@
+---
+id: TASK-5.3
+title: Drill re-raise and re-raise-not-mine spots with a realistic story
+status: To Do
+assignee: []
+created_date: '2026-12-06T05:19:00Z'
+updated_date: '2026-12-06T06:02:00Z'
+labels:
+  - dream-limit-flash
+milestone: m-1
+dependencies:
+  - TASK-5.9
+  - TASK-5.1
+  - TASK-1.6
+references:
+  - dreams/limit-flash/requirements.md
+documentation:
+  - doc-1
+  - doc-2
+parent_task_id: TASK-5
+priority: high
+type: feature
+ordinal: 34000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+As a learner, I want a realistic story of a re-raise before my decision, so that I practise facing a re-raise exactly as the chart spot describes.
+
+re-raise, UTG to SB: the learner raised first in, one later seat re-raised, every other seat folded, and the action is back on the learner (SB: the BB re-raises). re-raise, BB: 1 to 3 seats limped, the BB raised, one limper re-raised, the other limpers folded, action back on the BB. re-raise-not-mine: one seat before the learner raised and a later seat before the learner re-raised; the learner has not acted. Drillable re-raise-not-mine spots: MP to BB (47 drillable spots; UTG and UTG+1 re-raise-not-mine are excluded, so the generator never receives them). Each family is added to the Advanced drill screen built in TASK-5.8/S09, so the learner sees these cards rendered as soon as this story is done (the level-aware dealer TASK-5.7 decides when they are dealt in normal play).
+
+## Requirements covered
+- REQ-016 (Must): Advanced card — While an Advanced or Focus deck is running, the app shall show each card as the hand, the table and the action before the user.
+- REQ-017 (Must): Concrete prior action per situation — When the app builds an Advanced card, the app shall generate a random prior action that matches the card's situation.
+
+Covers: REQ-016, REQ-017
+
+## Notes
+Re-raise for UTG: the learner's own raise is the first action, so the excluded UTG spots are never needed.
+
+Plan key: E05-S04 · Dream: limit-flash
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Given each re-raise spot from UTG to SB and a fixed seed, When 10,000 prior actions are generated, Then the learner raised first in, exactly one later seat re-raised, every other seat folded, and the next to act is the learner [REQ-017.5]
+- [ ] #2 Given the BB re-raise spot and a fixed seed, When 10,000 prior actions are generated, Then 1 to 3 seats limped, the BB raised, exactly one of those limpers re-raised, the other limpers folded, and the next to act is the BB [REQ-017.5]
+- [ ] #3 Given each drillable re-raise-not-mine spot (MP to BB) and a fixed seed, When 10,000 prior actions are generated, Then one seat before the learner raised, a later seat before the learner re-raised, and the learner has not acted [REQ-017.6]
+- [ ] #4 Given a fixed seed, When 10,000 prior actions are generated for each of the re-raise and re-raise-not-mine situations across their drillable spots, Then the classifier returns the card's situation for every one [REQ-017.9, REQ-017.5, REQ-017.6]
+- [ ] #5 Given a fixed seed, When 50 re-raise and 50 re-raise-not-mine cards are generated and each is shown on the Advanced drill screen, Then the raise and re-raise seats show their markers and the text reads "You raise, <seat> re-raises. You're on the <seat>." for re-raise and "<seat> raises, <seat> re-raises. You're on the <seat>." for re-raise-not-mine [REQ-017.5, REQ-017.6, REQ-016.4]
+<!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [ ] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [ ] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [ ] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [ ] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [ ] #6 No new request to another origin is added [REQ-049.1]
+- [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
+- [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+<!-- DOD:END -->

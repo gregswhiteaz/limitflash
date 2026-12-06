@@ -1,0 +1,58 @@
+---
+id: TASK-3.11
+title: Answer lesson practice cards without a countdown
+status: To Do
+assignee: []
+created_date: '2026-12-06T05:19:00Z'
+updated_date: '2026-12-06T06:02:00Z'
+labels:
+  - dream-limit-flash
+milestone: m-2
+dependencies:
+  - TASK-10.4
+  - TASK-3.7
+references:
+  - dreams/limit-flash/requirements.md
+documentation:
+  - doc-1
+  - doc-2
+parent_task_id: TASK-3
+priority: medium
+type: feature
+ordinal: 95000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+As a learner, I want lesson practice cards never to be timed even when the answer timer is on, so that I can think a new concept through before answering.
+
+REQ-034.4: lesson practice cards are never timed. The answer timer and its countdown are E10-S03 (M3); this story makes the lesson practice runner opt out of it for Basic (lesson 1) and Advanced (lessons 2–7) practice cards. A lesson practice record therefore always has timed-out false.
+
+## Requirements covered
+- REQ-034 (Should): Answer timer — While the answer timer is on, the app shall show a countdown on each card and time the card out at zero.
+
+Covers: REQ-034
+
+Plan key: E03-S10 · Dream: limit-flash
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Given the answer timer is set to 3 s, When a lesson 1 practice card appears, Then no countdown is shown [REQ-034.4]
+- [ ] #2 Given the answer timer is set to 3 s, When a lesson 5 practice card is left unanswered for 5 s (e2e), Then it is not timed out and the learner can still answer it [REQ-034.4]
+- [ ] #3 Given the answer timer is set to 3 s and lesson 3's practice is finished, When the stored records are read, Then all 5 have timed-out false and none has answer "Time-out" [REQ-034.4]
+- [ ] #4 Given the answer timer is set to 3 s and a lesson was just practised, When the learner then starts a Basic drill, Then its cards show the countdown [REQ-034.4]
+<!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [ ] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [ ] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [ ] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [ ] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [ ] #6 No new request to another origin is added [REQ-049.1]
+- [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
+- [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+<!-- DOD:END -->

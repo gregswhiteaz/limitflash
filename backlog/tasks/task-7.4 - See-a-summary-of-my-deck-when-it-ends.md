@@ -1,0 +1,68 @@
+---
+id: TASK-7.4
+title: See a summary of my deck when it ends
+status: To Do
+assignee: []
+created_date: '2026-12-06T05:19:00Z'
+updated_date: '2026-12-06T06:02:00Z'
+labels:
+  - dream-limit-flash
+milestone: m-1
+dependencies:
+  - TASK-7.3
+  - TASK-7.15
+  - TASK-1.11
+  - TASK-1.10
+references:
+  - dreams/limit-flash/requirements.md
+documentation:
+  - doc-1
+  - doc-2
+parent_task_id: TASK-7
+priority: high
+type: feature
+ordinal: 52000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+As a learner, I want a summary of how I did when my deck ends, so that I can review my mistakes and decide whether to keep going.
+
+Shown when the last card's feedback is continued. Shows accuracy with its Acceptable count (E01-S09 formatter: (Correct + Acceptable) / answered, one decimal), counts of Correct, Acceptable, Wrong and Major, and the median answer time in seconds with one decimal place (median of an even count = mean of the two middle values). Lists every Wrong card: hand, spot (Advanced, '<seat> (<group>) <situation>'), the learner's answer and the chart answer (Basic: tiers). Offers 'Another deck' (same mode and filter) and 'Home'. Finishing the deck by its last card sets the deck record's status finished and its end time. Deck records are kept until a progress reset (the reset is E09's). Level unlock notice is E07-S07; rank change is E09.
+
+## Requirements covered
+- REQ-027 (Must): Deck summary — When a deck ends, the app shall show a summary of the deck.
+- REQ-057 (Must): Stored deck record — When a deck starts, the app shall store a deck record on the device and update it when the deck ends.
+
+Covers: REQ-027, REQ-057
+
+## Notes
+Compute the summary from the deck's stored answer records (by deck id) so a resumed deck's summary includes answers from before the restart.
+
+Plan key: E07-S04 · Dream: limit-flash
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Given a 20-card Advanced deck answered with 15 Correct, 2 Acceptable and 3 Wrong of which 1 is Major, When the summary shows, Then it reads accuracy "85.0%" with "2 Acceptable", Correct 15, Acceptable 2, Wrong 3 and Major 1 [REQ-027.1]
+- [ ] #2 Given a 10-card deck with answer times 1.0, 1.2, 1.4, 1.5, 1.6, 2.0, 2.2, 2.9, 3.1 and 4.0 s, When the summary shows, Then the median answer time reads "1.8 s" [REQ-027.1]
+- [ ] #3 Given an Advanced deck where KQo in LJ unopened was answered Call (chart Fold), When the summary shows, Then its Wrong list holds KQo, "LJ (Middle)" unopened, answer Call and chart answer Fold [REQ-027.2]
+- [ ] #4 Given a Basic deck where AA was answered Playable (chart Premium), When the summary shows, Then its Wrong list holds AA, answer Playable and chart answer Premium, with no spot [REQ-027.2]
+- [ ] #5 Given a deck with no Wrong answers, When the summary shows, Then no Wrong card is listed and Wrong and Major read 0 [REQ-027.1, REQ-027.2]
+- [ ] #6 Given the summary of an Advanced deck, When the learner picks "Another deck", Then a new Advanced deck starts at "0 / 20"; and When the learner picks "Home" instead, Then Home is shown [REQ-027.4]
+- [ ] #7 Given the last card of a deck is answered and continued, When the deck record is read, Then its status is finished and its end time is set [REQ-057.2]
+- [ ] #8 Given 40 finished deck records, When the app is closed and launched again and 3 more decks are played, Then all 43 deck records are still stored unchanged [REQ-057.3]
+<!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [ ] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [ ] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [ ] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [ ] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [ ] #6 No new request to another origin is added [REQ-049.1]
+- [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
+- [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+<!-- DOD:END -->

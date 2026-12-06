@@ -1,0 +1,124 @@
+{
+ "scope": "E03",
+ "round": 1,
+ "clauses": [
+  {
+   "clause": "REQ-010.1",
+   "verdict": "covered",
+   "evidence": "E03-S01#AC1 (Learn first, before Basic drill)"
+  },
+  {
+   "clause": "REQ-010.4",
+   "verdict": "covered",
+   "evidence": "E03-S05#AC1-AC5"
+  },
+  {
+   "clause": "REQ-012.1",
+   "verdict": "covered",
+   "evidence": "E03-S08#AC1 lists exactly the 7 titles in order; E03-S01#AC2, E03-S06#AC1"
+  },
+  {
+   "clause": "REQ-012.2",
+   "verdict": "covered",
+   "evidence": "E03-S01#AC6-AC7 (boundary test lessons 2/7 pages, 120/121 words, no example), E03-S06#AC2, S07#AC1, S08#AC2"
+  },
+  {
+   "clause": "REQ-012.3",
+   "verdict": "covered",
+   "evidence": "E03-S02#AC1-2, S06#AC3, S07#AC2-3, S08#AC3-4 with scope per lesson"
+  },
+  {
+   "clause": "REQ-012.4",
+   "verdict": "covered",
+   "evidence": "E03-S03#AC1-AC4"
+  },
+  {
+   "clause": "REQ-012.5",
+   "verdict": "covered",
+   "evidence": "E03-S04#AC1-AC4"
+  },
+  {
+   "clause": "REQ-013.1",
+   "verdict": "covered",
+   "evidence": "E03-S01#AC3"
+  },
+  {
+   "clause": "REQ-013.2",
+   "verdict": "covered",
+   "evidence": "E03-S01#AC4-AC5 (mutated test chart fails)"
+  },
+  {
+   "clause": "REQ-014.1",
+   "verdict": "covered",
+   "evidence": "E03-S09#AC1-2 (Basic, Advanced), E03-S11#AC1-2 (Focus)"
+  },
+  {
+   "clause": "REQ-014.2",
+   "verdict": "covered",
+   "evidence": "E03-S02#AC3-5, S06#AC5, S07#AC5, S08#AC5"
+  },
+  {
+   "clause": "REQ-014.3",
+   "verdict": "covered",
+   "evidence": "E03-S02#AC7 (accuracy, mastery, level, rank, total unchanged), AC8 (recall) - but see hidden-dependency finding"
+  },
+  {
+   "clause": "REQ-034.4",
+   "verdict": "covered",
+   "evidence": "E03-S10#AC1-AC4"
+  },
+  {
+   "clause": "REQ-042.4",
+   "verdict": "covered",
+   "evidence": "E03-S02#AC4, E03-S06#AC5"
+  }
+ ],
+ "findings": [
+  {
+   "id": "J-E03-E03-S02#AC7-AC8-hidden-dependency",
+   "severity": "HIGH",
+   "class": "hidden-dependency",
+   "owner": "weaver",
+   "location": "E03-S02#AC7-AC8",
+   "evidence": "AC7 asserts Progress mastery, rank and cards-answered total, level 2 locked; AC8 asserts missed-card recall. These live in E09-S01/S02/S03/S04 (TASK-9.1 ord 54000, 9.2 55000, 9.4 57000) and the counted-answers selector (E07-S06). E03-S02 (TASK-3.2, ord 38000) depends only on TASK-1.9, 2.5, 3.1, 4.2, 6.1, 7.1. As written it cannot be verified when built.",
+   "fix": "Move AC7/AC8 into a separate story 'Lesson practice never counts toward progress' that depends on TASK-5.6, 9.1, 9.2, 9.4 and the counted-answers selector (or add those deps), and keep E03-S02 to practice, record and schedule. This also lightens an 8-AC story."
+  },
+  {
+   "id": "J-E03-E03-S05#AC2-AC5-hidden-dependency",
+   "severity": "HIGH",
+   "class": "hidden-dependency",
+   "owner": "weaver",
+   "location": "E03-S05#AC2-AC5",
+   "evidence": "AC2 and AC5 need a Basic drill answer to be stored. Drill answers are only written by E07-S03 (TASK-7.3, ord 45000: 'each answer record carries the deck id and is saved before its feedback'). E03-S05 (TASK-3.5, ord 41000) depends on 2.5, 3.3, 4.1 only; the M1 Basic drill (4.1/6.1) stores nothing.",
+   "fix": "Add dependency on TASK-7.3, or rewrite AC2/AC5 with 'Given a stored answer record' fixtures so they do not need the deck loop."
+  },
+  {
+   "id": "J-E03-E03-S08#AC1-missing-dependency",
+   "severity": "MEDIUM",
+   "class": "missing-dependency",
+   "owner": "weaver",
+   "location": "E03-S08#AC1",
+   "evidence": "AC1 requires all 7 lessons listed, including lessons 4 and 5 added by E03-S07 (TASK-3.7); TASK-3.8 depends on TASK-3.6, 5.3, 5.5 only.",
+   "fix": "Add TASK-3.7 as a dependency of TASK-3.8."
+  },
+  {
+   "id": "J-E03-E03-S04#AC5-non-deterministic-ac",
+   "severity": "LOW",
+   "class": "non-deterministic-ac",
+   "owner": "weaver",
+   "location": "E03-S04#AC5",
+   "evidence": "AC5 'two replays with different seeds ... sets differ' can fail for a valid implementation (5 of 169 can coincide).",
+   "fix": "Reword: given two fixed seeds known to differ, assert the specific dealt classes; or assert the seed is not reused."
+  },
+  {
+   "id": "J-E03-REQ-010.4-ambiguity",
+   "severity": "LOW",
+   "class": "ambiguity",
+   "owner": "user",
+   "location": "REQ-010.4",
+   "evidence": "REQ-014.3 excludes lesson cards from the 'cards-answered total', yet REQ-010.4 says 'no card is answered'. E03-S05#AC3 decides that one lesson practice answer already removes 'Start here' (even if no lesson is completed). Reasonable but a guess.",
+   "fix": "User to confirm that a lesson practice answer counts as 'a card answered' for the Start here marker."
+  }
+ ],
+ "summary": "All 13 E03 clauses plus REQ-010.1 and REQ-042.4 covered with real ACs; story set is well sized and exact. Two hidden-dependency problems (E03-S02 AC7/8 on E09; E03-S05 on E07-S03) are HIGH; one missing dep and two LOW items."
+}

@@ -1,0 +1,2273 @@
+{
+  "mode": "plan",
+  "summary": {
+    "epics": 10,
+    "stories": 103,
+    "milestones": 3,
+    "active_clauses": 207,
+    "covered_clauses": 207,
+    "errors": 0,
+    "warnings": 6
+  },
+  "rtm": {
+    "REQ-001.1": {
+      "req": "REQ-001",
+      "text": "The bundled chart file is a byte-for-byte copy of `limitholdem/src/advice/charts/full-ring.json` (format `tlh-preflop-chart`, version 1), with its source path, version and SHA-256 recorded in a manifest next to it.",
+      "covered_by": [
+        "E01-S02#AC1"
+      ]
+    },
+    "REQ-001.2": {
+      "req": "REQ-001",
+      "text": "An automated test fails when the bundled file's SHA-256 differs from the manifest value.",
+      "covered_by": [
+        "E01-S02#AC2"
+      ]
+    },
+    "REQ-001.3": {
+      "req": "REQ-001",
+      "text": "Reading a cell for any spot and hand class returns its action (fold, call or raise), its borderline flag and its alternative action (or none).",
+      "covered_by": [
+        "E01-S02#AC3"
+      ]
+    },
+    "REQ-001.4": {
+      "req": "REQ-001",
+      "text": "A cell written `X*/Y` in the chart grid reads as action X, borderline, alternative Y; a cell written `X` reads as action X, not borderline, no alternative.",
+      "covered_by": [
+        "E01-S02#AC4",
+        "E01-S02#AC5"
+      ]
+    },
+    "REQ-001.5": {
+      "req": "REQ-001",
+      "text": "Reading the chart makes no network request.",
+      "covered_by": [
+        "E01-S02#AC6"
+      ]
+    },
+    "REQ-002.1": {
+      "req": "REQ-002",
+      "text": "The table has exactly nine seats, named in preflop acting order UTG, UTG+1, MP, LJ, HJ, CO, BTN, SB, BB.",
+      "covered_by": [
+        "E01-S05#AC1"
+      ]
+    },
+    "REQ-002.2": {
+      "req": "REQ-002",
+      "text": "The drillable spots are the 52 chart spots minus UTG raise, UTG raise-and-calls, UTG re-raise-not-mine, UTG+1 raise-and-calls and UTG+1 re-raise-not-mine.",
+      "covered_by": [
+        "E01-S05#AC2"
+      ]
+    },
+    "REQ-002.3": {
+      "req": "REQ-002",
+      "text": "Over 10,000 generated Advanced cards, no card uses one of the 5 excluded spots.",
+      "covered_by": [
+        "E01-S05#AC3",
+        "E05-S07#AC3"
+      ]
+    },
+    "REQ-003.1": {
+      "req": "REQ-003",
+      "text": "UTG and UTG+1 are Early; MP, LJ and HJ are Middle; CO and BTN are Late; SB and BB are Blinds.",
+      "covered_by": [
+        "E01-S06#AC1"
+      ]
+    },
+    "REQ-003.2": {
+      "req": "REQ-003",
+      "text": "A seat is shown as \"<seat> (<group>)\", for example \"UTG+1 (Early)\".",
+      "covered_by": [
+        "E01-S06#AC2",
+        "E05-S08#AC7",
+        "E05-S08#AC8",
+        "E06-S04#AC1",
+        "E06-S04#AC2"
+      ]
+    },
+    "REQ-004.1": {
+      "req": "REQ-004",
+      "text": "Premium = the hand's action is raise in the UTG+1 raise spot.",
+      "covered_by": [
+        "E01-S03#AC1",
+        "E01-S03#AC6"
+      ]
+    },
+    "REQ-004.2": {
+      "req": "REQ-004",
+      "text": "Strong = not Premium, and the hand's action is raise in the UTG unopened spot.",
+      "covered_by": [
+        "E01-S03#AC2",
+        "E01-S03#AC6"
+      ]
+    },
+    "REQ-004.3": {
+      "req": "REQ-004",
+      "text": "Playable = not Premium or Strong, and the hand's action is raise in the HJ unopened spot.",
+      "covered_by": [
+        "E01-S03#AC3",
+        "E01-S03#AC6"
+      ]
+    },
+    "REQ-004.4": {
+      "req": "REQ-004",
+      "text": "Speculative = none of the above, and the hand's action is call or raise in the CO unopened spot, the BTN unopened spot, or any limpers spot from UTG+1 to BTN.",
+      "covered_by": [
+        "E01-S03#AC4",
+        "E01-S03#AC6"
+      ]
+    },
+    "REQ-004.5": {
+      "req": "REQ-004",
+      "text": "Trash = every other hand class.",
+      "covered_by": [
+        "E01-S03#AC5",
+        "E01-S03#AC6"
+      ]
+    },
+    "REQ-004.6": {
+      "req": "REQ-004",
+      "text": "For chart version 1 the tier counts are Premium 6, Strong 14, Playable 21, Speculative 32, Trash 96.",
+      "covered_by": [
+        "E01-S03#AC6"
+      ]
+    },
+    "REQ-004.7": {
+      "req": "REQ-004",
+      "text": "A boundary hand is a hand class whose cell is borderline in at least one tier-setting spot named in REQ-004.1\u2013REQ-004.4.",
+      "covered_by": [
+        "E01-S04#AC1"
+      ]
+    },
+    "REQ-004.8": {
+      "req": "REQ-004",
+      "text": "Every tier has a one-line definition shown wherever tiers are taught: Premium \"re-raises even an early raise\", Strong \"opens from under the gun\", Playable \"opens from the middle seats\", Speculative \"plays only from late seats or behind limpers\", Trash \"folds everywhere\".",
+      "covered_by": [
+        "E01-S03#AC7",
+        "E03-S01#AC8",
+        "E08-S04#AC3"
+      ]
+    },
+    "REQ-005.1": {
+      "req": "REQ-005",
+      "text": "In the BB limpers spot the answers are Check and Raise.",
+      "covered_by": [
+        "E01-S07#AC1",
+        "E01-S07#AC5",
+        "E05-S10#AC1"
+      ]
+    },
+    "REQ-005.2": {
+      "req": "REQ-005",
+      "text": "In every other drillable spot the answers are Fold, Call and Raise.",
+      "covered_by": [
+        "E01-S07#AC2",
+        "E01-S07#AC5",
+        "E05-S10#AC2"
+      ]
+    },
+    "REQ-005.3": {
+      "req": "REQ-005",
+      "text": "In the BB limpers spot the chart's call action is shown and graded as Check.",
+      "covered_by": [
+        "E01-S07#AC3",
+        "E01-S07#AC4",
+        "E01-S07#AC5",
+        "E01-S08#AC6",
+        "E08-S01#AC6",
+        "E05-S10#AC3",
+        "E06-S04#AC3",
+        "E06-S03#AC4",
+        "E08-S02#AC3"
+      ]
+    },
+    "REQ-005.4": {
+      "req": "REQ-005",
+      "text": "Answers appear in the order Fold, Check or Call, Raise.",
+      "covered_by": [
+        "E01-S07#AC1",
+        "E01-S07#AC2",
+        "E05-S10#AC1",
+        "E05-S10#AC2"
+      ]
+    },
+    "REQ-006.1": {
+      "req": "REQ-006",
+      "text": "The answer equal to the cell's action is Correct.",
+      "covered_by": [
+        "E01-S08#AC1",
+        "E01-S08#AC7"
+      ]
+    },
+    "REQ-006.2": {
+      "req": "REQ-006",
+      "text": "The answer equal to a borderline cell's alternative is Acceptable.",
+      "covered_by": [
+        "E01-S08#AC2",
+        "E01-S08#AC7"
+      ]
+    },
+    "REQ-006.3": {
+      "req": "REQ-006",
+      "text": "Every other answer is Wrong.",
+      "covered_by": [
+        "E01-S08#AC3",
+        "E01-S08#AC7"
+      ]
+    },
+    "REQ-006.4": {
+      "req": "REQ-006",
+      "text": "A Wrong answer is Major when the cell's action is raise and the answer is Fold.",
+      "covered_by": [
+        "E01-S08#AC4",
+        "E01-S08#AC7"
+      ]
+    },
+    "REQ-006.5": {
+      "req": "REQ-006",
+      "text": "A Wrong answer is Major when the hand's tier is Trash and the answer is Call or Raise.",
+      "covered_by": [
+        "E01-S08#AC5",
+        "E01-S08#AC6",
+        "E01-S08#AC7"
+      ]
+    },
+    "REQ-006.6": {
+      "req": "REQ-006",
+      "text": "A Check is never Major.",
+      "covered_by": [
+        "E01-S08#AC6",
+        "E01-S08#AC7",
+        "E01-S08#AC8"
+      ]
+    },
+    "REQ-007.1": {
+      "req": "REQ-007",
+      "text": "The hand's tier is Correct.",
+      "covered_by": [
+        "E01-S04#AC2",
+        "E01-S04#AC7"
+      ]
+    },
+    "REQ-007.2": {
+      "req": "REQ-007",
+      "text": "A tier one step away is Acceptable when the hand is a boundary hand.",
+      "covered_by": [
+        "E01-S04#AC3",
+        "E01-S04#AC4",
+        "E01-S04#AC7"
+      ]
+    },
+    "REQ-007.3": {
+      "req": "REQ-007",
+      "text": "A tier one step away is Wrong when the hand is not a boundary hand.",
+      "covered_by": [
+        "E01-S04#AC5",
+        "E01-S04#AC7",
+        "E04-S01#AC7"
+      ]
+    },
+    "REQ-007.4": {
+      "req": "REQ-007",
+      "text": "A tier two or more steps away is Wrong and Major.",
+      "covered_by": [
+        "E01-S04#AC6",
+        "E01-S04#AC7"
+      ]
+    },
+    "REQ-008.1": {
+      "req": "REQ-008",
+      "text": "A timed-out card is recorded as Wrong, not Major, with the answer \"Time-out\".",
+      "covered_by": [
+        "E01-S10#AC5",
+        "E01-S10#AC6",
+        "E10-S03#AC4",
+        "E10-S03#AC5"
+      ]
+    },
+    "REQ-008.2": {
+      "req": "REQ-008",
+      "text": "The feedback for a timed-out card shows \"Time's up\" and the chart answer.",
+      "covered_by": [
+        "E06-S08#AC1",
+        "E06-S08#AC2"
+      ]
+    },
+    "REQ-009.1": {
+      "req": "REQ-009",
+      "text": "Accuracy is shown as a percentage with one decimal place.",
+      "covered_by": [
+        "E01-S09#AC1",
+        "E01-S09#AC2"
+      ]
+    },
+    "REQ-009.2": {
+      "req": "REQ-009",
+      "text": "Time-outs count as answered Wrong cards.",
+      "covered_by": [
+        "E01-S09#AC3"
+      ]
+    },
+    "REQ-009.3": {
+      "req": "REQ-009",
+      "text": "Wherever accuracy is shown, the Acceptable count is shown next to it.",
+      "covered_by": [
+        "E01-S09#AC1",
+        "E01-S09#AC5"
+      ]
+    },
+    "REQ-009.4": {
+      "req": "REQ-009",
+      "text": "An accuracy over zero answered cards is shown as \"\u2014\".",
+      "covered_by": [
+        "E01-S09#AC4"
+      ]
+    },
+    "REQ-010.1": {
+      "req": "REQ-010",
+      "text": "Home has the entries Learn, Basic drill, Advanced drill, Focus drill, Chart, Progress and Settings.",
+      "covered_by": [
+        "E02-S01#AC1",
+        "E02-S01#AC2",
+        "E04-S01#AC8",
+        "E02-S03#AC1",
+        "E02-S03#AC2",
+        "E02-S03#AC3",
+        "E02-S03#AC4",
+        "E03-S01#AC1",
+        "E05-S08#AC1",
+        "E08-S01#AC8",
+        "E09-S01#AC1",
+        "E10-S01#AC1",
+        "E10-S07#AC1"
+      ]
+    },
+    "REQ-010.2": {
+      "req": "REQ-010",
+      "text": "Home shows the current rank.",
+      "covered_by": [
+        "E09-S08#AC1",
+        "E09-S08#AC2",
+        "E09-S08#AC3",
+        "E09-S08#AC4",
+        "E09-S06#AC5"
+      ]
+    },
+    "REQ-010.3": {
+      "req": "REQ-010",
+      "text": "While an unfinished deck exists, Home shows \"Resume deck\" with its mode and cards remaining.",
+      "covered_by": [
+        "E07-S08#AC1",
+        "E07-S08#AC4",
+        "E07-S12#AC5"
+      ]
+    },
+    "REQ-010.4": {
+      "req": "REQ-010",
+      "text": "While no lesson is completed and no card is answered, Home marks Learn \"Start here\".",
+      "covered_by": [
+        "E03-S05#AC1",
+        "E03-S05#AC2",
+        "E03-S05#AC4",
+        "E03-S05#AC5",
+        "E03-S09#AC3"
+      ]
+    },
+    "REQ-010.5": {
+      "req": "REQ-010",
+      "text": "\"Start here\" disappears once any card is answered, lesson practice cards included.",
+      "covered_by": [
+        "E03-S05#AC2",
+        "E03-S05#AC3",
+        "E03-S05#AC5"
+      ]
+    },
+    "REQ-011.1": {
+      "req": "REQ-011",
+      "text": "The web app manifest names the app \"LimitFlash\", sets display standalone and provides icons at 192 and 512 px plus an Apple touch icon at 180 px.",
+      "covered_by": [
+        "E02-S07#AC1",
+        "E02-S07#AC3"
+      ]
+    },
+    "REQ-011.2": {
+      "req": "REQ-011",
+      "text": "Chrome on macOS offers Install for the deployed site.",
+      "covered_by": [
+        "E02-S07#DoD1"
+      ]
+    },
+    "REQ-011.3": {
+      "req": "REQ-011",
+      "text": "Safari on macOS adds the site with File > Add to Dock, and Safari on iOS with Share > Add to Home Screen; both open without browser controls.",
+      "covered_by": [
+        "E02-S07#DoD2",
+        "E02-S07#DoD3"
+      ]
+    },
+    "REQ-011.4": {
+      "req": "REQ-011",
+      "text": "Until the REQ-055 logo icons exist, placeholder icons (the text \"LF\" on the app colour) are present at 180, 192 and 512 px so the app installs.",
+      "covered_by": [
+        "E02-S07#AC2"
+      ]
+    },
+    "REQ-012.1": {
+      "req": "REQ-012",
+      "text": "The lessons, in order, are: 1 Hand tiers, 2 Position and seat groups, 3 Folded to you, 4 Behind limpers, 5 Facing a raise (its practice cards use raise and raise-and-calls spots), 6 Re-raises, 7 Playing the blinds.",
+      "covered_by": [
+        "E03-S01#AC2",
+        "E03-S06#AC1",
+        "E03-S08#AC1"
+      ]
+    },
+    "REQ-012.2": {
+      "req": "REQ-012",
+      "text": "Each lesson has 3 to 6 pages of text, each page at most 120 words, and at least one chart example per lesson.",
+      "covered_by": [
+        "E03-S01#AC2",
+        "E03-S01#AC6",
+        "E03-S01#AC7",
+        "E03-S06#AC2",
+        "E03-S07#AC1",
+        "E03-S08#AC2"
+      ]
+    },
+    "REQ-012.3": {
+      "req": "REQ-012",
+      "text": "Each lesson ends with 5 practice cards drawn from its own scope (lesson 1: Basic cards; lessons 2 and 3: Advanced unopened cards; lessons 4\u20137: Advanced cards in that lesson's situations).",
+      "covered_by": [
+        "E03-S02#AC1",
+        "E03-S02#AC2",
+        "E03-S02#AC6",
+        "E03-S06#AC3",
+        "E03-S06#AC4",
+        "E03-S07#AC2",
+        "E03-S07#AC3",
+        "E03-S07#AC4",
+        "E03-S08#AC3",
+        "E03-S08#AC4",
+        "E03-S08#AC5"
+      ]
+    },
+    "REQ-012.4": {
+      "req": "REQ-012",
+      "text": "Finishing a lesson's practice cards marks the lesson completed with a tick on the Learn screen.",
+      "covered_by": [
+        "E03-S03#AC1",
+        "E03-S03#AC2",
+        "E03-S03#AC3",
+        "E03-S03#AC4",
+        "E03-S03#AC5",
+        "E03-S04#AC3",
+        "E03-S06#AC6",
+        "E03-S08#AC5"
+      ]
+    },
+    "REQ-012.5": {
+      "req": "REQ-012",
+      "text": "A lesson can be reopened and replayed at any time.",
+      "covered_by": [
+        "E03-S04#AC1",
+        "E03-S04#AC2",
+        "E03-S04#AC3",
+        "E03-S04#AC4",
+        "E03-S04#AC5"
+      ]
+    },
+    "REQ-013.1": {
+      "req": "REQ-013",
+      "text": "Lesson text is stored as data with each chart example written as a structured reference (seat, situation, hand class) and not as free text.",
+      "covered_by": [
+        "E03-S01#AC3",
+        "E03-S06#AC2",
+        "E03-S07#AC1",
+        "E03-S08#AC2"
+      ]
+    },
+    "REQ-013.2": {
+      "req": "REQ-013",
+      "text": "An automated test resolves every structured example against the chart and fails when a stated action or tier differs.",
+      "covered_by": [
+        "E03-S01#AC4",
+        "E03-S01#AC5",
+        "E03-S06#AC2",
+        "E03-S07#AC1",
+        "E03-S08#AC2"
+      ]
+    },
+    "REQ-014.1": {
+      "req": "REQ-014",
+      "text": "Basic, Advanced and Focus drills open on a fresh install with no lesson completed.",
+      "covered_by": [
+        "E03-S09#AC1",
+        "E03-S09#AC2",
+        "E03-S09#AC3",
+        "E03-S11#AC1",
+        "E03-S11#AC2"
+      ]
+    },
+    "REQ-014.2": {
+      "req": "REQ-014",
+      "text": "Lesson practice cards are graded, recorded and scheduled like drill cards.",
+      "covered_by": [
+        "E03-S02#AC3",
+        "E03-S02#AC4",
+        "E03-S02#AC5",
+        "E03-S04#AC2",
+        "E03-S06#AC5",
+        "E03-S07#AC5",
+        "E03-S08#AC5",
+        "E03-S12#AC4"
+      ]
+    },
+    "REQ-014.3": {
+      "req": "REQ-014",
+      "text": "Lesson practice cards are left out of accuracy figures, level unlocks, mastery, rank and the cards-answered total; a lesson card answered Wrong still counts toward missed-card recall when it is next reviewed in a drill.",
+      "covered_by": [
+        "E03-S12#AC1",
+        "E03-S12#AC2",
+        "E03-S12#AC3",
+        "E03-S12#AC4"
+      ]
+    },
+    "REQ-015.1": {
+      "req": "REQ-015",
+      "text": "The two cards are a concrete deal of the card's hand class with suits chosen at random (two suits differ for offsuit and pairs, match for suited).",
+      "covered_by": [
+        "E04-S01#AC1",
+        "E04-S01#AC2",
+        "E04-S01#AC3",
+        "E04-S02#AC2"
+      ]
+    },
+    "REQ-015.2": {
+      "req": "REQ-015",
+      "text": "The answers are Premium, Strong, Playable, Speculative and Trash, in that order.",
+      "covered_by": [
+        "E04-S01#AC4"
+      ]
+    },
+    "REQ-015.3": {
+      "req": "REQ-015",
+      "text": "No seat or table is shown.",
+      "covered_by": [
+        "E04-S01#AC6"
+      ]
+    },
+    "REQ-015.4": {
+      "req": "REQ-015",
+      "text": "The Basic card set is the 169 hand classes.",
+      "covered_by": [
+        "E04-S02#AC1",
+        "E04-S02#AC3"
+      ]
+    },
+    "REQ-016.1": {
+      "req": "REQ-016",
+      "text": "The card shows the two hole cards as a concrete deal of the hand class (REQ-015.1 suit rules).",
+      "covered_by": [
+        "E05-S08#AC4",
+        "E05-S08#AC5"
+      ]
+    },
+    "REQ-016.2": {
+      "req": "REQ-016",
+      "text": "The card shows a 9-seat table diagram with the user's seat highlighted, the dealer button on BTN and the blinds posted.",
+      "covered_by": [
+        "E05-S08#AC6"
+      ]
+    },
+    "REQ-016.3": {
+      "req": "REQ-016",
+      "text": "The card shows the user's seat as \"<seat> (<group>)\".",
+      "covered_by": [
+        "E05-S08#AC7",
+        "E05-S08#AC8"
+      ]
+    },
+    "REQ-016.4": {
+      "req": "REQ-016",
+      "text": "Each prior action appears on its seat in the diagram (fold, limp, call, raise, re-raise) and as one line of text, for example \"MP limps, HJ limps. You're on the CO.\"",
+      "covered_by": [
+        "E05-S09#AC1",
+        "E05-S09#AC2",
+        "E05-S09#AC3",
+        "E05-S09#AC4",
+        "E05-S09#AC5",
+        "E05-S09#AC6",
+        "E05-S09#AC7",
+        "E05-S03#AC5",
+        "E05-S04#AC5",
+        "E05-S02#AC4",
+        "E05-S05#AC5"
+      ]
+    },
+    "REQ-016.5": {
+      "req": "REQ-016",
+      "text": "The answer buttons are those of REQ-005.",
+      "covered_by": [
+        "E05-S10#AC1",
+        "E05-S10#AC2",
+        "E05-S10#AC3"
+      ]
+    },
+    "REQ-017.1": {
+      "req": "REQ-017",
+      "text": "unopened: every seat before the user folds.",
+      "covered_by": [
+        "E05-S08#AC2",
+        "E05-S08#AC3"
+      ]
+    },
+    "REQ-017.2": {
+      "req": "REQ-017",
+      "text": "limpers: 1 to 3 seats before the user call the big blind, no seat raises, the rest fold; for BB, an SB completion counts as one of the 1 to 3 limpers, so the SB alone completing is a valid limpers card.",
+      "covered_by": [
+        "E05-S02#AC1",
+        "E05-S02#AC2",
+        "E05-S02#AC3",
+        "E05-S02#AC4"
+      ]
+    },
+    "REQ-017.3": {
+      "req": "REQ-017",
+      "text": "raise: exactly one seat before the user raises, no seat between the raiser and the user calls, and no seat re-raises; seats before the raiser fold or limp.",
+      "covered_by": [
+        "E05-S03#AC1",
+        "E05-S03#AC2",
+        "E05-S03#AC4",
+        "E05-S03#AC5"
+      ]
+    },
+    "REQ-017.4": {
+      "req": "REQ-017",
+      "text": "raise-and-calls: exactly one raise, then 1 to 2 seats call before the user.",
+      "covered_by": [
+        "E05-S03#AC3",
+        "E05-S03#AC4",
+        "E05-S03#AC5"
+      ]
+    },
+    "REQ-017.5": {
+      "req": "REQ-017",
+      "text": "re-raise: for UTG to SB, the user raised first in, one later seat re-raised, the rest folded, and the action is back on the user; for BB, 1 to 3 seats limped, the user raised, one limper re-raised, the other limpers folded, and the action is back on the user.",
+      "covered_by": [
+        "E05-S04#AC1",
+        "E05-S04#AC2",
+        "E05-S04#AC4",
+        "E05-S04#AC5"
+      ]
+    },
+    "REQ-017.6": {
+      "req": "REQ-017",
+      "text": "re-raise-not-mine: one seat before the user raised and a later seat before the user re-raised; the user has not acted.",
+      "covered_by": [
+        "E05-S04#AC3",
+        "E05-S04#AC4",
+        "E05-S04#AC5"
+      ]
+    },
+    "REQ-017.7": {
+      "req": "REQ-017",
+      "text": "blind-defence-early: the user is SB or BB facing a single raise from UTG, UTG+1, MP or LJ; every other seat before the user folds (no limpers, no callers).",
+      "covered_by": [
+        "E05-S05#AC1",
+        "E05-S05#AC4",
+        "E05-S05#AC5"
+      ]
+    },
+    "REQ-017.8": {
+      "req": "REQ-017",
+      "text": "blind-defence: the user is SB or BB facing a single raise from HJ, CO, BTN or (for BB) SB; every other seat before the user folds (no limpers, no callers).",
+      "covered_by": [
+        "E05-S05#AC2",
+        "E05-S05#AC3",
+        "E05-S05#AC4",
+        "E05-S05#AC5"
+      ]
+    },
+    "REQ-017.9": {
+      "req": "REQ-017",
+      "text": "A classifier with the same rules as TLH Trainer's `situationOf` returns the card's situation for every generated prior action.",
+      "covered_by": [
+        "E05-S01#AC1",
+        "E05-S01#AC2",
+        "E05-S01#AC3",
+        "E05-S01#AC4",
+        "E05-S01#AC5",
+        "E05-S01#AC6",
+        "E05-S08#AC3",
+        "E05-S03#AC4",
+        "E05-S04#AC4",
+        "E05-S02#AC3",
+        "E05-S05#AC4"
+      ]
+    },
+    "REQ-018.1": {
+      "req": "REQ-018",
+      "text": "For UTG to BTN and SB, the hand's action is raise in that seat's unopened spot.",
+      "covered_by": [
+        "E05-S11#AC1",
+        "E05-S11#AC3",
+        "E07-S13#AC6"
+      ]
+    },
+    "REQ-018.2": {
+      "req": "REQ-018",
+      "text": "For BB, the hand's action is raise in the BB limpers spot.",
+      "covered_by": [
+        "E05-S11#AC2",
+        "E07-S13#AC6"
+      ]
+    },
+    "REQ-019.1": {
+      "req": "REQ-019",
+      "text": "Level 1 is unopened; 2 limpers; 3 raise; 4 raise-and-calls; 5 re-raise and re-raise-not-mine; 6 blind-defence-early and blind-defence.",
+      "covered_by": [
+        "E05-S06#AC1",
+        "E05-S07#AC1",
+        "E05-S07#AC2",
+        "E05-S07#AC3",
+        "E05-S07#AC4"
+      ]
+    },
+    "REQ-019.2": {
+      "req": "REQ-019",
+      "text": "Level 1 is unlocked on a fresh install.",
+      "covered_by": [
+        "E05-S06#AC2",
+        "E05-S06#AC7",
+        "E05-S07#AC1"
+      ]
+    },
+    "REQ-019.3": {
+      "req": "REQ-019",
+      "text": "When accuracy over the last 50 answered cards in the newest unlocked level reaches 90.0% or more, the next level unlocks.",
+      "covered_by": [
+        "E05-S06#AC3",
+        "E05-S06#AC4",
+        "E05-S07#AC4",
+        "E07-S06#AC8"
+      ]
+    },
+    "REQ-019.4": {
+      "req": "REQ-019",
+      "text": "With fewer than 50 answered cards in the newest level, no level unlocks.",
+      "covered_by": [
+        "E05-S06#AC5"
+      ]
+    },
+    "REQ-019.5": {
+      "req": "REQ-019",
+      "text": "An unlocked level never locks again, except after a progress reset.",
+      "covered_by": [
+        "E05-S06#AC6",
+        "E05-S06#AC7"
+      ]
+    },
+    "REQ-019.6": {
+      "req": "REQ-019",
+      "text": "When a level unlocks, the feedback or summary shows \"Level <n> unlocked: <situations>\".",
+      "covered_by": [
+        "E07-S07#AC1",
+        "E07-S07#AC2",
+        "E07-S07#AC3",
+        "E07-S07#AC4"
+      ]
+    },
+    "REQ-020.1": {
+      "req": "REQ-020",
+      "text": "The user chooses a seat group (Any, Early, Middle, Late, Blinds) and a level (Any unlocked level, or one unlocked level).",
+      "covered_by": [
+        "E10-S07#AC2",
+        "E10-S07#AC3",
+        "E10-S05#AC1",
+        "E10-S05#AC2",
+        "E10-S05#AC3",
+        "E10-S05#AC4"
+      ]
+    },
+    "REQ-020.2": {
+      "req": "REQ-020",
+      "text": "Locked levels are shown disabled.",
+      "covered_by": [
+        "E10-S06#AC1",
+        "E10-S06#AC5",
+        "E10-S06#AC6"
+      ]
+    },
+    "REQ-020.3": {
+      "req": "REQ-020",
+      "text": "A combination with no drillable spot (for example Early with level 6) is disabled with the note \"No spots\".",
+      "covered_by": [
+        "E10-S06#AC2",
+        "E10-S06#AC3",
+        "E10-S06#AC4",
+        "E10-S06#AC5",
+        "E10-S06#AC6",
+        "E10-S06#AC7"
+      ]
+    },
+    "REQ-020.4": {
+      "req": "REQ-020",
+      "text": "Focus cards count toward accuracy, levels, mastery and rank as Advanced cards.",
+      "covered_by": [
+        "E09-S11#AC1",
+        "E09-S11#AC2",
+        "E09-S11#AC3",
+        "E09-S11#AC4",
+        "E09-S11#AC5",
+        "E09-S11#AC6"
+      ]
+    },
+    "REQ-020.5": {
+      "req": "REQ-020",
+      "text": "A combination that is both locked and has no drillable spot shows \"No spots\", disabled.",
+      "covered_by": [
+        "E10-S06#AC5"
+      ]
+    },
+    "REQ-021.1": {
+      "req": "REQ-021",
+      "text": "The grade shows as text (Correct, Acceptable, Wrong) with a colour and an icon, and \"Major\" appears next to a Major Wrong.",
+      "covered_by": [
+        "E06-S01#AC1",
+        "E06-S01#AC2",
+        "E06-S01#AC3",
+        "E06-S01#AC8",
+        "E06-S02#AC1",
+        "E06-S02#AC2",
+        "E06-S02#AC3",
+        "E06-S02#AC4"
+      ]
+    },
+    "REQ-021.2": {
+      "req": "REQ-021",
+      "text": "The feedback shows the user's answer and the chart answer; for a borderline cell it also shows the alternative as \"also OK\".",
+      "covered_by": [
+        "E06-S01#AC1",
+        "E06-S01#AC2",
+        "E06-S01#AC3",
+        "E06-S03#AC1",
+        "E06-S03#AC2",
+        "E06-S03#AC3",
+        "E06-S03#AC4"
+      ]
+    },
+    "REQ-021.3": {
+      "req": "REQ-021",
+      "text": "The feedback shows one reason sentence of at most 200 characters (REQ-022).",
+      "covered_by": [
+        "E06-S04#AC4",
+        "E06-S04#AC5",
+        "E06-S05#AC1",
+        "E06-S05#AC4"
+      ]
+    },
+    "REQ-021.4": {
+      "req": "REQ-021",
+      "text": "An Advanced card's feedback shows the spot's 13\u00d713 grid with the hand's cell highlighted.",
+      "covered_by": [
+        "E06-S06#AC1",
+        "E06-S06#AC2",
+        "E06-S06#AC3",
+        "E06-S06#DoD1"
+      ]
+    },
+    "REQ-021.5": {
+      "req": "REQ-021",
+      "text": "A Basic card's feedback shows the 13\u00d713 tier grid with the hand's cell highlighted.",
+      "covered_by": [
+        "E06-S07#AC1",
+        "E06-S07#AC2",
+        "E06-S07#DoD1"
+      ]
+    },
+    "REQ-021.6": {
+      "req": "REQ-021",
+      "text": "The next card appears only when the user taps Continue (or anywhere on the feedback), or presses Enter or Space on a keyboard.",
+      "covered_by": [
+        "E06-S01#AC4",
+        "E06-S01#AC5",
+        "E06-S01#AC6",
+        "E06-S01#AC7",
+        "E06-S01#AC8",
+        "E06-S02#AC6"
+      ]
+    },
+    "REQ-021.7": {
+      "req": "REQ-021",
+      "text": "Basic feedback for a boundary hand shows only the picked tier and the hand's tier; no \"also OK\" tier is shown.",
+      "covered_by": [
+        "E06-S01#AC3"
+      ]
+    },
+    "REQ-022.1": {
+      "req": "REQ-022",
+      "text": "An Advanced reason names the situation, the seat, the chart action and the hand in words, for example \"Facing a raise in a middle seat, re-raise with ace-king suited.\"",
+      "covered_by": [
+        "E06-S04#AC1",
+        "E06-S04#AC2",
+        "E06-S04#AC3"
+      ]
+    },
+    "REQ-022.2": {
+      "req": "REQ-022",
+      "text": "A Basic reason names the tier and its REQ-004.8 definition, for example \"Strong: opens from under the gun.\"",
+      "covered_by": [
+        "E06-S05#AC1",
+        "E06-S05#AC2",
+        "E06-S05#AC3"
+      ]
+    },
+    "REQ-022.3": {
+      "req": "REQ-022",
+      "text": "Every template fills without empty slots for all 47 \u00d7 169 Advanced cells and 169 Basic cards.",
+      "covered_by": [
+        "E06-S04#AC4",
+        "E06-S05#AC4"
+      ]
+    },
+    "REQ-023.1": {
+      "req": "REQ-023",
+      "text": "The deck size is the Settings value: 10, 20 (default), 30 or 50 cards.",
+      "covered_by": [
+        "E07-S03#AC1",
+        "E07-S03#AC6",
+        "E07-S11#AC1",
+        "E07-S11#AC2",
+        "E07-S11#AC3",
+        "E07-S11#AC4"
+      ]
+    },
+    "REQ-023.2": {
+      "req": "REQ-023",
+      "text": "A progress indicator shows \"<answered> / <total>\", where total is the deck size plus the extra cards added so far.",
+      "covered_by": [
+        "E07-S03#AC1",
+        "E07-S03#AC2",
+        "E07-S06#AC1",
+        "E07-S11#AC4"
+      ]
+    },
+    "REQ-023.3": {
+      "req": "REQ-023",
+      "text": "An \"End deck\" control ends the deck at once and shows the summary of the answered cards.",
+      "covered_by": [
+        "E07-S05#AC1",
+        "E07-S05#AC2",
+        "E07-S05#AC4"
+      ]
+    },
+    "REQ-023.4": {
+      "req": "REQ-023",
+      "text": "A card answered Wrong comes back once in the same deck after 3 other cards, as an extra retry card; a deck has at most 5 retry cards.",
+      "covered_by": [
+        "E07-S06#AC1",
+        "E07-S06#AC2",
+        "E07-S06#AC3",
+        "E07-S06#AC4",
+        "E07-S15#AC2"
+      ]
+    },
+    "REQ-023.5": {
+      "req": "REQ-023",
+      "text": "A retry card is graded and shown in the summary marked \"Retry\", and it does not change accuracy, mastery, levels, rank or the card's box.",
+      "covered_by": [
+        "E07-S06#AC5",
+        "E07-S06#AC6",
+        "E07-S06#AC7",
+        "E07-S06#AC8",
+        "E07-S06#DoD1"
+      ]
+    },
+    "REQ-023.6": {
+      "req": "REQ-023",
+      "text": "A card answered Wrong with fewer than 3 cards left in the deck gets its retry at the end of the deck.",
+      "covered_by": [
+        "E07-S06#AC2"
+      ]
+    },
+    "REQ-023.7": {
+      "req": "REQ-023",
+      "text": "Retry cards are left out of the summary's Correct, Acceptable, Wrong and Major counts, its median time and the cards-answered total, and are listed separately marked \"Retry\".",
+      "covered_by": [
+        "E07-S06#AC6",
+        "E09-S02#AC5"
+      ]
+    },
+    "REQ-024.1": {
+      "req": "REQ-024",
+      "text": "A card answered for the first time goes to box 2 if Correct, box 1 otherwise.",
+      "covered_by": [
+        "E07-S01#AC1",
+        "E07-S03#AC4",
+        "E07-S03#AC5"
+      ]
+    },
+    "REQ-024.2": {
+      "req": "REQ-024",
+      "text": "Correct moves a card up one box (at most box 5); Acceptable keeps its box; Wrong moves it to box 1.",
+      "covered_by": [
+        "E07-S01#AC2",
+        "E07-S01#AC3"
+      ]
+    },
+    "REQ-024.3": {
+      "req": "REQ-024",
+      "text": "A card is due again after: box 1 at once, box 2 after 1 day, box 3 after 3 days, box 4 after 7 days, box 5 after 21 days.",
+      "covered_by": [
+        "E07-S01#AC4",
+        "E07-S01#AC5",
+        "E07-S03#AC4",
+        "E07-S03#AC5"
+      ]
+    },
+    "REQ-024.4": {
+      "req": "REQ-024",
+      "text": "A card in Basic mode is a hand class; a card in Advanced mode is a hand class in a drillable spot.",
+      "covered_by": [
+        "E07-S01#AC6"
+      ]
+    },
+    "REQ-024.5": {
+      "req": "REQ-024",
+      "text": "Scheduling uses the device clock; a clock moved backwards makes no card due earlier than it was.",
+      "covered_by": [
+        "E07-S01#AC7",
+        "E07-S01#AC8"
+      ]
+    },
+    "REQ-025.1": {
+      "req": "REQ-025",
+      "text": "Due cards of the deck's mode, oldest due first, fill up to 60% of the deck (rounded down); for Advanced and Focus decks only cards in unlocked levels that pass the Focus filter count.",
+      "covered_by": [
+        "E07-S02#AC1",
+        "E07-S02#AC2",
+        "E07-S02#AC3",
+        "E07-S03#AC3",
+        "E07-S11#AC2",
+        "E07-S12#AC1"
+      ]
+    },
+    "REQ-025.2": {
+      "req": "REQ-025",
+      "text": "New cards fill the rest; when new cards run out, cards due soonest fill the remainder.",
+      "covered_by": [
+        "E07-S02#AC1",
+        "E07-S02#AC2",
+        "E07-S02#AC4",
+        "E07-S03#AC3"
+      ]
+    },
+    "REQ-025.3": {
+      "req": "REQ-025",
+      "text": "No card appears twice in a deck except a REQ-023.4 extra card.",
+      "covered_by": [
+        "E07-S02#AC5",
+        "E07-S02#AC6"
+      ]
+    },
+    "REQ-025.4": {
+      "req": "REQ-025",
+      "text": "Basic new cards are drawn uniformly from hand classes never answered.",
+      "covered_by": [
+        "E07-S02#AC4",
+        "E07-S02#AC5",
+        "E07-S02#AC8"
+      ]
+    },
+    "REQ-025.5": {
+      "req": "REQ-025",
+      "text": "Advanced new cards pick a drillable spot uniformly from the allowed levels (and Focus filter), then a hand class by REQ-026.",
+      "covered_by": [
+        "E07-S02#AC6",
+        "E07-S12#AC2"
+      ]
+    },
+    "REQ-025.6": {
+      "req": "REQ-025",
+      "text": "Deck building uses a seeded random source; the same seed and stored state give the same deck.",
+      "covered_by": [
+        "E07-S02#AC7"
+      ]
+    },
+    "REQ-026.1": {
+      "req": "REQ-026",
+      "text": "In a spot, an edge hand is one whose action is call or raise, or whose tier is the weakest tier the spot plays or one tier weaker.",
+      "covered_by": [
+        "E07-S13#AC1",
+        "E07-S13#AC2"
+      ]
+    },
+    "REQ-026.2": {
+      "req": "REQ-026",
+      "text": "Every other hand in the spot is an obvious fold.",
+      "covered_by": [
+        "E07-S13#AC1",
+        "E07-S13#AC2"
+      ]
+    },
+    "REQ-026.3": {
+      "req": "REQ-026",
+      "text": "Obvious folds make up at most 20% (rounded down) of the new Advanced cards in a deck.",
+      "covered_by": [
+        "E07-S13#AC3",
+        "E07-S13#AC4"
+      ]
+    },
+    "REQ-026.4": {
+      "req": "REQ-026",
+      "text": "Edge hands are drawn uniformly within the spot.",
+      "covered_by": [
+        "E07-S13#AC5"
+      ]
+    },
+    "REQ-027.1": {
+      "req": "REQ-027",
+      "text": "The summary shows accuracy, counts of Correct, Acceptable, Wrong and Major, and the median answer time in seconds with one decimal place.",
+      "covered_by": [
+        "E07-S04#AC1",
+        "E07-S04#AC2",
+        "E07-S04#AC5",
+        "E07-S06#AC6"
+      ]
+    },
+    "REQ-027.2": {
+      "req": "REQ-027",
+      "text": "The summary lists every Wrong card with the hand, the spot (Advanced), the user's answer and the chart answer.",
+      "covered_by": [
+        "E07-S04#AC3",
+        "E07-S04#AC4",
+        "E07-S04#AC5"
+      ]
+    },
+    "REQ-027.3": {
+      "req": "REQ-027",
+      "text": "The summary names any level unlocked and any rank change during the deck.",
+      "covered_by": [
+        "E07-S07#AC2",
+        "E09-S09#AC1",
+        "E09-S09#AC2",
+        "E09-S09#AC3",
+        "E09-S09#AC4",
+        "E09-S09#AC5"
+      ]
+    },
+    "REQ-027.4": {
+      "req": "REQ-027",
+      "text": "The summary offers \"Another deck\" (same mode and filter) and \"Home\".",
+      "covered_by": [
+        "E07-S04#AC6",
+        "E07-S12#AC4"
+      ]
+    },
+    "REQ-028.1": {
+      "req": "REQ-028",
+      "text": "Each answer is saved before its feedback is shown.",
+      "covered_by": [
+        "E07-S16#AC2",
+        "E07-S16#AC3",
+        "E07-S08#AC2"
+      ]
+    },
+    "REQ-028.2": {
+      "req": "REQ-028",
+      "text": "\"Resume deck\" on Home continues with the next unanswered card of the same deck.",
+      "covered_by": [
+        "E07-S08#AC2",
+        "E07-S08#AC3",
+        "E07-S08#AC5"
+      ]
+    },
+    "REQ-028.3": {
+      "req": "REQ-028",
+      "text": "Starting a new deck while one is unfinished asks \"Discard the unfinished deck?\"; on Yes the unfinished deck ends without a summary and its answers stay recorded.",
+      "covered_by": [
+        "E07-S09#AC1",
+        "E07-S09#AC2",
+        "E07-S09#AC4",
+        "E07-S09#AC5"
+      ]
+    },
+    "REQ-029.1": {
+      "req": "REQ-029",
+      "text": "The user picks a seat and a situation; only drillable spots can be picked.",
+      "covered_by": [
+        "E08-S01#AC1",
+        "E08-S01#AC2",
+        "E08-S01#AC3"
+      ]
+    },
+    "REQ-029.2": {
+      "req": "REQ-029",
+      "text": "Each cell shows its hand class and action letter (R, C, F; K for check in BB limpers) on a colour per action, with a mark on borderline cells.",
+      "covered_by": [
+        "E08-S01#AC4",
+        "E08-S01#AC5",
+        "E08-S01#AC6",
+        "E08-S01#AC7"
+      ]
+    },
+    "REQ-029.3": {
+      "req": "REQ-029",
+      "text": "Tapping a cell shows the hand, the action, the alternative (if any) and its tier.",
+      "covered_by": [
+        "E08-S02#AC1",
+        "E08-S02#AC2",
+        "E08-S02#AC3",
+        "E08-S02#AC4",
+        "E08-S02#AC5"
+      ]
+    },
+    "REQ-029.4": {
+      "req": "REQ-029",
+      "text": "The spot's chart justification text appears under the grid.",
+      "covered_by": [
+        "E08-S03#AC1",
+        "E08-S03#AC2",
+        "E08-S03#AC3"
+      ]
+    },
+    "REQ-029.5": {
+      "req": "REQ-029",
+      "text": "A \"Tiers\" view shows the 169 hands coloured by tier with the tier legend and definitions.",
+      "covered_by": [
+        "E08-S04#AC1",
+        "E08-S04#AC2",
+        "E08-S04#AC3",
+        "E08-S04#AC4",
+        "E08-S04#AC5"
+      ]
+    },
+    "REQ-030.1": {
+      "req": "REQ-030",
+      "text": "Mastery for a category is the accuracy over its last 50 answered cards (or all, if fewer), shown with the number of cards it is based on.",
+      "covered_by": [
+        "E09-S01#AC3",
+        "E09-S01#AC4",
+        "E09-S01#AC5",
+        "E09-S01#AC7",
+        "E09-S01#DoD1"
+      ]
+    },
+    "REQ-030.2": {
+      "req": "REQ-030",
+      "text": "Categories are Basic, Advanced overall, each seat group and each level.",
+      "covered_by": [
+        "E09-S01#AC2",
+        "E09-S01#AC5",
+        "E09-S01#AC8"
+      ]
+    },
+    "REQ-030.3": {
+      "req": "REQ-030",
+      "text": "A category with fewer than 10 answered cards shows \"Not enough cards yet\".",
+      "covered_by": [
+        "E09-S01#AC2",
+        "E09-S01#AC5",
+        "E09-S01#AC6",
+        "E09-S01#DoD1"
+      ]
+    },
+    "REQ-030.4": {
+      "req": "REQ-030",
+      "text": "A line chart shows the accuracy of each of the last 30 decks.",
+      "covered_by": [
+        "E09-S02#AC1",
+        "E09-S02#AC2",
+        "E09-S02#AC3",
+        "E09-S02#AC4",
+        "E09-S02#AC6"
+      ]
+    },
+    "REQ-030.5": {
+      "req": "REQ-030",
+      "text": "Totals show cards answered and decks finished.",
+      "covered_by": [
+        "E09-S02#AC4",
+        "E09-S02#AC5",
+        "E09-S02#AC6"
+      ]
+    },
+    "REQ-030.6": {
+      "req": "REQ-030",
+      "text": "The screen states \"Progress is stored on this device only.\"",
+      "covered_by": [
+        "E09-S01#AC2"
+      ]
+    },
+    "REQ-030.7": {
+      "req": "REQ-030",
+      "text": "The screen shows \"Missed-card recall\": accuracy on the first scheduled review of each card after it was answered Wrong, excluding retry cards, with the number of reviews it is based on.",
+      "covered_by": [
+        "E09-S03#AC1",
+        "E09-S03#AC2",
+        "E09-S03#AC3",
+        "E09-S03#AC4",
+        "E09-S03#AC5",
+        "E09-S03#AC6",
+        "E09-S03#AC8"
+      ]
+    },
+    "REQ-030.8": {
+      "req": "REQ-030",
+      "text": "The screen shows the warning text \"Safari can clear this data when the app goes unopened for weeks.\"",
+      "covered_by": [
+        "E09-S01#AC2"
+      ]
+    },
+    "REQ-030.9": {
+      "req": "REQ-030",
+      "text": "Missed-card recall is shown with its 80% target and marked \"Target met\" or \"Below target\".",
+      "covered_by": [
+        "E09-S03#AC7"
+      ]
+    },
+    "REQ-031.1": {
+      "req": "REQ-031",
+      "text": "Novice: no rule (starting rank).",
+      "covered_by": [
+        "E09-S04#AC1",
+        "E09-S06#AC6"
+      ]
+    },
+    "REQ-031.2": {
+      "req": "REQ-031",
+      "text": "Apprentice: accuracy \u2265 85.0% over the last 100 Basic cards, with at least 100 Basic cards answered.",
+      "covered_by": [
+        "E09-S04#AC2",
+        "E09-S04#AC3",
+        "E09-S04#AC4",
+        "E09-S04#AC5",
+        "E09-S04#AC6",
+        "E09-S04#DoD1"
+      ]
+    },
+    "REQ-031.3": {
+      "req": "REQ-031",
+      "text": "Regular: Apprentice met, levels 1\u20133 unlocked, and accuracy \u2265 85.0% over the last 100 Advanced cards.",
+      "covered_by": [
+        "E09-S04#AC7",
+        "E09-S04#AC8",
+        "E09-S04#DoD1"
+      ]
+    },
+    "REQ-031.4": {
+      "req": "REQ-031",
+      "text": "Solid: Regular met, all 6 levels unlocked, and accuracy \u2265 90.0% over the last 200 Advanced cards.",
+      "covered_by": [
+        "E09-S05#AC1",
+        "E09-S05#AC2",
+        "E09-S05#DoD1"
+      ]
+    },
+    "REQ-031.5": {
+      "req": "REQ-031",
+      "text": "Casino-ready: Solid met, accuracy \u2265 95.0% over the last 200 Advanced cards, each of the 8 drillable situations appears in those 200 cards, and no Major error in the last 100 Advanced cards.",
+      "covered_by": [
+        "E09-S05#AC3",
+        "E09-S05#AC4",
+        "E09-S05#AC5",
+        "E09-S05#AC6",
+        "E09-S05#DoD1"
+      ]
+    },
+    "REQ-031.6": {
+      "req": "REQ-031",
+      "text": "The current rank can drop when its rule stops being met; the highest rank ever reached is stored and shown beside it.",
+      "covered_by": [
+        "E09-S06#AC1",
+        "E09-S06#AC2",
+        "E09-S06#AC3",
+        "E09-S06#AC4",
+        "E09-S06#AC5",
+        "E09-S06#AC6"
+      ]
+    },
+    "REQ-031.7": {
+      "req": "REQ-031",
+      "text": "Progress shows, for the next rank, each condition with its current value.",
+      "covered_by": [
+        "E09-S07#AC1",
+        "E09-S07#AC2",
+        "E09-S07#AC3",
+        "E09-S07#AC4",
+        "E09-S07#AC5",
+        "E09-S07#AC6"
+      ]
+    },
+    "REQ-032.1": {
+      "req": "REQ-032",
+      "text": "Reset asks for confirmation naming what will be deleted; Cancel deletes nothing.",
+      "covered_by": [
+        "E09-S12#AC1",
+        "E09-S12#AC2",
+        "E09-S12#AC3"
+      ]
+    },
+    "REQ-032.2": {
+      "req": "REQ-032",
+      "text": "After reset, Home shows rank Novice, level 1 only, and \"Start here\" on Learn.",
+      "covered_by": [
+        "E09-S12#AC3",
+        "E09-S12#AC4",
+        "E09-S12#AC5",
+        "E09-S12#AC7"
+      ]
+    },
+    "REQ-032.3": {
+      "req": "REQ-032",
+      "text": "Settings values are kept after a reset.",
+      "covered_by": [
+        "E09-S12#AC6"
+      ]
+    },
+    "REQ-033.1": {
+      "req": "REQ-033",
+      "text": "Deck size: 10, 20, 30 or 50 (default 20).",
+      "covered_by": [
+        "E10-S01#AC2",
+        "E10-S01#AC3",
+        "E10-S01#AC5"
+      ]
+    },
+    "REQ-033.2": {
+      "req": "REQ-033",
+      "text": "Answer timer: Off (default), 3 s, 5 s or 10 s.",
+      "covered_by": [
+        "E10-S02#AC1",
+        "E10-S02#AC2",
+        "E10-S02#AC4",
+        "E10-S03#AC7",
+        "E07-S15#AC1"
+      ]
+    },
+    "REQ-033.3": {
+      "req": "REQ-033",
+      "text": "Settings survive closing the app.",
+      "covered_by": [
+        "E10-S01#AC4",
+        "E10-S02#AC3",
+        "E10-S02#AC4"
+      ]
+    },
+    "REQ-034.1": {
+      "req": "REQ-034",
+      "text": "The countdown starts when the card appears and shows whole seconds remaining.",
+      "covered_by": [
+        "E10-S03#AC1",
+        "E10-S03#AC2",
+        "E10-S03#AC7"
+      ]
+    },
+    "REQ-034.2": {
+      "req": "REQ-034",
+      "text": "At zero the card is graded by REQ-008.",
+      "covered_by": [
+        "E10-S03#AC3",
+        "E10-S03#AC4",
+        "E10-S03#AC5",
+        "E10-S03#AC6"
+      ]
+    },
+    "REQ-034.3": {
+      "req": "REQ-034",
+      "text": "The countdown pauses while the app is hidden and resumes when shown.",
+      "covered_by": [
+        "E10-S04#AC1",
+        "E10-S04#AC2",
+        "E10-S04#AC3"
+      ]
+    },
+    "REQ-034.4": {
+      "req": "REQ-034",
+      "text": "Lesson practice cards are never timed.",
+      "covered_by": [
+        "E03-S10#AC1",
+        "E03-S10#AC2",
+        "E03-S10#AC3",
+        "E03-S10#AC4"
+      ]
+    },
+    "REQ-042.1": {
+      "req": "REQ-042",
+      "text": "The record holds time, mode (Basic, Advanced, Focus, Lesson), hand class, concrete cards, spot (Advanced), the user's answer, grade, Major flag, answer time in ms and whether it timed out.",
+      "covered_by": [
+        "E01-S10#AC1",
+        "E01-S10#AC2",
+        "E01-S10#AC3",
+        "E01-S10#AC4",
+        "E10-S05#AC5"
+      ]
+    },
+    "REQ-042.2": {
+      "req": "REQ-042",
+      "text": "The record also holds the chart version used.",
+      "covered_by": [
+        "E01-S10#AC1"
+      ]
+    },
+    "REQ-042.3": {
+      "req": "REQ-042",
+      "text": "Records are kept until a progress reset.",
+      "covered_by": [
+        "E02-S04#AC1",
+        "E02-S04#AC5"
+      ]
+    },
+    "REQ-042.4": {
+      "req": "REQ-042",
+      "text": "The record holds the id of the deck or lesson it was answered in.",
+      "covered_by": [
+        "E01-S10#AC1",
+        "E01-S10#AC3",
+        "E01-S10#AC4",
+        "E03-S02#AC4",
+        "E07-S16#AC2",
+        "E07-S16#AC3",
+        "E03-S06#AC5"
+      ]
+    },
+    "REQ-043.1": {
+      "req": "REQ-043",
+      "text": "Stored data survives closing the app and restarting the device.",
+      "covered_by": [
+        "E02-S04#AC1",
+        "E02-S04#AC2",
+        "E02-S04#AC3"
+      ]
+    },
+    "REQ-043.2": {
+      "req": "REQ-043",
+      "text": "The app requests persistent storage (`navigator.storage.persist`) on first launch.",
+      "covered_by": [
+        "E02-S04#AC4"
+      ]
+    },
+    "REQ-043.3": {
+      "req": "REQ-043",
+      "text": "Stored data carries a schema version; on an app update with a newer schema the data is migrated without losing records.",
+      "covered_by": [
+        "E02-S05#AC1",
+        "E02-S05#AC2",
+        "E02-S05#AC3",
+        "E02-S05#AC4"
+      ]
+    },
+    "REQ-043.4": {
+      "req": "REQ-043",
+      "text": "If stored data cannot be read, then the app shows \"Your progress couldn't be loaded\" with a choice of Retry or Reset, and does not crash.",
+      "covered_by": [
+        "E02-S06#AC1",
+        "E02-S06#AC2",
+        "E02-S06#AC3"
+      ]
+    },
+    "REQ-043.5": {
+      "req": "REQ-043",
+      "text": "If storage is unavailable, then the app shows \"Progress won't be saved on this device\" and drills still work.",
+      "covered_by": [
+        "E02-S06#AC7",
+        "E02-S06#AC8"
+      ]
+    },
+    "REQ-043.6": {
+      "req": "REQ-043",
+      "text": "Progress is never sent off the device.",
+      "covered_by": [
+        "E02-S04#AC6"
+      ]
+    },
+    "REQ-043.7": {
+      "req": "REQ-043",
+      "text": "Reset on the \"couldn't be loaded\" message asks for confirmation naming what will be deleted; settings that can be read are kept, otherwise they return to defaults.",
+      "covered_by": [
+        "E02-S06#AC4",
+        "E02-S06#AC5",
+        "E02-S06#AC6"
+      ]
+    },
+    "REQ-057.1": {
+      "req": "REQ-057",
+      "text": "The deck record holds an id, mode (Basic, Advanced, Focus), the Focus filter (Focus decks), deck size, start time, end time and status (in progress, finished, discarded).",
+      "covered_by": [
+        "E07-S16#AC1",
+        "E07-S11#AC1",
+        "E07-S12#AC3"
+      ]
+    },
+    "REQ-057.2": {
+      "req": "REQ-057",
+      "text": "Ending a deck by its last card or by End deck sets status finished and the end time; discarding it sets status discarded.",
+      "covered_by": [
+        "E07-S04#AC7",
+        "E07-S05#AC3",
+        "E07-S09#AC3"
+      ]
+    },
+    "REQ-057.3": {
+      "req": "REQ-057",
+      "text": "Deck records are kept until a progress reset.",
+      "covered_by": [
+        "E07-S04#AC8"
+      ]
+    },
+    "REQ-044.1": {
+      "req": "REQ-044",
+      "text": "Measured over 50 cards in Playwright Chromium and WebKit by `npm run e2e:slow` on the developer's Mac: Continue-to-card p95 \u2264 100 ms.",
+      "covered_by": [
+        "E07-S14#AC1"
+      ]
+    },
+    "REQ-044.2": {
+      "req": "REQ-044",
+      "text": "Same run: answer-to-feedback p95 \u2264 100 ms.",
+      "covered_by": [
+        "E07-S14#AC2"
+      ]
+    },
+    "REQ-044.3": {
+      "req": "REQ-044",
+      "text": "CI runs the same measurement with a 500 ms p95 bound.",
+      "covered_by": [
+        "E07-S14#AC3"
+      ]
+    },
+    "REQ-045.1": {
+      "req": "REQ-045",
+      "text": "A service worker caches every asset the app needs on the first visit.",
+      "covered_by": [
+        "E02-S08#AC1",
+        "E02-S08#AC3",
+        "E02-S08#AC4"
+      ]
+    },
+    "REQ-045.2": {
+      "req": "REQ-045",
+      "text": "With the network off, Home is interactive within 2 s of launch (Playwright, cached).",
+      "covered_by": [
+        "E02-S08#AC2"
+      ]
+    },
+    "REQ-045.3": {
+      "req": "REQ-045",
+      "text": "With the network off, a full deck, a lesson, the chart viewer and Progress all work.",
+      "covered_by": [
+        "E09-S10#AC1",
+        "E09-S10#AC2",
+        "E09-S10#AC3",
+        "E09-S10#AC4",
+        "E09-S10#AC5",
+        "E09-S10#DoD1"
+      ]
+    },
+    "REQ-046.1": {
+      "req": "REQ-046",
+      "text": "An axe scan of every screen reports zero violations.",
+      "covered_by": [
+        "DoD-global#4",
+        "E02-S01#DoD1",
+        "E02-S03#AC5",
+        "E02-S13#AC1",
+        "E02-S13#AC2",
+        "E02-S13#AC3"
+      ]
+    },
+    "REQ-046.2": {
+      "req": "REQ-046",
+      "text": "Grades, actions and tiers are conveyed by text, not colour alone.",
+      "covered_by": [
+        "E08-S01#AC7",
+        "E06-S02#AC5",
+        "E06-S06#AC3",
+        "E06-S06#AC4",
+        "E06-S03#AC5",
+        "E08-S04#AC4",
+        "E06-S07#AC2",
+        "E06-S07#AC3"
+      ]
+    },
+    "REQ-046.3": {
+      "req": "REQ-046",
+      "text": "Every control works by keyboard on a Mac; answers have keyboard shortcuts shown on the buttons (F, C or K, R; 1\u20135 for tiers).",
+      "covered_by": [
+        "E04-S04#AC1",
+        "E04-S04#AC2",
+        "E04-S04#AC3",
+        "E04-S04#AC4",
+        "E05-S12#AC1",
+        "E05-S12#AC2",
+        "E05-S12#AC3",
+        "E05-S12#AC4"
+      ]
+    },
+    "REQ-046.4": {
+      "req": "REQ-046",
+      "text": "Touch targets are at least 44 \u00d7 44 CSS px.",
+      "covered_by": [
+        "DoD-global#8",
+        "E02-S12#AC1",
+        "E02-S12#AC2",
+        "E02-S12#AC3",
+        "E02-S12#AC4"
+      ]
+    },
+    "REQ-047.1": {
+      "req": "REQ-047",
+      "text": "The smoke spec and the shared layout sweep run in Chromium and WebKit at 375 \u00d7 667, 390 \u00d7 844 and 1280 \u00d7 800; every other e2e spec runs in Chromium and WebKit at 375 \u00d7 667.",
+      "covered_by": [
+        "E01-S01#AC4"
+      ]
+    },
+    "REQ-047.2": {
+      "req": "REQ-047",
+      "text": "No screen scrolls horizontally at widths 320\u20131440 px.",
+      "covered_by": [
+        "DoD-global#5",
+        "E02-S01#DoD1",
+        "E02-S03#AC4"
+      ]
+    },
+    "REQ-047.3": {
+      "req": "REQ-047",
+      "text": "A drill card fits a 375 \u00d7 667 viewport without vertical scrolling.",
+      "covered_by": [
+        "E04-S03#AC3",
+        "E04-S03#AC4",
+        "E05-S08#DoD1",
+        "E05-S10#DoD1",
+        "E06-S06#DoD2",
+        "E06-S07#DoD2"
+      ]
+    },
+    "REQ-048.1": {
+      "req": "REQ-048",
+      "text": "A lint rule fails when a pure module imports React, DOM APIs or storage code.",
+      "covered_by": [
+        "E01-S01#AC6"
+      ]
+    },
+    "REQ-048.2": {
+      "req": "REQ-048",
+      "text": "Line coverage is \u2265 90% in pure modules and \u2265 70% overall, enforced in CI.",
+      "covered_by": [
+        "DoD-global#3",
+        "E01-S01#AC7"
+      ]
+    },
+    "REQ-048.3": {
+      "req": "REQ-048",
+      "text": "Every random choice goes through a seeded random source.",
+      "covered_by": [
+        "E01-S12#AC1",
+        "E01-S12#AC2",
+        "E01-S12#AC3",
+        "E04-S01#AC5",
+        "E04-S02#AC4",
+        "E05-S07#AC5"
+      ]
+    },
+    "REQ-048.4": {
+      "req": "REQ-048",
+      "text": "TypeScript strict mode with no type errors; ESLint and Prettier report zero warnings.",
+      "covered_by": [
+        "DoD-global#2",
+        "E01-S01#AC5"
+      ]
+    },
+    "REQ-049.1": {
+      "req": "REQ-049",
+      "text": "No analytics, tracking, fonts or scripts from other origins.",
+      "covered_by": [
+        "DoD-global#6",
+        "E02-S01#DoD2",
+        "E02-S09#AC3",
+        "E02-S09#AC4",
+        "E02-S15#AC4"
+      ]
+    },
+    "REQ-049.2": {
+      "req": "REQ-049",
+      "text": "A Content Security Policy limits scripts, styles, images and connections to the app's origin.",
+      "covered_by": [
+        "E02-S09#AC1",
+        "E02-S09#AC2"
+      ]
+    },
+    "REQ-050.1": {
+      "req": "REQ-050",
+      "text": "Colours and type follow TLH Trainer's palette and font stack.",
+      "covered_by": [
+        "E02-S15#AC1",
+        "E02-S15#AC2",
+        "E02-S15#AC3",
+        "E02-S15#AC4"
+      ]
+    },
+    "REQ-050.2": {
+      "req": "REQ-050",
+      "text": "Playing cards are drawn in code with big corner indices, like TLH Trainer's cards.",
+      "covered_by": [
+        "E04-S03#AC1",
+        "E04-S03#AC2"
+      ]
+    },
+    "REQ-050.3": {
+      "req": "REQ-050",
+      "text": "The logo is a LimitFlash variant of the TLH Trainer logo, used for the app icons.",
+      "covered_by": [
+        "E02-S10#AC1",
+        "E02-S10#AC3",
+        "E02-S10#AC4"
+      ]
+    },
+    "REQ-050.4": {
+      "req": "REQ-050",
+      "text": "Motion is limited to card deal and feedback transitions of at most 200 ms, and is off when the system asks for reduced motion.",
+      "covered_by": [
+        "E06-S09#AC1",
+        "E06-S09#AC2",
+        "E06-S09#AC3"
+      ]
+    },
+    "REQ-051.1": {
+      "req": "REQ-051",
+      "text": "The deploy job runs only after lint, typecheck, unit tests and e2e pass on main.",
+      "covered_by": [
+        "E02-S02#AC1",
+        "E02-S02#AC2",
+        "E02-S02#AC3"
+      ]
+    },
+    "REQ-051.2": {
+      "req": "REQ-051",
+      "text": "The built app works under the Pages project path (for example `/limitflash/`).",
+      "covered_by": [
+        "E02-S02#AC4",
+        "E02-S02#AC5",
+        "E02-S07#AC3",
+        "E02-S08#AC4"
+      ]
+    },
+    "REQ-052.1": {
+      "req": "REQ-052",
+      "text": "Any failing check fails the run.",
+      "covered_by": [
+        "E01-S01#AC3",
+        "E01-S01#AC8"
+      ]
+    },
+    "REQ-052.2": {
+      "req": "REQ-052",
+      "text": "Each check runs locally with one npm command that exits non-zero on failure.",
+      "covered_by": [
+        "E01-S01#AC1",
+        "E01-S01#AC2"
+      ]
+    },
+    "REQ-053.1": {
+      "req": "REQ-053",
+      "text": "When the service worker finds a new version, Home shows \"Update available\" with a Reload button.",
+      "covered_by": [
+        "E02-S11#AC1",
+        "E02-S11#AC2",
+        "E02-S11#AC3"
+      ]
+    },
+    "REQ-053.2": {
+      "req": "REQ-053",
+      "text": "The app never reloads itself during a deck.",
+      "covered_by": [
+        "E07-S10#AC1",
+        "E07-S10#AC2"
+      ]
+    },
+    "REQ-053.3": {
+      "req": "REQ-053",
+      "text": "Data stored by the older version is kept (REQ-043.3).",
+      "covered_by": [
+        "E02-S11#AC4",
+        "E02-S11#AC5"
+      ]
+    },
+    "REQ-054.1": {
+      "req": "REQ-054",
+      "text": "A LICENSE file states copyright by the owner with all rights reserved and no licence granted.",
+      "covered_by": [
+        "E02-S14#AC1"
+      ]
+    },
+    "REQ-054.2": {
+      "req": "REQ-054",
+      "text": "The README lists setup, every npm command, and how to install the app on a Mac and on an iPhone.",
+      "covered_by": [
+        "E02-S14#AC2",
+        "E02-S14#AC3"
+      ]
+    },
+    "REQ-055.1": {
+      "req": "REQ-055",
+      "text": "Icons exist at 180, 192 and 512 px, plus a maskable 512 px icon.",
+      "covered_by": [
+        "E02-S10#AC2",
+        "E02-S10#AC3"
+      ]
+    },
+    "REQ-056.1": {
+      "req": "REQ-056",
+      "text": "`npm run chart:refresh -- <path>` copies the file and writes its version and SHA-256 to the manifest.",
+      "covered_by": [
+        "E01-S11#AC1"
+      ]
+    },
+    "REQ-056.2": {
+      "req": "REQ-056",
+      "text": "The command fails with a message when the file's format is not `tlh-preflop-chart` version 1.",
+      "covered_by": [
+        "E01-S11#AC2",
+        "E01-S11#AC3"
+      ]
+    }
+  },
+  "per_epic": {
+    "E01": {
+      "stories": 12,
+      "clauses": [
+        "REQ-001.1",
+        "REQ-001.2",
+        "REQ-001.3",
+        "REQ-001.4",
+        "REQ-001.5",
+        "REQ-002.1",
+        "REQ-002.2",
+        "REQ-002.3",
+        "REQ-003.1",
+        "REQ-003.2",
+        "REQ-004.1",
+        "REQ-004.2",
+        "REQ-004.3",
+        "REQ-004.4",
+        "REQ-004.5",
+        "REQ-004.6",
+        "REQ-004.7",
+        "REQ-004.8",
+        "REQ-005.1",
+        "REQ-005.2",
+        "REQ-005.3",
+        "REQ-005.4",
+        "REQ-006.1",
+        "REQ-006.2",
+        "REQ-006.3",
+        "REQ-006.4",
+        "REQ-006.5",
+        "REQ-006.6",
+        "REQ-007.1",
+        "REQ-007.2",
+        "REQ-007.3",
+        "REQ-007.4",
+        "REQ-008.1",
+        "REQ-009.1",
+        "REQ-009.2",
+        "REQ-009.3",
+        "REQ-009.4",
+        "REQ-042.1",
+        "REQ-042.2",
+        "REQ-042.4",
+        "REQ-047.1",
+        "REQ-048.1",
+        "REQ-048.2",
+        "REQ-048.3",
+        "REQ-048.4",
+        "REQ-052.1",
+        "REQ-052.2",
+        "REQ-056.1",
+        "REQ-056.2"
+      ]
+    },
+    "E02": {
+      "stories": 15,
+      "clauses": [
+        "REQ-010.1",
+        "REQ-011.1",
+        "REQ-011.2",
+        "REQ-011.3",
+        "REQ-011.4",
+        "REQ-042.3",
+        "REQ-043.1",
+        "REQ-043.2",
+        "REQ-043.3",
+        "REQ-043.4",
+        "REQ-043.5",
+        "REQ-043.6",
+        "REQ-043.7",
+        "REQ-045.1",
+        "REQ-045.2",
+        "REQ-046.1",
+        "REQ-046.4",
+        "REQ-047.2",
+        "REQ-049.1",
+        "REQ-049.2",
+        "REQ-050.1",
+        "REQ-050.3",
+        "REQ-051.1",
+        "REQ-051.2",
+        "REQ-053.1",
+        "REQ-053.3",
+        "REQ-054.1",
+        "REQ-054.2",
+        "REQ-055.1"
+      ]
+    },
+    "E04": {
+      "stories": 4,
+      "clauses": [
+        "REQ-007.3",
+        "REQ-010.1",
+        "REQ-015.1",
+        "REQ-015.2",
+        "REQ-015.3",
+        "REQ-015.4",
+        "REQ-046.3",
+        "REQ-047.3",
+        "REQ-048.3",
+        "REQ-050.2"
+      ]
+    },
+    "E06": {
+      "stories": 9,
+      "clauses": [
+        "REQ-003.2",
+        "REQ-005.3",
+        "REQ-008.2",
+        "REQ-021.1",
+        "REQ-021.2",
+        "REQ-021.3",
+        "REQ-021.4",
+        "REQ-021.5",
+        "REQ-021.6",
+        "REQ-021.7",
+        "REQ-022.1",
+        "REQ-022.2",
+        "REQ-022.3",
+        "REQ-046.2",
+        "REQ-047.3",
+        "REQ-050.4"
+      ]
+    },
+    "E05": {
+      "stories": 12,
+      "clauses": [
+        "REQ-002.3",
+        "REQ-003.2",
+        "REQ-005.1",
+        "REQ-005.2",
+        "REQ-005.3",
+        "REQ-005.4",
+        "REQ-010.1",
+        "REQ-016.1",
+        "REQ-016.2",
+        "REQ-016.3",
+        "REQ-016.4",
+        "REQ-016.5",
+        "REQ-017.1",
+        "REQ-017.2",
+        "REQ-017.3",
+        "REQ-017.4",
+        "REQ-017.5",
+        "REQ-017.6",
+        "REQ-017.7",
+        "REQ-017.8",
+        "REQ-017.9",
+        "REQ-018.1",
+        "REQ-018.2",
+        "REQ-019.1",
+        "REQ-019.2",
+        "REQ-019.3",
+        "REQ-019.4",
+        "REQ-019.5",
+        "REQ-046.3",
+        "REQ-047.3",
+        "REQ-048.3"
+      ]
+    },
+    "E07": {
+      "stories": 16,
+      "clauses": [
+        "REQ-010.3",
+        "REQ-018.1",
+        "REQ-018.2",
+        "REQ-019.3",
+        "REQ-019.6",
+        "REQ-023.1",
+        "REQ-023.2",
+        "REQ-023.3",
+        "REQ-023.4",
+        "REQ-023.5",
+        "REQ-023.6",
+        "REQ-023.7",
+        "REQ-024.1",
+        "REQ-024.2",
+        "REQ-024.3",
+        "REQ-024.4",
+        "REQ-024.5",
+        "REQ-025.1",
+        "REQ-025.2",
+        "REQ-025.3",
+        "REQ-025.4",
+        "REQ-025.5",
+        "REQ-025.6",
+        "REQ-026.1",
+        "REQ-026.2",
+        "REQ-026.3",
+        "REQ-026.4",
+        "REQ-027.1",
+        "REQ-027.2",
+        "REQ-027.3",
+        "REQ-027.4",
+        "REQ-028.1",
+        "REQ-028.2",
+        "REQ-028.3",
+        "REQ-033.2",
+        "REQ-042.4",
+        "REQ-044.1",
+        "REQ-044.2",
+        "REQ-044.3",
+        "REQ-053.2",
+        "REQ-057.1",
+        "REQ-057.2",
+        "REQ-057.3"
+      ]
+    },
+    "E03": {
+      "stories": 12,
+      "clauses": [
+        "REQ-004.8",
+        "REQ-010.1",
+        "REQ-010.4",
+        "REQ-010.5",
+        "REQ-012.1",
+        "REQ-012.2",
+        "REQ-012.3",
+        "REQ-012.4",
+        "REQ-012.5",
+        "REQ-013.1",
+        "REQ-013.2",
+        "REQ-014.1",
+        "REQ-014.2",
+        "REQ-014.3",
+        "REQ-034.4",
+        "REQ-042.4"
+      ]
+    },
+    "E08": {
+      "stories": 4,
+      "clauses": [
+        "REQ-004.8",
+        "REQ-005.3",
+        "REQ-010.1",
+        "REQ-029.1",
+        "REQ-029.2",
+        "REQ-029.3",
+        "REQ-029.4",
+        "REQ-029.5",
+        "REQ-046.2"
+      ]
+    },
+    "E09": {
+      "stories": 12,
+      "clauses": [
+        "REQ-010.1",
+        "REQ-010.2",
+        "REQ-020.4",
+        "REQ-023.7",
+        "REQ-027.3",
+        "REQ-030.1",
+        "REQ-030.2",
+        "REQ-030.3",
+        "REQ-030.4",
+        "REQ-030.5",
+        "REQ-030.6",
+        "REQ-030.7",
+        "REQ-030.8",
+        "REQ-030.9",
+        "REQ-031.1",
+        "REQ-031.2",
+        "REQ-031.3",
+        "REQ-031.4",
+        "REQ-031.5",
+        "REQ-031.6",
+        "REQ-031.7",
+        "REQ-032.1",
+        "REQ-032.2",
+        "REQ-032.3",
+        "REQ-045.3"
+      ]
+    },
+    "E10": {
+      "stories": 7,
+      "clauses": [
+        "REQ-008.1",
+        "REQ-010.1",
+        "REQ-020.1",
+        "REQ-020.2",
+        "REQ-020.3",
+        "REQ-020.5",
+        "REQ-033.1",
+        "REQ-033.2",
+        "REQ-033.3",
+        "REQ-034.1",
+        "REQ-034.2",
+        "REQ-034.3",
+        "REQ-042.1"
+      ]
+    }
+  },
+  "errors": [],
+  "warnings": [
+    {
+      "id": "C3-NOM1:E03",
+      "code": "C3-NOM1",
+      "severity": "warning",
+      "location": "E03",
+      "message": "epic has no story in M1 (not part of the walking skeleton)"
+    },
+    {
+      "id": "C3-NOM1:E05",
+      "code": "C3-NOM1",
+      "severity": "warning",
+      "location": "E05",
+      "message": "epic has no story in M1 (not part of the walking skeleton)"
+    },
+    {
+      "id": "C3-NOM1:E07",
+      "code": "C3-NOM1",
+      "severity": "warning",
+      "location": "E07",
+      "message": "epic has no story in M1 (not part of the walking skeleton)"
+    },
+    {
+      "id": "C3-NOM1:E08",
+      "code": "C3-NOM1",
+      "severity": "warning",
+      "location": "E08",
+      "message": "epic has no story in M1 (not part of the walking skeleton)"
+    },
+    {
+      "id": "C3-NOM1:E09",
+      "code": "C3-NOM1",
+      "severity": "warning",
+      "location": "E09",
+      "message": "epic has no story in M1 (not part of the walking skeleton)"
+    },
+    {
+      "id": "C3-NOM1:E10",
+      "code": "C3-NOM1",
+      "severity": "warning",
+      "location": "E10",
+      "message": "epic has no story in M1 (not part of the walking skeleton)"
+    }
+  ]
+}

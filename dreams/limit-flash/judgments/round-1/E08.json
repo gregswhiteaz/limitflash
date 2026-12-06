@@ -1,0 +1,61 @@
+{
+  "scope": "E08",
+  "round": 1,
+  "clauses": [
+    {
+      "clause": "REQ-029.1",
+      "verdict": "covered",
+      "evidence": "E08-S01#AC1-3"
+    },
+    {
+      "clause": "REQ-029.2",
+      "verdict": "covered",
+      "evidence": "E08-S01#AC4-6"
+    },
+    {
+      "clause": "REQ-029.3",
+      "verdict": "covered",
+      "evidence": "E08-S02#AC1-5"
+    },
+    {
+      "clause": "REQ-029.4",
+      "verdict": "covered",
+      "evidence": "E08-S03#AC1-3"
+    },
+    {
+      "clause": "REQ-029.5",
+      "verdict": "covered",
+      "evidence": "E08-S04#AC1-5"
+    }
+  ],
+  "findings": [
+    {
+      "id": "J-E08-E08-S01-home-reachability",
+      "severity": "MEDIUM",
+      "class": "missing-ac",
+      "owner": "weaver",
+      "location": "E08-S01 (TASK-8.1)",
+      "evidence": "Description defers 'entry from Home' to E02 but TASK-8.1 has no dependency on TASK-2.9 and no AC that the Chart opens from Home; the Chart can ship unreachable (see J-E02-E02-S09-hidden-dependency).",
+      "fix": "Add dep on E02-S09 and AC 'Given Home, When the learner picks Chart, Then the Chart screen opens [REQ-010.1]'."
+    },
+    {
+      "id": "J-E08-E08-S01#AC4-vague-colour",
+      "severity": "LOW",
+      "class": "ac-style",
+      "owner": "weaver",
+      "location": "E08-S01#AC4",
+      "evidence": "'each on its action's colour' names no colour or test; AC7 (letters) is checkable but colour-per-action in REQ-029.2 is not.",
+      "fix": "State the three action colours (or tokens) that the test asserts."
+    },
+    {
+      "id": "J-E08-E08-S01-picker-state",
+      "severity": "LOW",
+      "class": "missing-edge",
+      "owner": "weaver",
+      "location": "E08-S01#AC2",
+      "evidence": "No AC for switching seat when the current situation is invalid for the new seat (e.g. UTG+1 raise-and-calls to UTG); outcome unspecified.",
+      "fix": "Add AC defining the resulting grid (e.g. keeps seat, falls back to unopened)."
+    }
+  ],
+  "summary": "All 5 clauses covered; example values in ACs verified against the bundled chart (CO limpers 22 C, K9s F*/C, ATo R*/F; BB 72o check; tiers match REQ-004). Chart is not shown to be reachable from Home."
+}

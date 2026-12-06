@@ -1,0 +1,195 @@
+{
+ "scope": "E05",
+ "round": 3,
+ "clauses": [
+  {
+   "clause": "REQ-016.1",
+   "verdict": "covered",
+   "evidence": "E05-S08#AC4,AC5"
+  },
+  {
+   "clause": "REQ-016.2",
+   "verdict": "covered",
+   "evidence": "E05-S08#AC6"
+  },
+  {
+   "clause": "REQ-016.3",
+   "verdict": "covered",
+   "evidence": "E05-S08#AC7,AC8"
+  },
+  {
+   "clause": "REQ-016.4",
+   "verdict": "covered",
+   "evidence": "E05-S09#AC1-AC7 plus marker/text ACs in E05-S02..S05"
+  },
+  {
+   "clause": "REQ-016.5",
+   "verdict": "covered",
+   "evidence": "E05-S10#AC1-AC3"
+  },
+  {
+   "clause": "REQ-017.1",
+   "verdict": "covered",
+   "evidence": "E05-S08#AC2,AC3"
+  },
+  {
+   "clause": "REQ-017.2",
+   "verdict": "covered",
+   "evidence": "E05-S04#AC1-AC3"
+  },
+  {
+   "clause": "REQ-017.3",
+   "verdict": "covered",
+   "evidence": "E05-S02#AC1,AC2,AC4"
+  },
+  {
+   "clause": "REQ-017.4",
+   "verdict": "covered",
+   "evidence": "E05-S02#AC3,AC4"
+  },
+  {
+   "clause": "REQ-017.5",
+   "verdict": "covered",
+   "evidence": "E05-S03#AC1,AC2,AC4"
+  },
+  {
+   "clause": "REQ-017.6",
+   "verdict": "covered",
+   "evidence": "E05-S03#AC3,AC4"
+  },
+  {
+   "clause": "REQ-017.7",
+   "verdict": "covered",
+   "evidence": "E05-S05#AC1,AC4"
+  },
+  {
+   "clause": "REQ-017.8",
+   "verdict": "covered",
+   "evidence": "E05-S05#AC2,AC3,AC4"
+  },
+  {
+   "clause": "REQ-017.9",
+   "verdict": "covered",
+   "evidence": "E05-S01#AC1-AC6 plus classifier AC in each generator story (S08#AC3, S02#AC4, S03#AC4, S04#AC3, S05#AC4)"
+  },
+  {
+   "clause": "REQ-018.1",
+   "verdict": "covered",
+   "evidence": "E05-S11#AC1,AC3 (dealer) and E07-S13#AC6 (deck builder uses the same reachable-hand function)"
+  },
+  {
+   "clause": "REQ-018.2",
+   "verdict": "covered",
+   "evidence": "E05-S11#AC2 and E07-S13#AC6"
+  },
+  {
+   "clause": "REQ-019.1",
+   "verdict": "covered",
+   "evidence": "E05-S06#AC1, E05-S07#AC1-AC4"
+  },
+  {
+   "clause": "REQ-019.2",
+   "verdict": "covered",
+   "evidence": "E05-S06#AC2,AC7; E05-S07#AC1"
+  },
+  {
+   "clause": "REQ-019.3",
+   "verdict": "covered",
+   "evidence": "E05-S06#AC3,AC4; E05-S07#AC4"
+  },
+  {
+   "clause": "REQ-019.4",
+   "verdict": "covered",
+   "evidence": "E05-S06#AC5"
+  },
+  {
+   "clause": "REQ-019.5",
+   "verdict": "covered",
+   "evidence": "E05-S06#AC6,AC7"
+  },
+  {
+   "clause": "REQ-046.3",
+   "verdict": "covered",
+   "evidence": "E05-S12#AC1-AC4"
+  },
+  {
+   "clause": "REQ-002.3",
+   "verdict": "covered",
+   "evidence": "E05-S07#AC3"
+  },
+  {
+   "clause": "REQ-003.2",
+   "verdict": "covered",
+   "evidence": "E05-S08#AC7,AC8"
+  },
+  {
+   "clause": "REQ-005.1",
+   "verdict": "covered",
+   "evidence": "E05-S10#AC1"
+  },
+  {
+   "clause": "REQ-005.2",
+   "verdict": "covered",
+   "evidence": "E05-S10#AC2"
+  },
+  {
+   "clause": "REQ-005.3",
+   "verdict": "covered",
+   "evidence": "E05-S10#AC3"
+  },
+  {
+   "clause": "REQ-005.4",
+   "verdict": "covered",
+   "evidence": "E05-S10#AC1,AC2"
+  },
+  {
+   "clause": "REQ-047.3",
+   "verdict": "covered",
+   "evidence": "E05-S08#AC7 (Chromium and WebKit) plus DoD"
+  },
+  {
+   "clause": "REQ-048.3",
+   "verdict": "covered",
+   "evidence": "E05-S07#AC5"
+  }
+ ],
+ "findings": [
+  {
+   "id": "J-E05-TASK-5.1-horizontal-layer",
+   "severity": "MEDIUM",
+   "class": "horizontal-layer",
+   "owner": "weaver",
+   "location": "TASK-5.1 (E05-S01)",
+   "evidence": "Round-2 HIGH is mitigated: the story now has an As a/I want/so that statement and is declared a named enabler, and REQ-017.9 itself asks for a classifier. But Type is still task and all six ACs are function-level; no learner can observe it until TASK-5.8/5.2-5.5.",
+   "fix": "Acceptable as a named enabler; optionally change Type to feature-enabler wording or fold AC1-AC5 into the generator stories' classifier ACs and keep only the TLH parity fixture (AC6)."
+  },
+  {
+   "id": "J-E05-TASK-5.8-too-big",
+   "severity": "MEDIUM",
+   "class": "too-big",
+   "owner": "weaver",
+   "location": "TASK-5.8",
+   "evidence": "Still tags 5 clauses (REQ-003, 010, 016, 017, 047): Home registration (AC1), unopened dealing (AC2-3), hole cards (AC4-5), table diagram (AC6) and seat labels (AC7-8) in one story. Round-2 split suggestion not taken, though AC7/AC8 now use fixtures.",
+   "fix": "Optionally split the Home registration/route (AC1) from the card deal and display; acceptable to keep as the tracer slice if the team agrees."
+  },
+  {
+   "id": "J-E05-TASK-5.11-milestone-gap",
+   "severity": "LOW",
+   "class": "priority-milestone",
+   "owner": "weaver",
+   "location": "TASK-5.11 (m-2/M3) vs TASK-5.7 (m-1/M2)",
+   "evidence": "Level 5 re-raise cards are dealt from M2 by TASK-5.7, but REQ-018 (Should) is enforced only in M3 (TASK-5.11); 5.11 ACs do not say whether Focus (E10-S05) re-raise cards also use the function.",
+   "fix": "Note the deliberate M3 placement and add to TASK-5.11 or TASK-10.1 that Focus level-5 cards use the same reachable-hand set."
+  },
+  {
+   "id": "J-E05-TASK-5.7-deps-LOW",
+   "severity": "LOW",
+   "class": "missing-dependency",
+   "owner": "weaver",
+   "location": "TASK-5.7",
+   "evidence": "Description uses TASK-5.8's deal and TASK-1.6's seeded source, but dependencies list only 5.2-5.6 (5.8 and 1.6 only transitive).",
+   "fix": "List TASK-5.8 and TASK-1.6 explicitly."
+  }
+ ],
+ "summary": "All three round-2 HIGH findings are resolved: TASK-5.1 has a user-story statement (now MEDIUM), TASK-5.6#AC8 and its retry dependency were removed with the exclusion moved to E07-S06/E03-S12 and the description saying so, and REQ-018 is enforced at deck building via E07-S13#AC6. 30 clauses covered, 0 findings above MEDIUM."
+}

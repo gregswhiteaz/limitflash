@@ -1,0 +1,43 @@
+{
+ "scope": "E08",
+ "round": 3,
+ "clauses": [
+  {
+   "clause": "REQ-029.1",
+   "verdict": "covered",
+   "evidence": "E08-S01#AC1-3"
+  },
+  {
+   "clause": "REQ-029.2",
+   "verdict": "covered",
+   "evidence": "E08-S01#AC4-7"
+  },
+  {
+   "clause": "REQ-029.3",
+   "verdict": "covered",
+   "evidence": "E08-S02#AC1-5"
+  },
+  {
+   "clause": "REQ-029.4",
+   "verdict": "covered",
+   "evidence": "E08-S03#AC1-3"
+  },
+  {
+   "clause": "REQ-029.5",
+   "verdict": "covered",
+   "evidence": "E08-S04#AC1-5"
+  }
+ ],
+ "findings": [
+  {
+   "id": "J-E08-E08-S01-story-size",
+   "severity": "LOW",
+   "class": "story-size",
+   "owner": "weaver",
+   "location": "E08-S01 (TASK-8.1)",
+   "evidence": "8 ACs across REQ-005, 010, 029, 046: seat/situation picker, cell rendering and Home registration in one story.",
+   "fix": "Optionally split the picker (AC1-3) from cell rendering (AC4-7)."
+  }
+ ],
+ "summary": "All 5 clauses covered with exact values (CO limpers 22, K9s, BB limpers 72o; tier counts 6/14/21/32/96 sum to 169). Round-2 MEDIUM missing Home dependency is fixed: TASK-8.1 now depends on TASK-2.9 (which depends on TASK-2.1)."
+}

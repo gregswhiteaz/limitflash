@@ -1,0 +1,68 @@
+---
+id: TASK-10.4
+title: Answer against a countdown that times the card out at zero
+status: To Do
+assignee: []
+created_date: '2026-12-06T05:19:00Z'
+updated_date: '2026-12-06T06:02:00Z'
+labels:
+  - dream-limit-flash
+milestone: m-2
+dependencies:
+  - TASK-10.3
+  - TASK-4.1
+  - TASK-5.10
+  - TASK-1.9
+references:
+  - dreams/limit-flash/requirements.md
+documentation:
+  - doc-1
+  - doc-2
+parent_task_id: TASK-10
+priority: medium
+type: feature
+ordinal: 93000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+As a learner, I want a countdown on each drill card that ends the card when it reaches zero, so that I train to decide as fast as the table demands.
+
+While the timer setting (E10-S02) is 3, 5 or 10 s, each Basic, Advanced and Focus drill card shows a countdown that starts when the card appears and shows whole seconds remaining, rounded up (REQ-034.1). At zero the card is graded by REQ-008: recorded Wrong, not Major, answer "Time-out", timed-out true (E01-S10 builds that record). The "Time's up" feedback is E06 (REQ-008.2). Lesson practice cards are never timed (REQ-034.4, E03). The timer value is read when the drill starts; E07 snapshots it per deck. Fit: e2e with a 3 s timer times out at 3.0 s +/- 0.2 s.
+
+## Requirements covered
+- REQ-008 (Should): Timed-out cards — If the answer timer runs out before the user answers, then the app shall grade the card Wrong and not Major.
+- REQ-033 (Should): Settings — When the user changes a setting, the app shall save it at once and apply it from the next deck.
+- REQ-034 (Should): Answer timer — While the answer timer is on, the app shall show a countdown on each card and time the card out at zero.
+
+Covers: REQ-008, REQ-033, REQ-034
+
+## Notes
+Drive the countdown from an injectable clock so unit tests use a fake clock; e2e uses Playwright's clock control where possible.
+
+Plan key: E10-S03 · Dream: limit-flash
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Given the timer is 3 s, When a Basic card appears, Then a countdown shows 3, then 2, then 1, each value showing the whole seconds remaining rounded up [REQ-034.1]
+- [ ] #2 Given the timer is 5 s, When an Advanced card appears, Then the countdown starts at 5 at the moment the card is shown, not when the drill screen opened [REQ-034.1]
+- [ ] #3 Given the timer is 3 s and the learner does not answer, When the countdown reaches zero (e2e in Chromium and WebKit), Then the card times out 3.0 s +/- 0.2 s after it appeared and no answer can be picked for it any more [REQ-034.2]
+- [ ] #4 Given an Advanced card AA in UTG unopened with the timer at 3 s, When it times out, Then its stored record has answer "Time-out", grade Wrong, Major false and timed-out true [REQ-034.2, REQ-008.1]
+- [ ] #5 Given a Basic card with the timer at 3 s, When it times out, Then its stored record has answer "Time-out", grade Wrong and Major false [REQ-034.2, REQ-008.1]
+- [ ] #6 Given the timer is 5 s, When the learner answers 2 s after the card appears, Then the countdown stops, the answer is graded against the chart and no time-out is recorded for that card [REQ-034.2]
+- [ ] #7 Given the timer is Off, When any drill card appears, Then no countdown is shown and the card never times out [REQ-034.1, REQ-033.2]
+<!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [ ] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [ ] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [ ] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [ ] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [ ] #6 No new request to another origin is added [REQ-049.1]
+- [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
+- [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+<!-- DOD:END -->

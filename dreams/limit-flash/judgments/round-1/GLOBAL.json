@@ -1,0 +1,29 @@
+{
+  "scope": "GLOBAL",
+  "round": 1,
+  "clauses": [],
+  "findings": [
+    {"id": "J-GLOBAL-TASK-9.6-hidden-dependency", "severity": "HIGH", "class": "hidden-dependency", "owner": "weaver", "location": "TASK-9.6 (E09-S10)",
+     "evidence": "Description says 'this story cannot list an E03 dependency, so it relies on milestone order'; AC3 needs lesson 1 and its practice cards (TASK-3.1..3.3) and AC2 needs the Advanced deck loop (TASK-7.3). Declared deps are 2.4,7.4,8.1,8.4,9.1,9.5 only. E03 stories do not depend on any E09 story, so the dependency is legal.",
+     "fix": "Add dependencies TASK-3.3 (which brings 3.1, 3.2) and TASK-7.3 to TASK-9.6 and remove the 'cannot list an E03 dependency' note; the wave rationale does not forbid it."},
+    {"id": "J-GLOBAL-TASK-2.1-hidden-dependency", "severity": "MEDIUM", "class": "incomplete-dependency", "owner": "weaver", "location": "TASK-2.1#AC2, TASK-2.2#AC4",
+     "evidence": "TASK-2.1#AC2 ('picks Basic drill, Then the Basic drill screen opens') and TASK-2.2#AC4/AC5 need the Basic drill screen from TASK-4.1; TASK-4.1#AC1 in turn needs Home's entry. TASK-2.1 depends only on TASK-1.1 and TASK-2.2 on 1.1 and 2.1. Order by ordinal works (4.1 at 6000, 2.1 at 8000) but the link is not declared.",
+     "fix": "Add TASK-4.1 (and TASK-6.1 if the smoke path should include feedback) as dependency of TASK-2.1, or state in TASK-2.1 that the drill route is a stub replaced by TASK-4.1."},
+    {"id": "J-GLOBAL-M1-skeleton-no-e2e-path", "severity": "MEDIUM", "class": "walking-skeleton", "owner": "weaver", "location": "M1: TASK-2.1, 4.1, 6.1, 2.2",
+     "evidence": "The M1 pieces exist (Home -> Basic card -> graded feedback -> Continue) and are ordered, but no AC runs the whole path in one Playwright test, and the deployed smoke test (TASK-2.2#AC5) only checks the Home heading. Integration of Home, drill and feedback is proven nowhere in M1.",
+     "fix": "Add an AC to TASK-6.1 or TASK-2.2: Given the deployed or preview build, When the learner opens Home, picks Basic drill, answers a card and activates Continue, Then the graded feedback shows the chart tier and a new card is dealt."},
+    {"id": "J-GLOBAL-priority-inconsistent", "severity": "LOW", "class": "priority-sanity", "owner": "weaver", "location": "TASK-10.1, 7.12, 10.2, 7.13, 1.5",
+     "evidence": "REQ-020 and REQ-033 are Should and these stories are in M3, yet are priority high while other M3 Should stories are medium. TASK-1.5 is medium but is an M1 prerequisite of high stories 4.1 and 1.6.",
+     "fix": "Set TASK-10.1, 7.12, 10.2, 7.13 to medium and TASK-1.5 to high."},
+    {"id": "J-GLOBAL-stale-milestone-text", "severity": "LOW", "class": "terminology-drift", "owner": "weaver", "location": "story-map.md release grid; milestone M3 description",
+     "evidence": "The story-map grid and the M3 milestone description place REQ-045.3 offline e2e (TASK-9.6) and seat-group labels in M3, but TASK-9.6 and TASK-1.10 are in milestone m-1 (M2), as REQ-045 and REQ-003 are Must.",
+     "fix": "Update story-map.md and the M3 description in plan/map.json to match the backlog."},
+    {"id": "J-GLOBAL-G2-storage-eviction-note", "severity": "MEDIUM", "class": "requirement-gap", "owner": "user", "location": "vision R-5, A-3; REQ-030.6, REQ-043.2",
+     "evidence": "Vision R-5 mitigation says the Progress screen notes Safari storage-eviction risk. Requirements only have REQ-030.6 'Progress is stored on this device only' and a persist() request; no clause or story warns about eviction or loss of an unused iPhone PWA's data, which would silently erase rank (G-2).",
+     "fix": "Decide whether to add a requirement (e.g. a Progress note about eviction) or explicitly accept the risk and drop the mitigation from the vision."},
+    {"id": "J-GLOBAL-G3-no-target-check", "severity": "LOW", "class": "requirement-gap", "owner": "user", "location": "G-3; TASK-9.4",
+     "evidence": "G-3 sets a target (>= 80% on next review after 10 decks) but TASK-9.4 only displays Missed-card recall with no target comparison or acceptance threshold anywhere in the backlog.",
+     "fix": "Confirm that displaying the figure is enough for G-3, or add a clause that shows the 80% target or status."}
+  ],
+  "summary": "199/199 clauses are mechanically covered; clause verdicts are per-epic. Globally the order is sound: M1 chain is 1.1-1.5, 4.1, 6.1, 2.1, 2.2, with risk (chart, tiers, grading, deploy) early and no dependency pointing to a later ordinal except 9.6's undeclared reliance on E03. All six C3-NOM1 warnings are expected (those epics are not part of the skeleton) and not escalated. Goals G-1 to G-5 map to stories (1.2/1.3/1.8, 9.3, 9.4, 7.14, 2.4/9.6)."
+}

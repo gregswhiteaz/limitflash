@@ -1,0 +1,56 @@
+---
+id: TASK-3.10
+title: Open the Focus drill without doing any lesson
+status: To Do
+assignee: []
+created_date: '2026-12-06T05:19:00Z'
+updated_date: '2026-12-06T06:02:00Z'
+labels:
+  - dream-limit-flash
+milestone: m-2
+dependencies:
+  - TASK-10.1
+  - TASK-3.9
+references:
+  - dreams/limit-flash/requirements.md
+documentation:
+  - doc-1
+  - doc-2
+parent_task_id: TASK-3
+priority: medium
+type: feature
+ordinal: 101000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+As a learner, I want to start a Focus drill on a fresh install before completing any lesson, so that a focused practice session is never held back by the lessons.
+
+Completes REQ-014.1 for Focus drill, which ships in M3 (E10-S05). On a fresh install only level 1 is unlocked, so a Focus drill on any seat group with level 1 is available.
+
+## Requirements covered
+- REQ-014 (Should): Lessons never block drills — The app shall keep every drill available whether or not lessons are completed.
+
+Covers: REQ-014
+
+Plan key: E03-S11 · Dream: limit-flash
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Given a fresh install with no lesson completed (e2e in Chromium and WebKit), When the learner opens Focus drill from Home and chooses seat group Late with level 1, Then a Focus card is dealt and can be answered [REQ-014.1]
+- [ ] #2 Given a fresh install with no lesson completed, When the Focus drill chooser opens, Then no choice is disabled or prompted because of lessons [REQ-014.1]
+<!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [ ] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [ ] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [ ] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [ ] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [ ] #6 No new request to another origin is added [REQ-049.1]
+- [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
+- [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+<!-- DOD:END -->

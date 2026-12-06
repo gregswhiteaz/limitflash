@@ -1,0 +1,97 @@
+{
+ "scope": "E06",
+ "round": 1,
+ "clauses": [
+  {
+   "clause": "REQ-003.2",
+   "verdict": "covered",
+   "evidence": "E06-S04#AC1-2 exact '<seat> (<group>)' in the reason"
+  },
+  {
+   "clause": "REQ-005.3",
+   "verdict": "covered",
+   "evidence": "E06-S03#AC4, E06-S04#AC3"
+  },
+  {
+   "clause": "REQ-008.2",
+   "verdict": "covered",
+   "evidence": "E06-S08#AC1-2 ('Time's up' plus chart answer)"
+  },
+  {
+   "clause": "REQ-021.1",
+   "verdict": "covered",
+   "evidence": "E06-S01#AC1-4 text and Major; E06-S02#AC1-4 colour and icon, both card types"
+  },
+  {
+   "clause": "REQ-021.2",
+   "verdict": "covered",
+   "evidence": "E06-S01#AC1-2,4 (Basic); E06-S03#AC1-4 incl. 'also OK'; see Basic also-OK question"
+  },
+  {
+   "clause": "REQ-021.3",
+   "verdict": "covered",
+   "evidence": "E06-S04#AC4-5, E06-S05#AC1,AC4 (<=200 chars, one sentence)"
+  },
+  {
+   "clause": "REQ-021.4",
+   "verdict": "covered",
+   "evidence": "E06-S06#AC1-3"
+  },
+  {
+   "clause": "REQ-021.5",
+   "verdict": "covered",
+   "evidence": "E06-S07#AC1-2"
+  },
+  {
+   "clause": "REQ-021.6",
+   "verdict": "covered",
+   "evidence": "E06-S01#AC5-8 (no auto advance, Continue, tap, Enter/Space once), E06-S02#AC6"
+  },
+  {
+   "clause": "REQ-022.1",
+   "verdict": "covered",
+   "evidence": "E06-S04#AC1-3"
+  },
+  {
+   "clause": "REQ-022.2",
+   "verdict": "covered",
+   "evidence": "E06-S05#AC1-3"
+  },
+  {
+   "clause": "REQ-022.3",
+   "verdict": "covered",
+   "evidence": "E06-S04#AC4 (47x169), E06-S05#AC4 (169)"
+  },
+  {
+   "clause": "REQ-046.2",
+   "verdict": "covered",
+   "evidence": "E06-S02#AC5, S03#AC5, S06#AC3-4, S07#AC2-3"
+  },
+  {
+   "clause": "REQ-050.4",
+   "verdict": "covered",
+   "evidence": "E06-S09#AC1-3 (<=200 ms, reduced motion = 0)"
+  }
+ ],
+ "findings": [
+  {
+   "id": "J-E06-E06-S01#AC4-ambiguity",
+   "severity": "MEDIUM",
+   "class": "ambiguity",
+   "owner": "user",
+   "location": "E06-S01#AC4",
+   "evidence": "REQ-021.2 says a borderline cell shows its alternative as 'also OK'. For Basic, an Acceptable boundary-hand answer (E06-S01#AC4, JJ picked Strong) shows grade and tier but no 'also OK' tier; the requirement is silent on whether Basic feedback names the acceptable neighbouring tier. E06-S03 only covers Advanced.",
+   "fix": "User to decide whether Basic feedback shows the acceptable tier as 'also OK' for boundary hands; then add an AC (and REQ-021.2 wording)."
+  },
+  {
+   "id": "J-E06-E06-S06-untested-promise",
+   "severity": "LOW",
+   "class": "untested-promise",
+   "owner": "weaver",
+   "location": "E06-S06",
+   "evidence": "Story text says feedback with the 169-cell grid must still fit 375 x 667 without vertical scrolling, but no AC or DoD item checks it (DoD1 checks only horizontal scroll at 320 px and axe).",
+   "fix": "Add an AC or DoD check at 375 x 667 for the Advanced and Basic feedback, or drop the claim."
+  }
+ ],
+ "summary": "All 14 clauses covered with exact values (reason strings, example cells consistent with REQ-006 examples). Skeleton E06-S01 completes the M1 path. Only a user question and a LOW item."
+}

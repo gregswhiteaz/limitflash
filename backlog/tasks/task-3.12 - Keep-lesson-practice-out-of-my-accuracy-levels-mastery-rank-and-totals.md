@@ -1,0 +1,64 @@
+---
+id: TASK-3.12
+title: Keep lesson practice out of my accuracy, levels, mastery, rank and totals
+status: To Do
+assignee: []
+created_date: '2026-12-06T05:30:00Z'
+updated_date: '2026-12-06T06:02:00Z'
+labels:
+  - dream-limit-flash
+milestone: m-1
+dependencies:
+  - TASK-3.2
+  - TASK-7.5
+  - TASK-5.6
+  - TASK-7.3
+references:
+  - dreams/limit-flash/requirements.md
+documentation:
+  - doc-1
+  - doc-2
+  - doc-3
+parent_task_id: TASK-3
+priority: high
+type: feature
+ordinal: 54000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+As a learner, I want lesson practice answers left out of the figures that measure my drill progress, so that my accuracy, levels and rank reflect drills, not the guided practice inside lessons.
+
+REQ-014.3: lesson practice cards (answer records with mode Lesson, written by E03-S02) count for scheduling only. They are left out of accuracy figures, level unlocks, mastery, rank and the cards-answered total. All of those read the answer history through the shared counted-answers selector introduced with retry exclusion (E07-S06); this story makes the selector also drop mode Lesson records, so every consumer (E05-S06 levels, E07 summaries, E09 Progress, mastery and rank) inherits the rule. A lesson card answered Wrong still counts toward missed-card recall when it is next reviewed in a drill: the lesson record stays in the full answer history (not deleted, not retry-flagged) and the card's Leitner schedule makes it due, so the next deck reviews it. The recall figure itself is computed and shown by E09-S03 (its AC8 covers a lesson Wrong event); this story proves the inputs it needs. Accuracy is E01-S09: (Correct + Acceptable) / answered, one decimal.
+
+## Requirements covered
+- REQ-014 (Should): Lessons never block drills — The app shall keep every drill available whether or not lessons are completed.
+
+Covers: REQ-014
+
+## Notes
+The recall query (E09-S03) reads the full history, not the counted-answers selector. Exclude by mode, not by a separate flag.
+
+Plan key: E03-S12 · Dream: limit-flash
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Given 10 stored Basic drill records (8 Correct, 2 Wrong) and 5 stored lesson 1 practice records all Correct, When the counted-answers selector reads the answer history, Then it returns exactly the 10 drill records, so Basic accuracy computes to 80.0% over 10 cards and the cards-answered total is 10 [REQ-014.3]
+- [ ] #2 Given level 1 is newest with 49 counted Advanced answers all Correct, When 5 lesson 2 practice cards in unopened spots are answered Correct and levels are computed, Then level 2 stays locked [REQ-014.3]
+- [ ] #3 Given 3 stored lesson 1 practice records and 2 retry-flagged drill records and no other answers, When the counted-answers selector reads the answer history, Then it returns no records, so every accuracy, mastery and rank input is empty and the cards-answered total is 0 [REQ-014.3]
+- [ ] #4 Given Basic card 72o answered Wrong as a lesson 1 practice card and never answered since, When the full answer history is read and the next Basic deck is built, Then the lesson record is present with grade Wrong and no retry flag, and 72o is dealt in that deck as a due card [REQ-014.3, REQ-014.2]
+<!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [ ] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [ ] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [ ] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [ ] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [ ] #6 No new request to another origin is added [REQ-049.1]
+- [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
+- [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+<!-- DOD:END -->

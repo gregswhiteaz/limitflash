@@ -1,0 +1,65 @@
+---
+id: TASK-6.4
+title: See the spot's chart grid with my hand highlighted after an Advanced answer
+status: To Do
+assignee: []
+created_date: '2026-12-06T05:19:00Z'
+updated_date: '2026-12-06T06:02:00Z'
+labels:
+  - dream-limit-flash
+milestone: m-1
+dependencies:
+  - TASK-6.2
+  - TASK-8.1
+references:
+  - dreams/limit-flash/requirements.md
+documentation:
+  - doc-1
+  - doc-2
+parent_task_id: TASK-6
+priority: high
+type: feature
+ordinal: 51000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+As a learner, I want the spot's 13x13 chart grid with my hand's cell highlighted in Advanced feedback, so that I see my hand in the context of the whole range for that spot.
+
+Reuses E08-S01's grid: 13x13, pairs on the diagonal, suited above, offsuit below; each cell shows hand class and action letter (R, C, F; K for the chart's call in BB limpers) on its action colour, borderline cells marked. The card's cell is highlighted by an outline/marker that does not depend on colour and is named in its accessible label. The feedback with the grid must still fit 375 x 667 without vertical scrolling (DoD).
+
+## Requirements covered
+- REQ-021 (Must): Answer feedback — When the user answers a card, the app shall show the grade, the chart answer, a reason and the chart before the next card.
+- REQ-046 (Should): Accessibility — The app shall meet WCAG 2.1 AA on every screen.
+- REQ-047 (Must): Screen sizes and browsers — The app shall work in Safari 17+ on iOS and macOS and in current Chrome on macOS at viewport widths 320–1440 px.
+
+Covers: REQ-021, REQ-046, REQ-047
+
+## Notes
+Factor E08-S01's grid into a shared component taking a highlight prop.
+
+Plan key: E06-S06 · Dream: limit-flash
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Given an Advanced card AKs in HJ raise is answered, When the feedback is shown, Then the HJ raise 13x13 grid is shown with 169 cells and only the AKs cell highlighted [REQ-021.4]
+- [ ] #2 Given an Advanced card 72o in BB limpers is answered, When the feedback grid is shown, Then it is the BB limpers grid, the 72o cell shows K and is highlighted [REQ-021.4]
+- [ ] #3 Given an Advanced card dealt in CO limpers, When the feedback grid is read, Then each cell shows its action letter and borderline cells such as K9s carry the borderline mark, matching the chart viewer's CO limpers grid [REQ-021.4, REQ-046.2]
+- [ ] #4 Given the feedback grid, When it is viewed in greyscale or read by a screen reader, Then the highlighted cell is identifiable by a non-colour marker and an accessible name such as "AKs, raise, your hand" [REQ-046.2]
+<!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 e2e: Advanced feedback with the grid has no horizontal scroll at 320 px and passes axe in Chromium and WebKit [REQ-021.4]
+- [ ] #2 e2e: Advanced feedback with the grid fits a 375 x 667 viewport without vertical scrolling in Chromium and WebKit [REQ-047.3]
+- [ ] #3 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [ ] #4 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [ ] #5 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [ ] #6 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [ ] #7 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [ ] #8 No new request to another origin is added [REQ-049.1]
+- [ ] #9 README or docs updated when a command, setting or behaviour visible to the user changes
+- [ ] #10 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+<!-- DOD:END -->

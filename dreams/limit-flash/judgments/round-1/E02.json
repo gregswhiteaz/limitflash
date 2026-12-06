@@ -1,0 +1,221 @@
+{
+  "scope": "E02",
+  "round": 1,
+  "clauses": [
+    {
+      "clause": "REQ-010.1",
+      "verdict": "covered",
+      "evidence": "E02-S03#AC1,AC4 (all seven in order via test route table); E02-S01#AC1-2"
+    },
+    {
+      "clause": "REQ-011.1",
+      "verdict": "covered",
+      "evidence": "E02-S07#AC1,AC3"
+    },
+    {
+      "clause": "REQ-011.2",
+      "verdict": "covered",
+      "evidence": "E02-S07#AC4 (manual, recorded)"
+    },
+    {
+      "clause": "REQ-011.3",
+      "verdict": "covered",
+      "evidence": "E02-S07#AC5,AC6 (manual, recorded)"
+    },
+    {
+      "clause": "REQ-011.4",
+      "verdict": "covered",
+      "evidence": "E02-S07#AC2"
+    },
+    {
+      "clause": "REQ-042.3",
+      "verdict": "covered",
+      "evidence": "E02-S04#AC1,AC5"
+    },
+    {
+      "clause": "REQ-043.1",
+      "verdict": "covered",
+      "evidence": "E02-S04#AC1,AC2"
+    },
+    {
+      "clause": "REQ-043.2",
+      "verdict": "covered",
+      "evidence": "E02-S04#AC4"
+    },
+    {
+      "clause": "REQ-043.3",
+      "verdict": "covered",
+      "evidence": "E02-S05#AC1-4"
+    },
+    {
+      "clause": "REQ-043.4",
+      "verdict": "covered",
+      "evidence": "E02-S07#AC1-3 (AC4-6 add Reset behaviour the requirement does not define)"
+    },
+    {
+      "clause": "REQ-043.5",
+      "verdict": "covered",
+      "evidence": "E02-S07#AC7,AC8"
+    },
+    {
+      "clause": "REQ-043.6",
+      "verdict": "covered",
+      "evidence": "E02-S04#AC6"
+    },
+    {
+      "clause": "REQ-045.1",
+      "verdict": "covered",
+      "evidence": "E02-S08#AC1,AC3,AC4"
+    },
+    {
+      "clause": "REQ-045.2",
+      "verdict": "covered",
+      "evidence": "E02-S08#AC2"
+    },
+    {
+      "clause": "REQ-046.1",
+      "verdict": "covered",
+      "evidence": "E02-S01#AC6, E02-S03#AC5, E02-S13#AC1-2, DoD-global"
+    },
+    {
+      "clause": "REQ-046.4",
+      "verdict": "covered",
+      "evidence": "E02-S12#AC1-2"
+    },
+    {
+      "clause": "REQ-047.2",
+      "verdict": "covered",
+      "evidence": "E02-S01#AC5, E02-S03#AC4, DoD-global"
+    },
+    {
+      "clause": "REQ-049.1",
+      "verdict": "covered",
+      "evidence": "E02-S08#AC3,AC4, E02-S01#AC7"
+    },
+    {
+      "clause": "REQ-049.2",
+      "verdict": "covered",
+      "evidence": "E02-S08#AC1,AC2"
+    },
+    {
+      "clause": "REQ-050.1",
+      "verdict": "covered",
+      "evidence": "E02-S01#AC3,AC4"
+    },
+    {
+      "clause": "REQ-050.3",
+      "verdict": "covered",
+      "evidence": "E02-S11#AC1,AC3,AC4"
+    },
+    {
+      "clause": "REQ-051.1",
+      "verdict": "covered",
+      "evidence": "E02-S02#AC1-3"
+    },
+    {
+      "clause": "REQ-051.2",
+      "verdict": "covered",
+      "evidence": "E02-S02#AC4,AC5"
+    },
+    {
+      "clause": "REQ-053.1",
+      "verdict": "covered",
+      "evidence": "E02-S10#AC1-3"
+    },
+    {
+      "clause": "REQ-053.3",
+      "verdict": "covered",
+      "evidence": "E02-S10#AC4,AC5"
+    },
+    {
+      "clause": "REQ-054.1",
+      "verdict": "covered",
+      "evidence": "E02-S14#AC1"
+    },
+    {
+      "clause": "REQ-054.2",
+      "verdict": "covered",
+      "evidence": "E02-S14#AC2,AC3"
+    },
+    {
+      "clause": "REQ-055.1",
+      "verdict": "covered",
+      "evidence": "E02-S11#AC2,AC3"
+    }
+  ],
+  "findings": [
+    {
+      "id": "J-E02-E02-S09-hidden-dependency",
+      "severity": "HIGH",
+      "class": "hidden-dependency",
+      "owner": "weaver",
+      "location": "E02-S09#AC2,AC3 (TASK-2.9); E08-S01 (TASK-8.1)",
+      "evidence": "AC2/AC3 require Advanced drill and Chart screens to open from Home, but TASK-2.9 depends only on TASK-2.1/1.1 and TASK-8.1 depends only on 1.6/1.7; neither points at the other. E08-S01 says 'entry from Home is E02' and has no AC proving Chart is reachable, so nothing guarantees the Chart or Advanced entry ever works.",
+      "fix": "Make AC3 fixture-based (registered stub screens) and let each screen story (E05 first Advanced screen, E08-S01) carry its own AC 'Given Home, When the learner picks Chart, Then the Chart screen opens [REQ-010.1]' with a dependency on E02-S09; or add explicit deps from E02-S09 to those screens."
+    },
+    {
+      "id": "J-E02-E02-S13-hidden-dependency",
+      "severity": "HIGH",
+      "class": "hidden-dependency",
+      "owner": "weaver",
+      "location": "E02-S13#AC1 (TASK-2.13)",
+      "evidence": "AC1 scans Learn, a lesson, Advanced card/feedback, deck summary, resume prompt, Tiers view, Progress, reset confirmation, Focus chooser and Settings, but TASK-2.13 depends only on E01/E02 stories (17 total); none of those screens' stories (E03, E05-E10) are dependencies and E09 reset confirmation is ordered after it.",
+      "fix": "Add deps on the stories that ship each listed screen, or reword AC1 to 'every screen registered in the route table at that point' and keep the DoD per-story scans."
+    },
+    {
+      "id": "J-E02-E02-S12-hidden-dependency",
+      "severity": "HIGH",
+      "class": "hidden-dependency",
+      "owner": "weaver",
+      "location": "E02-S12#AC1 (TASK-2.12)",
+      "evidence": "AC1 measures Learn, lesson, Focus chooser, deck summary, Progress and Settings but TASK-2.12 depends only on E02-S09 (3 total); those screens come from E03, E07, E09, E10.",
+      "fix": "Add dependencies on those screen stories, or measure 'every registered screen' and rely on a route-table-driven helper."
+    },
+    {
+      "id": "J-E02-E02-S01-too-big",
+      "severity": "MEDIUM",
+      "class": "story-size",
+      "owner": "weaver",
+      "location": "E02-S01 (TASK-2.1)",
+      "evidence": "Covers 5 requirements (REQ-010, 046, 047, 049, 050; rule is 1-3) and mixes Home entry, TLH palette/snapshot, axe, scroll-width and same-origin checks under one 'want'. AC3 compares to 'TLH Trainer's palette' with no values in the AC.",
+      "fix": "Keep Home + Basic entry as the skeleton story; move palette/visual-snapshot (REQ-050.1) to a look-and-feel story; put exact hex values in AC3."
+    },
+    {
+      "id": "J-E02-REQ-043.4-reset-undefined",
+      "severity": "MEDIUM",
+      "class": "requirement-ambiguity",
+      "owner": "user",
+      "location": "REQ-043.4; E02-S07#AC4-AC6",
+      "evidence": "REQ-043.4 only says 'a choice of Retry or Reset'. The story invented what Reset deletes, a confirmation step and keeping settings (AC4-6), all tagged REQ-043.4 though the clause does not say them.",
+      "fix": "User to decide what Reset does on a load failure (delete progress only or everything, confirm or not, settings kept); then update REQ-043.4 so the ACs trace to text."
+    },
+    {
+      "id": "J-E02-E02-S07-missing-deps",
+      "severity": "LOW",
+      "class": "dependency",
+      "owner": "weaver",
+      "location": "E02-S07#AC8, E02-S08#AC3",
+      "evidence": "Both ACs answer Basic drill cards but the stories do not depend on the Basic drill/feedback stories (E04-S01, E06-S01); only milestone order protects them.",
+      "fix": "Add deps on E04-S01 and E06-S01 (or phrase ACs against a fixture)."
+    },
+    {
+      "id": "J-E02-E02-S07-manual-acs",
+      "severity": "LOW",
+      "class": "ac-style",
+      "owner": "weaver",
+      "location": "E02-S07#AC4-AC6 (TASK-2.3)",
+      "evidence": "ACs 4-6 are 'manual check, recorded' while the DoD requires every AC to be covered by automated tests that pass in CI.",
+      "fix": "Mark them as manual release checks in DoD wording so the story can be closed."
+    },
+    {
+      "id": "J-E02-E02-S04-AC3-implementation",
+      "severity": "LOW",
+      "class": "ac-style",
+      "owner": "weaver",
+      "location": "E02-S04#AC3",
+      "evidence": "'When its stores are listed' tests the schema layout, not a user-observable outcome.",
+      "fix": "Replace by round-trip AC per stored kind (settings, lesson tick, unfinished deck) after restart, or move to DoD."
+    }
+  ],
+  "summary": "All 28 E02 clauses covered; no false claims. Main risks are hidden dependencies in the sweep/Home stories and an undefined Reset behaviour."
+}

@@ -1,0 +1,212 @@
+{
+  "epic": "E04",
+  "stories": [
+    {
+      "key": "E04-S01",
+      "title": "Deal one Basic card with five tier answers",
+      "type": "feature",
+      "milestone": "M1",
+      "priority": "High",
+      "risk": "high",
+      "skeleton": true,
+      "role": "learner",
+      "want": "to name the tier of a Basic card dealt as two concrete hole cards",
+      "benefit": "I practise recognising a hand's strength the way it looks at the table",
+      "context": "Walking-skeleton slice of the Basic drill screen (E02's Home links to it; E06 shows the feedback after the pick). A Basic card is one hand class shown as a concrete deal: two cards of the class's ranks with suits chosen at random through E01-S12's seeded random source. Suit rule: suited hands (AKs) share one suit; offsuit hands (AKo) and pairs (77) use two different suits. The five answers are Premium, Strong, Playable, Speculative, Trash in that order. No seat, table or prior action is shown on a Basic card. The pick is graded by E01-S04 against the hand's chart-derived tier (E01-S03). In M1 the card may show plain rank+suit text; the code-drawn card art comes in E04-S03.",
+      "acs": [
+        {
+          "text": "Given the Basic drill screen is opened, When a card is dealt, Then exactly two hole cards are shown whose ranks match the card's hand class (for example a Q and a J for QJo)",
+          "tags": [
+            "REQ-015.1"
+          ]
+        },
+        {
+          "text": "Given the dealt hand class is suited (for example AKs), When the card is shown, Then both hole cards have the same suit",
+          "tags": [
+            "REQ-015.1"
+          ]
+        },
+        {
+          "text": "Given the dealt hand class is offsuit (for example AKo) or a pair (for example 77), When the card is shown, Then the two hole cards have different suits",
+          "tags": [
+            "REQ-015.1"
+          ]
+        },
+        {
+          "text": "Given a Basic card is shown, When the learner reads the answers, Then there are exactly five, in the order Premium, Strong, Playable, Speculative, Trash",
+          "tags": [
+            "REQ-015.2"
+          ]
+        },
+        {
+          "text": "Given the same seed twice, When one Basic card is dealt for the same hand class each time, Then both deals have identical suits, and the deal module makes no direct call to Math.random or crypto",
+          "tags": [
+            "REQ-048.3"
+          ]
+        },
+        {
+          "text": "Given a Basic card is shown, When the screen is inspected, Then no seat name, seat group, table diagram or prior action appears",
+          "tags": [
+            "REQ-015.3"
+          ]
+        },
+        {
+          "text": "Given a dealt AA card (tier Premium), When the learner picks Strong, Then the answer is graded Wrong and not Major against the Premium tier",
+          "tags": [
+            "REQ-007.3"
+          ]
+        },
+        {
+          "text": "Given the app's route table, When Home opens, Then Basic drill is registered as a Home entry at its REQ-010.1 position (in M1 it is the only registered activity), activating it opens the Basic drill screen with a dealt card, and the screen's back control returns to Home",
+          "tags": [
+            "REQ-010.1"
+          ]
+        }
+      ],
+      "dod": [],
+      "deps": [
+        "E01-S04",
+        "E01-S12",
+        "E02-S01"
+      ],
+      "notes": "Write the deal as a pure function that takes E01-S12's seeded random source. Hand-class helpers: limitholdem/src/advice/hand-class.ts. Card model: limitholdem/src/engine/cards.ts."
+    },
+    {
+      "key": "E04-S02",
+      "title": "Practise every one of the 169 hand classes in the Basic drill",
+      "type": "feature",
+      "milestone": "M2",
+      "priority": "High",
+      "risk": "medium",
+      "skeleton": false,
+      "role": "learner",
+      "want": "the Basic drill to deal hands from all 169 hand classes",
+      "benefit": "I practise every starting hand I can be dealt, not a fixed few",
+      "context": "The Basic card set is exactly the 169 hand classes: 13 pairs, 78 suited, 78 offsuit (REQ-015.4). E04-S01 deals one card with the suit rule shown by example; this story widens the drill to the full set and proves the suit rule for every class. Every random choice (which class, which suits) goes through E01-S12's seeded random source so deals are reproducible in tests. Deck composition (which classes are due, how many per deck) belongs to E07; this story supplies the card set, the seeded deal and the drill dealing from the full set.",
+      "acs": [
+        {
+          "text": "Given the Basic card set, When it is listed, Then it contains exactly 169 distinct hand classes: 13 pairs, 78 suited and 78 offsuit, and each class's tier is defined",
+          "tags": [
+            "REQ-015.4"
+          ]
+        },
+        {
+          "text": "Given a fixed seed, When 10,000 Basic cards are dealt across all 169 hand classes (property test), Then every deal has two distinct cards with the class's ranks, suited classes share one suit, offsuit classes and pairs use two different suits, and each of the 4 suits appears as the first card's suit in every family (pair, suited, offsuit)",
+          "tags": [
+            "REQ-015.1"
+          ]
+        },
+        {
+          "text": "Given the Basic drill opened with a fixed test seed (e2e), When the learner answers and continues through 30 cards, Then every card shown is one of the 169 classes and the 30 cards are exactly the sequence that seed yields, which includes at least one pair, one suited and one offsuit class",
+          "tags": [
+            "REQ-015.4"
+          ]
+        },
+        {
+          "text": "Given the same seed twice, When 100 Basic cards are dealt each time, Then both sequences of hand classes and suits are identical",
+          "tags": [
+            "REQ-048.3"
+          ]
+        }
+      ],
+      "dod": [],
+      "deps": [
+        "E04-S01"
+      ],
+      "notes": "fast-check is available for the property test."
+    },
+    {
+      "key": "E04-S03",
+      "title": "Show code-drawn hole cards that fit a phone screen",
+      "type": "feature",
+      "milestone": "M2",
+      "priority": "High",
+      "risk": "medium",
+      "skeleton": false,
+      "role": "learner",
+      "want": "the Basic card's hole cards drawn like TLH Trainer's cards with big corner indices",
+      "benefit": "I read the hand at a glance on my iPhone or Mac, just like at the table",
+      "context": "Playing cards are drawn in code (SVG/CSS, no image files) with big corner indices (rank glyph and suit symbol), in TLH Trainer's style. The whole drill card (hole cards, five answers, progress area) fits a 375 x 667 viewport without vertical scrolling. Each drawn card has a text label (for example 'Ace of spades') so it is not conveyed by graphics alone.",
+      "acs": [
+        {
+          "text": "Given a dealt Basic card As Kh, When it is shown, Then each hole card is drawn in code with no image file request, showing a big corner index with its rank and suit symbol",
+          "tags": [
+            "REQ-050.2"
+          ]
+        },
+        {
+          "text": "Given the hole cards As Kh, When the visual snapshot test runs, Then the rendered cards match the approved snapshot in TLH Trainer's card style",
+          "tags": [
+            "REQ-050.2"
+          ]
+        },
+        {
+          "text": "Given a Basic card is shown at 375 x 667 in Chromium and WebKit, When the page is measured, Then the hole cards and all five tier answers are visible and the page does not scroll vertically",
+          "tags": [
+            "REQ-047.3"
+          ]
+        },
+        {
+          "text": "Given a dealt Basic card registered as a state in the shared layout sweep, When the sweep measures it at 390 x 844 and 1280 x 800, Then the drill card is fully visible without vertical scrolling",
+          "tags": [
+            "REQ-047.3"
+          ]
+        }
+      ],
+      "dod": [
+        {
+          "text": "Each drawn hole card has an accessible name read by a screen reader (As announced as \"Ace of spades\")",
+          "tags": []
+        }
+      ],
+      "deps": [
+        "E04-S01"
+      ],
+      "notes": "Port limitholdem/src/ui/cards/PlayingCard.tsx and card-art.ts (SVG 60 x 84 viewBox, rank glyphs, suit symbols, aria-label via cardLabel). E05's Advanced card reuses the same component."
+    },
+    {
+      "key": "E04-S04",
+      "title": "Answer a Basic card with number keys",
+      "type": "feature",
+      "milestone": "M2",
+      "priority": "Medium",
+      "risk": "low",
+      "skeleton": false,
+      "role": "learner on a Mac",
+      "want": "to pick a tier with the keys 1 to 5",
+      "benefit": "I answer at full speed without reaching for the mouse",
+      "context": "Keyboard shortcuts for Basic answers: 1 Premium, 2 Strong, 3 Playable, 4 Speculative, 5 Trash; each shortcut is shown on its button. Every control on the Basic drill screen also works by keyboard alone (Tab focus, Enter/Space to activate). Advanced shortcuts (F, C or K, R) are E05's.",
+      "acs": [
+        {
+          "text": "Given a Basic card is waiting for an answer, When the learner presses 1, 2, 3, 4 or 5, Then Premium, Strong, Playable, Speculative or Trash respectively is picked and graded",
+          "tags": [
+            "REQ-046.3"
+          ]
+        },
+        {
+          "text": "Given a Basic card is shown, When the learner reads the answer buttons, Then each shows its shortcut: 1 Premium, 2 Strong, 3 Playable, 4 Speculative, 5 Trash",
+          "tags": [
+            "REQ-046.3"
+          ]
+        },
+        {
+          "text": "Given a Basic card is waiting for an answer, When the learner presses 0, 6 or F, Then no answer is picked and the card is unchanged",
+          "tags": [
+            "REQ-046.3"
+          ]
+        },
+        {
+          "text": "Given a keyboard-only learner on the Basic drill screen, When they Tab to each answer and press Enter or Space, Then that tier is picked, and every control on the screen is reachable with a visible focus indicator",
+          "tags": [
+            "REQ-046.3"
+          ]
+        }
+      ],
+      "dod": [],
+      "deps": [
+        "E04-S01"
+      ],
+      "notes": "Ignore shortcuts while a modifier key (Cmd/Ctrl/Alt) is held so browser shortcuts keep working."
+    }
+  ]
+}

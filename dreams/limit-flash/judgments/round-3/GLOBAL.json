@@ -1,0 +1,14 @@
+{
+  "scope": "GLOBAL",
+  "round": 3,
+  "clauses": [],
+  "findings": [
+    {"id": "J-GLOBAL-priority-inconsistent", "severity": "LOW", "class": "priority-sanity", "owner": "weaver", "location": "TASK-1.5",
+     "evidence": "TASK-1.5 (seeded random source) is still priority medium (live backlog) although it is an M1 prerequisite of high stories TASK-4.1, 1.6 and 7.2. Raised in rounds 1 and 2, not fixed.",
+     "fix": "Set TASK-1.5 to high."},
+    {"id": "J-GLOBAL-stale-story-map", "severity": "LOW", "class": "terminology-drift", "owner": "weaver", "location": "story-map.md release grid",
+     "evidence": "Header is now v1.4 / 207 clauses and the grid is labelled 'indicative only', and waves are renumbered. The grid cells still differ from the backlog: resume deck + discard prompt (TASK-7.6, 7.9), deck size (TASK-10.2, 7.13) and the full offline e2e (TASK-9.6) are m-1 (M2) in Backlog.md but sit in the M3 column; E10 shows '—' in M2.",
+     "fix": "Regenerate the release grid from the live backlog, or drop it in favour of the milestone list."}
+  ],
+  "summary": "Round-2 findings: HIGH hidden dependency FIXED (TASK-4.1 now depends on 2.1; TASK-6.1 on 2.1 and 2.2; ordinals 2.1=6000, 2.2=7000, 4.1=8000, 6.1=9000). MEDIUM FIXED (TASK-5.8 and 8.1 now depend on 2.9). Priority of TASK-1.5 and the grid part of story-map staleness remain (LOW). A script check of all story dependencies found none pointing to a later ordinal or later milestone and none to a missing task. M1 is a real end-to-end path (1.1-1.5, 2.1, 2.2, 4.1, 6.1: deployed Home -> Basic drill -> graded feedback -> Continue). Foundations and risk (chart, tiers, grading, deploy) come first. Goals G-1..G-5 trace to stories (1.2/1.8, 9.3, 9.4, 7.14, 2.4/9.6). No cross-epic duplicates or requirement gaps found. The 6 C3-NOM1 warnings are expected (later epics hold no M1 story) and not escalated."
+}

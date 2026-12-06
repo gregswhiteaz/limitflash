@@ -1,0 +1,63 @@
+---
+id: TASK-7.3
+title: Play a 20-card deck with a progress count
+status: To Do
+assignee: []
+created_date: '2026-12-06T05:19:00Z'
+updated_date: '2026-12-06T06:02:00Z'
+labels:
+  - dream-limit-flash
+milestone: m-1
+dependencies:
+  - TASK-7.15
+  - TASK-7.2
+  - TASK-7.1
+references:
+  - dreams/limit-flash/requirements.md
+documentation:
+  - doc-1
+  - doc-2
+parent_task_id: TASK-7
+priority: high
+type: feature
+ordinal: 46000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+As a learner, I want each Basic or Advanced drill dealt as a 20-card deck with my progress shown, so that I practise in short sessions with a clear end in sight.
+
+A deck started from Home (E07-S16 stores it and its answers) is dealt card by card; its default size is 20 (E07-S11 reads the Settings size in M2). The progress indicator reads '<answered> / <total>', where total is the deck size plus the extra retry cards added so far (retry cards are E07-S06). Due cards come first (E07-S02 composition: up to 60% of the deck, rounded down). Each answer updates the card's box (E07-S01): first answer Correct -> box 2 due in 1 day, otherwise box 1 due at once; so a card missed in one deck is dealt among the due cards of the next deck. After the last card the summary follows (E07-S04).
+
+## Requirements covered
+- REQ-023 (Must): Decks — When the user starts a drill, the app shall deal a deck of the chosen size and end it with a summary.
+- REQ-024 (Must): Spaced-repetition schedule — The app shall schedule each card with 5 Leitner boxes.
+- REQ-025 (Must): Deck composition — When the app builds a deck, the app shall fill it with due cards first and then new cards.
+
+Covers: REQ-023, REQ-024, REQ-025
+
+Plan key: E07-S03 · Dream: limit-flash
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Given a fresh install with no deck size stored, When the learner starts a Basic drill, Then a deck of 20 Basic cards is dealt and the progress indicator reads "0 / 20" [REQ-023.1, REQ-023.2]
+- [ ] #2 Given an Advanced deck of 20, When the learner has answered 7 cards, Then the progress indicator reads "7 / 20" [REQ-023.2]
+- [ ] #3 Given 4 Basic cards are due, When the learner starts a Basic drill, Then the first 4 cards dealt are those 4 due cards, oldest due first, and the other 16 are new cards [REQ-025.1, REQ-025.2]
+- [ ] #4 Given a Basic card never answered before, When it is answered Correct in a deck, Then the stored schedule puts it in box 2 due 1 day later [REQ-024.1, REQ-024.3]
+- [ ] #5 Given a Basic card answered Wrong in a finished deck, When the learner starts the next Basic drill straight away, Then that card is dealt among the due cards at the start of the deck [REQ-024.1, REQ-024.3]
+- [ ] #6 Given a deck in progress, When the learner continues after the 20th card's feedback, Then no further card is dealt and the deck ends [REQ-023.1]
+<!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [ ] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [ ] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [ ] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [ ] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [ ] #6 No new request to another origin is added [REQ-049.1]
+- [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
+- [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+<!-- DOD:END -->

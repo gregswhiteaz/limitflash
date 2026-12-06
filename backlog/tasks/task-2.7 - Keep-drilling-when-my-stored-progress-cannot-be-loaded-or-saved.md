@@ -1,0 +1,64 @@
+---
+id: TASK-2.7
+title: Keep drilling when my stored progress cannot be loaded or saved
+status: To Do
+assignee: []
+created_date: '2026-12-06T05:19:00Z'
+updated_date: '2026-12-06T06:02:00Z'
+labels:
+  - dream-limit-flash
+milestone: m-1
+dependencies:
+  - TASK-2.5
+references:
+  - dreams/limit-flash/requirements.md
+documentation:
+  - doc-1
+  - doc-2
+parent_task_id: TASK-2
+priority: high
+type: feature
+ordinal: 20000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+As a learner, I want a clear message with a way forward when my stored progress fails, so that a storage problem never stops me drilling or crashes the app.
+
+REQ-043.4: if stored data cannot be read, the app shows "Your progress couldn't be loaded" with a choice of Retry or Reset, and does not crash. REQ-043.7: Reset there asks for confirmation naming what will be deleted; settings that can be read are kept, otherwise they return to defaults. REQ-043.5: if storage is unavailable, the app shows "Progress won't be saved on this device" and drills still work (in-memory store with the same interface). Fit: fake-indexeddb corruption and unavailability tests.
+
+## Requirements covered
+- REQ-043 (Must): On-device storage — The app shall store answers, schedules, levels, highest rank reached, lesson ticks, settings and any unfinished deck in IndexedDB on the device.
+
+Covers: REQ-043
+
+## Notes
+Unavailable-storage mode runs on an in-memory store with the same interface; the Basic drill (E04) uses that interface unchanged.
+
+Plan key: E02-S06 · Dream: limit-flash
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Given stored data that cannot be read, When the app launches, Then it shows "Your progress couldn't be loaded" with the choices Retry and Reset, and no uncaught error is raised [REQ-043.4]
+- [ ] #2 Given that message and stored data that can now be read, When the learner picks Retry, Then the data is loaded and Home is shown [REQ-043.4]
+- [ ] #3 Given that message and stored data that still cannot be read, When the learner picks Retry, Then the same message is shown again [REQ-043.4]
+- [ ] #4 Given that message, When the learner picks Reset, Then the app asks for confirmation naming what will be deleted (answers, schedules, levels, ranks, lesson ticks and any unfinished deck), and Cancel returns to the message with nothing deleted [REQ-043.7]
+- [ ] #5 Given unreadable progress but readable settings, When the learner confirms Reset, Then the progress data is cleared, the settings keep their values and Home is shown with empty progress [REQ-043.7]
+- [ ] #6 Given unreadable progress and unreadable settings, When the learner confirms Reset, Then all stored data is cleared, settings return to their defaults (deck size 20, timer Off) and Home is shown with empty progress [REQ-043.7]
+- [ ] #7 Given IndexedDB is unavailable (missing, or opening it fails), When the app launches, Then it shows "Progress won't be saved on this device" [REQ-043.5]
+- [ ] #8 Given IndexedDB is unavailable, When a drill saves an answer record and reads the session's answers through the storage interface, Then the save succeeds without error and the record is readable until the app closes, so drills keep working [REQ-043.5]
+<!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [ ] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [ ] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [ ] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [ ] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [ ] #6 No new request to another origin is added [REQ-049.1]
+- [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
+- [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+<!-- DOD:END -->

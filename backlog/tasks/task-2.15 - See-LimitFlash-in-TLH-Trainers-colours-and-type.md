@@ -1,0 +1,62 @@
+---
+id: TASK-2.15
+title: See LimitFlash in TLH Trainer's colours and type
+status: To Do
+assignee: []
+created_date: '2026-12-06T05:30:00Z'
+updated_date: '2026-12-06T06:02:00Z'
+labels:
+  - dream-limit-flash
+milestone: m-1
+dependencies:
+  - TASK-2.1
+references:
+  - dreams/limit-flash/requirements.md
+documentation:
+  - doc-1
+  - doc-2
+  - doc-3
+parent_task_id: TASK-2
+priority: medium
+type: feature
+ordinal: 40000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+As a learner, I want LimitFlash to look like its sibling TLH Trainer, so that the two trainers feel like one family and I read them the same way.
+
+REQ-050.1: colours and type follow TLH Trainer's palette and font stack. TLH values (limitholdem/src/ui/styles.css :root and src/ui/theme.ts): background #0e0f12, text #f2f3f5, muted text #a7aeb8, surface #1a1d22, border #343a43, felt #2F6B4F, rail #24543E, font-family system-ui, sans-serif. Palette tokens live in one CSS file.
+
+## Requirements covered
+- REQ-049 (Should): Privacy — The app shall make no network request other than loading and updating its own files from its own origin.
+- REQ-050 (Should): Look and feel — The app shall use TLH Trainer's visual style and a sibling logo.
+
+Covers: REQ-049, REQ-050
+
+## Notes
+Palette source: limitholdem/src/ui/styles.css (:root) and src/ui/theme.ts BRAND.
+
+Plan key: E02-S15 · Dream: limit-flash
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Given the palette token file, When a unit test compares it with TLH Trainer's values, Then background is #0e0f12, text #f2f3f5, muted text #a7aeb8, surface #1a1d22, border #343a43, felt #2F6B4F and rail #24543E [REQ-050.1]
+- [ ] #2 Given Home, When its computed styles are read, Then the page background is #0e0f12, the text colour is #f2f3f5 and the font family is system-ui, sans-serif [REQ-050.1]
+- [ ] #3 Given Home, When a visual snapshot is taken at 375 x 667 and 1280 x 800, Then it matches the approved baseline snapshot [REQ-050.1]
+- [ ] #4 Given the production build, When it is scanned, Then it loads no web font file and no font from another origin [REQ-050.1, REQ-049.1]
+<!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [ ] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [ ] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [ ] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [ ] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [ ] #6 No new request to another origin is added [REQ-049.1]
+- [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
+- [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+<!-- DOD:END -->

@@ -1,0 +1,49 @@
+---
+id: TASK-7
+title: Review the deck
+status: To Do
+assignee: []
+created_date: '2026-12-06T05:19:00Z'
+updated_date: '2026-12-06T06:02:00Z'
+labels:
+  - epic
+  - dream-limit-flash
+dependencies:
+  - TASK-7.1
+  - TASK-7.2
+  - TASK-7.15
+  - TASK-7.3
+  - TASK-7.4
+  - TASK-7.5
+  - TASK-7.6
+  - TASK-7.7
+  - TASK-7.8
+  - TASK-7.9
+  - TASK-7.13
+  - TASK-7.10
+  - TASK-7.14
+  - TASK-7.11
+  - TASK-7.16
+  - TASK-7.12
+documentation:
+  - doc-1
+  - doc-2
+type: feature
+ordinal: 70
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+The learner plays short spaced-repetition decks that bring mistakes back, end with a summary, and can be resumed after an interruption.
+
+Done when: every child story is Done (this epic depends on all of its stories).
+
+Plan key: E07 · Dream: limit-flash
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Decks fill with due cards first and then edge-weighted new cards, and end with a summary [G-3]
+- [ ] #2 The next card appears within 100 ms p95 of Continue [G-4]
+<!-- AC:END -->

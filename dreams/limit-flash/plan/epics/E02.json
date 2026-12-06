@@ -1,0 +1,743 @@
+{
+  "epic": "E02",
+  "stories": [
+    {
+      "key": "E02-S01",
+      "title": "Open Home and start a Basic drill",
+      "type": "feature",
+      "milestone": "M1",
+      "priority": "High",
+      "risk": "medium",
+      "skeleton": true,
+      "role": "learner",
+      "want": "to start a Basic drill from Home as soon as the app opens",
+      "benefit": "I can drill the moment I launch LimitFlash",
+      "context": "Walking-skeleton Home: when the app opens it shows Home (REQ-010). Home's entries come from a route table (entry: id, label, path, order); in M1 only the Basic drill entry is registered, and the full ordered list comes in E02-S03. The Basic drill screen itself is built by E04 (same wave); here it is exercised through the route table, with a stub screen in tests. This story also creates the shared e2e helpers (axe scan, 320-1440 px scroll-width check) that later screens reuse. TLH palette and type (REQ-050.1) are E02-S15.",
+      "acs": [
+        {
+          "text": "Given a first visit to the app, When it opens, Then Home is shown with the heading \"LimitFlash\" and one entry per activity registered in the route table (in M1 only Basic drill, registered by TASK-4.1; a stub screen in this story's tests)",
+          "tags": [
+            "REQ-010.1"
+          ]
+        },
+        {
+          "text": "Given the Basic drill screen is registered in the route table (a stub screen in tests), When the learner picks Basic drill on Home, Then that screen opens and the learner can return to Home from it",
+          "tags": [
+            "REQ-010.1"
+          ]
+        }
+      ],
+      "dod": [
+        {
+          "text": "The shared layout sweep exists (one e2e spec that visits every screen and stub state registered with it and runs the axe scan, the 320-1440 px scroll-width check and the 44 x 44 CSS px control check), and Home passes all three (zero axe violations in Chromium and WebKit; scroll width never exceeds viewport at 320, 375, 390, 1280 and 1440 px)",
+          "tags": [
+            "REQ-046.1",
+            "REQ-047.2"
+          ]
+        },
+        {
+          "text": "An e2e that records every request while Home loads finds only requests to the app's own origin",
+          "tags": [
+            "REQ-049.1"
+          ]
+        }
+      ],
+      "deps": [
+        "E01-S01"
+      ],
+      "notes": "Use system fonts only (no web fonts). Keep the route table the single source for Home entries so each later screen adds one registration line."
+    },
+    {
+      "key": "E02-S02",
+      "title": "Reach the app on GitHub Pages after every green push to main",
+      "type": "feature",
+      "milestone": "M1",
+      "priority": "High",
+      "risk": "high",
+      "skeleton": true,
+      "role": "learner",
+      "want": "to open the latest checked build of LimitFlash at its public GitHub Pages address",
+      "benefit": "I can use it on my Mac and iPhone without running anything locally",
+      "context": "REQ-051: GitHub Actions builds the app and deploys it to GitHub Pages from the public repository on every push to main whose checks pass. The deploy job runs only after lint, typecheck, unit tests and e2e pass on main (REQ-051.1). The built app works under the Pages project path, for example /limitflash/ (REQ-051.2). CI itself is E01-S01.",
+      "acs": [
+        {
+          "text": "Given a push to main on which lint, typecheck, unit tests and e2e all pass, When the workflow runs, Then the deploy job publishes the build to GitHub Pages",
+          "tags": [
+            "REQ-051.1"
+          ]
+        },
+        {
+          "text": "Given a push to main on which any of lint, typecheck, unit tests or e2e fails, When the workflow runs, Then the deploy job does not run and the published site is unchanged",
+          "tags": [
+            "REQ-051.1"
+          ]
+        },
+        {
+          "text": "Given a push to a branch other than main or a pull request, When the workflow runs, Then nothing is deployed",
+          "tags": [
+            "REQ-051.1"
+          ]
+        },
+        {
+          "text": "Given the production build served under the path /limitflash/ with a stub Basic drill screen registered in the route table, When Home opens and the learner picks that entry, Then every asset loads from under /limitflash/ with no 404 and the stub screen opens (the real deployed Home-to-drill path is checked by TASK-6.1)",
+          "tags": [
+            "REQ-051.2"
+          ]
+        },
+        {
+          "text": "Given a successful deploy, When the e2e smoke spec runs against the deployed URL, Then Home shows the heading \"LimitFlash\"",
+          "tags": [
+            "REQ-051.2"
+          ]
+        }
+      ],
+      "dod": [
+        {
+          "text": "README states the public site URL and that deploys happen only from green pushes to main",
+          "tags": []
+        }
+      ],
+      "deps": [
+        "E01-S01",
+        "E02-S01"
+      ],
+      "notes": "Vite base '/limitflash/' (or from env for local preview). Use actions/upload-pages-artifact + actions/deploy-pages, pinned by SHA like TLH's ci.yml, with `needs:` on the check jobs and `if: github.ref == 'refs/heads/main' && github.event_name == 'push'`."
+    },
+    {
+      "key": "E02-S03",
+      "title": "Choose any shipped activity from Home",
+      "type": "feature",
+      "milestone": "M2",
+      "priority": "High",
+      "risk": "low",
+      "skeleton": false,
+      "role": "learner",
+      "want": "to see every available LimitFlash activity listed on Home",
+      "benefit": "I can go straight to any drill or the chart",
+      "context": "REQ-010.1 describes the released Home: Learn, Basic drill, Advanced drill, Focus drill, Chart, Progress and Settings, in that order. Each entry appears only when its screen is registered in the route table, so no entry ever points at a screen that does not exist. This story makes Home's entry list fully route-table driven (ordered by the REQ-010.1 order) and is tested with stub screens. Each screen story registers its own entry and carries its own Home-entry AC tagged REQ-010.1 (Advanced drill E05, Chart E08-S01, Learn E03, Focus drill E10, Progress E09, Settings E10). Rank on Home (REQ-010.2), Resume deck (REQ-010.3) and Start here (REQ-010.4) belong to E09, E07 and E03.",
+      "acs": [
+        {
+          "text": "Given a route table with any subset of the seven activities registered, When Home is rendered, Then it lists exactly one entry per registered activity, ordered as Learn, Basic drill, Advanced drill, Focus drill, Chart, Progress, Settings, and no entry for an unregistered activity",
+          "tags": [
+            "REQ-010.1"
+          ]
+        },
+        {
+          "text": "Given a test route table holding stub screens for all seven activities, When the learner picks each Home entry in turn, Then that activity's stub screen opens and the learner can return to Home from it",
+          "tags": [
+            "REQ-010.1"
+          ]
+        },
+        {
+          "text": "Given a route table registration whose activity is not one of the seven REQ-010.1 activities, When the route-table test runs, Then it fails and names the entry",
+          "tags": [
+            "REQ-010.1"
+          ]
+        },
+        {
+          "text": "Given a test route table holding all seven activities, When Home is rendered at widths 320 and 1440 px, Then all seven entries show in the REQ-010.1 order, none is cut off and the page does not scroll horizontally",
+          "tags": [
+            "REQ-010.1",
+            "REQ-047.2"
+          ]
+        },
+        {
+          "text": "Given Home with all seven stub entries, When the axe scan runs in Chromium and WebKit, Then it reports zero violations",
+          "tags": [
+            "REQ-046.1"
+          ]
+        }
+      ],
+      "dod": [],
+      "deps": [
+        "E02-S01"
+      ],
+      "notes": "Route table entry: {id, label, path, order}. Adding an activity's entry is one registration line in the story that ships its screen. Export the route table so the all-screen helpers (E02-S12, E02-S13) iterate it."
+    },
+    {
+      "key": "E02-S04",
+      "title": "Keep my progress on this device across restarts",
+      "type": "feature",
+      "milestone": "M2",
+      "priority": "High",
+      "risk": "high",
+      "skeleton": false,
+      "role": "learner",
+      "want": "my answers kept on this device after I close the app or restart the device",
+      "benefit": "my mastery builds up over many sessions",
+      "context": "REQ-043: answers, schedules, levels, highest rank reached, lesson ticks, settings and any unfinished deck are stored in IndexedDB on the device. Data survives closing the app and restarting the device (043.1). The app requests persistent storage with navigator.storage.persist on first launch (043.2). Progress is never sent off the device (043.6). Answer records (shape from E01-S10, REQ-042) are kept until a progress reset (042.3); the reset itself is E09's. Deck records (REQ-057) are written by E07 using this store. Fit: fake-indexeddb tests; storage round-trips 1,000 records; e2e restart test with fixture records written through the storage interface (no drill needed). The in-app restart e2e (answer a card in a drill, restart, record still stored) belongs to E07-S16, which writes answer records.",
+      "acs": [
+        {
+          "text": "Given 1,000 answer records saved, When the store is closed and opened again, Then all 1,000 records read back identical and in answer order",
+          "tags": [
+            "REQ-043.1",
+            "REQ-042.3"
+          ]
+        },
+        {
+          "text": "Given 3 fixture answer records saved through the storage interface, When the browser context is closed and the app is launched again (e2e restart), Then the same 3 records read back through the storage interface unchanged",
+          "tags": [
+            "REQ-043.1"
+          ]
+        },
+        {
+          "text": "Given a settings value, a lesson tick, a schedule, a level, the highest rank and an unfinished deck saved through the storage interface, When the store is closed and opened again, Then each reads back with the same value",
+          "tags": [
+            "REQ-043.1"
+          ]
+        },
+        {
+          "text": "Given a first launch on a device, When the app starts, Then it calls navigator.storage.persist exactly once, and the app works whether the browser grants or refuses it",
+          "tags": [
+            "REQ-043.2"
+          ]
+        },
+        {
+          "text": "Given 10 fixture answer records stored, When the store is opened and closed over 3 simulated launches and 5 further fixture records are saved through the storage interface, Then all 15 records are present and none of the first 10 is removed or changed",
+          "tags": [
+            "REQ-042.3"
+          ]
+        },
+        {
+          "text": "Given every request is recorded in the e2e, When the app is launched and fixture answer records, a schedule and a setting are saved through the storage interface, Then no request leaves the app's origin and no request body carries stored progress",
+          "tags": [
+            "REQ-043.6"
+          ]
+        }
+      ],
+      "dod": [],
+      "deps": [
+        "E01-S10"
+      ],
+      "notes": "Reuse the pattern of limitholdem/src/storage (hand-store.ts, persistent-storage.ts, migrations.ts). Keep the storage module behind an interface so pure modules never import it (REQ-048.1). Record 'already requested persist' in the store so later launches skip the call. All ACs use fixture records through the storage interface; the drill-driven restart e2e is owned by E07-S16."
+    },
+    {
+      "key": "E02-S05",
+      "title": "Keep my progress when the app's data format changes",
+      "type": "feature",
+      "milestone": "M2",
+      "priority": "High",
+      "risk": "high",
+      "skeleton": false,
+      "role": "learner",
+      "want": "my stored progress migrated when a new app version changes its data format",
+      "benefit": "an update never wipes my history",
+      "context": "REQ-043.3: stored data carries a schema version; on an app update with a newer schema the data is migrated without losing records. Fit: fake-indexeddb migration tests.",
+      "acs": [
+        {
+          "text": "Given a new store, When it is created, Then it carries the current schema version number",
+          "tags": [
+            "REQ-043.3"
+          ]
+        },
+        {
+          "text": "Given a store at schema version 1 holding 1,000 answer records, lesson ticks and settings, When the app with schema version 2 opens it, Then the store is at version 2 and every record, tick and setting is still present with the same values",
+          "tags": [
+            "REQ-043.3"
+          ]
+        },
+        {
+          "text": "Given a store two versions behind, When the newest app opens it, Then each migration step runs in order and no record is lost",
+          "tags": [
+            "REQ-043.3"
+          ]
+        },
+        {
+          "text": "Given a migration step that throws part-way, When the app opens the store, Then the store is left at its old version with all its data unchanged",
+          "tags": [
+            "REQ-043.3"
+          ]
+        }
+      ],
+      "dod": [],
+      "deps": [
+        "E02-S04"
+      ],
+      "notes": "Version 2 can be a test-only fixture migration. A store from a newer schema than the app knows should be treated as unreadable (E02-S06)."
+    },
+    {
+      "key": "E02-S06",
+      "title": "Keep drilling when my stored progress cannot be loaded or saved",
+      "type": "feature",
+      "milestone": "M2",
+      "priority": "High",
+      "risk": "medium",
+      "skeleton": false,
+      "role": "learner",
+      "want": "a clear message with a way forward when my stored progress fails",
+      "benefit": "a storage problem never stops me drilling or crashes the app",
+      "context": "REQ-043.4: if stored data cannot be read, the app shows \"Your progress couldn't be loaded\" with a choice of Retry or Reset, and does not crash. REQ-043.7: Reset there asks for confirmation naming what will be deleted; settings that can be read are kept, otherwise they return to defaults. REQ-043.5: if storage is unavailable, the app shows \"Progress won't be saved on this device\" and drills still work (in-memory store with the same interface). Fit: fake-indexeddb corruption and unavailability tests.",
+      "acs": [
+        {
+          "text": "Given stored data that cannot be read, When the app launches, Then it shows \"Your progress couldn't be loaded\" with the choices Retry and Reset, and no uncaught error is raised",
+          "tags": [
+            "REQ-043.4"
+          ]
+        },
+        {
+          "text": "Given that message and stored data that can now be read, When the learner picks Retry, Then the data is loaded and Home is shown",
+          "tags": [
+            "REQ-043.4"
+          ]
+        },
+        {
+          "text": "Given that message and stored data that still cannot be read, When the learner picks Retry, Then the same message is shown again",
+          "tags": [
+            "REQ-043.4"
+          ]
+        },
+        {
+          "text": "Given that message, When the learner picks Reset, Then the app asks for confirmation naming what will be deleted (answers, schedules, levels, ranks, lesson ticks and any unfinished deck), and Cancel returns to the message with nothing deleted",
+          "tags": [
+            "REQ-043.7"
+          ]
+        },
+        {
+          "text": "Given unreadable progress but readable settings, When the learner confirms Reset, Then the progress data is cleared, the settings keep their values and Home is shown with empty progress",
+          "tags": [
+            "REQ-043.7"
+          ]
+        },
+        {
+          "text": "Given unreadable progress and unreadable settings, When the learner confirms Reset, Then all stored data is cleared, settings return to their defaults (deck size 20, timer Off) and Home is shown with empty progress",
+          "tags": [
+            "REQ-043.7"
+          ]
+        },
+        {
+          "text": "Given IndexedDB is unavailable (missing, or opening it fails), When the app launches, Then it shows \"Progress won't be saved on this device\"",
+          "tags": [
+            "REQ-043.5"
+          ]
+        },
+        {
+          "text": "Given IndexedDB is unavailable, When a drill saves an answer record and reads the session's answers through the storage interface, Then the save succeeds without error and the record is readable until the app closes, so drills keep working",
+          "tags": [
+            "REQ-043.5"
+          ]
+        }
+      ],
+      "dod": [],
+      "deps": [
+        "E02-S04"
+      ],
+      "notes": "Unavailable-storage mode runs on an in-memory store with the same interface; the Basic drill (E04) uses that interface unchanged."
+    },
+    {
+      "key": "E02-S07",
+      "title": "Install LimitFlash as an app on my Mac and iPhone",
+      "type": "feature",
+      "milestone": "M2",
+      "priority": "High",
+      "risk": "high",
+      "skeleton": false,
+      "role": "learner",
+      "want": "to install LimitFlash as a standalone app on each of my devices",
+      "benefit": "it opens like a native app without browser controls",
+      "context": "REQ-011: the manifest names the app \"LimitFlash\", sets display standalone and provides icons at 192 and 512 px plus an Apple touch icon at 180 px (011.1). Chrome on macOS offers Install (011.2). Safari on macOS adds it with File > Add to Dock and Safari on iOS with Share > Add to Home Screen; both open without browser controls (011.3). Until the REQ-055 logo icons exist, placeholder icons (the text \"LF\" on the app colour) are present at 180, 192 and 512 px (011.4). Fit: build test of the manifest and icon files; manual install on both devices recorded here.",
+      "acs": [
+        {
+          "text": "Given the production build, When the manifest is validated, Then name is \"LimitFlash\", display is \"standalone\", it lists icons of 192 x 192 and 512 x 512 px, and index.html links an Apple touch icon of 180 x 180 px",
+          "tags": [
+            "REQ-011.1"
+          ]
+        },
+        {
+          "text": "Given the production build, When the icon files are read, Then placeholder icons showing \"LF\" on the app colour exist at exactly 180, 192 and 512 px and every icon the manifest or index.html names exists",
+          "tags": [
+            "REQ-011.4"
+          ]
+        },
+        {
+          "text": "Given the deployed site under /limitflash/, When the manifest's start_url and scope are read, Then both point inside /limitflash/",
+          "tags": [
+            "REQ-011.1",
+            "REQ-051.2"
+          ]
+        }
+      ],
+      "dod": [
+        {
+          "text": "Manual release check, recorded in this story with date and browser version: in current Chrome on macOS the deployed site offers Install and the installed app opens in its own window without browser controls",
+          "tags": [
+            "REQ-011.2"
+          ]
+        },
+        {
+          "text": "Manual release check, recorded with date and browser version: in Safari 17+ on macOS, File > Add to Dock adds the app and it opens from the Dock without browser controls",
+          "tags": [
+            "REQ-011.3"
+          ]
+        },
+        {
+          "text": "Manual release check, recorded with date and iOS version: in Safari on iOS, Share > Add to Home Screen adds the app and it opens from the Home Screen without browser controls",
+          "tags": [
+            "REQ-011.3"
+          ]
+        }
+      ],
+      "deps": [
+        "E02-S02"
+      ],
+      "notes": "TLH Trainer emits the manifest and icons from a Vite plugin (limitholdem/tools/pwa/install-plugin.ts, app-icons.ts); the placeholder icons can be generated the same way."
+    },
+    {
+      "key": "E02-S08",
+      "title": "Launch the app with no network after the first visit",
+      "type": "feature",
+      "milestone": "M2",
+      "priority": "High",
+      "risk": "high",
+      "skeleton": false,
+      "role": "learner",
+      "want": "to launch LimitFlash with no network after my first visit",
+      "benefit": "I can drill anywhere, such as on a plane or in a casino with no signal",
+      "context": "REQ-045: a service worker caches every asset the app needs on the first visit (045.1); with the network off, Home is interactive within 2 s of launch (Playwright, cached) (045.2). The full offline e2e across a deck, a lesson, the chart viewer and Progress (045.3) is E09's. Must work under the Pages project path (REQ-051.2). G-5.",
+      "acs": [
+        {
+          "text": "Given a first visit has finished, When the service worker's cache is compared with the build output, Then every built asset (HTML, scripts, styles, chart data, manifest and icons) is cached",
+          "tags": [
+            "REQ-045.1"
+          ]
+        },
+        {
+          "text": "Given a first visit has finished and the network is then turned off, When the app is launched again in Chromium and WebKit, Then Home is interactive within 2 s",
+          "tags": [
+            "REQ-045.2"
+          ]
+        },
+        {
+          "text": "Given the network is off after a first visit, When the app is launched and every screen registered in the route table is opened, Then each screen and the bundled chart data load from the cache with no failed request",
+          "tags": [
+            "REQ-045.1"
+          ]
+        },
+        {
+          "text": "Given the app is served under /limitflash/, When the service worker registers, Then its scope is /limitflash/ and offline launch works at that path",
+          "tags": [
+            "REQ-045.1",
+            "REQ-051.2"
+          ]
+        }
+      ],
+      "dod": [],
+      "deps": [
+        "E02-S02",
+        "E01-S02"
+      ],
+      "notes": "TLH Trainer's precache plugin hashes the written files into the service worker (limitholdem/tools/pwa/precache-plugin.ts, src/pwa/service-worker.js, register-service-worker.ts). Same-origin only."
+    },
+    {
+      "key": "E02-S09",
+      "title": "Block every request to another origin",
+      "type": "feature",
+      "milestone": "M2",
+      "priority": "Medium",
+      "risk": "medium",
+      "skeleton": false,
+      "role": "learner",
+      "want": "the app to load nothing from any other website",
+      "benefit": "nobody can track my practice and nothing leaks off my device",
+      "context": "REQ-049: no network request other than loading and updating the app's own files from its own origin. No analytics, tracking, fonts or scripts from other origins (049.1). A Content Security Policy limits scripts, styles, images and connections to the app's origin (049.2). GitHub Pages cannot set headers, so the CSP is a meta tag. Fit: e2e records all requests during a deck and finds only same-origin ones.",
+      "acs": [
+        {
+          "text": "Given the production build, When index.html is read, Then its Content Security Policy limits script-src, style-src, img-src and connect-src to 'self' with no other origin allowed",
+          "tags": [
+            "REQ-049.2"
+          ]
+        },
+        {
+          "text": "Given the deployed build, When a page script tries to fetch from another origin or load a script or image from another origin, Then the browser blocks it and reports a CSP violation",
+          "tags": [
+            "REQ-049.2"
+          ]
+        },
+        {
+          "text": "Given every request is recorded, When the learner opens Home and every screen registered in the route table (stub screens in this story's tests), Then every request is to the app's own origin; later screen stories keep this through the global DoD",
+          "tags": [
+            "REQ-049.1"
+          ]
+        },
+        {
+          "text": "Given the production build output, When it is scanned for references to other origins, Then it contains no analytics, tracking, font or script URL from another origin",
+          "tags": [
+            "REQ-049.1"
+          ]
+        }
+      ],
+      "dod": [],
+      "deps": [
+        "E02-S02"
+      ],
+      "notes": "See limitholdem/tools/privacy/csp-plugin.ts (CSP injected before the precache hashes files) and its CSP-free e2e server switch. Inline styles from React need style-src handling; prefer CSS files over inline style attributes."
+    },
+    {
+      "key": "E02-S10",
+      "title": "Recognise LimitFlash by its own logo icon",
+      "type": "feature",
+      "milestone": "M3",
+      "priority": "Medium",
+      "risk": "low",
+      "skeleton": false,
+      "role": "learner",
+      "want": "LimitFlash's installed icon to show its own logo in the TLH Trainer family style",
+      "benefit": "I can tell it apart from TLH Trainer on my Dock and Home Screen",
+      "context": "REQ-050.3: the logo is a LimitFlash variant of the TLH Trainer logo (limitholdem/src/assets/tlh-logo.jpg), used for the app icons; user sign-off on the logo. REQ-055.1: icons exist at 180, 192 and 512 px plus a maskable 512 px icon, generated from the logo; build test checks each file and size. These replace the REQ-011.4 placeholders.",
+      "acs": [
+        {
+          "text": "Given the LimitFlash logo, When the user reviews it beside the TLH Trainer logo, Then the user signs off that it is a LimitFlash variant of the TLH Trainer logo (sign-off recorded in this story)",
+          "tags": [
+            "REQ-050.3"
+          ]
+        },
+        {
+          "text": "Given the production build, When the icon files are checked, Then icons generated from the LimitFlash logo exist at 180, 192 and 512 px plus a maskable 512 px icon, each at its exact size",
+          "tags": [
+            "REQ-055.1"
+          ]
+        },
+        {
+          "text": "Given the production build, When the manifest is read, Then its icons are the logo icons at 192 and 512 px plus the 512 px icon with purpose \"maskable\", and index.html's Apple touch icon is the 180 px logo icon",
+          "tags": [
+            "REQ-055.1",
+            "REQ-050.3"
+          ]
+        },
+        {
+          "text": "Given the production build, When the icon files are listed, Then none of the \"LF\" placeholder icons remains",
+          "tags": [
+            "REQ-050.3"
+          ]
+        }
+      ],
+      "dod": [
+        {
+          "text": "Logo source file is committed under src/assets with the generator that produces the icon sizes",
+          "tags": []
+        }
+      ],
+      "deps": [
+        "E02-S07"
+      ],
+      "notes": "Generate sizes from one source image at build time like limitholdem/tools/pwa/app-icons.ts; keep the maskable icon's artwork inside the safe zone."
+    },
+    {
+      "key": "E02-S11",
+      "title": "Update to a new version without losing progress",
+      "type": "feature",
+      "milestone": "M3",
+      "priority": "Medium",
+      "risk": "medium",
+      "skeleton": false,
+      "role": "learner",
+      "want": "to be told on Home when a new version is ready to load",
+      "benefit": "I get fixes on both devices and keep all my progress",
+      "context": "REQ-053.1: when the service worker finds a new version, Home shows \"Update available\" with a Reload button. REQ-053.3: data stored by the older version is kept (REQ-043.3 migration, E02-S05). Never reloading during a deck (REQ-053.2) is E07's. Fit: e2e serves two builds in turn and checks the notice and kept data.",
+      "acs": [
+        {
+          "text": "Given build N is installed and build N+1 is then served, When the service worker finds N+1 and the learner is on Home, Then Home shows \"Update available\" with a Reload button",
+          "tags": [
+            "REQ-053.1"
+          ]
+        },
+        {
+          "text": "Given no newer build is served, When the learner opens Home, Then no update notice is shown",
+          "tags": [
+            "REQ-053.1"
+          ]
+        },
+        {
+          "text": "Given the update notice, When the learner picks Reload, Then the app reloads as build N+1 and Home no longer shows the notice",
+          "tags": [
+            "REQ-053.1"
+          ]
+        },
+        {
+          "text": "Given answers, lesson ticks and settings stored by build N, When the learner reloads into build N+1, Then all of them are still present with the same values",
+          "tags": [
+            "REQ-053.3"
+          ]
+        },
+        {
+          "text": "Given build N+1 has a newer schema version than build N, When the learner reloads into N+1, Then the stored data is migrated and no record is lost",
+          "tags": [
+            "REQ-053.3"
+          ]
+        }
+      ],
+      "dod": [],
+      "deps": [
+        "E02-S05",
+        "E02-S08"
+      ],
+      "notes": "TLH Trainer has the same flow: limitholdem/src/pwa/update-notice.ts and tools/e2e/serve-updates.ts / update-server.ts serve builds N and N+1."
+    },
+    {
+      "key": "E02-S12",
+      "title": "Tap every control comfortably on an iPhone",
+      "type": "feature",
+      "milestone": "M3",
+      "priority": "Medium",
+      "risk": "low",
+      "skeleton": false,
+      "role": "learner",
+      "want": "every control large enough to tap accurately",
+      "benefit": "I don't mis-tap answers on my phone",
+      "context": "REQ-046.4: touch targets are at least 44 x 44 CSS px, on every screen. This story builds a route-table-driven e2e that visits every screen registered in the route table at 375 x 667 and measures every interactive element; it is proven with stub screens. Screens shipped later are covered automatically once registered, and each screen story's own checks run under the global DoD. The helper also supports registered fixture states (stub states) so screens that need setup are measured; this story proves it with stubs of the drill card, feedback, deck summary and resume prompt. The global DoD item (every new or changed control, answer buttons, Continue, summary and resume actions included, measures at least 44 x 44 CSS px [REQ-046.4]) makes each later screen story register and pass its real states.",
+      "acs": [
+        {
+          "text": "Given every screen registered in the route table (Home included), When the touch-target e2e runs at 375 x 667, Then every interactive element on each screen measures at least 44 x 44 CSS px",
+          "tags": [
+            "REQ-046.4"
+          ]
+        },
+        {
+          "text": "Given a stub screen with one interactive element of 40 x 40 CSS px registered in a test route table, When the touch-target e2e runs, Then it fails and names the screen and the element",
+          "tags": [
+            "REQ-046.4"
+          ]
+        },
+        {
+          "text": "Given a stub screen registered in a test route table, When the touch-target e2e runs, Then that screen is visited and measured without any change to the check",
+          "tags": [
+            "REQ-046.4"
+          ]
+        },
+        {
+          "text": "Given fixture screen states registered as stub states with the helper (a dealt Basic drill card with its 5 answer buttons, a dealt Advanced card with Fold, Call and Raise and a BB limpers card with Check and Raise, feedback with Continue, a deck summary with its actions, and the resume prompt with its actions), When the touch-target e2e runs at 375 x 667, Then each state is visited and every interactive element in it measures at least 44 x 44 CSS px",
+          "tags": [
+            "REQ-046.4"
+          ]
+        }
+      ],
+      "dod": [],
+      "deps": [
+        "E02-S03"
+      ],
+      "notes": "Inline text links inside sentences are exempt under WCAG 2.5.8 only if the requirement owner agrees; the clause says every touch target, so prefer padding. Later stories replace the stub states with their real fixture states and the global DoD item binds them to the 44 px check."
+    },
+    {
+      "key": "E02-S13",
+      "title": "Use every screen with assistive technology",
+      "type": "feature",
+      "milestone": "M3",
+      "priority": "Medium",
+      "risk": "low",
+      "skeleton": false,
+      "role": "learner",
+      "want": "every LimitFlash screen to pass an accessibility scan",
+      "benefit": "I can use the app with VoiceOver, zoom or keyboard on either device",
+      "context": "REQ-046.1: an axe scan of every screen reports zero violations (WCAG 2.1 AA). Each story scans its own screens through the global DoD; this story adds one route-table-driven e2e that walks every screen registered in the route table, plus the states E02 owns (storage error messages, update notice), in one run so a regression anywhere fails CI. Proven with stub screens; later screens join the run when registered.",
+      "acs": [
+        {
+          "text": "Given every screen registered in the route table plus the storage error messages and the update notice, When the all-screen axe scan runs in Chromium and WebKit, Then it reports zero violations",
+          "tags": [
+            "REQ-046.1"
+          ]
+        },
+        {
+          "text": "Given a stub screen with one deliberate axe violation registered in a test route table, When the all-screen scan runs, Then the run fails and names the screen and rule",
+          "tags": [
+            "REQ-046.1"
+          ]
+        },
+        {
+          "text": "Given a stub screen registered in a test route table, When the all-screen scan runs, Then that screen is scanned without any change to the scan",
+          "tags": [
+            "REQ-046.1"
+          ]
+        }
+      ],
+      "dod": [],
+      "deps": [
+        "E02-S03",
+        "E02-S06",
+        "E02-S11"
+      ],
+      "notes": "Reuse the axe helper from E02-S01 and the exported route table from E02-S03."
+    },
+    {
+      "key": "E02-S14",
+      "title": "Read how to set up and install LimitFlash",
+      "type": "feature",
+      "milestone": "M3",
+      "priority": "Medium",
+      "risk": "low",
+      "skeleton": false,
+      "role": "learner",
+      "want": "a README that explains how to install LimitFlash on each of my devices",
+      "benefit": "I can install it on a new device without guessing",
+      "context": "REQ-054.1: a LICENSE file states copyright by the owner with all rights reserved and no licence granted (public repository). REQ-054.2: the README lists setup, every npm command, and how to install the app on a Mac and on an iPhone.",
+      "acs": [
+        {
+          "text": "Given the repository, When LICENSE is read, Then it states copyright by the owner, that all rights are reserved, and that no licence is granted",
+          "tags": [
+            "REQ-054.1"
+          ]
+        },
+        {
+          "text": "Given the README, When it is read, Then it lists setup steps and how to install the app on a Mac (Chrome Install, Safari File > Add to Dock) and on an iPhone (Safari Share > Add to Home Screen)",
+          "tags": [
+            "REQ-054.2"
+          ]
+        },
+        {
+          "text": "Given the scripts in package.json, When a docs test compares them with the README, Then every npm command is listed in the README",
+          "tags": [
+            "REQ-054.2"
+          ]
+        }
+      ],
+      "dod": [],
+      "deps": [
+        "E02-S07"
+      ],
+      "notes": ""
+    },
+    {
+      "key": "E02-S15",
+      "title": "See LimitFlash in TLH Trainer's colours and type",
+      "type": "feature",
+      "milestone": "M2",
+      "priority": "Medium",
+      "risk": "low",
+      "skeleton": false,
+      "role": "learner",
+      "want": "LimitFlash to look like its sibling TLH Trainer",
+      "benefit": "the two trainers feel like one family and I read them the same way",
+      "context": "REQ-050.1: colours and type follow TLH Trainer's palette and font stack. TLH values (limitholdem/src/ui/styles.css :root and src/ui/theme.ts): background #0e0f12, text #f2f3f5, muted text #a7aeb8, surface #1a1d22, border #343a43, felt #2F6B4F, rail #24543E, font-family system-ui, sans-serif. Palette tokens live in one CSS file.",
+      "acs": [
+        {
+          "text": "Given the palette token file, When a unit test compares it with TLH Trainer's values, Then background is #0e0f12, text #f2f3f5, muted text #a7aeb8, surface #1a1d22, border #343a43, felt #2F6B4F and rail #24543E",
+          "tags": [
+            "REQ-050.1"
+          ]
+        },
+        {
+          "text": "Given Home, When its computed styles are read, Then the page background is #0e0f12, the text colour is #f2f3f5 and the font family is system-ui, sans-serif",
+          "tags": [
+            "REQ-050.1"
+          ]
+        },
+        {
+          "text": "Given Home, When a visual snapshot is taken at 375 x 667 and 1280 x 800, Then it matches the approved baseline snapshot",
+          "tags": [
+            "REQ-050.1"
+          ]
+        },
+        {
+          "text": "Given the production build, When it is scanned, Then it loads no web font file and no font from another origin",
+          "tags": [
+            "REQ-050.1",
+            "REQ-049.1"
+          ]
+        }
+      ],
+      "dod": [],
+      "deps": [
+        "E02-S01"
+      ],
+      "notes": "Palette source: limitholdem/src/ui/styles.css (:root) and src/ui/theme.ts BRAND."
+    }
+  ]
+}

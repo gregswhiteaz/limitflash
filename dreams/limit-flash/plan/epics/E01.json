@@ -1,0 +1,657 @@
+{
+  "epic": "E01",
+  "stories": [
+    {
+      "key": "E01-S01",
+      "title": "Bootstrap a self-checking project with CI",
+      "type": "task",
+      "milestone": "M1",
+      "priority": "High",
+      "risk": "high",
+      "skeleton": true,
+      "context": "Tracer-bullet setup that every story builds on. Static web app: strict TypeScript, Vite + React, ESLint + Prettier, Vitest with coverage, Playwright in Chromium and WebKit. Each check is one npm command that exits non-zero on failure (lint, typecheck, test, e2e). GitHub Actions runs lint+typecheck, unit tests with coverage and e2e as parallel jobs on every push and pull request; any failing check fails the run. CI is lean from day one (doit Lean CI rule): Playwright jobs use the official Playwright container image, no custom install/retry scripts, coverage once, tooling tests gated by path plus a daily run, and an opt-in slow group (`npm run test:slow`, `npm run e2e:slow`) for speed checks. Pure modules (chart reading, tiers, grading, prior-action generation, scheduling, deck building, mastery, rank) live in one folder that a lint rule keeps free of React, DOM and storage imports. Coverage: >= 90% lines in pure modules and >= 70% overall, enforced. e2e projects: Chromium and WebKit at 375 x 667, 390 x 844 and 1280 x 800. Includes a minimal app shell page (app root only, no product content) and one smoke e2e spec that loads it and runs an axe scan, so `npm run e2e` has something to run before E02 ships Home. The Pages deploy job and the Home screen come from E02. Enabler: unblocks E01-S02 (chart), E01-S12 (random source), E02-S01 and E02-S02.",
+      "acs": [
+        {
+          "text": "Given a fresh clone with dependencies installed, When the developer runs `npm run lint`, `npm run typecheck`, `npm test` and `npm run e2e` on a clean tree, Then each command runs its check alone and exits 0",
+          "tags": [
+            "REQ-052.2"
+          ]
+        },
+        {
+          "text": "Given one deliberately introduced lint error, type error, failing unit test or failing e2e spec, When the matching npm command runs, Then it exits non-zero",
+          "tags": [
+            "REQ-052.2"
+          ]
+        },
+        {
+          "text": "Given a push or a pull request, When the CI workflow runs, Then lint+typecheck, unit tests and e2e (with the axe scan) run as parallel jobs, each with a 30-minute limit, coverage is measured once in a single job, and a deliberately failing test fails the whole run",
+          "tags": [
+            "REQ-052.1"
+          ]
+        },
+        {
+          "text": "Given the app shell page (app root only) and its smoke e2e spec (page loads, app root is visible, axe scan finds no violations), When `npm run e2e` runs, Then the smoke spec runs and passes in Chromium and WebKit at 375 x 667, 390 x 844 and 1280 x 800, while any other spec runs only in Chromium and WebKit at 375 x 667 unless it is the layout sweep",
+          "tags": [
+            "REQ-047.1"
+          ]
+        },
+        {
+          "text": "Given TypeScript strict mode is on, When a file with an implicit any, one ESLint warning or one unformatted line is added, Then typecheck or lint fails (ESLint runs with zero warnings allowed and Prettier in check mode)",
+          "tags": [
+            "REQ-048.4"
+          ]
+        },
+        {
+          "text": "Given a pure module that imports React, a DOM API (document, window, navigator) or the storage code, When lint runs, Then lint fails and names the forbidden import",
+          "tags": [
+            "REQ-048.1"
+          ]
+        },
+        {
+          "text": "Given line coverage below 90% in pure modules or below 70% overall, When `npm test` runs locally or in CI, Then it exits non-zero",
+          "tags": [
+            "REQ-048.2"
+          ]
+        },
+        {
+          "text": "Given tooling tests (those that spawn processes or test tools/, config files or .github/), When a push changes no file under those paths, Then CI skips them, and When a push changes one of them or the daily scheduled run starts, Then they run",
+          "tags": [
+            "REQ-052.1"
+          ]
+        }
+      ],
+      "dod": [
+        {
+          "text": "README lists the npm commands lint, typecheck, test and e2e",
+          "tags": []
+        }
+      ],
+      "deps": [],
+      "notes": "Mirror TLH Trainer's toolchain (limitholdem/package.json) and the job shape of its post-TASK-1.50 .github/workflows/ci.yml, but NOT its tools/ci apt-archive/retry scripts (use the Playwright container image instead): Vite 8, React 19, Vitest 5 + @vitest/coverage-v8, Playwright 1.65 + @axe-core/playwright, typescript-eslint, eslint-config-prettier, fast-check, fake-indexeddb, Node from .nvmrc, actions pinned by SHA. Pure-module rule: ESLint no-restricted-imports / no-restricted-globals scoped to e.g. src/core/**. Coverage thresholds per glob in vitest config.",
+      "role": "learner",
+      "want": "LimitFlash built on a project that checks itself on every change",
+      "benefit": "the chart answers, grades and screens I rely on stay correct as features are added"
+    },
+    {
+      "key": "E01-S02",
+      "title": "Read any chart cell from the bundled full-ring chart",
+      "type": "task",
+      "milestone": "M1",
+      "priority": "High",
+      "risk": "high",
+      "skeleton": true,
+      "role": "learner",
+      "want": "every answer to come from one verified copy of TLH Trainer's full-ring chart",
+      "benefit": "I can trust that LimitFlash teaches exactly what TLH Trainer plays",
+      "context": "Bundle a byte-for-byte copy of limitholdem/src/advice/charts/full-ring.json (format tlh-preflop-chart, version 1, 52 spots, each a 13-row grid of 13 tokens) with a manifest beside it recording source path, version and SHA-256. A test fails when the file's SHA-256 differs from the manifest. Grid tokens: `X` = action X, not borderline, no alternative; `X*/Y` = action X, borderline, alternative Y; letters F/C/R = fold/call/raise. Reading a cell for (seat, situation, hand class) returns action, borderline flag and alternative (or none). The chart is bundled into the build; reading it makes no network request. Enabler (pure logic, no UI): the learner sees this through E01-S11 (chart refresh) and, through E01-S03/E01-S05, every learner card; learner benefit: I can trust that LimitFlash teaches exactly what TLH Trainer plays.",
+      "acs": [
+        {
+          "text": "Given the repository, When the chart test runs, Then the bundled chart has format `tlh-preflop-chart`, version 1 and SHA-256 985159dcadaa124f6abd45b1eb0cc90be4ead99472f9e2a544685c86e40edcf5, and the manifest beside it records that SHA-256, source path `limitholdem/src/advice/charts/full-ring.json` and version 1",
+          "tags": [
+            "REQ-001.1"
+          ]
+        },
+        {
+          "text": "Given the bundled chart with one byte changed, When the checksum test runs, Then it fails because the SHA-256 differs from the manifest value",
+          "tags": [
+            "REQ-001.2"
+          ]
+        },
+        {
+          "text": "Given the bundled chart, When every cell of all 52 spots x 169 hand classes is read, Then each returns an action (fold, call or raise), a borderline flag and an alternative or none, and all 8,788 match the expected-values fixture",
+          "tags": [
+            "REQ-001.3"
+          ]
+        },
+        {
+          "text": "Given the UTG unopened cell for AJo written `R*/F`, When it is read, Then it reads as action raise, borderline, alternative fold",
+          "tags": [
+            "REQ-001.4"
+          ]
+        },
+        {
+          "text": "Given the UTG unopened cell for AA written `R` and the cell for 72o written `F`, When they are read, Then they read as raise and fold respectively, not borderline, with no alternative",
+          "tags": [
+            "REQ-001.4"
+          ]
+        },
+        {
+          "text": "Given every network API (fetch, XMLHttpRequest) is stubbed to fail the test if called, When the chart is loaded and all 8,788 cells are read, Then reading succeeds and no network request is made",
+          "tags": [
+            "REQ-001.5"
+          ]
+        }
+      ],
+      "dod": [],
+      "deps": [
+        "E01-S01"
+      ],
+      "notes": "Reuse TLH Trainer's parser shape (src/advice/preflop-chart.ts: ChartCell {action, borderline, alternative}, APPLICABLE_SPOTS full-ring order, token split on '/', '*' mark) and hand-class layout (src/advice/hand-class.ts: row = col pair, row < col suited, row > col offsuit; index 0 = A). Import the JSON statically (Vite JSON import) rather than fetching it. SHA-256 of TLH's file at planning time: 985159dcadaa124f6abd45b1eb0cc90be4ead99472f9e2a544685c86e40edcf5 (re-check when copying)."
+    },
+    {
+      "key": "E01-S03",
+      "title": "Compute every hand's tier from the chart",
+      "type": "task",
+      "milestone": "M1",
+      "priority": "High",
+      "risk": "high",
+      "skeleton": true,
+      "role": "learner",
+      "want": "each hand's Basic tier derived from the same chart as the Advanced answers",
+      "benefit": "Basic and Advanced modes can never disagree",
+      "context": "Tiers in order Premium, Strong, Playable, Speculative, Trash; each of the 169 hand classes gets exactly one. Premium = action raise in UTG+1 raise. Strong = not Premium, raise in UTG unopened. Playable = not Premium/Strong, raise in HJ unopened. Speculative = none of the above, call or raise in CO unopened, BTN unopened, or any limpers spot from UTG+1 to BTN. Trash = every other hand. Chart v1 counts: 6/14/21/32/96. Each tier has a one-line definition used wherever tiers are taught (lessons, reasons, tier view): Premium \"re-raises even an early raise\", Strong \"opens from under the gun\", Playable \"opens from the middle seats\", Speculative \"plays only from late seats or behind limpers\", Trash \"folds everywhere\". Enabler (pure logic, no UI): the learner sees this through E03-S01, E06-S05, E07-S13, E08-S02, E08-S04; learner benefit: Basic and Advanced modes can never disagree.",
+      "acs": [
+        {
+          "text": "Given AA, whose action in the UTG+1 raise spot is raise, When its tier is computed, Then it is Premium",
+          "tags": [
+            "REQ-004.1"
+          ]
+        },
+        {
+          "text": "Given AQs, whose action is call in UTG+1 raise and raise in UTG unopened, When its tier is computed, Then it is Strong",
+          "tags": [
+            "REQ-004.2"
+          ]
+        },
+        {
+          "text": "Given KQo, which is not Premium or Strong and raises in HJ unopened, When its tier is computed, Then it is Playable",
+          "tags": [
+            "REQ-004.3"
+          ]
+        },
+        {
+          "text": "Given 76s, which is none of the above and calls or raises in the CO unopened, BTN unopened or a UTG+1-to-BTN limpers spot, When its tier is computed, Then it is Speculative",
+          "tags": [
+            "REQ-004.4"
+          ]
+        },
+        {
+          "text": "Given 72o, which meets none of the Premium, Strong, Playable or Speculative rules, When its tier is computed, Then it is Trash",
+          "tags": [
+            "REQ-004.5"
+          ]
+        },
+        {
+          "text": "Given chart version 1, When the tiers of all 169 hand classes are computed, Then each hand has exactly one tier, the result matches the golden tier table, and the counts are Premium 6, Strong 14, Playable 21, Speculative 32, Trash 96",
+          "tags": [
+            "REQ-004.6",
+            "REQ-004.1",
+            "REQ-004.2",
+            "REQ-004.3",
+            "REQ-004.4",
+            "REQ-004.5"
+          ]
+        },
+        {
+          "text": "Given the tier definitions, When each tier's definition is read, Then Premium is \"re-raises even an early raise\", Strong \"opens from under the gun\", Playable \"opens from the middle seats\", Speculative \"plays only from late seats or behind limpers\" and Trash \"folds everywhere\"",
+          "tags": [
+            "REQ-004.8"
+          ]
+        }
+      ],
+      "dod": [],
+      "deps": [
+        "E01-S02"
+      ],
+      "notes": "Golden table can be generated once from chart v1 and committed; the test recomputes from the chart and compares. Pure module, no UI."
+    },
+    {
+      "key": "E01-S04",
+      "title": "Grade a Basic tier answer",
+      "type": "task",
+      "milestone": "M1",
+      "priority": "High",
+      "risk": "medium",
+      "skeleton": true,
+      "role": "learner",
+      "want": "my tier pick graded against the hand's chart-derived tier",
+      "benefit": "I get partial credit only where the chart itself is borderline",
+      "context": "Grade = Correct when the picked tier is the hand's tier; Acceptable when one step away (in the order Premium, Strong, Playable, Speculative, Trash) and the hand is a boundary hand; Wrong when one step away and not a boundary hand; Wrong and Major when two or more steps away. A boundary hand is a hand class whose cell is borderline in at least one tier-setting spot: UTG+1 raise, UTG unopened, HJ unopened, CO unopened, BTN unopened, limpers UTG+1..BTN. Chart v1 has 20 boundary hands (for example JJ, 88, KQo, K8o; AA and 72o are not). Enabler (pure logic, no UI): the learner sees this through E04-S01, E06-S01, E07-S01; learner benefit: I get partial credit only where the chart itself is borderline.",
+      "acs": [
+        {
+          "text": "Given chart version 1, When boundary hands are computed from the tier-setting spots of REQ-004.1-REQ-004.4, Then they are exactly the hand classes borderline in at least one of those spots (20 hands, matching the golden list: JJ, 88 and K8o are included; AA and 72o are not)",
+          "tags": [
+            "REQ-004.7"
+          ]
+        },
+        {
+          "text": "Given AA (Premium), When the learner picks Premium, Then the grade is Correct and not Major",
+          "tags": [
+            "REQ-007.1"
+          ]
+        },
+        {
+          "text": "Given JJ (Premium, boundary hand), When the learner picks Strong, Then the grade is Acceptable",
+          "tags": [
+            "REQ-007.2"
+          ]
+        },
+        {
+          "text": "Given K8o (Trash, boundary hand), When the learner picks Speculative, Then the grade is Acceptable",
+          "tags": [
+            "REQ-007.2"
+          ]
+        },
+        {
+          "text": "Given AA (Premium, not a boundary hand), When the learner picks Strong, Then the grade is Wrong and not Major",
+          "tags": [
+            "REQ-007.3"
+          ]
+        },
+        {
+          "text": "Given AA, When the learner picks Playable, Then the grade is Wrong and Major; and given JJ (boundary), When the learner picks Playable, Then the grade is also Wrong and Major",
+          "tags": [
+            "REQ-007.4"
+          ]
+        },
+        {
+          "text": "Given all 169 hand classes x 5 tiers, When every pick is graded (property test), Then exactly one pick per hand is Correct, Acceptable occurs only one step away on boundary hands, and Major occurs exactly when the pick is two or more steps away",
+          "tags": [
+            "REQ-007.1",
+            "REQ-007.2",
+            "REQ-007.3",
+            "REQ-007.4"
+          ]
+        }
+      ],
+      "dod": [],
+      "deps": [
+        "E01-S03"
+      ],
+      "notes": "Return a grade object {grade: 'correct'|'acceptable'|'wrong', major: boolean} shared with Advanced grading (E01-S08) so feedback (E06) and records (E01-S10) use one shape."
+    },
+    {
+      "key": "E01-S05",
+      "title": "Deal Advanced spots only from the 47 drillable spots",
+      "type": "task",
+      "milestone": "M2",
+      "priority": "High",
+      "risk": "medium",
+      "skeleton": false,
+      "role": "learner",
+      "want": "Advanced cards drawn only from spots a chart-following player can reach at a 9-handed table",
+      "benefit": "I never drill a situation that cannot happen",
+      "context": "The table has exactly nine seats in preflop acting order UTG, UTG+1, MP, LJ, HJ, CO, BTN, SB, BB. Drillable spots = the 52 chart spots minus UTG raise, UTG raise-and-calls, UTG re-raise-not-mine, UTG+1 raise-and-calls and UTG+1 re-raise-not-mine (47; UTG unopened and UTG re-raise stay). Provide a pure draw of an Advanced card's spot and hand class using the seeded random source from E01-S12. Enabler (pure logic, no UI): the learner sees this through E05-S02..E05-S05, E07-S01, E08-S01, E10-S06; learner benefit: I never drill a situation that cannot happen.",
+      "acs": [
+        {
+          "text": "Given the table, When its seats are listed, Then there are exactly nine, in the order UTG, UTG+1, MP, LJ, HJ, CO, BTN, SB, BB",
+          "tags": [
+            "REQ-002.1"
+          ]
+        },
+        {
+          "text": "Given chart version 1, When the drillable spots are listed, Then there are exactly 47: all 52 chart spots except UTG raise, UTG raise-and-calls, UTG re-raise-not-mine, UTG+1 raise-and-calls and UTG+1 re-raise-not-mine, with UTG unopened and UTG re-raise included",
+          "tags": [
+            "REQ-002.2"
+          ]
+        },
+        {
+          "text": "Given a fixed seed, When 10,000 Advanced cards (spot and hand class) are drawn, Then none uses UTG raise, UTG raise-and-calls, UTG re-raise-not-mine, UTG+1 raise-and-calls or UTG+1 re-raise-not-mine",
+          "tags": [
+            "REQ-002.3"
+          ]
+        }
+      ],
+      "dod": [],
+      "deps": [
+        "E01-S02",
+        "E01-S12"
+      ],
+      "notes": "E05 (Advanced card, prior action) and E07 (deck composition) should consume drillableSpots from here. TLH order of spots: APPLICABLE_SPOTS['full-ring'] in limitholdem/src/advice/preflop-chart.ts."
+    },
+    {
+      "key": "E01-S06",
+      "title": "Name every seat with its seat group",
+      "type": "task",
+      "milestone": "M2",
+      "priority": "High",
+      "risk": "low",
+      "skeleton": false,
+      "role": "learner",
+      "want": "each seat shown with its seat group, like \"UTG+1 (Early)\"",
+      "benefit": "I can link the exact chart seat to the early/middle/late/blinds way I think about position",
+      "context": "Groups: Early = UTG, UTG+1; Middle = MP, LJ, HJ; Late = CO, BTN; Blinds = SB, BB. Label format \"<seat> (<group>)\". The label is shown on Advanced cards (E05), Focus chooser (E10) and Progress (E09); this story provides the single mapping and formatter they use. Enabler (pure logic, no UI): the learner sees this through E03-S06, E05-S08, E06-S04, E07-S04, E09-S01; learner benefit: I can link the exact chart seat to the early/middle/late/blinds way I think about position.",
+      "acs": [
+        {
+          "text": "Given the nine seats, When each seat's group is looked up, Then UTG and UTG+1 are Early, MP, LJ and HJ are Middle, CO and BTN are Late, SB and BB are Blinds, and every seat is in exactly one group",
+          "tags": [
+            "REQ-003.1"
+          ]
+        },
+        {
+          "text": "Given each of the nine seats, When its label is formatted, Then it reads \"<seat> (<group>)\", for example \"UTG+1 (Early)\", \"HJ (Middle)\", \"BTN (Late)\" and \"BB (Blinds)\"",
+          "tags": [
+            "REQ-003.2"
+          ]
+        }
+      ],
+      "dod": [],
+      "deps": [
+        "E01-S05"
+      ],
+      "notes": "Seat list comes from E01-S05. The e2e check of the label on an Advanced card is E05's."
+    },
+    {
+      "key": "E01-S07",
+      "title": "Offer only the legal answers in each Advanced spot",
+      "type": "task",
+      "milestone": "M2",
+      "priority": "High",
+      "risk": "medium",
+      "skeleton": false,
+      "role": "learner",
+      "want": "only the actions that are legal in the spot offered as answers",
+      "benefit": "I practise real choices, like checking my option in the big blind",
+      "context": "BB limpers: answers Check and Raise; the chart's call action (and a call alternative) is shown and graded as Check. Every other drillable spot: Fold, Call, Raise. Order always Fold, Check or Call, Raise. Pure function from spot to answer list plus a mapping of chart action to displayed answer; buttons are E05's. Enabler (pure logic, no UI): the learner sees this through E05-S10, E08-S01; learner benefit: I practise real choices, like checking my option in the big blind.",
+      "acs": [
+        {
+          "text": "Given the BB limpers spot, When its answers are listed, Then they are exactly Check, Raise in that order",
+          "tags": [
+            "REQ-005.1",
+            "REQ-005.4"
+          ]
+        },
+        {
+          "text": "Given each of the other 46 drillable spots (every drillable spot except BB limpers, for example SB unopened), When its answers are listed, Then they are exactly Fold, Call, Raise in that order",
+          "tags": [
+            "REQ-005.2",
+            "REQ-005.4"
+          ]
+        },
+        {
+          "text": "Given the BB limpers cell for 72o, whose chart action is call, When its chart answer is derived, Then the chart answer is Check",
+          "tags": [
+            "REQ-005.3"
+          ]
+        },
+        {
+          "text": "Given the BB limpers cell for QJs written `R*/C`, When its chart answer and alternative are derived, Then the chart answer is Raise and the alternative is Check",
+          "tags": [
+            "REQ-005.3"
+          ]
+        },
+        {
+          "text": "Given all 47 drillable spots x 169 hand classes, When each cell's chart answer and alternative are derived, Then every one is among that spot's legal answers",
+          "tags": [
+            "REQ-005.1",
+            "REQ-005.2",
+            "REQ-005.3"
+          ]
+        }
+      ],
+      "dod": [],
+      "deps": [
+        "E01-S05"
+      ],
+      "notes": "Same idea as TLH Trainer's 'nothing owed -> check' in recommendPreflop (limitholdem/src/advice/preflop.ts)."
+    },
+    {
+      "key": "E01-S08",
+      "title": "Grade an Advanced answer with Major mistakes flagged",
+      "type": "task",
+      "milestone": "M2",
+      "priority": "High",
+      "risk": "high",
+      "skeleton": false,
+      "role": "learner",
+      "want": "my Advanced answer graded against the spot's chart cell, with costly mistakes marked Major",
+      "benefit": "my grades follow the chart and I know which mistakes cost the most",
+      "context": "Correct = answer equals the cell's action (call read as Check in BB limpers). Acceptable = answer equals a borderline cell's alternative. Otherwise Wrong. A Wrong answer is Major when the cell's action is raise and the answer is Fold, or when the hand's tier is Trash and the answer is Call or Raise. A Check is never Major. Acceptable and Correct are never Major. Fit examples: AA UTG unopened Fold -> Wrong, Major; 72o BTN unopened Raise -> Wrong, Major; JJ UTG+1 raise Call -> Acceptable; KQo LJ unopened Call -> Wrong, not Major. Enabler (pure logic, no UI): the learner sees this through E05-S10, E07-S01; learner benefit: my grades follow the chart and I know which mistakes cost the most.",
+      "acs": [
+        {
+          "text": "Given AA in UTG unopened (cell raise), When the learner answers Raise, Then the grade is Correct",
+          "tags": [
+            "REQ-006.1"
+          ]
+        },
+        {
+          "text": "Given JJ in UTG+1 raise (cell `R*/C`), When the learner answers Call, Then the grade is Acceptable; and given AJo in UTG unopened (cell `R*/F`), When the learner answers Fold, Then the grade is Acceptable and not Major",
+          "tags": [
+            "REQ-006.2"
+          ]
+        },
+        {
+          "text": "Given KQo (Playable) in LJ unopened (cell raise), When the learner answers Call, Then the grade is Wrong and not Major",
+          "tags": [
+            "REQ-006.3"
+          ]
+        },
+        {
+          "text": "Given AA in UTG unopened (cell raise), When the learner answers Fold, Then the grade is Wrong and Major",
+          "tags": [
+            "REQ-006.4"
+          ]
+        },
+        {
+          "text": "Given 72o (Trash) in BTN unopened (cell fold), When the learner answers Raise or Call, Then the grade is Wrong and Major",
+          "tags": [
+            "REQ-006.5"
+          ]
+        },
+        {
+          "text": "Given the BB limpers spot, When the learner answers Check with 72o (cell call), Then the grade is Correct; When the learner answers Check with AA (cell raise), Then the grade is Wrong and not Major; When the learner answers Raise with 72o, Then the grade is Wrong and Major",
+          "tags": [
+            "REQ-006.6",
+            "REQ-005.3",
+            "REQ-006.5"
+          ]
+        },
+        {
+          "text": "Given all 47 drillable spots x 169 hand classes x every legal answer, When each is graded (property test), Then exactly one answer per cell is Correct, Acceptable occurs only for a borderline cell's alternative, Major occurs exactly on Wrong answers that are Fold against a raise cell or Call/Raise with a Trash hand, and no Check is Major",
+          "tags": [
+            "REQ-006.1",
+            "REQ-006.2",
+            "REQ-006.3",
+            "REQ-006.4",
+            "REQ-006.5",
+            "REQ-006.6"
+          ]
+        },
+        {
+          "text": "Given a synthetic test chart where 72o (Trash) has cell raise in BB limpers, When the learner answers Check, Then the grade is Wrong and not Major (the Trash rule does not apply to Check)",
+          "tags": [
+            "REQ-006.6"
+          ]
+        }
+      ],
+      "dod": [],
+      "deps": [
+        "E01-S04",
+        "E01-S07"
+      ],
+      "notes": "Share the grade shape with E01-S04. Tier lookup from E01-S03."
+    },
+    {
+      "key": "E01-S09",
+      "title": "Compute accuracy with its Acceptable count",
+      "type": "task",
+      "milestone": "M2",
+      "priority": "High",
+      "risk": "low",
+      "skeleton": false,
+      "role": "learner",
+      "want": "one accuracy figure computed the same way everywhere",
+      "benefit": "my scores match the rule that decides Casino-ready",
+      "context": "Accuracy = (Correct + Acceptable) / answered cards, as a percentage with one decimal place. Time-outs count as answered Wrong cards. Wherever accuracy is shown, the Acceptable count is shown next to it. Zero answered cards shows \"\u2014\". Pure function plus formatter used by the deck summary (E07) and Progress/rank (E09). Enabler (pure logic, no UI): the learner sees this through E05-S06, E07-S04, E09-S01, E09-S04; learner benefit: my scores match the rule that decides Casino-ready.",
+      "acs": [
+        {
+          "text": "Given 18 Correct, 1 Acceptable and 1 Wrong answers, When accuracy is computed and formatted, Then it shows \"95.0%\" with \"1 Acceptable\" next to it",
+          "tags": [
+            "REQ-009.1",
+            "REQ-009.3"
+          ]
+        },
+        {
+          "text": "Given 2 Correct and 1 Wrong answers, When accuracy is formatted, Then it shows \"66.7%\"; given 1 Correct of 1 it shows \"100.0%\"; given 0 Correct of 5 it shows \"0.0%\"",
+          "tags": [
+            "REQ-009.1"
+          ]
+        },
+        {
+          "text": "Given 19 Correct answers and 1 time-out, When accuracy is computed, Then the time-out counts as an answered Wrong card and accuracy is \"95.0%\"",
+          "tags": [
+            "REQ-009.2"
+          ]
+        },
+        {
+          "text": "Given zero answered cards, When accuracy is formatted, Then it shows \"\u2014\"",
+          "tags": [
+            "REQ-009.4"
+          ]
+        },
+        {
+          "text": "Given any set of graded answers, When the formatted accuracy is produced, Then the output always carries the Acceptable count alongside the percentage (for example \"0 Acceptable\" when there are none)",
+          "tags": [
+            "REQ-009.3"
+          ]
+        }
+      ],
+      "dod": [],
+      "deps": [
+        "E01-S04"
+      ],
+      "notes": "Round half away from zero to one decimal; keep the raw ratio for rank thresholds (E09) so rounding never decides a rank."
+    },
+    {
+      "key": "E01-S10",
+      "title": "Build the answer record for every answered card",
+      "type": "task",
+      "milestone": "M2",
+      "priority": "High",
+      "risk": "medium",
+      "skeleton": false,
+      "role": "learner",
+      "want": "every answered card captured with everything needed to measure my progress",
+      "benefit": "mastery, rank and summaries can be computed from my history",
+      "context": "Pure record builder (storage is E02). Fields: time, mode (Basic, Advanced, Focus, Lesson), hand class, concrete cards, spot (Advanced and Focus only), the learner's answer, grade, Major flag, answer time in ms, timed-out flag, chart version used, and the id of the deck or lesson it was answered in. A timed-out card is recorded Wrong, not Major, with answer \"Time-out\" (the timer itself is E10; its feedback is E06). Enabler (pure logic, no UI): the learner sees this through E02-S04, E03-S02, E05-S06, E06-S08, E07-S03, E10-S03; learner benefit: mastery, rank and summaries can be computed from my history.",
+      "acs": [
+        {
+          "text": "Given an Advanced card AhKh in HJ raise (chart v1 cell raise) answered Raise in 1,840 ms in deck D, When its record is built, Then it holds the time, mode Advanced, hand class AKs, cards Ah Kh, spot HJ raise, answer Raise, grade Correct, Major false, answer time 1840, timed-out false, chart version 1 and deck id D",
+          "tags": [
+            "REQ-042.1",
+            "REQ-042.2",
+            "REQ-042.4"
+          ]
+        },
+        {
+          "text": "Given a Basic card answered with a tier in deck D, When its record is built, Then mode is Basic, there is no spot, and the answer is the picked tier",
+          "tags": [
+            "REQ-042.1"
+          ]
+        },
+        {
+          "text": "Given a Focus card answered in a Focus deck F, When its record is built, Then mode is Focus, the spot is set and the deck id is F",
+          "tags": [
+            "REQ-042.1",
+            "REQ-042.4"
+          ]
+        },
+        {
+          "text": "Given a lesson practice card in CO unopened answered in lesson L, When its record is built, Then mode is Lesson, the spot is CO unopened and the record holds lesson id L",
+          "tags": [
+            "REQ-042.1",
+            "REQ-042.4"
+          ]
+        },
+        {
+          "text": "Given an Advanced card AA in UTG unopened that times out, When its record is built, Then the answer is \"Time-out\", the grade is Wrong, Major is false and timed-out is true",
+          "tags": [
+            "REQ-008.1"
+          ]
+        },
+        {
+          "text": "Given a Basic card that times out, When its record is built, Then the answer is \"Time-out\", the grade is Wrong, Major is false and timed-out is true",
+          "tags": [
+            "REQ-008.1"
+          ]
+        }
+      ],
+      "dod": [],
+      "deps": [
+        "E01-S08"
+      ],
+      "notes": "Chart version comes from the manifest (E01-S02). Storage round-trip of 1,000 records is E02's (REQ-043). Keep the type versioned for REQ-043.3 migrations."
+    },
+    {
+      "key": "E01-S11",
+      "title": "Refresh the bundled chart from TLH Trainer with one command",
+      "type": "feature",
+      "milestone": "M3",
+      "priority": "Low",
+      "risk": "low",
+      "skeleton": false,
+      "role": "developer",
+      "want": "to copy TLH Trainer's latest full-ring chart into LimitFlash with one command",
+      "benefit": "the bundled copy stays in step with TLH Trainer",
+      "context": "`npm run chart:refresh -- <path to TLH Trainer>` copies src/advice/charts/full-ring.json and writes its version and SHA-256 to the manifest. It fails with a message when the file's format is not `tlh-preflop-chart` version 1, and then leaves the bundled chart and manifest unchanged.",
+      "acs": [
+        {
+          "text": "Given a temp copy of TLH Trainer whose full-ring chart is format `tlh-preflop-chart` version 1, When `npm run chart:refresh -- <path>` runs, Then the bundled chart becomes a byte-for-byte copy, the manifest records version 1 and the new SHA-256, and the checksum test passes",
+          "tags": [
+            "REQ-056.1"
+          ]
+        },
+        {
+          "text": "Given a source chart whose format is not `tlh-preflop-chart`, When the command runs, Then it exits non-zero with a message naming the expected format and the bundled chart and manifest are unchanged",
+          "tags": [
+            "REQ-056.2"
+          ]
+        },
+        {
+          "text": "Given a source chart of format `tlh-preflop-chart` version 2, When the command runs, Then it exits non-zero with a message naming the expected version 1 and the bundled chart and manifest are unchanged",
+          "tags": [
+            "REQ-056.2"
+          ]
+        }
+      ],
+      "dod": [
+        {
+          "text": "README documents `npm run chart:refresh -- <path>`",
+          "tags": []
+        }
+      ],
+      "deps": [
+        "E01-S02"
+      ],
+      "notes": "Run with node's TS loader like TLH's tools (node --import ./tools/.../resolve-ts.js). Tooling test in a temp directory."
+    },
+    {
+      "key": "E01-S12",
+      "title": "Provide one seeded random source for every random choice",
+      "type": "task",
+      "milestone": "M1",
+      "priority": "High",
+      "risk": "medium",
+      "skeleton": true,
+      "context": "Every random choice in the app (suits on a Basic card, Advanced spot and hand draws, prior actions, deck composition) goes through one seeded random source so tests are deterministic. A lint rule forbids Math.random and crypto.getRandomValues anywhere except that module. The app seeds it from the clock; tests use fixed seeds. Needed in M1 by E04-S01 (random suits on a Basic card). Enabler: unblocks E04-S01 (Basic card suits, M1), E01-S05 (Advanced draws) and E07-S02 (deck composition).",
+      "acs": [
+        {
+          "text": "Given the same seed twice, When 100 values are drawn each time, Then both sequences are identical, and a different seed gives a different sequence",
+          "tags": [
+            "REQ-048.3"
+          ]
+        },
+        {
+          "text": "Given a fixed seed, When an item is picked from a list of 169 hand classes 10,000 times, Then every pick is a member of the list and every one of the 169 items is picked at least once",
+          "tags": [
+            "REQ-048.3"
+          ]
+        },
+        {
+          "text": "Given any app module other than the seeded random source that calls Math.random or crypto.getRandomValues, When lint runs, Then lint fails",
+          "tags": [
+            "REQ-048.3"
+          ]
+        }
+      ],
+      "dod": [],
+      "deps": [
+        "E01-S01"
+      ],
+      "notes": "A small PRNG such as mulberry32 is enough. Lint via ESLint no-restricted-properties with an override for the random module.",
+      "role": "learner",
+      "want": "every random choice (suits, spots, hands, prior actions, deck mix) to come from one seeded source",
+      "benefit": "cards and decks I get are reproducible in tests, so dealing bugs are caught before they reach me"
+    }
+  ]
+}

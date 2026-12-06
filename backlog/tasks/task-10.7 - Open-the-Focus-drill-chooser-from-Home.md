@@ -1,0 +1,59 @@
+---
+id: TASK-10.7
+title: Open the Focus drill chooser from Home
+status: To Do
+assignee: []
+created_date: '2026-12-06T05:30:00Z'
+updated_date: '2026-12-06T06:02:00Z'
+labels:
+  - dream-limit-flash
+milestone: m-2
+dependencies:
+  - TASK-2.9
+  - TASK-5.6
+references:
+  - dreams/limit-flash/requirements.md
+documentation:
+  - doc-1
+  - doc-2
+  - doc-3
+parent_task_id: TASK-10
+priority: high
+type: feature
+ordinal: 97000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+As a learner, I want to open the Focus drill chooser from Home, so that I can pick the weak area I want to target.
+
+Ships the Focus drill chooser and adds its Home entry (REQ-010.1 order: Learn, Basic drill, Advanced drill, Focus drill, Chart, Progress, Settings; one registration in E02-S03's route table). Seat groups: Any, Early, Middle, Late, Blinds (groups from E01-S06). Levels: Any unlocked level, then levels 1-6 (levels from E05-S06). Defaults: Any group, Any unlocked level. Starting the drill with the chosen filter is E10-S05; disabled locked levels and "No spots" combinations are E10-S06.
+
+## Requirements covered
+- REQ-010 (Must): Home screen — When the app opens, the app shall show Home with an entry to each activity.
+- REQ-020 (Should): Focus drill — When the user starts a Focus drill, the app shall deal Advanced cards only from the chosen seat group and situation level.
+
+Covers: REQ-010, REQ-020
+
+Plan key: E10-S07 · Dream: limit-flash
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Given the Focus drill screen is registered, When Home opens, Then Focus drill is listed after Advanced drill and before Chart, and picking it opens the Focus drill chooser from which the learner can return to Home [REQ-010.1]
+- [ ] #2 Given the Focus drill chooser, When the learner reads the choices, Then the seat groups are Any, Early, Middle, Late and Blinds, and the levels are Any unlocked level followed by levels 1 to 6 [REQ-020.1]
+- [ ] #3 Given the learner opens the Focus drill chooser, When it appears, Then seat group Any and level Any unlocked level are selected [REQ-020.1]
+<!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [ ] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [ ] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [ ] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [ ] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [ ] #6 No new request to another origin is added [REQ-049.1]
+- [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
+- [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+<!-- DOD:END -->

@@ -1,0 +1,63 @@
+---
+id: TASK-2.1
+title: Open Home and start a Basic drill
+status: To Do
+assignee: []
+created_date: '2026-12-06T05:19:00Z'
+updated_date: '2026-12-06T06:02:00Z'
+labels:
+  - dream-limit-flash
+milestone: m-0
+dependencies:
+  - TASK-1.1
+references:
+  - dreams/limit-flash/requirements.md
+documentation:
+  - doc-1
+  - doc-2
+parent_task_id: TASK-2
+priority: high
+type: feature
+ordinal: 6000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+As a learner, I want to start a Basic drill from Home as soon as the app opens, so that I can drill the moment I launch LimitFlash.
+
+Walking-skeleton Home: when the app opens it shows Home (REQ-010). Home's entries come from a route table (entry: id, label, path, order); in M1 only the Basic drill entry is registered, and the full ordered list comes in E02-S03. The Basic drill screen itself is built by E04 (same wave); here it is exercised through the route table, with a stub screen in tests. This story also creates the shared e2e helpers (axe scan, 320-1440 px scroll-width check) that later screens reuse. TLH palette and type (REQ-050.1) are E02-S15.
+
+## Requirements covered
+- REQ-010 (Must): Home screen — When the app opens, the app shall show Home with an entry to each activity.
+- REQ-046 (Should): Accessibility — The app shall meet WCAG 2.1 AA on every screen.
+- REQ-047 (Must): Screen sizes and browsers — The app shall work in Safari 17+ on iOS and macOS and in current Chrome on macOS at viewport widths 320–1440 px.
+- REQ-049 (Should): Privacy — The app shall make no network request other than loading and updating its own files from its own origin.
+
+Covers: REQ-010, REQ-046, REQ-047, REQ-049
+
+## Notes
+Use system fonts only (no web fonts). Keep the route table the single source for Home entries so each later screen adds one registration line.
+
+Plan key: E02-S01 · Dream: limit-flash
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Given a first visit to the app, When it opens, Then Home is shown with the heading "LimitFlash" and one entry per activity registered in the route table (in M1 only Basic drill, registered by TASK-4.1; a stub screen in this story's tests) [REQ-010.1]
+- [ ] #2 Given the Basic drill screen is registered in the route table (a stub screen in tests), When the learner picks Basic drill on Home, Then that screen opens and the learner can return to Home from it [REQ-010.1]
+<!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 The shared layout sweep exists (one e2e spec that visits every screen and stub state registered with it and runs the axe scan, the 320-1440 px scroll-width check and the 44 x 44 CSS px control check), and Home passes all three (zero axe violations in Chromium and WebKit; scroll width never exceeds viewport at 320, 375, 390, 1280 and 1440 px) [REQ-046.1, REQ-047.2]
+- [ ] #2 An e2e that records every request while Home loads finds only requests to the app's own origin [REQ-049.1]
+- [ ] #3 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [ ] #4 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [ ] #5 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [ ] #6 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [ ] #7 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [ ] #8 No new request to another origin is added [REQ-049.1]
+- [ ] #9 README or docs updated when a command, setting or behaviour visible to the user changes
+- [ ] #10 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+<!-- DOD:END -->

@@ -1,0 +1,675 @@
+{
+ "epic": "E05",
+ "stories": [
+  {
+   "key": "E05-S01",
+   "title": "Classify a prior action into its situation with TLH Trainer's rules",
+   "type": "task",
+   "milestone": "M2",
+   "priority": "High",
+   "risk": "high",
+   "skeleton": false,
+   "context": "Named enabler (kept as a separate story so the parity fixture is built and reviewed once): every Advanced card a learner sees is guaranteed to show the situation its chart spot names, so the graded answer is the chart's answer for exactly what is on screen. It is a dependency of the first Advanced drill slice (TASK-5.8) and of every prior-action story (TASK-5.2, TASK-5.3, TASK-5.4, TASK-5.5), each of which checks its generated cards against it. Pure classifier with the same rules as TLH Trainer's situationOf (limitholdem/src/advice/preflop.ts) for a 9-seat full-ring table. Input: the preflop actions before the learner acts, in acting order (blind posts excluded), and the learner's seat. Rules: no raise -> limpers if any other seat called (a limp, or the SB completing), else unopened. More than one raise -> re-raise if one of the raises is the learner's, else re-raise-not-mine. Exactly one raise and the learner is SB or BB -> blind-defence-early when the raiser is UTG, UTG+1, MP or LJ, else blind-defence (raiser HJ, CO, BTN or SB). Exactly one raise and the learner is UTG..BTN -> raise-and-calls when any call follows the raise, else raise. Every generator in this epic is checked against this classifier (REQ-017.9).",
+   "acs": [
+    {
+     "text": "Given every seat before the CO folded, When the prior action is classified for the CO, Then it is unopened; and given MP limped and the rest folded, Then it is limpers",
+     "tags": [
+      "REQ-017.9"
+     ]
+    },
+    {
+     "text": "Given the learner is BB, UTG to BTN folded and the SB completed, When the prior action is classified, Then it is limpers",
+     "tags": [
+      "REQ-017.9"
+     ]
+    },
+    {
+     "text": "Given UTG raised and the rest folded to the CO, When classified for the CO, Then it is raise; and given UTG raised and MP called, Then it is raise-and-calls; and given UTG limped, MP raised and the rest folded, Then it is raise",
+     "tags": [
+      "REQ-017.9"
+     ]
+    },
+    {
+     "text": "Given the learner on the HJ raised and the BTN re-raised, When classified for the HJ, Then it is re-raise; and given UTG raised and MP re-raised before the HJ acted, Then it is re-raise-not-mine",
+     "tags": [
+      "REQ-017.9"
+     ]
+    },
+    {
+     "text": "Given the learner is SB or BB facing a single raise, When classified, Then a raise from UTG, UTG+1, MP or LJ gives blind-defence-early and a raise from HJ, CO, BTN or (for BB) SB gives blind-defence",
+     "tags": [
+      "REQ-017.9"
+     ]
+    },
+    {
+     "text": "Given a fixture table of prior actions covering all 8 situations, each with the situation TLH Trainer's situationOf returns for it at 9 seats, When each row is classified, Then every result equals the fixture's situation",
+     "tags": [
+      "REQ-017.9"
+     ]
+    }
+   ],
+   "dod": [],
+   "deps": [],
+   "notes": "TLH situationOf also drops bets voided by short all-ins (voidedBets); LimitFlash has no stacks, so every raise counts. Generate the parity fixture once by running TLH's situationOf on equivalent PlayerViews and commit it. Lives in the pure-module folder.",
+   "role": "learner",
+   "want": "every Advanced card's table action to match the situation its chart spot names",
+   "benefit": "the chart answer I'm graded on fits what I see"
+  },
+  {
+   "key": "E05-S08",
+   "title": "Drill an Advanced card in an unopened spot and see my hand, the table and my seat",
+   "type": "feature",
+   "milestone": "M2",
+   "priority": "High",
+   "risk": "high",
+   "skeleton": false,
+   "role": "learner",
+   "want": "to be dealt an unopened-spot Advanced card showing my hole cards on a 9-seat table with my labelled seat highlighted",
+   "benefit": "I can start practising Advanced play at once and read the spot at a glance like at a real table",
+   "context": "First vertical Advanced slice (tracer bullet): the Advanced drill screen deals a card in an unopened spot (level 1, the only level a fresh learner has; the level-aware dealer arrives with TASK-5.7) and shows it. Dealing: a drillable unopened spot (UTG to BTN and SB; no BB unopened spot) from the 47 drillableSpots (TASK-1.6), a hand class, a concrete deal (suited: one suit; offsuit and pairs: two different suits; suits random) and the prior action (every seat before the learner folds), all through the seeded random source; the prior action is checked with the classifier (TASK-5.1). Model a prior action as an ordered list of {seat, kind: fold | limp | complete | call | raise | re-raise} so the diagram and text (TASK-5.9) read one structure. Display: two hole cards drawn in code by this story (it reuses E04's card drawing only if it already exists; there is no dependency on it), a 9-seat table diagram (UTG, UTG+1, MP, LJ, HJ, CO, BTN, SB, BB) with the learner's seat highlighted, the dealer button on the BTN, SB and BB blinds posted, and the seat label '<seat> (<group>)' from TASK-1.10. Seat-label checks for seats this story does not deal (BB) use fixture cards. Prior-action markers and text are TASK-5.9; answer buttons TASK-5.10. e2e may open the drill route directly with a fixed seed (the Home entry is E02's). This story registers the Advanced drill in Home's route table (one registration; the route table itself is TASK-2.9's and is tested there with stubs).",
+   "acs": [
+    {
+     "text": "Given the Advanced drill screen is registered in the route table, When Home opens, Then Advanced drill is listed after Basic drill and before Focus drill (REQ-010.1 order: Learn, Basic drill, Advanced drill, Focus drill, Chart, Progress, Settings), and picking it opens the Advanced drill screen from which the learner can return to Home",
+     "tags": [
+      "REQ-010.1"
+     ]
+    },
+    {
+     "text": "Given each drillable unopened spot (UTG to BTN and SB) and a fixed seed, When the Advanced drill deals 10,000 cards, Then every card's prior action has every seat before the learner folding and no seat limping or raising",
+     "tags": [
+      "REQ-017.1"
+     ]
+    },
+    {
+     "text": "Given a fixed seed, When 10,000 unopened Advanced cards are dealt, Then the classifier returns unopened for every card's prior action",
+     "tags": [
+      "REQ-017.9",
+      "REQ-017.1"
+     ]
+    },
+    {
+     "text": "Given a fixed seed, When 10,000 Advanced cards are dealt (property test), Then each deal has two distinct cards with the hand class's ranks, suited classes share one suit, offsuit classes and pairs have two different suits, and every suit occurs",
+     "tags": [
+      "REQ-016.1"
+     ]
+    },
+    {
+     "text": "Given an Advanced card for AKo dealt as Ah Kd in a CO spot, When the card is shown, Then exactly two hole cards Ah and Kd are drawn",
+     "tags": [
+      "REQ-016.1"
+     ]
+    },
+    {
+     "text": "Given an Advanced card in a CO spot, When the card is shown, Then the table diagram shows nine seats labelled UTG, UTG+1, MP, LJ, HJ, CO, BTN, SB, BB, only the CO is highlighted as the learner's seat, the dealer button sits on the BTN, and the SB and BB show their posted blinds",
+     "tags": [
+      "REQ-016.2"
+     ]
+    },
+    {
+     "text": "Given fixture Advanced cards (fixed prior actions, not dealt by this story) in the UTG+1 unopened spot and the BB limpers spot, When each is shown in Chromium and WebKit, Then the learner's seat reads \"UTG+1 (Early)\" and \"BB (Blinds)\" respectively",
+     "tags": [
+      "REQ-016.3",
+      "REQ-003.2"
+     ]
+    },
+    {
+     "text": "Given a fixture Advanced card for each of the 9 seats (the BB one a fixture limpers card), When the card is shown, Then the seat label is \"<seat> (<group>)\" with the group from the seat-group mapping (for example \"HJ (Middle)\", \"BTN (Late)\")",
+     "tags": [
+      "REQ-016.3",
+      "REQ-003.2"
+     ]
+    }
+   ],
+   "dod": [
+    {
+     "text": "An Advanced card with its hole cards and the table diagram fits a 375 x 667 viewport without vertical scrolling in Chromium and WebKit (the fit with answer buttons is checked in TASK-5.10)",
+     "tags": [
+      "REQ-047.3"
+     ]
+    }
+   ],
+   "deps": [
+    "E05-S01",
+    "E01-S05",
+    "E01-S06",
+    "E02-S03"
+   ],
+   "notes": "TLH Trainer's table layout (limitholdem/src/ui) can guide the diagram; keep it compact so the card fits 375 x 667. If E04's code-drawn card exists when this is built, share it; otherwise build it here and E04 may reuse it."
+  },
+  {
+   "key": "E05-S09",
+   "title": "Show the action before me on the table and as one line of text",
+   "type": "feature",
+   "milestone": "M2",
+   "priority": "High",
+   "risk": "medium",
+   "skeleton": false,
+   "role": "learner",
+   "want": "to see what each player before me did, on the table diagram with a matching sentence",
+   "benefit": "I know exactly which situation I am in before I answer",
+   "context": "Each prior action appears on its seat in the diagram as a marker (fold, limp, complete, call, raise, re-raise) and the whole action reads as one line of text. Following the requirement's example \"MP limps, HJ limps. You're on the CO.\", the chosen wording names the limps, completions, calls, raises and re-raises in acting order (folds are shown on the diagram only), with the learner's own action as \"You raise\", and ends \"You're on the <seat>.\"; when every seat before the learner folded the text is \"Folded to you. You're on the <seat>.\" The strings in the ACs below are the chosen wording and are binding for this story. The diagram and the text are both rendered from the same prior-action list (TASK-5.8's model). ACs use prior-action fixtures, so this story needs only the drill screen.",
+   "acs": [
+    {
+     "text": "Given a CO limpers card where MP and HJ limped and UTG, UTG+1 and LJ folded, When the card is shown, Then MP and HJ show limp markers, UTG, UTG+1 and LJ show fold markers, and the text reads \"MP limps, HJ limps. You're on the CO.\"",
+     "tags": [
+      "REQ-016.4"
+     ]
+    },
+    {
+     "text": "Given a CO raise-and-calls card where UTG raised, MP called and UTG+1, LJ and HJ folded, When the card is shown, Then UTG shows a raise marker, MP a call marker, the other seats before the CO fold markers, and the text reads \"UTG raises, MP calls. You're on the CO.\"",
+     "tags": [
+      "REQ-016.4"
+     ]
+    },
+    {
+     "text": "Given an HJ re-raise card where the learner raised and the BTN re-raised, When the card is shown, Then the HJ shows the learner's raise marker, the BTN a re-raise marker, and the text reads \"You raise, BTN re-raises. You're on the HJ.\"",
+     "tags": [
+      "REQ-016.4"
+     ]
+    },
+    {
+     "text": "Given an HJ re-raise-not-mine card where UTG raised and MP re-raised, When the card is shown, Then UTG shows a raise marker, MP a re-raise marker, and the text reads \"UTG raises, MP re-raises. You're on the HJ.\"",
+     "tags": [
+      "REQ-016.4"
+     ]
+    },
+    {
+     "text": "Given a BTN unopened card, When the card is shown, Then every seat from UTG to CO shows a fold marker and the text reads \"Folded to you. You're on the BTN.\"",
+     "tags": [
+      "REQ-016.4"
+     ]
+    },
+    {
+     "text": "Given a BB limpers card where UTG to BTN folded and the SB completed, When the card is shown, Then the SB shows a complete marker and the text reads \"SB completes. You're on the BB.\"",
+     "tags": [
+      "REQ-016.4"
+     ]
+    },
+    {
+     "text": "Given prior-action fixtures covering all 8 situations, When each card is rendered, Then every seat with a non-fold marker has the same action in the text, and every action in the text has the matching marker on that seat",
+     "tags": [
+      "REQ-016.4"
+     ]
+    }
+   ],
+   "dod": [],
+   "deps": [
+    "E05-S08"
+   ],
+   "notes": "The last AC can run as a component test plus one e2e card."
+  },
+  {
+   "key": "E05-S10",
+   "title": "Answer an Advanced card with only the legal actions",
+   "type": "feature",
+   "milestone": "M2",
+   "priority": "High",
+   "risk": "low",
+   "skeleton": false,
+   "role": "learner",
+   "want": "to pick my action from only the actions that are legal in the spot",
+   "benefit": "I practise real choices and never a Fold that a free check makes pointless",
+   "context": "Answer buttons come from TASK-1.7: BB limpers -> Check, Raise; every other drillable spot -> Fold, Call, Raise; always in the order Fold, Check or Call, Raise. The picked answer is graded with TASK-1.8, the answer record is built with TASK-1.9, and both are handed to the feedback step, which E06 renders (TASK-6.2 shows the grade); this story's observable outcome is the picked answer and the graded record handed over.",
+   "acs": [
+    {
+     "text": "Given a BB limpers card is shown, When the learner reads the answers, Then there are exactly two buttons, Check then Raise, and no Fold or Call",
+     "tags": [
+      "REQ-016.5",
+      "REQ-005.1",
+      "REQ-005.4"
+     ]
+    },
+    {
+     "text": "Given an SB unopened card is shown, When the learner reads the answers, Then there are exactly three buttons, Fold, Call, Raise in that order",
+     "tags": [
+      "REQ-016.5",
+      "REQ-005.2",
+      "REQ-005.4"
+     ]
+    },
+    {
+     "text": "Given an AA card in UTG unopened, When the learner answers Raise, Then the card marks Raise as the picked answer and the record handed to the feedback step has answer Raise and grade Correct; and given 72o in BB limpers, When the learner answers Check, Then the handed-over record has answer Check and grade Correct",
+     "tags": [
+      "REQ-016.5",
+      "REQ-005.3"
+     ]
+    }
+   ],
+   "dod": [
+    {
+     "text": "An Advanced card with the table diagram and all its answer buttons fits a 375 x 667 viewport without vertical scrolling in Chromium and WebKit",
+     "tags": [
+      "REQ-047.3"
+     ]
+    }
+   ],
+   "deps": [
+    "E05-S08",
+    "E01-S07",
+    "E01-S08",
+    "E01-S10"
+   ],
+   "notes": "Single-answer-per-card behaviour is an implementation choice shared with Basic cards, not a requirement here."
+  },
+  {
+   "key": "E05-S02",
+   "title": "Drill limpers spots with a realistic limp story before my seat",
+   "type": "feature",
+   "milestone": "M2",
+   "priority": "High",
+   "risk": "medium",
+   "skeleton": false,
+   "role": "learner",
+   "want": "a realistic limp story before my seat when the pot is unraised",
+   "benefit": "each card feels like a real table and still matches the chart spot",
+   "context": "limpers: 1 to 3 seats before the learner call the big blind, no seat raises, the rest fold; UTG+1 can only have UTG limp, MP at most 2 limpers. For BB, an SB completion counts as one of the 1 to 3 limpers, so the SB alone completing is a valid BB limpers card. All random choices through TASK-1.6's seeded source. Each family is added to the Advanced drill screen built in TASK-5.8/S09, so the learner sees these cards rendered as soon as this story is done (the level-aware dealer TASK-5.7 decides when they are dealt in normal play). The unopened prior action is built in TASK-5.8.",
+   "acs": [
+    {
+     "text": "Given each drillable limpers spot (UTG+1 to BB) and a fixed seed, When 10,000 prior actions are generated, Then each has between 1 and 3 seats before the learner calling the big blind (never more than the seats available, so exactly 1 for UTG+1), no raise, and every other seat before the learner folds",
+     "tags": [
+      "REQ-017.2"
+     ]
+    },
+    {
+     "text": "Given the BB limpers spot and a fixed seed, When 10,000 prior actions are generated, Then the SB either completes or folds, both outcomes occur, an SB completion counts as one of the 1 to 3 limpers, and a card where the SB alone completes occurs",
+     "tags": [
+      "REQ-017.2"
+     ]
+    },
+    {
+     "text": "Given a fixed seed, When 10,000 prior actions are generated for the limpers situation across its drillable spots (UTG+1 to BB), Then the classifier returns limpers for every one",
+     "tags": [
+      "REQ-017.9",
+      "REQ-017.2"
+     ]
+    },
+    {
+     "text": "Given a fixed seed, When 50 limpers cards are generated and each is shown on the Advanced drill screen, Then every limper's seat shows a limp (or SB complete) marker and the text lists those limps in acting order and ends \"You're on the <seat>.\"",
+     "tags": [
+      "REQ-017.2",
+      "REQ-016.4"
+     ]
+    }
+   ],
+   "dod": [],
+   "deps": [
+    "E05-S09",
+    "E05-S01",
+    "E01-S05"
+   ],
+   "notes": "Extend TASK-5.8's prior-action list model; do not create a second structure."
+  },
+  {
+   "key": "E05-S03",
+   "title": "Drill raise and raise-and-calls spots with a realistic story before my seat",
+   "type": "feature",
+   "milestone": "M2",
+   "priority": "High",
+   "risk": "high",
+   "skeleton": false,
+   "role": "learner",
+   "want": "a realistic story of a single raise before my seat",
+   "benefit": "I practise facing a raise exactly as the chart spot describes",
+   "context": "raise: exactly one seat before the learner raises; no seat between the raiser and the learner calls; no seat re-raises; seats before the raiser fold or limp. raise-and-calls: exactly one raise, then 1 to 2 seats call before the learner. Drillable raise spots: UTG+1 to BTN; drillable raise-and-calls spots: MP to BTN (47 drillable spots; UTG and UTG+1 raise-and-calls are excluded, so the generator never receives them). Each family is added to the Advanced drill screen built in TASK-5.8/S09, so the learner sees these cards rendered as soon as this story is done (the level-aware dealer TASK-5.7 decides when they are dealt in normal play).",
+   "acs": [
+    {
+     "text": "Given each drillable raise spot and a fixed seed, When 10,000 prior actions are generated, Then exactly one seat before the learner raises, no seat between the raiser and the learner calls, no seat re-raises, and every seat before the raiser folds or limps",
+     "tags": [
+      "REQ-017.3"
+     ]
+    },
+    {
+     "text": "Given the UTG+1 raise spot, When a prior action is generated, Then UTG raises and no other seat has acted",
+     "tags": [
+      "REQ-017.3"
+     ]
+    },
+    {
+     "text": "Given each drillable raise-and-calls spot (MP to BTN) and a fixed seed, When 10,000 prior actions are generated, Then exactly one seat raises, 1 to 2 seats after the raiser and before the learner call (exactly 1 for MP), no seat re-raises, and the other seats fold",
+     "tags": [
+      "REQ-017.4"
+     ]
+    },
+    {
+     "text": "Given a fixed seed, When 10,000 prior actions are generated for each of the raise and raise-and-calls situations across their drillable spots, Then the classifier returns the card's situation for every one",
+     "tags": [
+      "REQ-017.9",
+      "REQ-017.3",
+      "REQ-017.4"
+     ]
+    },
+    {
+     "text": "Given a fixed seed, When 50 raise and 50 raise-and-calls cards are generated and each is shown on the Advanced drill screen, Then the raiser's seat shows a raise marker, each caller a call marker, and the text names the raise then the calls and ends \"You're on the <seat>.\"",
+     "tags": [
+      "REQ-017.3",
+      "REQ-017.4",
+      "REQ-016.4"
+     ]
+    }
+   ],
+   "dod": [],
+   "deps": [
+    "E05-S09",
+    "E05-S01",
+    "E01-S05"
+   ],
+   "notes": ""
+  },
+  {
+   "key": "E05-S04",
+   "title": "Drill re-raise and re-raise-not-mine spots with a realistic story",
+   "type": "feature",
+   "milestone": "M2",
+   "priority": "High",
+   "risk": "high",
+   "skeleton": false,
+   "role": "learner",
+   "want": "a realistic story of a re-raise before my decision",
+   "benefit": "I practise facing a re-raise exactly as the chart spot describes",
+   "context": "re-raise, UTG to SB: the learner raised first in, one later seat re-raised, every other seat folded, and the action is back on the learner (SB: the BB re-raises). re-raise, BB: 1 to 3 seats limped, the BB raised, one limper re-raised, the other limpers folded, action back on the BB. re-raise-not-mine: one seat before the learner raised and a later seat before the learner re-raised; the learner has not acted. Drillable re-raise-not-mine spots: MP to BB (47 drillable spots; UTG and UTG+1 re-raise-not-mine are excluded, so the generator never receives them). Each family is added to the Advanced drill screen built in TASK-5.8/S09, so the learner sees these cards rendered as soon as this story is done (the level-aware dealer TASK-5.7 decides when they are dealt in normal play).",
+   "acs": [
+    {
+     "text": "Given each re-raise spot from UTG to SB and a fixed seed, When 10,000 prior actions are generated, Then the learner raised first in, exactly one later seat re-raised, every other seat folded, and the next to act is the learner",
+     "tags": [
+      "REQ-017.5"
+     ]
+    },
+    {
+     "text": "Given the BB re-raise spot and a fixed seed, When 10,000 prior actions are generated, Then 1 to 3 seats limped, the BB raised, exactly one of those limpers re-raised, the other limpers folded, and the next to act is the BB",
+     "tags": [
+      "REQ-017.5"
+     ]
+    },
+    {
+     "text": "Given each drillable re-raise-not-mine spot (MP to BB) and a fixed seed, When 10,000 prior actions are generated, Then one seat before the learner raised, a later seat before the learner re-raised, and the learner has not acted",
+     "tags": [
+      "REQ-017.6"
+     ]
+    },
+    {
+     "text": "Given a fixed seed, When 10,000 prior actions are generated for each of the re-raise and re-raise-not-mine situations across their drillable spots, Then the classifier returns the card's situation for every one",
+     "tags": [
+      "REQ-017.9",
+      "REQ-017.5",
+      "REQ-017.6"
+     ]
+    },
+    {
+     "text": "Given a fixed seed, When 50 re-raise and 50 re-raise-not-mine cards are generated and each is shown on the Advanced drill screen, Then the raise and re-raise seats show their markers and the text reads \"You raise, <seat> re-raises. You're on the <seat>.\" for re-raise and \"<seat> raises, <seat> re-raises. You're on the <seat>.\" for re-raise-not-mine",
+     "tags": [
+      "REQ-017.5",
+      "REQ-017.6",
+      "REQ-016.4"
+     ]
+    }
+   ],
+   "dod": [],
+   "deps": [
+    "E05-S09",
+    "E05-S01",
+    "E01-S05"
+   ],
+   "notes": "Re-raise for UTG: the learner's own raise is the first action, so the excluded UTG spots are never needed."
+  },
+  {
+   "key": "E05-S05",
+   "title": "Drill blind-defence spots with a realistic raise into my blind",
+   "type": "feature",
+   "milestone": "M2",
+   "priority": "High",
+   "risk": "medium",
+   "skeleton": false,
+   "role": "learner",
+   "want": "a realistic single raise into my blind in blind-defence spots",
+   "benefit": "I practise defending the blinds against early and late raisers",
+   "context": "blind-defence-early: the learner is SB or BB facing a single raise from UTG, UTG+1, MP or LJ; every other seat before the learner folds (no limpers, no callers). blind-defence: SB or BB facing a single raise from HJ, CO, BTN or (BB only) SB; every other seat before the learner folds (no limpers, no callers). Each family is added to the Advanced drill screen built in TASK-5.8/S09, so the learner sees these cards rendered as soon as this story is done (the level-aware dealer TASK-5.7 decides when they are dealt in normal play).",
+   "acs": [
+    {
+     "text": "Given the SB and BB blind-defence-early spots and a fixed seed, When 10,000 prior actions are generated, Then exactly one seat raises, the raiser is UTG, UTG+1, MP or LJ, each of the four appears, and every other seat before the learner folds (no limp, no call)",
+     "tags": [
+      "REQ-017.7"
+     ]
+    },
+    {
+     "text": "Given the SB blind-defence spot and a fixed seed, When 10,000 prior actions are generated, Then exactly one seat raises, the raiser is HJ, CO or BTN, and every other seat before the learner folds (no limp, no call)",
+     "tags": [
+      "REQ-017.8"
+     ]
+    },
+    {
+     "text": "Given the BB blind-defence spot and a fixed seed, When 10,000 prior actions are generated, Then exactly one seat raises, the raiser is HJ, CO, BTN or SB, each of the four appears, and every other seat before the learner folds (no limp, no call)",
+     "tags": [
+      "REQ-017.8"
+     ]
+    },
+    {
+     "text": "Given a fixed seed, When 10,000 prior actions are generated for each of the blind-defence-early and blind-defence situations, Then the classifier returns the card's situation for every one",
+     "tags": [
+      "REQ-017.9",
+      "REQ-017.7",
+      "REQ-017.8"
+     ]
+    },
+    {
+     "text": "Given a fixed seed, When 50 blind-defence-early and 50 blind-defence cards are generated and each is shown on the Advanced drill screen, Then only the raiser's seat shows a raise marker, every other seat before the learner shows a fold marker, and the text reads \"<raiser> raises. You're on the <SB or BB>.\"",
+     "tags": [
+      "REQ-017.7",
+      "REQ-017.8",
+      "REQ-016.4"
+     ]
+    }
+   ],
+   "dod": [],
+   "deps": [
+    "E05-S09",
+    "E05-S01",
+    "E01-S05"
+   ],
+   "notes": ""
+  },
+  {
+   "key": "E05-S06",
+   "title": "Unlock the next situation level at 90% accuracy on the newest level",
+   "type": "task",
+   "milestone": "M2",
+   "priority": "High",
+   "risk": "medium",
+   "skeleton": false,
+   "context": "Enabler with a learner benefit: it is what lets the learner build up from simple spots instead of facing everything at once; the learner sees its effect through the level-aware dealer (TASK-5.7), the 'Level <n> unlocked' notice (E07) and Progress (E09). Levels: 1 unopened; 2 limpers; 3 raise; 4 raise-and-calls; 5 re-raise and re-raise-not-mine; 6 blind-defence-early and blind-defence. Level 1 is unlocked on a fresh install. When accuracy (TASK-1.11: (Correct + Acceptable) / answered, time-outs Wrong) over the last 50 answered Advanced cards whose situation is in the newest unlocked level reaches 90.0% or more, the next level unlocks; with fewer than 50 such cards nothing unlocks. An unlocked level never locks again except after a progress reset. Pure function over the answer history (TASK-1.9 records). The 'Level <n> unlocked' notice is E07; Focus cards counting is E09/E10. The window reads Advanced and Focus answer records. Retry-flagged records and lesson practice records do not exist yet when this story is built; the stories that introduce them add their exclusion to the window and assert it there (retry: E07-S06; lesson, REQ-014.3: E03-S12).",
+   "acs": [
+    {
+     "text": "Given the level table, When each level's situations are listed, Then level 1 is unopened, 2 limpers, 3 raise, 4 raise-and-calls, 5 re-raise and re-raise-not-mine, 6 blind-defence-early and blind-defence; and given level 6 unlocked with its last 50 cards all Correct, Then levels 1 to 6 are unlocked and no further level exists",
+     "tags": [
+      "REQ-019.1"
+     ]
+    },
+    {
+     "text": "Given an empty answer history (fresh install), When the unlocked levels are computed, Then only level 1 is unlocked",
+     "tags": [
+      "REQ-019.2"
+     ]
+    },
+    {
+     "text": "Given level 1 is the newest unlocked level and its last 50 answered cards have 44 Correct or Acceptable (88.0%), When levels are computed, Then level 2 stays locked; and with 45 of 50 (90.0%), Then level 2 unlocks",
+     "tags": [
+      "REQ-019.3"
+     ]
+    },
+    {
+     "text": "Given level 2 is newest and the last 50 answered level-2 cards include 4 time-outs and 46 Correct (92.0%), When levels are computed, Then level 3 unlocks; and given 40 level-1 cards and 10 level-2 cards all Correct, Then level 3 stays locked",
+     "tags": [
+      "REQ-019.3"
+     ]
+    },
+    {
+     "text": "Given level 1 is newest with 49 answered cards all Correct, When levels are computed, Then no new level unlocks; and the 50th Correct card unlocks level 2",
+     "tags": [
+      "REQ-019.4"
+     ]
+    },
+    {
+     "text": "Given level 3 was unlocked and later the last 50 level-2 and level-3 cards fall to 50% accuracy, When levels are computed, Then levels 1 to 3 remain unlocked",
+     "tags": [
+      "REQ-019.5"
+     ]
+    },
+    {
+     "text": "Given levels 1 to 4 were unlocked and then the answer history is cleared by a progress reset, When levels are computed, Then only level 1 is unlocked",
+     "tags": [
+      "REQ-019.5",
+      "REQ-019.2"
+     ]
+    }
+   ],
+   "dod": [],
+   "deps": [
+    "E01-S09",
+    "E01-S10"
+   ],
+   "notes": "Replaying the history in time order and keeping the highest level reached makes 'never locks again' hold without storing extra state; reset clears the history (E09). If E02 stores an unlocked-level marker for speed, it must equal the replay.",
+   "role": "learner",
+   "want": "the next situation level to unlock once I reach 90% over my last 50 cards in the newest level",
+   "benefit": "I build up from simple spots instead of facing every situation at once"
+  },
+  {
+   "key": "E05-S07",
+   "title": "Deal Advanced cards only from the levels I have unlocked",
+   "type": "feature",
+   "milestone": "M2",
+   "priority": "High",
+   "risk": "high",
+   "skeleton": false,
+   "role": "learner",
+   "want": "each Advanced card dealt from a drillable spot in a level I have unlocked",
+   "benefit": "I only face situations I am ready for and never an impossible UTG spot",
+   "context": "Level-aware dealer: given the unlocked levels (TASK-5.6) and the seeded random source (TASK-1.6), pick a spot from the 47 drillableSpots whose situation is in an unlocked level, a hand class, the concrete deal (TASK-5.8) and the prior action from TASK-5.8 (unopened) or TASK-5.2, TASK-5.3, TASK-5.4, TASK-5.5. The Advanced drill screen uses it in place of TASK-5.8's unopened-only dealing. Deck composition and new-card mix (which hand/spot is due) are E07's; this dealer is the building block they call.",
+   "acs": [
+    {
+     "text": "Given a fresh install (only level 1 unlocked) and a fixed seed, When the learner is dealt 50 Advanced cards on the drill screen and 10,000 more are dealt in a property test, Then every card is in an unopened spot",
+     "tags": [
+      "REQ-019.2",
+      "REQ-019.1"
+     ]
+    },
+    {
+     "text": "Given levels 1 to 3 are unlocked and a fixed seed, When 10,000 Advanced cards are dealt, Then every card's situation is unopened, limpers or raise, and each of the three occurs",
+     "tags": [
+      "REQ-019.1"
+     ]
+    },
+    {
+     "text": "Given all six levels are unlocked and a fixed seed, When 10,000 Advanced cards are dealt, Then all 8 situations occur and no card uses one of the 5 excluded spots (UTG raise, UTG raise-and-calls, UTG re-raise-not-mine, UTG+1 raise-and-calls, UTG+1 re-raise-not-mine)",
+     "tags": [
+      "REQ-019.1",
+      "REQ-002.3"
+     ]
+    },
+    {
+     "text": "Given level 1's last 50 counted answers reach 45 Correct (90.0%), When the next 1,000 Advanced cards are dealt with a fixed seed, Then limpers cards occur and no card is in a level-3 to level-6 situation",
+     "tags": [
+      "REQ-019.1",
+      "REQ-019.3"
+     ]
+    },
+    {
+     "text": "Given the same seed twice, When 100 Advanced cards are dealt each time, Then the spots, hand classes, suits and prior actions are identical",
+     "tags": [
+      "REQ-048.3"
+     ]
+    }
+   ],
+   "dod": [],
+   "deps": [
+    "E05-S02",
+    "E05-S03",
+    "E05-S04",
+    "E05-S05",
+    "E05-S06"
+   ],
+   "notes": "Keep one dealer with an optional {group, level} filter so the Focus drill (E10) reuses the same drillable-spot and level rules."
+  },
+  {
+   "key": "E05-S11",
+   "title": "Deal re-raise cards only with hands my open-raise could hold",
+   "type": "feature",
+   "milestone": "M3",
+   "priority": "Medium",
+   "risk": "low",
+   "skeleton": false,
+   "role": "learner",
+   "want": "re-raise cards to hold only hands I would have raised with first",
+   "benefit": "the spots stay realistic and I never defend a 72o I would not have opened",
+   "context": "For a re-raise card in UTG..BTN or SB, the hand class's chart action is raise in that seat's unopened spot. For BB re-raise, the hand's action is raise in the BB limpers spot. Applies only to the re-raise situation (not re-raise-not-mine). The reachable-hand rule is exposed as one function (seat -> hand classes that may appear in its re-raise spot) so E07's deck builder (E07-S13) picks new re-raise cards from the same set.",
+   "acs": [
+    {
+     "text": "Given each re-raise spot from UTG to BTN and SB and a fixed seed, When 10,000 re-raise cards are dealt, Then every hand class's action is raise in that seat's unopened spot",
+     "tags": [
+      "REQ-018.1"
+     ]
+    },
+    {
+     "text": "Given the BB re-raise spot and a fixed seed, When 10,000 cards are dealt, Then every hand class's action is raise in the BB limpers spot",
+     "tags": [
+      "REQ-018.2"
+     ]
+    },
+    {
+     "text": "Given the UTG re-raise spot, When 10,000 cards are dealt, Then 72o never appears and every hand class that raises in UTG unopened appears at least once",
+     "tags": [
+      "REQ-018.1"
+     ]
+    }
+   ],
+   "dod": [],
+   "deps": [
+    "E05-S07",
+    "E05-S04"
+   ],
+   "notes": "A borderline cell whose action is raise counts as a raise (the rule reads the cell's action)."
+  },
+  {
+   "key": "E05-S12",
+   "title": "Answer Advanced cards from the keyboard",
+   "type": "feature",
+   "milestone": "M3",
+   "priority": "Medium",
+   "risk": "low",
+   "skeleton": false,
+   "role": "learner on a Mac",
+   "want": "to answer Advanced cards with single-key shortcuts",
+   "benefit": "I can drill at table speed without the mouse",
+   "context": "Shortcuts: F Fold, C Call, K Check, R Raise, shown on the buttons. Only the spot's legal answers respond. Every control on the Advanced card works by keyboard (Tab focus, Enter/Space).",
+   "acs": [
+    {
+     "text": "Given an SB unopened card is shown, When the learner reads the buttons, Then they show F Fold, C Call, R Raise; and on a BB limpers card they show K Check, R Raise",
+     "tags": [
+      "REQ-046.3"
+     ]
+    },
+    {
+     "text": "Given an SB unopened card is waiting for an answer, When the learner presses F, C or R, Then Fold, Call or Raise respectively is picked and graded",
+     "tags": [
+      "REQ-046.3"
+     ]
+    },
+    {
+     "text": "Given a BB limpers card is waiting for an answer, When the learner presses K, Then Check is picked and graded; When they press F or C instead, Then no answer is picked and the card is unchanged",
+     "tags": [
+      "REQ-046.3"
+     ]
+    },
+    {
+     "text": "Given a keyboard-only learner on the Advanced drill screen, When they Tab to each answer and press Enter or Space, Then that answer is picked, and every control on the screen is reachable with a visible focus ring",
+     "tags": [
+      "REQ-046.3"
+     ]
+    }
+   ],
+   "dod": [],
+   "deps": [
+    "E05-S10"
+   ],
+   "notes": "Ignore shortcuts while Cmd/Ctrl/Alt is held, as in TASK-4.4."
+  }
+ ]
+}

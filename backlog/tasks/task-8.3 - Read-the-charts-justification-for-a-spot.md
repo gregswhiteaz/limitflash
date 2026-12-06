@@ -1,0 +1,56 @@
+---
+id: TASK-8.3
+title: Read the chart's justification for a spot
+status: To Do
+assignee: []
+created_date: '2026-12-06T05:19:00Z'
+updated_date: '2026-12-06T06:02:00Z'
+labels:
+  - dream-limit-flash
+milestone: m-1
+dependencies:
+  - TASK-8.1
+references:
+  - dreams/limit-flash/requirements.md
+documentation:
+  - doc-1
+  - doc-2
+parent_task_id: TASK-8
+priority: high
+type: feature
+ordinal: 68000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+As a learner, I want to read why the chart plays a spot the way it does, so that I learn the reasoning, not just the answers.
+
+Each spot in the bundled chart has a justification text (the `justification` field of the spot in full-ring.json). It is shown under the grid and changes when another spot is picked.
+
+## Requirements covered
+- REQ-029 (Must): Chart viewer — When the user opens Chart, the app shall show the 13×13 grid for a chosen seat and situation.
+
+Covers: REQ-029
+
+Plan key: E08-S03 · Dream: limit-flash
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Given the CO limpers grid, When it is shown, Then the CO limpers justification text from the bundled chart appears under the grid, starting "In the cutoff, with only the button and blinds behind" [REQ-029.4]
+- [ ] #2 Given the CO limpers grid is shown, When the learner picks UTG unopened, Then the text under the grid changes to the UTG unopened justification [REQ-029.4]
+- [ ] #3 Given all 47 drillable spots, When each is shown, Then each has a non-empty justification text read from the bundled chart [REQ-029.4]
+<!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [ ] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [ ] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [ ] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [ ] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [ ] #6 No new request to another origin is added [REQ-049.1]
+- [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
+- [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+<!-- DOD:END -->

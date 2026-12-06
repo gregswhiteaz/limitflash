@@ -1,0 +1,151 @@
+{
+ "scope": "E09",
+ "round": 2,
+ "clauses": [
+  {
+   "clause": "REQ-010.2",
+   "verdict": "covered",
+   "evidence": "TASK-9.7#AC1-AC4; TASK-9.8#AC5"
+  },
+  {
+   "clause": "REQ-020.4",
+   "verdict": "covered",
+   "evidence": "TASK-9.11#AC1-AC6"
+  },
+  {
+   "clause": "REQ-027.3",
+   "verdict": "covered",
+   "evidence": "TASK-9.10#AC1-AC5 (rank); TASK-7.8#AC2 (level)"
+  },
+  {
+   "clause": "REQ-030.1",
+   "verdict": "covered",
+   "evidence": "TASK-9.1#AC3-AC5, #AC7"
+  },
+  {
+   "clause": "REQ-030.2",
+   "verdict": "covered",
+   "evidence": "TASK-9.1#AC2, #AC5, #AC8"
+  },
+  {
+   "clause": "REQ-030.3",
+   "verdict": "covered",
+   "evidence": "TASK-9.1#AC2, #AC5, #AC6"
+  },
+  {
+   "clause": "REQ-030.4",
+   "verdict": "covered",
+   "evidence": "TASK-9.5#AC1-AC4, #AC6"
+  },
+  {
+   "clause": "REQ-030.5",
+   "verdict": "covered",
+   "evidence": "TASK-9.5#AC4-AC6 (retry exclusion now backed by REQ-023.7)"
+  },
+  {
+   "clause": "REQ-030.6",
+   "verdict": "covered",
+   "evidence": "TASK-9.1#AC2"
+  },
+  {
+   "clause": "REQ-030.7",
+   "verdict": "covered",
+   "evidence": "TASK-9.4#AC1-AC6, #AC8"
+  },
+  {
+   "clause": "REQ-030.8",
+   "verdict": "covered",
+   "evidence": "TASK-9.1#AC2"
+  },
+  {
+   "clause": "REQ-030.9",
+   "verdict": "covered",
+   "evidence": "TASK-9.4#AC7"
+  },
+  {
+   "clause": "REQ-031.1",
+   "verdict": "covered",
+   "evidence": "TASK-9.2#AC1; TASK-9.8#AC6"
+  },
+  {
+   "clause": "REQ-031.2",
+   "verdict": "covered",
+   "evidence": "TASK-9.2#AC2-AC6"
+  },
+  {
+   "clause": "REQ-031.3",
+   "verdict": "covered",
+   "evidence": "TASK-9.2#AC7, #AC8"
+  },
+  {
+   "clause": "REQ-031.4",
+   "verdict": "covered",
+   "evidence": "TASK-9.3#AC1, #AC2"
+  },
+  {
+   "clause": "REQ-031.5",
+   "verdict": "covered",
+   "evidence": "TASK-9.3#AC3-AC6"
+  },
+  {
+   "clause": "REQ-031.6",
+   "verdict": "covered",
+   "evidence": "TASK-9.8#AC1-AC6"
+  },
+  {
+   "clause": "REQ-031.7",
+   "verdict": "covered",
+   "evidence": "TASK-9.9#AC1-AC6"
+  },
+  {
+   "clause": "REQ-032.1",
+   "verdict": "covered",
+   "evidence": "TASK-9.12#AC1-AC3"
+  },
+  {
+   "clause": "REQ-032.2",
+   "verdict": "covered",
+   "evidence": "TASK-9.12#AC3-AC5, #AC7"
+  },
+  {
+   "clause": "REQ-032.3",
+   "verdict": "covered",
+   "evidence": "TASK-9.12#AC6"
+  },
+  {
+   "clause": "REQ-045.3",
+   "verdict": "covered",
+   "evidence": "TASK-9.6#AC1-AC5"
+  }
+ ],
+ "findings": [
+  {
+   "id": "J-E09-TASK-9.9#AC6-scope-creep",
+   "severity": "LOW",
+   "class": "scope-creep",
+   "owner": "weaver",
+   "location": "TASK-9.9#AC6",
+   "evidence": "AC6 introduces the text 'Top rank reached' for Casino-ready; REQ-031.7 only says each next-rank condition is shown and names no top-rank behaviour.",
+   "fix": "Drop the exact wording or report it as a suggestion."
+  },
+  {
+   "id": "J-E09-REQ-030.4-requirement-ambiguity",
+   "severity": "LOW",
+   "class": "requirement-ambiguity",
+   "owner": "user",
+   "location": "TASK-9.5#AC1, #AC4",
+   "evidence": "REQ-030.4 says 'each of the last 30 decks'; the story plots finished decks only (discarded and in-progress excluded). REQ-057 has three statuses; REQ-030.4 does not say which count.",
+   "fix": "Confirm only finished decks are plotted."
+  },
+  {
+   "id": "J-E09-TASK-9.7#AC4-tagging",
+   "severity": "LOW",
+   "class": "tagging",
+   "owner": "weaver",
+   "location": "TASK-9.7#AC4",
+   "evidence": "AC4 repeats the 320 px check already in dod_global (REQ-047.2) and adds no REQ-010.2 behaviour; 9.7 shows the rank from TASK-9.3's Solid/Casino-ready rules without depending on it.",
+   "fix": "Drop AC4 and add TASK-9.3 as a dependency."
+  }
+ ],
+ "summary": "All 23 E09 clauses covered. Round-1 levels-unlocked gap fixed by 9.1#AC8; retry-total ambiguity resolved by REQ-023.7; offline lesson dependency explicit. Only LOW items remain."
+}

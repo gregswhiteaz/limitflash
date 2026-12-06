@@ -1,0 +1,220 @@
+{
+  "epic": "E08",
+  "stories": [
+    {
+      "key": "E08-S01",
+      "title": "View the chart grid for a chosen seat and situation",
+      "type": "feature",
+      "milestone": "M2",
+      "priority": "High",
+      "risk": "medium",
+      "skeleton": false,
+      "role": "learner",
+      "want": "to see the 13x13 chart grid for any drillable spot I pick",
+      "benefit": "I can study the exact chart my drills are graded against",
+      "context": "Chart screen, registered in the Home route table (E02) as the Chart entry. The learner picks a seat (UTG, UTG+1, MP, LJ, HJ, CO, BTN, SB, BB) and a situation; only the 47 drillable spots can be picked, so UTG raise, UTG raise-and-calls, UTG re-raise-not-mine, UTG+1 raise-and-calls and UTG+1 re-raise-not-mine are not offered. Grid layout as in TLH Trainer: rows and columns A..2, pairs on the diagonal, suited above it, offsuit below. Each cell shows its hand class and an action letter (R raise, C call, F fold; K for the chart's call in the BB limpers spot) on a colour per action, and borderline cells carry a mark. Action colours use three palette tokens (raise, call, fold); K uses the call token. Switching seat keeps the situation when it is drillable for the new seat, otherwise falls back to the new seat's first drillable situation in level order (unopened for UTG to SB, limpers for BB).",
+      "acs": [
+        {
+          "text": "Given the Chart screen, When the learner picks seat CO and situation limpers, Then the 13x13 grid for CO limpers is shown with 169 cells, pairs on the diagonal, suited hands above it and offsuit hands below it",
+          "tags": [
+            "REQ-029.1"
+          ]
+        },
+        {
+          "text": "Given seat UTG+1 with situation raise-and-calls shown, When the learner switches seat to UTG, Then the situation choices offer unopened and re-raise but not raise, raise-and-calls or re-raise-not-mine, and the grid falls back to UTG unopened",
+          "tags": [
+            "REQ-029.1"
+          ]
+        },
+        {
+          "text": "Given every seat and situation choice, When all pickable combinations are counted, Then there are exactly 47 and they equal the drillable spots",
+          "tags": [
+            "REQ-029.1"
+          ]
+        },
+        {
+          "text": "Given the CO limpers grid, When the cells are read, Then each shows its hand class and action letter (for example 22 C, AA R, 72o F), R cells use the raise colour token, C cells the call colour token and F cells the fold colour token, and the three tokens are three distinct colours",
+          "tags": [
+            "REQ-029.2"
+          ]
+        },
+        {
+          "text": "Given the CO limpers grid, When the borderline cells are read, Then K9s (fold, also call) and ATo (raise, also fold) carry the borderline mark and 22 does not",
+          "tags": [
+            "REQ-029.2"
+          ]
+        },
+        {
+          "text": "Given the BB limpers grid, When the cells are read, Then a hand whose chart action is call (for example 72o) shows K, and no cell shows C or F",
+          "tags": [
+            "REQ-029.2",
+            "REQ-005.3"
+          ]
+        },
+        {
+          "text": "Given any grid, When it is inspected with colours removed, Then each cell's action is still given by its visible letter and its accessible name, not by colour alone",
+          "tags": [
+            "REQ-029.2",
+            "REQ-046.2"
+          ]
+        },
+        {
+          "text": "Given the route table, When it is read, Then the Chart screen is registered as the Chart entry with its REQ-010.1 position, and given Home, When the learner picks Chart, Then the Chart screen opens and the learner can return to Home",
+          "tags": [
+            "REQ-010.1"
+          ]
+        }
+      ],
+      "dod": [],
+      "deps": [
+        "E01-S05",
+        "E01-S07",
+        "E02-S03"
+      ],
+      "notes": "Reuse drillableSpots (E01-S05) and the legal-answer mapping (E01-S07) for K. A shared 13x13 grid component can later serve E06's spot and tier grids. TLH reference: limitholdem/src/advice/chart-print.ts."
+    },
+    {
+      "key": "E08-S02",
+      "title": "See a chart cell's details",
+      "type": "feature",
+      "milestone": "M2",
+      "priority": "High",
+      "risk": "low",
+      "skeleton": false,
+      "role": "learner",
+      "want": "to see a tapped cell's full chart details",
+      "benefit": "I understand exactly what the chart says for that hand",
+      "context": "Tapping (or keyboard-activating) a cell in the chart viewer shows: the hand class, the action in words (Raise, Call, Fold; Check in BB limpers), the borderline alternative if any, and the hand's Basic tier (E01-S03). Fit criterion: open CO limpers, tap 22, check the details.",
+      "acs": [
+        {
+          "text": "Given the CO limpers grid, When the learner taps 22, Then the details show hand 22, action Call, no alternative and tier Speculative",
+          "tags": [
+            "REQ-029.3"
+          ]
+        },
+        {
+          "text": "Given the CO limpers grid, When the learner taps K9s, Then the details show hand K9s, action Fold, alternative Call and its tier Playable",
+          "tags": [
+            "REQ-029.3"
+          ]
+        },
+        {
+          "text": "Given the BB limpers grid, When the learner taps 72o, Then the details show action Check, no alternative and tier Trash",
+          "tags": [
+            "REQ-029.3",
+            "REQ-005.3"
+          ]
+        },
+        {
+          "text": "Given the CO limpers grid with no cell selected, When the learner moves focus to 22 by keyboard and presses Enter, Then the same details as a tap are shown",
+          "tags": [
+            "REQ-029.3"
+          ]
+        },
+        {
+          "text": "Given details are shown for 22, When the learner taps AA, Then the details change to AA, action Raise, no alternative, tier Premium",
+          "tags": [
+            "REQ-029.3"
+          ]
+        }
+      ],
+      "dod": [],
+      "deps": [
+        "E08-S01",
+        "E01-S03"
+      ],
+      "notes": ""
+    },
+    {
+      "key": "E08-S03",
+      "title": "Read the chart's justification for a spot",
+      "type": "feature",
+      "milestone": "M2",
+      "priority": "High",
+      "risk": "low",
+      "skeleton": false,
+      "role": "learner",
+      "want": "to read why the chart plays a spot the way it does",
+      "benefit": "I learn the reasoning, not just the answers",
+      "context": "Each spot in the bundled chart has a justification text (the `justification` field of the spot in full-ring.json). It is shown under the grid and changes when another spot is picked.",
+      "acs": [
+        {
+          "text": "Given the CO limpers grid, When it is shown, Then the CO limpers justification text from the bundled chart appears under the grid, starting \"In the cutoff, with only the button and blinds behind\"",
+          "tags": [
+            "REQ-029.4"
+          ]
+        },
+        {
+          "text": "Given the CO limpers grid is shown, When the learner picks UTG unopened, Then the text under the grid changes to the UTG unopened justification",
+          "tags": [
+            "REQ-029.4"
+          ]
+        },
+        {
+          "text": "Given all 47 drillable spots, When each is shown, Then each has a non-empty justification text read from the bundled chart",
+          "tags": [
+            "REQ-029.4"
+          ]
+        }
+      ],
+      "dod": [],
+      "deps": [
+        "E08-S01"
+      ],
+      "notes": ""
+    },
+    {
+      "key": "E08-S04",
+      "title": "View all 169 hands coloured by tier",
+      "type": "feature",
+      "milestone": "M2",
+      "priority": "High",
+      "risk": "low",
+      "skeleton": false,
+      "role": "learner",
+      "want": "a Tiers view of the 169 hands coloured by their Basic tier",
+      "benefit": "I can study the tiers my Basic drill grades me on",
+      "context": "A 'Tiers' view in the chart viewer shows the 13x13 grid of 169 hands, each cell coloured by its tier (E01-S03), with a legend of the five tiers and their one-line definitions: Premium \"re-raises even an early raise\", Strong \"opens from under the gun\", Playable \"opens from the middle seats\", Speculative \"plays only from late seats or behind limpers\", Trash \"folds everywhere\". Tiers must also be conveyed by text, not colour alone: each cell shows a visible tier number 1-5 (1 = Premium ... 5 = Trash, the Basic keyboard shortcuts) beside the hand class, and its accessible name includes the tier name; the legend pairs each number with its tier.",
+      "acs": [
+        {
+          "text": "Given the Chart screen, When the learner opens the Tiers view, Then a 13x13 grid of all 169 hands is shown with each cell coloured by its tier, for example AA Premium, 22 Speculative, 72o Trash",
+          "tags": [
+            "REQ-029.5"
+          ]
+        },
+        {
+          "text": "Given the Tiers view, When the cells are counted by tier, Then there are 6 Premium, 14 Strong, 21 Playable, 32 Speculative and 96 Trash",
+          "tags": [
+            "REQ-029.5"
+          ]
+        },
+        {
+          "text": "Given the Tiers view, When the legend is read, Then it lists 1 Premium, 2 Strong, 3 Playable, 4 Speculative and 5 Trash with their colours and the definitions \"re-raises even an early raise\", \"opens from under the gun\", \"opens from the middle seats\", \"plays only from late seats or behind limpers\" and \"folds everywhere\"",
+          "tags": [
+            "REQ-029.5",
+            "REQ-004.8"
+          ]
+        },
+        {
+          "text": "Given the Tiers view, When a cell is inspected, Then it shows a visible tier number beside the hand class (1 Premium, 2 Strong, 3 Playable, 4 Speculative, 5 Trash, matching the Basic shortcuts; for example AA 1, 22 4, 72o 5) and its accessible name includes the tier name, so the tier is not conveyed by colour alone",
+          "tags": [
+            "REQ-046.2",
+            "REQ-029.5"
+          ]
+        },
+        {
+          "text": "Given the Tiers view is shown, When the learner picks a seat and situation, Then the spot grid replaces it, and the Tiers view can be reopened",
+          "tags": [
+            "REQ-029.5"
+          ]
+        }
+      ],
+      "dod": [],
+      "deps": [
+        "E08-S01",
+        "E01-S03"
+      ],
+      "notes": "E06's Basic feedback tier grid (REQ-021.5) can reuse this view's grid."
+    }
+  ]
+}

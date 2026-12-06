@@ -1,0 +1,66 @@
+---
+id: TASK-7.2
+title: Build a deck with due cards first, then new cards
+status: To Do
+assignee: []
+created_date: '2026-12-06T05:19:00Z'
+updated_date: '2026-12-06T06:02:00Z'
+labels:
+  - dream-limit-flash
+milestone: m-1
+dependencies:
+  - TASK-7.1
+  - TASK-4.2
+  - TASK-5.7
+  - TASK-5.6
+  - TASK-1.5
+references:
+  - dreams/limit-flash/requirements.md
+documentation:
+  - doc-1
+  - doc-2
+parent_task_id: TASK-7
+priority: high
+type: task
+ordinal: 38000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Enabler (seeded deck builder) for E07-S03, E07-S16, E07-S11 and E07-S12; the learner sees its output as the cards dealt in a deck (E07-S03 AC3: due cards dealt first). Seeded deck builder (E01-S12's seeded source) over the stored schedules (E07-S01) and answer history. Due cards of the deck's mode, oldest due first, fill up to 60% of the deck rounded down (20 -> 12, 10 -> 6, 30 -> 18, 50 -> 30); for Advanced decks only cards in unlocked levels (E05-S06) count. New cards fill the rest. Basic new cards are drawn uniformly from hand classes never answered in Basic (E04-S02 card set). Advanced new cards pick a drillable spot (E01-S05) uniformly from the unlocked levels, then a hand class; in M2 the hand class is drawn uniformly from the spot's never-answered classes, and E07-S13 (M3) replaces that with the REQ-026 edge mix and limits re-raise spots to reachable hands (REQ-018, a Should delivered in M3). When new cards run out, cards due soonest fill the remainder. No card appears twice in a deck (retry cards of REQ-023.4 excepted). Concrete suits and prior actions come from E04-S02 / E05-S07's dealer for the chosen card. Same seed and same stored state give the same deck.
+
+## Requirements covered
+- REQ-025 (Must): Deck composition — When the app builds a deck, the app shall fill it with due cards first and then new cards.
+
+Covers: REQ-025
+
+## Notes
+Build the card list first (keys), then ask the dealers for concrete cards so seeds stay stable. Seed comes from the clock in the app and is fixed in tests.
+
+Plan key: E07-S02 · Dream: limit-flash
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Given 15 Basic cards due and a deck size of 20, When a Basic deck is built, Then its first 12 cards are due cards in order of due time, oldest first, and the other 8 are new cards [REQ-025.1, REQ-025.2]
+- [ ] #2 Given 4 Basic cards due and a deck size of 20, When a Basic deck is built, Then it holds those 4 due cards and 16 new cards [REQ-025.1, REQ-025.2]
+- [ ] #3 Given Advanced cards due in levels 1 and 3 while only levels 1 and 2 are unlocked, When an Advanced deck is built, Then no due level-3 card is in the deck, and Basic due cards are never in an Advanced deck [REQ-025.1]
+- [ ] #4 Given 160 of the 169 hand classes already answered in Basic and none due, When a 20-card Basic deck is built, Then it holds the 9 never-answered classes followed by the 11 cards due soonest [REQ-025.2, REQ-025.4]
+- [ ] #5 Given a fixed seed and an empty Basic history, When 10,000 Basic decks of 20 are built (property test, 200,000 new-card draws), Then no deck repeats a card and each of the 169 hand classes is drawn as a new card within 20% of the uniform share (1,183 draws, so between 947 and 1,420) [REQ-025.3, REQ-025.4]
+- [ ] #6 Given levels 1 and 2 are unlocked, an empty history and a fixed seed, When 1,000 Advanced decks are built, Then every new card is in a drillable unopened or limpers spot, each of those spots is picked within 20% of the uniform share, and no deck repeats a card [REQ-025.5, REQ-025.3]
+- [ ] #7 Given the same seed and the same stored schedules and history, When a deck is built twice, Then both decks hold the same cards with the same suits and prior actions in the same order; and a different seed gives a different deck [REQ-025.6]
+- [ ] #8 Given a fixed seed, no due cards and exactly 30 Basic hand classes never answered, When 3,000 Basic decks of 10 are built from that same stored state, Then every new card is one of those 30 classes, no already-answered class is drawn as a new card, and each of the 30 classes is drawn within 20% of the uniform share (1,000 draws, so between 800 and 1,200) [REQ-025.4]
+<!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [ ] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [ ] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [ ] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [ ] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [ ] #6 No new request to another origin is added [REQ-049.1]
+- [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
+- [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+<!-- DOD:END -->

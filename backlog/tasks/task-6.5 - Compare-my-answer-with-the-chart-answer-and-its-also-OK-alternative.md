@@ -1,0 +1,63 @@
+---
+id: TASK-6.5
+title: Compare my answer with the chart answer and its also-OK alternative
+status: To Do
+assignee: []
+created_date: '2026-12-06T05:19:00Z'
+updated_date: '2026-12-06T06:02:00Z'
+labels:
+  - dream-limit-flash
+milestone: m-1
+dependencies:
+  - TASK-6.2
+references:
+  - dreams/limit-flash/requirements.md
+documentation:
+  - doc-1
+  - doc-2
+parent_task_id: TASK-6
+priority: high
+type: feature
+ordinal: 62000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+As a learner, I want to see my answer next to the chart answer, with any borderline alternative marked "also OK", so that I learn the exact play and where the chart allows a second choice.
+
+Advanced feedback shows 'Your answer: <action>' and 'Chart: <action>'. In the BB limpers spot the chart's call is shown as Check (REQ-005.3). For a borderline cell the alternative is shown as "<action> also OK" whatever the learner answered; non-borderline cells show no "also OK". Basic feedback already shows the picked tier and the hand's tier (E06-S01). Actions are words, not colour alone.
+
+## Requirements covered
+- REQ-005 (Must): Legal answers per spot — The app shall offer in each Advanced card only the actions that are legal in its spot.
+- REQ-021 (Must): Answer feedback — When the user answers a card, the app shall show the grade, the chart answer, a reason and the chart before the next card.
+- REQ-046 (Should): Accessibility — The app shall meet WCAG 2.1 AA on every screen.
+
+Covers: REQ-005, REQ-021, REQ-046
+
+## Notes
+Cell action and alternative come from E01-S02's decoded cell; Check mapping from E01-S07.
+
+Plan key: E06-S03 · Dream: limit-flash
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Given an Advanced card KQo in LJ unopened (cell raise, not borderline), When the learner answers Call, Then the feedback shows the learner's answer Call and the chart answer Raise, and no "also OK" text [REQ-021.2]
+- [ ] #2 Given an Advanced card JJ in UTG+1 raise (cell raise, also call), When the learner answers Raise, Then the feedback shows the learner's answer Raise, the chart answer Raise and "Call also OK" [REQ-021.2]
+- [ ] #3 Given an Advanced card AJo in UTG unopened (cell raise, also fold), When the learner answers Fold, Then the feedback shows the learner's answer Fold, the chart answer Raise and "Fold also OK" [REQ-021.2]
+- [ ] #4 Given an Advanced card 72o in BB limpers (cell call), When the learner answers Raise, Then the chart answer is shown as Check and the word Call does not appear [REQ-021.2, REQ-005.3]
+- [ ] #5 Given any Advanced feedback, When the answers are read in greyscale or by a screen reader, Then the learner's answer, the chart answer and any alternative are given as action words, not by colour alone [REQ-046.2]
+<!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [ ] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [ ] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [ ] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [ ] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [ ] #6 No new request to another origin is added [REQ-049.1]
+- [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
+- [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+<!-- DOD:END -->

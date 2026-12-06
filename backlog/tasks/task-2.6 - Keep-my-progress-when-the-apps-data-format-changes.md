@@ -1,0 +1,60 @@
+---
+id: TASK-2.6
+title: Keep my progress when the app's data format changes
+status: To Do
+assignee: []
+created_date: '2026-12-06T05:19:00Z'
+updated_date: '2026-12-06T06:02:00Z'
+labels:
+  - dream-limit-flash
+milestone: m-1
+dependencies:
+  - TASK-2.5
+references:
+  - dreams/limit-flash/requirements.md
+documentation:
+  - doc-1
+  - doc-2
+parent_task_id: TASK-2
+priority: high
+type: feature
+ordinal: 19000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+As a learner, I want my stored progress migrated when a new app version changes its data format, so that an update never wipes my history.
+
+REQ-043.3: stored data carries a schema version; on an app update with a newer schema the data is migrated without losing records. Fit: fake-indexeddb migration tests.
+
+## Requirements covered
+- REQ-043 (Must): On-device storage — The app shall store answers, schedules, levels, highest rank reached, lesson ticks, settings and any unfinished deck in IndexedDB on the device.
+
+Covers: REQ-043
+
+## Notes
+Version 2 can be a test-only fixture migration. A store from a newer schema than the app knows should be treated as unreadable (E02-S06).
+
+Plan key: E02-S05 · Dream: limit-flash
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Given a new store, When it is created, Then it carries the current schema version number [REQ-043.3]
+- [ ] #2 Given a store at schema version 1 holding 1,000 answer records, lesson ticks and settings, When the app with schema version 2 opens it, Then the store is at version 2 and every record, tick and setting is still present with the same values [REQ-043.3]
+- [ ] #3 Given a store two versions behind, When the newest app opens it, Then each migration step runs in order and no record is lost [REQ-043.3]
+- [ ] #4 Given a migration step that throws part-way, When the app opens the store, Then the store is left at its old version with all its data unchanged [REQ-043.3]
+<!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [ ] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [ ] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [ ] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [ ] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [ ] #6 No new request to another origin is added [REQ-049.1]
+- [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
+- [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+<!-- DOD:END -->
