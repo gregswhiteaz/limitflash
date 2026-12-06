@@ -4,7 +4,7 @@ title: Deal Advanced cards only from the levels I have unlocked
 status: To Do
 assignee: []
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T22:28:00Z'
+updated_date: '2026-12-06T23:33:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -53,6 +53,7 @@ Plan key: E05-S07 · Dream: limit-flash
 - [ ] #4 Given level 1's last 50 counted answers reach 45 Correct (90.0%), When the next 1,000 Advanced cards are dealt with a fixed seed, Then limpers cards occur and no card is in a level-3 to level-6 situation [REQ-019.1, REQ-019.3]
 - [ ] #5 Given the same seed twice, When 100 Advanced cards are dealt each time, Then the spots, hand classes, suits and prior actions are identical [REQ-048.3]
 - [ ] #6 Given levels unlocked so raise and raise-and-calls cards are dealt, When the shared layout sweep measures an Advanced card with the longest action line (e.g. 'UTG raises, UTG+1 calls, HJ calls. You're on the BTN.'), Then the drill card fits 375 x 667 without vertical scrolling and no width from 320 to 1440 px scrolls sideways [REQ-047.2, REQ-047.3]
+- [ ] #7 Given levels unlocked so re-raise cards are dealt, When the shared layout sweep measures a BB re-raise card with three limpers (three seats each showing two markers, e.g. 'UTG limps, MP limps, SB completes, you raise, MP re-raises. You're on the BB.'), Then the drill card fits 375 x 667 without vertical scrolling and no width from 320 to 1440 px scrolls sideways [REQ-047.2, REQ-047.3]
 <!-- AC:END -->
 
 ## Definition of Done
@@ -71,4 +72,6 @@ Plan key: E05-S07 · Dream: limit-flash
 
 <!-- SECTION:NOTES:BEGIN -->
 AC added from TASK-5.2 follow-up: raise cards (longer action lines) aren't reachable in the app or swept until this story deals them.
+
+AC#7 added from TASK-5.3 follow-up (BB re-raise card is the longest line / most markers).
 <!-- SECTION:NOTES:END -->
