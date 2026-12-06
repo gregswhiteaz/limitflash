@@ -1,0 +1,24 @@
+{"reviewer": "code", "round": 1,
+ "rubric": [
+  {"item": "SPEC-01 correctness", "result": "pass"},
+  {"item": "SPEC-01 test strength", "result": "pass"},
+  {"item": "SPEC-02 correctness", "result": "pass"},
+  {"item": "SPEC-02 test strength", "result": "pass"},
+  {"item": "SPEC-03 correctness", "result": "pass"},
+  {"item": "SPEC-03 test strength", "result": "pass"},
+  {"item": "SPEC-04 correctness", "result": "pass"},
+  {"item": "SPEC-04 test strength", "result": "pass"},
+  {"item": "SPEC-05 correctness", "result": "pass"},
+  {"item": "SPEC-05 test strength", "result": "pass"},
+  {"item": "scope", "result": "pass"},
+  {"item": "concision", "result": "pass"},
+  {"item": "clarity", "result": "pass"},
+  {"item": "Lean CI rule", "result": "pass"}
+ ],
+ "findings": [
+  {"fingerprint": "src/core/seat/seat-group.ts:seat-group-names-missing-doc", "severity": "NIT", "file": "src/core/seat/seat-group.ts", "line": 9,
+   "issue": "SEAT_GROUP_NAMES has no doc comment. The spec's interface sketch gives it one (/** Display text for each group. */), and the other three exports and the TIER_NAMES/ANSWER_NAMES siblings have one.",
+   "evidence": "Lines 3, 6, 28 and 33 have JSDoc. Line 9 'export const SEAT_GROUP_NAMES' has none. src/core/answer/answer.ts:9 has '/** Button and feedback text for each answer. */'.",
+   "fix": "Add '/** Display text for each group. */' above SEAT_GROUP_NAMES."}
+ ],
+ "summary": "The diff against d9e7b33 touches only the 3 spec files under src/core/seat (101 lines, 36 of them in the module), plus doit/backlog bookkeeping. The mapping matches REQ-003.1 and glossary line 20 exactly: Early UTG/UTG+1, Middle MP/LJ/HJ, Late CO/BTN, Blinds SB/BB. The label is the template `${seat} (${name})`, which matches REQ-003.2 ('UTG+1 (Early)'). GROUP_OF is a Readonly<Record<Seat, SeatGroup>>, so typecheck catches a missing or extra seat. The module reuses Seat and SEATS from chart.ts and follows the TIERS/TIER_NAMES pattern. I mutation-tested the tests in a scratch copy, not the project. Each of these mutations failed at least one test: HJ->late, UTG+1->middle, SB->late, label 'seat - name', a non-breaking space separator, blinds first in SEAT_GROUPS, and the name 'late' instead of 'Late'. Unmutated, 3/3 pass. The tests assert literal values, mock nothing and cannot pass vacuously. Gate fix-2 passed lint, typecheck, 23 files and 97 tests, with coverage at 100% lines. Lean CI: no CI, workflow, tooling, e2e or config change and no slow test. No BLOCKER or MAJOR findings; one NIT."}

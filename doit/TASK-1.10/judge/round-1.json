@@ -1,0 +1,22 @@
+{"round": 1,
+ "test_suite": {"command": "npm test", "result": "PASS", "passed": 97, "failed": 0,
+   "notes": "Runner summary: Test Files 23 passed (23), Tests 97 passed (97). Coverage All files 100% lines; seat-group.ts 100% lines/funcs (5/5, 2/2). npm run lint exit 0 (eslint --max-warnings 0 + prettier clean), npm run typecheck exit 0, npm run test:tooling 6 files / 20 tests passed. CI run 47638238662 on doit/TASK-1.10 headSha 20ac318 completed/success."},
+ "end_to_end": {"command": "Run command N/A (pure module); per orchestrator, fresh script outside the repo importing the real src/core/chart SEATS and src/core/seat/seat-group, run via vite-node",
+   "result": "PASS",
+   "expected": "UTG (Early), UTG+1 (Early), MP (Middle), LJ (Middle), HJ (Middle), CO (Late), BTN (Late), SB (Blinds), BB (Blinds); groups early/middle/late/blinds in that order",
+   "actual": "Printed exactly the nine expected labels in SEATS order; groups early=Early[UTG,UTG+1] middle=Middle[MP,LJ,HJ] late=Late[CO,BTN] blinds=Blinds[SB,BB]"},
+ "integrity": {"result": "PASS",
+   "notes": "doit.py test-integrity TASK-1.10 exit 0. Diff d9e7b33..20ac318 under src is only the 3 new files in src/core/seat; module is a plain Record lookup plus template string, no test-input recognition, no hard-coded expected outputs beyond the spec'd mapping, no mocks, no early returns. Tests assert full literal arrays/maps. Mutation runs in an isolated copy: HJ->late fails SPEC-01+SPEC-02; deleting BB fails tsc (TS2741); label 'seat - group' fails SPEC-02; blinds-first order fails SPEC-01+SPEC-03; renaming Blinds fails all three. Every test can fail."},
+ "items": [
+  {"spec": "SPEC-01", "result": "PASS", "evidence": "npm test -> 'each of the nine seats is in exactly one seat group' passes; test asserts literal seat->name map for all nine, per-group SEATS.filter lists, sum 9, membership in SEAT_GROUPS. Mutation HJ->late and blinds-first make it fail. Holdout: per-seat group equality, disjointness via set, coverage of all 9, 4 distinct groups, no 'any' group -> pass."},
+  {"spec": "SPEC-02", "result": "PASS", "evidence": "npm test -> 'every seat label reads seat then group in brackets' passes; asserts exact nine-label array. Mutation to 'seat - group' fails it. Holdout: each label equals seat + ASCII space + (name), all ASCII, deterministic, spot checks UTG+1/HJ/CO/SB -> pass. End-to-end script prints the nine exact labels."},
+  {"spec": "SPEC-03", "result": "PASS", "evidence": "npm test -> 'seat groups are ordered Early, Middle, Late, Blinds with their names' passes; asserts SEAT_GROUPS order, mapped names, seatGroupOf('UTG+1')='early', seatGroupOf('BB')='blinds'. Blinds-first mutation fails it. Holdout: SEAT_GROUP_NAMES deep-equals the 4-entry record; exported surface is exactly SEAT_GROUPS, SEAT_GROUP_NAMES, seatGroupOf, seatLabel (private map not exported) -> pass."},
+  {"spec": "SPEC-04", "result": "PASS", "evidence": "npm run lint exit 0 (no warnings, prettier clean); typecheck exit 0; npm test 23 files / 97 tests passed with coverage thresholds met (100% lines overall, seat-group.ts 100%); test:tooling 20 passed. CI 47638238662 success on 20ac318."},
+  {"spec": "SPEC-05", "result": "PASS", "evidence": "Re-ran the spec's verification command -> exit 0: no changed files outside src/core/seat in the guarded paths vs d9e7b33, module file exists, no network API in src/core/seat."}
+ ],
+ "findings": [
+  {"id": "J-1-01", "severity": "LOW", "spec": "SPEC-03",
+   "expected_vs_actual": "Spec design shows a doc comment 'Display text for each group.' on SEAT_GROUP_NAMES; the exported constant has no doc comment (same NIT as review round 1). No behavioural impact.",
+   "fix": "Add the one-line doc comment on SEAT_GROUP_NAMES if touching the file again."}
+ ],
+ "summary": "All five SPEC items PASS. Full suite 97/97, tooling 20/20, lint/typecheck clean, CI green on 20ac318. End-to-end script against the real module prints the nine expected labels. Integrity clean; tests verified to fail under the spec's mutations. One LOW non-blocking finding (missing doc comment). No blocking findings."}

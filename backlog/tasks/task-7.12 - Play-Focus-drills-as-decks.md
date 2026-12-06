@@ -4,7 +4,7 @@ title: Play Focus drills as decks
 status: To Do
 assignee: []
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T06:02:00Z'
+updated_date: '2026-12-06T10:28:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -51,6 +51,7 @@ Plan key: E07-S12 · Dream: limit-flash
 - [ ] #3 Given a Focus deck for Late + level 2 starts, When its deck record is read, Then mode is Focus, the Focus filter is Late and level 2, and status is in progress [REQ-057.1]
 - [ ] #4 Given the summary of a Focus deck for Late + level 2, When the learner picks "Another deck", Then a new Focus deck for Late + level 2 starts [REQ-027.4]
 - [ ] #5 Given an unfinished Focus deck closed after 3 answers, When Home opens, Then "Resume deck" shows mode Focus and the cards remaining [REQ-010.3]
+- [ ] #6 Given a stored Focus filter whose seat group is not one of SEAT_GROUPS (for example '__proto__' or 'Early'), When the filter is read back, Then it is rejected and treated as no seat-group filter, and the app does not crash
 <!-- AC:END -->
 
 ## Definition of Done
@@ -64,3 +65,9 @@ Plan key: E07-S12 · Dream: limit-flash
 - [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+AC#14 added from TASK-1.10 follow-up (seatGroupOf uses a plain object lookup; validate stored groups; doc-18).
+<!-- SECTION:NOTES:END -->

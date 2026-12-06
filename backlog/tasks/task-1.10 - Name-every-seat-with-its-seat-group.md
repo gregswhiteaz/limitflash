@@ -1,11 +1,11 @@
 ---
 id: TASK-1.10
 title: Name every seat with its seat group
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T10:22:00Z'
+updated_date: '2026-12-06T10:29:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -16,6 +16,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-18
 parent_task_id: TASK-1
 priority: high
 type: task
@@ -42,20 +43,20 @@ Plan key: E01-S06 · Dream: limit-flash
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given the nine seats, When each seat's group is looked up, Then UTG and UTG+1 are Early, MP, LJ and HJ are Middle, CO and BTN are Late, SB and BB are Blinds, and every seat is in exactly one group [REQ-003.1]
-- [ ] #2 Given each of the nine seats, When its label is formatted, Then it reads "<seat> (<group>)", for example "UTG+1 (Early)", "HJ (Middle)", "BTN (Late)" and "BB (Blinds)" [REQ-003.2]
+- [x] #1 Given the nine seats, When each seat's group is looked up, Then UTG and UTG+1 are Early, MP, LJ and HJ are Middle, CO and BTN are Late, SB and BB are Blinds, and every seat is in exactly one group [REQ-003.1]
+- [x] #2 Given each of the nine seats, When its label is formatted, Then it reads "<seat> (<group>)", for example "UTG+1 (Early)", "HJ (Middle)", "BTN (Late)" and "BB (Blinds)" [REQ-003.2]
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
-- [ ] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
-- [ ] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
-- [ ] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
-- [ ] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
-- [ ] #6 No new request to another origin is added [REQ-049.1]
-- [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
-- [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+- [x] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [x] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [x] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [x] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [x] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [x] #6 No new request to another origin is added [REQ-049.1]
+- [x] #7 README or docs updated when a command, setting or behaviour visible to the user changes
+- [x] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -73,4 +74,14 @@ Full spec: doit/TASK-1.10/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 doit autopilot: paused before spec — main CI red (deploy re-run broken); fix story runs first.
+
+Build: src/core/seat/seat-group.ts (SeatGroup, SEAT_GROUPS, SEAT_GROUP_NAMES, seatGroupOf, seatLabel). Gate PASS. SPEC-04: branch CI 47638238662 green on 20ac318. SPEC-05: diff/network check vs d9e7b33 exit 0.
+
+Step 6a: AC#14 added to TASK-7.12 (validate stored seat group). Not tracked: SEAT_GROUP_NAMES doc comment NIT.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added src/core/seat/seat-group.ts: SeatGroup, SEAT_GROUPS, SEAT_GROUP_NAMES, seatGroupOf(seat) and seatLabel(seat) (e.g. "UTG+1 (Early)"), so every seat has exactly one group (REQ-003). Verified: npm test 23 files/97 tests pass, 100% line coverage, lint and typecheck pass, judge PASS 5/5, review had one NIT (missing doc comment on SEAT_GROUP_NAMES). Review: Q-1 (lower-case group ids) was auto-accepted in autopilot; assumptions A-1..A-4 in the story doc. Follow-up: TASK-7.12 should validate a stored Focus filter group against SEAT_GROUPS.
+<!-- SECTION:FINAL_SUMMARY:END -->

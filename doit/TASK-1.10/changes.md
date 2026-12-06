@@ -5,3 +5,4 @@
 - `src/core/seat/seat-group-rules.test.ts` — created: unit test for SPEC-03.
 
 No new dependencies.
+- CI run 47638238662 on 20ac318
