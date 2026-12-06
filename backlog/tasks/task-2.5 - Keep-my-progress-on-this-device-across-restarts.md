@@ -1,10 +1,11 @@
 ---
 id: TASK-2.5
 title: Keep my progress on this device across restarts
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T06:02:00Z'
+updated_date: '2026-12-06T16:35:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -61,3 +62,15 @@ Plan key: E02-S04 · Dream: limit-flash
 - [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. src/storage/progress-store.ts: ProgressStore interface over IndexedDB db 'limitflash' v1 (answers, decks, schedules, lessonTicks, progress, settings, meta)
+2. src/storage/persistent-storage.ts: request navigator.storage.persist once, record result in meta
+3. main.tsx: call persistence once after first render
+4. Unit tests with fake-indexeddb 6.2.8 (1,000-record round-trip, all value kinds, 3 launches)
+5. One e2e journey: restart with persistent profile, persist called once, same-origin requests only
+
+Full spec: doit/TASK-2.5/spec.md
+<!-- SECTION:PLAN:END -->

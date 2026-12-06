@@ -1,0 +1,68 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1, DoD#1",
+    "verification": "acceptance `src/storage/progress-store.acceptance.test.ts::1,000 answer records read back identical and in answer order after the store is closed and opened again`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#3, DoD#1",
+    "verification": "acceptance `src/storage/progress-store.acceptance.test.ts::settings, a lesson tick, a schedule, levels, the highest rank and an unfinished deck read back unchanged after reopening`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#5, DoD#1",
+    "verification": "acceptance `src/storage/progress-store.acceptance.test.ts::10 records survive 3 launches and 5 more are added without removing or changing any`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#2, AC#4, AC#6, DoD#1, DoD#6",
+    "verification": "acceptance `e2e/storage-restart.spec.ts::progress saved through the storage interface survives a browser restart and no request leaves the origin`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#4, DoD#1",
+    "verification": "acceptance `src/storage/persistent-storage.test.ts::calls persist exactly once on the first launch and never on later launches, granted or refused`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "AC#4",
+    "verification": "acceptance `src/storage/persistent-storage.test.ts::a refused, rejected, throwing or missing persist resolves false and never rejects`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-07",
+    "verifies": "AC#1, AC#3",
+    "verification": "unit `src/storage/progress-store.test.ts::creates the limitflash database at version 1 with the seven stores`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-08",
+    "verifies": "AC#4",
+    "verification": "unit `src/storage/progress-store.test.ts::rejects every call when IndexedDB is unavailable and retries a failed open`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-09",
+    "verifies": "AC#3",
+    "verification": "unit `src/storage/progress-store.test.ts::slots and entries overwrite in place, read empty when unset, and survive close on the same instance`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-10",
+    "verifies": "DoD#2, DoD#3, DoD#4, DoD#5, DoD#6, DoD#8",
+    "verification": "command `npm run lint && npm run typecheck && npm test && npm run test:tooling && npm run e2e && git diff --stat 7ec860b -- src/ui e2e/layout-sweep.spec.ts e2e/support/layout.ts e2e/support/axe.ts playwright.config.ts .github`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-11",
+    "verifies": "DoD#7",
+    "verification": "command `grep -n \"## Storage\" README.md && grep -n \"navigator.storage.persist\" README.md && grep -n \"fake-indexeddb\" README.md && npx vitest run tests/readme.test.ts`",
+    "status": "pending"
+  }
+]
