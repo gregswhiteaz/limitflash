@@ -1,10 +1,11 @@
 ---
 id: TASK-1.6
 title: Deal Advanced spots only from the 47 drillable spots
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T07:28:00Z'
+updated_date: '2026-12-06T09:31:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -59,6 +60,16 @@ Plan key: E01-S05 · Dream: limit-flash
 - [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. DRILLABLE_SPOTS: the 52 chart spots minus the 5 unreachable at 9 seats (47, chart order)
+2. drawAdvancedCard(random): spot uniform over 47, then hand class uniform over 169
+3. Acceptance tests for AC#1-3; AC#4 pins int() to TLH nextIntUnbiased values
+
+Full spec: doit/TASK-1.6/spec.md
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
