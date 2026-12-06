@@ -1,0 +1,3 @@
+{"reviewer": "security", "round": 1,
+ "findings": [],
+ "summary": "Change adds pure, side-effect-free mapping logic in src/core/answer/answer.ts (plus tests). Inputs are SpotId and ChartCell values already validated by parseChart (TASK-1.2); no new trust boundary, no I/O, network, storage, randomness, secrets, logging, dynamic code, or new dependencies. Returned arrays are module-level readonly constants (typed readonly). No reachable security issue found."}
