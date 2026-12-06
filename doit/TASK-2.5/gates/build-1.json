@@ -1,0 +1,69 @@
+{
+  "task": "TASK-2.5",
+  "phase": "build",
+  "run": 1,
+  "result": "PASS",
+  "changed_lines": 826,
+  "changed_files": [
+    "README.md",
+    "e2e/storage-restart.spec.ts",
+    "e2e/support/storage-harness-bundle.ts",
+    "e2e/support/storage-harness.ts",
+    "package-lock.json",
+    "package.json",
+    "src/main.tsx",
+    "src/storage/persistent-storage.test.ts",
+    "src/storage/persistent-storage.ts",
+    "src/storage/progress-store.acceptance.test.ts",
+    "src/storage/progress-store.test.ts",
+    "src/storage/progress-store.ts",
+    "tests/tooling/support/sandbox.ts"
+  ],
+  "checks": [
+    {
+      "name": "test command",
+      "status": "pass",
+      "detail": "$ npm test && npm run test:tooling && npm run e2e\nexit 0\nls are the registered activity entries (380ms)\n  \u2713  73 [webkit-1280x800] \u203a e2e/smoke.spec.ts:6:1 \u203a app shell loads with a visible root and no axe violations (1.2s)\n  \u2713  66 [webkit-1280x800] \u203a e2e/layout-sweep.spec.ts:53:3 \u203a Home passes the layout sweep (2.1s)\n  \u2713  68 [webkit-1280x800] \u203a e2e/layout-sweep.spec.ts:53:3 \u203a Basic drill card passes the layout sweep (2.2s)\n  \u2713  67 [webkit-1280x800] \u203a e2e/layout-sweep.spec.ts:53:3 \u203a Basic drill graded passes the layout sweep (2.3s)\n  \u2713  74 [webkit-1280x800] \u203a e2e/smoke.spec.ts:17:1 \u203a axe helper fails on a violation and passes when it is fixed (1.7s)\n\n  18 skipped\n  58 passed (15.0s)\n(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:\n  - import \"./tools/pwa/install-plugin\" without a file extension (vite.config.ts:3:31). Add the file extension\n  - import \"./tools/pwa/precache-plugin\" without a file extension (vite.config.ts:4:32). Add the file extension\n  - import \"./app-icons\" without a file extension (tools/pwa/install-plugin.ts:2:53). Add the file extension\nSet `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.\n(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:\n  - import \"./tools/pwa/install-plugin\" without a file extension (vite.config.ts:3:31). Add the file extension\n  - import \"./tools/pwa/precache-plugin\" without a file extension (vite.config.ts:4:32). Add the file extension\n  - import \"./app-icons\" without a file extension (tools/pwa/install-plugin.ts:2:53). Add the file extension\nSet `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.\n[WebServer] (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:\n[WebServer]   - import \"./tools/pwa/install-plugin\" without a file extension (vite.config.ts:3:31). Add the file extension\n[WebServer]   - import \"./tools/pwa/precache-plugin\" without a file extension (vite.config.ts:4:32). Add the file extension\n[WebServer]   - import \"./app-icons\" without a file extension (tools/pwa/install-plugin.ts:2:53). Add the file extension\n[WebServer] Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.\n[WebServer] (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:\n[WebServer]   - import \"./tools/pwa/install-plugin\" without a file extension (vite.config.ts:3:31). Add the file extension\n[WebServer]   - import \"./tools/pwa/precache-plugin\" without a file extension (vite.config.ts:4:32). Add the file extension\n[WebServer]   - import \"./app-icons\" without a file extension (tools/pwa/install-plugin.ts:2:53). Add the file extension\n[WebServer] Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.\n"
+    },
+    {
+      "name": "lint command",
+      "status": "pass",
+      "detail": "$ npm run lint\nexit 0\n\n> limitflash@0.1.0 lint\n> eslint . --max-warnings 0 && prettier --check .\n\nChecking formatting...\nAll matched files use Prettier code style!\n"
+    },
+    {
+      "name": "typecheck command",
+      "status": "pass",
+      "detail": "$ npm run typecheck\nexit 0\n\n> limitflash@0.1.0 typecheck\n> tsc -p tsconfig.json\n\n"
+    },
+    {
+      "name": "spec unchanged",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "scope budget (lines)",
+      "status": "warn",
+      "detail": "826 changed lines vs budget 760 (fail above 1520)"
+    },
+    {
+      "name": "scope budget (files)",
+      "status": "pass",
+      "detail": "13 files vs budget 13"
+    },
+    {
+      "name": "files outside spec",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "all changes listed in changes.md",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "tests locked",
+      "status": "pass",
+      "detail": "3 acceptance test file(s) locked; 51 test files snapshotted"
+    }
+  ]
+}

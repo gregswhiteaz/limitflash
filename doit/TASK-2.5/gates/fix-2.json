@@ -1,0 +1,69 @@
+{
+  "task": "TASK-2.5",
+  "phase": "fix",
+  "run": 2,
+  "result": "FAIL",
+  "changed_lines": 826,
+  "changed_files": [
+    "README.md",
+    "e2e/storage-restart.spec.ts",
+    "e2e/support/storage-harness-bundle.ts",
+    "e2e/support/storage-harness.ts",
+    "package-lock.json",
+    "package.json",
+    "src/main.tsx",
+    "src/storage/persistent-storage.test.ts",
+    "src/storage/persistent-storage.ts",
+    "src/storage/progress-store.acceptance.test.ts",
+    "src/storage/progress-store.test.ts",
+    "src/storage/progress-store.ts",
+    "tests/tooling/support/sandbox.ts"
+  ],
+  "checks": [
+    {
+      "name": "test command",
+      "status": "fail",
+      "detail": "$ npm test && npm run test:tooling && npm run e2e\nexit 1\nmits the manifest and three icons 22ms\n \u2713 tests/tooling/install-plugin.test.ts > install plugin > renderPlaceholder draws LF on the grid and encodePng writes a valid deterministic PNG 22ms\n \u2713 tests/tooling/precache-plugin.test.ts > precache plugin > lists every output file except the root sw.js, sorted, as POSIX paths 5ms\n \u2713 tests/tooling/precache-plugin.test.ts > precache plugin > versions the output by its paths and bytes 5ms\n \u2713 tests/tooling/precache-plugin.test.ts > precache plugin > renders the list and version into the template and reads the list back 4ms\n \u2713 tests/tooling/precache-plugin.test.ts > precache plugin > throws naming a missing marker 10ms\n \u2713 tests/tooling/precache-plugin.test.ts > precache plugin > names every file missing from the list and every listed file not in the output 2ms\n \u2713 tests/tooling/precache-plugin.test.ts > precache plugin > runs after the bundle in builds only and writes sw.js listing the output 11ms\n \u2713 tests/tooling/workflows.test.ts > GitHub Actions workflows > ci.yml runs lint+typecheck, unit with coverage and e2e as parallel 30-minute jobs 6ms\n \u2713 tests/tooling/workflows.test.ts > GitHub Actions workflows > ci.yml deploys to GitHub Pages only after all checks pass on a push to main 1ms\n \u2713 tests/tooling/workflows.test.ts > GitHub Actions workflows > ci.yml builds and uploads the Pages artifact once, in a job with no Pages or OIDC permission 0ms\n \u2713 tests/tooling/workflows.test.ts > GitHub Actions workflows > tooling.yml runs tooling tests on tooling path changes and on a daily schedule 1ms\n\n Test Files  9 passed (9)\n      Tests  32 passed (32)\n   Start at  09:41:11\n   Duration  47.18s (tests 98%, import 2%)\n\n\n> limitflash@0.1.0 e2e\n> playwright test\n\nError: http://localhost:4173/limitflash/ is already used, make sure that nothing is running on the port/url or set reuseExistingServer:true in config.webServer.\n\n(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:\n  - import \"./tools/pwa/install-plugin\" without a file extension (vite.config.ts:3:31). Add the file extension\n  - import \"./tools/pwa/precache-plugin\" without a file extension (vite.config.ts:4:32). Add the file extension\n  - import \"./app-icons\" without a file extension (tools/pwa/install-plugin.ts:2:53). Add the file extension\nSet `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.\n(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:\n  - import \"./tools/pwa/install-plugin\" without a file extension (vite.config.ts:3:31). Add the file extension\n  - import \"./tools/pwa/precache-plugin\" without a file extension (vite.config.ts:4:32). Add the file extension\n  - import \"./app-icons\" without a file extension (tools/pwa/install-plugin.ts:2:53). Add the file extension\nSet `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.\n"
+    },
+    {
+      "name": "lint command",
+      "status": "pass",
+      "detail": "$ npm run lint\nexit 0\n\n> limitflash@0.1.0 lint\n> eslint . --max-warnings 0 && prettier --check .\n\nChecking formatting...\nAll matched files use Prettier code style!\n"
+    },
+    {
+      "name": "typecheck command",
+      "status": "pass",
+      "detail": "$ npm run typecheck\nexit 0\n\n> limitflash@0.1.0 typecheck\n> tsc -p tsconfig.json\n\n"
+    },
+    {
+      "name": "spec unchanged",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "scope budget (lines)",
+      "status": "warn",
+      "detail": "826 changed lines vs budget 760 (fail above 1520)"
+    },
+    {
+      "name": "scope budget (files)",
+      "status": "pass",
+      "detail": "13 files vs budget 13"
+    },
+    {
+      "name": "files outside spec",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "all changes listed in changes.md",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test integrity",
+      "status": "pass",
+      "detail": ""
+    }
+  ]
+}

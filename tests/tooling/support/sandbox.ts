@@ -42,10 +42,10 @@ const SANDBOX_FILES = [
 ];
 
 // Copied whole (tests and data included) so new screens, the core modules they import, the
-// service-worker code main.tsx imports, e2e helpers and the PWA plugins that vite.config.ts loads
+// service-worker and storage code main.tsx imports, e2e helpers and the PWA plugins that vite.config.ts loads
 // (the precache plugin reads src/pwa/service-worker.js) reach the sandbox; probes add their own files
 // next to them. Other e2e specs stay out.
-const SANDBOX_DIRS = ['src/ui', 'src/core', 'src/pwa', 'e2e/support', 'tools/pwa'];
+const SANDBOX_DIRS = ['src/ui', 'src/core', 'src/pwa', 'src/storage', 'e2e/support', 'tools/pwa'];
 
 // Variables that would make the nested run act as a Vitest worker, a test group or CI.
 const SCRUBBED_ENV_PREFIXES = ['VITEST', 'NODE_V8_COVERAGE', 'TEST', 'TOOLING_TESTS', 'SLOW_TESTS'];

@@ -75,6 +75,17 @@ Pure logic (chart reading, tiers, grading, scheduling and the like) lives in `sr
 stops these files from importing React, UI or storage code and from using DOM APIs such as
 `document`, `window`, `navigator` or `localStorage`, so they run and test in plain Node.
 
+## Storage
+
+Progress is stored only on this device, in the browser's IndexedDB database `limitflash`, and is never
+sent anywhere. On first launch the app asks the browser once to keep its storage
+(`navigator.storage.persist`), records the answer and never asks again; it works whether or not the
+browser agrees.
+
+The code lives in `src/storage/` behind the `ProgressStore` interface (`src/storage/progress-store.ts`),
+which `src/core/` never imports. Unit tests run against fake-indexeddb, and
+`e2e/storage-restart.spec.ts` saves progress, restarts the browser on the same profile and reads it back.
+
 ## Randomness
 
 Every random choice goes through the seeded random source in `src/core/random/random.ts`:

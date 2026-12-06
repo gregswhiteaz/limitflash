@@ -1,6 +1,8 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { browserServiceWorkerHost, registerServiceWorker } from './pwa/register-service-worker';
+import { browserPersist, requestPersistenceOnce } from './storage/persistent-storage';
+import { sharedProgressStore } from './storage/progress-store';
 import { App } from './ui/App';
 import './ui/app.css';
 
@@ -13,5 +15,7 @@ createRoot(root).render(
     <App />
   </StrictMode>,
 );
+
+void requestPersistenceOnce(sharedProgressStore(), browserPersist(navigator));
 
 registerServiceWorker(browserServiceWorkerHost());
