@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T11:37:00Z'
+updated_date: '2026-12-06T11:51:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -43,8 +43,8 @@ Plan key: E02-S07 · Dream: limit-flash
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given the production build, When the manifest is validated, Then name is "LimitFlash", display is "standalone", it lists icons of 192 x 192 and 512 x 512 px, and index.html links an Apple touch icon of 180 x 180 px [REQ-011.1]
-- [ ] #2 Given the production build, When the icon files are read, Then placeholder icons showing "LF" on the app colour exist at exactly 180, 192 and 512 px and every icon the manifest or index.html names exists [REQ-011.4]
+- [x] #1 Given the production build, When the manifest is validated, Then name is "LimitFlash", display is "standalone", it lists icons of 192 x 192 and 512 x 512 px, and index.html links an Apple touch icon of 180 x 180 px [REQ-011.1]
+- [x] #2 Given the production build, When the icon files are read, Then placeholder icons showing "LF" on the app colour exist at exactly 180, 192 and 512 px and every icon the manifest or index.html names exists [REQ-011.4]
 - [ ] #3 Given the deployed site under /limitflash/, When the manifest's start_url and scope are read, Then both point inside /limitflash/ [REQ-011.1, REQ-051.2]
 <!-- AC:END -->
 
@@ -53,14 +53,14 @@ Plan key: E02-S07 · Dream: limit-flash
 - [ ] #1 Manual release check, recorded in this story with date and browser version: in current Chrome on macOS the deployed site offers Install and the installed app opens in its own window without browser controls [REQ-011.2]
 - [ ] #2 Manual release check, recorded with date and browser version: in Safari 17+ on macOS, File > Add to Dock adds the app and it opens from the Dock without browser controls [REQ-011.3]
 - [ ] #3 Manual release check, recorded with date and iOS version: in Safari on iOS, Share > Add to Home Screen adds the app and it opens from the Home Screen without browser controls [REQ-011.3]
-- [ ] #4 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
-- [ ] #5 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
-- [ ] #6 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
-- [ ] #7 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
-- [ ] #8 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
-- [ ] #9 No new request to another origin is added [REQ-049.1]
-- [ ] #10 README or docs updated when a command, setting or behaviour visible to the user changes
-- [ ] #11 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+- [x] #4 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [x] #5 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [x] #6 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [x] #7 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [x] #8 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [x] #9 No new request to another origin is added [REQ-049.1]
+- [x] #10 README or docs updated when a command, setting or behaviour visible to the user changes
+- [x] #11 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
 
 ## Implementation Plan

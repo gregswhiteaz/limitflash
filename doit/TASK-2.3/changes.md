@@ -10,3 +10,5 @@
 - `README.md`: "Install as an app" paragraph at the end of `## Deployment` (SPEC-10).
 
 New dependencies: none.
+- CI run 47645442829 on 9249f47
+- Tooling run 47645442849 on 9249f47
