@@ -1,0 +1,74 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1, DoD#1",
+    "verification": "acceptance `src/storage/migrations.acceptance.test.ts::a new store carries the current schema version number`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#2, DoD#1",
+    "verification": "acceptance `src/storage/migrations.acceptance.test.ts::a version 1 store with 1,000 answer records, lesson ticks and settings opens at version 2 with every value unchanged`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#3, DoD#1",
+    "verification": "acceptance `src/storage/migrations.acceptance.test.ts::a store two versions behind runs each migration step once, in order, and loses no record`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#4, DoD#1",
+    "verification": "acceptance `src/storage/migrations.acceptance.test.ts::a migration step that throws part-way leaves the store at its old version with all its data unchanged`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#4",
+    "verification": "unit `src/storage/migrations.test.ts::a failed request or an already-aborted transaction still rolls the upgrade back`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "AC#3",
+    "verification": "unit `src/storage/migrations.test.ts::schemas with missing, repeated or reordered steps are rejected`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-07",
+    "verifies": "AC#3",
+    "verification": "unit `src/storage/migrations.test.ts::each step runs once and an upgrade whose steps did not all finish rejects`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-08",
+    "verifies": "AC#2",
+    "verification": "unit `src/storage/migrations.test.ts::an open connection closes on versionchange so a newer schema can upgrade`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-09",
+    "verifies": "DoD#1, DoD#2, DoD#3",
+    "verification": "command `npm test && npm run lint && npm run typecheck`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-10",
+    "verifies": "DoD#4, DoD#5, DoD#8",
+    "verification": "command `git diff --name-only d9ae67d -- src/ui e2e index.html | wc -l` prints `0`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-11",
+    "verifies": "DoD#6",
+    "verification": "command `git diff d9ae67d -- src | grep '^+' | grep -cE 'fetch\\(|XMLHttpRequest|sendBeacon|WebSocket|EventSource|https?://'` prints `0`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-12",
+    "verifies": "DoD#7",
+    "verification": "manual read `README.md` \"Storage\" section; `npm run lint` (Prettier) passes on it",
+    "status": "pending"
+  }
+]

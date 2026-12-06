@@ -1,10 +1,11 @@
 ---
 id: TASK-2.6
 title: Keep my progress when the app's data format changes
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T06:02:00Z'
+updated_date: '2026-12-06T17:25:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -58,3 +59,14 @@ Plan key: E02-S05 · Dream: limit-flash
 - [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. src/storage/migrations.ts: Schema/MigrationStep types, checkSchema, runMigrations (done-callback chain inside the versionchange transaction)
+2. progress-store.ts: APP_SCHEMA v1 (step 0 creates seven stores), optional schema param, abort on a throwing step, reject if upgrade commits early, close on versionchange
+3. Tests with fake-indexeddb: v1->v2 with 1,000 records, v1->v3 in order, throwing step leaves v1 data unchanged (sync throw and cursor-callback throw)
+4. README paragraph
+
+Full spec: doit/TASK-2.6/spec.md
+<!-- SECTION:PLAN:END -->
