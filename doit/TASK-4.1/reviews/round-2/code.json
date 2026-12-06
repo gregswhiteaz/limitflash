@@ -1,0 +1,30 @@
+{"reviewer": "code", "round": 2,
+ "rubric": [
+  {"item": "SPEC-01 correctness", "result": "pass"}, {"item": "SPEC-01 test strength", "result": "pass"},
+  {"item": "SPEC-02 correctness", "result": "pass"}, {"item": "SPEC-02 test strength", "result": "pass"},
+  {"item": "SPEC-03 correctness", "result": "pass"}, {"item": "SPEC-03 test strength", "result": "pass"},
+  {"item": "SPEC-04 correctness", "result": "pass"}, {"item": "SPEC-04 test strength", "result": "pass"},
+  {"item": "SPEC-05 correctness", "result": "pass"}, {"item": "SPEC-05 test strength", "result": "pass"},
+  {"item": "SPEC-06 correctness", "result": "pass"}, {"item": "SPEC-06 test strength", "result": "pass"},
+  {"item": "SPEC-07 correctness", "result": "pass"}, {"item": "SPEC-07 test strength", "result": "pass"},
+  {"item": "SPEC-08 correctness", "result": "pass"}, {"item": "SPEC-08 test strength", "result": "pass"},
+  {"item": "SPEC-09 correctness", "result": "pass"}, {"item": "SPEC-09 test strength", "result": "pass"},
+  {"item": "SPEC-10 correctness", "result": "pass"}, {"item": "SPEC-10 test strength", "result": "pass"},
+  {"item": "SPEC-11 correctness", "result": "pass"}, {"item": "SPEC-11 test strength", "result": "pass"},
+  {"item": "SPEC-12 correctness", "result": "pass"}, {"item": "SPEC-12 test strength", "result": "pass"},
+  {"item": "SPEC-13 correctness", "result": "pass"}, {"item": "SPEC-13 test strength", "result": "pass"},
+  {"item": "SPEC-14 correctness", "result": "pass"}, {"item": "SPEC-14 test strength", "result": "pass"},
+  {"item": "SPEC-15 correctness", "result": "pass"}, {"item": "SPEC-15 test strength", "result": "pass"},
+  {"item": "SPEC-16 correctness", "result": "pass"}, {"item": "SPEC-16 test strength", "result": "pass"},
+  {"item": "SPEC-17 correctness", "result": "pass"}, {"item": "SPEC-17 test strength", "result": "pass"},
+  {"item": "SPEC-18 correctness", "result": "pass"}, {"item": "SPEC-18 test strength", "result": "pass"},
+  {"item": "scope", "result": "pass"}, {"item": "concision", "result": "pass"}, {"item": "clarity", "result": "pass"}
+ ],
+ "findings": [
+  {"fingerprint": "src/core/deal/basic-deal.test.ts:second-suit-distribution-unchecked", "severity": "MINOR",
+   "file": "src/core/deal/basic-deal.test.ts", "line": 320,
+   "issue": "Carried over from round 1 and still unchanged. SPEC-03 never checks the second suit of offsuit hands and pairs, so a biased draw such as second = (first + 1) % 4 would pass. The implementation itself is uniform, and TASK-4.2 owns the distribution property test.",
+   "evidence": "basic-deal.test.ts:320-330 collects only cardSuit(a).",
+   "fix": "Optional: also collect `${cardSuit(a)}${cardSuit(b)}` for each class and expect 12 distinct pairs over the 200 seeds. Otherwise leave it to TASK-4.2."}
+ ],
+ "summary": "The round 1 MAJOR src/ui/BasicDrill.test.tsx:ac6-textcontent-word-boundary-blind-spot is fixed. Commit 7ad34c1 changes only 5 added lines in the SPEC-07 test. The original el.textContent assertion, the regex, the role=img checks and the svg/img/canvas checks are all unchanged. It adds a second assertion that runs the same regex on the text nodes joined with a space, collected by a TreeWalker. So the test is only stricter. The re-locked sha (8b19916f...) matches the file on disk. I checked the fix in a scratch copy of the repo with the source changed three ways: a <span>BTN</span> after the h1, a <span>Seat</span> before the cards, and extra Call buttons after Trash. Each one made the test fail at seed 0, and the unchanged copy passed. Joining with a space cannot create false positives here, because no single text node contains a banned word, and the card text nodes such as '8♦' cannot form one. npx vitest run gives 16 files and 71 tests passed. The only other change since round 1 is a CI-run line in changes.md. Lean CI holds: no new e2e, scripts or CI jobs, and the only e2e journey is still the re-pinned pages-base-path test. There are no BLOCKER or MAJOR findings. One MINOR is carried over: the second suit is unchecked, which is deferred to TASK-4.2."}

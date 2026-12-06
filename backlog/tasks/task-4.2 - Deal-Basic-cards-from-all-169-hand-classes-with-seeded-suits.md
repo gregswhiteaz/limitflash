@@ -4,7 +4,7 @@ title: Practise every one of the 169 hand classes in the Basic drill
 status: To Do
 assignee: []
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T06:02:00Z'
+updated_date: '2026-12-06T09:02:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -46,6 +46,7 @@ Plan key: E04-S02 · Dream: limit-flash
 - [ ] #2 Given a fixed seed, When 10,000 Basic cards are dealt across all 169 hand classes (property test), Then every deal has two distinct cards with the class's ranks, suited classes share one suit, offsuit classes and pairs use two different suits, and each of the 4 suits appears as the first card's suit in every family (pair, suited, offsuit) [REQ-015.1]
 - [ ] #3 Given the Basic drill opened with a fixed test seed (e2e), When the learner answers and continues through 30 cards, Then every card shown is one of the 169 classes and the 30 cards are exactly the sequence that seed yields, which includes at least one pair, one suited and one offsuit class [REQ-015.4]
 - [ ] #4 Given the same seed twice, When 100 Basic cards are dealt each time, Then both sequences of hand classes and suits are identical [REQ-048.3]
+- [ ] #5 Given seeded Basic deals of offsuit hands and pairs, When many cards are dealt per class family, Then all 12 ordered (first, second) suit pairs occur, and for suited hands all 4 suits occur
 <!-- AC:END -->
 
 ## Definition of Done
@@ -59,3 +60,9 @@ Plan key: E04-S02 · Dream: limit-flash
 - [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+AC#13 added from TASK-4.1 follow-up (review MINOR: second-suit distribution untested; doc-13).
+<!-- SECTION:NOTES:END -->

@@ -1,11 +1,11 @@
 ---
 id: TASK-4.1
 title: Deal one Basic card with five tier answers
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T08:52:00Z'
+updated_date: '2026-12-06T09:02:00Z'
 labels:
   - dream-limit-flash
 milestone: m-0
@@ -18,6 +18,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-13
 parent_task_id: TASK-4
 priority: high
 type: feature
@@ -47,26 +48,26 @@ Plan key: E04-S01 · Dream: limit-flash
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given the Basic drill screen is opened, When a card is dealt, Then exactly two hole cards are shown whose ranks match the card's hand class (for example a Q and a J for QJo) [REQ-015.1]
-- [ ] #2 Given the dealt hand class is suited (for example AKs), When the card is shown, Then both hole cards have the same suit [REQ-015.1]
-- [ ] #3 Given the dealt hand class is offsuit (for example AKo) or a pair (for example 77), When the card is shown, Then the two hole cards have different suits [REQ-015.1]
-- [ ] #4 Given a Basic card is shown, When the learner reads the answers, Then there are exactly five, in the order Premium, Strong, Playable, Speculative, Trash [REQ-015.2]
-- [ ] #5 Given the same seed twice, When one Basic card is dealt for the same hand class each time, Then both deals have identical suits, and the deal module makes no direct call to Math.random or crypto [REQ-048.3]
-- [ ] #6 Given a Basic card is shown, When the screen is inspected, Then no seat name, seat group, table diagram or prior action appears [REQ-015.3]
-- [ ] #7 Given a dealt AA card (tier Premium), When the learner picks Strong, Then the answer is graded Wrong and not Major against the Premium tier [REQ-007.3]
-- [ ] #8 Given the app's route table, When Home opens, Then Basic drill is registered as a Home entry at its REQ-010.1 position (in M1 it is the only registered activity), activating it opens the Basic drill screen with a dealt card, and the screen's back control returns to Home [REQ-010.1]
+- [x] #1 Given the Basic drill screen is opened, When a card is dealt, Then exactly two hole cards are shown whose ranks match the card's hand class (for example a Q and a J for QJo) [REQ-015.1]
+- [x] #2 Given the dealt hand class is suited (for example AKs), When the card is shown, Then both hole cards have the same suit [REQ-015.1]
+- [x] #3 Given the dealt hand class is offsuit (for example AKo) or a pair (for example 77), When the card is shown, Then the two hole cards have different suits [REQ-015.1]
+- [x] #4 Given a Basic card is shown, When the learner reads the answers, Then there are exactly five, in the order Premium, Strong, Playable, Speculative, Trash [REQ-015.2]
+- [x] #5 Given the same seed twice, When one Basic card is dealt for the same hand class each time, Then both deals have identical suits, and the deal module makes no direct call to Math.random or crypto [REQ-048.3]
+- [x] #6 Given a Basic card is shown, When the screen is inspected, Then no seat name, seat group, table diagram or prior action appears [REQ-015.3]
+- [x] #7 Given a dealt AA card (tier Premium), When the learner picks Strong, Then the answer is graded Wrong and not Major against the Premium tier [REQ-007.3]
+- [x] #8 Given the app's route table, When Home opens, Then Basic drill is registered as a Home entry at its REQ-010.1 position (in M1 it is the only registered activity), activating it opens the Basic drill screen with a dealt card, and the screen's back control returns to Home [REQ-010.1]
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
-- [ ] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
-- [ ] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
-- [ ] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
-- [ ] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
-- [ ] #6 No new request to another origin is added [REQ-049.1]
-- [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
-- [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+- [x] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [x] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [x] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [x] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [x] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [x] #6 No new request to another origin is added [REQ-049.1]
+- [x] #7 README or docs updated when a command, setting or behaviour visible to the user changes
+- [x] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -85,4 +86,15 @@ Full spec: doit/TASK-4.1/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Build: pure card model + seeded Basic deal in src/core; BasicDrill screen (two cards, five tier buttons, grade line) at /basic; TASK-2.2 stub removed and base-path journey re-pinned to the real entry; Basic states in the layout sweep; sandbox copies src/core. Gate PASS (650 lines, 22 files). Branch CI 47629963218 and Tooling 47629963207 green on e528693. Builder also deleted the stale dist-e2e-stub/ output folder (untracked build output).
+
+Step 6a: AC#13 added to TASK-4.2 (second-suit distribution). Not tracked: spec §10 grep self-contradiction (infra, no failure).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Deals one Basic card (two text hole cards, five tier answers Premium..Trash) via a pure seeded deal in src/core/deal, a new Basic drill screen registered as the Home entry at /basic, and a one-line grade after a pick. The TASK-2.2 stub Basic drill was removed. The real entry proves the /limitflash/ base-path journey.
+Verification: npm test 16 files/71 tests, 100% lines; e2e 54 passed/18 skipped; tooling 19 passed; judge round 1 PASS 18/18 on the production build with mutation checks all caught. Review r1 MAJOR (AC#6 text check missed words in their own element) was fixed strengthen-only; r2 clean.
+Assumptions to review: A-1..A-8 (card model port, text cards with aria names, answers replaced by grade line, no colours, test props) and Q-1..Q-4 auto-accepted in autopilot (uniform 169 classes, text format, grade line wording, uniform suit draw). D-2 stub removal and D-5 sandbox/coverage change were orchestrator-accepted.
+Follow-up: TASK-4.2 AC#2 does not pin the second suit's distribution (MINOR carried through review); add it there.
+<!-- SECTION:FINAL_SUMMARY:END -->

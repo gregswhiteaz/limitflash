@@ -1,17 +1,36 @@
 {
   "task": "TASK-4.1",
-  "stage": "build",
+  "stage": "done",
   "branch": "doit/TASK-4.1",
   "base_commit": "2d236129de2472da42020de23631af557ddb0cfc",
   "started": "2026-12-06T01:36:28",
-  "review_round": 1,
-  "judge_round": 0,
+  "review_round": 2,
+  "judge_round": 1,
   "sendbacks": 0,
   "gate_runs": 4,
-  "questions": 0,
-  "assumptions": 0,
+  "questions": 4,
+  "assumptions": 8,
   "escalations": 0,
-  "item_failures": {},
+  "item_failures": {
+    "SPEC-01": 0,
+    "SPEC-02": 0,
+    "SPEC-03": 0,
+    "SPEC-04": 0,
+    "SPEC-05": 0,
+    "SPEC-06": 0,
+    "SPEC-07": 0,
+    "SPEC-08": 0,
+    "SPEC-09": 0,
+    "SPEC-10": 0,
+    "SPEC-11": 0,
+    "SPEC-12": 0,
+    "SPEC-13": 0,
+    "SPEC-14": 0,
+    "SPEC-15": 0,
+    "SPEC-16": 0,
+    "SPEC-17": 0,
+    "SPEC-18": 0
+  },
   "locked_tests": {
     "e2e/layout-sweep.spec.ts": "95f11811a124c4e93ca347584897d64947d9e7b584327e0cd59909d499b6ba49",
     "e2e/pages-base-path.spec.ts": "a2bd78a1a4c32840415163cab8ed6ee36831fed23c6ba0c6a45a8a245eb14b04",
@@ -167,12 +186,17 @@
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-4.1",
   "spec_sha256": "78586e1201fe3fbf34fd3fff60e28f4ed2552a4fbc73c561c0a7de342056deb0",
   "review_findings": {
-    "1": 1
+    "1": 1,
+    "2": 0
   },
   "brief_history": {
     "src/ui/BasicDrill.test.tsx:ac6-textcontent-word-boundary-blind-spot": [
       "review r1"
     ]
   },
-  "relock_pending": []
+  "relock_pending": [],
+  "judge_results": {
+    "1": "PASS"
+  },
+  "doc_id": "doc-13"
 }
