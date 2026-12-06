@@ -1,0 +1,10 @@
+{
+  "spec": "SPEC-07",
+  "reason": "The locked unit test src/ui/BasicDrill.test.tsx asserts the Basic card contains no <svg> element, but the spec (D-1, section 5 CardFace, SPEC-02/03/04) requires each hole card to be drawn as an inline SVG. SPEC-07 requires the locked BasicDrill.test.tsx to pass unchanged, so the two cannot both hold. A-1 only reconciled the [data-card]/textContent checks; it missed this line.",
+  "evidence": "src/ui/BasicDrill.test.tsx:125 in 'a Basic card shows no seat, seat group, table or prior action': expect(el.querySelectorAll('svg, img, canvas')).toHaveLength(0). With the spec's PlayingCard in place, `npm test` gives 1 failed | 200 passed: 'expected <svg ...> to have a length of +0 but got 2'. Everything else passes: lint, typecheck, src/ui/cards tests (3/3), full e2e (120 passed, 22 skipped, including e2e/hole-cards.spec.ts in chromium-375x667 and webkit-375x667 and all Basic drill sweep states in all six projects).",
+  "options": [
+    "Approve an edit to the locked test (an ask, locked by TASK-4.1/TASK-6.1): narrow line 125 to 'img, canvas', or to elements outside the [data-card] cards, e.g. expect([...el.querySelectorAll('svg, img, canvas')].every((n) => n.closest('[data-card]'))).toBe(true). The intent (no seat/table graphics) stays checked.",
+    "Draw the cards without SVG (CSS-only shapes or text glyphs), which departs from D-1/Q-1 (TLH's SVG art unchanged) and the section 5 CardFace markup, and makes the SPEC-03 SVG file snapshot meaningless.",
+    "Re-scope the spec so the card art is a CSS background or mask on the [data-card] span — rejected by SPEC-04's background-image: none check and A-3, so this also needs a spec change."
+  ]
+}

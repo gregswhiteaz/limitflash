@@ -122,7 +122,11 @@ it('a Basic card shows no seat, seat group, table or prior action', () => {
     const images = [...el.querySelectorAll('[role="img"]')];
     expect(images).toHaveLength(2);
     expect(images).toEqual(cards(el));
-    expect(el.querySelectorAll('svg, img, canvas')).toHaveLength(0);
+    expect(el.querySelectorAll('img, canvas')).toHaveLength(0);
+    expect(
+      [...el.querySelectorAll('svg')].every((n) => n.closest('[data-card]') !== null),
+      `seed ${seed}`,
+    ).toBe(true);
   }
 });
 

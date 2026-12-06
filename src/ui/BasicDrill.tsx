@@ -1,10 +1,10 @@
 import { useState, type JSX } from 'react';
-import { cardRank, cardSuit, formatCard, type Card } from '../core/cards/cards';
 import type { HandClass } from '../core/chart/hand-class';
 import { BASIC_CARD_SET, dealRandomBasicCard } from '../core/deal/basic-deal';
 import { gradeBasic } from '../core/grade/grade';
 import { clockSeed, createRandom } from '../core/random/random';
 import { TIER_NAMES, TIERS, tierOf, type Tier } from '../core/tier/tier';
+import { PlayingCard } from './cards/PlayingCard';
 import { Feedback } from './Feedback';
 
 export interface BasicDrillProps {
@@ -12,40 +12,6 @@ export interface BasicDrillProps {
   readonly seed?: number;
   /** Test hook; the route deals from all 169 classes. */
   readonly hands?: readonly HandClass[];
-}
-
-// Index = Rank (2 … A) or Suit (clubs, diamonds, hearts, spades), as in src/core/cards/cards.ts.
-const RANK_LABELS = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A'];
-const RANK_NAMES = [
-  'Two',
-  'Three',
-  'Four',
-  'Five',
-  'Six',
-  'Seven',
-  'Eight',
-  'Nine',
-  'Ten',
-  'Jack',
-  'Queen',
-  'King',
-  'Ace',
-];
-const SUIT_NAMES = ['clubs', 'diamonds', 'hearts', 'spades'];
-const SUIT_SYMBOLS = ['♣', '♦', '♥', '♠'];
-
-function HoleCard({ card }: { readonly card: Card }): JSX.Element {
-  const rank = cardRank(card);
-  const suit = cardSuit(card);
-  return (
-    <span
-      role="img"
-      aria-label={`${RANK_NAMES[rank]} of ${SUIT_NAMES[suit]}`}
-      data-card={formatCard(card)}
-    >
-      {`${RANK_LABELS[rank]}${SUIT_SYMBOLS[suit]}`}
-    </span>
-  );
 }
 
 export function BasicDrill({ seed, hands }: BasicDrillProps): JSX.Element {
@@ -70,7 +36,7 @@ export function BasicDrill({ seed, hands }: BasicDrillProps): JSX.Element {
       <ul className="hole-cards" aria-label="Hole cards">
         {deal.cards.map((card) => (
           <li key={card}>
-            <HoleCard card={card} />
+            <PlayingCard card={card} />
           </li>
         ))}
       </ul>

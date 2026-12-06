@@ -62,6 +62,14 @@ share a suit, offsuit hands and pairs use two different suits). Under the cards 
 Premium, Strong, Playable, Speculative and Trash, and a pick is graded as Correct, Acceptable, Wrong or
 Wrong — Major.
 
+The hole cards are TLH Trainer's code-drawn cards from `src/ui/cards/PlayingCard.tsx` (SVG drawn in
+code, no image files): a big rank glyph in the top-left corner and the suit symbol in the bottom-right,
+each card named for screen readers like "Ace of spades". `src/ui/cards/PlayingCard.test.tsx` checks all
+52 cards and compares As Kh with the approved snapshot `src/ui/cards/__snapshots__/hole-cards-As-Kh.svg`
+(open it in a browser to see it). After a deliberate change to the card art, update it with
+`npx vitest run src/ui/cards -u` and have the new image approved. `e2e/hole-cards.spec.ts` deals As Kh and
+checks the cards are drawn with no image request and fit 375 × 667 with all five answers.
+
 A pick replaces the answers with feedback from `src/ui/Feedback.tsx`: the grade, "Your pick" and
 "Hand's tier", and a Continue button. The next card is dealt from the same seeded stream only when the
 learner continues: Continue, a tap anywhere on the feedback, or Enter or Space. It never advances on a timer.
@@ -75,8 +83,8 @@ fixes the page clock with `page.clock.setFixedTime`, so `clockSeed()` gives a kn
 Each screen or state also adds one `SWEEP_STATES` entry in `e2e/layout-sweep.spec.ts`. For every entry
 the sweep runs axe, checks there is no horizontal scroll at 320, 375, 390, 768, 1024, 1280 and 1440 px,
 checks every visible control is at least 44 × 44 CSS px, checks every request goes to the app's own
-origin, and (for `drillCard` states) checks the page fits 375 × 667 without vertical scrolling. The
-helpers live in `e2e/support/layout.ts`.
+origin, and (for `drillCard` states) checks the page fits without vertical scrolling at 375 × 667 and at
+the project viewport. The helpers live in `e2e/support/layout.ts`.
 
 DOM component tests opt in to happy-dom with `// @vitest-environment happy-dom` as the first line of the
 file and render with `react-dom/client` and `act`.

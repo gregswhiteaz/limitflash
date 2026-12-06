@@ -229,6 +229,12 @@
       "event": "unlock",
       "file": "src/ui/BasicDrill.test.tsx",
       "reason": "TASK-3.1 Q-3 (auto-accepted): Learn added to production Home; append-only / count-update edits per doit/TASK-3.1/spec.md Locked files table, no assertion removed"
+    },
+    {
+      "t": "2026-12-06T13:47:56",
+      "event": "unlock",
+      "file": "src/ui/BasicDrill.test.tsx",
+      "reason": "TASK-4.3 Q-3 (auto-accepted, recorded deviation from SPEC-07): line 125 'svg, img, canvas' -> no img/canvas anywhere + every svg inside a [data-card] hole card; no-seat/table-graphics intent kept, no assertion dropped"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-4.1",
@@ -250,6 +256,7 @@
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/smoke.spec.ts",
+    "src/ui/BasicDrill.test.tsx",
     "src/ui/BasicDrill.test.tsx"
   ],
   "judge_results": {

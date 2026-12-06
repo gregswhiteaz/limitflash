@@ -50,8 +50,29 @@ body {
   margin: 16px 0;
   padding: 0;
   list-style: none;
-  font-size: 2.5rem;
-  line-height: 1.2;
+}
+
+.playing-card {
+  display: block;
+}
+
+.playing-card svg {
+  display: block;
+  width: 90px;
+  height: 126px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 
 .tier-answers {

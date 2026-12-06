@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T20:44:00Z'
+updated_date: '2026-12-06T20:47:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -73,3 +73,9 @@ Plan key: E04-S03 · Dream: limit-flash
 
 Full spec: doit/TASK-4.3/spec.md
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Builder BLOCKED (locked BasicDrill.test.tsx:125 forbids svg; spec draws SVG cards). Resolved as Q-3 (auto-accepted): one assertion replaced by two (no img/canvas; every svg inside a [data-card] card). Recorded deviation from SPEC-07.
+<!-- SECTION:NOTES:END -->

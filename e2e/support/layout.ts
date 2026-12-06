@@ -87,24 +87,35 @@ export async function expectTouchTargets(page: Page, label: string): Promise<voi
   }
 }
 
-/** Fails when the page scrolls vertically at 375 x 667 (viewport restored). */
+/**
+ * Fails when the page scrolls vertically at 375 x 667 or at the project viewport (when it differs),
+ * naming each size that scrolls (viewport restored).
+ */
 export async function expectDrillCardFits(page: Page, label: string): Promise<void> {
   const original = viewportOf(page);
-  let sizes: number[];
+  const sizes =
+    original.width === DRILL_CARD_VIEWPORT.width && original.height === DRILL_CARD_VIEWPORT.height
+      ? [DRILL_CARD_VIEWPORT]
+      : [DRILL_CARD_VIEWPORT, original];
+  const failures: string[] = [];
   try {
-    await page.setViewportSize(DRILL_CARD_VIEWPORT);
-    sizes = await page.evaluate(() => [
-      document.documentElement.scrollHeight,
-      document.documentElement.clientHeight,
-    ]);
+    for (const size of sizes) {
+      await page.setViewportSize(size);
+      const [scrollHeight = 0, clientHeight = 0] = await page.evaluate(() => [
+        document.documentElement.scrollHeight,
+        document.documentElement.clientHeight,
+      ]);
+      if (scrollHeight > clientHeight) {
+        failures.push(
+          `Drill card does not fit ${size.width} x ${size.height} on ${label}: scrollHeight ${scrollHeight} > clientHeight ${clientHeight}`,
+        );
+      }
+    }
   } finally {
     await page.setViewportSize(original);
   }
-  const [scrollHeight = 0, clientHeight = 0] = sizes;
-  if (scrollHeight > clientHeight) {
-    throw new Error(
-      `Drill card does not fit 375 x 667 on ${label}: scrollHeight ${scrollHeight} > clientHeight ${clientHeight}`,
-    );
+  if (failures.length > 0) {
+    throw new Error(failures.join('\n'));
   }
 }
 
