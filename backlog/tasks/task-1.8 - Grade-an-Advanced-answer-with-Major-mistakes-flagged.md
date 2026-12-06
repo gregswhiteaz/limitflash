@@ -1,10 +1,11 @@
 ---
 id: TASK-1.8
 title: Grade an Advanced answer with Major mistakes flagged
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T07:12:00Z'
+updated_date: '2026-12-06T10:51:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -64,6 +65,18 @@ Plan key: E01-S08 · Dream: limit-flash
 - [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. gradeAdvanced(spot, hand, answer, chart?) in src/core/grade/grade.ts, returning the shared Grade
+2. Illegal answer -> RangeError; Correct = chartAnswer.answer; Acceptable = the non-null alternative
+3. Wrong is Major when it folds a raise cell or calls/raises a Trash hand; Check is never Major
+4. Acceptance tests (AC#1-8, synthetic chart through the chart parameter) and property test over 47x169xlegal
+5. TASK-1.4 tidy-ups (pickIndex rename, Unknown tier error test)
+
+Full spec: doit/TASK-1.8/spec.md
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
