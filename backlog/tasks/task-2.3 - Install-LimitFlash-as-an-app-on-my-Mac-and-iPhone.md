@@ -1,10 +1,11 @@
 ---
 id: TASK-2.3
 title: Install LimitFlash as an app on my Mac and iPhone
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T06:02:00Z'
+updated_date: '2026-12-06T11:37:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -61,3 +62,21 @@ Plan key: E02-S07 · Dream: limit-flash
 - [ ] #10 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #11 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. tools/pwa: a dependency-free PNG encoder and LF placeholder icons (180/192/512) in the app colour
+2. A Vite build plugin that writes manifest.webmanifest (name LimitFlash, standalone, start_url/scope/id set to base) and the icons, and adds manifest and apple-touch-icon links to index.html
+3. vite.config wiring; tsconfig includes tools; the sandbox copies tools/pwa
+4. Tooling build tests for the manifest, icon sizes and pixels, and links
+5. README install note; after merge, curl the live manifest (SPEC-07); manual installs deferred to TASK-2.16
+
+Full spec: doit/TASK-2.3/spec.md
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+DoD#1-3 (manual installs) stay unticked at Done; their proof moved to TASK-2.16 (verification-only, done by the user).
+<!-- SECTION:NOTES:END -->

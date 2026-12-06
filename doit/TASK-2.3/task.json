@@ -1,0 +1,227 @@
+{
+  "id": "TASK-2.3",
+  "title": "Install LimitFlash as an app on my Mac and iPhone",
+  "status": "To Do",
+  "archived": false,
+  "type": "feature",
+  "priority": "high",
+  "project": null,
+  "assignees": [],
+  "reporter": null,
+  "labels": [
+    "dream-limit-flash"
+  ],
+  "milestone": "m-1",
+  "parentTaskId": "TASK-2",
+  "acceptanceCriteriaCompleted": 0,
+  "acceptanceCriteriaCount": 3,
+  "references": [
+    "dreams/limit-flash/requirements.md"
+  ],
+  "modifiedFiles": [],
+  "ordinal": 10000,
+  "createdAt": "2026-12-06T05:19:00Z",
+  "updatedAt": "2026-12-06T06:02:00Z",
+  "dueDate": null,
+  "isReady": true,
+  "path": "backlog/tasks/task-2.3 - Install-LimitFlash-as-an-app-on-my-Mac-and-iPhone.md",
+  "description": "As a learner, I want to install LimitFlash as a standalone app on each of my devices, so that it opens like a native app without browser controls.\n\nREQ-011: the manifest names the app \"LimitFlash\", sets display standalone and provides icons at 192 and 512 px plus an Apple touch icon at 180 px (011.1). Chrome on macOS offers Install (011.2). Safari on macOS adds it with File > Add to Dock and Safari on iOS with Share > Add to Home Screen; both open without browser controls (011.3). Until the REQ-055 logo icons exist, placeholder icons (the text \"LF\" on the app colour) are present at 180, 192 and 512 px (011.4). Fit: build test of the manifest and icon files; manual install on both devices recorded here.\n\n## Requirements covered\n- REQ-011 (Must): Installable app \u2014 The app shall be installable as a standalone app named \"LimitFlash\" on a Mac and an iPhone.\n- REQ-051 (Must): Hosting and deployment \u2014 The app shall be built by GitHub Actions and deployed to GitHub Pages from a public repository on every push to main whose checks pass.\n\nCovers: REQ-011, REQ-051\n\n## Notes\nTLH Trainer emits the manifest and icons from a Vite plugin (limitholdem/tools/pwa/install-plugin.ts, app-icons.ts); the placeholder icons can be generated the same way.\n\nPlan key: E02-S07 \u00b7 Dream: limit-flash",
+  "dependencies": [
+    "TASK-2.2"
+  ],
+  "dependencyGraph": {
+    "root": "TASK-2.3",
+    "nodes": [
+      {
+        "id": "TASK-2.3",
+        "title": "Install LimitFlash as an app on my Mac and iPhone",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": 0,
+        "dependentDepth": 0
+      },
+      {
+        "id": "TASK-1.1",
+        "title": "Bootstrap a self-checking project with CI",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 2,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-2",
+        "title": "Launch and choose",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 1
+      },
+      {
+        "id": "TASK-2.1",
+        "title": "Open Home and start a Basic drill",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 2,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-2.2",
+        "title": "Reach the app on GitHub Pages after every green push to main",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 1,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-2.11",
+        "title": "Recognise LimitFlash by its own logo icon",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 1
+      },
+      {
+        "id": "TASK-2.14",
+        "title": "Read how to set up and install LimitFlash",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 1
+      }
+    ],
+    "edges": [
+      {
+        "from": "TASK-2",
+        "to": "TASK-2.3"
+      },
+      {
+        "from": "TASK-2",
+        "to": "TASK-2.11"
+      },
+      {
+        "from": "TASK-2",
+        "to": "TASK-2.14"
+      },
+      {
+        "from": "TASK-2.1",
+        "to": "TASK-1.1"
+      },
+      {
+        "from": "TASK-2.2",
+        "to": "TASK-1.1"
+      },
+      {
+        "from": "TASK-2.2",
+        "to": "TASK-2.1"
+      },
+      {
+        "from": "TASK-2.3",
+        "to": "TASK-2.2"
+      },
+      {
+        "from": "TASK-2.11",
+        "to": "TASK-2.3"
+      },
+      {
+        "from": "TASK-2.14",
+        "to": "TASK-2.3"
+      }
+    ]
+  },
+  "readiness": {
+    "isReady": true,
+    "isBlocked": false,
+    "blockingDependencies": [],
+    "missingDependencies": []
+  },
+  "documentation": [
+    "doc-1",
+    "doc-2"
+  ],
+  "subtasks": [],
+  "acceptanceCriteria": [
+    {
+      "index": 1,
+      "text": "Given the production build, When the manifest is validated, Then name is \"LimitFlash\", display is \"standalone\", it lists icons of 192 x 192 and 512 x 512 px, and index.html links an Apple touch icon of 180 x 180 px [REQ-011.1]",
+      "checked": false
+    },
+    {
+      "index": 2,
+      "text": "Given the production build, When the icon files are read, Then placeholder icons showing \"LF\" on the app colour exist at exactly 180, 192 and 512 px and every icon the manifest or index.html names exists [REQ-011.4]",
+      "checked": false
+    },
+    {
+      "index": 3,
+      "text": "Given the deployed site under /limitflash/, When the manifest's start_url and scope are read, Then both point inside /limitflash/ [REQ-011.1, REQ-051.2]",
+      "checked": false
+    }
+  ],
+  "definitionOfDone": [
+    {
+      "index": 1,
+      "text": "Manual release check, recorded in this story with date and browser version: in current Chrome on macOS the deployed site offers Install and the installed app opens in its own window without browser controls [REQ-011.2]",
+      "checked": false
+    },
+    {
+      "index": 2,
+      "text": "Manual release check, recorded with date and browser version: in Safari 17+ on macOS, File > Add to Dock adds the app and it opens from the Dock without browser controls [REQ-011.3]",
+      "checked": false
+    },
+    {
+      "index": 3,
+      "text": "Manual release check, recorded with date and iOS version: in Safari on iOS, Share > Add to Home Screen adds the app and it opens from the Home Screen without browser controls [REQ-011.3]",
+      "checked": false
+    },
+    {
+      "index": 4,
+      "text": "All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI",
+      "checked": false
+    },
+    {
+      "index": 5,
+      "text": "Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]",
+      "checked": false
+    },
+    {
+      "index": 6,
+      "text": "Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]",
+      "checked": false
+    },
+    {
+      "index": 7,
+      "text": "Every new or changed screen passes the axe scan with zero violations [REQ-046.1]",
+      "checked": false
+    },
+    {
+      "index": 8,
+      "text": "Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 \u00d7 667; no story adds its own e2e for these checks [REQ-047.2]",
+      "checked": false
+    },
+    {
+      "index": 9,
+      "text": "No new request to another origin is added [REQ-049.1]",
+      "checked": false
+    },
+    {
+      "index": 10,
+      "text": "README or docs updated when a command, setting or behaviour visible to the user changes",
+      "checked": false
+    },
+    {
+      "index": 11,
+      "text": "Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 \u00d7 44 CSS px in the shared layout sweep [REQ-046.4]",
+      "checked": false
+    }
+  ],
+  "implementationPlan": null,
+  "implementationNotes": null,
+  "comments": [],
+  "finalSummary": null
+}
