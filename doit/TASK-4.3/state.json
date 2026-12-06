@@ -4,7 +4,7 @@
   "branch": "doit/TASK-4.3",
   "base_commit": "5660848853542a69c9a05cb27df4fd548eda2109",
   "started": "2026-12-06T13:38:34",
-  "review_round": 1,
+  "review_round": 2,
   "judge_round": 0,
   "sendbacks": 0,
   "gate_runs": 4,
@@ -374,7 +374,8 @@
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-4.3",
   "spec_sha256": "408da555980c4c936a914d2d253ab9648b11be626dfff2d06f33b4a898084e22",
   "review_findings": {
-    "1": 1
+    "1": 1,
+    "2": 0
   },
   "brief_history": {
     "e2e/support/layout.ts:project-viewport-branch-has-no-failing-probe": [
