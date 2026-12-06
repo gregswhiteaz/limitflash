@@ -14,3 +14,6 @@
 
 ## New dependencies
 - None.
+
+## SPEC-17 CI (orchestrator)
+- Build commit 2f8522e on doit/TASK-1.3; CI run 47620216632: success.

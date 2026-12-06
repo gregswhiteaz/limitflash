@@ -4,7 +4,7 @@ title: Grade a Basic tier answer
 status: To Do
 assignee: []
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T06:02:00Z'
+updated_date: '2026-12-06T06:59:00Z'
 labels:
   - dream-limit-flash
 milestone: m-0
@@ -62,3 +62,9 @@ Plan key: E01-S04 · Dream: limit-flash
 - [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+From TASK-1.3: import TIER_SETTING_SPOTS from src/core/tier/tier.ts instead of restating the 11 tier-setting spots.
+<!-- SECTION:NOTES:END -->
