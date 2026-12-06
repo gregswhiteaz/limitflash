@@ -1,0 +1,31 @@
+{"reviewer": "code", "round": 1,
+ "rubric": [
+  {"item": "SPEC-01 correctness", "result": "pass"}, {"item": "SPEC-01 test strength", "result": "pass"},
+  {"item": "SPEC-02 correctness", "result": "pass"}, {"item": "SPEC-02 test strength", "result": "pass"},
+  {"item": "SPEC-03 correctness", "result": "pass"}, {"item": "SPEC-03 test strength", "result": "pass"},
+  {"item": "SPEC-04 correctness", "result": "pass"}, {"item": "SPEC-04 test strength", "result": "pass"},
+  {"item": "SPEC-05 correctness", "result": "pass"}, {"item": "SPEC-05 test strength", "result": "pass"},
+  {"item": "SPEC-06 correctness", "result": "pass"}, {"item": "SPEC-06 test strength", "result": "pass"},
+  {"item": "SPEC-07 correctness", "result": "pass"}, {"item": "SPEC-07 test strength", "result": "pass"},
+  {"item": "SPEC-08 correctness", "result": "pass"}, {"item": "SPEC-08 test strength", "result": "pass"},
+  {"item": "SPEC-09 correctness", "result": "pass"}, {"item": "SPEC-09 test strength", "result": "pass"},
+  {"item": "SPEC-10 correctness", "result": "pass"}, {"item": "SPEC-10 test strength", "result": "pass"},
+  {"item": "SPEC-11 correctness", "result": "pass"}, {"item": "SPEC-11 test strength", "result": "pass"},
+  {"item": "SPEC-12 correctness", "result": "pass"}, {"item": "SPEC-12 test strength", "result": "pass"},
+  {"item": "SPEC-13 correctness", "result": "pass"}, {"item": "SPEC-13 test strength", "result": "pass"},
+  {"item": "SPEC-14 correctness", "result": "pass"}, {"item": "SPEC-14 test strength", "result": "pass"},
+  {"item": "scope", "result": "pass"}, {"item": "concision", "result": "pass"}, {"item": "clarity", "result": "pass"}
+ ],
+ "findings": [
+  {"fingerprint": "src/core/prior-action/action-line.test.ts:fold-check-asserts-expected-string", "severity": "NIT",
+   "file": "src/core/prior-action/action-line.test.ts", "line": 56,
+   "issue": "The 'folds are never named' check runs on the expected string `line`, not on actionLine's output, so it checks the test data rather than the code.",
+   "evidence": "expect(line.replace('Folded to you. ', '')).not.toMatch(/fold/i); the line before already asserts actionLine(...) toBe(line), so the behaviour is still pinned by the exact-match assertion.",
+   "fix": "Assert on the result instead: const got = actionLine(prior, seat); expect(got).toBe(line); expect(got.replace('Folded to you. ', '')).not.toMatch(/fold/i). Or drop the line, since the exact match already covers it."},
+  {"fingerprint": "src/ui/AdvancedDrill.actions.test.tsx:redundant-spot-override", "severity": "NIT",
+   "file": "src/ui/AdvancedDrill.actions.test.tsx", "line": 232,
+   "issue": "The SPEC-11 card spreads ACTION_FIXTURES['HJ re-raise'] and then sets spot to the same value it already has.",
+   "evidence": "spot: { seat: 'HJ', situation: 're-raise' } is identical to the fixture's spot.",
+   "fix": "Remove the spot override, or build the card directly with hand and cards."}
+ ],
+ "summary": "Clean, correct implementation. actionLine follows D-1/D-3 exactly: folds are left out, the learner reads as 'You' when first and 'you' later, 'You're first to act.' when the list is empty, otherwise 'Folded to you.'. TableDiagram draws one marker per prior entry on its seat, in list order, after the seat name, D button and blind chip, with no data-part attribute (A-4). AdvancedCardView takes both the markers and the line from card.prior, so they come from one source. Poker facts check out for all nine fixtures: each acting order is correct and the next seat to act is the learner, including A-2's HJ re-raise, where CO, SB and BB fold before it comes back to the HJ. Each fixture classifies back to its situation, and the test checks this with classifyPriorAction and DRILLABLE_SPOTS. Test strength is good. expectMarkers checks every seat's exact [kind, label] list, so a marker on the wrong seat, a wrong kind or a wrong label fails. The lines are matched exactly. The agreement parser cross-checks the DOM against the text. The Q-2 wording ('You're first to act', lowercase 'you') is pinned by the unit tests, SPEC-08 (UTG seeds) and SPEC-11. Locked TASK-5.8 tests are byte-identical to b9df3b9 (git diff --exit-code passed). There is one new e2e file and no change to the sweep, which meets the Lean CI rule. The overrun (491 lines against a 420 budget) is mostly the acceptance test file (244 lines against about 150): its per-seat marker checks and the DOM/text agreement parser are what make the tests able to fail, so it is justified. New tests pass locally. Only NITs found."}

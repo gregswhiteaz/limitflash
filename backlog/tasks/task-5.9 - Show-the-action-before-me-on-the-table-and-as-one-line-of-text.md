@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T22:08:00Z'
+updated_date: '2026-12-06T22:12:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -72,3 +72,9 @@ Plan key: E05-S09 · Dream: limit-flash
 
 Full spec: doit/TASK-5.9/spec.md
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Build: actionLine pure function, per-seat action-word markers in TableDiagram, action line under the table, ACTION_FIXTURES (8 situations), unit/acceptance tests, one e2e journey, README; locked TASK-5.8 tests unchanged; gate PASS (~491 lines vs 420 budget, warn)
+<!-- SECTION:NOTES:END -->
