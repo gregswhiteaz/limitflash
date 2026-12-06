@@ -23,3 +23,11 @@
 - None.
 - CI run 47648462058 on 955db38
 - Tooling run 47648462102 on 955db38
+
+## SPEC-11 live evidence (orchestrator, post-merge)
+- Main at 5ffdde9; CI run 47672286922 green through "Smoke test the deployed site" (deploy to GitHub Pages success); Tooling 47672286923 green.
+- Ran the SPEC-11 script from the repo root with `LIVE_URL=https://gregswhiteaz.github.io/limitflash/`, exit 0:
+```
+{"browser":"chromium","scope":"https://gregswhiteaz.github.io/limitflash/","script":"https://gregswhiteaz.github.io/limitflash/sw.js","offlineHomeMs":33,"failed":[]}
+{"browser":"webkit","scope":"https://gregswhiteaz.github.io/limitflash/","script":"https://gregswhiteaz.github.io/limitflash/sw.js","offlineHomeMs":28,"failed":[]}
+```
