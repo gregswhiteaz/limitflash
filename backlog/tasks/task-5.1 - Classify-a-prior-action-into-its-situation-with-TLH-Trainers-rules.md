@@ -1,11 +1,11 @@
 ---
 id: TASK-5.1
 title: Classify a prior action into its situation with TLH Trainer's rules
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T21:12:00Z'
+updated_date: '2026-12-06T21:19:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -15,6 +15,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-31
 parent_task_id: TASK-5
 priority: high
 type: task
@@ -41,24 +42,24 @@ Plan key: E05-S01 · Dream: limit-flash
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given every seat before the CO folded, When the prior action is classified for the CO, Then it is unopened; and given MP limped and the rest folded, Then it is limpers [REQ-017.9]
-- [ ] #2 Given the learner is BB, UTG to BTN folded and the SB completed, When the prior action is classified, Then it is limpers [REQ-017.9]
-- [ ] #3 Given UTG raised and the rest folded to the CO, When classified for the CO, Then it is raise; and given UTG raised and MP called, Then it is raise-and-calls; and given UTG limped, MP raised and the rest folded, Then it is raise [REQ-017.9]
-- [ ] #4 Given the learner on the HJ raised and the BTN re-raised, When classified for the HJ, Then it is re-raise; and given UTG raised and MP re-raised before the HJ acted, Then it is re-raise-not-mine [REQ-017.9]
-- [ ] #5 Given the learner is SB or BB facing a single raise, When classified, Then a raise from UTG, UTG+1, MP or LJ gives blind-defence-early and a raise from HJ, CO, BTN or (for BB) SB gives blind-defence [REQ-017.9]
-- [ ] #6 Given a fixture table of prior actions covering all 8 situations, each with the situation TLH Trainer's situationOf returns for it at 9 seats, When each row is classified, Then every result equals the fixture's situation [REQ-017.9]
+- [x] #1 Given every seat before the CO folded, When the prior action is classified for the CO, Then it is unopened; and given MP limped and the rest folded, Then it is limpers [REQ-017.9]
+- [x] #2 Given the learner is BB, UTG to BTN folded and the SB completed, When the prior action is classified, Then it is limpers [REQ-017.9]
+- [x] #3 Given UTG raised and the rest folded to the CO, When classified for the CO, Then it is raise; and given UTG raised and MP called, Then it is raise-and-calls; and given UTG limped, MP raised and the rest folded, Then it is raise [REQ-017.9]
+- [x] #4 Given the learner on the HJ raised and the BTN re-raised, When classified for the HJ, Then it is re-raise; and given UTG raised and MP re-raised before the HJ acted, Then it is re-raise-not-mine [REQ-017.9]
+- [x] #5 Given the learner is SB or BB facing a single raise, When classified, Then a raise from UTG, UTG+1, MP or LJ gives blind-defence-early and a raise from HJ, CO, BTN or (for BB) SB gives blind-defence [REQ-017.9]
+- [x] #6 Given a fixture table of prior actions covering all 8 situations, each with the situation TLH Trainer's situationOf returns for it at 9 seats, When each row is classified, Then every result equals the fixture's situation [REQ-017.9]
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
-- [ ] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
-- [ ] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
-- [ ] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
-- [ ] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
-- [ ] #6 No new request to another origin is added [REQ-049.1]
-- [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
-- [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+- [x] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [x] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [x] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [x] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [x] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [x] #6 No new request to another origin is added [REQ-049.1]
+- [x] #7 README or docs updated when a command, setting or behaviour visible to the user changes
+- [x] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -76,4 +77,12 @@ Full spec: doit/TASK-5.1/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Build: classifyPriorAction pure module mirroring TLH situationOf, 66-row TLH-labelled parity fixture (byte-identical), acceptance + rule tests, README; gate PASS (260 lines)
+
+Follow-ups (Step 6a): none (clause-shape enforcement already in TASK-5.2..5.5 ACs).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added classifyPriorAction(actions, learner) in src/core/prior-action/, a pure classifier using TLH Trainer's situationOf rules at 9 seats, plus a 66-row TLH-labelled parity fixture (all 8 situations, all 47 drillable spots). Generators in TASK-5.2 to 5.5 and 5.8 will check cards against it. Verified: lint, typecheck, npm test (50 files, 212 tests) green; branch CI green; judge round 1 PASS on 13/13 items and found no difference from TLH over 7,817,130 legal decision points; review had one NIT. Assumptions A-1 to A-7 to review (API shape, no amounts, no validation, no check type, fixture format and size, README paragraph). Risks: the classifier answers for sequences REQ-017 forbids, which the generator stories enforce; the fixture generator is not committed, so relabel from the spec's script if TLH changes situationOf.
+<!-- SECTION:FINAL_SUMMARY:END -->
