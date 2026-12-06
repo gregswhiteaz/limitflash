@@ -4,10 +4,10 @@
   "branch": "doit/TASK-3.1",
   "base_commit": "286d4e7ebd33793bfbaee6acbad2d867d7a319cc",
   "started": "2026-12-06T12:48:45",
-  "review_round": 1,
+  "review_round": 2,
   "judge_round": 0,
   "sendbacks": 0,
-  "gate_runs": 5,
+  "gate_runs": 7,
   "questions": 0,
   "assumptions": 0,
   "escalations": 0,
@@ -345,11 +345,15 @@
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-3.1",
   "spec_sha256": "09d5b7da2f2acc1999d61361722fcbd7ab0f097e41974a7e59f399259bcf0b1b",
   "review_findings": {
-    "1": 1
+    "1": 1,
+    "2": 1
   },
   "brief_history": {
     "src/core/lesson/lessons.ts:72o-folds-in-every-seat-false": [
       "review r1"
+    ],
+    "src/core/lesson/lessons.ts:a9s-opens-only-from-middle-seats-false": [
+      "review r2"
     ]
   }
 }

@@ -11,7 +11,7 @@ const HAND_TIERS: Lesson = {
         'Every starting hand belongs to one of five tiers. A tier tells you, in one word, how much the chart likes a hand.',
       ],
       [
-        'Tiers come straight from the chart. Broadly, hands the chart opens from early seats sit in the higher tiers, and hands it plays only from late seats or behind other players sit lower.',
+        'Tiers come straight from the chart. Hands the chart opens from the first seat sit in the top two tiers, and hands it plays only from late seats or behind other players sit lower.',
       ],
       [
         'Learn the five tiers and you know the shape of the whole chart before you learn a single seat. The next pages give each tier its one-line definition and an example.',
@@ -40,7 +40,7 @@ const HAND_TIERS: Lesson = {
       [
         'For example, ',
         { kind: 'tier', hand: 'A9s', tier: 'playable' },
-        '. Once you reach the middle seats the chart opens it: ',
+        '. In a middle seat the chart opens it: ',
         { kind: 'action', seat: 'HJ', situation: 'unopened', hand: 'A9s', action: 'raise' },
         '.',
       ],

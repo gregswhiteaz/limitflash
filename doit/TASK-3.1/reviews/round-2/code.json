@@ -1,0 +1,22 @@
+{"reviewer": "code", "round": 2,
+ "rubric": [
+  {"item": "SPEC-01..SPEC-16 correctness (unchanged since r1)", "result": "pass"},
+  {"item": "SPEC-01..SPEC-16 test strength (unchanged since r1)", "result": "pass"},
+  {"item": "SPEC-17 correctness (draft prose factual accuracy)", "result": "fail"},
+  {"item": "SPEC-17 test strength", "result": "pass"},
+  {"item": "r1 MAJOR lessons.ts:72o-folds-in-every-seat-false resolved", "result": "pass"},
+  {"item": "r1 MINOR lessons.ts:earlier-seat-higher-tier-overgeneralises resolved", "result": "pass"},
+  {"item": "D-4 free-text rule holds (freeTextProblems(lesson 1) == [])", "result": "pass"},
+  {"item": "REQ-012.2 word limit holds (page words 87/67/71/70, max 120); lessonProblems(LESSONS) == []", "result": "pass"},
+  {"item": "scope", "result": "pass"},
+  {"item": "concision", "result": "pass"},
+  {"item": "clarity", "result": "pass"}
+ ],
+ "findings": [
+  {"fingerprint": "src/core/lesson/lessons.ts:a9s-opens-only-from-middle-seats-false",
+   "severity": "MAJOR", "file": "src/core/lesson/lessons.ts", "line": 44,
+   "issue": "Page 3 says 'Once you reach the middle seats the chart opens it: A9s at HJ, unopened: Raise'. 'Once you reach the middle seats' tells the learner that A9s is not opened before the middle seats. The bundled chart opens A9s from UTG+1, which is an Early seat (seat-group.ts:18). So a learner who folds A9s at UTG+1 is marked wrong by the drill. This is the same kind of error as the r1 72o MAJOR: a prose claim the chart contradicts. The content check cannot catch it. The sentence did not change in this round; I missed it in round 1.",
+   "evidence": "Scratch query over FULL_RING_CHART: A9s unopened = UTG fold, UTG+1 raise, MP raise, LJ raise, HJ raise, CO raise, BTN raise, SB raise. Playable hands also open at UTG+1 (KTs, KQo) and at MP (A8s, A5s, QTs, ATo, T9s, 55 and others). REQ-004.8's 'Playable: opens from the middle seats' is a fixed requirement string and is not part of this finding. The builder's own 'Once you reach' wording is.",
+   "fix": "Make the sentence claim only the referenced spot, e.g. '. In a middle seat the chart opens it: ' + the HJ action ref. Or add a second action ref for UTG+1 and say it opens from the second seat on. Keep the D-4 rule (no 'raise'/'open' variants are banned; 'opens' is fine) and stay under 120 words on page 3 (now 71)."}
+ ],
+ "summary": "The r1 MAJOR is resolved. Page 4 now says only '. In the first seat the chart says 72o at UTG, unopened: Fold', which the content check confirms against the chart. The r1 MINOR rewording is accurate: page 1 is hedged ('Broadly, hands the chart opens from early seats sit in the higher tiers, and hands it plays only from late seats or behind other players sit lower'), and the recap says 'tend to'. I checked both against the chart. No Speculative or Trash hand opens from UTG..LJ, Speculative opens only from CO/BTN/SB, and every Premium and Strong hand opens from every unopened seat, so page 2's 'glad to play from any seat' also holds. freeTextProblems(lesson 1) = [], lessonProblems(LESSONS) = [], page words are 87/67/71/70 (limit 120), and the lesson and Learn tests pass (18/18). The gate fix-5 passed. On a full re-check of the prose, I found one more chart-contradicted claim that predates this round: page 3's 'Once you reach the middle seats the chart opens it' about A9s, which the chart opens from UTG+1 (Early). MAJOR, same class as r1. As instructed, the REQ-004.8 'Trash: folds everywhere' vs BB/limpers point is not raised; it goes to the user at DoD#1. The same applies to 'Playable: opens from the middle seats' vs Playable hands opening at UTG+1/MP, which is worth adding to that sign-off note."}

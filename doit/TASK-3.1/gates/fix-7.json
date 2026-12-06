@@ -1,0 +1,69 @@
+{
+  "task": "TASK-3.1",
+  "phase": "fix",
+  "run": 7,
+  "result": "PASS",
+  "changed_lines": 985,
+  "changed_files": [
+    "README.md",
+    "e2e/layout-sweep.spec.ts",
+    "e2e/smoke.spec.ts",
+    "src/core/lesson/lesson.test.ts",
+    "src/core/lesson/lesson.ts",
+    "src/core/lesson/lessons.content.test.ts",
+    "src/core/lesson/lessons.ts",
+    "src/ui/App.test.tsx",
+    "src/ui/BasicDrill.test.tsx",
+    "src/ui/Learn.test.tsx",
+    "src/ui/Learn.tsx",
+    "src/ui/app.css",
+    "src/ui/routes.ts"
+  ],
+  "checks": [
+    {
+      "name": "test command",
+      "status": "pass",
+      "detail": "$ npm test\nexit 0\nst.tsx > unavailable IndexedDB shows the won't-be-saved notice and Home 75ms\n \u2713 src/ui/StorageGate.test.tsx > unreadable settings alone show Home with default settings and delete nothing 51ms\n \u2713 src/core/record/answer-record-rules.test.ts > grades every Basic and Advanced answer exactly as gradeBasic and gradeAdvanced 885ms\n \u2713 src/core/record/answer-record-rules.test.ts > the record is a fixed, versioned, plain-data shape 1ms\n \u2713 src/core/record/answer-record-rules.test.ts > rejects inconsistent or invalid cards with a RangeError 0ms\n\n Test Files  46 passed (46)\n      Tests  193 passed (193)\n   Start at  13:10:20\n   Duration  1.10s (tests 57%, environment 17%, import 13%, transform 7%, worker 5%)\n\n\u001b[34m % \u001b[39m\u001b[2mCoverage report from \u001b[22m\u001b[33mv8\u001b[39m\n-------------------|---------|----------|---------|---------|-------------------\nFile               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s \n-------------------|---------|----------|---------|---------|-------------------\nAll files          |   99.11 |    96.78 |   99.13 |   99.56 |                   \n core/chart        |     100 |    92.15 |     100 |     100 |                   \n  chart.ts         |     100 |    91.48 |     100 |     100 | 118,124,150-151   \n core/record       |     100 |    98.87 |     100 |     100 |                   \n  answer-record.ts |     100 |    98.87 |     100 |     100 | 79                \n pwa               |     100 |     87.5 |     100 |     100 |                   \n  ...ice-worker.ts |     100 |     87.5 |     100 |     100 | 22                \n storage           |   97.35 |    92.78 |   97.29 |   98.49 |                   \n  app-storage.ts   |   95.83 |    97.14 |     100 |   95.45 | 95-96             \n  memory-store.ts  |     100 |     87.5 |     100 |     100 | 27                \n  ...ress-store.ts |   96.33 |    83.87 |   95.23 |   98.94 | 129               \n ui                |   99.31 |    97.18 |     100 |     100 |                   \n  StorageGate.tsx  |   97.29 |    88.23 |     100 |     100 | 39,93             \n-------------------|---------|----------|---------|---------|-------------------\n\n=============================== Coverage summary ===============================\nStatements   : 99.11% ( 785/792 )\nBranches     : 96.78% ( 452/467 )\nFunctions    : 99.13% ( 228/230 )\nLines        : 99.56% ( 687/690 )\n================================================================================\n(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:\n  - import \"./tools/pwa/install-plugin\" without a file extension (vite.config.ts:3:31). Add the file extension\n  - import \"./tools/pwa/precache-plugin\" without a file extension (vite.config.ts:4:32). Add the file extension\n  - import \"./app-icons\" without a file extension (tools/pwa/install-plugin.ts:2:53). Add the file extension\nSet `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.\n"
+    },
+    {
+      "name": "lint command",
+      "status": "pass",
+      "detail": "$ npm run lint\nexit 0\n\n> limitflash@0.1.0 lint\n> eslint . --max-warnings 0 && prettier --check .\n\nChecking formatting...\nAll matched files use Prettier code style!\n"
+    },
+    {
+      "name": "typecheck command",
+      "status": "pass",
+      "detail": "$ npm run typecheck\nexit 0\n\n> limitflash@0.1.0 typecheck\n> tsc -p tsconfig.json\n\n"
+    },
+    {
+      "name": "spec unchanged",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "scope budget (lines)",
+      "status": "warn",
+      "detail": "985 changed lines vs budget 900 (fail above 1800)"
+    },
+    {
+      "name": "scope budget (files)",
+      "status": "pass",
+      "detail": "13 files vs budget 13"
+    },
+    {
+      "name": "files outside spec",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "all changes listed in changes.md",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test integrity",
+      "status": "pass",
+      "detail": ""
+    }
+  ]
+}
