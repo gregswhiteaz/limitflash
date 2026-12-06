@@ -1,0 +1,4 @@
+{"reviewer":"code","round":1,
+"rubric":[{"item":"SPEC-01..04 correctness","result":"pass"},{"item":"SPEC-01..04 test strength","result":"pass"},{"item":"SPEC-05 correctness and test strength","result":"pass"},{"item":"SPEC-06..09 unit tests","result":"pass"},{"item":"scope","result":"pass"},{"item":"concision","result":"pass"},{"item":"clarity","result":"pass"}],
+"findings":[],
+"summary":"Stories R-1/R-2/R-3 match the spec, including draw order (k, choose, j for BB; r then j for not-mine), error order and the BB limp-clause line form. Tests assert exact shapes, seat order, counts, classifier round-trip, replay draw order and tallies; they would fail on broken output. Gates pass (fix-2). Only advanced-card.ts, tests and README changed; no locked-file edits."}

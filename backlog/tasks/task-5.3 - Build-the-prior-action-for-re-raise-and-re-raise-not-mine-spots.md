@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T23:29:00Z'
+updated_date: '2026-12-06T23:33:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -79,4 +79,6 @@ Full spec: doit/TASK-5.3/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 AC#5 reworded (doit Q-2, auto-accepted): BB re-raise line keeps the limps before 'you raise', as approved in TASK-5.9 Q-2 and asserted by AdvancedDrill.actions.test.tsx:242.
+
+Build: re-raise (UTG–SB, BB with limpers) and re-raise-not-mine stories in priorActionFor; acceptance + rules + DOM tests; README; gate PASS
 <!-- SECTION:NOTES:END -->
