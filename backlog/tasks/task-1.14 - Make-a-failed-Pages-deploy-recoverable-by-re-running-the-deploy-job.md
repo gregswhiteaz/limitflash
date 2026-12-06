@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T09:56:00Z'
-updated_date: '2026-12-06T10:09:00Z'
+updated_date: '2026-12-06T10:12:00Z'
 labels:
   - follow-up
   - dream-limit-flash
@@ -48,4 +48,6 @@ Full spec: doit/TASK-1.14/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Build: pages-build job (build + upload, no write permissions, persist-credentials false); deploy runs only deploy-pages; workflow test re-pinned (strengthen-only, tooling 19->20); README recovery note. Gate PASS (115 lines, 3 files). SPEC-04: branch CI 47636390805 green with pages-build, deploy, deployed-smoke skipped; Tooling 47636390728 green.
+
+SPEC-08 live proof: main CI 47636926341 all six jobs success on 9cb8a1b; one github-pages artifact; live URL 200. Main green again (was red since 47635466200). SPEC-05 optional re-run not exercised.
 <!-- SECTION:NOTES:END -->

@@ -7,3 +7,11 @@
 No new dependencies.
 - CI run 47636390805 on bcb9f2c
 - Tooling run 47636390728 on bcb9f2c
+
+## SPEC-08 — post-merge live proof (orchestrator, 2026-12-06)
+- Merge SHA on main: 9cb8a1bcbed40ad9b1605a35f2728d691a1c05bd
+- main CI run 47636926341: success — checks, unit, e2e, "Build the Pages artifact", "Deploy to GitHub Pages", "Smoke test the deployed site" all success
+- main Tooling run 47636926354: success
+- github-pages artifacts in run 47636926341: 1
+- curl https://gregswhiteaz.github.io/limitflash/ → 200 with /limitflash/assets/ references
+- SPEC-05 (optional live re-run): not exercised — no real deploy failure occurred after merge
