@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T22:42:00Z'
+updated_date: '2026-12-06T23:18:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -82,6 +82,8 @@ AC added from TASK-5.8 follow-up (code review MINOR): no test checked TableDiagr
 Build: raise and raise-and-calls story generators in priorActionFor (D-2/D-3), acceptance/unit/card-view tests, one e2e journey incl. rendered seat placement, README; gate PASS
 
 Follow-ups (Step 6a): none new; raise-card layout fit already an AC on TASK-5.7.
+
+TASK-1.15 unlocked src/core/deal/advanced-card.raise.test.ts (added 30_000 ms timeout to the three 10,000-draw tests; no assertion changed). Relock is pending in doit/TASK-5.2/state.json, as with earlier cross-story edits.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

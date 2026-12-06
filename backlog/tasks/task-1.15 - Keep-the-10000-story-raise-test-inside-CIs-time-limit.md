@@ -1,11 +1,11 @@
 ---
 id: TASK-1.15
 title: Keep the 10,000-story raise test inside CI's time limit
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T22:47:00Z'
-updated_date: '2026-12-06T23:18:00Z'
+updated_date: '2026-12-06T23:19:00Z'
 labels:
   - follow-up
   - dream-limit-flash
@@ -14,6 +14,8 @@ dependencies:
   - TASK-5.2
 references:
   - doc-35
+documentation:
+  - doc-36
 parent_task_id: TASK-1
 ordinal: 108000
 ---
@@ -47,3 +49,9 @@ Build blocked: Prettier expands it(name, fn, IDENT). Spec revised (A-2) to a bar
 
 Build: 30_000 ms timeout on the three 10,000-draw tests in advanced-card.raise.test.ts; gate PASS
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added a 30,000 ms per-test timeout (5.3x the 5623 ms CI worst case) to the three 10,000-draw tests in advanced-card.raise.test.ts; no assertion, seed or DRAWS change (7 lines, unlocked under TASK-5.2). Verified: npm test with coverage 257/257, lint, typecheck pass; judge PASS round 1; review clean. Assumptions to review: 30 s value, bare literal instead of a constant (Prettier), classifier test also covered. Risk: a real hang now fails at 30 s, not 5 s. No follow-ups.
+<!-- SECTION:FINAL_SUMMARY:END -->
