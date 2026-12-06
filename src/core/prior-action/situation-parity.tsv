@@ -1,0 +1,67 @@
+learner	actions	situation
+UTG	-	unopened
+UTG+1	UTG:fold	unopened
+MP	UTG:fold UTG+1:fold	unopened
+LJ	UTG:fold UTG+1:fold MP:fold	unopened
+HJ	UTG:fold UTG+1:fold MP:fold LJ:fold	unopened
+CO	UTG:fold UTG+1:fold MP:fold LJ:fold HJ:fold	unopened
+BTN	UTG:fold UTG+1:fold MP:fold LJ:fold HJ:fold CO:fold	unopened
+SB	UTG:fold UTG+1:fold MP:fold LJ:fold HJ:fold CO:fold BTN:fold	unopened
+UTG+1	UTG:call	limpers
+MP	UTG:call UTG+1:fold	limpers
+LJ	UTG:fold UTG+1:call MP:fold	limpers
+HJ	UTG:fold UTG+1:fold MP:call LJ:fold	limpers
+CO	UTG:fold UTG+1:fold MP:call LJ:fold HJ:fold	limpers
+BTN	UTG:call UTG+1:fold MP:fold LJ:fold HJ:call CO:fold	limpers
+SB	UTG:fold UTG+1:fold MP:fold LJ:call HJ:fold CO:call BTN:call	limpers
+BB	UTG:fold UTG+1:fold MP:fold LJ:fold HJ:fold CO:fold BTN:fold SB:call	limpers
+UTG+1	UTG:raise	raise
+MP	UTG:fold UTG+1:raise	raise
+LJ	UTG:fold UTG+1:fold MP:raise	raise
+HJ	UTG:fold UTG+1:fold MP:fold LJ:raise	raise
+CO	UTG:raise UTG+1:fold MP:fold LJ:fold HJ:fold	raise
+BTN	UTG:fold UTG+1:fold MP:fold LJ:fold HJ:fold CO:raise	raise
+CO	UTG:call UTG+1:fold MP:raise LJ:fold HJ:fold	raise
+MP	UTG:raise UTG+1:call	raise-and-calls
+LJ	UTG:raise UTG+1:fold MP:call	raise-and-calls
+HJ	UTG:fold UTG+1:raise MP:call LJ:call	raise-and-calls
+CO	UTG:raise UTG+1:fold MP:call LJ:fold HJ:fold	raise-and-calls
+BTN	UTG:fold UTG+1:fold MP:fold LJ:fold HJ:raise CO:call	raise-and-calls
+UTG	UTG:raise UTG+1:fold MP:fold LJ:fold HJ:raise CO:fold BTN:fold SB:fold BB:fold	re-raise
+UTG+1	UTG:fold UTG+1:raise MP:fold LJ:fold HJ:fold CO:raise BTN:fold SB:fold BB:fold	re-raise
+MP	UTG:fold UTG+1:fold MP:raise LJ:fold HJ:fold CO:fold BTN:raise SB:fold BB:fold	re-raise
+LJ	UTG:fold UTG+1:fold MP:fold LJ:raise HJ:fold CO:fold BTN:fold SB:raise BB:fold	re-raise
+HJ	UTG:fold UTG+1:fold MP:fold LJ:fold HJ:raise CO:fold BTN:raise SB:fold BB:fold	re-raise
+CO	UTG:fold UTG+1:fold MP:fold LJ:fold HJ:fold CO:raise BTN:fold SB:fold BB:raise	re-raise
+BTN	UTG:fold UTG+1:fold MP:fold LJ:fold HJ:fold CO:fold BTN:raise SB:raise BB:fold	re-raise
+SB	UTG:fold UTG+1:fold MP:fold LJ:fold HJ:fold CO:fold BTN:fold SB:raise BB:raise	re-raise
+BB	UTG:call UTG+1:fold MP:fold LJ:fold HJ:fold CO:fold BTN:fold SB:fold BB:raise UTG:raise	re-raise
+MP	UTG:raise UTG+1:raise	re-raise-not-mine
+LJ	UTG:raise UTG+1:fold MP:raise	re-raise-not-mine
+HJ	UTG:raise UTG+1:fold MP:raise LJ:fold	re-raise-not-mine
+CO	UTG:fold UTG+1:fold MP:fold LJ:raise HJ:raise	re-raise-not-mine
+BTN	UTG:fold UTG+1:raise MP:fold LJ:fold HJ:fold CO:raise	re-raise-not-mine
+SB	UTG:fold UTG+1:fold MP:fold LJ:fold HJ:raise CO:fold BTN:raise	re-raise-not-mine
+BB	UTG:fold UTG+1:fold MP:fold LJ:fold HJ:fold CO:raise BTN:raise SB:fold	re-raise-not-mine
+SB	UTG:raise UTG+1:fold MP:fold LJ:fold HJ:fold CO:fold BTN:fold	blind-defence-early
+SB	UTG:fold UTG+1:raise MP:fold LJ:fold HJ:fold CO:fold BTN:fold	blind-defence-early
+SB	UTG:fold UTG+1:fold MP:raise LJ:fold HJ:fold CO:fold BTN:fold	blind-defence-early
+SB	UTG:fold UTG+1:fold MP:fold LJ:raise HJ:fold CO:fold BTN:fold	blind-defence-early
+SB	UTG:fold UTG+1:fold MP:fold LJ:fold HJ:raise CO:fold BTN:fold	blind-defence
+SB	UTG:fold UTG+1:fold MP:fold LJ:fold HJ:fold CO:raise BTN:fold	blind-defence
+SB	UTG:fold UTG+1:fold MP:fold LJ:fold HJ:fold CO:fold BTN:raise	blind-defence
+BB	UTG:raise UTG+1:fold MP:fold LJ:fold HJ:fold CO:fold BTN:fold SB:fold	blind-defence-early
+BB	UTG:fold UTG+1:raise MP:fold LJ:fold HJ:fold CO:fold BTN:fold SB:fold	blind-defence-early
+BB	UTG:fold UTG+1:fold MP:raise LJ:fold HJ:fold CO:fold BTN:fold SB:fold	blind-defence-early
+BB	UTG:fold UTG+1:fold MP:fold LJ:raise HJ:fold CO:fold BTN:fold SB:fold	blind-defence-early
+BB	UTG:fold UTG+1:fold MP:fold LJ:fold HJ:raise CO:fold BTN:fold SB:fold	blind-defence
+BB	UTG:fold UTG+1:fold MP:fold LJ:fold HJ:fold CO:raise BTN:fold SB:fold	blind-defence
+BB	UTG:fold UTG+1:fold MP:fold LJ:fold HJ:fold CO:fold BTN:raise SB:fold	blind-defence
+BB	UTG:fold UTG+1:fold MP:fold LJ:fold HJ:fold CO:fold BTN:fold SB:raise	blind-defence
+BB	UTG:call UTG+1:fold MP:call LJ:fold HJ:fold CO:fold BTN:fold SB:call	limpers
+BB	UTG:raise UTG+1:call MP:fold LJ:fold HJ:fold CO:fold BTN:fold SB:fold	blind-defence-early
+SB	UTG:call UTG+1:fold MP:fold LJ:fold HJ:fold CO:fold BTN:raise	blind-defence
+CO	UTG:call UTG+1:fold MP:raise LJ:call HJ:fold	raise-and-calls
+HJ	UTG:raise UTG+1:fold MP:raise LJ:raise	re-raise-not-mine
+HJ	UTG:fold UTG+1:fold MP:fold LJ:fold HJ:raise CO:raise BTN:raise SB:fold BB:fold	re-raise
+UTG	UTG:call UTG+1:fold MP:raise LJ:fold HJ:fold CO:raise BTN:fold SB:fold BB:fold	re-raise-not-mine

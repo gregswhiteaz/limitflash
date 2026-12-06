@@ -1,0 +1,61 @@
+{
+  "task": "TASK-5.1",
+  "phase": "fix",
+  "run": 2,
+  "result": "PASS",
+  "changed_lines": 260,
+  "changed_files": [
+    "README.md",
+    "src/core/prior-action/prior-action-rules.test.ts",
+    "src/core/prior-action/prior-action.test.ts",
+    "src/core/prior-action/prior-action.ts",
+    "src/core/prior-action/situation-parity.tsv"
+  ],
+  "checks": [
+    {
+      "name": "test command",
+      "status": "pass",
+      "detail": "$ npm test\nexit 0\nules.test.ts > rejects inconsistent or invalid cards with a RangeError 0ms\n \u2713 src/ui/StorageGate.test.tsx > unreadable settings alone show Home with default settings and delete nothing 56ms\n \u2713 src/storage/migrations.acceptance.test.ts > a migration step that throws part-way leaves the store at its old version with all its data unchanged 91ms\n\n Test Files  50 passed (50)\n      Tests  212 passed (212)\n   Start at  14:12:26\n   Duration  1.15s (tests 57%, environment 17%, import 14%, transform 7%, worker 5%)\n\n    Isolate  50 workers spawned \u00b7 ~91ms startup each (spawn + environment, per file)\n             at least ~259ms faster with isolate: false \u2014 reuses workers across files instead of one per file\n\n\u001b[34m % \u001b[39m\u001b[2mCoverage report from \u001b[22m\u001b[33mv8\u001b[39m\n-------------------|---------|----------|---------|---------|-------------------\nFile               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s \n-------------------|---------|----------|---------|---------|-------------------\nAll files          |   99.15 |     96.9 |   99.15 |   99.58 |                   \n core/chart        |     100 |    92.15 |     100 |     100 |                   \n  chart.ts         |     100 |    91.48 |     100 |     100 | 118,124,150-151   \n core/record       |     100 |    98.87 |     100 |     100 |                   \n  answer-record.ts |     100 |    98.87 |     100 |     100 | 79                \n pwa               |     100 |     87.5 |     100 |     100 |                   \n  ...ice-worker.ts |     100 |     87.5 |     100 |     100 | 22                \n storage           |   97.35 |    92.78 |   97.29 |   98.49 |                   \n  app-storage.ts   |   95.83 |    97.14 |     100 |   95.45 | 95-96             \n  memory-store.ts  |     100 |     87.5 |     100 |     100 | 27                \n  ...ress-store.ts |   96.33 |    83.87 |   95.23 |   98.94 | 129               \n ui                |   99.27 |    97.18 |     100 |     100 |                   \n  StorageGate.tsx  |   97.29 |    88.23 |     100 |     100 | 39,93             \n-------------------|---------|----------|---------|---------|-------------------\n\n=============================== Coverage summary ===============================\nStatements   : 99.15% ( 820/827 )\nBranches     : 96.9% ( 470/485 )\nFunctions    : 99.15% ( 236/238 )\nLines        : 99.58% ( 718/721 )\n================================================================================\n(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:\n  - import \"./tools/pwa/install-plugin\" without a file extension (vite.config.ts:3:31). Add the file extension\n  - import \"./tools/pwa/precache-plugin\" without a file extension (vite.config.ts:4:32). Add the file extension\n  - import \"./app-icons\" without a file extension (tools/pwa/install-plugin.ts:2:53). Add the file extension\nSet `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.\n"
+    },
+    {
+      "name": "lint command",
+      "status": "pass",
+      "detail": "$ npm run lint\nexit 0\n\n> limitflash@0.1.0 lint\n> eslint . --max-warnings 0 && prettier --check .\n\nChecking formatting...\nAll matched files use Prettier code style!\n"
+    },
+    {
+      "name": "typecheck command",
+      "status": "pass",
+      "detail": "$ npm run typecheck\nexit 0\n\n> limitflash@0.1.0 typecheck\n> tsc -p tsconfig.json\n\n"
+    },
+    {
+      "name": "spec unchanged",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "scope budget (lines)",
+      "status": "pass",
+      "detail": "260 changed lines vs budget 330 (fail above 660)"
+    },
+    {
+      "name": "scope budget (files)",
+      "status": "pass",
+      "detail": "5 files vs budget 5"
+    },
+    {
+      "name": "files outside spec",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "all changes listed in changes.md",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test integrity",
+      "status": "pass",
+      "detail": ""
+    }
+  ]
+}

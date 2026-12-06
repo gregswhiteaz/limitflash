@@ -153,6 +153,11 @@ source path, format, version and SHA-256 checksum. `npm test` fails when the fil
 from the manifest. `src/core/chart/full-ring.expected.tsv` holds every cell as TLH Trainer reads it,
 and a test checks that the reader in `src/core/chart/` returns the same values.
 
+`classifyPriorAction` in `src/core/prior-action/prior-action.ts` gives the situation of the actions
+before the learner by TLH Trainer's `situationOf` rules. `src/core/prior-action/situation-parity.tsv`
+holds prior actions labelled by TLH Trainer itself, and a test checks the classifier against every
+row. Every Advanced prior-action generator is checked against the classifier.
+
 ## Coverage
 
 `npm test` fails when line coverage is below **90%** in `src/core/` or below **70%** overall.
