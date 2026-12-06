@@ -87,3 +87,10 @@ it('clockSeed maps clock milliseconds to a 32-bit seed', () => {
   expect(seed).toBe(4063408640);
   expect(isSeed(seed)).toBe(true);
 });
+
+it('int(2 ** 31 + 1) on the rejection path matches TLH nextIntUnbiased for seed 1', () => {
+  // Expected values from TLH Trainer limitholdem/src/engine/seeded-random.ts nextIntUnbiased, seed 1.
+  const random = createRandom(1);
+  const values = Array.from({ length: 5 }, () => random.int(2 ** 31 + 1));
+  expect(values).toEqual([1221072079, 1052310914, 2111768064, 722541297, 1844471809]);
+});
