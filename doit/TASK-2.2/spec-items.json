@@ -63,6 +63,6 @@
     "id": "SPEC-11",
     "verifies": "AC#1, AC#5, DoD#2",
     "verification": "manual (orchestrator-only, post-merge) `gh run list --workflow ci.yml --branch main --event push -L 1 --json databaseId,headSha,conclusion` \u2192 headSha = merge SHA, conclusion `success`; `gh run view <id> --json jobs` \u2192 `deploy` and `deployed-smoke` `success`; `curl -fsS https://gregswhiteaz.github.io/limitflash/ | grep -c '/limitflash/assets/'` \u2265 1",
-    "status": "fail"
+    "status": "pass"
   }
 ]

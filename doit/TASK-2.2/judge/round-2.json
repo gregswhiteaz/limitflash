@@ -1,0 +1,79 @@
+{
+ "round": 2,
+ "test_suite": {
+  "command": "npm test && npm run e2e && npm run test:tooling",
+  "result": "PASS",
+  "passed": 120,
+  "failed": 0,
+  "notes": "Carried from round 1; no product, test or config file changed since 67f15a1 (verified with git diff --stat). The merge-commit CI run 47628120956 re-ran checks/unit/e2e green on main. exit 0. unit 59 passed (13 files), coverage all files 99.49% stmts / 99.42% lines (core thresholds enforced by npm test); e2e 42 passed, 18 skipped (16 layout-sweep probes outside 375x667 + deployed.spec in 2 projects), 0 failed; tooling 19 passed (6 files). Spec said tooling 27; 19 is the accepted real count (26 was a vitest-list miscount, +1 new test). lint exit 0 (ESLint 0 warnings, Prettier clean with dist-e2e-stub present on disk), typecheck exit 0."
+ },
+ "end_to_end": {
+  "command": "open https://gregswhiteaz.github.io/limitflash/ (curl + headless Chromium 375x667) and DEPLOYED_URL=https://gregswhiteaz.github.io/limitflash/ npx playwright test e2e/deployed.spec.ts --project=chromium-375x667",
+  "result": "PASS",
+  "expected": "Public site returns 200, Home shows h1 LimitFlash, all assets under /limitflash/assets/ load, deployed spec 1 passed",
+  "actual": "200; h1 'LimitFlash' visible; JS and CSS under /limitflash/assets/ both 200; no console errors or failed requests; deployed spec 1 passed. (Local preview e2e from round 1 still holds: no product change.)"
+ },
+ "integrity": {
+  "result": "PASS",
+  "notes": "doit.py test-integrity TASK-2.2 exit 0. Diff since round 1 (386bd39..HEAD) only touches doit/TASK-2.2/changes.md and the backlog task file; no product or test code changed, so round-1 diff review stands."
+ },
+ "items": [
+  {
+   "spec": "SPEC-01",
+   "result": "PASS",
+   "evidence": "Carried from round 1 (no product file changed since 67f15a1: `git diff --stat 67f15a1 HEAD -- . ':!doit' ':!backlog'` empty; only changes since 386bd39 are doit/TASK-2.2/changes.md and the backlog task file). Round 1: npm run test:tooling -> 19 passed incl. both workflows.test.ts its. Test reads ci.yml and asserts needs/if/permissions/build/upload path/deploy id/env/outputs/banned strings/write-scope counts/smoke shape. Mutation on a scratch copy of ci.yml: dropping e2e from needs, adding always() to deploy if, removing the main-ref condition, adding if: always() or pages: write to deployed-smoke, upload path build, wrong DEPLOYED_URL expression, continue-on-error on job or build step -> each makes the tooling test fail (9/9 killed). Independent holdout parsing ci.yml with a real YAML parser (job set, timeouts, check jobs free of needs/if/permissions, deploy needs/if/exact permissions/environment/concurrency/outputs, build<upload<deploy order, SHA pins, smoke needs deploy / same container as e2e / run line / env, no write scope outside deploy, top-level contents: read) -> PASS; and FAIL on all 9 mutations."
+  },
+  {
+   "spec": "SPEC-02",
+   "result": "PASS",
+   "evidence": "Carried from round 1 (no product file changed since 67f15a1: `git diff --stat 67f15a1 HEAD -- . ':!doit' ':!backlog'` empty; only changes since 386bd39 are doit/TASK-2.2/changes.md and the backlog task file). Round 1: pages-base-path.spec.ts production test passed in chromium-375x667 and webkit-375x667. Test records request/response/requestfailed and asserts every URL starts with the base, no >=400, no failures, js+css under /limitflash/assets/. Mutation base '/' -> test fails. Holdout against an independent build served by vite preview (chromium+webkit): Home h1 visible under /limitflash/, all requests under base with status <400, js asset under /limitflash/assets/, opening / lands on /limitflash/ Home -> PASS."
+  },
+  {
+   "spec": "SPEC-03",
+   "result": "PASS",
+   "evidence": "Carried from round 1 (no product file changed since 67f15a1: `git diff --stat 67f15a1 HEAD -- . ':!doit' ':!backlog'` empty; only changes since 386bd39 are doit/TASK-2.2/changes.md and the backlog task file). Round 1: pages-base-path.spec.ts stub test passed in both 375x667 projects (click Basic drill -> URL /limitflash/#/stub-basic + h1 'Basic drill stub'; Back to Home -> h1 LimitFlash; all traffic under base). Mutation base '/' -> fails. Holdout on a stub build (LIMITFLASH_E2E_STUB_ROUTES=1): deep link /limitflash/#/stub-basic opens the stub directly; Back to Home -> #/ Home with exactly 1 link; browser back/forward and reload keep the right screen; all requests under base, <400, none failed -> PASS in chromium and webkit."
+  },
+  {
+   "spec": "SPEC-04",
+   "result": "PASS",
+   "evidence": "Carried from round 1 (no product file changed since 67f15a1: `git diff --stat 67f15a1 HEAD -- . ':!doit' ':!backlog'` empty; only changes since 386bd39 are doit/TASK-2.2/changes.md and the backlog task file). Round 1: smoke.spec.ts 'app shell has no interactive controls' passes in all 6 projects via / -> 302 /limitflash/. Mutation forcing the define to true -> that test fails (5 s, toHaveCount). Holdout: production bundle contains no 'Basic drill stub' or 'stub-basic' string (dead-code eliminated); LIMITFLASH_E2E_STUB_ROUTES=true (not '1') also yields the stub-free bundle; prod deep link #/stub-basic shows Home with no Back to Home link; vitest sees ROUTES length 0 and flag false (and the same check fails when the env flag is 1, so it discriminates)."
+  },
+  {
+   "spec": "SPEC-05",
+   "result": "PASS",
+   "evidence": "Carried from round 1 (no product file changed since 67f15a1: `git diff --stat 67f15a1 HEAD -- . ':!doit' ':!backlog'` empty; only changes since 386bd39 are doit/TASK-2.2/changes.md and the backlog task file). Round 1: Without DEPLOYED_URL: skipped in both projects with reason 'runs only against a deployed site: set DEPLOYED_URL'. Holdout runs of the real spec with the repo config: DEPLOYED_URL=local preview /limitflash/ -> 1 passed in 0.4 s with no web server started; DEPLOYED_URL=a server whose page lacks the heading -> 1 failed after 'Timeout 60000ms exceeded' (1:00 wall); DEPLOYED_URL=a server that only starts 15 s later -> 1 passed in 15.5 s (load is retried, not only the check)."
+  },
+  {
+   "spec": "SPEC-06",
+   "result": "PASS",
+   "evidence": "Carried from round 1 (no product file changed since 67f15a1: `git diff --stat 67f15a1 HEAD -- . ':!doit' ':!backlog'` empty; only changes since 386bd39 are doit/TASK-2.2/changes.md and the backlog task file). Round 1: npm run e2e exit 0: '42 passed', '18 skipped', 0 failed, 60 tests in 4 files; smoke.spec.ts and layout-sweep.spec.ts (both unchanged, locked hashes) pass in all 6 projects incl. axe, sweep and touch-target checks."
+  },
+  {
+   "spec": "SPEC-07",
+   "result": "PASS",
+   "evidence": "Carried from round 1 (no product file changed since 67f15a1: `git diff --stat 67f15a1 HEAD -- . ':!doit' ':!backlog'` empty; only changes since 386bd39 are doit/TASK-2.2/changes.md and the backlog task file). Round 1: npm run lint exit 0 (ESLint --max-warnings 0, Prettier 'All matched files use Prettier code style!' while dist-e2e-stub/ exists); npm run typecheck exit 0; npm test exit 0 with 59 tests, coverage 99.42% lines overall (core thresholds enforced by the config, guarded by coverage tooling test). dist-e2e-stub/ is git-ignored (git check-ignore confirms)."
+  },
+  {
+   "spec": "SPEC-08",
+   "result": "PASS",
+   "evidence": "Carried from round 1 (no product file changed since 67f15a1: `git diff --stat 67f15a1 HEAD -- . ':!doit' ':!backlog'` empty; only changes since 386bd39 are doit/TASK-2.2/changes.md and the backlog task file). Round 1: npm run test:tooling exit 0, 19 passed in 6 files (accepted real count; spec's 27 was a miscount). Includes the sandbox 'npm run e2e fails when an e2e spec fails' probe that starts both web servers (4.6 s)."
+  },
+  {
+   "spec": "SPEC-09",
+   "result": "PASS",
+   "evidence": "Carried from round 1 (no product file changed since 67f15a1: `git diff --stat 67f15a1 HEAD -- . ':!doit' ':!backlog'` empty; only changes since 386bd39 are doit/TASK-2.2/changes.md and the backlog task file). Round 1: tests/readme.test.ts 'README states the public site URL and when it deploys' passes and asserts all five strings plus absence of 'three parallel jobs'. Holdout check on README: all five strings present, 'three parallel jobs' absent, a '## Deployment' section exists -> PASS."
+  },
+  {
+   "spec": "SPEC-10",
+   "result": "PASS",
+   "evidence": "Carried from round 1 (no product file changed since 67f15a1: `git diff --stat 67f15a1 HEAD -- . ':!doit' ':!backlog'` empty; only changes since 386bd39 are doit/TASK-2.2/changes.md and the backlog task file). Round 1: gh run view 47627159314: workflow CI, event push, headBranch doit/TASK-2.2, headSha 67f15a1 (= local HEAD, working tree has no product changes), conclusion success; jobs Lint and typecheck / Unit tests with coverage / E2E success, 'Deploy to GitHub Pages' skipped, 'Smoke test the deployed site' skipped. Tooling run 47627159414 success. gh pr list --head doit/TASK-2.2 -> no PR, so no PR run to check."
+  },
+  {
+   "spec": "SPEC-11",
+   "result": "PASS",
+   "evidence": "gh run view 47628120956 -> workflow CI, event push, headBranch main, headSha 386bd39e08b1c4ffbadd7d497c2617ed2f516e4e (= merge SHA, contained in origin/main), conclusion success; all five jobs success: Lint and typecheck (checks), Unit tests with coverage (unit), E2E in Chromium and WebKit with axe (e2e), Deploy to GitHub Pages (deploy), Smoke test the deployed site (deployed-smoke). gh run list --workflow ci.yml --branch main --event push -L 1 -> the same run. curl https://gregswhiteaz.github.io/limitflash/ -> 200; 2 references to /limitflash/assets/ (index-BX6fOuWf.js and index-_-EiyrzA.css), both 200. DEPLOYED_URL=https://gregswhiteaz.github.io/limitflash/ npx playwright test e2e/deployed.spec.ts --project=chromium-375x667 -> 1 passed (561ms); the spec asserts a visible h1 'LimitFlash' after loading DEPLOYED_URL, so it would fail on a 404 or broken base path. Holdout live check (headless Chromium at 375x667): status 200, h1 ['LimitFlash'], 0 console/page errors, 0 failed or >=400 responses, no asset requested outside /limitflash/ -> PASS."
+  }
+ ],
+ "findings": [],
+ "summary": "All 11 SPEC items PASS. SPEC-11 is proven live: the merge-commit CI run 47628120956 on push to main at 386bd39 succeeded with deploy and deployed-smoke success, the public URL serves the app from /limitflash/assets/, and the deployed spec passes locally (1 passed). SPEC-01..10 are carried from round 1 with no product change since 67f15a1. No findings."
+}

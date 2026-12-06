@@ -1,15 +1,15 @@
 {
   "task": "TASK-2.2",
-  "stage": "build",
+  "stage": "done",
   "branch": "doit/TASK-2.2",
   "base_commit": "25f13f34cc6998c6d1a03a89538b216a9d4602df",
   "started": "2026-12-06T01:08:21",
   "review_round": 1,
-  "judge_round": 1,
+  "judge_round": 2,
   "sendbacks": 0,
   "gate_runs": 2,
   "questions": 0,
-  "assumptions": 0,
+  "assumptions": 9,
   "escalations": 0,
   "item_failures": {
     "SPEC-01": 0,
@@ -22,7 +22,7 @@
     "SPEC-08": 0,
     "SPEC-09": 0,
     "SPEC-10": 0,
-    "SPEC-11": 1
+    "SPEC-11": 0
   },
   "locked_tests": {
     "e2e/deployed.spec.ts": "0b876bb37383ba3c6375f099d21c9129e96e2446f9a7b9e84414faaadf9e964b",
@@ -160,6 +160,8 @@
     "1": 0
   },
   "judge_results": {
-    "1": "FAIL"
-  }
+    "1": "FAIL",
+    "2": "PASS"
+  },
+  "doc_id": "doc-12"
 }
