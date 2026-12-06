@@ -11,7 +11,7 @@ const HAND_TIERS: Lesson = {
         'Every starting hand belongs to one of five tiers. A tier tells you, in one word, how much the chart likes a hand.',
       ],
       [
-        'Tiers come straight from the chart. The earlier the seat from which the chart puts money in with a hand, the higher its tier.',
+        'Tiers come straight from the chart. Broadly, hands the chart opens from early seats sit in the higher tiers, and hands it plays only from late seats or behind other players sit lower.',
       ],
       [
         'Learn the five tiers and you know the shape of the whole chart before you learn a single seat. The next pages give each tier its one-line definition and an example.',
@@ -59,12 +59,12 @@ const HAND_TIERS: Lesson = {
       [
         'For example, ',
         { kind: 'tier', hand: '72o', tier: 'trash' },
-        '. In the first seat, as in every other, the chart says ',
+        '. In the first seat the chart says ',
         { kind: 'action', seat: 'UTG', situation: 'unopened', hand: '72o', action: 'fold' },
         '.',
       ],
       [
-        'To sum up: the five tiers run from the top of the chart to the bottom, and the earlier a hand can enter the pot, the higher its tier. In the Basic drill you name the tier of a dealt hand.',
+        'To sum up: the five tiers run from the top of the chart to the bottom, and hands the chart opens from earlier seats tend to sit in higher tiers. In the Basic drill you name the tier of a dealt hand.',
       ],
     ],
   ],

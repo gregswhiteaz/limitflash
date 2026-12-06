@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T19:56:00Z'
+updated_date: '2026-12-06T20:03:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -80,3 +80,9 @@ Plan key: E03-S01 · Dream: limit-flash
 
 Full spec: doit/TASK-3.1/spec.md
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Build: lesson module + lesson 1 data (4 pages, structured references), Learn screen as Home's first entry, content/screen tests, 4 sweep states, locked-test updates per Q-3; gate PASS (985 lines vs 900 budget, warn)
+<!-- SECTION:NOTES:END -->

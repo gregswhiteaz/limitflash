@@ -14,3 +14,8 @@
   - `npm run e2e` — 116 passed, 22 skipped (existing probe skips); the 4 new sweep states pass in all 6 projects.
   - `! grep -rnE "https?://" src/core/lesson src/ui/Learn.tsx` — no match.
 - Scope: 13 files (budget 13); about 980 changed lines vs budget 900 (warn level; mostly test fixtures).
+
+## FIX (review round 1)
+- Item 1 [MAJOR] lessons.ts page 4 "as in every other" — fixed: text now reads ". In the first seat the chart says " + the UTG/unopened action ref; no claim about other seats. Note for DoD#1 sign-off: the fixed REQ-004.8 definition "Trash: folds everywhere" still differs from the chart, where 105 trash-tier cells (72o among them) are call at BB/limpers.
+- Orchestrator-requested MINOR (seat-vs-tier rule on page 1 and page 4 recap) — fixed: page 1 now says "Broadly, hands the chart opens from early seats sit in the higher tiers, and hands it plays only from late seats or behind other players sit lower."; recap says "hands the chart opens from earlier seats tend to sit in higher tiers". No banned words or hand classes in free text; word limits hold.
+- Commands: `npm run format` done; `npm test` 46 files, 193 tests passed; `npm run lint` pass; `npm run typecheck` pass.
