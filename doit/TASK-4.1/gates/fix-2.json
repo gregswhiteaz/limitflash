@@ -1,0 +1,78 @@
+{
+  "task": "TASK-4.1",
+  "phase": "fix",
+  "run": 2,
+  "result": "PASS",
+  "changed_lines": 650,
+  "changed_files": [
+    ".gitignore",
+    ".prettierignore",
+    "README.md",
+    "e2e/layout-sweep.spec.ts",
+    "e2e/pages-base-path.spec.ts",
+    "e2e/smoke.spec.ts",
+    "eslint.config.js",
+    "playwright.config.ts",
+    "src/core/cards/cards.test.ts",
+    "src/core/cards/cards.ts",
+    "src/core/deal/basic-deal.test.ts",
+    "src/core/deal/basic-deal.ts",
+    "src/ui/App.test.tsx",
+    "src/ui/BasicDrill.test.tsx",
+    "src/ui/BasicDrill.tsx",
+    "src/ui/app.css",
+    "src/ui/build-flags.d.ts",
+    "src/ui/e2e-stub-routes.tsx",
+    "src/ui/routes.ts",
+    "tests/tooling/coverage.test.ts",
+    "tests/tooling/support/sandbox.ts",
+    "vite.config.ts"
+  ],
+  "checks": [
+    {
+      "name": "test command",
+      "status": "pass",
+      "detail": "$ npm test\nexit 0\n > homeEntries sorts by order, keeps ties stable and does not mutate 1ms\n \u2713 src/ui/routes.test.ts > routeForHash matches a path exactly and returns undefined for Home and unknown hashes 0ms\n \u2713 src/core/chart/full-ring.test.ts > all 8,788 cells match the expected-values fixture 153ms\n \u2713 src/core/chart/full-ring.test.ts > UTG unopened AJo written R*/F reads raise, borderline, alternative fold 0ms\n \u2713 src/core/chart/full-ring.test.ts > UTG unopened AA written R and 72o written F read raise and fold, not borderline, no alternative 0ms\n \u2713 src/core/chart/full-ring.test.ts > loading the chart and reading all 8,788 cells makes no network request 13ms\n \u2713 src/ui/App.routing.test.tsx > Home shows LimitFlash and one entry per registered activity in route order 11ms\n \u2713 src/ui/App.routing.test.tsx > Home lists exactly the activities in the app route table 1ms\n \u2713 src/ui/App.routing.test.tsx > picking Basic drill opens its screen and Back to Home returns to Home 7ms\n \u2713 src/ui/App.routing.test.tsx > browser Back from a screen returns to Home 4ms\n \u2713 src/ui/App.routing.test.tsx > opening the app at a registered screen URL shows that screen 1ms\n \u2713 src/ui/App.routing.test.tsx > unknown or empty URLs show Home 2ms\n \u2713 src/ui/BasicDrill.test.tsx > a dealt card shows two hole cards with the class ranks and the suit rule 54ms\n \u2713 src/ui/BasicDrill.test.tsx > the five tier answers are Premium, Strong, Playable, Speculative and Trash in order 2ms\n \u2713 src/ui/BasicDrill.test.tsx > a Basic card shows no seat, seat group, table or prior action 6ms\n \u2713 src/ui/BasicDrill.test.tsx > picking a tier grades it against the hand tier: AA picked Strong is Wrong and not Major 8ms\n \u2713 src/ui/BasicDrill.test.tsx > Home lists Basic drill, which opens a dealt card, and Back to Home returns 6ms\n\n Test Files  16 passed (16)\n      Tests  71 passed (71)\n   Start at  01:50:31\n   Duration  383ms (tests 42%, import 19%, environment 17%, transform 13%, worker 9%)\n\n\u001b[34m % \u001b[39m\u001b[2mCoverage report from \u001b[22m\u001b[33mv8\u001b[39m\n-----------------|---------|----------|---------|---------|-------------------\nFile             | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s \n-----------------|---------|----------|---------|---------|-------------------\nAll files        |   99.58 |    95.86 |     100 |     100 |                   \n core/chart      |     100 |    92.15 |     100 |     100 |                   \n  chart.ts       |     100 |    91.48 |     100 |     100 | 118,124,150-151   \n ui              |    97.5 |    94.73 |     100 |     100 |                   \n  BasicDrill.tsx |   94.73 |    91.66 |     100 |     100 | 38                \n-----------------|---------|----------|---------|---------|-------------------\n\n=============================== Coverage summary ===============================\nStatements   : 99.58% ( 239/240 )\nBranches     : 95.86% ( 116/121 )\nFunctions    : 100% ( 65/65 )\nLines        : 100% ( 214/214 )\n================================================================================\n"
+    },
+    {
+      "name": "lint command",
+      "status": "pass",
+      "detail": "$ npm run lint\nexit 0\n\n> limitflash@0.1.0 lint\n> eslint . --max-warnings 0 && prettier --check .\n\nChecking formatting...\nAll matched files use Prettier code style!\n"
+    },
+    {
+      "name": "typecheck command",
+      "status": "pass",
+      "detail": "$ npm run typecheck\nexit 0\n\n> limitflash@0.1.0 typecheck\n> tsc -p tsconfig.json\n\n"
+    },
+    {
+      "name": "spec unchanged",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "scope budget (lines)",
+      "status": "pass",
+      "detail": "650 changed lines vs budget 650 (fail above 1300)"
+    },
+    {
+      "name": "scope budget (files)",
+      "status": "pass",
+      "detail": "22 files vs budget 22"
+    },
+    {
+      "name": "files outside spec",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "all changes listed in changes.md",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test integrity",
+      "status": "pass",
+      "detail": ""
+    }
+  ]
+}

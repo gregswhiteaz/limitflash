@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T08:14:00Z'
+updated_date: '2026-12-06T08:46:00Z'
 labels:
   - dream-limit-flash
 milestone: m-0
@@ -94,6 +94,10 @@ tests/tooling/support/sandbox.ts unlocked for TASK-2.1 O-1 (copy src/ui and e2e/
 tests/tooling/coverage.test.ts unlocked for TASK-1.13 (size probe fixtures from app size; assertions unchanged).
 
 tests/tooling/workflows.test.ts unlocked for TASK-2.2 (deploy + deployed-smoke jobs; strengthen-only).
+
+e2e/smoke.spec.ts unlocked for TASK-4.1 (spec D-2/D-5; re-pin, check count kept).
+
+tests/tooling/coverage.test.ts unlocked for TASK-4.1 (spec D-2/D-5; re-pin, check count kept).
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

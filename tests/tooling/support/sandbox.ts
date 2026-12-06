@@ -41,9 +41,9 @@ const SANDBOX_FILES = [
   'e2e/smoke.spec.ts',
 ];
 
-// Copied whole so new screens and e2e helpers reach the sandbox. `src/core/` stays out because
-// pure-boundary probes place their own files there; other e2e specs stay out of sandbox runs.
-const SANDBOX_DIRS = ['src/ui', 'e2e/support'];
+// Copied whole (tests and data included) so new screens, the core modules they import and e2e
+// helpers reach the sandbox; probes add their own files next to them. Other e2e specs stay out.
+const SANDBOX_DIRS = ['src/ui', 'src/core', 'e2e/support'];
 
 // Variables that would make the nested run act as a Vitest worker, a test group or CI.
 const SCRUBBED_ENV_PREFIXES = ['VITEST', 'NODE_V8_COVERAGE', 'TEST', 'TOOLING_TESTS', 'SLOW_TESTS'];

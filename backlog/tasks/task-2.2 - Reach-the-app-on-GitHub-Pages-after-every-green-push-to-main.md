@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T08:33:00Z'
+updated_date: '2026-12-06T08:46:00Z'
 labels:
   - dream-limit-flash
 milestone: m-0
@@ -84,6 +84,10 @@ Build: base /limitflash/, deploy + deployed-smoke jobs (main only), build-time s
 SPEC-11 live proof: main CI 47628120956 (deploy + deployed-smoke success) on 386bd39; live URL 200 with /limitflash/assets; local deployed smoke 1 passed.
 
 Step 6a: no follow-ups (security MINOR and container-digest NIT recorded as infra below the value bar).
+
+e2e/smoke.spec.ts unlocked for TASK-4.1 (spec D-2/D-5; re-pin, check count kept).
+
+e2e/pages-base-path.spec.ts unlocked for TASK-4.1 (spec D-2/D-5; re-pin, check count kept).
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

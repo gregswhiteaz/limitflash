@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T07:54:00Z'
+updated_date: '2026-12-06T08:46:00Z'
 labels:
   - dream-limit-flash
 milestone: m-0
@@ -83,6 +83,8 @@ Build: route table + hash routing, Home with Activities nav (empty in production
 Recorded deviation: Tooling run 47624180766 failed (sandbox copied app files one by one, missing new src/ui files); fix brief O-1 changes tests/tooling/support/sandbox.ts (TASK-1.1-owned, unlocked with reason) to copy src/ui and e2e/support.
 
 Step 6a: [infra] coverage probe follow-up created as TASK-1.13 (would plausibly cause red Tooling). NIT layout.ts:93 not tracked.
+
+e2e/layout-sweep.spec.ts unlocked for TASK-4.1 (spec D-2/D-5; re-pin, check count kept).
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

@@ -7,4 +7,3 @@ test-results/
 .env
 .env.*
 *.log
-dist-e2e-stub/

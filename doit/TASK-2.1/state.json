@@ -145,7 +145,14 @@
       "skips": 0
     }
   },
-  "history": [],
+  "history": [
+    {
+      "t": "2026-12-06T01:46:41",
+      "event": "unlock",
+      "file": "e2e/layout-sweep.spec.ts",
+      "reason": "TASK-4.1: register Basic drill / remove stub / sandbox copies src/core (spec D-2, D-5); re-pin, keep check count"
+    }
+  ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-2.1",
   "spec_sha256": "2a4b27e3c3e5791680b5121bcf7ed10f64f50fea3740e6b572fbad2233ef3e67",
   "review_findings": {
@@ -154,5 +161,8 @@
   "judge_results": {
     "1": "PASS"
   },
-  "doc_id": "doc-10"
+  "doc_id": "doc-10",
+  "relock_pending": [
+    "e2e/layout-sweep.spec.ts"
+  ]
 }

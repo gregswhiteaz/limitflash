@@ -50,6 +50,12 @@ Home lists one entry per `ROUTES` entry in `src/ui/routes.ts` (fields `id`, `lab
 "Back to Home" link above it; browser Back also returns to Home. Unknown hashes show Home. A new screen adds one
 `ROUTES` line.
 
+Home's "Basic drill" entry opens `#/basic`, which deals one card through `src/core/deal/basic-deal.ts`
+with the seeded random source: a hand class picked from all 169, shown as two hole cards (suited hands
+share a suit, offsuit hands and pairs use two different suits). Under the cards are the five answers
+Premium, Strong, Playable, Speculative and Trash, and a pick is graded as Correct, Acceptable, Wrong or
+Wrong — Major.
+
 Each screen or state also adds one `SWEEP_STATES` entry in `e2e/layout-sweep.spec.ts`. For every entry
 the sweep runs axe, checks there is no horizontal scroll at 320, 375, 390, 768, 1024, 1280 and 1440 px,
 checks every visible control is at least 44 × 44 CSS px, checks every request goes to the app's own
@@ -101,4 +107,5 @@ check leaves the published site unchanged.
 
 Vite's `base` is `/limitflash/`, so `npm run dev` serves at `http://localhost:5173/limitflash/` and
 `npm run preview` at `http://localhost:4173/limitflash/`; opening `/` redirects there.
-`e2e/pages-base-path.spec.ts` checks that every asset loads under `/limitflash/`.
+`e2e/pages-base-path.spec.ts` checks that every asset loads under `/limitflash/` and walks the
+Home → Basic drill → Home journey there.

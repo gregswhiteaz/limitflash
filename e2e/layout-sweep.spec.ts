@@ -27,6 +27,25 @@ const SWEEP_STATES: readonly SweepState[] = [
       await expect(page.getByRole('heading', { level: 1, name: 'LimitFlash' })).toBeVisible();
     },
   },
+  {
+    name: 'Basic drill card',
+    drillCard: true,
+    open: async (page) => {
+      await page.goto('/');
+      await page.getByRole('link', { name: 'Basic drill' }).click();
+      await expect(page.getByRole('button', { name: 'Trash' })).toBeVisible();
+    },
+  },
+  {
+    name: 'Basic drill graded',
+    drillCard: true,
+    open: async (page) => {
+      await page.goto('/');
+      await page.getByRole('link', { name: 'Basic drill' }).click();
+      await page.getByRole('button', { name: 'Premium' }).click();
+      await expect(page.getByRole('status')).toBeVisible();
+    },
+  },
 ];
 
 for (const state of SWEEP_STATES) {

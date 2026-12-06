@@ -36,12 +36,13 @@ test('app shell requests only its own origin', async ({ page }) => {
   expect(new Set(origins)).toEqual(new Set([APP_ORIGIN]));
 });
 
-test('app shell has no interactive controls', async ({ page }) => {
+test("Home's only interactive controls are the registered activity entries", async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('#app-root')).toBeVisible();
 
-  const controls = page.locator(
-    '#root :is(button, a[href], input, select, textarea, [role=button], [tabindex])',
-  );
-  await expect(controls).toHaveCount(0);
+  const selector = ':is(button, a[href], input, select, textarea, [role=button], [tabindex])';
+  await expect(page.locator(`#root ${selector}`)).toHaveCount(1);
+  const nav = page.locator('nav[aria-label="Activities"]');
+  await expect(nav.locator(selector)).toHaveCount(1);
+  await expect(nav.getByRole('link')).toHaveText(['Basic drill']);
 });

@@ -153,7 +153,20 @@
       "skips": 0
     }
   },
-  "history": [],
+  "history": [
+    {
+      "t": "2026-12-06T01:46:41",
+      "event": "unlock",
+      "file": "e2e/smoke.spec.ts",
+      "reason": "TASK-4.1: register Basic drill / remove stub / sandbox copies src/core (spec D-2, D-5); re-pin, keep check count"
+    },
+    {
+      "t": "2026-12-06T01:46:41",
+      "event": "unlock",
+      "file": "e2e/pages-base-path.spec.ts",
+      "reason": "TASK-4.1: register Basic drill / remove stub / sandbox copies src/core (spec D-2, D-5); re-pin, keep check count"
+    }
+  ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-2.2",
   "spec_sha256": "cd5575095dc10efb355aeeb36fc314f6298e6bcdec34068c00060c106803c5d7",
   "review_findings": {
@@ -163,5 +176,9 @@
     "1": "FAIL",
     "2": "PASS"
   },
-  "doc_id": "doc-12"
+  "doc_id": "doc-12",
+  "relock_pending": [
+    "e2e/smoke.spec.ts",
+    "e2e/pages-base-path.spec.ts"
+  ]
 }

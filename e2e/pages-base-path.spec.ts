@@ -1,7 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 
 const PRODUCTION_URL = 'http://localhost:4173/limitflash/';
-const STUB_URL = 'http://localhost:4174/limitflash/';
 
 interface Traffic {
   readonly requests: string[];
@@ -40,20 +39,38 @@ test('production build serves Home and every asset under /limitflash/', async ({
   expect(paths.some((path) => /^\/limitflash\/assets\/[^/]+\.css$/.test(path))).toBe(true);
 });
 
-test('with a stub Basic drill registered, picking it under /limitflash/ opens the stub screen', async ({
+test('picking Basic drill under /limitflash/ deals a card, grades a pick and Back to Home returns', async ({
   page,
 }) => {
   const traffic = recordTraffic(page);
 
-  await page.goto(STUB_URL, { waitUntil: 'load' });
+  await page.goto(PRODUCTION_URL, { waitUntil: 'load' });
   await expect(page.getByRole('heading', { level: 1, name: 'LimitFlash' })).toBeVisible();
 
   await page.getByRole('link', { name: 'Basic drill' }).click();
-  await expect(page).toHaveURL(`${STUB_URL}#/stub-basic`);
-  await expect(page.getByRole('heading', { level: 1, name: 'Basic drill stub' })).toBeVisible();
+  await expect(page).toHaveURL(`${PRODUCTION_URL}#/basic`);
+  await expect(page.getByRole('heading', { level: 1, name: 'Basic drill' })).toBeVisible();
+  const cards = page.locator('[data-card]');
+  await expect(cards).toHaveCount(2);
+  for (const code of await cards.evaluateAll((els) =>
+    els.map((el) => el.getAttribute('data-card')),
+  )) {
+    expect(code).toMatch(/^[2-9TJQKA][cdhs]$/);
+  }
+  await expect(page.getByRole('button')).toHaveText([
+    'Premium',
+    'Strong',
+    'Playable',
+    'Speculative',
+    'Trash',
+  ]);
+
+  await page.getByRole('button', { name: 'Premium' }).click();
+  await expect(page.getByRole('status')).toHaveText(/^(Correct|Acceptable|Wrong|Wrong — Major)$/);
+  await expect(page.getByRole('button')).toHaveCount(0);
 
   await page.getByRole('link', { name: 'Back to Home' }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'LimitFlash' })).toBeVisible();
 
-  expectAllUnder(traffic, STUB_URL);
+  expectAllUnder(traffic, PRODUCTION_URL);
 });

@@ -2,6 +2,8 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { expect, it } from 'vitest';
 import { App } from './App';
 
-it('App renders only the app root with its heading', () => {
-  expect(renderToStaticMarkup(<App />)).toBe('<main id="app-root"><h1>LimitFlash</h1></main>');
+it('App renders the app root with its heading and the Basic drill entry', () => {
+  expect(renderToStaticMarkup(<App />)).toBe(
+    '<main id="app-root"><h1>LimitFlash</h1><nav aria-label="Activities"><ul class="home-entries"><li><a href="#/basic">Basic drill</a></li></ul></nav></main>',
+  );
 });

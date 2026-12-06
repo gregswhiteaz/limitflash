@@ -26,28 +26,32 @@ function moduleTest(path: string, called: number): string {
 }
 
 /**
- * Physical lines of the app's `src/ui` sources (tests excluded): an upper bound on the coverage
- * lines, covered or not, that the copied app adds to every sandbox run.
+ * Physical lines of the app's `src/ui` and `src/core` sources (tests excluded): an upper bound on the
+ * coverage lines, covered or not, that the copied app adds to every sandbox run.
  */
-const APP_LINES = readdirSync(join(REPO_ROOT, 'src/ui'), { recursive: true, encoding: 'utf8' })
-  .filter((file) => /\.tsx?$/.test(file) && !/\.test\.tsx?$/.test(file))
-  .reduce(
-    (sum, file) => sum + readFileSync(join(REPO_ROOT, 'src/ui', file), 'utf8').split('\n').length,
-    0,
-  );
+const APP_LINES = ['src/ui', 'src/core']
+  .flatMap((dir) =>
+    readdirSync(join(REPO_ROOT, dir), { recursive: true, encoding: 'utf8' })
+      .filter((file) => /\.tsx?$/.test(file) && !/\.test\.tsx?$/.test(file))
+      .map((file) => join(REPO_ROOT, dir, file)),
+  )
+  .reduce((sum, path) => sum + readFileSync(path, 'utf8').split('\n').length, 0);
 
-// Each probe function adds 2 coverage lines and the app adds at most APP_LINES (A), so for any app
-// size and app coverage: coreLow and met overall >= 80%, overallLow overall < 46%.
-const FILLER_FUNCTIONS = 40 + 2 * APP_LINES;
-const GAP_FUNCTIONS = 80 + 3 * APP_LINES;
+// Each probe function adds 2 coverage lines and the app adds at most APP_LINES (A), of which the real
+// src/core is at least 90% covered (npm test enforces it). For any app size and app coverage:
+// coreLow src/core < 60% and overall >= 82%; overallLow overall < 46% with src/core >= 90%;
+// met src/core >= 90% and overall >= 94%.
+const CORE_FUNCTIONS = 10 + 2 * APP_LINES;
+const FILLER_FUNCTIONS = 40 + 6 * APP_LINES;
+const GAP_FUNCTIONS = 60 + 11 * APP_LINES;
 
 const CORE_HALF = {
-  'src/core/probe.ts': module(10),
-  'tests/core.test.ts': moduleTest('../src/core/probe', 5),
+  'src/core/probe.ts': module(CORE_FUNCTIONS),
+  'tests/core.test.ts': moduleTest('../src/core/probe', 5 + APP_LINES),
 };
 const CORE_FULL = {
-  'src/core/probe.ts': module(10),
-  'tests/core.test.ts': moduleTest('../src/core/probe', 10),
+  'src/core/probe.ts': module(CORE_FUNCTIONS),
+  'tests/core.test.ts': moduleTest('../src/core/probe', CORE_FUNCTIONS),
 };
 const UI_FILLER = {
   'src/ui/filler.ts': module(FILLER_FUNCTIONS),
@@ -58,13 +62,13 @@ describe('coverage thresholds via npm test', () => {
   it(
     'npm test enforces 90% lines in src/core and 70% overall',
     () => {
-      // src/core 50%; overall >= (90 + 4A) / (100 + 5A) >= 80% (worst case: app fully uncovered).
+      // src/core <= (3A + 10) / (5A + 20) < 60%; overall >= (90 + 14A) / (100 + 17A) >= 82% (worst case).
       const coreLow = runInSandbox({ ...CORE_HALF, ...UI_FILLER }, 'test');
       expect(coreLow.output).toContain('src/core/**');
       expect(coreLow.output).not.toContain('global threshold');
       expect(coreLow.exitCode).not.toBe(0);
 
-      // src/core 100%; overall <= (100 + 5A) / (260 + 11A) < 46% (worst case: app fully covered).
+      // src/core >= 90%; overall <= (100 + 17A) / (220 + 39A) < 46% (worst case: app fully covered).
       const overallLow = runInSandbox(
         { ...CORE_FULL, ...UI_FILLER, 'src/ui/gap.ts': module(GAP_FUNCTIONS) },
         'test',
@@ -74,6 +78,7 @@ describe('coverage thresholds via npm test', () => {
       expect(overallLow.output).not.toContain('src/core/**');
       expect(overallLow.exitCode).not.toBe(0);
 
+      // src/core >= 90%; overall >= (100 + 16A) / (100 + 17A) >= 94% (worst case).
       const met = runInSandbox({ ...CORE_FULL, ...UI_FILLER }, 'test');
       expect(met.exitCode, met.output).toBe(0);
       expect(met.output).not.toContain('ERROR: Coverage');

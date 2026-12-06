@@ -51,14 +51,5 @@ export default defineConfig({
           reuseExistingServer: false,
           timeout: 120_000,
         },
-        {
-          // Production build with the stub Basic drill registered (e2e/pages-base-path.spec.ts).
-          command:
-            'npm run build -- --outDir dist-e2e-stub && npm run preview -- --outDir dist-e2e-stub --port 4174 --strictPort',
-          url: 'http://localhost:4174/limitflash/',
-          env: { LIMITFLASH_E2E_STUB_ROUTES: '1' },
-          reuseExistingServer: false,
-          timeout: 120_000,
-        },
       ],
 });
