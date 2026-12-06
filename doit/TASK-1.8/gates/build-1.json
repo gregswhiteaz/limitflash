@@ -1,0 +1,60 @@
+{
+  "task": "TASK-1.8",
+  "phase": "build",
+  "run": 1,
+  "result": "PASS",
+  "changed_lines": 330,
+  "changed_files": [
+    "src/core/grade/grade-advanced-rules.test.ts",
+    "src/core/grade/grade-advanced.test.ts",
+    "src/core/grade/grade-rules.test.ts",
+    "src/core/grade/grade.ts"
+  ],
+  "checks": [
+    {
+      "name": "test command",
+      "status": "pass",
+      "detail": "$ npm test\nexit 0\n > answerFor turns fold and call into check only in BB limpers 1ms\n \u2713 src/core/answer/answer-rules.test.ts > chartAnswer drops an alternative that maps onto the answer 0ms\n \u2713 src/core/answer/answer-rules.test.ts > answers are ordered Fold, Check, Call, Raise with their names 0ms\n \u2713 src/core/seat/seat-group-rules.test.ts > seat groups are ordered Early, Middle, Late, Blinds with their names 1ms\n \u2713 src/ui/BasicDrill.test.tsx > a dealt card shows two hole cards with the class ranks and the suit rule 60ms\n \u2713 src/ui/BasicDrill.test.tsx > the five tier answers are Premium, Strong, Playable, Speculative and Trash in order 2ms\n \u2713 src/ui/BasicDrill.test.tsx > a Basic card shows no seat, seat group, table or prior action 8ms\n \u2713 src/ui/BasicDrill.test.tsx > picking a tier grades it against the hand tier: AA picked Strong is Wrong and not Major 10ms\n \u2713 src/ui/BasicDrill.test.tsx > Home lists Basic drill, which opens a dealt card, and Back to Home returns 6ms\n \u2713 src/ui/BasicDrill.feedback.test.tsx > AA picked Premium shows Correct with the picked tier and the hand tier 19ms\n \u2713 src/ui/BasicDrill.feedback.test.tsx > AA picked Strong is Wrong without Major and picked Playable is Wrong with Major 9ms\n \u2713 src/ui/BasicDrill.feedback.test.tsx > JJ picked Strong is Acceptable and shows only the picked tier and the hand tier 3ms\n \u2713 src/ui/BasicDrill.feedback.test.tsx > feedback stays and no new card is dealt after 10 seconds with no input 4ms\n \u2713 src/ui/BasicDrill.feedback.test.tsx > Continue deals exactly one new Basic card with five unanswered tier answers 11ms\n \u2713 src/ui/BasicDrill.feedback.test.tsx > a tap anywhere on the feedback deals a new card and a tap outside it does not 22ms\n \u2713 src/ui/BasicDrill.feedback.test.tsx > Enter or Space on the feedback deals exactly one new card 16ms\n \u2713 src/ui/BasicDrill.feedback.test.tsx > the key press that answered does not continue and Enter on Continue deals once 14ms\n\n Test Files  27 passed (27)\n      Tests  117 passed (117)\n   Start at  03:55:04\n   Duration  520ms (tests 41%, environment 24%, import 18%, transform 9%, worker 8%)\n\n\u001b[34m % \u001b[39m\u001b[2mCoverage report from \u001b[22m\u001b[33mv8\u001b[39m\n-------------------|---------|----------|---------|---------|-------------------\nFile               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s \n-------------------|---------|----------|---------|---------|-------------------\nAll files          |     100 |    97.71 |     100 |     100 |                   \n core/chart        |     100 |    92.15 |     100 |     100 |                   \n  chart.ts         |     100 |    91.48 |     100 |     100 | 118,124,150-151   \n-------------------|---------|----------|---------|---------|-------------------\n\n=============================== Coverage summary ===============================\nStatements   : 100% ( 325/325 )\nBranches     : 97.71% ( 171/175 )\nFunctions    : 100% ( 88/88 )\nLines        : 100% ( 287/287 )\n================================================================================\n"
+    },
+    {
+      "name": "lint command",
+      "status": "pass",
+      "detail": "$ npm run lint\nexit 0\n\n> limitflash@0.1.0 lint\n> eslint . --max-warnings 0 && prettier --check .\n\nChecking formatting...\nAll matched files use Prettier code style!\n"
+    },
+    {
+      "name": "typecheck command",
+      "status": "pass",
+      "detail": "$ npm run typecheck\nexit 0\n\n> limitflash@0.1.0 typecheck\n> tsc -p tsconfig.json\n\n"
+    },
+    {
+      "name": "spec unchanged",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "scope budget (lines)",
+      "status": "warn",
+      "detail": "330 changed lines vs budget 320 (fail above 640)"
+    },
+    {
+      "name": "scope budget (files)",
+      "status": "pass",
+      "detail": "4 files vs budget 4"
+    },
+    {
+      "name": "files outside spec",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "all changes listed in changes.md",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "tests locked",
+      "status": "pass",
+      "detail": "1 acceptance test file(s) locked; 38 test files snapshotted"
+    }
+  ]
+}

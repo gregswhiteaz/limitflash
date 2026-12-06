@@ -89,3 +89,7 @@ it('unknown hand classes and tiers throw RangeError', () => {
     new RangeError(`Unknown tier ${'x'.repeat(20)}...`),
   );
 });
+
+it('an unknown tier is rejected before the hand is looked up', () => {
+  expect(() => gradeBasic('XYz', 'gold' as Tier)).toThrow(new RangeError('Unknown tier gold'));
+});

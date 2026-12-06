@@ -1,4 +1,5 @@
-import { chartCell, type Chart } from '../chart/chart';
+import { chartAnswer, legalAnswers, type Answer } from '../answer/answer';
+import { chartCell, type Chart, type SpotId } from '../chart/chart';
 import { FULL_RING_CHART } from '../chart/full-ring';
 import { HAND_CLASSES, type HandClass } from '../chart/hand-class';
 import { TIER_SETTING_SPOTS, TIERS, tierOf, type Tier } from '../tier/tier';
@@ -11,6 +12,11 @@ export type Grade =
   | { readonly grade: 'wrong'; readonly major: boolean };
 
 const ECHO_CHARS = 20;
+
+/** An untrusted value for an error message, cut to ECHO_CHARS characters. */
+function echo(text: string): string {
+  return text.length <= ECHO_CHARS ? text : `${text.slice(0, ECHO_CHARS)}...`;
+}
 
 /**
  * True when the hand's cell is borderline in at least one of TIER_SETTING_SPOTS (REQ-004.7).
@@ -31,13 +37,9 @@ export function boundaryHands(chart: Chart = FULL_RING_CHART): readonly HandClas
  * RangeError('Unknown hand class <hand>') via chartCell.
  */
 export function gradeBasic(hand: HandClass, pick: Tier, chart: Chart = FULL_RING_CHART): Grade {
-  const p = TIERS.indexOf(pick);
-  if (p < 0) {
-    const text = String(pick);
-    const shown = text.length <= ECHO_CHARS ? text : `${text.slice(0, ECHO_CHARS)}...`;
-    throw new RangeError(`Unknown tier ${shown}`);
-  }
-  const steps = Math.abs(p - TIERS.indexOf(tierOf(hand, chart)));
+  const pickIndex = TIERS.indexOf(pick);
+  if (pickIndex < 0) throw new RangeError(`Unknown tier ${echo(String(pick))}`);
+  const steps = Math.abs(pickIndex - TIERS.indexOf(tierOf(hand, chart)));
   if (steps === 0) return { grade: 'correct', major: false };
   if (steps === 1) {
     return isBoundaryHand(hand, chart)
@@ -45,4 +47,29 @@ export function gradeBasic(hand: HandClass, pick: Tier, chart: Chart = FULL_RING
       : { grade: 'wrong', major: false };
   }
   return { grade: 'wrong', major: true };
+}
+
+/**
+ * Grades an Advanced answer against the spot's chart cell (REQ-006, REQ-005.3).
+ * Throws RangeError('Answer <answer> is not legal in <seat> <situation>') if answer is not in legalAnswers(spot)
+ * (checked first); RangeError('Chart has no spot …') / RangeError('Unknown hand class <hand>') via chartCell.
+ */
+export function gradeAdvanced(
+  spot: SpotId,
+  hand: HandClass,
+  answer: Answer,
+  chart: Chart = FULL_RING_CHART,
+): Grade {
+  if (!legalAnswers(spot).includes(answer)) {
+    throw new RangeError(
+      `Answer ${echo(String(answer))} is not legal in ${spot.seat} ${spot.situation}`,
+    );
+  }
+  const cell = chartCell(chart, spot.seat, spot.situation, hand);
+  const { answer: correct, alternative } = chartAnswer(spot, cell);
+  if (answer === correct) return { grade: 'correct', major: false };
+  if (answer === alternative) return { grade: 'acceptable', major: false };
+  const foldsAgainstRaise = cell.action === 'raise' && answer === 'fold';
+  const playsTrash = (answer === 'call' || answer === 'raise') && tierOf(hand, chart) === 'trash';
+  return { grade: 'wrong', major: foldsAgainstRaise || playsTrash };
 }
