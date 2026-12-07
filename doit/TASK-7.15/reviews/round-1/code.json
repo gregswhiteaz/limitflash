@@ -1,0 +1,12 @@
+{"reviewer":"code","round":1,
+"rubric":[
+{"item":"SPEC correctness (all items, save-before-feedback, A-6 guard, serial chain, rollover, AC#4)","result":"pass"},
+{"item":"SPEC test strength (deferred-store proof, double-answer, rollover, unlock, failures)","result":"pass"},
+{"item":"locked e2e re-pins (expected values only)","result":"pass"},
+{"item":"scope","result":"pass"},
+{"item":"concision","result":"pass"},
+{"item":"clarity","result":"pass"}],
+"findings":[
+{"fingerprint":"src/ui/deck-run.ts:saving-flag-cleared-before-state-flush","severity":"NIT","file":"src/ui/deck-run.ts","line":95,"issue":"saving.current is reset before setPick is flushed, so there is a microtask-sized window where the guard is off and pick is still undefined.","evidence":"Not reachable by a user tap in practice (React flushes the update before the next input event).","fix":"None needed; optionally reset saving after show()."},
+{"fingerprint":"e2e/deck-storage.spec.ts:no-slot-assert","severity":"NIT","file":"e2e/deck-storage.spec.ts","line":59,"issue":"The e2e journey does not read the unfinishedDeck slot or schedules after reopening.","evidence":"Covered in unit test 'the unfinished-deck slot holds the 20 cards and the count answered'.","fix":"Optional; keep one e2e per Lean CI."}],
+"summary":"Implementation matches the spec. Full vitest run passes (448 tests) and the 5 touched e2e files pass on chromium and webkit. The serial chain orders deck record, slot, answer, schedule and slot writes. The answer is stored before feedback and the A-6 guard blocks double answers. StrictMode double effects only repeat idempotent puts by id. Rollover rebuilds from refreshed session schedules and levels. The four e2e re-pins only change expected-value derivations (hole-cards +735 to +4276, with the precondition kept). The useDeckRun extras (elapsed, onShown) and the two StoredValue casts are justified. One new e2e journey, in line with Lean CI."}

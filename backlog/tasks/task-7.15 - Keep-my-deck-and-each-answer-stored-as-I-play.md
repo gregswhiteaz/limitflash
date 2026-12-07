@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:30:00Z'
-updated_date: '2026-12-07T07:34:00Z'
+updated_date: '2026-12-07T07:46:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -91,4 +91,6 @@ From TASK-7.1: schedules are stored with cardKey keys and {box,dueAt,answeredAt}
 From TASK-3.2: shared writer storeAnswer(store, record) in src/storage/store-answer.ts (append record, then schedule read-modify-write under basic:<hand>) is already built; reuse it and add the retry skip and save-before-feedback on top. It reads the whole schedules store per answer; a single-key read may be wanted. StoredAnswersContext is not refreshed after lesson practice answers.
 
 AC#4 reworded under Q-4 (autopilot, auto-accepted): an unlock applies from the next deck built in the same session, consistent with E07-S07 and TASK-7.6's deterministic resume.
+
+Build: drill routes deal 20-card decks (useDeckRun), deck record + unfinished slot writes, storeSchedule split, StoredProgressProvider (answers + validated schedules refreshed per answer), save-before-feedback, rollover; 4 locked e2e re-pinned; one e2e (deck-storage); README; gate PASS; full e2e 48 s.
 <!-- SECTION:NOTES:END -->
