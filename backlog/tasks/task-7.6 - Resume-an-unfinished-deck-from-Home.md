@@ -1,11 +1,11 @@
 ---
 id: TASK-7.6
 title: Resume an unfinished deck from Home
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T11:06:00Z'
+updated_date: '2026-12-07T11:07:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -17,6 +17,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-65
 parent_task_id: TASK-7
 priority: high
 type: feature
@@ -88,3 +89,9 @@ Recorded deviation DEV-1 (autopilot): stored prior validation is structural only
 
 Build: resume.ts validation (DEV-1 structural prior check), launch load reads decks, Home Resume entry (Q-1), #/resume route, useDeckRun resume, origin 'resumed', acceptance AC#1-5, one e2e (deck-resume), sweep state, README; gate PASS. Sweep state answers the shown tier instead of pressing Premium (no fixed clock in the sweep; Premium could add a retry) — recorded deviation from SPEC-11 wording.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Home shows 'Resume deck' (mode and cards left) for a valid in-progress deck; #/resume rebuilds the same deck (retries, position) and continues, with answers and summary covering all cards. Slot and deck record are validated on read (pure resume.ts, never throws); invalid slots show no entry and nothing is deleted. Verified: npm test 576 passed, e2e 360 passed (Chromium and WebKit, 14 tampered-slot cases), judge r1 PASS 12/12, reviews no blockers. Review assumptions A-1..A-7 and DEV-1 (prior check is structural, up to 12 entries, because the spec rule would block BB re-raise decks). Risks: replaced decks stay in-progress until TASK-7.9; launch reads all deck records (TASK-9.5 may want a bounded read).
+<!-- SECTION:FINAL_SUMMARY:END -->
