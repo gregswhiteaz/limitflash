@@ -2204,6 +2204,47 @@ const SWEEP_STATES: readonly SweepState[] = [
       await expect(page.locator('.deck-progress'), name).toHaveText('0 / 10');
     },
   },
+  {
+    // TASK-2.17 AC#1, AC#2: unselected radios have a 2 px ring at >= 3:1; the selected one has a dot.
+    name: 'Settings, deck-size radio rings',
+    open: async (page) => {
+      await page.goto('/');
+      await page.getByRole('link', { name: 'Settings', exact: true }).press('Enter');
+      await expect(page.getByRole('heading', { level: 1, name: 'Settings' })).toBeVisible();
+    },
+    check: async (page, name) => {
+      const radio = (size: number) => page.getByRole('radio', { name: `${size} cards` });
+      const expectMarked = async (checked: number) => {
+        for (const size of [10, 20, 30, 50]) {
+          const label = `${name}, ${size} radio`;
+          const box = await radio(size).boundingBox();
+          expect(Math.abs((box?.width ?? 0) - 44), label).toBeLessThanOrEqual(0.5);
+          expect(Math.abs((box?.height ?? 0) - 44), label).toBeLessThanOrEqual(0.5);
+          const { ring, centre } = await radioPixels(page, radio(size));
+          for (const c of ring)
+            expect(c, `${label} ring ${ring.join(', ')}`).toBeGreaterThanOrEqual(3);
+          if (size === checked) expect(centre, `${label} centre`).toBeGreaterThanOrEqual(3);
+          else expect(centre, `${label} centre`).toBeLessThan(1.5);
+        }
+      };
+      await expect(radio(20), name).toBeChecked();
+      await expectMarked(20);
+      await radio(50).click();
+      await expect(radio(50), name).toBeChecked();
+      await expectMarked(50);
+
+      if (test.info().project.name.startsWith('chromium')) {
+        const appearances = () =>
+          page
+            .locator('input[type="radio"][name="deck-size"]')
+            .evaluateAll((all) => all.map((r) => getComputedStyle(r).appearance));
+        await page.emulateMedia({ forcedColors: 'active' });
+        expect(await appearances(), name).toEqual(['auto', 'auto', 'auto', 'auto']);
+        await page.emulateMedia({ forcedColors: 'none' });
+        expect(await appearances(), name).toEqual(['none', 'none', 'none', 'none']);
+      }
+    },
+  },
 ];
 
 for (const state of SWEEP_STATES) {
@@ -2353,3 +2394,72 @@ test('touch-target check exempts chart-grid body cells and nothing else', async 
   );
   await expect(expectTouchTargets(page, 'probe')).rejects.toThrow('button "Go"');
 });
+
+/**
+ * TASK-2.17: WCAG 2.x contrast against the page colour #0e0f12 of one radio's pixels, from a screenshot decoded in
+ * the page. `ring` samples CSS offsets 0.5 and 1.5 px in from the four mid-line edges; `centre` is the middle.
+ * The clip is whole CSS px around the box, as layout can put the radio on a fractional y.
+ */
+async function radioPixels(
+  page: Page,
+  radio: ReturnType<Page['locator']>,
+): Promise<{ ring: number[]; centre: number; scale: number }> {
+  const box = await radio.boundingBox();
+  if (!box) throw new Error('Radio has no bounding box');
+  const clip = {
+    x: Math.floor(box.x),
+    y: Math.floor(box.y),
+    width: Math.ceil(box.x + box.width) - Math.floor(box.x),
+    height: Math.ceil(box.y + box.height) - Math.floor(box.y),
+  };
+  const png = (await page.screenshot({ clip })).toString('base64');
+  const edges = {
+    left: box.x - clip.x,
+    top: box.y - clip.y,
+    right: box.x + box.width - clip.x,
+    bottom: box.y + box.height - clip.y,
+    width: clip.width,
+  };
+  return page.evaluate(
+    async ({ data, edges }) => {
+      const image = new Image();
+      image.src = `data:image/png;base64,${data}`;
+      await image.decode();
+      const canvas = document.createElement('canvas');
+      canvas.width = image.width;
+      canvas.height = image.height;
+      const context = canvas.getContext('2d');
+      if (!context) throw new Error('No 2d canvas context');
+      context.drawImage(image, 0, 0);
+      const linear = (v: number) => {
+        const c = v / 255;
+        return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+      };
+      const luminance = (r: number, g: number, b: number) =>
+        0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b);
+      const bg = luminance(0x0e, 0x0f, 0x12);
+      const scale = image.width / edges.width;
+      // CSS px from the clip origin to a device pixel index.
+      const px = (css: number) => Math.floor(css * scale);
+      const contrast = (x: number, y: number) => {
+        const [r = 0, g = 0, b = 0] = context.getImageData(px(x), px(y), 1, 1).data;
+        const l = luminance(r, g, b);
+        const ratio = (Math.max(l, bg) + 0.05) / (Math.min(l, bg) + 0.05);
+        return Math.round(ratio * 100) / 100;
+      };
+      const midX = (edges.left + edges.right) / 2;
+      const midY = (edges.top + edges.bottom) / 2;
+      const ring: number[] = [];
+      for (const o of [0.5, 1.5]) {
+        ring.push(
+          contrast(edges.left + o, midY),
+          contrast(edges.right - o, midY),
+          contrast(midX, edges.top + o),
+          contrast(midX, edges.bottom - o),
+        );
+      }
+      return { ring, centre: contrast(midX, midY), scale };
+    },
+    { data: png, edges },
+  );
+}
