@@ -5,13 +5,25 @@
   "base_commit": "cc304a5c0df685594be1df724610bf0b55e79e4d",
   "started": "2026-12-07T09:20:37",
   "review_round": 1,
-  "judge_round": 0,
+  "judge_round": 1,
   "sendbacks": 0,
   "gate_runs": 2,
   "questions": 0,
   "assumptions": 0,
   "escalations": 0,
-  "item_failures": {},
+  "item_failures": {
+    "SPEC-01": 0,
+    "SPEC-02": 0,
+    "SPEC-03": 0,
+    "SPEC-04": 0,
+    "SPEC-05": 0,
+    "SPEC-06": 0,
+    "SPEC-07": 0,
+    "SPEC-08": 0,
+    "SPEC-09": 0,
+    "SPEC-10": 0,
+    "SPEC-11": 0
+  },
   "locked_tests": {
     "src/core/rank/rank-casino-ready.acceptance.test.ts": "cfb107828f79070946486ddb3f3a59e9e6e3e019a76ecd7a885832bb6777e1d2",
     "src/ui/Progress.casino-ready.acceptance.test.tsx": "39858b1e0307cb2cf63ad2ac1ba5a6fe8f3b8cd2b53bf1a6dd1ed2d0d2141764"
@@ -983,5 +995,8 @@
   "spec_sha256": "86a3295dc38fc0b05ed0faf7fdc237a93aec03723316eeb585b2e21eae91a0a6",
   "review_findings": {
     "1": 0
+  },
+  "judge_results": {
+    "1": "PASS"
   }
 }
