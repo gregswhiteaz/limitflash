@@ -1,7 +1,7 @@
 ---
 id: TASK-7.8
 title: Hear when a new situation level unlocks
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
@@ -18,6 +18,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-67
 parent_task_id: TASK-7
 priority: high
 type: feature
@@ -81,3 +82,9 @@ Autopilot: Q-1 auto-accepted (recommended), see doit/TASK-7.8/qa.md. Sweep appen
 
 Build: levelUnlocks + levelUnlockedText (level.ts), notice in Advanced feedback (Continue's description) and deck summary (Q-1), acceptance/unit tests, two sweep states, README; gate PASS.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Level-unlocked notice: an answer that unlocks a level now shows 'Level <n> unlocked: <situations>' in its feedback, and the deck summary names each level unlocked by the deck's answers. One replay (levelUnlocks in level.ts) now backs both the notice and newestUnlockedLevel, with one formatter. Verified: judge r1 PASS 11/11, npm test 601 passed, e2e 384 passed (Chromium and WebKit), lint, typecheck and Prettier clean. Review r1 had one MAJOR (the summary deckId filter was untested), fixed with test (f). Assumptions A-1..A-5 are in doc-67: no notice for unsaved answers, no role=status on the notice, summary line has no heading, no notice in the stream test hook. Follow-ups, already owned: TASK-7.12 reuses levelUnlocks/AdvancedFeedback/DeckSummary, and TASK-9.10's rank line sits next to the notice.
+<!-- SECTION:FINAL_SUMMARY:END -->
