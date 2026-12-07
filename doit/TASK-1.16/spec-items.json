@@ -3,24 +3,24 @@
     "id": "SPEC-01",
     "verifies": "AC#1",
     "verification": "command (unit) `grep -c \"^}, 30_000);\" src/core/record/answer-record-rules.test.ts src/ui/AdvancedDrill.raise.test.tsx && grep -B1 \"^it('grades every Basic\\|^it('50 raise and 50\" src/core/record/answer-record-rules.test.ts src/ui/AdvancedDrill.raise.test.tsx | grep -c 47742207036` (expect `1`, `1`, then `2`)",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-02",
     "verifies": "AC#2",
     "verification": "command (unit) `git diff main -U0 -- src/core/record/answer-record-rules.test.ts src/ui/AdvancedDrill.raise.test.tsx | grep -E '^[-+][^-+]'` (expect 2 `-` lines `});` and 4 `+` lines as above)",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-03",
     "verifies": "AC#1, AC#2",
     "verification": "command (unit) `npm test`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-04",
     "verifies": "AC#3",
     "verification": "manual (orchestrator merge + CI watch)",
-    "status": "pending"
+    "status": "pass"
   }
 ]

@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-07T03:31:00Z'
-updated_date: '2026-12-07T03:33:00Z'
+updated_date: '2026-12-07T03:34:00Z'
 labels:
   - follow-up
   - dream-limit-flash
@@ -24,8 +24,8 @@ Main CI run 47742207036 (merge of TASK-3.2, head 1078033) failed: src/core/recor
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given the exhaustive grading test in answer-record-rules.test.ts and the 100-card test in AdvancedDrill.raise.test.tsx, When they run under coverage on CI, Then each has a 30_000 ms timeout written as a bare '}, 30_000);' closer and a comment citing the CI timings (run 47742207036)
-- [ ] #2 Given the changed test files, When compared with main, Then no assertion, loop bound or input set is removed or reduced, and the test count is unchanged
+- [x] #1 Given the exhaustive grading test in answer-record-rules.test.ts and the 100-card test in AdvancedDrill.raise.test.tsx, When they run under coverage on CI, Then each has a 30_000 ms timeout written as a bare '}, 30_000);' closer and a comment citing the CI timings (run 47742207036)
+- [x] #2 Given the changed test files, When compared with main, Then no assertion, loop bound or input set is removed or reduced, and the test count is unchanged
 - [ ] #3 Given the change is merged, When main's CI runs, Then the Unit tests with coverage job passes
 <!-- AC:END -->
 
