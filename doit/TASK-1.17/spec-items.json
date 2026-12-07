@@ -3,36 +3,36 @@
     "id": "SPEC-01",
     "verifies": "AC#1, AC#4",
     "verification": "command `npx playwright test e2e/layout-sweep.spec.ts -g \"chart grid\"` locally, then CI-only proof: the e2e job of the pushed branch's CI run is green",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-02",
     "verifies": "AC#1, AC#2",
     "verification": "command `git diff main -U0 -- src/ui/app.css | grep -E '^[-+][^-+]'` (expect 4 `-` and 4 `+` lines: comment, margin-top, margin-bottom, line-height)",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-03",
     "verifies": "AC#2",
     "verification": "acceptance `src/ui/AdvancedDrill.chart.acceptance.test.tsx::the highlighted cell is named your hand and outlined` (whole file via `npx vitest run src/ui/AdvancedDrill.chart.acceptance.test.tsx src/ui/ChartGrid.test.tsx`)",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-04",
     "verifies": "AC#3",
     "verification": "command `git diff main -U0 -- src/ui/AdvancedDrill.levels.test.tsx | grep -E '^[-+][^-+]'` (expect `-});`, the comment, and `+}, 30_000);`)",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-05",
     "verifies": "AC#3, AC#4",
     "verification": "command `npm test && npm run lint && npm run typecheck && npx playwright test`, then CI-only proof: the pushed branch's CI run and main's post-merge run are green",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-06",
     "verifies": "AC#2",
     "verification": "command `grep -c \"13 px rows\" README.md && ! grep -q \"14 px rows\" README.md`",
-    "status": "pending"
+    "status": "pass"
   }
 ]
