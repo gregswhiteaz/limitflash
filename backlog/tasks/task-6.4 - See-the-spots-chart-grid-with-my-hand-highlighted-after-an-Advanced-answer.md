@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T13:31:00Z'
+updated_date: '2026-12-07T13:35:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -84,4 +84,6 @@ From TASK-6.2 spec: Advanced feedback is one row (grade badge + Continue) under 
 From TASK-6.3 spec: after TASK-6.3 the Advanced feedback hides the table diagram and ends at ~491 px of 667 at 375 wide (176 px free). A ~343 px 13x13 grid will not fit below it; this story must rework the feedback layout (e.g. hide hole cards/answers or show the grid in place of the card).
 
 Autopilot: Q-1..Q-2 auto-accepted (recommended), see doit/TASK-6.4/qa.md. Tallest feedback measured 643/667. Sweep append unlocked under its owners.
+
+Build: ChartGrid highlight/compact props, Advanced feedback hides hole cards and line and shows the compact highlighted grid outside the Feedback section (Q-1/Q-2), acceptance + unit tests, one sweep state, README; gate PASS.
 <!-- SECTION:NOTES:END -->

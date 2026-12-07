@@ -1,0 +1,1 @@
+{"skipped": true, "reason": "UI layout and CSS rendering static chart data as React text; no storage, network, URL parsing or HTML-string rendering", "findings": []}

@@ -1,0 +1,16 @@
+{"reviewer":"code","round":1,
+"rubric":[
+{"item":"SPEC-01 correctness","result":"pass"},{"item":"SPEC-01 test strength","result":"pass"},
+{"item":"SPEC-02 correctness","result":"pass"},{"item":"SPEC-02 test strength","result":"pass"},
+{"item":"SPEC-03 correctness","result":"pass"},{"item":"SPEC-03 test strength","result":"pass"},
+{"item":"SPEC-04 correctness","result":"pass"},{"item":"SPEC-04 test strength","result":"pass"},
+{"item":"SPEC-05 correctness","result":"pass"},{"item":"SPEC-05 test strength","result":"pass"},
+{"item":"SPEC-06 correctness","result":"pass"},{"item":"SPEC-06 test strength","result":"pass"},
+{"item":"SPEC-07 correctness","result":"pass"},{"item":"SPEC-07 test strength","result":"pass"},
+{"item":"SPEC-08 gates","result":"pass"},{"item":"SPEC-09 README","result":"pass"},
+{"item":"scope","result":"pass"},{"item":"concision","result":"pass"},{"item":"clarity","result":"pass"}],
+"findings":[
+{"fingerprint":"e2e/layout-sweep.spec.ts:dynamic-import-in-open","severity":"NIT","file":"e2e/layout-sweep.spec.ts","line":1551,"issue":"ChartGrid is imported with await import() inside open() rather than a top-level import.","evidence":"A top-level import line is equally additive; the comment's reasoning is thin. It works and the e2e passed.","fix":"Optional: use a static import next to the other src/ui imports."},
+{"fingerprint":"src/ui/AdvancedDrill.chart.acceptance.test.tsx:no-tap-on-grid-test","severity":"MINOR","file":"src/ui/AdvancedDrill.chart.acceptance.test.tsx","line":1,"issue":"Nothing tests that a tap on the grid does not continue; README claims it. SPEC-01 only checks the grid is a sibling of Feedback, which does enforce it structurally.","evidence":"No click-on-grid assertion.","fix":"Optionally click a grid td and assert Feedback is still present."}
+],
+"summary":"Highlight/compact props are optional and the viewer is unchanged. The grid is a sibling after Feedback in AdvancedFeedback, so lesson practice gets it and a tap on it does not continue. Hole cards and action line use hidden plus a .hole-cards[hidden] rule; the action-line p has no display rule, so the browser's hidden applies, and the DOM is kept for locked tests. The highlight is an outline shape plus a ', your hand' spoken suffix. Tests would fail on broken behaviour. The sweep state is additive and its checks (grayscale outline, 320px clipping, fit) are real. The gates passed. I found no blockers or majors."}
