@@ -4,7 +4,7 @@ title: Keep my deck and each answer stored as I play
 status: To Do
 assignee: []
 created_date: '2026-12-06T05:30:00Z'
-updated_date: '2026-12-07T03:00:00Z'
+updated_date: '2026-12-07T03:24:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -74,4 +74,6 @@ Plan key: E07-S16 · Dream: limit-flash
 AC#4 added from TASK-5.7 follow-up: StoredAnswersContext is a launch snapshot; it needs refreshing once answers are stored during play.
 
 From TASK-7.1: schedules are stored with cardKey keys and {box,dueAt,answeredAt} values. loadProgress returns them as raw StoredValue, so validate each with isCardSchedule (src/core/schedule/schedule.ts) on load and drop unreadable ones.
+
+From TASK-3.2: shared writer storeAnswer(store, record) in src/storage/store-answer.ts (append record, then schedule read-modify-write under basic:<hand>) is already built; reuse it and add the retry skip and save-before-feedback on top. It reads the whole schedules store per answer; a single-key read may be wanted. StoredAnswersContext is not refreshed after lesson practice answers.
 <!-- SECTION:NOTES:END -->

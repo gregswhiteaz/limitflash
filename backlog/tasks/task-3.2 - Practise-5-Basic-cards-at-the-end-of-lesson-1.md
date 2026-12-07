@@ -1,11 +1,11 @@
 ---
 id: TASK-3.2
 title: Practise 5 Basic cards at the end of lesson 1
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T03:23:00Z'
+updated_date: '2026-12-07T03:24:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -21,6 +21,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-47
 parent_task_id: TASK-3
 priority: high
 type: feature
@@ -86,3 +87,9 @@ Full spec: doit/TASK-3.2/spec.md
 <!-- SECTION:NOTES:BEGIN -->
 Build: shared storeAnswer writer (record + Leitner schedule), LessonPractice (5 distinct seeded Basic cards, count, Basic feedback), Learn 'Start practice'; additive sweep states; README; gate PASS. Recorded deviation: SPEC-07's Acceptable-over-box-4 case uses JJ picked Strong instead of QQ (QQ can never grade Acceptable; same behaviour checked).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Lesson 1's last page now has Start practice: 5 distinct seeded Basic cards using the shared BasicCardView, count 1 / 5 to 5 / 5, each answer stored as a lesson record (lesson-1, no deck) and its basic:<hand> Leitner schedule updated through new shared storeAnswer; no retry, back to the lesson list after card 5. Verified: lint, typecheck, npm test (99.69% lines), playwright with 2 additive layout-sweep states; judge r1 PASS, reviews clean. Review the 9 assumptions (no end screen, background saves, whole-store schedule read). Follow-ups: TASK-7.15/7.3 reuse storeAnswer; StoredAnswersContext refresh is TASK-7.15 AC#4.
+<!-- SECTION:FINAL_SUMMARY:END -->
