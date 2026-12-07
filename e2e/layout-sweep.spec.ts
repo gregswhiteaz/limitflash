@@ -5,10 +5,14 @@ import { readCell } from '../src/core/chart/full-ring';
 import { HAND_CLASSES } from '../src/core/chart/hand-class';
 import type { DealtAdvancedCard } from '../src/core/deal/advanced-card';
 import { DRILLABLE_SPOTS } from '../src/core/deal/advanced-deal';
-import type { Grade } from '../src/core/grade/grade';
-import { advancedReason } from '../src/core/reason/reason';
+import { dealBasicCard } from '../src/core/deal/basic-deal';
+import { gradeBasic, type Grade } from '../src/core/grade/grade';
+import { createRandom } from '../src/core/random/random';
+import { advancedReason, basicReason } from '../src/core/reason/reason';
+import { TIER_NAMES, tierOf } from '../src/core/tier/tier';
 import { LAYOUT_FIXTURES } from '../src/ui/advanced-fixtures';
 import { AdvancedCardView } from '../src/ui/AdvancedDrill';
+import { PlayingCard } from '../src/ui/cards/PlayingCard';
 import { Feedback } from '../src/ui/Feedback';
 import { SEVEN_STUB_ROUTES } from '../src/ui/stub-routes';
 import { expectNoAxeViolations } from './support/axe';
@@ -231,6 +235,48 @@ async function openAnswerLinesFixture(page: Page): Promise<void> {
   await expect(page.locator('[data-part="reason"]')).toHaveText(reason);
   await expect(page.locator('[data-part="reason"]')).toBeVisible();
   await expect(page.locator('dl.feedback-lines')).toBeVisible();
+}
+
+/** TASK-6.6: the Basic card of the first longest Basic reason, answered Premium, with the stacked feedback. */
+async function openBasicReasonFixture(page: Page): Promise<void> {
+  let hand = HAND_CLASSES[0] as string;
+  for (const candidate of HAND_CLASSES) {
+    if (basicReason(candidate).length > basicReason(hand).length) hand = candidate;
+  }
+  const reason = basicReason(hand);
+  const { cards } = dealBasicCard(createRandom(1), hand);
+  await page.setContent(
+    screenFixtureHtml(
+      createElement(
+        Fragment,
+        null,
+        createElement('a', { className: 'back-link', href: '#/' }, 'Back to Home'),
+        createElement('h1', null, 'Basic drill'),
+        createElement(
+          'ul',
+          { className: 'hole-cards', 'aria-label': 'Hole cards' },
+          cards.map((card, i) =>
+            createElement('li', { key: i }, createElement(PlayingCard, { card })),
+          ),
+        ),
+        createElement(Feedback, {
+          grade: gradeBasic(hand, 'premium'),
+          lines: [
+            { label: 'Your pick', value: 'Premium' },
+            { label: "Hand's tier", value: TIER_NAMES[tierOf(hand)] },
+          ],
+          reason,
+          // Server-rendered: the handler never runs.
+          onContinue: (): void => undefined,
+        }),
+      ),
+    ),
+  );
+  await expect(page.getByRole('status')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Continue' })).toBeVisible();
+  await expect(page.locator('dl.feedback-lines')).toBeVisible();
+  await expect(page.locator('[data-part="reason"]')).toHaveText(reason);
+  await expect(page.locator('[data-part="reason"]')).toBeVisible();
 }
 
 const SWEEP_STATES: readonly SweepState[] = [
@@ -466,6 +512,12 @@ const SWEEP_STATES: readonly SweepState[] = [
         await expect(lines.getByText(text, { exact: true }), `${name}: ${text}`).toBeVisible();
       }
     },
+  },
+  {
+    // TASK-6.6: the longest Basic reason (a Speculative hand) under the stacked feedback.
+    name: 'Basic drill feedback with reason, longest',
+    drillCard: true,
+    open: openBasicReasonFixture,
   },
 ];
 

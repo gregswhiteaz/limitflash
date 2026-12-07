@@ -3,6 +3,7 @@ import type { HandClass } from '../core/chart/hand-class';
 import { BASIC_CARD_SET, dealRandomBasicCard } from '../core/deal/basic-deal';
 import { gradeBasic } from '../core/grade/grade';
 import { clockSeed, createRandom } from '../core/random/random';
+import { basicReason } from '../core/reason/reason';
 import { TIER_NAMES, TIERS, tierOf, type Tier } from '../core/tier/tier';
 import { PlayingCard } from './cards/PlayingCard';
 import { Feedback } from './Feedback';
@@ -56,6 +57,7 @@ export function BasicDrill({ seed, hands }: BasicDrillProps): JSX.Element {
             { label: 'Your pick', value: TIER_NAMES[pick] },
             { label: "Hand's tier", value: TIER_NAMES[tierOf(deal.hand)] },
           ]}
+          reason={basicReason(deal.hand)}
           onContinue={onContinue}
         />
       )}

@@ -2,6 +2,7 @@ import type { ChartCell, Situation, SpotId } from '../chart/chart';
 import { HAND_CLASSES, type HandClass } from '../chart/hand-class';
 import { answerFor } from '../answer/answer';
 import { seatLabel } from '../seat/seat-group';
+import { TIER_DEFINITIONS, TIER_NAMES, tierOf } from '../tier/tier';
 
 const ECHO_CHARS = 20;
 
@@ -80,4 +81,14 @@ export function advancedReason(spot: SpotId, hand: HandClass, cell: ChartCell): 
   else if (answer === 'call') clause = `${smallBlindCall ? 'complete' : 'call'} with ${words}`;
   else clause = `${RAISE_WORDS[spot.situation]} with ${words}`;
   return `${CONTEXTS[spot.situation](seatLabel(spot.seat))}, ${clause}.`;
+}
+
+/**
+ * One sentence "<Tier>: <definition>." for the hand's chart tier (REQ-022.2, REQ-004.8), e.g.
+ * "Strong: opens from under the gun.". The tier is tierOf(hand), never the learner's pick.
+ * Throws RangeError('Unknown hand class <hand>') (via tierOf).
+ */
+export function basicReason(hand: HandClass): string {
+  const tier = tierOf(hand);
+  return `${TIER_NAMES[tier]}: ${TIER_DEFINITIONS[tier]}.`;
 }

@@ -147,6 +147,7 @@ it('JJ picked Strong is Acceptable and shows only the picked tier and the hand t
   expect(text.match(/\b(Premium|Strong|Playable|Speculative|Trash)\b/g)).toEqual([
     'Strong',
     'Premium',
+    'Premium',
   ]);
   expect(text).not.toMatch(/also\s*ok/i);
 });

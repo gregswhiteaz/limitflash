@@ -71,7 +71,10 @@ each card named for screen readers like "Ace of spades". `src/ui/cards/PlayingCa
 checks the cards are drawn with no image request and fit 375 × 667 with all five answers.
 
 A pick replaces the answers with feedback from `src/ui/Feedback.tsx`: the grade, "Your pick" and
-"Hand's tier", and a Continue button. The next card is dealt from the same seeded stream only when the
+"Hand's tier", one reason sentence, and a Continue button. The reason is "<Tier>: <definition>." for the
+hand's tier (never the pick), for example "Strong: opens from under the gun.". It is built by `basicReason` in
+`src/core/reason/reason.ts` from `TIER_NAMES` and `TIER_DEFINITIONS` in `src/core/tier/tier.ts`, the same
+strings lesson 1 shows. The next card is dealt from the same seeded stream only when the
 learner continues: Continue, a tap anywhere on the feedback, or Enter or Space. It never advances on a timer.
 Each grade shows its word with a colour and an icon (TLH Trainer's grade colours, white on the badge): Correct
 blue with a tick, Acceptable amber with a tilde, Wrong red with a cross. For a Major mistake "Major" follows

@@ -2,7 +2,7 @@ import { expect, it } from 'vitest';
 import { CHART_SPOTS, type ChartAction, type ChartCell, type SpotId } from '../chart/chart';
 import { readCell } from '../chart/full-ring';
 import { HAND_CLASSES } from '../chart/hand-class';
-import { advancedReason, handWords } from './reason';
+import { advancedReason, basicReason, handWords } from './reason';
 
 // TASK-6.3 unit rules: hand words (D-4, A-6) and action words (D-3, A-3).
 
@@ -78,4 +78,17 @@ it('the action word fits the situation for every spot and action', () => {
   expect(
     advancedReason({ seat: 'CO', situation: 'limpers' }, '55', readCell('CO', 'limpers', '55')),
   ).toBe('Facing limpers in CO (Late), call with a pair of fives.');
+});
+
+it('basicReason throws for an unknown hand class', () => {
+  const long = 'Q'.repeat(30);
+  const bad: [string, string][] = [
+    ['AKx', 'Unknown hand class AKx'],
+    ['', 'Unknown hand class '],
+    [long, `Unknown hand class ${'Q'.repeat(20)}...`],
+  ];
+  for (const [hand, message] of bad) {
+    expect(() => basicReason(hand)).toThrow(RangeError);
+    expect(() => basicReason(hand)).toThrow(message);
+  }
 });
