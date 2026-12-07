@@ -1,0 +1,11 @@
+## BUILD (2026-12-07)
+- Ported TLH `csp-plugin.ts` without the `enabled` switch (Q-2 A); registered before `precachePlugin()`.
+- Added `bypassCSP: true` to Playwright's global `use`; privacy spec and deployed CSP block set it false.
+- Added `tools/privacy` to the tooling sandbox dirs.
+- Wrote `tests/privacy/csp-plugin.test.ts` (3), `tests/privacy/privacy-build.acceptance.test.ts` (3), `e2e/privacy.spec.ts` (2), additive deployed block (1), README Privacy paragraph.
+- `npm test`: 174 files, 772 tests passed (wall 18.7 s). Coverage all files 99.2 % stmts / 99.72 % lines.
+- `npm run e2e`: 482 passed, 28 skipped (wall 76.4 s, 7 workers).
+- `npm run test:tooling`: 9 files, 32 tests passed (wall 191.7 s).
+- Deployed CSP block vs preview (`DEPLOYED_URL=http://localhost:4173/limitflash/`): chromium-375x667 2 passed; webkit-375x667 2 passed.
+- `npm run lint`, `npm run typecheck`: clean. `npm run format` run.
+- Scope: ~480 changed lines vs budget 380 (warn band); most is the two new test files.

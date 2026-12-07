@@ -448,6 +448,16 @@ page as app) or with Safari's File > Add to Dock; on iOS, use Safari's Share > A
 The app then opens in its own window without browser controls. `npm run dev` has no manifest; try
 installs on `npm run preview` or the live site.
 
+Privacy: the app requests only its own origin: no analytics, tracking, fonts or scripts from other
+sites. `npm run build` adds a meta Content-Security-Policy to `index.html` from
+`tools/privacy/csp-plugin.ts` that allows scripts, styles, images, connections, workers and the
+manifest only from the app's own origin (GitHub Pages cannot send headers); `npm run dev` has no CSP.
+`e2e/privacy.spec.ts` checks that the browser blocks and reports a fetch, script or image from
+another origin and that Home and every screen request only the app's origin;
+`tests/privacy/privacy-build.acceptance.test.ts` checks the policy and scans the build for
+third-party URLs. Playwright sets `bypassCSP: true` for every other spec, because some inject inline
+styles or scripts; `e2e/privacy.spec.ts` and the CSP check in `e2e/deployed.spec.ts` turn it off.
+
 Offline: the production build includes a service worker, `sw.js`, written by
 `tools/pwa/precache-plugin.ts`. On the first visit it caches every built file (HTML, scripts with the
 bundled chart, styles, manifest and icons), so the app opens and runs with no network afterwards. It

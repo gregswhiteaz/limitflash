@@ -41,7 +41,10 @@ export default defineConfig({
   reporter: [['list'], ['html', { open: 'never' }]],
   // Service workers stay off so specs see the network; only e2e/offline.spec.ts and
   // e2e/offline-launch.slow.spec.ts allow them (TASK-2.4 D-4).
-  use: { baseURL: 'http://localhost:4173', serviceWorkers: 'block' },
+  // bypassCSP: the build's meta CSP (TASK-2.8) blocks the inline <style>/<script> that hole-cards,
+  // layout-sweep and storage-restart inject, so the browser skips it; only e2e/privacy.spec.ts and the
+  // CSP block of e2e/deployed.spec.ts turn it off and enforce the CSP.
+  use: { baseURL: 'http://localhost:4173', serviceWorkers: 'block', bypassCSP: true },
   projects,
   // DEPLOYED_URL runs e2e/deployed.spec.ts against a deployed site, so no local server starts.
   webServer: process.env.DEPLOYED_URL

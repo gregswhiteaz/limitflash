@@ -2,6 +2,7 @@ import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vitest/config';
 import { installPlugin } from './tools/pwa/install-plugin';
 import { precachePlugin } from './tools/pwa/precache-plugin';
+import { cspPlugin } from './tools/privacy/csp-plugin';
 
 // Test groups (README): SLOW_TESTS=1 runs only *.slow.test files, TOOLING_TESTS=1 only tests/tooling.
 const slow = process.env.SLOW_TESTS === '1';
@@ -28,7 +29,8 @@ function groupOptions() {
 export default defineConfig({
   // GitHub Pages serves the app at https://gregswhiteaz.github.io/limitflash/.
   base: '/limitflash/',
-  plugins: [react(), installPlugin(), precachePlugin()],
+  // cspPlugin edits index.html before precachePlugin hashes the output, so the cached copy has the CSP too.
+  plugins: [react(), installPlugin(), cspPlugin(), precachePlugin()],
   test: {
     environment: 'node',
     reporters: ['verbose'],
