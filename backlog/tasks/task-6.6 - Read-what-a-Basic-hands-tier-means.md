@@ -1,11 +1,11 @@
 ---
 id: TASK-6.6
 title: Read what a Basic hand's tier means
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T02:41:00Z'
+updated_date: '2026-12-07T02:42:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -17,6 +17,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-45
 parent_task_id: TASK-6
 priority: high
 type: feature
@@ -78,3 +79,9 @@ Full spec: doit/TASK-6.6/spec.md
 <!-- SECTION:NOTES:BEGIN -->
 Build: basicReason in reason.ts; Basic feedback shows the tier reason; TASK-6.1 JJ assertion re-pinned (Q-1); additive sweep state; README; gate PASS (8 files vs budget 7 — spec section 5 lists all 8; budget figure was a miscount).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Every answered Basic card now shows one reason sentence, '<Tier>: <definition>.', for the hand's chart tier (not the pick). It comes from basicReason(hand) in src/core/reason/reason.ts, which reuses TIER_NAMES/TIER_DEFINITIONS and the shared Feedback reason prop. Verified: npm test 333 pass, e2e 176 pass, tooling 32 pass; judge r1 PASS; code review clean. Assumptions to review: A-1..A-6, including A-6, a one-line re-pin of TASK-6.1's locked JJ tier-word expectation (Q-1, auto-accepted). Risk: spike TASK-3.13 (definition wording vs chart, e.g. 'Trash: folds everywhere' vs BB limper calls) is still open, and these words now show on every Basic answer; the fix is one edit in tier.ts.
+<!-- SECTION:FINAL_SUMMARY:END -->
