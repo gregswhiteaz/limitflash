@@ -1,9 +1,11 @@
 ---
 id: TASK-1.16
 title: Keep the answer-record grading sweep inside CI's time limit
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-07T03:31:00Z'
+updated_date: '2026-12-07T03:32:00Z'
 labels:
   - follow-up
   - dream-limit-flash
@@ -26,3 +28,12 @@ Main CI run 47742207036 (merge of TASK-3.2, head 1078033) failed: src/core/recor
 - [ ] #2 Given the changed test files, When compared with main, Then no assertion, loop bound or input set is removed or reduced, and the test count is unchanged
 - [ ] #3 Given the change is merged, When main's CI runs, Then the Unit tests with coverage job passes
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Bare 30_000 timeouts + run-id comments on the two heavy its
+2. npm test; merge; watch main CI
+
+Full spec: doit/TASK-1.16/spec.md
+<!-- SECTION:PLAN:END -->

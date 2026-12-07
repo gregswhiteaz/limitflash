@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T23:18:00Z'
+updated_date: '2026-12-07T03:31:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -84,6 +84,8 @@ Build: raise and raise-and-calls story generators in priorActionFor (D-2/D-3), a
 Follow-ups (Step 6a): none new; raise-card layout fit already an AC on TASK-5.7.
 
 TASK-1.15 unlocked src/core/deal/advanced-card.raise.test.ts (added 30_000 ms timeout to the three 10,000-draw tests; no assertion changed). Relock is pending in doit/TASK-5.2/state.json, as with earlier cross-story edits.
+
+TASK-1.16: AdvancedDrill.raise.test.tsx unlocked to add a 30_000 timeout to the 100-card test; no assertion changed.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

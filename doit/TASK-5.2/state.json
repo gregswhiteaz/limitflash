@@ -463,6 +463,12 @@
       "event": "unlock",
       "file": "src/core/deal/advanced-card.raise.test.ts",
       "reason": "TASK-1.15: add per-test timeout to the 10,000-draw tests; no assertion or draw count changed"
+    },
+    {
+      "t": "2026-12-06T20:31:30",
+      "event": "unlock",
+      "file": "src/ui/AdvancedDrill.raise.test.tsx",
+      "reason": "TASK-1.16: add a bare 30_000 timeout to the 100-card test (CI timing); no assertion changes"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-5.2",
@@ -481,6 +487,7 @@
   },
   "doc_id": "doc-35",
   "relock_pending": [
-    "src/core/deal/advanced-card.raise.test.ts"
+    "src/core/deal/advanced-card.raise.test.ts",
+    "src/ui/AdvancedDrill.raise.test.tsx"
   ]
 }
