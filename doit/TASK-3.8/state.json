@@ -743,7 +743,14 @@
       "skips": 0
     }
   },
-  "history": [],
+  "history": [
+    {
+      "t": "2026-12-07T01:06:58",
+      "event": "unlock",
+      "file": "e2e/layout-sweep.spec.ts",
+      "reason": "TASK-7.3: 3 sweep states appended; nothing removed"
+    }
+  ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-3.8",
   "spec_sha256": "4bb29b046be56eb814c06d58fc6a3f2959d0a45553ddc140a60b17ea0347e3a7",
   "review_findings": {
@@ -752,5 +759,8 @@
   "judge_results": {
     "1": "FAIL"
   },
-  "doc_id": "doc-56"
+  "doc_id": "doc-56",
+  "relock_pending": [
+    "e2e/layout-sweep.spec.ts"
+  ]
 }

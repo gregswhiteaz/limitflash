@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T06:41:00Z'
+updated_date: '2026-12-07T08:06:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -110,6 +110,8 @@ TASK-3.6: locked test(s) unlocked for lessons 2-3 (re-pins / additive sweep stat
 TASK-3.7 Q-3 (auto-accepted): locked test(s) re-pinned for lessons 4-5 / real AdvancedFeedback sweep fixture; no assertion or state removed.
 
 TASK-3.8 Q-2 (auto-accepted): locked test(s) re-pinned for lessons 6-7 (7-lesson list / fake no-practice lesson -> 99 / sweep states appended); no assertion or state removed.
+
+TASK-7.3 (auto-accepted): layout-sweep gained 3 appended states (deck progress / deck complete); nothing removed.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

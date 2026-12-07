@@ -1,0 +1,104 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1",
+    "verification": "acceptance `src/ui/deck-progress.acceptance.test.tsx::a fresh Basic drill deals a deck of 20 cards and its progress starts at 0 / 20`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#2",
+    "verification": "acceptance `src/ui/deck-progress.acceptance.test.tsx::an Advanced deck of 20 reads 7 / 20 once 7 cards are answered`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#3",
+    "verification": "acceptance `src/ui/deck-progress.acceptance.test.tsx::with 4 Basic cards due the first 4 dealt are those cards oldest due first and the other 16 are new`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#4",
+    "verification": "acceptance `src/ui/deck-progress.acceptance.test.tsx::a never-answered Basic card answered Correct is stored in box 2 due 1 day later`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#5",
+    "verification": "acceptance `src/ui/deck-progress.acceptance.test.tsx::a Basic card answered Wrong in a finished deck is dealt among the due cards at the start of the next deck`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "AC#6",
+    "verification": "acceptance `src/ui/deck-progress.acceptance.test.tsx::continuing after the 20th card deals no further card and ends the deck`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-07",
+    "verifies": "AC#7",
+    "verification": "acceptance `src/ui/deck-progress.acceptance.test.tsx::a card answered in lesson practice is not dealt as a new card in the next deck of the session`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-08",
+    "verifies": "AC#1, AC#6, DoD#6",
+    "verification": "acceptance `e2e/deck-end.spec.ts::a Basic deck counts each answer and ends after its 20th card`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-09",
+    "verifies": "AC#2, AC#6",
+    "verification": "unit `src/ui/deck-drill.test.tsx::the progress counts a card once its feedback shows and the deck ends after the last card`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-10",
+    "verifies": "AC#5, AC#6",
+    "verification": "unit `src/ui/deck-drill.test.tsx::after the deck ends the next deck opened is built from the refreshed schedules`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-11",
+    "verifies": "AC#7",
+    "verification": "unit `src/ui/lesson-session.test.tsx`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-12",
+    "verifies": "DoD#1, AC#6",
+    "verification": "command `npx playwright test e2e/basic-drill-seed.spec.ts`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-13",
+    "verifies": "DoD#1",
+    "verification": "command `npm test && npm run e2e`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-14",
+    "verifies": "DoD#2",
+    "verification": "command `npm run lint && npm run typecheck`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-15",
+    "verifies": "DoD#3",
+    "verification": "command `npm test`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-16",
+    "verifies": "DoD#4, DoD#5, DoD#8",
+    "verification": "command `npx playwright test e2e/layout-sweep.spec.ts`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-17",
+    "verifies": "DoD#7",
+    "verification": "command `grep -n \"Deck complete\" README.md && grep -n \"0 / 20\" README.md && npx vitest run tests/readme.test.ts`",
+    "status": "pending"
+  }
+]

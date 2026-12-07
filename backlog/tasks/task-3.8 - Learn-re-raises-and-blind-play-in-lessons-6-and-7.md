@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T06:52:00Z'
+updated_date: '2026-12-07T08:06:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -82,6 +82,8 @@ Full spec: doit/TASK-3.8/spec.md
 Build: lessons 6-7 data + scopes, property/acceptance tests, locked re-pins (Q-2), 6 appended sweep states, one e2e (lesson 7), README; gate PASS; full e2e 47 s. DoD#1 pending user.
 
 Judge r1: SPEC-01..10 PASS, no findings; SPEC-11 (DoD#1 user sign-off on lesson 6/7 text) NOT PROVEN by design (post-merge user item). Verdict 'FAIL' is solely that item; no send-back. DoD#1 left unticked for the user.
+
+TASK-7.3 (auto-accepted): layout-sweep gained 3 appended states (deck progress / deck complete); nothing removed.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

@@ -376,6 +376,12 @@
       "event": "unlock",
       "file": "e2e/basic-drill-seed.spec.ts",
       "reason": "TASK-7.15: drill routes deal decks; expected codes re-pinned to deck order, CARD_COUNT kept"
+    },
+    {
+      "t": "2026-12-07T01:06:57",
+      "event": "unlock",
+      "file": "e2e/basic-drill-seed.spec.ts",
+      "reason": "TASK-7.3: deck ends after card 20; assert Deck complete then reopen Basic drill; expected codes unchanged"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-4.2",
@@ -388,6 +394,7 @@
   },
   "doc_id": "doc-29",
   "relock_pending": [
+    "e2e/basic-drill-seed.spec.ts",
     "e2e/basic-drill-seed.spec.ts",
     "e2e/basic-drill-seed.spec.ts",
     "e2e/basic-drill-seed.spec.ts"
