@@ -1,11 +1,11 @@
 ---
 id: TASK-6.7
 title: See the tier grid with my hand highlighted after a Basic answer
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T16:12:00Z'
+updated_date: '2026-12-07T16:13:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -17,6 +17,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-77
 parent_task_id: TASK-6
 priority: high
 type: feature
@@ -81,4 +82,12 @@ Full spec: doit/TASK-6.7/spec.md
 Autopilot: Q-1 auto-accepted (recommended, option A), see doit/TASK-6.7/qa.md; 8 px legibility flag extends to Basic feedback (user review). TASK-6.8 note added (33 px headroom).
 
 Build: TierGrid compact prop, Basic feedback hides hole cards and shows compact tier grid with hand highlighted below Continue, re-pin in BasicDrill.feedback.test.tsx, sweep state (tallest 626.4/667 on macOS), README; gate PASS.
+
+Follow-up: created TASK-6.13 (compact highlight covers the 8 px hand text, J-1-01).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Basic feedback now shows the compact 169-cell tier grid below Continue, with the dealt hand class outlined and read as 'your hand'. Hole cards are hidden once answered. Below 560 px cells use 8 px two-line text (Q-1 A, auto-accepted). Verified: judge PASS 9/9, 681 unit tests, CI run 47861433297 green (e2e 434 passed), Chromium and WebKit, axe 0. Review: assumptions A-1..A-3 and the BasicDrill.feedback.test re-pin. Risk: J-1-01, the 3 px outline covers the top of the 8 px hand text below 560 px (follow-up). 33 px headroom noted on TASK-6.8.
+<!-- SECTION:FINAL_SUMMARY:END -->
