@@ -447,6 +447,12 @@
       "event": "unlock",
       "file": "src/ui/StorageGate.test.tsx",
       "reason": "TASK-7.5 Q-1..Q-5 (auto-accepted): retry flag / record v2 / retry play order re-pin; no assertion dropped"
+    },
+    {
+      "t": "2026-12-07T03:41:32",
+      "event": "unlock",
+      "file": "e2e/layout-sweep.spec.ts",
+      "reason": "TASK-7.6 Q-1: append one layout-sweep state (Home, Resume deck); additive only, no existing check changed"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-2.7",
@@ -475,6 +481,7 @@
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "src/storage/app-storage.acceptance.test.ts",
-    "src/ui/StorageGate.test.tsx"
+    "src/ui/StorageGate.test.tsx",
+    "e2e/layout-sweep.spec.ts"
   ]
 }

@@ -619,6 +619,12 @@
       "event": "unlock",
       "file": "e2e/layout-sweep.spec.ts",
       "reason": "TASK-7.5: one summary-with-retries state appended"
+    },
+    {
+      "t": "2026-12-07T03:41:32",
+      "event": "unlock",
+      "file": "e2e/layout-sweep.spec.ts",
+      "reason": "TASK-7.6 Q-1: append one layout-sweep state (Home, Resume deck); additive only, no existing check changed"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-6.2",
@@ -631,6 +637,7 @@
   },
   "doc_id": "doc-42",
   "relock_pending": [
+    "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",

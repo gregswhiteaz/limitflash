@@ -1,0 +1,74 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1, AC#4",
+    "verification": "acceptance `src/ui/deck-resume.acceptance.test.tsx::after 5 answers and a relaunch Home shows Resume deck with Advanced and 15 cards left`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#2",
+    "verification": "acceptance `src/ui/deck-resume.acceptance.test.tsx::resuming shows card 6 of the same deck at 5 / 20 with the 5 earlier answers stored under its id`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#3",
+    "verification": "acceptance `src/ui/deck-resume.acceptance.test.tsx::a Wrong card 2 retry still comes after 3 other cards when resumed after card 3 and the total reads 21`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#4",
+    "verification": "acceptance `src/ui/deck-resume.acceptance.test.tsx::Home shows no Resume deck on a fresh install, after a finished deck or for a finished record`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#5",
+    "verification": "acceptance `src/ui/deck-resume.acceptance.test.tsx::a resumed deck played to its last card summarises all 20 answers including the 5 from before closing`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "AC#1, AC#2, AC#5, DoD#6",
+    "verification": "acceptance `e2e/deck-resume.spec.ts::an Advanced deck closed after 5 answers resumes at card 6 from Home and its summary covers all 20`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-07",
+    "verifies": "AC#4, DoD#3",
+    "verification": "unit `src/core/deck/resume.test.ts`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-08",
+    "verifies": "AC#2, AC#4",
+    "verification": "unit `src/ui/deck-drill.test.tsx::resuming a deck`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-09",
+    "verifies": "AC#1",
+    "verification": "unit `src/storage/app-storage.test.ts::the launch load includes the stored deck records`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-10",
+    "verifies": "DoD#1, DoD#2, DoD#3",
+    "verification": "command `npm run lint && npm run typecheck && npm test && npm run e2e`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-11",
+    "verifies": "DoD#4, DoD#5, DoD#6, DoD#8",
+    "verification": "command `npx playwright test e2e/layout-sweep.spec.ts`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-12",
+    "verifies": "DoD#7",
+    "verification": "command `grep -n \"Resume deck\" README.md && grep -n \"deck-resume.spec.ts\" README.md && npx vitest run tests/readme.test.ts`",
+    "status": "pending"
+  }
+]
