@@ -1,11 +1,11 @@
 ---
 id: TASK-3.4
 title: Replay a lesson at any time
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T05:16:00Z'
+updated_date: '2026-12-07T05:17:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -16,6 +16,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-53
 parent_task_id: TASK-3
 priority: high
 type: feature
@@ -75,3 +76,9 @@ Full spec: doit/TASK-3.4/spec.md
 <!-- SECTION:NOTES:BEGIN -->
 Build: createSeedSource/nextAppSeed (strictly increasing clock seeds), Learn draws one seed per Start practice, replay acceptance tests, README; gate PASS. Recorded deviation: createSeedSource default clock is () => Date.now() (not Date.now) so a frozen Date is honoured.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Replay already worked for page 1, records and tick; added a strictly-increasing app seed source (createSeedSource/nextAppSeed) drawn per Start practice in Learn, plus replay acceptance tests (AC#1-5) and a README note. Verified: judge r1 PASS, npm test/lint/typecheck green, coverage 99.7% lines. Review assumptions A-1..A-4 (seed source design, auto-accepted Q-1). Risks: none; 335 lines vs 300 budget (tests). No follow-ups.
+<!-- SECTION:FINAL_SUMMARY:END -->
