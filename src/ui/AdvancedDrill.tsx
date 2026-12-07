@@ -11,6 +11,7 @@ import { advancedReason } from '../core/reason/reason';
 import { buildAnswerRecord, type AnswerRecord } from '../core/record/answer-record';
 import { PlayingCard } from './cards/PlayingCard';
 import { Feedback } from './Feedback';
+import { isGuardedTap, useTapGuard } from './tap-guard';
 import { StoredAnswersContext } from './stored-answers';
 import { TableDiagram } from './TableDiagram';
 
@@ -27,10 +28,19 @@ export interface AdvancedCardViewProps {
   readonly pick?: Answer;
   /** Called on a click of an answer button while pick is undefined. Absent: buttons render, clicks do nothing. */
   readonly onAnswer?: (answer: Answer) => void;
+  /** Guard the answers for TAP_GUARD_MS whenever the card changes (set after a Continue). Default false. */
+  readonly guardAnswers?: boolean;
 }
 
-export function AdvancedCardView({ card, pick, onAnswer }: AdvancedCardViewProps): JSX.Element {
+export function AdvancedCardView({
+  card,
+  pick,
+  onAnswer,
+  guardAnswers,
+}: AdvancedCardViewProps): JSX.Element {
   const answered = pick !== undefined;
+  const groupRef = useRef<HTMLDivElement>(null);
+  useTapGuard(groupRef, guardAnswers === true, card);
   return (
     <>
       <h1>Advanced drill</h1>
@@ -46,14 +56,20 @@ export function AdvancedCardView({ card, pick, onAnswer }: AdvancedCardViewProps
       <p className="action-line" data-part="action-line">
         {actionLine(card.prior, card.spot.seat)}
       </p>
-      <div className="advanced-answers" role="group" aria-label="Your action">
+      <div ref={groupRef} className="advanced-answers" role="group" aria-label="Your action">
         {legalAnswers(card.spot).map((a) => (
           <button
             key={a}
             type="button"
             aria-pressed={answered ? a === pick : undefined}
             aria-disabled={answered || undefined}
-            onClick={answered ? undefined : () => onAnswer?.(a)}
+            onClick={
+              answered
+                ? undefined
+                : (event) => {
+                    if (!isGuardedTap(event)) onAnswer?.(a);
+                  }
+            }
           >
             {ANSWER_NAMES[a]}
           </button>
@@ -86,6 +102,8 @@ export function AdvancedDrill({ seed, card, onAnswered }: AdvancedDrillProps): J
   });
   const [pick, setPick] = useState<Answer | undefined>(undefined);
   const [grade, setGrade] = useState<Grade | undefined>(undefined);
+  // After the first Continue, each new card's answers start guarded (a double-click on Continue).
+  const [continued, setContinued] = useState(false);
   const shownAt = useRef(0);
   useEffect(() => {
     shownAt.current = performance.now();
@@ -120,13 +138,14 @@ export function AdvancedDrill({ seed, card, onAnswered }: AdvancedDrillProps): J
     setDrill({ ...drill, card: next });
     setPick(undefined);
     setGrade(undefined);
+    setContinued(true);
   };
 
   const { spot, hand } = drill.card;
   const cell = pick === undefined ? undefined : readCell(spot.seat, spot.situation, hand);
   return (
     <>
-      <AdvancedCardView card={drill.card} pick={pick} onAnswer={answer} />
+      <AdvancedCardView card={drill.card} pick={pick} onAnswer={answer} guardAnswers={continued} />
       {grade !== undefined && pick !== undefined && cell !== undefined && (
         <Feedback
           grade={grade}

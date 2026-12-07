@@ -1,4 +1,4 @@
-import { useState, type JSX } from 'react';
+import { useRef, useState, type JSX } from 'react';
 import type { HandClass } from '../core/chart/hand-class';
 import { BASIC_CARD_SET, dealRandomBasicCard, type BasicCard } from '../core/deal/basic-deal';
 import { gradeBasic } from '../core/grade/grade';
@@ -7,6 +7,7 @@ import { basicReason } from '../core/reason/reason';
 import { TIER_NAMES, TIERS, tierOf, type Tier } from '../core/tier/tier';
 import { PlayingCard } from './cards/PlayingCard';
 import { Feedback } from './Feedback';
+import { isGuardedTap, useTapGuard } from './tap-guard';
 
 export interface BasicDrillProps {
   /** Test hook; the route uses clockSeed(), read once per mount. */
@@ -54,6 +55,12 @@ export function BasicCardView({
   onAnswer,
   onContinue,
 }: BasicCardViewProps): JSX.Element {
+  // After the first Continue, every new card's answers start guarded (a double-click on Continue).
+  const [continued, setContinued] = useState(false);
+  const continueAndGuard = (): void => {
+    setContinued(true);
+    onContinue();
+  };
   return (
     <>
       <ul className="hole-cards" aria-label="Hole cards">
@@ -64,14 +71,7 @@ export function BasicCardView({
         ))}
       </ul>
       {pick === undefined ? (
-        <div className="tier-answers" role="group" aria-labelledby="basic-prompt">
-          <p id="basic-prompt">Which tier is this hand?</p>
-          {TIERS.map((tier) => (
-            <button key={tier} type="button" onClick={() => onAnswer(tier)}>
-              {TIER_NAMES[tier]}
-            </button>
-          ))}
-        </div>
+        <TierAnswers guarded={continued} onAnswer={onAnswer} />
       ) : (
         <Feedback
           grade={gradeBasic(card.hand, pick)}
@@ -80,9 +80,36 @@ export function BasicCardView({
             { label: "Hand's tier", value: TIER_NAMES[tierOf(card.hand)] },
           ]}
           reason={basicReason(card.hand)}
-          onContinue={onContinue}
+          onContinue={continueAndGuard}
         />
       )}
     </>
+  );
+}
+
+function TierAnswers({
+  guarded,
+  onAnswer,
+}: {
+  readonly guarded: boolean;
+  readonly onAnswer: (tier: Tier) => void;
+}): JSX.Element {
+  const ref = useRef<HTMLDivElement>(null);
+  useTapGuard(ref, guarded);
+  return (
+    <div ref={ref} className="tier-answers" role="group" aria-labelledby="basic-prompt">
+      <p id="basic-prompt">Which tier is this hand?</p>
+      {TIERS.map((tier) => (
+        <button
+          key={tier}
+          type="button"
+          onClick={(event) => {
+            if (!isGuardedTap(event)) onAnswer(tier);
+          }}
+        >
+          {TIER_NAMES[tier]}
+        </button>
+      ))}
+    </div>
   );
 }

@@ -1,0 +1,66 @@
+{
+  "task": "TASK-6.11",
+  "phase": "fix",
+  "run": 2,
+  "result": "PASS",
+  "changed_lines": 469,
+  "changed_files": [
+    "README.md",
+    "e2e/basic-drill-seed.spec.ts",
+    "e2e/continue-double-tap.spec.ts",
+    "e2e/layout-sweep.spec.ts",
+    "e2e/lesson-tick.spec.ts",
+    "src/ui/AdvancedDrill.tsx",
+    "src/ui/BasicDrill.tsx",
+    "src/ui/app.css",
+    "src/ui/continue-tap-guard.test.tsx",
+    "src/ui/tap-guard.ts"
+  ],
+  "checks": [
+    {
+      "name": "test command",
+      "status": "pass",
+      "detail": "$ npm test\nexit 0\n environment, per file)\n             at least ~721ms faster with isolate: false \u2014 reuses workers across files instead of one per file\n\n\u001b[34m % \u001b[39m\u001b[2mCoverage report from \u001b[22m\u001b[33mv8\u001b[39m\n-------------------|---------|----------|---------|---------|-------------------\nFile               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s \n-------------------|---------|----------|---------|---------|-------------------\nAll files          |   99.17 |    96.45 |   99.43 |   99.71 |                   \n core/chart        |     100 |    92.15 |     100 |     100 |                   \n  chart.ts         |     100 |    91.48 |     100 |     100 | 118,124,150-151   \n core/record       |     100 |    98.87 |     100 |     100 |                   \n  answer-record.ts |     100 |    98.87 |     100 |     100 | 79                \n core/schedule     |     100 |    89.74 |     100 |     100 |                   \n  schedule.ts      |     100 |    89.74 |     100 |     100 | 30,76             \n pwa               |     100 |     87.5 |     100 |     100 |                   \n  ...ice-worker.ts |     100 |     87.5 |     100 |     100 | 22                \n storage           |   97.53 |    93.33 |   97.36 |   98.59 |                   \n  app-storage.ts   |   95.83 |    97.14 |     100 |   95.45 | 95-96             \n  memory-store.ts  |     100 |     87.5 |     100 |     100 | 27                \n  ...ress-store.ts |   96.33 |    83.87 |   95.23 |   98.94 | 129               \n ui                |   98.66 |    94.37 |     100 |     100 |                   \n  ...ncedDrill.tsx |   97.43 |    95.45 |     100 |     100 | 114               \n  Feedback.tsx     |   97.91 |    96.96 |     100 |     100 | 93                \n  ...nPractice.tsx |   97.14 |    81.25 |     100 |     100 | 51-67,75          \n  StorageGate.tsx  |   97.29 |    88.23 |     100 |     100 | 41,101            \n  TableDiagram.tsx |     100 |       90 |     100 |     100 | 7                 \n  lesson-ticks.tsx |     100 |       50 |     100 |     100 | 30                \n-------------------|---------|----------|---------|---------|-------------------\n\n=============================== Coverage summary ===============================\nStatements   : 99.17% ( 1203/1213 )\nBranches     : 96.45% ( 708/734 )\nFunctions    : 99.43% ( 355/357 )\nLines        : 99.71% ( 1053/1056 )\n================================================================================\n(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:\n  - import \"./tools/pwa/install-plugin\" without a file extension (vite.config.ts:3:31). Add the file extension\n  - import \"./tools/pwa/precache-plugin\" without a file extension (vite.config.ts:4:32). Add the file extension\n  - import \"./app-icons\" without a file extension (tools/pwa/install-plugin.ts:2:53). Add the file extension\nSet `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.\n"
+    },
+    {
+      "name": "lint command",
+      "status": "pass",
+      "detail": "$ npm run lint\nexit 0\n\n> limitflash@0.1.0 lint\n> eslint . --max-warnings 0 && prettier --check .\n\nChecking formatting...\nAll matched files use Prettier code style!\n"
+    },
+    {
+      "name": "typecheck command",
+      "status": "pass",
+      "detail": "$ npm run typecheck\nexit 0\n\n> limitflash@0.1.0 typecheck\n> tsc -p tsconfig.json\n\n"
+    },
+    {
+      "name": "spec unchanged",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "scope budget (lines)",
+      "status": "warn",
+      "detail": "469 changed lines vs budget 420 (fail above 840)"
+    },
+    {
+      "name": "scope budget (files)",
+      "status": "pass",
+      "detail": "10 files vs budget 11"
+    },
+    {
+      "name": "files outside spec",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "all changes listed in changes.md",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test integrity",
+      "status": "pass",
+      "detail": ""
+    }
+  ]
+}

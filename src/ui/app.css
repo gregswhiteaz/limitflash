@@ -104,6 +104,12 @@ body {
   pointer-events: none;
 }
 
+/* Tap guard (tap-guard.ts): the second click of a double-click on Continue passes through the next card's answers. */
+.tier-answers[data-tap-guard],
+.advanced-answers[data-tap-guard] {
+  pointer-events: none;
+}
+
 .feedback-grade {
   display: inline-flex;
   align-items: center;

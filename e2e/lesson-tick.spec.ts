@@ -52,7 +52,7 @@ test("finishing lesson 1's practice ticks it on Learn and the tick survives a re
     await page.getByRole('button', { name: 'Start practice' }).click();
     for (let card = 1; card <= 5; card++) {
       await expect(page.getByText(`${card} / 5`)).toBeVisible();
-      await page.getByRole('button', { name: 'Premium' }).click();
+      await page.getByRole('button', { name: 'Premium' }).press('Enter');
       await page.getByRole('button', { name: 'Continue' }).click();
     }
 

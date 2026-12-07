@@ -39,9 +39,9 @@ test("with a fixed seed the Basic drill deals exactly that seed's 30 cards from 
       .evaluateAll((nodes) => nodes.map((node) => node.getAttribute('data-card') ?? ''));
     observed.push(codes);
     const tier = TIERS[i % TIERS.length] ?? 'premium';
-    await page.getByRole('button', { name: TIER_NAMES[tier], exact: true }).click();
+    await page.getByRole('button', { name: TIER_NAMES[tier], exact: true }).press('Enter');
     await expect(page.getByRole('status')).toBeVisible();
-    await page.getByRole('button', { name: 'Continue' }).click();
+    await page.getByRole('button', { name: 'Continue' }).press('Enter');
     await expect(page.getByRole('status')).toHaveCount(0);
   }
 
