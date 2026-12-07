@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T21:47:00Z'
+updated_date: '2026-12-07T11:20:00Z'
 labels:
   - dream-limit-flash
 milestone: m-0
@@ -96,6 +96,8 @@ tests/tooling/workflows.test.ts unlocked for TASK-1.14 (deploy split; strengthen
 Locked test(s) unlocked by TASK-3.1 Q-3 (auto-accepted, autopilot): Learn added to production Home; append-only/count-update edits only, no assertion removed. See doit/TASK-3.1/qa.md.
 
 Locked test(s) unlocked by TASK-5.8 Q-2 (auto-accepted, autopilot): Advanced drill added to production Home; add-only edits, no assertion removed. See doit/TASK-5.8/qa.md.
+
+TASK-7.7 Q-1 (autopilot): locked button-list test re-pinned by value only to include the new 'End deck' button; no assertion dropped.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

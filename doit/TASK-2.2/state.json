@@ -189,6 +189,12 @@
       "event": "unlock",
       "file": "e2e/smoke.spec.ts",
       "reason": "TASK-5.8 Q-2 (auto-accepted): Advanced drill added to production Home; add-only edits per doit/TASK-5.8/spec.md D-2, no assertion removed"
+    },
+    {
+      "t": "2026-12-07T04:20:32",
+      "event": "unlock",
+      "file": "e2e/pages-base-path.spec.ts",
+      "reason": "TASK-7.7 Q-1: End deck button added to deck screens; expected button lists re-pinned by value only (or sweep additive), no assertion dropped"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-2.2",
@@ -207,6 +213,7 @@
     "e2e/pages-base-path.spec.ts",
     "tests/tooling/workflows.test.ts",
     "e2e/smoke.spec.ts",
-    "e2e/smoke.spec.ts"
+    "e2e/smoke.spec.ts",
+    "e2e/pages-base-path.spec.ts"
   ]
 }

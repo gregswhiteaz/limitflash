@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-07T04:19:00Z'
-updated_date: '2026-12-07T07:34:00Z'
+updated_date: '2026-12-07T11:20:00Z'
 labels:
   - follow-up
   - dream-limit-flash
@@ -59,6 +59,8 @@ Build: useTapGuard hook; Basic/lesson answers guarded 500 ms after each Continue
 AC#3: Advanced drill is not affected today (Continue never overlaps next card's answers, gap >= 104 px, 65 px at 320x568); guarded anyway and pinned by a unit test. Follow-up for Learn -> Start practice double-click: TASK-6.12.
 
 TASK-7.15 (auto-accepted): locked e2e re-pinned to deck-order expected values (drill routes now deal 20-card decks); no assertion removed.
+
+TASK-7.7 Q-1 (autopilot): locked button-list test re-pinned by value only to include the new 'End deck' button; no assertion dropped.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

@@ -1,10 +1,11 @@
 ---
 id: TASK-7.7
 title: End a deck early and see the summary so far
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T06:02:00Z'
+updated_date: '2026-12-07T11:20:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -56,3 +57,21 @@ Plan key: E07-S05 · Dream: limit-flash
 - [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. End deck button on deck card/feedback (Q-1), pinned top-right
+2. useDeckRun endDeck: chain finished-record write after in-flight answer, noteDeck(null), drop pending retries
+3. Summary count line (Q-3), heading unchanged (Q-2)
+4. Acceptance tests (jsdom), deck-drill unit cases, locked re-pins, two sweep states, README
+5. Gates
+
+Full spec: doit/TASK-7.7/spec.md
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Autopilot: Q-1..Q-3 auto-accepted (recommended), see doit/TASK-7.7/qa.md. Locked re-pins unlocked under owners TASK-6.11, 6.10, 2.2, 4.1, 6.1 and sweep owners.
+<!-- SECTION:NOTES:END -->
