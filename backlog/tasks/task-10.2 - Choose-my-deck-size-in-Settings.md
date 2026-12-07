@@ -1,7 +1,7 @@
 ---
 id: TASK-10.2
 title: Choose my deck size in Settings
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
@@ -17,6 +17,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-86
 parent_task_id: TASK-10
 priority: high
 type: feature
@@ -80,3 +81,9 @@ Autopilot: Q-1..Q-2 auto-accepted (recommended), see doit/TASK-10.2/qa.md. Home-
 
 Build: stored-settings.tsx (StoredSettingsProvider/useSettings over existing settings slot), Settings screen as Home entry 7 (Deck size radios), home-list re-pins (9 files, none dropped), two additive sweep states incl. relaunch, README; gate PASS.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added the Settings screen (#/settings, Home entry 7) with deck size 10/20/30/50 (default 20). A pick saves at once to the existing settings slot (no DB bump), survives relaunch, and is readable via useSettings() for TASK-7.13. Decks still deal 20 until TASK-7.13 applies it (README says so). Verified: Judge PASS 11/11, 26 holdout checks in Chromium and WebKit (axe 0, 44 px targets, 320 px OK, 8 tampered values fall back to 20); all proof local since GitHub Actions was degraded. 9 locked Home-list tests re-pinned with no assertion dropped. Assumptions A-1..A-6 to review (see doc). Review: 2 NITs, security clean. No follow-ups.
+<!-- SECTION:FINAL_SUMMARY:END -->
