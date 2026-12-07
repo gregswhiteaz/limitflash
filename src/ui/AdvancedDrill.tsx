@@ -16,6 +16,7 @@ import { PlayingCard } from './cards/PlayingCard';
 import { useDeckRun } from './deck-run';
 import { DeckProgress, DeckSummary, EndDeck } from './deck-view';
 import { DiscardGate } from './DiscardDeck';
+import { ChartGrid } from './ChartGrid';
 import { Feedback } from './Feedback';
 import { isGuardedTap, useTapGuard } from './tap-guard';
 import { StoredAnswersContext } from './stored-answers';
@@ -54,7 +55,8 @@ export function AdvancedCardView({
   return (
     <>
       {heading !== null && <h1>{heading}</h1>}
-      <ul className="hole-cards" aria-label="Hole cards">
+      {/* Hidden, not unmounted, once answered so the chart grid fits one screen (TASK-6.4 Q-1). */}
+      <ul className="hole-cards" aria-label="Hole cards" hidden={answered}>
         {card.cards.map((c) => (
           <li key={c}>
             <PlayingCard card={c} />
@@ -63,7 +65,7 @@ export function AdvancedCardView({
       </ul>
       {/* Hidden once answered so the feedback fits one screen (TASK-6.3 D-1). */}
       {!answered && <TableDiagram learner={card.spot.seat} prior={card.prior} />}
-      <p className="action-line" data-part="action-line">
+      <p className="action-line" data-part="action-line" hidden={answered}>
         {actionLine(card.prior, card.spot.seat)}
       </p>
       <div ref={groupRef} className="advanced-answers" role="group" aria-label="Your action">
@@ -98,7 +100,8 @@ export interface AdvancedFeedbackProps {
   readonly unlocked?: readonly Level[];
 }
 
-/** The feedback of an answered Advanced card: the answer, the chart's answer and the reason. */
+/** The feedback of an answered Advanced card: the answer, the chart's answer, the reason, and the spot's grid with
+ *  the hand outlined (outside the Feedback section, so a tap on the grid does not continue). */
 export function AdvancedFeedback({
   card,
   pick,
@@ -109,17 +112,20 @@ export function AdvancedFeedback({
   const { spot, hand } = card;
   const cell = readCell(spot.seat, spot.situation, hand);
   return (
-    <Feedback
-      grade={grade}
-      lines={[
-        { label: 'Your answer', value: ANSWER_NAMES[pick] },
-        { label: 'Chart', value: chartAnswerText(spot, cell) },
-      ]}
-      layout="row"
-      reason={advancedReason(spot, hand, cell)}
-      notices={unlocked?.map(levelUnlockedText)}
-      onContinue={onContinue}
-    />
+    <>
+      <Feedback
+        grade={grade}
+        lines={[
+          { label: 'Your answer', value: ANSWER_NAMES[pick] },
+          { label: 'Chart', value: chartAnswerText(spot, cell) },
+        ]}
+        layout="row"
+        reason={advancedReason(spot, hand, cell)}
+        notices={unlocked?.map(levelUnlockedText)}
+        onContinue={onContinue}
+      />
+      <ChartGrid spot={spot} highlight={hand} compact />
+    </>
   );
 }
 

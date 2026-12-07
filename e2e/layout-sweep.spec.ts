@@ -1544,6 +1544,91 @@ const SWEEP_STATES: readonly SweepState[] = [
       );
     },
   },
+  {
+    // TASK-6.4: the TASK-7.8 tallest feedback with the compact chart grid; the hole cards and line are hidden.
+    name: 'Advanced drill feedback with chart grid, deck progress, End deck and level 6 unlocked, longest line',
+    drillCard: true,
+    open: async (page) => {
+      // Imported here so this entry stays additive to the locked file.
+      const { ChartGrid } = await import('../src/ui/ChartGrid');
+      const card = LAYOUT_FIXTURES['BB re-raise, three limpers'];
+      const reason = longestReason();
+      await page.setContent(
+        screenFixtureHtml(
+          createElement(
+            Fragment,
+            null,
+            createElement('a', { className: 'back-link', href: '#/' }, 'Back to Home'),
+            createElement('h1', null, 'Advanced drill'),
+            createElement(DeckProgress, { answered: 20, total: 20 }),
+            // Server-rendered: the handlers never run.
+            createElement(EndDeck, { onEnd: () => undefined }),
+            createElement(AdvancedCardView, { card, pick: 'fold', heading: null }),
+            createElement(Feedback, {
+              grade: { grade: 'wrong', major: true },
+              lines: [
+                { label: 'Your answer', value: 'Fold' },
+                { label: 'Chart', value: longestChartAnswerText() },
+              ],
+              layout: 'row',
+              reason,
+              notices: [levelUnlockedText(6)],
+              onContinue: (): void => undefined,
+            }),
+            createElement(ChartGrid, { spot: card.spot, highlight: card.hand, compact: true }),
+          ),
+        ),
+      );
+      await expect(page.getByRole('status')).toBeVisible();
+      await expect(page.getByRole('button', { name: 'Continue' })).toBeVisible();
+      await expect(page.locator('[data-part="reason"]')).toHaveText(reason);
+      await expect(page.locator('table.chart-grid caption')).toBeVisible();
+    },
+    check: async (page, name) => {
+      await expect(page.locator('table.chart-grid caption'), name).toHaveText(
+        'BB (Blinds) re-raise',
+      );
+      await expect(page.locator('.chart-grid tbody td'), name).toHaveCount(169);
+      const highlighted = page.locator('.chart-grid td[data-highlight]');
+      await expect(highlighted, name).toHaveCount(1);
+      await expect(highlighted, name).toHaveAttribute('data-hand', 'AKo');
+
+      await page.addStyleTag({ content: 'html { filter: grayscale(1) }' });
+      const outlines = await page.evaluate(() =>
+        [...document.querySelectorAll('.chart-grid tbody td')].map((td) => {
+          const style = getComputedStyle(td);
+          return {
+            highlighted: td.hasAttribute('data-highlight'),
+            style: style.outlineStyle,
+            width: style.outlineWidth,
+          };
+        }),
+      );
+      for (const outline of outlines) {
+        if (outline.highlighted) {
+          expect(outline, name).toEqual({ highlighted: true, style: 'solid', width: '3px' });
+        } else {
+          expect(outline.style, name).toBe('none');
+        }
+      }
+
+      const original = page.viewportSize();
+      expect(original, name).not.toBeNull();
+      try {
+        await page.setViewportSize({ width: 320, height: original?.height ?? 667 });
+        const clipped = await page.evaluate(() =>
+          [...document.querySelectorAll('.chart-grid td')]
+            .filter((td) => td.scrollWidth > td.clientWidth)
+            .map((td) => td.getAttribute('data-hand')),
+        );
+        expect(clipped, `${name} at 320 px`).toEqual([]);
+      } finally {
+        if (original) await page.setViewportSize(original);
+      }
+
+      await expectInView(page, '.feedback-continue', name);
+    },
+  },
 ];
 
 for (const state of SWEEP_STATES) {

@@ -157,9 +157,9 @@ drill deals each of these once its level is unlocked.
 Below the action line the Advanced card shows only the legal answers, in one row and in this order: Check and
 Raise for the BB facing limpers, otherwise Fold, Call and Raise (`legalAnswers` in `src/core/answer/answer.ts`).
 A tap marks the picked button and locks the others, grades the answer (`gradeAdvanced`) and builds its answer
-record (`buildAnswerRecord`), which `AdvancedDrill` hands to the feedback step through `onAnswered`. The
-answered card's hole cards, action line and marked answers stay on screen, the table diagram is hidden while
-the feedback is shown (so it fits 375 × 667), and the feedback appears below the answers: the grade badge and
+record (`buildAnswerRecord`), which `AdvancedDrill` hands to the feedback step through `onAnswered`. Once
+answered, the marked answers stay on screen while the hole cards, action line and table diagram are hidden (so
+the feedback and grid fit 375 × 667), and the feedback appears below the answers: the grade badge and
 Continue in one row, then a "Your answer" line with the picked action and a "Chart" line with the chart's
 action, built by `chartAnswerText` in `src/core/answer/answer.ts`; a borderline cell adds "<action> also OK"
 whatever was picked, for example "Raise (Call also OK)", and the BB's call against limpers reads Check. Then one
@@ -168,6 +168,9 @@ action and the hand in words, built by `advancedReason` in `src/core/reason/reas
 "Facing a raise in HJ (Middle), re-raise with ace-king suited.". The reason is about the chart, so it is the
 same whatever was picked; the BB's call against limpers reads "check". Continue, a tap on the feedback, or Enter or Space shows the deck's next Advanced
 card; it never advances on a timer, and the answer time of each card counts from when that card was shown.
+Under the feedback the spot's compact chart grid shows (`ChartGrid` with `compact` and `highlight`): letters
+only, 14 px rows, captioned with the spot, and the hand's cell outlined and read as "<hand> <action>, your
+hand", e.g. "AKs Raise, your hand". A tap on the grid does not continue. Lesson practice shows the same grid.
 
 Home's "Chart" entry opens `#/chart`, which shows the 13 × 13 chart grid for one spot (`src/ui/Chart.tsx`,
 `src/ui/ChartGrid.tsx`, model in `src/core/chart/chart-grid.ts`). A "Seat" picker lists the 9 seats and a
@@ -178,7 +181,8 @@ columns run A to 2: pairs on the diagonal, suited hands above it, offsuit below.
 and an action letter, R raise, C call, F fold, or K for the chart's call in the BB limpers spot, and a `*` after
 the letter when another action is also OK (the feedback's "also OK" rule). Screen readers hear the action in
 words, e.g. "K9s Fold (Call also OK)", so the action never relies on colour. Cells use the colour tokens
-`--action-raise`, `--action-call` (K too) and `--action-fold` in `:root` of `src/ui/app.css`.
+`--action-raise`, `--action-call` (K too) and `--action-fold` in `:root` of `src/ui/app.css`. `ChartGrid` is
+shared with the Advanced feedback, which shows it compact with the learner's hand outlined.
 
 Home's "Progress" entry opens `#/progress` (`src/ui/Progress.tsx`, figures in `src/core/mastery/mastery.ts`). It
 states "Progress is stored on this device only." and "Safari can clear this data when the app goes unopened for
