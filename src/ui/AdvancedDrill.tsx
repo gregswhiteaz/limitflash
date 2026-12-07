@@ -3,16 +3,20 @@ import { ANSWER_NAMES, chartAnswerText, legalAnswers, type Answer } from '../cor
 import { readCell } from '../core/chart/full-ring';
 import type { DealtAdvancedCard } from '../core/deal/advanced-card';
 import { dealLevelCard } from '../core/deal/level-deal';
+import { buildAdvancedDeck, type AdvancedDeckCard } from '../core/deck/deck';
 import { gradeAdvanced, type Grade } from '../core/grade/grade';
 import { unlockedLevels } from '../core/level/level';
 import { actionLine } from '../core/prior-action/action-line';
-import { clockSeed, createRandom } from '../core/random/random';
+import { clockSeed, createRandom, nextAppSeed } from '../core/random/random';
 import { advancedReason } from '../core/reason/reason';
 import { buildAnswerRecord, type AnswerRecord } from '../core/record/answer-record';
+import { DEFAULT_SETTINGS } from '../core/settings/settings';
 import { PlayingCard } from './cards/PlayingCard';
+import { useDeckRun } from './deck-run';
 import { Feedback } from './Feedback';
 import { isGuardedTap, useTapGuard } from './tap-guard';
 import { StoredAnswersContext } from './stored-answers';
+import { StoredProgressContext } from './stored-progress';
 import { TableDiagram } from './TableDiagram';
 
 /** What the feedback step receives once per answered card. */
@@ -119,9 +123,91 @@ export interface AdvancedDrillProps {
   readonly card?: DealtAdvancedCard;
   /** The feedback step. Called exactly once per card, with the graded record. */
   readonly onAnswered?: (answered: AdvancedAnswered) => void;
+  /** Test hook for deck mode: called once per deck; default nextAppSeed. */
+  readonly seeds?: () => number;
 }
 
-export function AdvancedDrill({ seed, card, onAnswered }: AdvancedDrillProps): JSX.Element {
+/** With `seed` or `card` (test hooks): the seeded one-card stream, storing nothing. Otherwise (the route): a stored
+ *  20-card deck from the unlocked levels (TASK-7.15 D-5). */
+export function AdvancedDrill({
+  seed,
+  card,
+  onAnswered,
+  seeds = nextAppSeed,
+}: AdvancedDrillProps): JSX.Element {
+  return seed !== undefined || card !== undefined ? (
+    <AdvancedStream seed={seed} card={card} onAnswered={onAnswered} />
+  ) : (
+    <AdvancedDeck seeds={seeds} onAnswered={onAnswered} />
+  );
+}
+
+function AdvancedDeck({
+  seeds,
+  onAnswered,
+}: {
+  readonly seeds: () => number;
+  readonly onAnswered?: (answered: AdvancedAnswered) => void;
+}): JSX.Element {
+  const answers = useContext(StoredAnswersContext);
+  const { schedules } = useContext(StoredProgressContext);
+  const run = useDeckRun<AdvancedDeckCard, Answer>({
+    mode: 'advanced',
+    build: (seed, now) =>
+      buildAdvancedDeck({
+        size: DEFAULT_SETTINGS.deckSize,
+        schedules,
+        unlocked: unlockedLevels(answers),
+        now,
+        seed,
+      }),
+    seeds,
+  });
+  // After the first Continue, each new card's answers start guarded (a double-click on Continue).
+  const [continued, setContinued] = useState(false);
+  const { card: shown, pick } = run;
+
+  const answer = (a: Answer): void => {
+    const record = buildAnswerRecord({
+      mode: 'advanced',
+      hand: shown.hand,
+      cards: shown.cards,
+      spot: shown.spot,
+      answer: a,
+      answerMs: run.elapsed(),
+      answeredAt: Date.now(),
+      deckId: run.record.id,
+      lessonId: null,
+    });
+    const grade = gradeAdvanced(shown.spot, shown.hand, a);
+    run.answer(a, record, () => onAnswered?.({ card: shown, grade, record }));
+  };
+
+  const onContinue = (): void => {
+    run.next();
+    setContinued(true);
+  };
+
+  return (
+    <>
+      <AdvancedCardView card={shown} pick={pick} onAnswer={answer} guardAnswers={continued} />
+      {pick !== undefined && (
+        <AdvancedFeedback
+          card={shown}
+          pick={pick}
+          grade={gradeAdvanced(shown.spot, shown.hand, pick)}
+          onContinue={onContinue}
+        />
+      )}
+    </>
+  );
+}
+
+function AdvancedStream({
+  seed,
+  card,
+  onAnswered,
+}: Omit<AdvancedDrillProps, 'seeds'>): JSX.Element {
   const answers = useContext(StoredAnswersContext);
   // One stream per screen open; each Continue deals the next card from it.
   const [drill, setDrill] = useState(() => {

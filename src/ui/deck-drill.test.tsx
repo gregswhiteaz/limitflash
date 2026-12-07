@@ -1,0 +1,375 @@
+// @vitest-environment happy-dom
+import { IDBFactory } from 'fake-indexeddb';
+import { act, useContext, useEffect, type ReactNode } from 'react';
+import { createRoot, type Root } from 'react-dom/client';
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { formatCard } from '../core/cards/cards';
+import { dealRandomBasicCard } from '../core/deal/basic-deal';
+import { dealLevelCard } from '../core/deal/level-deal';
+import { buildBasicDeck, type BasicDeckCard } from '../core/deck/deck';
+import { startDeckRecord, unfinishedDeckOf } from '../core/deck/deck-record';
+import { gradeBasic } from '../core/grade/grade';
+import { createRandom } from '../core/random/random';
+import type { AnswerRecord } from '../core/record/answer-record';
+import {
+  cardKey,
+  scheduleAnswer,
+  schedulesFrom,
+  type CardSchedule,
+} from '../core/schedule/schedule';
+import { TIER_NAMES, TIERS, tierOf, type Tier } from '../core/tier/tier';
+import { createAppStorage } from '../storage/app-storage';
+import { createMemoryProgressStore } from '../storage/memory-store';
+import { openProgressStore, type ProgressStore } from '../storage/progress-store';
+import { AdvancedDrill } from './AdvancedDrill';
+import { BasicDrill } from './BasicDrill';
+import { StorageGate } from './StorageGate';
+import { StoredAnswersContext } from './stored-answers';
+import { StoredProgressContext, StoredProgressProvider } from './stored-progress';
+
+// TASK-7.15: deck mode of the drill screens (slot, rollover, write failures, pending saves, session refresh).
+
+(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+
+const T = 1767225600000;
+
+let root: Root | undefined;
+let container: HTMLElement | undefined;
+
+function cleanup(): void {
+  act(() => root?.unmount());
+  container?.remove();
+  root = undefined;
+  container = undefined;
+}
+
+beforeEach(() => {
+  vi.spyOn(Date, 'now').mockReturnValue(T);
+});
+
+afterEach(() => {
+  cleanup();
+  vi.restoreAllMocks();
+});
+
+function mount(node: ReactNode): HTMLElement {
+  cleanup();
+  const el = document.createElement('div');
+  document.body.append(el);
+  container = el;
+  const r = createRoot(el);
+  root = r;
+  act(() => r.render(node));
+  return el;
+}
+
+async function settle(): Promise<void> {
+  await act(async () => {
+    for (let i = 0; i < 20; i++) await new Promise<void>((resolve) => setTimeout(resolve, 0));
+  });
+}
+
+const seedsOf = (...seeds: number[]) => {
+  const queue = [...seeds];
+  return () => {
+    const seed = queue.shift();
+    if (seed === undefined) throw new Error('no seed left');
+    return seed;
+  };
+};
+
+const status = (el: HTMLElement) => el.querySelector('[role="status"]');
+const buttonByText = (el: HTMLElement, text: string) =>
+  [...el.querySelectorAll('button')].find((b) => b.textContent === text);
+const shownCodes = (el: HTMLElement) =>
+  [...el.querySelectorAll('ul[aria-label="Hole cards"] [data-card]')].map((n) =>
+    n.getAttribute('data-card'),
+  );
+const codesOf = (card: { cards: readonly number[] }) => card.cards.map(formatCard);
+
+function click(el: Element | null | undefined): void {
+  expect(el).toBeTruthy();
+  act(() => (el as HTMLElement).click());
+}
+
+/** A tier that grades `hand` Wrong. */
+const wrongTier = (hand: string): Tier =>
+  TIERS.find((t) => gradeBasic(hand, t).grade === 'wrong') ?? 'trash';
+
+/** The session state the drill's provider holds, as last rendered. */
+const session: {
+  answers: readonly AnswerRecord[];
+  schedules: ReadonlyMap<string, CardSchedule>;
+} = { answers: [], schedules: new Map() };
+
+function Probe(): null {
+  const answers = useContext(StoredAnswersContext);
+  const { schedules } = useContext(StoredProgressContext);
+  useEffect(() => {
+    session.answers = answers;
+    session.schedules = schedules;
+  });
+  return null;
+}
+
+function inProvider(store: ProgressStore, drill: ReactNode): ReactNode {
+  return (
+    <StoredProgressProvider store={store} answers={[]} schedules={new Map()}>
+      <Probe />
+      {drill}
+    </StoredProgressProvider>
+  );
+}
+
+it('the unfinished-deck slot holds the 20 cards and the count answered', async () => {
+  const store = createMemoryProgressStore();
+  const el = mount(inProvider(store, <BasicDrill seeds={seedsOf(3)} />));
+  await settle();
+  const deck = buildBasicDeck({ size: 20, schedules: new Map(), now: T, seed: 3 });
+  const record = startDeckRecord('basic', 20, T, 3);
+  const slot = (await store.readSlot('unfinishedDeck')) as { cards: { key: string }[] };
+  expect(slot).toEqual(unfinishedDeckOf(record, deck, 0));
+  expect(slot.cards.map((c) => c.key)).toEqual(deck.map((c) => c.key));
+  expect(slot.cards).toHaveLength(20);
+
+  for (let i = 0; i < 2; i++) {
+    click(buttonByText(el, 'Playable'));
+    await settle();
+    click(buttonByText(el, 'Continue'));
+    await settle();
+  }
+  expect(await store.readSlot('unfinishedDeck')).toEqual(unfinishedDeckOf(record, deck, 2));
+});
+
+it('Continue after the 20th card starts a new deck built from the refreshed schedules', async () => {
+  const store = createMemoryProgressStore();
+  const el = mount(inProvider(store, <BasicDrill seeds={seedsOf(11, 12)} />));
+  await settle();
+  const deck1 = buildBasicDeck({ size: 20, schedules: new Map(), now: T, seed: 11 });
+  const expected = new Map<string, CardSchedule>();
+  for (const [i, card] of deck1.entries()) {
+    expect(shownCodes(el), `card ${i}`).toEqual(codesOf(card));
+    const tier = i < 5 ? wrongTier(card.hand) : tierOf(card.hand);
+    click(buttonByText(el, TIER_NAMES[tier]));
+    await settle();
+    expect(status(el), `card ${i}`).not.toBeNull();
+    expected.set(card.key, scheduleAnswer(undefined, gradeBasic(card.hand, tier).grade, T));
+    click(buttonByText(el, 'Continue'));
+    await settle();
+  }
+  expect(session.schedules).toEqual(expected);
+  expect(await store.readEntries('schedules')).toEqual(expected);
+
+  const deck2 = buildBasicDeck({ size: 20, schedules: expected, now: T, seed: 12 });
+  const next = deck2[0] as BasicDeckCard;
+  expect(shownCodes(el)).toEqual(codesOf(next));
+  expect(next.origin).toBe('due');
+  expect(deck1.slice(0, 5).map((c) => c.hand)).toContain(next.hand);
+  expect(deck2.slice(0, 5).map((c) => c.key)).toEqual(
+    deck1
+      .slice(0, 5)
+      .map((c) => c.key)
+      .sort(),
+  );
+
+  expect(await store.readDecks()).toEqual([
+    startDeckRecord('basic', 20, T, 11),
+    startDeckRecord('basic', 20, T, 12),
+  ]);
+  const slot = (await store.readSlot('unfinishedDeck')) as { deckId: string; position: number };
+  expect(slot).toEqual(unfinishedDeckOf(startDeckRecord('basic', 20, T, 12), deck2, 0));
+  expect(slot.deckId).toBe('deck-1767225600000-12');
+  expect(slot.position).toBe(0);
+  expect(await store.readAnswers()).toHaveLength(20);
+}, 30_000);
+
+it('a rejected write is logged and the deck goes on', async () => {
+  const error = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+  const memory = createMemoryProgressStore();
+  const diskFull = new Error('disk full');
+  const failing: ProgressStore = { ...memory, addAnswer: () => Promise.reject(diskFull) };
+  const deck = buildBasicDeck({ size: 20, schedules: new Map(), now: T, seed: 21 });
+  let el = mount(inProvider(failing, <BasicDrill seeds={seedsOf(21)} />));
+  await settle();
+  click(buttonByText(el, 'Premium'));
+  await settle();
+  expect(status(el)).not.toBeNull();
+  expect(error).toHaveBeenCalledExactlyOnceWith('Answer could not be saved', diskFull);
+  expect(await memory.readEntries('schedules')).toEqual(new Map());
+  expect(await memory.readSlot('unfinishedDeck')).toMatchObject({ position: 0 });
+  expect(session.answers).toEqual([]);
+  expect(session.schedules).toEqual(new Map());
+  click(buttonByText(el, 'Continue'));
+  await settle();
+  expect(status(el)).toBeNull();
+  expect(shownCodes(el)).toEqual(codesOf(deck[1] as BasicDeckCard));
+
+  error.mockClear();
+  const other = createMemoryProgressStore();
+  const deckFails: ProgressStore = { ...other, putDeck: () => Promise.reject(diskFull) };
+  el = mount(inProvider(deckFails, <BasicDrill seeds={seedsOf(22)} />));
+  await settle();
+  expect(error).toHaveBeenCalledExactlyOnceWith('Deck progress could not be saved', diskFull);
+  click(buttonByText(el, 'Premium'));
+  await settle();
+  expect(status(el)).not.toBeNull();
+  expect(await other.readAnswers()).toHaveLength(1);
+  expect((await other.readAnswers())[0]?.deckId).toBe('deck-1767225600000-22');
+});
+
+it('a second answer while the first is saving is ignored', async () => {
+  const memory = createMemoryProgressStore();
+  let release = (): void => undefined;
+  const held = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  const store: ProgressStore = {
+    ...memory,
+    addAnswer: async (record) => {
+      await held;
+      await memory.addAnswer(record);
+    },
+  };
+  const el = mount(inProvider(store, <BasicDrill seeds={seedsOf(41)} />));
+  await settle();
+  click(buttonByText(el, 'Premium'));
+  click(buttonByText(el, 'Trash'));
+  // Enter on a focused button activates it with a detail-0 click.
+  act(() => {
+    buttonByText(el, 'Strong')?.dispatchEvent(
+      new MouseEvent('click', { bubbles: true, cancelable: true, detail: 0 }),
+    );
+  });
+  await settle();
+  expect(status(el)).toBeNull();
+  release();
+  await settle();
+  const answers = await memory.readAnswers();
+  expect(answers).toHaveLength(1);
+  expect(answers[0]?.answer).toBe('premium');
+  const feedback = el.querySelector('section[aria-label="Feedback"]');
+  expect(feedback?.textContent).toContain('Your pick');
+  expect(feedback?.textContent).toContain('Premium');
+  expect(feedback?.textContent).not.toContain('Trash');
+});
+
+it('only valid stored schedules feed the deck', async () => {
+  const error = vi.spyOn(console, 'error');
+  const factory = new IDBFactory();
+  const raw = new Map<string, unknown>([
+    ['basic:AA', { box: 1, dueAt: 5, answeredAt: 5 }],
+    ['basic:KK', { due: 5, step: 2 }],
+    ['basic:QQ', 1],
+  ]);
+  const seeding = openProgressStore(factory);
+  await seeding.putEntry('schedules', 'basic:AA', { box: 1, dueAt: 5, answeredAt: 5 });
+  await seeding.putEntry('schedules', 'basic:KK', { due: 5, step: 2 });
+  await seeding.putEntry('schedules', 'basic:QQ', 1);
+  seeding.close();
+
+  const el = mount(
+    <StorageGate storage={createAppStorage(openProgressStore(factory))}>
+      <BasicDrill seeds={seedsOf(51)} />
+    </StorageGate>,
+  );
+  await settle();
+  const deck = buildBasicDeck({ size: 20, schedules: schedulesFrom(raw), now: T, seed: 51 });
+  expect(deck[0]?.hand).toBe('AA');
+  expect(deck[0]?.origin).toBe('due');
+  expect(shownCodes(el)).toEqual(codesOf(deck[0] as BasicDeckCard));
+  expect(shownCodes(el).map((c) => c?.charAt(0))).toEqual(['A', 'A']);
+
+  await settle();
+  const reader = openProgressStore(factory);
+  const slot = (await reader.readSlot('unfinishedDeck')) as { cards: { key: string }[] };
+  expect(slot.cards.map((c) => c.key)).toEqual(deck.map((c) => c.key));
+  reader.close();
+  expect(error).not.toHaveBeenCalled();
+});
+
+it('a card answered Wrong is due first in the next deck of the session', async () => {
+  const store = createMemoryProgressStore();
+  const tree = (key: string, seed: number) =>
+    inProvider(store, <BasicDrill key={key} seeds={seedsOf(seed)} />);
+  const el = mount(tree('first', 61));
+  await settle();
+  const card = buildBasicDeck({
+    size: 20,
+    schedules: new Map(),
+    now: T,
+    seed: 61,
+  })[0] as BasicDeckCard;
+  click(buttonByText(el, TIER_NAMES[wrongTier(card.hand)]));
+  await settle();
+  const key = cardKey(card.hand, null);
+  const wrong = { box: 1, dueAt: T, answeredAt: T };
+  expect(session.schedules.get(key)).toEqual(wrong);
+  expect((await store.readEntries('schedules')).get(key)).toEqual(wrong);
+
+  act(() => root?.render(tree('second', 62)));
+  await settle();
+  const next = buildBasicDeck({ size: 20, schedules: session.schedules, now: T, seed: 62 })[0];
+  expect(next).toMatchObject({ hand: card.hand, origin: 'due' });
+  const slot = (await store.readSlot('unfinishedDeck')) as {
+    deckId: string;
+    cards: { key: string }[];
+  };
+  expect(slot.deckId).toBe('deck-1767225600000-62');
+  expect(slot.cards[0]?.key).toBe(key);
+  expect(shownCodes(el)).toEqual(codesOf(next as BasicDeckCard));
+});
+
+it('test-hook drills deal the seeded stream and write nothing', async () => {
+  const memory = createMemoryProgressStore();
+  const spied: ProgressStore = {
+    ...memory,
+    addAnswer: vi.fn(memory.addAnswer),
+    putDeck: vi.fn(memory.putDeck),
+    putEntry: vi.fn(memory.putEntry),
+    writeSlot: vi.fn(memory.writeSlot),
+    clearProgress: vi.fn(memory.clearProgress),
+    writePersistentStorage: vi.fn(memory.writePersistentStorage),
+  };
+
+  let el = mount(inProvider(spied, <BasicDrill seed={1} />));
+  const basic = createRandom(1);
+  for (let i = 0; i < 3; i++) {
+    expect(shownCodes(el), `basic card ${i}`).toEqual(codesOf(dealRandomBasicCard(basic)));
+    click(buttonByText(el, 'Premium'));
+    expect(status(el)).not.toBeNull();
+    click(buttonByText(el, 'Continue'));
+  }
+
+  el = mount(inProvider(spied, <AdvancedDrill seed={1} />));
+  const advanced = createRandom(1);
+  for (let i = 0; i < 3; i++) {
+    expect(shownCodes(el), `advanced card ${i}`).toEqual(codesOf(dealLevelCard(advanced, [1])));
+    click(el.querySelector('[role="group"][aria-label="Your action"] button'));
+    expect(status(el)).not.toBeNull();
+    click(buttonByText(el, 'Continue'));
+  }
+  await settle();
+
+  for (const write of [
+    spied.addAnswer,
+    spied.putDeck,
+    spied.putEntry,
+    spied.writeSlot,
+    spied.clearProgress,
+    spied.writePersistentStorage,
+  ]) {
+    expect(write).not.toHaveBeenCalled();
+  }
+  expect(await memory.readAnswers()).toEqual([]);
+  expect(await memory.readDecks()).toEqual([]);
+});
+
+it('outside a StorageGate a deck drill stores nothing and shows the feedback at once', () => {
+  const deck = buildBasicDeck({ size: 20, schedules: new Map(), now: T, seed: 71 });
+  const el = mount(<BasicDrill seeds={seedsOf(71)} />);
+  expect(shownCodes(el)).toEqual(codesOf(deck[0] as BasicDeckCard));
+  click(buttonByText(el, 'Premium'));
+  expect(status(el)).not.toBeNull();
+  click(buttonByText(el, 'Continue'));
+  expect(shownCodes(el)).toEqual(codesOf(deck[1] as BasicDeckCard));
+});

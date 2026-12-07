@@ -12,7 +12,7 @@ import { DAY_MS } from '../core/schedule/schedule';
 import type { Tier } from '../core/tier/tier';
 import { createMemoryProgressStore } from './memory-store';
 import { openProgressStore, type ProgressStore } from './progress-store';
-import { storeAnswer } from './store-answer';
+import { storeAnswer, storeSchedule } from './store-answer';
 
 const T = Date.parse('2026-01-10T12:00:00Z');
 
@@ -75,4 +75,31 @@ it('storeAnswer reschedules a card whose stored schedule is invalid', async () =
     expect(error).toHaveBeenCalledWith('Stored schedule is invalid; rescheduling', 'basic:QQ');
     error.mockRestore();
   }
+});
+
+it("storeSchedule moves the card's schedule without adding a record", async () => {
+  const wrong = record('basic', '72o', 'premium');
+  expect(wrong.grade).toBe('wrong');
+  for (const store of [
+    createMemoryProgressStore(),
+    openProgressStore(new IDBFactory(), 'lf-store-schedule'),
+  ]) {
+    expect(await storeSchedule(store, wrong)).toEqual({ box: 1, dueAt: T, answeredAt: T });
+    expect(await store.readAnswers()).toEqual([]);
+    expect((await store.readEntries('schedules')).get('basic:72o')).toEqual({
+      box: 1,
+      dueAt: T,
+      answeredAt: T,
+    });
+  }
+
+  const error = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+  const store = createMemoryProgressStore();
+  await store.putEntry('schedules', 'basic:72o', { due: 1 });
+  expect(await storeSchedule(store, wrong)).toEqual({ box: 1, dueAt: T, answeredAt: T });
+  expect(error).toHaveBeenCalledExactlyOnceWith(
+    'Stored schedule is invalid; rescheduling',
+    'basic:72o',
+  );
+  expect(await store.readAnswers()).toEqual([]);
 });

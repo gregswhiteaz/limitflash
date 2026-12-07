@@ -1,6 +1,7 @@
 // REQ-043.1: the app's on-device store. Database `limitflash`; its version is the schema version (REQ-043.3), which
 // APP_SCHEMA's migration steps bring every store up to (TASK-2.6).
 
+import type { DeckRecord } from '../core/deck/deck-record';
 import type { AnswerRecord } from '../core/record/answer-record';
 import { checkSchema, runMigrations, type Schema } from './migrations';
 import {
@@ -35,6 +36,10 @@ export interface ProgressStore extends PersistentStorageReader, PersistentStorag
   addAnswer(record: AnswerRecord): Promise<void>;
   /** Every stored answer record, in the order they were added. */
   readAnswers(): Promise<AnswerRecord[]>;
+  /** Puts `record` in the decks store (replacing the record with its id); resolves once committed. */
+  putDeck(record: DeckRecord): Promise<void>;
+  /** Every stored deck record, in id order. Unvalidated (TASK-7.6 validates on read). */
+  readDecks(): Promise<StoredValue[]>;
   /** Puts `value` under `key` in `store` (replacing any value there). */
   putEntry(store: KeyedStore, key: string, value: StoredValue): Promise<void>;
   /** Every entry of `store`, keys in ascending order. */
@@ -199,6 +204,8 @@ export function openProgressStore(
     addAnswer: (record) => write(ANSWERS_STORE, record, undefined, true),
     readAnswers: () =>
       read(ANSWERS_STORE, (answers) => answers.getAll() as IDBRequest<AnswerRecord[]>),
+    putDeck: (record) => write(DECKS_STORE, record),
+    readDecks: () => read(DECKS_STORE, (decks) => decks.getAll() as IDBRequest<StoredValue[]>),
     putEntry: (store, key, value) => write(store, value, key),
     readEntries: async (store) => {
       const objects = (await db()).transaction(store, 'readonly').objectStore(store);

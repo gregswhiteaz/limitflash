@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type JSX, type ReactNode } from 'react';
 import { appStorage, type AppStorage, type StorageState } from '../storage/app-storage';
 import { LessonTicksProvider } from './lesson-ticks';
-import { StoredAnswersContext } from './stored-answers';
+import { StoredProgressProvider } from './stored-progress';
 
 export interface StorageGateProps {
   readonly storage?: AppStorage;
@@ -52,9 +52,13 @@ export function StorageGate({
   switch (view.kind) {
     case 'loaded':
       return (
-        <StoredAnswersContext.Provider value={view.progress.answers}>
+        <StoredProgressProvider
+          store={storage.current()}
+          answers={view.progress.answers}
+          schedules={view.progress.schedules}
+        >
           <LessonTicksProvider stored={view.progress.lessonTicks}>{children}</LessonTicksProvider>
-        </StoredAnswersContext.Provider>
+        </StoredProgressProvider>
       );
     case 'unavailable':
       return (
@@ -62,9 +66,13 @@ export function StorageGate({
           <header className="storage-notice">
             <p role="status">Progress won't be saved on this device</p>
           </header>
-          <StoredAnswersContext.Provider value={view.progress.answers}>
+          <StoredProgressProvider
+            store={storage.current()}
+            answers={view.progress.answers}
+            schedules={view.progress.schedules}
+          >
             <LessonTicksProvider stored={view.progress.lessonTicks}>{children}</LessonTicksProvider>
-          </StoredAnswersContext.Provider>
+          </StoredProgressProvider>
         </>
       );
     case 'unreadable':

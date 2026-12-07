@@ -1,19 +1,38 @@
 import { expect, test } from '@playwright/test';
 import { formatCard } from '../src/core/cards/cards';
 import { HAND_CLASSES } from '../src/core/chart/hand-class';
-import { dealRandomBasicCard } from '../src/core/deal/basic-deal';
-import { clockSeed, createRandom } from '../src/core/random/random';
+import { buildBasicDeck } from '../src/core/deck/deck';
+import { gradeBasic } from '../src/core/grade/grade';
+import { clockSeed } from '../src/core/random/random';
+import { scheduleAnswer, type CardSchedule } from '../src/core/schedule/schedule';
 import { TIER_NAMES, TIERS } from '../src/core/tier/tier';
 import { expectOnlyOrigin, recordRequestOrigins } from './support/layout';
 
+// The route plays 20-card decks (TASK-7.15): deck 1 has seed clockSeed(FIXED_TIME_MS); after its 20th card a
+// second deck (seed clockSeed(FIXED_TIME_MS + 1)) is built from the schedules of deck 1's answers.
 const FIXED_TIME_MS = Date.UTC(2026, 0, 1); // 1767225600000; clockSeed → 1994041344
 const CARD_COUNT = 30;
+const DECK_SIZE = 20;
 
 function expectedCodes(): string[][] {
-  const random = createRandom(clockSeed(FIXED_TIME_MS));
-  return Array.from({ length: CARD_COUNT }, () =>
-    dealRandomBasicCard(random).cards.map(formatCard),
-  );
+  const deck1 = buildBasicDeck({
+    size: DECK_SIZE,
+    schedules: new Map(),
+    now: FIXED_TIME_MS,
+    seed: clockSeed(FIXED_TIME_MS),
+  });
+  const schedules = new Map<string, CardSchedule>();
+  for (const [i, card] of deck1.entries()) {
+    const { grade } = gradeBasic(card.hand, TIERS[i % TIERS.length] ?? 'premium');
+    schedules.set(card.key, scheduleAnswer(schedules.get(card.key), grade, FIXED_TIME_MS));
+  }
+  const deck2 = buildBasicDeck({
+    size: DECK_SIZE,
+    schedules,
+    now: FIXED_TIME_MS,
+    seed: clockSeed(FIXED_TIME_MS + 1),
+  });
+  return [...deck1, ...deck2].slice(0, CARD_COUNT).map((card) => card.cards.map(formatCard));
 }
 
 /** Class of two shown card codes, higher rank first: 'TT', 'K6s', 'K7o'. */

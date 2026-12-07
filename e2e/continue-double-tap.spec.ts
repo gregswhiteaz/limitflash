@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { formatCard } from '../src/core/cards/cards';
-import { dealRandomBasicCard } from '../src/core/deal/basic-deal';
-import { clockSeed, createRandom } from '../src/core/random/random';
+import { buildBasicDeck } from '../src/core/deck/deck';
+import { clockSeed } from '../src/core/random/random';
 
 // TASK-6.11: a quick double-click on Continue never answers the next card (500 ms guard on its answers).
 
@@ -11,10 +11,14 @@ const TIER_TEXTS = ['Premium', 'Strong', 'Playable', 'Speculative', 'Trash'];
 test('a double-click on Continue deals the next card without answering it and a later tap answers it', async ({
   page,
 }) => {
-  const random = createRandom(clockSeed(FIXED_TIME_MS));
-  const [deal1, deal2] = Array.from({ length: 2 }, () =>
-    dealRandomBasicCard(random).cards.map(formatCard),
-  );
+  const [deal1, deal2] = buildBasicDeck({
+    size: 20,
+    schedules: new Map(),
+    now: FIXED_TIME_MS,
+    seed: clockSeed(FIXED_TIME_MS),
+  })
+    .slice(0, 2)
+    .map((card) => card.cards.map(formatCard));
   const holeCards = page.locator('ul[aria-label="Hole cards"] [data-card]');
   const shownCodes = () =>
     holeCards.evaluateAll((nodes) => nodes.map((node) => node.getAttribute('data-card') ?? ''));

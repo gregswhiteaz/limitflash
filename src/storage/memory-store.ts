@@ -1,11 +1,13 @@
 // REQ-043.5: the in-memory ProgressStore used when IndexedDB is unavailable. Data lasts until the app closes.
 // Values are copied on write and on read, as IndexedDB copies them (A-12).
 
+import type { DeckRecord } from '../core/deck/deck-record';
 import type { AnswerRecord } from '../core/record/answer-record';
 import type { KeyedStore, ProgressSlot, ProgressStore, StoredValue } from './progress-store';
 
 export function createMemoryProgressStore(): ProgressStore {
   const answers: AnswerRecord[] = [];
+  const decks = new Map<string, DeckRecord>();
   const entries = new Map<KeyedStore, Map<string, StoredValue>>([
     ['schedules', new Map()],
     ['lessonTicks', new Map()],
@@ -20,6 +22,14 @@ export function createMemoryProgressStore(): ProgressStore {
       answers.push(structuredClone(record));
     },
     readAnswers: async () => structuredClone(answers),
+    putDeck: async (record) => {
+      decks.set(record.id, structuredClone(record));
+    },
+    readDecks: async () => {
+      const sorted = [...decks].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
+      // Deck records are plain JSON data.
+      return structuredClone(sorted.map(([, record]) => record)) as unknown as StoredValue[];
+    },
     putEntry: async (store, key, value) => {
       entriesOf(store).set(key, structuredClone(value));
     },
@@ -38,6 +48,7 @@ export function createMemoryProgressStore(): ProgressStore {
     ready: async () => undefined,
     clearProgress: async (keepSettings) => {
       answers.length = 0;
+      decks.clear();
       for (const store of entries.values()) store.clear();
       for (const slot of [...slots.keys()]) {
         if (!keepSettings || slot !== 'settings') slots.delete(slot);

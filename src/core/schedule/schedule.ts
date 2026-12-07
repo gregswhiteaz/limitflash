@@ -115,3 +115,16 @@ export function isCardSchedule(value: unknown): value is CardSchedule {
   const { box, dueAt, answeredAt } = value as Record<string, unknown>;
   return (BOXES as readonly unknown[]).includes(box) && isEpochMs(dueAt) && isEpochMs(answeredAt);
 }
+
+/** The loaded entries whose value passes isCardSchedule, in input order, as new objects; the rest are dropped
+ *  (TASK-7.15 A-3). Never throws. */
+export function schedulesFrom(entries: ReadonlyMap<string, unknown>): Map<string, CardSchedule> {
+  const schedules = new Map<string, CardSchedule>();
+  for (const [key, value] of entries) {
+    if (isCardSchedule(value)) {
+      const { box, dueAt, answeredAt } = value;
+      schedules.set(key, { box, dueAt, answeredAt });
+    }
+  }
+  return schedules;
+}

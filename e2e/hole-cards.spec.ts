@@ -1,11 +1,11 @@
 import { expect, test, type Locator } from '@playwright/test';
 import { formatCard } from '../src/core/cards/cards';
-import { dealRandomBasicCard } from '../src/core/deal/basic-deal';
-import { clockSeed, createRandom } from '../src/core/random/random';
+import { buildBasicDeck } from '../src/core/deck/deck';
+import { clockSeed } from '../src/core/random/random';
 import { TIER_NAMES, TIERS } from '../src/core/tier/tier';
 import { expectDrillCardFits, expectOnlyOrigin, recordRequestOrigins } from './support/layout';
 
-const FIXED_TIME_MS = Date.UTC(2026, 0, 1) + 735; // 1767225600735; clockSeed → 1994042079 deals As Kh
+const FIXED_TIME_MS = Date.UTC(2026, 0, 1) + 4276; // 1767225604276; clockSeed → 1994045620: deck card 0 is As Kh
 const MIN_INDEX_PX = 28;
 const IMAGE_URL = /\.(png|jpe?g|gif|webp|avif|svg|ico)(\?|#|$)/i;
 
@@ -45,9 +45,13 @@ async function expectCornerIndices(card: Locator, rank: string, suit: string): P
 test('a dealt As Kh is drawn in code with big corner indices, no image request, and fits in view with all five answers', async ({
   page,
 }) => {
-  expect(dealRandomBasicCard(createRandom(clockSeed(FIXED_TIME_MS))).cards.map(formatCard)).toEqual(
-    ['As', 'Kh'],
-  );
+  const [first] = buildBasicDeck({
+    size: 20,
+    schedules: new Map(),
+    now: FIXED_TIME_MS,
+    seed: clockSeed(FIXED_TIME_MS),
+  });
+  expect(first?.cards.map(formatCard)).toEqual(['As', 'Kh']);
 
   await page.clock.setFixedTime(FIXED_TIME_MS);
   const origins = recordRequestOrigins(page);

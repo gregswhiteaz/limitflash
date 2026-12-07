@@ -1,12 +1,17 @@
-import { useRef, useState, type JSX } from 'react';
+import { useContext, useRef, useState, type JSX } from 'react';
 import type { HandClass } from '../core/chart/hand-class';
 import { BASIC_CARD_SET, dealRandomBasicCard, type BasicCard } from '../core/deal/basic-deal';
+import { buildBasicDeck, type BasicDeckCard } from '../core/deck/deck';
 import { gradeBasic } from '../core/grade/grade';
-import { clockSeed, createRandom } from '../core/random/random';
+import { clockSeed, createRandom, nextAppSeed } from '../core/random/random';
 import { basicReason } from '../core/reason/reason';
+import { buildAnswerRecord } from '../core/record/answer-record';
+import { DEFAULT_SETTINGS } from '../core/settings/settings';
 import { TIER_NAMES, TIERS, tierOf, type Tier } from '../core/tier/tier';
 import { PlayingCard } from './cards/PlayingCard';
+import { useDeckRun } from './deck-run';
 import { Feedback } from './Feedback';
+import { StoredProgressContext } from './stored-progress';
 import { isGuardedTap, useTapGuard } from './tap-guard';
 
 export interface BasicDrillProps {
@@ -14,9 +19,53 @@ export interface BasicDrillProps {
   readonly seed?: number;
   /** Test hook; the route deals from all 169 classes. */
   readonly hands?: readonly HandClass[];
+  /** Test hook for deck mode: called once per deck; default nextAppSeed. */
+  readonly seeds?: () => number;
 }
 
-export function BasicDrill({ seed, hands }: BasicDrillProps): JSX.Element {
+/** With `seed` or `hands` (test hooks): the seeded one-card stream, storing nothing. Otherwise (the route): a
+ *  stored 20-card deck (TASK-7.15 D-5). */
+export function BasicDrill({ seed, hands, seeds = nextAppSeed }: BasicDrillProps): JSX.Element {
+  return seed !== undefined || hands !== undefined ? (
+    <BasicStream seed={seed} hands={hands} />
+  ) : (
+    <BasicDeck seeds={seeds} />
+  );
+}
+
+function BasicDeck({ seeds }: { readonly seeds: () => number }): JSX.Element {
+  const { schedules } = useContext(StoredProgressContext);
+  const run = useDeckRun<BasicDeckCard, Tier>({
+    mode: 'basic',
+    build: (seed, now) => buildBasicDeck({ size: DEFAULT_SETTINGS.deckSize, schedules, now, seed }),
+    seeds,
+  });
+  const { card } = run;
+
+  const onAnswer = (tier: Tier): void => {
+    const record = buildAnswerRecord({
+      mode: 'basic',
+      hand: card.hand,
+      cards: card.cards,
+      spot: null,
+      answer: tier,
+      answerMs: run.elapsed(),
+      answeredAt: Date.now(),
+      deckId: run.record.id,
+      lessonId: null,
+    });
+    run.answer(tier, record);
+  };
+
+  return (
+    <>
+      <h1>Basic drill</h1>
+      <BasicCardView card={card} pick={run.pick} onAnswer={onAnswer} onContinue={run.next} />
+    </>
+  );
+}
+
+function BasicStream({ seed, hands }: Omit<BasicDrillProps, 'seeds'>): JSX.Element {
   // One stream per screen open; each Continue deals the next card from it.
   const [drill, setDrill] = useState(() => {
     const random = createRandom(seed ?? clockSeed());

@@ -56,9 +56,10 @@ there; otherwise `routeTableErrors`, run by `src/ui/route-table.test.ts`, fails 
 The layout sweep also checks Home with all seven activities through test-only stub screens
 (`src/ui/stub-routes.tsx`), which never ship.
 
-Home's "Basic drill" entry opens `#/basic`, which deals one card through `src/core/deal/basic-deal.ts`
-with the seeded random source: a hand class picked from all 169, shown as two hole cards (suited hands
-share a suit, offsuit hands and pairs use two different suits). Under the cards are the five answers
+Home's "Basic drill" entry opens `#/basic`, which plays a 20-card deck built by `buildBasicDeck` in
+`src/core/deck/deck.ts` with the seeded random source: the cards due for review first, then new hand classes
+from all 169, each shown as two hole cards (suited hands share a suit, offsuit hands and pairs use two
+different suits). After the last card's Continue a new deck starts at once, built from the updated schedules. Under the cards are the five answers
 Premium, Strong, Playable, Speculative and Trash, and a pick is graded as Correct, Acceptable, Wrong or
 Wrong — Major.
 
@@ -74,7 +75,7 @@ A pick replaces the answers with feedback from `src/ui/Feedback.tsx`: the grade,
 "Hand's tier", one reason sentence, and a Continue button. The reason is "<Tier>: <definition>." for the
 hand's tier (never the pick), for example "Strong: opens from under the gun.". It is built by `basicReason` in
 `src/core/reason/reason.ts` from `TIER_NAMES` and `TIER_DEFINITIONS` in `src/core/tier/tier.ts`, the same
-strings lesson 1 shows. The next card is dealt from the same seeded stream only when the
+strings lesson 1 shows. The next card of the deck is shown only when the
 learner continues: Continue, a tap anywhere on the feedback, or Enter or Space. A tap in the first half second
 after answering is ignored, so a quick double tap on an answer never skips the feedback; Enter and Space are
 never delayed. Likewise, a tap on the answers in the first half second after Continue is ignored, so a quick
@@ -87,12 +88,13 @@ never relies on colour alone.
 The Basic card set is `BASIC_CARD_SET` in `src/core/deal/basic-deal.ts`: the 169 hand classes, each
 with a tier. `src/core/deal/basic-card-set.test.ts` checks the suit rule over 10,000 seeded deals, every
 suit pair in every family, and that one seed always deals the same cards. `e2e/basic-drill-seed.spec.ts`
-fixes the page clock with `page.clock.setFixedTime`, so `clockSeed()` gives a known seed, and checks that
-30 answered cards are exactly that seed's sequence.
+fixes the page clock with `page.clock.setFixedTime`, so each deck gets a known seed, and checks 30 cards
+across two decks: all 20 of the first deck, then the first 10 of the next, led by the cards due again.
 
-Home's "Advanced drill" entry opens `#/advanced`, which deals one card through `src/core/deal/level-deal.ts`
-with the seeded random source: a spot drawn uniformly from the drillable spots of the unlocked levels, a hand
-class and its two hole cards (Basic suit rules). A fresh install has only level 1 (unopened spots, UTG to BTN
+Home's "Advanced drill" entry opens `#/advanced`, which plays a 20-card deck built by `buildAdvancedDeck` in
+`src/core/deck/deck.ts` with the seeded random source: due cards first, then new cards, each a spot from the
+drillable spots of the unlocked levels, a hand class and its two hole cards (Basic suit rules). A level
+unlocked during a deck applies from the next deck built; the current deck's cards never change. A fresh install has only level 1 (unopened spots, UTG to BTN
 and SB); the next level unlocks at 90% Correct or Acceptable over the last 50 cards of the newest level,
 replayed from the answers stored on the device. The screen shows the hole cards and a 9-seat table
 diagram (`src/ui/TableDiagram.tsx`) with the learner's seat highlighted at the bottom, the dealer button
@@ -124,8 +126,8 @@ whatever was picked, for example "Raise (Call also OK)", and the BB's call again
 reason sentence naming the situation, the seat with its group, the chart's
 action and the hand in words, built by `advancedReason` in `src/core/reason/reason.ts`, for example
 "Facing a raise in HJ (Middle), re-raise with ace-king suited.". The reason is about the chart, so it is the
-same whatever was picked; the BB's call against limpers reads "check". Continue, a tap on the feedback, or Enter or Space deals the next Advanced card from the screen's seeded
-stream; it never advances on a timer, and the answer time of each card counts from when that card was shown.
+same whatever was picked; the BB's call against limpers reads "check". Continue, a tap on the feedback, or Enter or Space shows the deck's next Advanced
+card; it never advances on a timer, and the answer time of each card counts from when that card was shown.
 
 Each screen or state also adds one `SWEEP_STATES` entry in `e2e/layout-sweep.spec.ts`. For every entry
 the sweep runs axe, checks there is no horizontal scroll at 320, 375, 390, 768, 1024, 1280 and 1440 px,
@@ -201,6 +203,13 @@ Progress is stored only on this device, in the browser's IndexedDB database `lim
 sent anywhere. On first launch the app asks the browser once to keep its storage
 (`navigator.storage.persist`), records the answer and never asks again; it works whether or not the
 browser agrees.
+
+Each drill deck stores a deck record in the `decks` store when it starts (id `deck-<start ms>-<seed>`, mode,
+size 20, start time, no end time, status in-progress). Each answer record carries the deck id and is saved
+before its feedback is shown; the card's schedule and the unfinished-deck slot (the deck's card list and the
+count answered, in `progress/unfinishedDeck`) are then written in the background. If an answer can't be
+saved the error is logged and the feedback still shows. `e2e/deck-storage.spec.ts` answers 3 cards, closes
+the page and reads the records back.
 
 The code lives in `src/storage/` behind the `ProgressStore` interface (`src/storage/progress-store.ts`),
 which `src/core/` never imports. Unit tests run against fake-indexeddb, and

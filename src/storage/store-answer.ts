@@ -7,14 +7,23 @@ import {
 } from '../core/schedule/schedule';
 import { SCHEDULES_STORE, type ProgressStore } from './progress-store';
 
-/** Appends `record`, then moves its card's schedule with scheduleAnswer (grade = record.grade, now =
- *  record.answeredAt) and puts it. A stored value that is not a valid schedule counts as never answered.
- *  Resolves with the new schedule; rejects with the store's error (the record may already be stored). */
+/** Appends `record`, then stores its card's schedule (storeSchedule). Resolves with the new schedule; rejects with
+ *  the store's error (the record may already be stored). */
 export async function storeAnswer(
   store: ProgressStore,
   record: AnswerRecord,
 ): Promise<CardSchedule> {
   await store.addAnswer(record);
+  return storeSchedule(store, record);
+}
+
+/** Moves `record`'s card schedule with scheduleAnswer (grade = record.grade, now = record.answeredAt) and puts it;
+ *  appends no record. A stored value that is not a valid schedule counts as never answered. Resolves with the new
+ *  schedule; rejects with the store's error. */
+export async function storeSchedule(
+  store: ProgressStore,
+  record: AnswerRecord,
+): Promise<CardSchedule> {
   const key = cardKey(record.hand, record.spot);
   const stored = (await store.readEntries(SCHEDULES_STORE)).get(key);
   let previous: CardSchedule | undefined;

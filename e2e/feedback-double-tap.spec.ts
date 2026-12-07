@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { formatCard } from '../src/core/cards/cards';
-import { dealRandomBasicCard } from '../src/core/deal/basic-deal';
-import { clockSeed, createRandom } from '../src/core/random/random';
+import { buildBasicDeck } from '../src/core/deck/deck';
+import { clockSeed } from '../src/core/random/random';
 
 // TASK-6.10: a quick double tap on an answer never skips the feedback (500 ms tap guard in Feedback).
 
@@ -11,10 +11,14 @@ const TIER_TEXTS = ['Premium', 'Strong', 'Playable', 'Speculative', 'Trash'];
 test('a double-click on a Basic answer keeps the feedback and Continue then deals exactly the next card', async ({
   page,
 }) => {
-  const random = createRandom(clockSeed(FIXED_TIME_MS));
-  const [deal1, deal2, deal3] = Array.from({ length: 3 }, () =>
-    dealRandomBasicCard(random).cards.map(formatCard),
-  );
+  const [deal1, deal2, deal3] = buildBasicDeck({
+    size: 20,
+    schedules: new Map(),
+    now: FIXED_TIME_MS,
+    seed: clockSeed(FIXED_TIME_MS),
+  })
+    .slice(0, 3)
+    .map((card) => card.cards.map(formatCard));
   expect(deal2).not.toEqual(deal3);
   const holeCards = page.locator('ul[aria-label="Hole cards"] [data-card]');
   const shownCodes = () =>
