@@ -1,0 +1,31 @@
+import type { Page } from '@playwright/test';
+import type { AnswerRecord } from '../../src/core/record/answer-record';
+
+// TASK-9.1: give the app a stored answer history.
+
+/** Adds `records`, oldest first, to the `answers` store of the app's existing database through raw IndexedDB in
+ *  the page. The page must already have launched the app once; reload it afterwards. */
+export async function seedAnswers(page: Page, records: readonly AnswerRecord[]): Promise<void> {
+  await page.evaluate(
+    (values) =>
+      new Promise<void>((resolve, reject) => {
+        const open = indexedDB.open('limitflash');
+        open.onerror = () => reject(open.error);
+        open.onsuccess = () => {
+          const db = open.result;
+          const t = db.transaction(['answers'], 'readwrite');
+          const store = t.objectStore('answers');
+          for (const value of values) store.add(value);
+          t.oncomplete = () => {
+            db.close();
+            resolve();
+          };
+          t.onabort = () => {
+            db.close();
+            reject(t.error);
+          };
+        };
+      }),
+    records,
+  );
+}

@@ -70,6 +70,7 @@ it('Home lists Learn first, before Basic drill, and Learn opens the Learn screen
     ['Basic drill', '#/basic'],
     ['Advanced drill', '#/advanced'],
     ['Chart', '#/chart'],
+    ['Progress', '#/progress'],
   ]);
   expect(routeTableErrors(ROUTES)).toEqual([]);
 
@@ -90,6 +91,7 @@ it('Home lists Learn first, before Basic drill, and Learn opens the Learn screen
     ['Basic drill', '#/basic'],
     ['Advanced drill', '#/advanced'],
     ['Chart', '#/chart'],
+    ['Progress', '#/progress'],
   ]);
 });
 

@@ -31,6 +31,7 @@ import { SEVEN_STUB_ROUTES } from '../src/ui/stub-routes';
 import { LESSON_FIXTURES } from '../src/ui/advanced-fixtures';
 import { expectNoAxeViolations } from './support/axe';
 import { homeFixtureHtml, screenFixtureHtml } from './support/home-fixture';
+import { seedAnswers } from './support/seed-answers';
 import { seedUnreadableProgress, withoutIndexedDB } from './support/storage-faults';
 import {
   expectDrillCardFits,
@@ -1506,6 +1507,41 @@ const SWEEP_STATES: readonly SweepState[] = [
       }
 
       await expectInView(page, '.chart-picker select', name);
+    },
+  },
+  {
+    // TASK-9.1: Progress over the AC#5 history: 10 Correct LJ unopened, then 10 timed-out BB limpers answers.
+    name: 'Progress with seeded history',
+    open: async (page) => {
+      await page.goto('/');
+      await expect(page.getByRole('heading', { level: 1, name: 'LimitFlash' })).toBeVisible();
+      const records = Array.from({ length: 20 }, (_, i) =>
+        buildAnswerRecord({
+          mode: 'advanced',
+          hand: 'AA',
+          cards: dealBasicCard(createRandom(i), 'AA').cards,
+          spot:
+            i < 10 ? { seat: 'LJ', situation: 'unopened' } : { seat: 'BB', situation: 'limpers' },
+          answer: i < 10 ? 'raise' : null,
+          answerMs: 1000,
+          answeredAt: i,
+          deckId: 'deck-0-0',
+          lessonId: null,
+        }),
+      );
+      await seedAnswers(page, records);
+      await page.reload();
+      await page.getByRole('link', { name: 'Progress', exact: true }).press('Enter');
+      await expect(page.getByRole('heading', { level: 1, name: 'Progress' })).toBeVisible();
+    },
+    check: async (page, name) => {
+      await expect(page.locator('tr[data-category="middle"] td'), name).toHaveText([
+        '100.0% (0 Acceptable)',
+        '10 cards',
+      ]);
+      await expect(page.locator('tr[data-category="early"] td').first(), name).toHaveText(
+        'Not enough cards yet',
+      );
     },
   },
 ];

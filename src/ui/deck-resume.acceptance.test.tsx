@@ -189,7 +189,13 @@ it('after 5 answers and a relaunch Home shows Resume deck with Advanced and 15 c
   expect(link?.textContent).toBe('Resume deck');
   expect(link?.getAttribute('href')).toBe('#/resume');
   expect(resumeDetail(el)).toBe('Advanced · 15 cards left');
-  expect(activityLinks(el)).toEqual(['Learn', 'Basic drill', 'Advanced drill', 'Chart']);
+  expect(activityLinks(el)).toEqual([
+    'Learn',
+    'Basic drill',
+    'Advanced drill',
+    'Chart',
+    'Progress',
+  ]);
   expect(el.querySelector('nav[aria-label="Activities"] .resume-deck')).toBeNull();
 }, 30_000);
 

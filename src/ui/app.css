@@ -580,3 +580,26 @@ body {
   background: var(--action-fold);
   color: #14171c;
 }
+
+/* Progress (TASK-9.1): cells wrap, so the table fits 320 px. */
+.mastery-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.mastery-table th,
+.mastery-table td {
+  padding: 6px 8px 6px 0;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid #dfe2e6;
+}
+
+.level-list {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.level-list li {
+  padding: 2px 0;
+}

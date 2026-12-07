@@ -3,6 +3,7 @@ import { AdvancedDrill } from './AdvancedDrill';
 import { BasicDrill } from './BasicDrill';
 import { Chart } from './Chart';
 import { Learn } from './Learn';
+import { Progress } from './Progress';
 
 export interface RouteEntry {
   readonly id: string;
@@ -20,6 +21,7 @@ export const ROUTES: readonly RouteEntry[] = [
   { id: 'basic', label: 'Basic drill', path: '/basic', order: 2, Screen: BasicDrill },
   { id: 'advanced', label: 'Advanced drill', path: '/advanced', order: 3, Screen: AdvancedDrill },
   { id: 'chart', label: 'Chart', path: '/chart', order: 5, Screen: Chart },
+  { id: 'progress', label: 'Progress', path: '/progress', order: 6, Screen: Progress },
 ];
 
 export const HOME_HREF = '#/';

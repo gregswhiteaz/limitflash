@@ -180,6 +180,15 @@ the letter when another action is also OK (the feedback's "also OK" rule). Scree
 words, e.g. "K9s Fold (Call also OK)", so the action never relies on colour. Cells use the colour tokens
 `--action-raise`, `--action-call` (K too) and `--action-fold` in `:root` of `src/ui/app.css`.
 
+Home's "Progress" entry opens `#/progress` (`src/ui/Progress.tsx`, figures in `src/core/mastery/mastery.ts`). It
+states "Progress is stored on this device only." and "Safari can clear this data when the app goes unopened for
+weeks.", then shows mastery for 12 categories: Basic, Advanced overall, Early, Middle, Late, Blinds and Level 1 to
+Level 6. Seat-group and level rows hold Advanced cards only. Mastery is the accuracy, with its Acceptable count,
+over the category's last 50 counted answers, beside the number of cards it is based on; below 10 cards it reads
+"Not enough cards yet". Retry-flagged answers and lesson practice answers are left out, and Focus answers count in
+no category until TASK-9.11. A "Levels" list then shows each level's situations and whether it is unlocked or
+locked.
+
 Each screen or state also adds one `SWEEP_STATES` entry in `e2e/layout-sweep.spec.ts`. For every entry
 the sweep runs axe, checks there is no horizontal scroll at 320, 375, 390, 768, 1024, 1280 and 1440 px,
 checks every visible control is at least 44 × 44 CSS px, checks every request goes to the app's own
