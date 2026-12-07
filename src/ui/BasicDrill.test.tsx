@@ -168,7 +168,7 @@ it('Home lists Basic drill, which opens a dealt card, and Back to Home returns',
   expect(location.hash).toBe('#/basic');
   expect(headings(el)).toEqual(['Basic drill']);
   expect(cards(el)).toHaveLength(2);
-  expect(buttons(el)).toHaveLength(5);
+  expect(buttons(el)).toHaveLength(6);
   const back = linkByText(el, 'Back to Home');
   expect(back?.getAttribute('href')).toBe('#/');
 

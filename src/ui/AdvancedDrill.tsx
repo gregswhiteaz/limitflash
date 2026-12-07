@@ -14,7 +14,7 @@ import { buildAnswerRecord, type AnswerRecord } from '../core/record/answer-reco
 import type { DeckSize } from '../core/settings/settings';
 import { PlayingCard } from './cards/PlayingCard';
 import { useDeckRun } from './deck-run';
-import { DeckProgress, DeckSummary } from './deck-view';
+import { DeckProgress, DeckSummary, EndDeck } from './deck-view';
 import { Feedback } from './Feedback';
 import { isGuardedTap, useTapGuard } from './tap-guard';
 import { StoredAnswersContext } from './stored-answers';
@@ -251,6 +251,7 @@ function AdvancedDeck({
     <>
       <h1>Advanced drill</h1>
       <DeckProgress answered={run.answered} total={run.total} />
+      <EndDeck onEnd={run.end} />
       <AdvancedCardView
         heading={null}
         card={shown}

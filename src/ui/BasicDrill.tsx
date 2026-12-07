@@ -11,7 +11,7 @@ import type { DeckSize } from '../core/settings/settings';
 import { TIER_NAMES, TIERS, tierOf, type Tier } from '../core/tier/tier';
 import { PlayingCard } from './cards/PlayingCard';
 import { useDeckRun } from './deck-run';
-import { DeckProgress, DeckSummary } from './deck-view';
+import { DeckProgress, DeckSummary, EndDeck } from './deck-view';
 import { Feedback } from './Feedback';
 import { StoredProgressContext } from './stored-progress';
 import { isGuardedTap, useTapGuard } from './tap-guard';
@@ -125,6 +125,7 @@ function BasicDeck({
     <>
       <h1>Basic drill</h1>
       <DeckProgress answered={run.answered} total={run.total} />
+      <EndDeck onEnd={run.end} />
       <BasicCardView card={card} pick={run.pick} onAnswer={onAnswer} onContinue={run.next} />
     </>
   );

@@ -20,7 +20,7 @@ import {
   type DeckRecord,
   type UnfinishedDeck,
 } from '../core/deck/deck-record';
-import type { ResumableDeck } from '../core/deck/resume';
+import { resumableOf, type ResumableDeck } from '../core/deck/resume';
 import { addRetry, isWrong, playedCards, type DeckRetry } from '../core/deck/retry';
 import { gradeBasic } from '../core/grade/grade';
 import { createRandom } from '../core/random/random';
@@ -920,3 +920,180 @@ it('resuming a deck', async () => {
   expect(home.querySelectorAll('nav[aria-label="Activities"] a')).toHaveLength(3);
   expect(home.querySelector('.resume-deck')).toBeNull();
 }, 30_000);
+
+// TASK-7.7 SPEC-07: ending a deck early.
+
+it('ending a deck early', async () => {
+  const error = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+  const diskFull = new Error('disk full');
+  const summaryCount = (el: HTMLElement) => el.querySelector('h1')?.nextElementSibling?.textContent;
+  const finishedOf = async (store: ProgressStore) =>
+    ((await store.readDecks()) as unknown as DeckRecord[]).filter((d) => d.status === 'finished');
+
+  // (a) End deck while the answer is saving: the deck ends once it is stored, without its feedback (A-3).
+  const memory = createMemoryProgressStore();
+  let release = (): void => undefined;
+  const held = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  const writes: string[] = [];
+  const spying: ProgressStore = {
+    ...memory,
+    addAnswer: async (record) => {
+      writes.push('addAnswer');
+      await held;
+      await memory.addAnswer(record);
+    },
+    putEntry: async (store, key, value) => {
+      writes.push(`putEntry ${store}`);
+      await memory.putEntry(store, key, value);
+    },
+    writeSlot: async (slot, value) => {
+      writes.push('writeSlot');
+      await memory.writeSlot(slot, value);
+    },
+    putDeck: async (record) => {
+      writes.push(`putDeck ${record.status}`);
+      await memory.putDeck(record);
+    },
+  };
+  const deckA = basicDeckOf(111);
+  let el = mount(inProvider(spying, <BasicDrill seeds={seedsOf(111)} />));
+  await settle();
+  writes.length = 0;
+  click(buttonByText(el, 'Premium'));
+  click(buttonByText(el, 'End deck'));
+  click(buttonByText(el, 'End deck'));
+  await settle();
+  expect(el.querySelector('h1')?.textContent).toBe('Basic drill');
+  expect(status(el)).toBeNull();
+  release();
+  await settle();
+  expect(el.querySelector('h1')?.textContent).toBe('Deck complete');
+  expect(summaryCount(el)).toBe('1 / 20');
+  expect(countedOf(el)).toBe(1);
+  expect(status(el)).toBeNull();
+  expect(el.querySelector('section[aria-label="Feedback"]')).toBeNull();
+  expect(writes).toEqual(['addAnswer', 'putEntry schedules', 'writeSlot', 'putDeck finished']);
+  const firstA = deckA[0] as BasicDeckCard;
+  expect(await memory.readAnswers()).toHaveLength(1);
+  expect([...(await memory.readEntries('schedules')).keys()]).toEqual([cardKey(firstA.hand, null)]);
+  expect(await finishedOf(memory)).toHaveLength(1);
+
+  // (b) The same with a rejected answer write: logged, still counted, and the deck still finishes.
+  const rejecting = createMemoryProgressStore();
+  el = mount(
+    inProvider(
+      { ...rejecting, addAnswer: () => Promise.reject(diskFull) },
+      <BasicDrill seeds={seedsOf(112)} />,
+    ),
+  );
+  await settle();
+  click(buttonByText(el, 'Premium'));
+  click(buttonByText(el, 'End deck'));
+  await settle();
+  expect(error).toHaveBeenCalledWith('Answer could not be saved', diskFull);
+  expect(summaryCount(el)).toBe('1 / 20');
+  expect(countedOf(el)).toBe(1);
+  expect(await rejecting.readAnswers()).toHaveLength(0);
+  expect(await finishedOf(rejecting)).toHaveLength(1);
+
+  // (c) Right after a Wrong answer's feedback shows, its new retry is dropped.
+  const deckC = basicDeckOf(113);
+  el = mount(inProvider(createMemoryProgressStore(), <BasicDrill seeds={seedsOf(113)} />));
+  await settle();
+  click(buttonByText(el, TIER_NAMES[wrongTier((deckC[0] as BasicDeckCard).hand)]));
+  await settle();
+  expect(progressOf(el)?.textContent).toBe('1 / 21');
+  click(buttonByText(el, 'End deck'));
+  await settle();
+  expect(summaryCount(el)).toBe('1 / 20');
+  expect(figure(el, 'Wrong')).toBe('1');
+  expect(el.querySelector('ul.retry-cards')).toBeNull();
+
+  // (d) Outside a provider: the summary shows and nothing is stored (A-5).
+  el = mount(<BasicDrill seeds={seedsOf(114)} />);
+  const deckD = basicDeckOf(114);
+  for (const card of deckD.slice(0, 2)) {
+    click(buttonByText(el, TIER_NAMES[tierOf(card.hand)]));
+    click(buttonByText(el, 'Continue'));
+  }
+  click(buttonByText(el, 'End deck'));
+  expect(summaryCount(el)).toBe('2 / 20');
+  expect(figure(el, 'Correct')).toBe('2');
+
+  // (e) A resumed deck ended at once: its 5 session answers count and the record keeps its startedAt.
+  const startedAt = T - 60_000;
+  const resumedRecord = startDeckRecord('basic', 20, startedAt, 115);
+  const deckE = buildBasicDeck({ size: 20, schedules: new Map(), now: startedAt, seed: 115 });
+  const earlier = deckE.slice(0, 5).map((card, i) =>
+    buildAnswerRecord({
+      mode: 'basic',
+      hand: card.hand,
+      cards: card.cards,
+      spot: null,
+      answer: i === 0 ? wrongTier(card.hand) : tierOf(card.hand),
+      answerMs: 800,
+      answeredAt: startedAt + i,
+      deckId: resumedRecord.id,
+      lessonId: null,
+    }),
+  );
+  const resumedStore = createMemoryProgressStore();
+  await resumedStore.putDeck(resumedRecord);
+  const resume = resumableOf(resumedRecord, 115, deckE, [], 5) as Extract<
+    ResumableDeck,
+    { readonly mode: 'basic' }
+  >;
+  el = mount(
+    <StoredProgressProvider store={resumedStore} answers={earlier} schedules={new Map()}>
+      <BasicDrill seeds={seedsOf()} resume={resume} />
+    </StoredProgressProvider>,
+  );
+  await settle();
+  expect(progressOf(el)?.textContent).toBe('5 / 20');
+  click(buttonByText(el, 'End deck'));
+  await settle();
+  expect(summaryCount(el)).toBe('5 / 20');
+  expect(countedOf(el)).toBe(5);
+  expect(figure(el, 'Wrong')).toBe('1');
+  expect(await resumedStore.readDecks()).toEqual([
+    { ...resumedRecord, status: 'finished', endedAt: T },
+  ]);
+
+  // (f) Another deck after End deck starts at 0 / 20, its record put after the ended deck's finished record.
+  const ordered = createMemoryProgressStore();
+  const putDeck = vi.fn(ordered.putDeck);
+  el = mount(inProvider({ ...ordered, putDeck }, <BasicDrill seeds={seedsOf(116, 117)} />));
+  await settle();
+  click(buttonByText(el, 'End deck'));
+  dispatchClick(buttonByText(el, 'Another deck'), 0);
+  await settle();
+  expect(el.querySelector('h1')?.textContent).toBe('Basic drill');
+  expect(progressOf(el)?.textContent).toBe('0 / 20');
+  expect(putDeck.mock.calls.map(([record]) => `${record.id} ${record.status}`)).toEqual([
+    'deck-1767225600000-116 in-progress',
+    'deck-1767225600000-116 finished',
+    'deck-1767225600000-117 in-progress',
+  ]);
+
+  // (g) A failed finished-record write is logged and the summary stays.
+  error.mockClear();
+  const failingEnd = createMemoryProgressStore();
+  el = mount(
+    inProvider(
+      {
+        ...failingEnd,
+        putDeck: (record) =>
+          record.status === 'finished' ? Promise.reject(diskFull) : failingEnd.putDeck(record),
+      },
+      <BasicDrill seeds={seedsOf(118)} />,
+    ),
+  );
+  await settle();
+  click(buttonByText(el, 'End deck'));
+  await settle();
+  expect(error).toHaveBeenCalledExactlyOnceWith('Deck progress could not be saved', diskFull);
+  expect(el.querySelector('h1')?.textContent).toBe('Deck complete');
+  expect(summaryCount(el)).toBe('0 / 20');
+});

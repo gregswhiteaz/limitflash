@@ -14,6 +14,16 @@ export function DeckProgress({ answered, total }: DeckCountProps): JSX.Element {
   return <p className="deck-progress">{`${answered} / ${total}`}</p>;
 }
 
+/** Ends the deck at once, with no confirmation (TASK-7.7 Q-1). Placed after DeckProgress, pinned on the Back to Home
+ *  row by CSS. */
+export function EndDeck({ onEnd }: { readonly onEnd: () => void }): JSX.Element {
+  return (
+    <button type="button" className="end-deck" onClick={onEnd}>
+      End deck
+    </button>
+  );
+}
+
 /** The deck end's heading and final count; DeckSummary renders it first. Takes focus (TASK-7.3 A-4). */
 export function DeckComplete({ answered, total }: DeckCountProps): JSX.Element {
   const heading = useRef<HTMLHeadingElement>(null);

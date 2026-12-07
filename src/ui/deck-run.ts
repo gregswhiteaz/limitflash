@@ -32,6 +32,7 @@ const logDeckError = (error: unknown): void => {
  * before its feedback shows (REQ-028.1); the schedule and slot writes follow in the background, all on one serial
  * chain. Outside one it stores nothing (A-7). Continuing the last card stores the record as finished (TASK-7.4).
  * With `resume` it continues that stored deck at its position and writes nothing at mount (TASK-7.6 A-5).
+ * `end` ends it early over the cards answered so far (TASK-7.7).
  */
 export function useDeckRun<C extends BasicDeckCard | AdvancedDeckCard, P>(options: {
   readonly mode: DeckMode;
@@ -56,11 +57,14 @@ export function useDeckRun<C extends BasicDeckCard | AdvancedDeckCard, P>(option
    *  Ignored while a pick is shown or being saved (A-6). */
   readonly answer: (pick: P, answer: AnswerRecord, onShown?: () => void) => void;
   readonly next: () => void;
+  /** Ends the deck early (TASK-7.7): pending cards and retries are dropped. While an answer is being saved, the deck
+   *  ends once that write settles and the answer counts, its feedback never shown (A-3). */
+  readonly end: () => void;
   /** Cards whose feedback has been shown (TASK-7.3 A-1). */
   readonly answered: number;
   /** The deck's card count, retries added so far included. */
   readonly total: number;
-  /** True once the last card is continued; nothing more is dealt in this mount. */
+  /** True once the last card is continued or the deck is ended early; nothing more is dealt in this mount. */
   readonly ended: boolean;
   /** The deck's answer records: its earlier ones from the session, then each this mount accepted (TASK-7.4 A-1). */
   readonly answers: readonly AnswerRecord[];
@@ -93,10 +97,15 @@ export function useDeckRun<C extends BasicDeckCard | AdvancedDeckCard, P>(option
   );
   const [index, setIndex] = useState(resume?.position ?? 0);
   const [ended, setEnded] = useState(false);
+  /** The summary's count after an early end (TASK-7.7 Q-3). */
+  const [cut, setCut] = useState<{ readonly answered: number; readonly total: number } | null>(
+    null,
+  );
   const [pick, setPick] = useState<P | undefined>();
   const [own, setOwn] = useState<readonly AnswerRecord[]>([]);
   const saving = useRef(false);
   const finished = useRef(false);
+  const endRequested = useRef(false);
   const ownChain = useRef<Promise<void>>(Promise.resolve());
   const chain = options.chain ?? ownChain;
   const shownAt = useRef(0);
@@ -119,6 +128,30 @@ export function useDeckRun<C extends BasicDeckCard | AdvancedDeckCard, P>(option
 
   const played = playedCards(deck.cards, retries);
   const retry = retries.some((r) => r.index === index);
+
+  // Once per deck, after every earlier write of this deck on the shared chain (D-5).
+  const finish = (): void => {
+    setEnded(true);
+    if (store !== null && !finished.current) {
+      finished.current = true;
+      const finishedRecord: DeckRecord = {
+        ...deck.record,
+        status: 'finished',
+        endedAt: Date.now(),
+      };
+      chain.current = chain.current.then(() => store.putDeck(finishedRecord)).catch(logDeckError);
+    }
+  };
+
+  /** R1: ends with `count` cards answered; retries not yet played are dropped. */
+  const endAfter = (count: number, list: readonly DeckRetry<C>[]): void => {
+    setCut({
+      answered: count,
+      total: deck.cards.length + list.filter((r) => r.index < count).length,
+    });
+    noteDeck(null);
+    finish();
+  };
 
   const answer = (picked: P, answered: AnswerRecord, onShown?: () => void): void => {
     if (ended || pick !== undefined || saving.current) return;
@@ -148,42 +181,53 @@ export function useDeckRun<C extends BasicDeckCard | AdvancedDeckCard, P>(option
             answered,
             retry ? null : scheduleAnswer(previous, answered.grade, answered.answeredAt),
           );
-          show();
-          noteDeck(resumableOf(record, seed, cards, nextRetries, position));
+          if (endRequested.current) {
+            setOwn((list) => [...list, answered]);
+            endAfter(position, nextRetries);
+          } else {
+            show();
+            noteDeck(resumableOf(record, seed, cards, nextRetries, position));
+          }
           if (!retry) await storeSchedule(store, answered);
           await writeSlot(store, unfinishedDeckOf(record, cards, position, nextRetries));
         },
         (error: unknown) => {
           saving.current = false;
           console.error('Answer could not be saved', error);
-          show();
+          if (endRequested.current) {
+            setOwn((list) => [...list, answered]);
+            endAfter(position, nextRetries);
+          } else {
+            show();
+          }
         },
       )
       .catch(logDeckError);
   };
 
   const next = (): void => {
+    if (ended) return;
     if (index + 1 < played.length) {
       setIndex(index + 1);
     } else {
-      setEnded(true);
-      if (store !== null && !finished.current) {
-        finished.current = true;
-        const finishedRecord: DeckRecord = {
-          ...deck.record,
-          status: 'finished',
-          endedAt: Date.now(),
-        };
-        chain.current = chain.current.then(() => store.putDeck(finishedRecord)).catch(logDeckError);
-      }
+      finish();
     }
     setPick(undefined);
   };
 
+  const end = (): void => {
+    if (ended) return;
+    if (saving.current) {
+      endRequested.current = true;
+      return;
+    }
+    endAfter(index + (pick === undefined ? 0 : 1), retries);
+  };
+
   const elapsed = (): number => performance.now() - shownAt.current;
 
-  const total = played.length;
-  const answered = ended ? total : index + (pick === undefined ? 0 : 1);
+  const total = cut?.total ?? played.length;
+  const answered = cut?.answered ?? (ended ? total : index + (pick === undefined ? 0 : 1));
   const answers = [
     // By identity: a record this mount added to the session is the same object as in `own`.
     ...session.filter((r) => r.deckId === deck.record.id && !own.includes(r)),
@@ -198,6 +242,7 @@ export function useDeckRun<C extends BasicDeckCard | AdvancedDeckCard, P>(option
     elapsed,
     answer,
     next,
+    end,
     answered,
     total,
     ended,

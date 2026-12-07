@@ -24,7 +24,7 @@ import { LAYOUT_FIXTURES } from '../src/ui/advanced-fixtures';
 import { AdvancedCardView, AdvancedFeedback } from '../src/ui/AdvancedDrill';
 import { BasicCardView } from '../src/ui/BasicDrill';
 import { PlayingCard } from '../src/ui/cards/PlayingCard';
-import { DeckComplete, DeckProgress, DeckSummary } from '../src/ui/deck-view';
+import { DeckComplete, DeckProgress, DeckSummary, EndDeck } from '../src/ui/deck-view';
 import { Feedback } from '../src/ui/Feedback';
 import { SEVEN_STUB_ROUTES } from '../src/ui/stub-routes';
 import { LESSON_FIXTURES } from '../src/ui/advanced-fixtures';
@@ -1246,6 +1246,96 @@ const SWEEP_STATES: readonly SweepState[] = [
         name,
       ).toHaveAccessibleDescription('Basic · 19 cards left');
       await expectInView(page, '.resume-deck a', name);
+    },
+  },
+  {
+    // TASK-7.7: the TASK-7.3 tallest feedback with End deck on the Back to Home row.
+    name: 'Advanced drill feedback with answer lines, deck progress and End deck, longest line',
+    drillCard: true,
+    open: async (page) => {
+      const reason = longestReason();
+      await page.setContent(
+        screenFixtureHtml(
+          createElement(
+            Fragment,
+            null,
+            createElement('a', { className: 'back-link', href: '#/' }, 'Back to Home'),
+            createElement('h1', null, 'Advanced drill'),
+            createElement(DeckProgress, { answered: 20, total: 20 }),
+            // Server-rendered: the handlers never run.
+            createElement(EndDeck, { onEnd: () => undefined }),
+            createElement(AdvancedCardView, {
+              card: LAYOUT_FIXTURES['BB re-raise, three limpers'],
+              pick: 'fold',
+              heading: null,
+            }),
+            createElement(Feedback, {
+              grade: { grade: 'wrong', major: true },
+              lines: [
+                { label: 'Your answer', value: 'Fold' },
+                { label: 'Chart', value: longestChartAnswerText() },
+              ],
+              layout: 'row',
+              reason,
+              onContinue: (): void => undefined,
+            }),
+          ),
+        ),
+      );
+      await expect(page.locator('.deck-progress')).toHaveText('20 / 20');
+      await expect(page.getByRole('status')).toBeVisible();
+      await expect(page.getByRole('button', { name: 'Continue' })).toBeVisible();
+      await expect(page.locator('[data-part="reason"]')).toHaveText(reason);
+    },
+    check: async (page, name) => {
+      const endDeck = page.getByRole('button', { name: 'End deck' });
+      await expect(endDeck, name).toBeVisible();
+      const end = await endDeck.boundingBox();
+      const back = await page.getByRole('link', { name: 'Back to Home' }).boundingBox();
+      if (end === null || back === null)
+        throw new Error(`No End deck or Back to Home box on ${name}`);
+      expect(end.y, name).toBe(back.y);
+      const overlap =
+        end.x < back.x + back.width &&
+        back.x < end.x + end.width &&
+        end.y < back.y + back.height &&
+        back.y < end.y + end.height;
+      expect(overlap, name).toBe(false);
+      await expectInView(page, 'button.end-deck', name);
+    },
+  },
+  {
+    // TASK-7.7: the summary of a deck ended by End deck before any answer.
+    name: 'Deck summary, ended early with 0 answers',
+    open: async (page) => {
+      await page.setContent(
+        screenFixtureHtml(
+          createElement(
+            Fragment,
+            null,
+            createElement('a', { className: 'back-link', href: '#/' }, 'Back to Home'),
+            createElement(DeckSummary, {
+              answered: 0,
+              total: 20,
+              records: [],
+              onAnother: (): void => undefined,
+            }),
+          ),
+        ),
+      );
+      await expect(page.getByRole('heading', { level: 1, name: 'Deck complete' })).toBeVisible();
+    },
+    check: async (page, name) => {
+      await expect(page.getByText('0 / 20', { exact: true }), name).toBeVisible();
+      await expect(
+        page
+          .locator('dl.deck-summary div')
+          .filter({ has: page.getByText('Accuracy', { exact: true }) })
+          .locator('dd'),
+        name,
+      ).toHaveText('— (0 Acceptable)');
+      await expect(page.locator('ul.wrong-cards'), name).toHaveCount(0);
+      await expectActionsInFirstScreen(page, name);
     },
   },
 ];

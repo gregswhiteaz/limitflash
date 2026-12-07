@@ -33,10 +33,10 @@ test('a double-click on a Basic answer keeps the feedback and Continue then deal
   await page.getByRole('button', { name: 'Premium', exact: true }).dblclick();
   await expect(page.getByRole('status')).toBeVisible();
   expect(await shownCodes()).toEqual(deal1);
-  await expect(page.getByRole('button')).toHaveText(['Continue']);
+  await expect(page.getByRole('button')).toHaveText(['End deck', 'Continue']);
 
   await page.getByRole('button', { name: 'Continue' }).click();
   await expect(page.getByRole('status')).toHaveCount(0);
-  await expect(page.getByRole('button')).toHaveText(TIER_TEXTS);
+  await expect(page.getByRole('button')).toHaveText(['End deck', ...TIER_TEXTS]);
   expect(await shownCodes()).toEqual(deal2);
 });

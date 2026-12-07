@@ -34,7 +34,7 @@ test('a double-click on Continue deals the next card without answering it and a 
   await page.getByRole('button', { name: 'Continue' }).dblclick();
 
   await expect(page.getByRole('status')).toHaveCount(0);
-  await expect(page.getByRole('button')).toHaveText(TIER_TEXTS);
+  await expect(page.getByRole('button')).toHaveText(['End deck', ...TIER_TEXTS]);
   expect(await shownCodes()).toEqual(deal2);
 
   await page.getByRole('button', { name: 'Strong', exact: true }).click();
@@ -43,5 +43,5 @@ test('a double-click on Continue deals the next card without answering it and a 
   await expect(feedback).toContainText('Your pick');
   await expect(feedback).toContainText('Strong');
   expect(await shownCodes()).toEqual(deal2);
-  await expect(page.getByRole('button')).toHaveText(['Continue']);
+  await expect(page.getByRole('button')).toHaveText(['End deck', 'Continue']);
 });

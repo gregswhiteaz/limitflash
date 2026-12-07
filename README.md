@@ -73,6 +73,12 @@ summary's actions in its first half second is ignored, so a double tap on the la
 summary is built by `summarizeDeck` in `src/core/deck/deck-summary.ts` from the deck's answer records. Back to
 Home is another way out.
 
+Every card and feedback screen of a Basic or Advanced deck has an "End deck" button, on the Back to Home row. It
+ends the deck at once, with no confirmation, and shows the same summary over the cards answered so far: 6
+answers read "6 / 20". Unanswered cards and pending retry cards are dropped; nothing is stored for them and their
+schedules are unchanged. The deck record is stored `finished` with its end time, so the deck can't be resumed.
+Pressed while an answer is being saved, it ends the deck once that answer is stored and counts it.
+
 A card answered Wrong (a time-out included; Acceptable is not Wrong) comes back once as a retry card after 3
 other cards, or at the end of the deck when fewer than 3 are left. A deck has at most 5 retry cards, and a retry
 card answered Wrong is never retried. Each retry adds one to the total, so a missed second card reads "2 / 21".
