@@ -1,7 +1,7 @@
 ---
 id: TASK-9.9
 title: See what I need for the next rank
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
@@ -17,6 +17,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-85
 parent_task_id: TASK-9
 priority: high
 type: feature
@@ -80,3 +81,9 @@ Autopilot: Q-1..Q-3 auto-accepted (recommended), see doit/TASK-9.9/qa.md. Q-3 re
 
 Build: next-rank.ts (nextRankRule, conditionText, TOP_RANK_TEXT), NextRank in Progress Rank section, Progress uses evaluateRank once, tests, additive sweep checks + fixture state, README; gate PASS.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Progress now shows the next rank above the current rank with one row per condition (value, threshold, met/not-met mark), or 'Top rank reached' at Casino-ready. Pure module next-rank.ts plus NextRank component; no change to rank rules. Verified: npm test, lint, typecheck pass; judge round 1 PASS 10/10 with independent seeded histories; sweep in Chromium (320, 1024) and WebKit (320), axe 0 violations. Review assumptions A-1..A-4 and Q-3 (rule rows shown for every rank, AC#3/#4 read as partial lists). No follow-ups.
+<!-- SECTION:FINAL_SUMMARY:END -->
