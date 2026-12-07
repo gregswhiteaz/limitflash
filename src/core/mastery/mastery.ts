@@ -31,9 +31,13 @@ interface Category {
 // Focus records count in no category until TASK-9.11 (D-2); a null-spot advanced record is skipped (A-3).
 const advancedSpot = (a: MasteryAnswer): SpotId | null => (a.mode === 'advanced' ? a.spot : null);
 
+/** The shared "Advanced answers" selector for mastery and rank: an advanced record with a spot. TASK-9.11 widens it
+ *  to Focus records. */
+export const isAdvancedCard = (a: MasteryAnswer): boolean => advancedSpot(a) !== null;
+
 const CATEGORIES: readonly Category[] = [
   { id: 'basic', label: 'Basic', member: (a) => a.mode === 'basic' },
-  { id: 'advanced', label: 'Advanced overall', member: (a) => advancedSpot(a) !== null },
+  { id: 'advanced', label: 'Advanced overall', member: isAdvancedCard },
   ...SEAT_GROUPS.map((group) => ({
     id: group,
     label: SEAT_GROUP_NAMES[group],

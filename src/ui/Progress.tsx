@@ -2,18 +2,25 @@ import { useContext, useMemo, type JSX } from 'react';
 import { formatAccuracy } from '../core/accuracy/accuracy';
 import { LEVEL_SITUATIONS, LEVELS, unlockedLevels } from '../core/level/level';
 import { basedOnText, MASTERY_WINDOW, masteryByCategory } from '../core/mastery/mastery';
+import { RANK_NAMES, rankOf } from '../core/rank/rank';
 import { StoredAnswersContext } from './stored-answers';
 
-/** Progress screen (REQ-030): mastery per category, the unlocked levels and the storage notices. */
+/** Progress screen (REQ-030, REQ-031): the current rank, mastery per category, the unlocked levels and the storage
+ *  notices. */
 export function Progress(): JSX.Element {
   const answers = useContext(StoredAnswersContext);
   const mastery = useMemo(() => masteryByCategory(answers), [answers]);
   const unlocked = useMemo(() => unlockedLevels(answers), [answers]);
+  const rank = useMemo(() => rankOf(answers), [answers]);
   return (
     <>
       <h1>Progress</h1>
       <p>Progress is stored on this device only.</p>
       <p>Safari can clear this data when the app goes unopened for weeks.</p>
+      <h2>Rank</h2>
+      <p>
+        Current rank: <strong data-part="rank">{RANK_NAMES[rank]}</strong>
+      </p>
       <h2>Mastery</h2>
       <p>Accuracy over your last {MASTERY_WINDOW} cards in each category.</p>
       <table className="mastery-table">

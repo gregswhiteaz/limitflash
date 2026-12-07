@@ -213,7 +213,11 @@ situation, returns to the spot grid with the same spot and selection.
 
 Home's "Progress" entry opens `#/progress` (`src/ui/Progress.tsx`, figures in `src/core/mastery/mastery.ts`). It
 states "Progress is stored on this device only." and "Safari can clear this data when the app goes unopened for
-weeks.", then shows mastery for 12 categories: Basic, Advanced overall, Early, Middle, Late, Blinds and Level 1 to
+weeks.", then "Current rank:" with the readiness rank, Novice, Apprentice or Regular (`src/core/rank/rank.ts`),
+recomputed from the counted answers after every answer: Apprentice needs at least 100 Basic cards with at least 85.0%
+of the last 100 Correct or Acceptable, and Regular needs Apprentice, levels 1 to 3 unlocked and at least 85.0% of the
+last 100 Advanced cards, each compared on the unrounded ratio; Solid and Casino-ready come in TASK-9.3. It then shows
+mastery for 12 categories: Basic, Advanced overall, Early, Middle, Late, Blinds and Level 1 to
 Level 6. Seat-group and level rows hold Advanced cards only. Mastery is the accuracy, with its Acceptable count,
 over the category's last 50 counted answers, beside the number of cards it is based on; below 10 cards it reads
 "Not enough cards yet". Retry-flagged answers and lesson practice answers are left out, and Focus answers count in
