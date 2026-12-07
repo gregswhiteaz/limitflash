@@ -1,7 +1,7 @@
 ---
 id: TASK-9.2
 title: Earn the Apprentice and Regular ranks
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
@@ -19,6 +19,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-76
 parent_task_id: TASK-9
 priority: high
 type: feature
@@ -85,4 +86,12 @@ Full spec: doit/TASK-9.2/spec.md
 Autopilot: Q-1..Q-3 auto-accepted (recommended), see doit/TASK-9.2/qa.md. No locked re-pins, no sweep change.
 
 Build: rank.ts (RANK_RULES data, evaluateRank, rankOf, meetsPercent on raw ratio), isAdvancedCard export, Progress Rank section, tests, README; gate PASS. Deviations: data-part="rank" also used by PlayingCard, so tests scope to strong[data-part="rank"]; spec's 'levels [1,2,3]' with 100 BTN raises is really [1..4] (level 4 also unlocks) — rank outcomes unchanged, tests assert real values.
+
+Follow-up: note added on TASK-9.7 (rank selector clash with PlayingCard data-part).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added a pure rank module (Novice, Apprentice, Regular) derived from stored answers and shown on Progress; nothing new is stored. Verified: judge r1 PASS 14/14, Chromium and WebKit e2e 12/12, 1,500-history holdout matched an independent rank, axe 0 violations. Assumptions to review: A-1..A-4, notably that Focus records are not in the rank's Advanced pool until TASK-9.11. Follow-up: the data-part="rank" collision with PlayingCard is noted on TASK-9.7.
+<!-- SECTION:FINAL_SUMMARY:END -->

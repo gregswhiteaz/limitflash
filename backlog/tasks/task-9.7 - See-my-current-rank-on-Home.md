@@ -4,7 +4,7 @@ title: See my current rank on Home
 status: To Do
 assignee: []
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T06:02:00Z'
+updated_date: '2026-12-07T15:39:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -57,3 +57,9 @@ Plan key: E09-S08 · Dream: limit-flash
 - [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+From TASK-9.2 (judge J-1-02): Progress shows the rank as <strong data-part="rank">, but PlayingCard also uses data-part="rank" (src/ui/cards/PlayingCard.tsx:62). On Home, scope the selector (e.g. strong[data-part="rank"]) or rename the rank attribute (e.g. data-part="readiness-rank") and re-pin Progress.rank tests.
+<!-- SECTION:NOTES:END -->
