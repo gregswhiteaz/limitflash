@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T02:53:00Z'
+updated_date: '2026-12-07T03:00:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -42,26 +42,26 @@ Plan key: E07-S01 · Dream: limit-flash
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given a Basic card never answered, When it is answered Correct, Then it goes to box 2; and When a different never-answered card is answered Acceptable or Wrong, Then it goes to box 1 [REQ-024.1]
-- [ ] #2 Given a card in box 3, When it is answered Correct, Then it moves to box 4; Acceptable keeps it in box 3; Wrong moves it to box 1 [REQ-024.2]
-- [ ] #3 Given a card in box 5, When it is answered Correct, Then it stays in box 5 [REQ-024.2]
-- [ ] #4 Given a fake clock at 2026-01-10 12:00, When a card lands in box 1, 2, 3, 4 or 5, Then it is due at 2026-01-10 12:00, 2026-01-11 12:00, 2026-01-13 12:00, 2026-01-17 12:00 or 2026-01-31 12:00 respectively [REQ-024.3]
-- [ ] #5 Given a card in box 2 due 2026-01-11 12:00, When the fake clock reads 2026-01-11 11:59, Then the card is not due; and at 2026-01-11 12:00, Then it is due [REQ-024.3]
-- [ ] #6 Given AKs answered as a Basic card and AKs answered in HJ raise and in CO unopened as Advanced cards, When their schedules are read, Then there are three separate cards (Basic AKs, HJ raise AKs, CO unopened AKs), each with its own box and due time [REQ-024.4]
-- [ ] #7 Given a card answered Correct into box 3 at 2026-01-10 12:00 (due 2026-01-13 12:00), When the device clock is moved back to 2026-01-08 and the card is answered Correct again, Then it moves to box 4 with a due time no earlier than 2026-01-17 12:00 [REQ-024.5]
-- [ ] #8 Given stored schedules and the device clock moved back 5 days, When the due cards are listed, Then no card has a due time earlier than before the clock moved [REQ-024.5]
+- [x] #1 Given a Basic card never answered, When it is answered Correct, Then it goes to box 2; and When a different never-answered card is answered Acceptable or Wrong, Then it goes to box 1 [REQ-024.1]
+- [x] #2 Given a card in box 3, When it is answered Correct, Then it moves to box 4; Acceptable keeps it in box 3; Wrong moves it to box 1 [REQ-024.2]
+- [x] #3 Given a card in box 5, When it is answered Correct, Then it stays in box 5 [REQ-024.2]
+- [x] #4 Given a fake clock at 2026-01-10 12:00, When a card lands in box 1, 2, 3, 4 or 5, Then it is due at 2026-01-10 12:00, 2026-01-11 12:00, 2026-01-13 12:00, 2026-01-17 12:00 or 2026-01-31 12:00 respectively [REQ-024.3]
+- [x] #5 Given a card in box 2 due 2026-01-11 12:00, When the fake clock reads 2026-01-11 11:59, Then the card is not due; and at 2026-01-11 12:00, Then it is due [REQ-024.3]
+- [x] #6 Given AKs answered as a Basic card and AKs answered in HJ raise and in CO unopened as Advanced cards, When their schedules are read, Then there are three separate cards (Basic AKs, HJ raise AKs, CO unopened AKs), each with its own box and due time [REQ-024.4]
+- [x] #7 Given a card answered Correct into box 3 at 2026-01-10 12:00 (due 2026-01-13 12:00), When the device clock is moved back to 2026-01-08 and the card is answered Correct again, Then it moves to box 4 with a due time no earlier than 2026-01-17 12:00 [REQ-024.5]
+- [x] #8 Given stored schedules and the device clock moved back 5 days, When the due cards are listed, Then no card has a due time earlier than before the clock moved [REQ-024.5]
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
-- [ ] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
-- [ ] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
-- [ ] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
-- [ ] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
-- [ ] #6 No new request to another origin is added [REQ-049.1]
-- [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
-- [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+- [x] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [x] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [x] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [x] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [x] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [x] #6 No new request to another origin is added [REQ-049.1]
+- [x] #7 README or docs updated when a command, setting or behaviour visible to the user changes
+- [x] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
 
 ## Implementation Plan
