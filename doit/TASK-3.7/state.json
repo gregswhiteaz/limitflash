@@ -795,6 +795,12 @@
       "event": "unlock",
       "file": "e2e/layout-sweep.spec.ts",
       "reason": "TASK-9.1: append one sweep state (Progress with seeded history); additive only"
+    },
+    {
+      "t": "2026-12-07T06:31:16",
+      "event": "unlock",
+      "file": "e2e/layout-sweep.spec.ts",
+      "reason": "TASK-6.4 Q-1: append one sweep state (Advanced feedback with highlighted chart grid); additive only"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-3.7",
@@ -809,6 +815,7 @@
   "relock_pending": [
     "src/ui/Learn.limpers-raise-practice.test.tsx",
     "src/core/lesson/limpers-raise-practice.test.ts",
+    "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",

@@ -664,6 +664,12 @@
       "event": "unlock",
       "file": "e2e/layout-sweep.spec.ts",
       "reason": "TASK-9.1: append one sweep state (Progress with seeded history); additive only"
+    },
+    {
+      "t": "2026-12-07T06:31:16",
+      "event": "unlock",
+      "file": "e2e/layout-sweep.spec.ts",
+      "reason": "TASK-6.4 Q-1: append one sweep state (Advanced feedback with highlighted chart grid); additive only"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-6.3",
@@ -676,6 +682,7 @@
   },
   "doc_id": "doc-43",
   "relock_pending": [
+    "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",

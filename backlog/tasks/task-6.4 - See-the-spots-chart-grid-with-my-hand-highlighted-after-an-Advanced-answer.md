@@ -1,10 +1,11 @@
 ---
 id: TASK-6.4
 title: See the spot's chart grid with my hand highlighted after an Advanced answer
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T01:51:00Z'
+updated_date: '2026-12-07T13:31:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -64,10 +65,23 @@ Plan key: E06-S06 · Dream: limit-flash
 - [ ] #10 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
 
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. ChartGrid highlight + compact props (A-1..A-3)
+2. AdvancedFeedback: hide hole cards/action line (A-4), compact grid outside the Feedback section (Q-1), highlighted cell text (Q-2)
+3. Acceptance + unit tests, one sweep state, README
+4. Gates
+
+Full spec: doit/TASK-6.4/spec.md
+<!-- SECTION:PLAN:END -->
+
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
 From TASK-6.2 spec: Advanced feedback is one row (grade badge + Continue) under the answered card and ends at ~647 px of 667 on the longest line. Adding a reason, chart grid or answer lines below will not fit 375x667; this story's spec must decide the layout (e.g. replace the answer row or a scrolling feedback panel).
 
 From TASK-6.3 spec: after TASK-6.3 the Advanced feedback hides the table diagram and ends at ~491 px of 667 at 375 wide (176 px free). A ~343 px 13x13 grid will not fit below it; this story must rework the feedback layout (e.g. hide hole cards/answers or show the grid in place of the card).
+
+Autopilot: Q-1..Q-2 auto-accepted (recommended), see doit/TASK-6.4/qa.md. Tallest feedback measured 643/667. Sweep append unlocked under its owners.
 <!-- SECTION:NOTES:END -->
