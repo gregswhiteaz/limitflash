@@ -1,9 +1,11 @@
 ---
 id: TASK-6.12
 title: Do not answer lesson card 1 when I double-click Start practice
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-07T04:46:00Z'
+updated_date: '2026-12-07T04:52:00Z'
 labels:
   - follow-up
   - dream-limit-flash
@@ -33,3 +35,19 @@ Found while specifying TASK-6.11 (doc-51). In a real Chromium browser, a double-
 - [ ] #5 The fix reuses useTapGuard from src/ui/tap-guard.ts with no visual change, and grading, records and ticks stay unchanged
 - [ ] #6 One e2e (or a state in e2e/continue-double-tap.spec.ts) double-clicks Start practice in Chromium and WebKit and fails without the fix; locked e2e that answer card 1 right after opening are re-pinned to press('Enter') where needed and the added e2e time is stated
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. guardFirstCard prop Learn -> LessonPractice -> BasicCardView, set when Start practice is a pointer click (detail >= 1)
+2. Unit tests + one e2e double-click on Start practice (Chromium + WebKit)
+3. Gates
+
+Full spec: doit/TASK-6.12/spec.md
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+AC#4: scratch Playwright run (Chromium + WebKit, 375x667) — Start practice double-click answers card 1 (bug confirmed); lesson page Next double-click is not affected; no other in-place answer swaps exist.
+<!-- SECTION:NOTES:END -->

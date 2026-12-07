@@ -1,0 +1,32 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1",
+    "verification": "acceptance `src/ui/practice-start-guard.test.tsx::a pointer click on Start practice guards card 1`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#2, AC#5",
+    "verification": "acceptance `src/ui/practice-start-guard.test.tsx::a tap after 500 ms answers card 1 exactly once`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#3",
+    "verification": "acceptance `src/ui/practice-start-guard.test.tsx::keyboard answers card 1 at once`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#4, AC#5",
+    "verification": "unit `src/ui/practice-start-guard.test.tsx::the Basic drill first card stays unguarded` and command `npm test`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#6",
+    "verification": "acceptance `e2e/practice-double-click.spec.ts::a double-click on Start practice does not answer lesson card 1`",
+    "status": "pending"
+  }
+]
