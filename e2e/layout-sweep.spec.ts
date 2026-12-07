@@ -1626,6 +1626,18 @@ const SWEEP_STATES: readonly SweepState[] = [
         if (original) await page.setViewportSize(original);
       }
 
+      // TASK-1.17: at least 8 px to spare at 375 x 667, so CI fonts (Linux container) fit too.
+      const before = page.viewportSize();
+      try {
+        await page.setViewportSize({ width: 375, height: 667 });
+        const bottom = await page.evaluate(
+          () => document.getElementById('app-root')?.getBoundingClientRect().bottom ?? Infinity,
+        );
+        expect(bottom, `${name}: content bottom at 375 x 667`).toBeLessThanOrEqual(659);
+      } finally {
+        if (before) await page.setViewportSize(before);
+      }
+
       await expectInView(page, '.feedback-continue', name);
     },
   },

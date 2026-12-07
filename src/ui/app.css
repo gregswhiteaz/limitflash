@@ -593,20 +593,20 @@ body {
   outline-offset: -3px;
 }
 
-/* Advanced feedback grid (TASK-6.4 A-2): letters only, 14 px rows, so the feedback fits 375 × 667. */
+/* Advanced feedback grid (TASK-6.4 A-2): letters only, 13 px rows, so the feedback fits 375 × 667. */
 .chart-grid-compact {
-  margin-top: 8px;
+  margin-top: 4px;
   font-size: 0.75rem;
 }
 
 .chart-grid-compact caption {
-  margin-bottom: 4px;
+  margin-bottom: 2px;
 }
 
 .chart-grid-compact th,
 .chart-grid-compact td {
   padding: 0;
-  line-height: 14px;
+  line-height: 13px;
 }
 
 /* Progress (TASK-9.1): cells wrap, so the table fits 320 px. */

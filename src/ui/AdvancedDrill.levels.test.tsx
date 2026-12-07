@@ -126,6 +126,7 @@ async function dealThroughGate(factory: IDBFactory, s: number): Promise<DealtAdv
 
 const expected = (s: number, levels: readonly Level[]) => dealLevelCard(createRandom(s), levels);
 
+// 30_000 ms: took 5,902 ms under coverage on CI (run 47833144747), over the 5,000 ms default.
 it('the drill screen deals 50 unopened cards on a fresh install and limpers cards once 45 of the last 50 level-1 answers are Correct', () => {
   for (let s = 0; s < 50; s++) {
     const { card, line } = dealOnScreen([], s);
@@ -148,7 +149,7 @@ it('the drill screen deals 50 unopened cards on a fresh install and limpers card
     situations.add(card.spot.situation);
   }
   expect(situations.has('limpers')).toBe(true);
-});
+}, 30_000);
 
 it('the drill deals from the levels unlocked by the answers stored on the device', async () => {
   const stored = new IDBFactory();

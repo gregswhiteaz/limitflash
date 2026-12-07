@@ -169,7 +169,7 @@ action and the hand in words, built by `advancedReason` in `src/core/reason/reas
 same whatever was picked; the BB's call against limpers reads "check". Continue, a tap on the feedback, or Enter or Space shows the deck's next Advanced
 card; it never advances on a timer, and the answer time of each card counts from when that card was shown.
 Under the feedback the spot's compact chart grid shows (`ChartGrid` with `compact` and `highlight`): letters
-only, 14 px rows, captioned with the spot, and the hand's cell outlined and read as "<hand> <action>, your
+only, 13 px rows, captioned with the spot, and the hand's cell outlined and read as "<hand> <action>, your
 hand", e.g. "AKs Raise, your hand". A tap on the grid does not continue. Lesson practice shows the same grid.
 
 Home's "Chart" entry opens `#/chart`, which shows the 13 × 13 chart grid for one spot (`src/ui/Chart.tsx`,
