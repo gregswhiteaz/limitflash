@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { createElement, Fragment } from 'react';
+import { chartAnswerText } from '../src/core/answer/answer';
 import { readCell } from '../src/core/chart/full-ring';
 import { HAND_CLASSES } from '../src/core/chart/hand-class';
 import type { DealtAdvancedCard } from '../src/core/deal/advanced-card';
@@ -183,6 +184,53 @@ async function openReasonFixture(page: Page): Promise<void> {
   await expect(page.getByRole('button', { name: 'Continue' })).toBeVisible();
   await expect(page.locator('[data-part="reason"]')).toHaveText(reason);
   await expect(page.locator('[data-part="reason"]')).toBeVisible();
+}
+
+/** The first longest Chart line text over every drillable spot and hand (TASK-6.5). */
+function longestChartAnswerText(): string {
+  let longest = '';
+  for (const spot of DRILLABLE_SPOTS) {
+    for (const hand of HAND_CLASSES) {
+      const text = chartAnswerText(spot, readCell(spot.seat, spot.situation, hand));
+      if (text.length > longest.length) longest = text;
+    }
+  }
+  return longest;
+}
+
+/** TASK-6.5: the reason fixture plus the "Your answer" and "Chart" lines with the longest chart text. */
+async function openAnswerLinesFixture(page: Page): Promise<void> {
+  const reason = longestReason();
+  const chart = longestChartAnswerText();
+  await page.setContent(
+    screenFixtureHtml(
+      createElement(
+        Fragment,
+        null,
+        createElement('a', { className: 'back-link', href: '#/' }, 'Back to Home'),
+        createElement(AdvancedCardView, {
+          card: LAYOUT_FIXTURES['BB re-raise, three limpers'],
+          pick: 'fold',
+        }),
+        createElement(Feedback, {
+          grade: { grade: 'wrong', major: true },
+          lines: [
+            { label: 'Your answer', value: 'Fold' },
+            { label: 'Chart', value: chart },
+          ],
+          layout: 'row',
+          reason,
+          // Server-rendered: the handler never runs.
+          onContinue: (): void => undefined,
+        }),
+      ),
+    ),
+  );
+  await expect(page.getByRole('status')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Continue' })).toBeVisible();
+  await expect(page.locator('[data-part="reason"]')).toHaveText(reason);
+  await expect(page.locator('[data-part="reason"]')).toBeVisible();
+  await expect(page.locator('dl.feedback-lines')).toBeVisible();
 }
 
 const SWEEP_STATES: readonly SweepState[] = [
@@ -401,6 +449,22 @@ const SWEEP_STATES: readonly SweepState[] = [
     open: openReasonFixture,
     check: async (page, name) => {
       await expect(page.locator('ul[aria-label="Table"]'), name).toHaveCount(0);
+    },
+  },
+  {
+    // TASK-6.5: "Your answer" and the longest "Chart" line (with "also OK") between the badge row and the reason.
+    name: 'Advanced drill feedback with answer lines, longest line',
+    drillCard: true,
+    open: openAnswerLinesFixture,
+    check: async (page, name) => {
+      await expect(page.locator('ul[aria-label="Table"]'), name).toHaveCount(0);
+      const chart = longestChartAnswerText();
+      expect(chart, name).toContain('also OK');
+      await page.addStyleTag({ content: 'html { filter: grayscale(1) }' });
+      const lines = page.locator('dl.feedback-lines');
+      for (const text of ['Your answer', 'Fold', 'Chart', chart]) {
+        await expect(lines.getByText(text, { exact: true }), `${name}: ${text}`).toBeVisible();
+      }
     },
   },
 ];

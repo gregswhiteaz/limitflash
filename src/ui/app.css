@@ -172,9 +172,14 @@ body {
   min-width: 44px;
 }
 
-/* The reason gets its own line under the badge and Continue. */
-.feedback-row .feedback-reason {
+/* The answer lines, then the reason, each get their own line under the badge and Continue. */
+.feedback-row .feedback-lines {
   order: 1;
+  flex-basis: 100%;
+}
+
+.feedback-row .feedback-reason {
+  order: 2;
   flex-basis: 100%;
 }
 

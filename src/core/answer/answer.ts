@@ -47,3 +47,13 @@ export function chartAnswer(spot: SpotId, cell: ChartCell): ChartAnswer {
   const alternative = cell.alternative === null ? null : answerFor(spot, cell.alternative);
   return { answer, alternative: alternative === answer ? null : alternative };
 }
+
+/**
+ * The chart answer as feedback text (REQ-021.2, REQ-005.3): the answer's name, plus " (<Alternative> also OK)"
+ * when chartAnswer gives an alternative. e.g. "Raise", "Raise (Call also OK)", BB limpers call → "Check".
+ */
+export function chartAnswerText(spot: SpotId, cell: ChartCell): string {
+  const { answer, alternative } = chartAnswer(spot, cell);
+  const text = ANSWER_NAMES[answer];
+  return alternative === null ? text : `${text} (${ANSWER_NAMES[alternative]} also OK)`;
+}

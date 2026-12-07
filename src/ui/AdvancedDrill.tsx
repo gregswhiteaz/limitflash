@@ -1,5 +1,5 @@
 import { useContext, useEffect, useRef, useState, type JSX } from 'react';
-import { ANSWER_NAMES, legalAnswers, type Answer } from '../core/answer/answer';
+import { ANSWER_NAMES, chartAnswerText, legalAnswers, type Answer } from '../core/answer/answer';
 import { readCell } from '../core/chart/full-ring';
 import type { DealtAdvancedCard } from '../core/deal/advanced-card';
 import { dealLevelCard } from '../core/deal/level-deal';
@@ -122,19 +122,20 @@ export function AdvancedDrill({ seed, card, onAnswered }: AdvancedDrillProps): J
     setGrade(undefined);
   };
 
+  const { spot, hand } = drill.card;
+  const cell = pick === undefined ? undefined : readCell(spot.seat, spot.situation, hand);
   return (
     <>
       <AdvancedCardView card={drill.card} pick={pick} onAnswer={answer} />
-      {grade !== undefined && (
+      {grade !== undefined && pick !== undefined && cell !== undefined && (
         <Feedback
           grade={grade}
-          lines={[]}
+          lines={[
+            { label: 'Your answer', value: ANSWER_NAMES[pick] },
+            { label: 'Chart', value: chartAnswerText(spot, cell) },
+          ]}
           layout="row"
-          reason={advancedReason(
-            drill.card.spot,
-            drill.card.hand,
-            readCell(drill.card.spot.seat, drill.card.spot.situation, drill.card.hand),
-          )}
+          reason={advancedReason(spot, hand, cell)}
           onContinue={onContinue}
         />
       )}

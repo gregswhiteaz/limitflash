@@ -108,11 +108,6 @@ export function Feedback({
         <GradeIcon grade={grade.grade} />
         {gradeText(grade)}
       </p>
-      {reason !== undefined && (
-        <p className="feedback-reason" id={reasonId} data-part="reason">
-          {reason}
-        </p>
-      )}
       {hasLines && (
         <dl className="feedback-lines" id={linesId}>
           {lines.map(({ label, value }) => (
@@ -122,6 +117,11 @@ export function Feedback({
             </div>
           ))}
         </dl>
+      )}
+      {reason !== undefined && (
+        <p className="feedback-reason" id={reasonId} data-part="reason">
+          {reason}
+        </p>
       )}
       <button
         ref={continueRef}
