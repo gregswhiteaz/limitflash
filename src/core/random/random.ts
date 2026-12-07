@@ -96,3 +96,16 @@ export function createRandom(seed: number): Random {
 export function clockSeed(nowMs: number = Date.now()): number {
   return nowMs >>> 0;
 }
+
+/** A seed source: clockSeed(t) with t = max(now(), last t + 1), so no seed equals the one before it. */
+export function createSeedSource(now: () => number = () => Date.now()): () => number {
+  let last: number | undefined;
+  return () => {
+    const t = last === undefined ? now() : Math.max(now(), last + 1);
+    last = t;
+    return clockSeed(t);
+  };
+}
+
+/** The app's seed source, one per app load. */
+export const nextAppSeed: () => number = createSeedSource();

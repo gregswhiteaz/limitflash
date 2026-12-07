@@ -156,6 +156,10 @@ Learn then shows a tick with the text "Completed" next to the lesson, and right 
 (`src/storage/store-lesson-tick.ts`). A replay keeps the first completion time. Ticks survive restarts and
 are cleared only by a progress reset; an invalid stored tick is ignored until the lesson is completed again.
 
+Any lesson can be reopened and replayed at any time, completed or not, and it always starts at page 1. Each
+Start practice deals 5 cards from a new seed (`nextAppSeed` in `src/core/random/random.ts`, which never repeats
+the previous seed). A replay's answers are recorded and scheduled like any practice, and the first tick is kept.
+
 Lessons are data in `src/core/lesson/lessons.ts`, typed by `src/core/lesson/lesson.ts`. Each page is
 paragraphs of text and structured references: a tier example (hand class and tier), an action example
 (seat, situation, hand class and action) or a tier definition. The text shows each reference, so tier

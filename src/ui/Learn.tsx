@@ -2,6 +2,7 @@ import { useContext, useState, type JSX } from 'react';
 import { lessonsInOrder, paragraphText, type Lesson } from '../core/lesson/lesson';
 import { LESSONS } from '../core/lesson/lessons';
 import { hasBasicPractice } from '../core/lesson/practice';
+import { nextAppSeed } from '../core/random/random';
 import type { ProgressStore } from '../storage/progress-store';
 import { GRADE_ICONS } from './Feedback';
 import { LessonPractice } from './LessonPractice';
@@ -12,17 +13,25 @@ export interface LearnProps {
   readonly lessons?: readonly Lesson[];
   /** Test hook, passed to the practice; the route saves to appStorage().current(). */
   readonly store?: ProgressStore;
-  /** Test hook, passed to the practice; default clockSeed(). */
+  /** Test hook: one fixed seed for every practice; default a new seed per practice from `seeds`. */
   readonly seed?: number;
+  /** Test hook: called once per Start practice when `seed` is absent; default nextAppSeed. */
+  readonly seeds?: () => number;
 }
 
-export function Learn({ lessons = LESSONS, store, seed }: LearnProps): JSX.Element {
+export function Learn({
+  lessons = LESSONS,
+  store,
+  seed,
+  seeds = nextAppSeed,
+}: LearnProps): JSX.Element {
   // page is 0-based; opening a lesson always starts at its first page.
   const [open, setOpen] = useState<{
     id: string;
     page: number;
     practice: boolean;
     guardFirst?: boolean;
+    seed?: number;
   } | null>(null);
   // The title of the lesson just completed, shown until a lesson is opened (A-7).
   const [completed, setCompleted] = useState<string | null>(null);
@@ -84,7 +93,7 @@ export function Learn({ lessons = LESSONS, store, seed }: LearnProps): JSX.Eleme
     return (
       <LessonPractice
         lesson={lesson}
-        seed={seed}
+        seed={open.seed}
         store={store}
         guardFirstCard={open.guardFirst}
         onDone={() => {
@@ -121,7 +130,14 @@ export function Learn({ lessons = LESSONS, store, seed }: LearnProps): JSX.Eleme
         {page === count - 1 && hasBasicPractice(lesson) && (
           <button
             type="button"
-            onClick={(e) => setOpen({ ...open, practice: true, guardFirst: e.detail > 0 })}
+            onClick={(e) =>
+              setOpen({
+                ...open,
+                practice: true,
+                guardFirst: e.detail > 0,
+                seed: seed ?? seeds(),
+              })
+            }
           >
             Start practice
           </button>
