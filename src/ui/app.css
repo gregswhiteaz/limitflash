@@ -311,11 +311,6 @@ body {
   font: inherit;
 }
 
-/* Tap guard (tap-guard.ts): a double tap on the last Continue passes through the summary's actions. */
-.deck-actions[data-tap-guard] {
-  pointer-events: none;
-}
-
 .wrong-cards {
   display: flex;
   flex-direction: column;

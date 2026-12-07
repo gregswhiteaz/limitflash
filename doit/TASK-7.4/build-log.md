@@ -27,3 +27,9 @@ Note: the locked 7.3 test "continuing after the 20th card…" compares `innerHTM
 end screen. The summary's actions carry `data-tap-guard` for 500 ms after mount, so that comparison would differ
 only if the test's few store reads and `settle()` straddled the 500 ms mark. It passes; noted as a theoretical
 timing sensitivity.
+
+## FIX round 1
+
+- 1 [MAJOR] tap-guard attribute flakes locked innerHTML test: fixed. `DeckSummary` now holds a `useRef(true)` flag cleared by a TAP_GUARD_MS (500 ms) timer in a `useEffect`; both handlers ignore clicks with `detail > 0` while it is set, keyboard (detail 0) passes. Removed `useTapGuard`/`isGuardedTap` use from deck-view.tsx and the `.deck-actions[data-tap-guard]` CSS rule. A-6 stays covered by the SPEC-11 test in `src/ui/deck-drill.test.tsx` (double click on last Continue, then a detail-1 click on "Another deck" is ignored, detail-0 works); no test asserted the attribute on `.deck-actions`.
+- Orchestrator MINORs: renamed the shadowing `ended` const in deck-run.ts to `finishedRecord`; added a one-line comment on the identity dedupe in `answers`.
+- Commands: `npm run format`, `npm run typecheck` (clean), `npm run lint` (clean), `npm test` 123 files / 486 tests passed, `npm run e2e` 344 passed, 22 skipped.

@@ -2,7 +2,7 @@ import { useEffect, useRef, type JSX } from 'react';
 import { formatAccuracy } from '../core/accuracy/accuracy';
 import { formatSeconds, summarizeDeck } from '../core/deck/deck-summary';
 import type { AnswerRecord } from '../core/record/answer-record';
-import { isGuardedTap, useTapGuard } from './tap-guard';
+import { TAP_GUARD_MS } from './Feedback';
 
 export interface DeckCountProps {
   readonly answered: number;
@@ -44,9 +44,18 @@ export function DeckSummary({
   onAnother,
 }: DeckSummaryProps): JSX.Element {
   const { accuracy, major, medianMs, wrong } = summarizeDeck(records);
-  // A double tap on the last Continue must not land on the actions (A-6).
-  const actions = useRef<HTMLDivElement>(null);
-  useTapGuard(actions, true);
+  // A double tap on the last Continue must not land on the actions (A-6). A ref, not a DOM attribute, so the
+  // summary's markup does not change when the guard lapses. Keyboard activation (detail 0) always passes.
+  const guarded = useRef(true);
+  useEffect(() => {
+    guarded.current = true;
+    const timer = setTimeout(() => {
+      guarded.current = false;
+    }, TAP_GUARD_MS);
+    return () => clearTimeout(timer);
+  }, []);
+  const isGuardedTap = (event: { readonly detail: number }): boolean =>
+    event.detail > 0 && guarded.current;
   const figures: readonly (readonly [string, string])[] = [
     ['Accuracy', formatAccuracy(accuracy)],
     ['Correct', String(accuracy.correct)],
@@ -66,7 +75,7 @@ export function DeckSummary({
           </div>
         ))}
       </dl>
-      <div ref={actions} className="deck-actions">
+      <div className="deck-actions">
         <button
           type="button"
           onClick={(event) => {

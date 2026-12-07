@@ -131,8 +131,12 @@ export function useDeckRun<C extends BasicDeckCard | AdvancedDeckCard, P>(option
       setEnded(true);
       if (store !== null && !finished.current) {
         finished.current = true;
-        const ended: DeckRecord = { ...deck.record, status: 'finished', endedAt: Date.now() };
-        chain.current = chain.current.then(() => store.putDeck(ended)).catch(logDeckError);
+        const finishedRecord: DeckRecord = {
+          ...deck.record,
+          status: 'finished',
+          endedAt: Date.now(),
+        };
+        chain.current = chain.current.then(() => store.putDeck(finishedRecord)).catch(logDeckError);
       }
     }
     setPick(undefined);
@@ -143,6 +147,7 @@ export function useDeckRun<C extends BasicDeckCard | AdvancedDeckCard, P>(option
   const total = deck.cards.length;
   const answered = ended ? total : index + (pick === undefined ? 0 : 1);
   const answers = [
+    // By identity: a record this mount added to the session is the same object as in `own`.
     ...session.filter((r) => r.deckId === deck.record.id && !own.includes(r)),
     ...own,
   ];
