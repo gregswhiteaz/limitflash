@@ -4,7 +4,7 @@ title: Retry a card I got wrong later in the same deck
 status: To Do
 assignee: []
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T21:34:00Z'
+updated_date: '2026-12-07T08:17:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -74,4 +74,6 @@ Plan key: E07-S06 · Dream: limit-flash
 From TASK-1.9 (Q-1/Q-5): answer records (src/core/record/answer-record.ts, schemaVersion 1) always carry every key, with null for missing values. Adding a retry flag needs an always-present boolean and a schemaVersion bump with a migration (default false), or readers that explicitly treat a missing value as false.
 
 AC added from TASK-5.6 follow-up (judge J-1-01 / code review MINOR): TASK-5.6's time-out test passes whether time-outs count as Wrong or credited; this AC pins the 5-vs-6 time-out boundary in src/core/level.
+
+From TASK-7.3: progress total = deck.cards.length (useDeckRun total), so retries appended to the card list grow it. Must re-pin src/ui/deck-progress.acceptance.test.tsx and e2e/deck-end.spec.ts, which assume 20 / 20.
 <!-- SECTION:NOTES:END -->

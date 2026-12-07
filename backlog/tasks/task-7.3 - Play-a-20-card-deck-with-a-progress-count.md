@@ -1,7 +1,7 @@
 ---
 id: TASK-7.3
 title: Play a 20-card deck with a progress count
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
@@ -18,6 +18,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-59
 parent_task_id: TASK-7
 priority: high
 type: feature
@@ -84,3 +85,9 @@ AC added from TASK-7.15 follow-up (doc-58, SC-1): lesson practice answers don't 
 
 Build: progress line + Deck complete end screen (deck-view.tsx), rollover removed in useDeckRun, lesson practice refreshes session (AC#7), acceptance/unit tests, one e2e (deck-end), 3 sweep states, basic-drill-seed re-pin, README; gate PASS; full e2e 49 s.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added a progress line (n / 20) to the Basic and Advanced drills and a real deck end: Continue after card 20 shows a minimal 'Deck complete' screen and deals no further card (the 7.15 rollover is removed). Lesson practice answers now refresh the session's answers and schedules, so the next deck sees them. Verified: judge r1 PASS 17/17, npm test 459 passed, e2e 320 passed. Assumptions A-1..A-9 and Q-1..Q-3 (auto-accepted) are in doc-59 for review. Risks: locked tests (layout-sweep, basic-drill-seed) re-pinned additively; TASK-7.4/7.5 must re-pin; at 320x667 the tallest Advanced card scrolls 24 px when the storage-failure notice shows.
+<!-- SECTION:FINAL_SUMMARY:END -->
