@@ -11,7 +11,7 @@ const key = (spot: SpotId) => `${spot.seat} ${spot.situation}`;
 const RAISE_SPOTS = DRILLABLE_SPOTS.filter((s) => s.situation === 'raise');
 const RAISE_AND_CALLS_SPOTS = DRILLABLE_SPOTS.filter((s) => s.situation === 'raise-and-calls');
 
-it('priorActionFor rejects a missing random source, excluded spots and situations not built yet', () => {
+it('priorActionFor rejects a missing random source, excluded spots and non-blind seats in blind spots', () => {
   expect(() => priorActionFor({ seat: 'CO', situation: 'raise' })).toThrow(
     new RangeError('A random source is needed for CO raise'),
   );
@@ -31,13 +31,13 @@ it('priorActionFor rejects a missing random source, excluded spots and situation
     );
   }
   const unbuilt: SpotId[] = [
-    { seat: 'BB', situation: 'blind-defence-early' },
-    { seat: 'SB', situation: 'blind-defence-early' },
-    { seat: 'BB', situation: 'blind-defence' },
+    { seat: 'BTN', situation: 'blind-defence-early' },
+    { seat: 'UTG', situation: 'blind-defence-early' },
+    { seat: 'CO', situation: 'blind-defence' },
   ];
   for (const spot of unbuilt) {
     expect(() => priorActionFor(spot, random)).toThrow(
-      new RangeError(`No prior action yet for ${key(spot)}`),
+      new RangeError(`Not a drillable spot: ${key(spot)}`),
     );
   }
 

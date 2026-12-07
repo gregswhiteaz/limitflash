@@ -1,6 +1,7 @@
 import type { Card } from '../cards/cards';
 import { SEATS, type Seat, type SpotId } from '../chart/chart';
 import { HAND_CLASSES } from '../chart/hand-class';
+import { EARLY_RAISERS } from '../prior-action/prior-action';
 import type { SeatAction } from '../prior-action/seat-action';
 import type { Random } from '../random/random';
 import { DRILLABLE_SPOTS, type AdvancedCard } from './advanced-deal';
@@ -92,10 +93,20 @@ function reRaiseNotMineStory(random: Random, before: readonly Seat[]): SeatActio
   }));
 }
 
+/** blind-defence(-early) (D-2, D-4): one uniform raiser from `raisers`, folds elsewhere before the learner. */
+function blindDefenceStory(
+  random: Random,
+  before: readonly Seat[],
+  raisers: readonly Seat[],
+): SeatAction[] {
+  const r = random.pick(raisers);
+  return before.map((seat) => ({ seat, kind: seat === r ? 'raise' : 'fold' }));
+}
+
 /**
  * The prior action up to spot.seat's decision, in acting order. unopened: all folds, no draws. limpers, raise,
- * raise-and-calls, re-raise and re-raise-not-mine: a random story drawn from `random` (RangeError without one).
- * Other situations are not built yet.
+ * raise-and-calls, re-raise, re-raise-not-mine, blind-defence-early and blind-defence: a random story drawn from
+ * `random` (RangeError without one).
  */
 export function priorActionFor({ seat, situation }: SpotId, random?: Random): SeatAction[] {
   if (!DRILLABLE_SPOTS.some((s) => s.seat === seat && s.situation === situation)) {
@@ -103,23 +114,29 @@ export function priorActionFor({ seat, situation }: SpotId, random?: Random): Se
   }
   const before = SEATS.slice(0, SEATS.indexOf(seat));
   if (situation === 'unopened') return before.map((s) => ({ seat: s, kind: 'fold' }));
-  if (
-    situation === 'limpers' ||
-    situation === 'raise' ||
-    situation === 'raise-and-calls' ||
-    situation === 're-raise' ||
-    situation === 're-raise-not-mine'
-  ) {
-    if (random === undefined) {
-      throw new RangeError(`A random source is needed for ${seat} ${situation}`);
-    }
-    if (situation === 'limpers') return limpRound(random, before);
-    if (situation === 'raise') return raiseStory(random, before);
-    if (situation === 'raise-and-calls') return raiseAndCallsStory(random, before);
-    if (situation === 're-raise-not-mine') return reRaiseNotMineStory(random, before);
-    return seat === 'BB' ? bbReRaiseStory(random) : reRaiseStory(random, before.length);
+  if (random === undefined) {
+    throw new RangeError(`A random source is needed for ${seat} ${situation}`);
   }
-  throw new RangeError(`No prior action yet for ${seat} ${situation}`);
+  switch (situation) {
+    case 'limpers':
+      return limpRound(random, before);
+    case 'raise':
+      return raiseStory(random, before);
+    case 'raise-and-calls':
+      return raiseAndCallsStory(random, before);
+    case 're-raise-not-mine':
+      return reRaiseNotMineStory(random, before);
+    case 're-raise':
+      return seat === 'BB' ? bbReRaiseStory(random) : reRaiseStory(random, before.length);
+    case 'blind-defence-early':
+      return blindDefenceStory(random, before, EARLY_RAISERS);
+    case 'blind-defence':
+      return blindDefenceStory(
+        random,
+        before,
+        before.filter((s) => !EARLY_RAISERS.includes(s)),
+      );
+  }
 }
 
 /** spot = pick(spots), hand = pick(HAND_CLASSES), cards = dealBasicCard(random, hand).cards, prior = priorActionFor(spot, random). */

@@ -116,12 +116,12 @@ it('UNOPENED_SPOTS are the eight level-1 drillable spots, UTG to BTN and SB', ()
   expect(UNOPENED_SPOTS.some((s) => s.seat === 'BB')).toBe(false);
 });
 
-it('priorActionFor rejects a non-drillable spot and situations not built yet', () => {
+it('priorActionFor rejects a non-drillable spot, a missing random source and an empty spot list', () => {
   expect(() => priorActionFor({ seat: 'BB', situation: 'unopened' })).toThrow(
     new RangeError('Not a drillable spot: BB unopened'),
   );
   expect(() => priorActionFor({ seat: 'BB', situation: 'blind-defence' })).toThrow(
-    new RangeError('No prior action yet for BB blind-defence'),
+    new RangeError('A random source is needed for BB blind-defence'),
   );
   expect(() => dealAdvancedCard(createRandom(1), [])).toThrow(
     new RangeError('pick needs a non-empty list'),

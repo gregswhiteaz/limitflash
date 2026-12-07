@@ -13,7 +13,7 @@ const BB_LIMPERS: SpotId = { seat: 'BB', situation: 'limpers' };
 const limperSeats = (prior: readonly { seat: string; kind: string }[]) =>
   prior.filter((a) => a.kind !== 'fold').map((a) => a.seat);
 
-it('priorActionFor rejects a missing random source for limpers stories, UTG limpers and situations not built yet', () => {
+it('priorActionFor rejects a missing random source for limpers stories, UTG limpers and non-blind seats in blind spots', () => {
   expect(() => priorActionFor({ seat: 'CO', situation: 'limpers' })).toThrow(
     new RangeError('A random source is needed for CO limpers'),
   );
@@ -26,14 +26,14 @@ it('priorActionFor rejects a missing random source for limpers stories, UTG limp
     new RangeError('Not a drillable spot: UTG limpers'),
   );
   const unbuilt: SpotId[] = [
-    { seat: 'SB', situation: 'blind-defence' },
-    { seat: 'BB', situation: 'blind-defence' },
-    { seat: 'SB', situation: 'blind-defence-early' },
-    { seat: 'BB', situation: 'blind-defence-early' },
+    { seat: 'UTG', situation: 'blind-defence' },
+    { seat: 'BTN', situation: 'blind-defence' },
+    { seat: 'UTG+1', situation: 'blind-defence-early' },
+    { seat: 'CO', situation: 'blind-defence-early' },
   ];
   for (const spot of unbuilt) {
     expect(() => priorActionFor(spot, random)).toThrow(
-      new RangeError(`No prior action yet for ${key(spot)}`),
+      new RangeError(`Not a drillable spot: ${key(spot)}`),
     );
   }
 });

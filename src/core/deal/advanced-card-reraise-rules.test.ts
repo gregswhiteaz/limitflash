@@ -14,7 +14,7 @@ const BB_RE_RAISE: SpotId = { seat: 'BB', situation: 're-raise' };
 const seatOf = (prior: readonly { seat: string; kind: string }[], kind: string) =>
   prior.find((a) => a.kind === kind)?.seat ?? '?';
 
-it('priorActionFor rejects a missing random source for re-raise stories, the excluded re-raise-not-mine spots and situations not built yet', () => {
+it('priorActionFor rejects a missing random source for re-raise stories, the excluded re-raise-not-mine spots and non-blind seats in blind spots', () => {
   expect(() => priorActionFor({ seat: 'HJ', situation: 're-raise' })).toThrow(
     new RangeError('A random source is needed for HJ re-raise'),
   );
@@ -33,13 +33,13 @@ it('priorActionFor rejects a missing random source for re-raise stories, the exc
     );
   }
   const unbuilt: SpotId[] = [
-    { seat: 'SB', situation: 'blind-defence' },
-    { seat: 'BB', situation: 'blind-defence' },
-    { seat: 'SB', situation: 'blind-defence-early' },
+    { seat: 'UTG', situation: 'blind-defence' },
+    { seat: 'HJ', situation: 'blind-defence' },
+    { seat: 'LJ', situation: 'blind-defence-early' },
   ];
   for (const spot of unbuilt) {
     expect(() => priorActionFor(spot, random)).toThrow(
-      new RangeError(`No prior action yet for ${key(spot)}`),
+      new RangeError(`Not a drillable spot: ${key(spot)}`),
     );
   }
 });
