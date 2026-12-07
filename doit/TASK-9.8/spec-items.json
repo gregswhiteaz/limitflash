@@ -1,0 +1,56 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1, DoD#1",
+    "verification": "acceptance `src/ui/best-rank.acceptance.test.tsx::Progress keeps best Regular when a Regular learner's last 100 Advanced cards fall to 80.0%`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#5, DoD#1",
+    "verification": "acceptance `src/ui/best-rank.acceptance.test.tsx::Home shows rank Apprentice with best rank Regular beside it`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#6, DoD#1",
+    "verification": "acceptance `src/ui/best-rank.acceptance.test.tsx::a fresh install shows current and best rank Novice`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#3, DoD#1",
+    "verification": "acceptance `src/ui/best-rank.acceptance.test.tsx::an answer that makes the rank Regular stores best Regular straight after it`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#4, DoD#1",
+    "verification": "acceptance `src/ui/best-rank.acceptance.test.tsx::a stored best Solid stays Solid when the rank drops to Novice`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "AC#2, DoD#4, DoD#5, DoD#6, DoD#8",
+    "verification": "integration `e2e/layout-sweep.spec.ts::Home with best rank Regular above current rank Apprentice passes the layout sweep`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-07",
+    "verifies": "AC#3, AC#4, DoD#1, DoD#3",
+    "verification": "unit `src/storage/store-best-rank.test.ts::addAnswer writes the record and the best rank together and never lowers it`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-08",
+    "verifies": "AC#6, DoD#1, DoD#3",
+    "verification": "unit `src/ui/best-rank.test.tsx::the provider seeds the best from the stored slot and the current rank`; unit `src/core/rank/rank.test.ts::higherRank and parseRankId`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-09",
+    "verifies": "DoD#2, DoD#3, DoD#7",
+    "verification": "command `npm test && npm run lint && npm run typecheck`",
+    "status": "pending"
+  }
+]

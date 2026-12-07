@@ -1,10 +1,11 @@
 ---
 id: TASK-9.8
 title: Keep my best rank when my current rank drops
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T06:02:00Z'
+updated_date: '2026-12-07T18:26:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -63,3 +64,20 @@ Plan key: E09-S06 · Dream: limit-flash
 - [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. ProgressStore.addAnswer(record, highestRank?): one transaction over answers+progress, keeps the higher best (memory store too); parseRankId/higherRank
+2. Provider: session best (seeded max(stored, current)), bestAfter(record); deck-run and LessonPractice pass it in their write step
+3. Home and Progress: 'Current rank: X · Best: Y' (Q-2)
+4. Tests (store, acceptance, unit), App.test.tsx re-pin, sweep state with reload (AC#2), README; gates
+
+Full spec: doit/TASK-9.8/spec.md
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Autopilot: Q-1..Q-2 auto-accepted (recommended), see doit/TASK-9.8/qa.md. Q-1 is a persisted-format decision (reuses progress/highestRank slot, no DB bump) — flagged for user review. Security review will run (storage writes).
+<!-- SECTION:NOTES:END -->
