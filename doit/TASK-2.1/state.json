@@ -217,6 +217,12 @@
       "event": "unlock",
       "file": "e2e/layout-sweep.spec.ts",
       "reason": "TASK-3.3: additive only \u2014 one 'Learn, lesson 1 completed' state"
+    },
+    {
+      "t": "2026-12-06T21:36:28",
+      "event": "unlock",
+      "file": "e2e/layout-sweep.spec.ts",
+      "reason": "TASK-6.11 Q-1: answer via press('Enter') at :508; no assertion change"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-2.1",
@@ -229,6 +235,7 @@
   },
   "doc_id": "doc-10",
   "relock_pending": [
+    "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",

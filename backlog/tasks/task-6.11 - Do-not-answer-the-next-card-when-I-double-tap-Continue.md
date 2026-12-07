@@ -1,9 +1,11 @@
 ---
 id: TASK-6.11
 title: Do not answer the next card when I double-tap Continue
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-07T04:19:00Z'
+updated_date: '2026-12-07T04:36:00Z'
 labels:
   - follow-up
   - dream-limit-flash
@@ -33,3 +35,20 @@ Found while specifying TASK-6.10 (doc-50), which guards the feedback against a d
 - [ ] #6 The guard has a unit test with fake timers at the card-view level (499/500 ms boundary, pointer vs keyboard) and one real-browser e2e double-click on Continue in Chromium and WebKit that fails without the fix
 - [ ] #7 The TASK-6.10 answer-side guard, grading, answer records and lesson ticks are unchanged and written once; locked tests stay green and any added e2e cost is stated
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. src/ui/tap-guard.ts useTapGuard/isGuardedTap reusing TAP_GUARD_MS
+2. BasicCardView guards the answers on each mount after a Continue; AdvancedCardView optional guardAnswers re-arming per card
+3. Unit tests (fake timers), one e2e double-click on Continue (Chromium + WebKit); locked e2e re-pinned to press('Enter') (Q-1); README
+4. Gates
+
+Full spec: doit/TASK-6.11/spec.md
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+AC#3: confirmed in Chromium and WebKit (60 cards each at 375x667, 390x844, 1280x800, 320x568) that Continue never overlaps the next Advanced card's answers (gap >= 104 px; 65 px at 320x568, table diagram returns under Continue), so Advanced is not affected today; guarded anyway and pinned by a unit test (A-3).
+<!-- SECTION:NOTES:END -->

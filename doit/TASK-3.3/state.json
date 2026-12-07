@@ -631,7 +631,20 @@
       "skips": 0
     }
   },
-  "history": [],
+  "history": [
+    {
+      "t": "2026-12-06T21:36:28",
+      "event": "unlock",
+      "file": "e2e/lesson-tick.spec.ts",
+      "reason": "TASK-6.11 Q-1: answer via press('Enter') at :55; no assertion change"
+    },
+    {
+      "t": "2026-12-06T21:36:28",
+      "event": "unlock",
+      "file": "e2e/layout-sweep.spec.ts",
+      "reason": "TASK-6.11 Q-1: answer via press('Enter') at :508; no assertion change"
+    }
+  ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-3.3",
   "spec_sha256": "b843bc0f629d69ea3c5c2d4d3e94a3aca9e0d26a7fe74a1e885f6f6ec7fe5194",
   "review_findings": {
@@ -640,5 +653,9 @@
   "judge_results": {
     "1": "PASS"
   },
-  "doc_id": "doc-49"
+  "doc_id": "doc-49",
+  "relock_pending": [
+    "e2e/lesson-tick.spec.ts",
+    "e2e/layout-sweep.spec.ts"
+  ]
 }

@@ -1,0 +1,62 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1, AC#6",
+    "verification": "acceptance `src/ui/continue-tap-guard.test.tsx::Basic drill: a double-click on Continue deals one card and does not answer it`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#4, AC#6",
+    "verification": "acceptance `src/ui/continue-tap-guard.test.tsx::the next card's answers ignore taps for 500 ms after Continue and then answer once`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#5, AC#6",
+    "verification": "acceptance `src/ui/continue-tap-guard.test.tsx::a keyboard answer right after Continue answers at once`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#2, AC#6, AC#7",
+    "verification": "acceptance `src/ui/continue-tap-guard.test.tsx::lesson practice: a double-click on Continue advances by one card and answers nothing, records and tick written once`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#3, AC#6, AC#7",
+    "verification": "acceptance `src/ui/continue-tap-guard.test.tsx::Advanced drill: the second click of a double-click on Continue never answers the next card`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "AC#7",
+    "verification": "unit `src/ui/continue-tap-guard.test.tsx::the first card of a screen answers a tap at once`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-07",
+    "verifies": "AC#1, AC#6",
+    "verification": "unit `src/ui/continue-tap-guard.test.tsx::each card dealt by Continue starts its own guard and unmount clears it`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-08",
+    "verifies": "AC#1, AC#4, AC#6",
+    "verification": "acceptance `e2e/continue-double-tap.spec.ts::a double-click on Continue deals the next card without answering it and a later tap answers it`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-09",
+    "verifies": "AC#7",
+    "verification": "command `npm run lint && npm run typecheck && npm test && npx playwright test && git diff --exit-code baf943d -- src/ui/Feedback.tsx`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-10",
+    "verifies": "AC#4",
+    "verification": "manual Judge reads `README.md` around lines 77-80",
+    "status": "pending"
+  }
+]

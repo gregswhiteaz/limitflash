@@ -364,6 +364,12 @@
       "event": "unlock",
       "file": "e2e/basic-drill-seed.spec.ts",
       "reason": "TASK-6.10 Q-1: add test.setTimeout(60_000) only; the 500 ms tap guard slows its 30 Continue clicks"
+    },
+    {
+      "t": "2026-12-06T21:36:28",
+      "event": "unlock",
+      "file": "e2e/basic-drill-seed.spec.ts",
+      "reason": "TASK-6.11 Q-1: answer and Continue via press('Enter') at :42/:44 so the continue guard adds no CI time; no assertion change"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-4.2",
@@ -376,6 +382,7 @@
   },
   "doc_id": "doc-29",
   "relock_pending": [
+    "e2e/basic-drill-seed.spec.ts",
     "e2e/basic-drill-seed.spec.ts"
   ]
 }

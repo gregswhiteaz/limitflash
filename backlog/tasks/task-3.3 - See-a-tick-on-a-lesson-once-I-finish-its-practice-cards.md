@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T03:56:00Z'
+updated_date: '2026-12-07T04:36:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -81,6 +81,8 @@ Full spec: doit/TASK-3.3/spec.md
 Build: lesson ticks {lessonId, completedAt} saved after the 5th answer (first completion kept), LessonTicksProvider under StorageGate, Learn tick + 'Completed' + status line, one e2e journey (complete + restart), additive sweep state, README; gate PASS
 
 Follow-up created: TASK-6.10 (double-tap on an answer skips the feedback; shared Feedback component).
+
+TASK-6.11 Q-1 (auto-accepted): locked e2e click(s) right after Continue switched to press('Enter') so the answer tap guard adds no CI time; no assertion changed.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
