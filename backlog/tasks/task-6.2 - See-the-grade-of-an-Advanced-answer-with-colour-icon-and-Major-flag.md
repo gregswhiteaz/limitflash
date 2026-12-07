@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T01:26:00Z'
+updated_date: '2026-12-07T01:32:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -74,3 +74,9 @@ Plan key: E06-S02 · Dream: limit-flash
 
 Full spec: doit/TASK-6.2/spec.md
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Build: grade badge (colour, SVG icon with text alternative, Major) in shared Feedback; Advanced one-row feedback with Continue dealing the next level-aware card; additive layout-sweep state with axe + greyscale; README; gate PASS
+<!-- SECTION:NOTES:END -->

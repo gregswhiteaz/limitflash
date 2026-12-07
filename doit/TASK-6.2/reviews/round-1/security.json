@@ -1,0 +1,1 @@
+{"skipped": true, "reason": "React UI (feedback badge, inline constant SVG, CSS), tests and README; no storage writes, network, URL parsing or raw-HTML rendering in the diff", "findings": []}
