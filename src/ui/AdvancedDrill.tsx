@@ -1,4 +1,4 @@
-import { useContext, useEffect, useRef, useState, type JSX } from 'react';
+import { useContext, useEffect, useRef, useState, type JSX, type RefObject } from 'react';
 import { ANSWER_NAMES, chartAnswerText, legalAnswers, type Answer } from '../core/answer/answer';
 import { readCell } from '../core/chart/full-ring';
 import type { DealtAdvancedCard } from '../core/deal/advanced-card';
@@ -13,7 +13,7 @@ import { buildAnswerRecord, type AnswerRecord } from '../core/record/answer-reco
 import { DEFAULT_SETTINGS } from '../core/settings/settings';
 import { PlayingCard } from './cards/PlayingCard';
 import { useDeckRun } from './deck-run';
-import { DeckComplete, DeckProgress } from './deck-view';
+import { DeckProgress, DeckSummary } from './deck-view';
 import { Feedback } from './Feedback';
 import { isGuardedTap, useTapGuard } from './tap-guard';
 import { StoredAnswersContext } from './stored-answers';
@@ -139,16 +139,41 @@ export function AdvancedDrill({
   return seed !== undefined || card !== undefined ? (
     <AdvancedStream seed={seed} card={card} onAnswered={onAnswered} />
   ) : (
-    <AdvancedDeck seeds={seeds} onAnswered={onAnswered} />
+    <AdvancedDecks seeds={seeds} onAnswered={onAnswered} />
+  );
+}
+
+/** Consecutive decks of one screen: "Another deck" remounts the deck on the shared write chain (TASK-7.4 D-3, D-4). */
+function AdvancedDecks({
+  seeds,
+  onAnswered,
+}: {
+  readonly seeds: () => number;
+  readonly onAnswered?: (answered: AdvancedAnswered) => void;
+}): JSX.Element {
+  const [deckNo, setDeckNo] = useState(0);
+  const chain = useRef(Promise.resolve());
+  return (
+    <AdvancedDeck
+      key={deckNo}
+      seeds={seeds}
+      onAnswered={onAnswered}
+      chain={chain}
+      onAnother={() => setDeckNo((n) => n + 1)}
+    />
   );
 }
 
 function AdvancedDeck({
   seeds,
   onAnswered,
+  chain,
+  onAnother,
 }: {
   readonly seeds: () => number;
   readonly onAnswered?: (answered: AdvancedAnswered) => void;
+  readonly chain: RefObject<Promise<void>>;
+  readonly onAnother: () => void;
 }): JSX.Element {
   const answers = useContext(StoredAnswersContext);
   const { schedules } = useContext(StoredProgressContext);
@@ -163,6 +188,7 @@ function AdvancedDeck({
         seed,
       }),
     seeds,
+    chain,
   });
   // After the first Continue, each new card's answers start guarded (a double-click on Continue).
   const [continued, setContinued] = useState(false);
@@ -189,7 +215,16 @@ function AdvancedDeck({
     setContinued(true);
   };
 
-  if (run.ended) return <DeckComplete answered={run.answered} total={run.total} />;
+  if (run.ended) {
+    return (
+      <DeckSummary
+        answered={run.answered}
+        total={run.total}
+        records={run.answers}
+        onAnother={onAnother}
+      />
+    );
+  }
   return (
     <>
       <h1>Advanced drill</h1>

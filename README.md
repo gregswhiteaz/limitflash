@@ -65,8 +65,13 @@ Home's "Basic drill" entry opens `#/basic`, which plays a 20-card deck built by 
 from all 169, each shown as two hole cards (suited hands share a suit, offsuit hands and pairs use two
 different suits). Under the "Basic drill" heading the screen shows the deck's progress, "<answered> / <total>":
 "0 / 20" on the first card, and each answer counts once its feedback shows. After the 20th card's Continue no
-card is dealt: the deck ends with "Deck complete" and "20 / 20", and Back to Home is the way out. Opening the
-drill again starts a new deck, built from the updated schedules. Under the cards are the five answers
+card is dealt: the deck ends with "Deck complete" and "20 / 20", followed by the deck summary. It shows the
+accuracy with its Acceptable count ("85.0% (2 Acceptable)"), the Correct, Acceptable, Wrong and Major counts and
+the median answer time ("1.8 s"), then "Another deck" (a new deck in the same mode) and "Home", then the Wrong
+cards in answer order, each with the hand, the learner's pick ("Your pick") and the hand's tier. A tap on the
+summary's actions in its first half second is ignored, so a double tap on the last Continue never skips it. The
+summary is built by `summarizeDeck` in `src/core/deck/deck-summary.ts` from the deck's answer records. Back to
+Home is another way out. Opening the drill again starts a new deck, built from the updated schedules. Under the cards are the five answers
 Premium, Strong, Playable, Speculative and Trash, and a pick is graded as Correct, Acceptable, Wrong or
 Wrong — Major.
 
@@ -99,13 +104,17 @@ fixes the page clock with `page.clock.setFixedTime`, so each deck gets a known s
 across two decks: it plays the first deck to its end ("Deck complete"), then goes Back to Home → Basic drill
 and checks the first 10 cards of the next deck, led by the cards due again. `e2e/deck-end.spec.ts` plays a
 whole deck with the keyboard and checks the progress after each answer and the deck end.
+`e2e/deck-summary.spec.ts` plays an Advanced deck with 3 Wrong answers, checks its summary and the finished deck
+record, then starts the next deck with "Another deck".
 
 Home's "Advanced drill" entry opens `#/advanced`, which plays a 20-card deck built by `buildAdvancedDeck` in
 `src/core/deck/deck.ts` with the seeded random source: due cards first, then new cards, each a spot from the
 drillable spots of the unlocked levels, a hand class and its two hole cards (Basic suit rules). A level
 unlocked during a deck applies from the next deck built; the current deck's cards never change. Like the Basic
 drill, the screen shows the progress ("7 / 20" once 7 cards are answered) under the "Advanced drill" heading, and
-after the 20th card's Continue the deck ends with "Deck complete"; opening the drill again starts a new deck. A fresh install has only level 1 (unopened spots, UTG to BTN
+after the 20th card's Continue the deck ends with "Deck complete" and the same deck summary, where each Wrong card
+also shows its spot ("LJ (Middle) unopened") and reads "Your answer" and "Chart"; "Another deck" starts a new
+Advanced deck. Opening the drill again also starts a new deck. A fresh install has only level 1 (unopened spots, UTG to BTN
 and SB); the next level unlocks at 90% Correct or Acceptable over the last 50 cards of the newest level,
 replayed from the answers stored on the device. The screen shows the hole cards and a 9-seat table
 diagram (`src/ui/TableDiagram.tsx`) with the learner's seat highlighted at the bottom, the dealer button
@@ -221,8 +230,9 @@ Each drill deck stores a deck record in the `decks` store when it starts (id `de
 size 20, start time, no end time, status in-progress). Each answer record carries the deck id and is saved
 before its feedback is shown; the card's schedule and the unfinished-deck slot (the deck's card list and the
 count answered, in `progress/unfinishedDeck`) are then written in the background. If an answer can't be
-saved the error is logged and the feedback still shows. `e2e/deck-storage.spec.ts` answers 3 cards, closes
-the page and reads the records back.
+saved the error is logged and the feedback still shows. When the last card is continued the deck record is
+set to `finished` with its end time; the unfinished-deck slot is left as written. Deck records are kept until a
+progress reset. `e2e/deck-storage.spec.ts` answers 3 cards, closes the page and reads the records back.
 
 The code lives in `src/storage/` behind the `ProgressStore` interface (`src/storage/progress-store.ts`),
 which `src/core/` never imports. Unit tests run against fake-indexeddb, and

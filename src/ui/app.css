@@ -275,6 +275,65 @@ body {
   margin: 0;
 }
 
+/* Deck summary (TASK-7.4): the figures, then the actions above the Wrong list so they need no scrolling. */
+.deck-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 4px 16px;
+  margin: 12px 0;
+}
+
+.deck-summary div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 8px;
+}
+
+.deck-summary dd {
+  margin: 0;
+  font-weight: bold;
+}
+
+.deck-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.deck-actions button,
+.deck-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 16px;
+  font: inherit;
+}
+
+/* Tap guard (tap-guard.ts): a double tap on the last Continue passes through the summary's actions. */
+.deck-actions[data-tap-guard] {
+  pointer-events: none;
+}
+
+.wrong-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wrong-cards li {
+  display: flex;
+  flex-direction: column;
+}
+
+.wrong-card {
+  font-weight: bold;
+}
+
 .lesson-page p {
   line-height: 1.5;
 }

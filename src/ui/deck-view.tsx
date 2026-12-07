@@ -1,4 +1,8 @@
 import { useEffect, useRef, type JSX } from 'react';
+import { formatAccuracy } from '../core/accuracy/accuracy';
+import { formatSeconds, summarizeDeck } from '../core/deck/deck-summary';
+import type { AnswerRecord } from '../core/record/answer-record';
+import { isGuardedTap, useTapGuard } from './tap-guard';
 
 export interface DeckCountProps {
   readonly answered: number;
@@ -10,7 +14,7 @@ export function DeckProgress({ answered, total }: DeckCountProps): JSX.Element {
   return <p className="deck-progress">{`${answered} / ${total}`}</p>;
 }
 
-/** Shown after the last card's Continue until TASK-7.4's summary replaces it. Takes focus (A-4). */
+/** The deck end's heading and final count; DeckSummary renders it first. Takes focus (TASK-7.3 A-4). */
 export function DeckComplete({ answered, total }: DeckCountProps): JSX.Element {
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
@@ -22,6 +26,91 @@ export function DeckComplete({ answered, total }: DeckCountProps): JSX.Element {
         Deck complete
       </h1>
       <DeckProgress answered={answered} total={total} />
+    </>
+  );
+}
+
+export interface DeckSummaryProps extends DeckCountProps {
+  /** The deck's answer records, in answer order. */
+  readonly records: readonly AnswerRecord[];
+  readonly onAnother: () => void;
+}
+
+/** The deck summary (TASK-7.4 Q-1): the figures, "Another deck" and "Home", then any Wrong cards. */
+export function DeckSummary({
+  answered,
+  total,
+  records,
+  onAnother,
+}: DeckSummaryProps): JSX.Element {
+  const { accuracy, major, medianMs, wrong } = summarizeDeck(records);
+  // A double tap on the last Continue must not land on the actions (A-6).
+  const actions = useRef<HTMLDivElement>(null);
+  useTapGuard(actions, true);
+  const figures: readonly (readonly [string, string])[] = [
+    ['Accuracy', formatAccuracy(accuracy)],
+    ['Correct', String(accuracy.correct)],
+    ['Acceptable', String(accuracy.acceptable)],
+    ['Wrong', String(accuracy.wrong)],
+    ['Major', String(major)],
+    ['Median answer time', formatSeconds(medianMs)],
+  ];
+  return (
+    <>
+      <DeckComplete answered={answered} total={total} />
+      <dl className="deck-summary">
+        {figures.map(([term, value]) => (
+          <div key={term}>
+            <dt>{term}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))}
+      </dl>
+      <div ref={actions} className="deck-actions">
+        <button
+          type="button"
+          onClick={(event) => {
+            if (!isGuardedTap(event)) onAnother();
+          }}
+        >
+          Another deck
+        </button>
+        {/* A literal: importing HOME_HREF from routes.ts would be an import cycle (A-5). */}
+        <a
+          href="#/"
+          onClick={(event) => {
+            if (isGuardedTap(event)) event.preventDefault();
+          }}
+        >
+          Home
+        </a>
+      </div>
+      {wrong.length > 0 && (
+        <>
+          <h2 id="wrong-cards">Wrong cards</h2>
+          <ul className="wrong-cards" aria-labelledby="wrong-cards">
+            {wrong.map((row, i) => (
+              <li key={i}>
+                <span className="wrong-card">
+                  <span data-part="hand">{row.hand}</span>
+                  {row.spot !== null && (
+                    <>
+                      {' · '}
+                      <span data-part="spot">{row.spot}</span>
+                    </>
+                  )}
+                </span>
+                <span className="wrong-answers">
+                  {row.spot === null ? 'Your pick: ' : 'Your answer: '}
+                  <span data-part="answer">{row.answer}</span>
+                  {row.spot === null ? " · Hand's tier: " : ' · Chart: '}
+                  <span data-part="chart">{row.chart}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
     </>
   );
 }

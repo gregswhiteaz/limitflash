@@ -13,15 +13,18 @@ import type { Situation, SpotId } from '../src/core/chart/chart';
 import type { DealtAdvancedCard } from '../src/core/deal/advanced-card';
 import { DRILLABLE_SPOTS } from '../src/core/deal/advanced-deal';
 import { dealBasicCard } from '../src/core/deal/basic-deal';
-import { gradeBasic, type Grade } from '../src/core/grade/grade';
+import { dealableSpots } from '../src/core/deal/level-deal';
+import { spotText } from '../src/core/deck/deck-summary';
+import { gradeAdvanced, gradeBasic, type Grade } from '../src/core/grade/grade';
 import { createRandom } from '../src/core/random/random';
 import { advancedReason, basicReason } from '../src/core/reason/reason';
+import { buildAnswerRecord, type AnswerRecord } from '../src/core/record/answer-record';
 import { TIER_NAMES, tierOf } from '../src/core/tier/tier';
 import { LAYOUT_FIXTURES } from '../src/ui/advanced-fixtures';
 import { AdvancedCardView, AdvancedFeedback } from '../src/ui/AdvancedDrill';
 import { BasicCardView } from '../src/ui/BasicDrill';
 import { PlayingCard } from '../src/ui/cards/PlayingCard';
-import { DeckComplete, DeckProgress } from '../src/ui/deck-view';
+import { DeckComplete, DeckProgress, DeckSummary } from '../src/ui/deck-view';
 import { Feedback } from '../src/ui/Feedback';
 import { SEVEN_STUB_ROUTES } from '../src/ui/stub-routes';
 import { LESSON_FIXTURES } from '../src/ui/advanced-fixtures';
@@ -42,6 +45,86 @@ import {
 // state, then waits until it is visible. Set `drillCard: true` for states that must fit 375 x 667 without
 // vertical scrolling.
 // `check` runs extra state-specific checks after the shared ones.
+
+/**
+ * TASK-7.4: a deck summary page of 20 records. 'wrong': each record is Advanced, in the drillable spot with the
+ * longest spotText, with the hand and Wrong answer that give the longest chart text there. 'correct': 20 Basic
+ * records answered with the hand's tier.
+ */
+async function openDeckSummaryFixture(page: Page, kind: 'wrong' | 'correct'): Promise<void> {
+  const record = (
+    hand: HandClass,
+    i: number,
+    spot: SpotId | null,
+    answer: Parameters<typeof buildAnswerRecord>[0]['answer'],
+  ) =>
+    buildAnswerRecord({
+      mode: spot === null ? 'basic' : 'advanced',
+      hand,
+      cards: dealBasicCard(createRandom(i), hand).cards,
+      spot,
+      answer,
+      answerMs: 1000 + i * 100,
+      answeredAt: 0,
+      deckId: 'deck-0-0',
+      lessonId: null,
+    });
+  let records: AnswerRecord[];
+  if (kind === 'wrong') {
+    const spot = dealableSpots([1, 2, 3, 4, 5, 6]).reduce((a, b) =>
+      spotText(b).length > spotText(a).length ? b : a,
+    );
+    let longest: { hand: HandClass; answer: Answer; text: string } | undefined;
+    for (const hand of HAND_CLASSES) {
+      const answer = legalAnswers(spot).find((a) => gradeAdvanced(spot, hand, a).grade === 'wrong');
+      const text = chartAnswerText(spot, readCell(spot.seat, spot.situation, hand));
+      if (answer !== undefined && (longest === undefined || text.length > longest.text.length)) {
+        longest = { hand, answer, text };
+      }
+    }
+    if (longest === undefined) throw new Error('No Wrong answer in the longest spot');
+    const { hand, answer } = longest;
+    records = Array.from({ length: 20 }, (_, i) => record(hand, i, spot, answer));
+  } else {
+    records = HAND_CLASSES.slice(0, 20).map((hand, i) => record(hand, i, null, tierOf(hand)));
+  }
+  await page.setContent(
+    screenFixtureHtml(
+      createElement(
+        Fragment,
+        null,
+        createElement('a', { className: 'back-link', href: '#/' }, 'Back to Home'),
+        createElement(DeckSummary, {
+          answered: 20,
+          total: 20,
+          records,
+          // Server-rendered: the handler never runs.
+          onAnother: (): void => undefined,
+        }),
+      ),
+    ),
+  );
+  await expect(page.getByRole('heading', { level: 1, name: 'Deck complete' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Another deck' })).toBeVisible();
+}
+
+/** TASK-7.4 A-8: both summary actions sit in the first 667 px at 375 px wide. */
+async function expectActionsInFirstScreen(page: Page, name: string): Promise<void> {
+  const original = page.viewportSize();
+  try {
+    await page.setViewportSize({ width: 375, height: 667 });
+    for (const action of [
+      page.getByRole('button', { name: 'Another deck' }),
+      page.getByRole('link', { name: 'Home', exact: true }),
+    ]) {
+      const box = await action.boundingBox();
+      expect(box, name).not.toBeNull();
+      expect((box?.y ?? Infinity) + (box?.height ?? 0), name).toBeLessThanOrEqual(667);
+    }
+  } finally {
+    if (original !== null) await page.setViewportSize(original);
+  }
+}
 
 interface SweepState {
   readonly name: string;
@@ -1048,6 +1131,31 @@ const SWEEP_STATES: readonly SweepState[] = [
       await expect(page.getByText('20 / 20', { exact: true }), name).toBeVisible();
       await expect(page.locator('ul[aria-label="Hole cards"]'), name).toHaveCount(0);
       await expect(page.getByRole('button'), name).toHaveCount(0);
+    },
+  },
+  {
+    // TASK-7.4: the summary with 20 Wrong cards in the longest spot text and chart text.
+    name: 'Deck summary, 20 Wrong Advanced cards, longest rows',
+    open: (page) => openDeckSummaryFixture(page, 'wrong'),
+    check: async (page, name) => {
+      await expect(page.locator('ul.wrong-cards li'), name).toHaveCount(20);
+      await expectActionsInFirstScreen(page, name);
+      await expectInView(page, 'ul.wrong-cards li', name);
+    },
+  },
+  {
+    // TASK-7.4: the summary of a deck with no Wrong cards.
+    name: 'Deck summary, Basic, no Wrong cards',
+    open: (page) => openDeckSummaryFixture(page, 'correct'),
+    check: async (page, name) => {
+      await expect(page.getByRole('heading', { name: 'Wrong cards' }), name).toHaveCount(0);
+      await expect(
+        page
+          .locator('dl.deck-summary div')
+          .filter({ has: page.getByText('Wrong', { exact: true }) })
+          .locator('dd'),
+        name,
+      ).toHaveText('0');
     },
   },
 ];

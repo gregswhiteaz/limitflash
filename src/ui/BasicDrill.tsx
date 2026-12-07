@@ -1,4 +1,4 @@
-import { useContext, useRef, useState, type JSX } from 'react';
+import { useContext, useRef, useState, type JSX, type RefObject } from 'react';
 import type { HandClass } from '../core/chart/hand-class';
 import { BASIC_CARD_SET, dealRandomBasicCard, type BasicCard } from '../core/deal/basic-deal';
 import { buildBasicDeck, type BasicDeckCard } from '../core/deck/deck';
@@ -10,7 +10,7 @@ import { DEFAULT_SETTINGS } from '../core/settings/settings';
 import { TIER_NAMES, TIERS, tierOf, type Tier } from '../core/tier/tier';
 import { PlayingCard } from './cards/PlayingCard';
 import { useDeckRun } from './deck-run';
-import { DeckComplete, DeckProgress } from './deck-view';
+import { DeckProgress, DeckSummary } from './deck-view';
 import { Feedback } from './Feedback';
 import { StoredProgressContext } from './stored-progress';
 import { isGuardedTap, useTapGuard } from './tap-guard';
@@ -30,16 +30,34 @@ export function BasicDrill({ seed, hands, seeds = nextAppSeed }: BasicDrillProps
   return seed !== undefined || hands !== undefined ? (
     <BasicStream seed={seed} hands={hands} />
   ) : (
-    <BasicDeck seeds={seeds} />
+    <BasicDecks seeds={seeds} />
   );
 }
 
-function BasicDeck({ seeds }: { readonly seeds: () => number }): JSX.Element {
+/** Consecutive decks of one screen: "Another deck" remounts the deck on the shared write chain (TASK-7.4 D-3, D-4). */
+function BasicDecks({ seeds }: { readonly seeds: () => number }): JSX.Element {
+  const [deckNo, setDeckNo] = useState(0);
+  const chain = useRef(Promise.resolve());
+  return (
+    <BasicDeck key={deckNo} seeds={seeds} chain={chain} onAnother={() => setDeckNo((n) => n + 1)} />
+  );
+}
+
+function BasicDeck({
+  seeds,
+  chain,
+  onAnother,
+}: {
+  readonly seeds: () => number;
+  readonly chain: RefObject<Promise<void>>;
+  readonly onAnother: () => void;
+}): JSX.Element {
   const { schedules } = useContext(StoredProgressContext);
   const run = useDeckRun<BasicDeckCard, Tier>({
     mode: 'basic',
     build: (seed, now) => buildBasicDeck({ size: DEFAULT_SETTINGS.deckSize, schedules, now, seed }),
     seeds,
+    chain,
   });
   const { card } = run;
 
@@ -58,7 +76,16 @@ function BasicDeck({ seeds }: { readonly seeds: () => number }): JSX.Element {
     run.answer(tier, record);
   };
 
-  if (run.ended) return <DeckComplete answered={run.answered} total={run.total} />;
+  if (run.ended) {
+    return (
+      <DeckSummary
+        answered={run.answered}
+        total={run.total}
+        records={run.answers}
+        onAnother={onAnother}
+      />
+    );
+  }
   return (
     <>
       <h1>Basic drill</h1>

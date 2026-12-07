@@ -1,4 +1,4 @@
-import { useContext, useEffect, useRef, useState } from 'react';
+import { useContext, useEffect, useRef, useState, type RefObject } from 'react';
 import type { AdvancedDeckCard, BasicDeckCard } from '../core/deck/deck';
 import {
   startDeckRecord,
@@ -12,6 +12,7 @@ import { cardKey, scheduleAnswer } from '../core/schedule/schedule';
 import { DEFAULT_SETTINGS } from '../core/settings/settings';
 import type { ProgressStore, StoredValue } from '../storage/progress-store';
 import { storeSchedule } from '../storage/store-answer';
+import { StoredAnswersContext } from './stored-answers';
 import { StoredProgressContext } from './stored-progress';
 
 const DECK_SIZE = DEFAULT_SETTINGS.deckSize; // Settings are read by TASK-7.13 (A-1).
@@ -28,13 +29,15 @@ const logDeckError = (error: unknown): void => {
  * One drill screen's deck (TASK-7.15): deals `build`'s cards in order and ends after the last (TASK-7.3 D-4).
  * Inside a StorageGate it stores the deck record and the unfinished-deck slot, and stores each answer record
  * before its feedback shows (REQ-028.1); the schedule and slot writes follow in the background, all on one serial
- * chain. Outside one it stores nothing (A-7).
+ * chain. Outside one it stores nothing (A-7). Continuing the last card stores the record as finished (TASK-7.4).
  */
 export function useDeckRun<C extends BasicDeckCard | AdvancedDeckCard, P>(options: {
   readonly mode: DeckMode;
   /** Builds a deck from the current session state; called once per deck, never in a state updater. */
   readonly build: (seed: number, now: number) => readonly C[];
   readonly seeds: () => number;
+  /** The write chain shared by consecutive decks of one drill screen (TASK-7.4 D-4); default: the deck's own. */
+  readonly chain?: RefObject<Promise<void>>;
 }): {
   readonly record: DeckRecord;
   readonly card: C;
@@ -51,9 +54,12 @@ export function useDeckRun<C extends BasicDeckCard | AdvancedDeckCard, P>(option
   readonly total: number;
   /** True once the last card is continued; nothing more is dealt in this mount. */
   readonly ended: boolean;
+  /** The deck's answer records: its earlier ones from the session, then each this mount accepted (TASK-7.4 A-1). */
+  readonly answers: readonly AnswerRecord[];
 } {
   const { mode, build, seeds } = options;
   const { store, schedules, recordAnswer } = useContext(StoredProgressContext);
+  const session = useContext(StoredAnswersContext);
   const start = () => {
     const seed = seeds();
     const now = Date.now();
@@ -63,8 +69,11 @@ export function useDeckRun<C extends BasicDeckCard | AdvancedDeckCard, P>(option
   const [index, setIndex] = useState(0);
   const [ended, setEnded] = useState(false);
   const [pick, setPick] = useState<P | undefined>();
+  const [own, setOwn] = useState<readonly AnswerRecord[]>([]);
   const saving = useRef(false);
-  const chain = useRef<Promise<void>>(Promise.resolve());
+  const finished = useRef(false);
+  const ownChain = useRef<Promise<void>>(Promise.resolve());
+  const chain = options.chain ?? ownChain;
   const shownAt = useRef(0);
 
   useEffect(() => {
@@ -79,11 +88,12 @@ export function useDeckRun<C extends BasicDeckCard | AdvancedDeckCard, P>(option
       .then(() => store.putDeck(record))
       .then(() => writeSlot(store, unfinishedDeckOf(record, cards, 0)))
       .catch(logDeckError);
-  }, [deck, store]);
+  }, [chain, deck, store]);
 
   const answer = (picked: P, answered: AnswerRecord, onShown?: () => void): void => {
     if (ended || pick !== undefined || saving.current) return;
     const show = (): void => {
+      setOwn((list) => [...list, answered]);
       setPick(picked);
       onShown?.();
     };
@@ -119,6 +129,11 @@ export function useDeckRun<C extends BasicDeckCard | AdvancedDeckCard, P>(option
       setIndex(index + 1);
     } else {
       setEnded(true);
+      if (store !== null && !finished.current) {
+        finished.current = true;
+        const ended: DeckRecord = { ...deck.record, status: 'finished', endedAt: Date.now() };
+        chain.current = chain.current.then(() => store.putDeck(ended)).catch(logDeckError);
+      }
     }
     setPick(undefined);
   };
@@ -127,6 +142,10 @@ export function useDeckRun<C extends BasicDeckCard | AdvancedDeckCard, P>(option
 
   const total = deck.cards.length;
   const answered = ended ? total : index + (pick === undefined ? 0 : 1);
+  const answers = [
+    ...session.filter((r) => r.deckId === deck.record.id && !own.includes(r)),
+    ...own,
+  ];
 
   return {
     record: deck.record,
@@ -138,5 +157,6 @@ export function useDeckRun<C extends BasicDeckCard | AdvancedDeckCard, P>(option
     answered,
     total,
     ended,
+    answers,
   };
 }

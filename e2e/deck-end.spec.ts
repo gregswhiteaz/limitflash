@@ -3,7 +3,8 @@ import { TIER_NAMES, tierOf } from '../src/core/tier/tier';
 import { expectOnlyOrigin, recordRequestOrigins } from './support/layout';
 
 // TASK-7.3 (REQ-023.1, REQ-023.2, REQ-025.2): a Basic deck shows "<answered> / 20" under its heading and ends with
-// "Deck complete" after its 20th card; opening the drill again starts a new deck.
+// "Deck complete" after its 20th card, now followed by the deck summary (TASK-7.4); opening the drill again starts a
+// new deck.
 
 const FIXED_TIME_MS = Date.UTC(2026, 0, 1);
 const DECK_SIZE = 20;
@@ -70,7 +71,7 @@ test('a Basic deck counts each answer and ends after its 20th card', async ({ pa
     await expect(heading).toBeFocused();
     await expect(progress).toHaveText('20 / 20');
     await expect(holeCards).toHaveCount(0);
-    await expect(page.getByRole('button')).toHaveCount(0);
+    await expect(page.getByRole('button')).toHaveText(['Another deck']);
   };
   await expectEnded();
   await page.keyboard.press('Enter');
