@@ -1,0 +1,1 @@
+{"skipped": true, "reason": "UI-only: Home reads two existing in-memory contexts and renders a constant string; no storage I/O, network, URL parsing or HTML rendering", "findings": []}

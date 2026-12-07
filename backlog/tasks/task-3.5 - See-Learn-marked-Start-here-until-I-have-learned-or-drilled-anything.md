@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T08:28:00Z'
+updated_date: '2026-12-07T08:33:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -73,3 +73,9 @@ Plan key: E03-S05 · Dream: limit-flash
 
 Full spec: doit/TASK-3.5/spec.md
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Build: Home derives the Start here marker from session answers + lesson ticks; span + aria-describedby; CSS; tests (Home.start-here), App.test markup, one e2e (start-here), one sweep state, README; gate PASS; full e2e 49 s.
+<!-- SECTION:NOTES:END -->
