@@ -1557,6 +1557,50 @@ const SWEEP_STATES: readonly SweepState[] = [
     },
   },
   {
+    // TASK-9.5: Progress with 30 finished decks, one Basic AA answer each (Correct for even i, Wrong for odd i).
+    name: 'Progress with 30 finished decks',
+    open: async (page) => {
+      // Imported here so this entry stays additive to the locked file.
+      const { seedDecks } = await import('./support/seed-answers');
+      await page.goto('/');
+      await expect(page.getByRole('heading', { level: 1, name: 'LimitFlash' })).toBeVisible();
+      const decks = Array.from({ length: 30 }, (_, i) => ({
+        schemaVersion: 1 as const,
+        id: `deck-${String(1000 + i)}-${String(i)}`,
+        mode: 'basic' as const,
+        size: 10,
+        startedAt: 1000 + i,
+        endedAt: 2000 + i,
+        status: 'finished' as const,
+      }));
+      await seedDecks(page, decks);
+      await seedAnswers(
+        page,
+        decks.map((deck, i) =>
+          buildAnswerRecord({
+            mode: 'basic',
+            hand: 'AA',
+            cards: dealBasicCard(createRandom(i), 'AA').cards,
+            spot: null,
+            answer: i % 2 === 0 ? tierOf('AA') : 'trash',
+            answerMs: 1000,
+            answeredAt: 2000 + i,
+            deckId: deck.id,
+            lessonId: null,
+          }),
+        ),
+      );
+      await page.reload();
+      await page.getByRole('link', { name: 'Progress', exact: true }).press('Enter');
+      await expect(page.getByRole('heading', { level: 1, name: 'Progress' })).toBeVisible();
+    },
+    check: async (page, name) => {
+      await expect(page.locator('svg[data-part="deck-chart"] circle'), name).toHaveCount(30);
+      await expect(page.locator('[data-part="cards-answered"]'), name).toHaveText('30');
+      await expect(page.locator('[data-part="decks-finished"]'), name).toHaveText('30');
+    },
+  },
+  {
     // TASK-6.4: the TASK-7.8 tallest feedback with the compact chart grid; the hole cards and line are hidden.
     name: 'Advanced drill feedback with chart grid, deck progress, End deck and level 6 unlocked, longest line',
     drillCard: true,

@@ -235,7 +235,14 @@ in one Advanced spot). The review is the card's next answer outside a lesson; re
 Wrongs count as misses, and each answer reviews at most one miss. Beside it is the number of reviews it is based on,
 e.g. "2 reviews", and the line "Target: 80%." with "Target met" when the unrounded ratio is at least 80% or "Below
 target" otherwise. With 0 reviews it reads "— (0 Acceptable)" and "Target: 80%" with no mark. A "Levels" list then shows each level's situations and whether it is unlocked or
-locked.
+locked. A "Decks" section (`src/core/deck/deck-history.ts`, `src/ui/DeckChart.tsx`) ends the screen. "Cards
+answered" counts every counted answer: retry and lesson answers are left out, and answers of discarded and unfinished
+decks count. "Decks finished" counts the finished decks, ended early or not. A line chart then shows the accuracy of
+each of the last 30 finished decks by start time, oldest to newest, computed like the deck summary (retry answers
+left out). A finished deck with 0 answers keeps its place but plots no point. With no point the chart reads "Finish a
+deck to see its accuracy here." The chart is hidden from screen readers, which get a visually hidden table of the same
+points ("Deck 1", "Deck 2", … with each percentage). Invalid stored deck records are skipped, and a deck finished in
+the session counts at once.
 
 Each screen or state also adds one `SWEEP_STATES` entry in `e2e/layout-sweep.spec.ts`. For every entry
 the sweep runs axe, checks there is no horizontal scroll at 320, 375, 390, 768, 1024, 1280 and 1440 px,

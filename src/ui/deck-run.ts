@@ -82,7 +82,8 @@ export function useDeckRun<C extends BasicDeckCard | AdvancedDeckCard, P>(option
   readonly answers: readonly AnswerRecord[];
 } {
   const { mode, build, seeds, deckSize = DEFAULT_SETTINGS.deckSize, resume } = options;
-  const { store, schedules, recordAnswer, noteDeck } = useContext(StoredProgressContext);
+  const { store, schedules, recordAnswer, noteDeck, recordDeck } =
+    useContext(StoredProgressContext);
   const session = useContext(StoredAnswersContext);
   const start = () => {
     const seed = seeds();
@@ -151,7 +152,10 @@ export function useDeckRun<C extends BasicDeckCard | AdvancedDeckCard, P>(option
         status: 'finished',
         endedAt: Date.now(),
       };
-      chain.current = chain.current.then(() => store.putDeck(finishedRecord)).catch(logDeckError);
+      chain.current = chain.current
+        .then(() => store.putDeck(finishedRecord))
+        .then(() => recordDeck(finishedRecord))
+        .catch(logDeckError);
     }
   };
 

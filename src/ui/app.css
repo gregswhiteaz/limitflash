@@ -782,3 +782,17 @@ body {
 .level-list li {
   padding: 2px 0;
 }
+
+/* TASK-9.5: the recent-deck chart scales by its viewBox, so it never widens the page. */
+.deck-chart {
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+}
+
+/* A table keeps its content width despite .visually-hidden, so this box clips it to keep 320 px free of scroll. */
+.deck-points {
+  position: relative;
+  overflow: hidden;
+}

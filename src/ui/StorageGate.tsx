@@ -69,6 +69,7 @@ export function StorageGate({
           answers={view.progress.answers}
           schedules={view.progress.schedules}
           unfinished={unfinished}
+          decks={view.progress.decks}
         >
           <LessonTicksProvider stored={view.progress.lessonTicks}>{children}</LessonTicksProvider>
         </StoredProgressProvider>
@@ -84,6 +85,7 @@ export function StorageGate({
             answers={view.progress.answers}
             schedules={view.progress.schedules}
             unfinished={unfinished}
+            decks={view.progress.decks}
           >
             <LessonTicksProvider stored={view.progress.lessonTicks}>{children}</LessonTicksProvider>
           </StoredProgressProvider>

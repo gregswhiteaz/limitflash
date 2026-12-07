@@ -1,5 +1,6 @@
 import { useContext, useMemo, type JSX } from 'react';
 import { formatAccuracy } from '../core/accuracy/accuracy';
+import { deckTotals, RECENT_DECKS, recentDeckChart } from '../core/deck/deck-history';
 import { LEVEL_SITUATIONS, LEVELS, unlockedLevels } from '../core/level/level';
 import { basedOnText, MASTERY_WINDOW, masteryByCategory } from '../core/mastery/mastery';
 import { RANK_NAMES, rankOf } from '../core/rank/rank';
@@ -9,10 +10,11 @@ import {
   recallTargetMark,
   reviewsText,
 } from '../core/recall/recall';
-import { StoredAnswersContext } from './stored-answers';
+import { DeckChart } from './DeckChart';
+import { StoredAnswersContext, StoredDecksContext } from './stored-answers';
 
-/** Progress screen (REQ-030, REQ-031): the current rank, mastery per category, missed-card recall, the unlocked levels
- *  and the storage notices. */
+/** Progress screen (REQ-030, REQ-031): the current rank, mastery per category, missed-card recall, the unlocked
+ *  levels, the deck totals and recent-deck chart, and the storage notices. */
 export function Progress(): JSX.Element {
   const answers = useContext(StoredAnswersContext);
   const mastery = useMemo(() => masteryByCategory(answers), [answers]);
@@ -20,6 +22,9 @@ export function Progress(): JSX.Element {
   const rank = useMemo(() => rankOf(answers), [answers]);
   const recall = useMemo(() => missedCardRecall(answers), [answers]);
   const mark = recallTargetMark(recall);
+  const decks = useContext(StoredDecksContext);
+  const chart = useMemo(() => recentDeckChart(decks, answers), [decks, answers]);
+  const totals = useMemo(() => deckTotals(decks, answers), [decks, answers]);
   return (
     <>
       <h1>Progress</h1>
@@ -74,6 +79,15 @@ export function Progress(): JSX.Element {
           );
         })}
       </ul>
+      <h2>Decks</h2>
+      <p>
+        Cards answered: <strong data-part="cards-answered">{totals.cardsAnswered}</strong>
+      </p>
+      <p>
+        Decks finished: <strong data-part="decks-finished">{totals.decksFinished}</strong>
+      </p>
+      <p>Accuracy of each of your last {RECENT_DECKS} finished decks, oldest to newest.</p>
+      <DeckChart chart={chart} />
     </>
   );
 }
