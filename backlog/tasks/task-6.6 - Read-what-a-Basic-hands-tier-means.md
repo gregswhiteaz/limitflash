@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T02:35:00Z'
+updated_date: '2026-12-07T02:41:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -44,22 +44,22 @@ Plan key: E06-S05 · Dream: limit-flash
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given a Basic card for a Strong hand, When the feedback is shown, Then the reason is "Strong: opens from under the gun." [REQ-022.2, REQ-021.3]
-- [ ] #2 Given AA answered Trash, When the feedback is shown, Then the reason names the hand's tier, "Premium: re-raises even an early raise.", not the picked tier [REQ-022.2]
-- [ ] #3 Given one hand of each tier, When reasons are built, Then Playable reads "Playable: opens from the middle seats.", Speculative "Speculative: plays only from late seats or behind limpers." and Trash "Trash: folds everywhere." [REQ-022.2]
-- [ ] #4 Given all 169 hand classes, When every Basic reason is generated, Then each is one sentence of 1-200 characters with no empty slot or placeholder token [REQ-022.3, REQ-021.3]
+- [x] #1 Given a Basic card for a Strong hand, When the feedback is shown, Then the reason is "Strong: opens from under the gun." [REQ-022.2, REQ-021.3]
+- [x] #2 Given AA answered Trash, When the feedback is shown, Then the reason names the hand's tier, "Premium: re-raises even an early raise.", not the picked tier [REQ-022.2]
+- [x] #3 Given one hand of each tier, When reasons are built, Then Playable reads "Playable: opens from the middle seats.", Speculative "Speculative: plays only from late seats or behind limpers." and Trash "Trash: folds everywhere." [REQ-022.2]
+- [x] #4 Given all 169 hand classes, When every Basic reason is generated, Then each is one sentence of 1-200 characters with no empty slot or placeholder token [REQ-022.3, REQ-021.3]
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
-- [ ] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
-- [ ] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
-- [ ] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
-- [ ] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
-- [ ] #6 No new request to another origin is added [REQ-049.1]
-- [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
-- [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+- [x] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [x] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [x] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [x] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [x] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [x] #6 No new request to another origin is added [REQ-049.1]
+- [x] #7 README or docs updated when a command, setting or behaviour visible to the user changes
+- [x] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
 
 ## Implementation Plan
