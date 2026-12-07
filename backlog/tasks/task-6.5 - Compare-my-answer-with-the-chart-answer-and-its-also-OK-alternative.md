@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T03:12:00Z'
+updated_date: '2026-12-07T03:45:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -85,6 +85,8 @@ Build: chartAnswerText; 'Your answer'/'Chart' lines in Advanced feedback before 
 TASK-6.6: e2e/layout-sweep.spec.ts unlocked for one additive sweep state.
 
 TASK-3.2: e2e/layout-sweep.spec.ts unlocked for additive lesson-practice states.
+
+TASK-3.3: e2e/layout-sweep.spec.ts unlocked for one additive state.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

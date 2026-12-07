@@ -580,6 +580,12 @@
       "event": "unlock",
       "file": "e2e/layout-sweep.spec.ts",
       "reason": "TASK-3.2: additive only \u2014 2 lesson-practice states + one expect line for the Start practice button"
+    },
+    {
+      "t": "2026-12-06T20:45:17",
+      "event": "unlock",
+      "file": "e2e/layout-sweep.spec.ts",
+      "reason": "TASK-3.3: additive only \u2014 one 'Learn, lesson 1 completed' state"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-6.5",
@@ -592,6 +598,7 @@
   },
   "doc_id": "doc-44",
   "relock_pending": [
+    "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts"
   ]

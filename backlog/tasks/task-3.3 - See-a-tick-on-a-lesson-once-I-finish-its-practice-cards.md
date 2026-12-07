@@ -1,10 +1,11 @@
 ---
 id: TASK-3.3
 title: See a tick on a lesson once I finish its practice cards
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T06:02:00Z'
+updated_date: '2026-12-07T03:45:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -60,3 +61,15 @@ Plan key: E03-S03 · Dream: limit-flash
 - [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Lesson tick store helpers {lessonId, completedAt} (first completion kept) chained after the 5th answer's save
+2. LessonTicks provider under StorageGate (loaded ticks + live updates)
+3. Learn: tick icon + 'Completed' (aria-describedby), status line '<title> completed'
+4. Component/unit tests, one e2e journey (complete + restart), one additive sweep state, README
+5. Gates
+
+Full spec: doit/TASK-3.3/spec.md
+<!-- SECTION:PLAN:END -->
