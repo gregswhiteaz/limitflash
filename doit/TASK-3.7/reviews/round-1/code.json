@@ -1,0 +1,12 @@
+{"reviewer":"code","round":1,
+"rubric":[
+{"item":"SPEC-01..SPEC-09 correctness","result":"pass"},
+{"item":"SPEC-01..SPEC-09 test strength","result":"pass"},
+{"item":"locked edits (qa Q-3) limited to approved re-pins, nothing loosened","result":"pass"},
+{"item":"scope","result":"pass"},
+{"item":"concision","result":"pass"},
+{"item":"clarity","result":"pass"}],
+"findings":[
+{"fingerprint":"src/core/lesson/lessons.ts:example-helper-overlaps-unopened","severity":"NIT","file":"src/core/lesson/lessons.ts","line":83,"issue":"New `example` helper generalises the existing `unopened` helper, which now duplicates it for the situation 'unopened'.","evidence":"unopened(h,s,a) == example(h,s,'unopened',a)","fix":"Optional: define unopened via example, or leave to avoid touching lessons 2-3 (spec says no change to them)."},
+{"fingerprint":"README.md:long-line","severity":"NIT","file":"README.md","line":142,"issue":"Edited README paragraph line is longer than neighbours.","evidence":"prettier passes","fix":"Optional rewrap."}],
+"summary":"Lessons 4-5 data matches the spec text; practice scopes added; fixtures and sweep re-pin match the spec (real AdvancedFeedback, exact feedback-lines assertion, 5 states appended). Locked-test edits are only the spec-listed re-pins plus the approved extra import line; no assertion loosened. Gates pass (test, lint, typecheck)."}

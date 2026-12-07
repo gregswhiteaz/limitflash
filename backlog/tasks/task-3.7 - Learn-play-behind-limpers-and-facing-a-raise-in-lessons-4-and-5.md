@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T06:09:00Z'
+updated_date: '2026-12-07T06:17:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -79,4 +79,6 @@ Full spec: doit/TASK-3.7/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 AC added from TASK-3.6 follow-up (doc-54): the TASK-3.6 sweep fixture passes AdvancedFeedback's props to Feedback and would stay green after an AdvancedFeedback markup change.
+
+Build: lessons 4-5 data + scopes, property/acceptance tests, locked re-pins (Q-3), real AdvancedFeedback lesson sweep fixture + 5 states, one e2e (lesson 5), README; gate PASS; full e2e 42 s. Extra import line in layout-sweep (ANSWER_NAMES, legalAnswers, Answer) for the real-component fixture. DoD#1 pending user.
 <!-- SECTION:NOTES:END -->
