@@ -12,6 +12,15 @@
   --action-fold: #dfe2e6;
 }
 
+/* Basic tier colours (TASK-8.4 Q-2): the Tiers view cells and legend swatches. */
+:root {
+  --tier-premium: #6d28d9;
+  --tier-strong: #1d4ed8;
+  --tier-playable: #0f766e;
+  --tier-speculative: #f2c94c;
+  --tier-trash: #dfe2e6;
+}
+
 body {
   margin: 0;
   font-family: system-ui, sans-serif;
@@ -563,11 +572,13 @@ body {
 }
 
 .chart-hand,
-.chart-letter {
+.chart-letter,
+.chart-tier {
   display: block;
 }
 
-.chart-letter {
+.chart-letter,
+.chart-tier {
   font-weight: bold;
 }
 
@@ -585,6 +596,71 @@ body {
 .chart-grid td[data-action='fold'] {
   background: var(--action-fold);
   color: #14171c;
+}
+
+/* Tiers view cells and legend swatches (TASK-8.4): white text on the 3 dark tiers, near-black on the 2 light. */
+.chart-grid td[data-tier='premium'],
+.tier-swatch[data-tier='premium'] {
+  background: var(--tier-premium);
+  color: #ffffff;
+}
+
+.chart-grid td[data-tier='strong'],
+.tier-swatch[data-tier='strong'] {
+  background: var(--tier-strong);
+  color: #ffffff;
+}
+
+.chart-grid td[data-tier='playable'],
+.tier-swatch[data-tier='playable'] {
+  background: var(--tier-playable);
+  color: #ffffff;
+}
+
+.chart-grid td[data-tier='speculative'],
+.tier-swatch[data-tier='speculative'] {
+  background: var(--tier-speculative);
+  color: #14171c;
+}
+
+.chart-grid td[data-tier='trash'],
+.tier-swatch[data-tier='trash'] {
+  background: var(--tier-trash);
+  color: #14171c;
+}
+
+/* One size step under the spot grid at narrow widths (8 px at 320), so the hand text clears the cell with room for
+   wider fonts. */
+.chart-grid-tiers {
+  font-size: clamp(0.5rem, 2.4vw, 0.875rem);
+}
+
+.chart-view-toggle {
+  align-self: flex-end;
+  min-width: 44px;
+  min-height: 44px;
+  font: inherit;
+}
+
+.tier-legend {
+  margin: 12px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tier-legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+/* A border so the light Speculative and Trash swatches show on white (TASK-8.4 A-6). */
+.tier-swatch {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border: 1px solid #14171c;
 }
 
 /* The learner's hand in the feedback grid: a shape, not a colour; inside the cell, so no layout shift (TASK-6.4). */

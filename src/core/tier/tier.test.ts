@@ -2,12 +2,14 @@ import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { readCell } from '../chart/full-ring';
 import raw from '../chart/full-ring.json';
-import { HAND_CLASSES } from '../chart/hand-class';
+import { HAND_CLASSES, handClassAt } from '../chart/hand-class';
 import {
   computeTiers,
   TIER_DEFINITIONS,
   TIER_SETTING_SPOTS,
   TIERS,
+  tierGrid,
+  tierNumber,
   tierOf,
   type Tier,
 } from './tier';
@@ -78,4 +80,20 @@ it('each tier has its one-line definition', () => {
     trash: 'folds everywhere',
   });
   expect(Object.keys(TIER_DEFINITIONS)).toHaveLength(5);
+});
+
+it('tierGrid gives each hand its tier and number in grid order', () => {
+  expect(TIERS.map(tierNumber)).toEqual([1, 2, 3, 4, 5]);
+  const rows = tierGrid();
+  expect(rows).toHaveLength(13);
+  rows.forEach((row, r) => {
+    expect(row).toHaveLength(13);
+    row.forEach((cell, c) => {
+      expect(cell.hand).toBe(handClassAt(r, c));
+      expect(cell.tier, cell.hand).toBe(tierOf(cell.hand));
+      expect(cell.number, cell.hand).toBe(tierNumber(cell.tier));
+    });
+  });
+  expect(rows[0]?.[0]).toEqual({ hand: 'AA', tier: 'premium', number: 1 });
+  expect(rows[12]?.[12]).toEqual({ hand: '22', tier: 'speculative', number: 4 });
 });

@@ -1710,6 +1710,60 @@ const SWEEP_STATES: readonly SweepState[] = [
       await expectInView(page, '.chart-justification', name);
     },
   },
+  {
+    // TASK-8.4: the Tiers view: 169 hands coloured by Basic tier, with the tier legend.
+    name: 'Chart Tiers view',
+    open: async (page) => {
+      await page.goto('/');
+      await page.getByRole('link', { name: 'Chart', exact: true }).press('Enter');
+      await expect(page.getByRole('heading', { level: 1, name: 'Chart' })).toBeVisible();
+      await page.getByRole('button', { name: 'Tiers', exact: true }).press('Enter');
+      await expect(page.locator('table.chart-grid caption')).toHaveText('Tiers');
+    },
+    check: async (page, name) => {
+      const colours = await page.evaluate(() => {
+        const root = getComputedStyle(document.documentElement);
+        const probe = document.createElement('div');
+        document.body.append(probe);
+        const resolve = (token: string) => {
+          probe.style.background = root.getPropertyValue(token).trim();
+          return getComputedStyle(probe).backgroundColor;
+        };
+        const tokens = [
+          '--tier-premium',
+          '--tier-strong',
+          '--tier-playable',
+          '--tier-speculative',
+          '--tier-trash',
+        ].map(resolve);
+        probe.remove();
+        // One hand per tier in the golden table: premium, strong, playable, speculative, trash.
+        const cells = ['AA', 'AQs', 'KQo', '22', '72o'].map((hand) => {
+          const td = document.querySelector(`.chart-grid td[data-hand="${hand}"]`);
+          return td ? getComputedStyle(td).backgroundColor : null;
+        });
+        return { tokens, cells };
+      });
+      expect(colours.cells, name).toEqual(colours.tokens);
+      expect(new Set(colours.tokens).size, name).toBe(5);
+
+      const original = page.viewportSize();
+      expect(original, name).not.toBeNull();
+      try {
+        await page.setViewportSize({ width: 320, height: original?.height ?? 667 });
+        const clipped = await page.evaluate(() =>
+          [...document.querySelectorAll('.chart-grid td')]
+            .filter((td) => td.scrollWidth > td.clientWidth)
+            .map((td) => td.getAttribute('data-hand')),
+        );
+        expect(clipped, `${name} at 320 px`).toEqual([]);
+      } finally {
+        if (original) await page.setViewportSize(original);
+      }
+
+      await expectInView(page, '.tier-legend', name);
+    },
+  },
 ];
 
 for (const state of SWEEP_STATES) {

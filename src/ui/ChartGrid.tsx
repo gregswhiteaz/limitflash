@@ -5,7 +5,7 @@ import { FULL_RING_CHART } from '../core/chart/full-ring';
 import { handClassAt, type HandClass } from '../core/chart/hand-class';
 import { spotText } from '../core/deck/deck-summary';
 
-const RANKS = [...'AKQJT98765432'];
+export const RANKS = [...'AKQJT98765432'];
 const LAST = RANKS.length - 1;
 
 /** The cell a grid key moves to from (row, col), or null for any other key (WAI-ARIA grid pattern). */
@@ -26,6 +26,22 @@ function moveTo(e: KeyboardEvent, row: number, col: number): [number, number] | 
     default:
       return null;
   }
+}
+
+/** The rank header row shared by the chart and tier grids. */
+export function GridHead(): JSX.Element {
+  return (
+    <thead>
+      <tr>
+        <td />
+        {RANKS.map((rank) => (
+          <th key={rank} scope="col">
+            {rank}
+          </th>
+        ))}
+      </tr>
+    </thead>
+  );
 }
 
 /**
@@ -63,6 +79,8 @@ export function ChartGrid({
     row: number,
     col: number,
   ) => {
+    // Leave modified keys to the browser (Alt/Cmd+Arrow = back/forward); only Ctrl+Home/End are grid keys.
+    if (e.altKey || e.metaKey || (e.ctrlKey && e.key !== 'Home' && e.key !== 'End')) return;
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
       select(hand);
@@ -85,16 +103,7 @@ export function ChartGrid({
       role={onSelect ? 'grid' : undefined}
     >
       <caption>{spotText(spot)}</caption>
-      <thead>
-        <tr>
-          <td />
-          {RANKS.map((rank) => (
-            <th key={rank} scope="col">
-              {rank}
-            </th>
-          ))}
-        </tr>
-      </thead>
+      <GridHead />
       <tbody>
         {rows.map((row, r) => (
           <tr key={RANKS[r]}>

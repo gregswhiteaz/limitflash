@@ -192,7 +192,8 @@ Speculative. The values come from `cellDetails` in `src/core/chart/chart-grid.ts
 letters, the feedback and the tiers. Before any selection it reads "Tap a cell to see its details."; it reserves
 four lines, so the grid does not move. The grid is one Tab stop (AA at first, then the last selected cell): the
 arrow keys move one cell and stop at the edges, Home and End go to the start and end of the row, Ctrl+Home to AA
-and Ctrl+End to 22. Moving focus never selects. Changing seat or situation keeps the selected hand and shows its
+and Ctrl+End to 22. Moving focus never selects. Keys held with Alt, Cmd or Ctrl are left to the browser (so
+Alt+Left and Cmd+Left still go back) and neither move nor select, except Ctrl+Home and Ctrl+End. Changing seat or situation keeps the selected hand and shows its
 details for the new spot. The cells are as large as a 13-column grid with row labels allows (about 20 px wide at
 320 px), so they are the one named exception to the 44 × 44 px touch-target check (`CHART_CELL_EXEMPTION` in
 `e2e/support/layout.ts`).
@@ -200,6 +201,15 @@ details for the new spot. The cells are as large as a 13-column grid with row la
 Under the grid, a "Why this range" heading shows the spot's justification from the bundled chart (the spot's
 `justification` in `full-ring.json`, read by `spotJustification` in `src/core/chart/chart.ts`); it changes with the
 seat or situation and not with the selected cell.
+
+The "Tiers" button after the pickers opens the Tiers view (`src/ui/TierGrid.tsx`, model `tierGrid` in
+`src/core/tier/tier.ts`): the 13 × 13 grid of all 169 hands, each cell coloured by its Basic tier and showing the
+tier number under the hand, 1 Premium, 2 Strong, 3 Playable, 4 Speculative, 5 Trash (the Basic shortcuts).
+Screen readers hear the tier name, e.g. "72o Trash", so the tier never relies on colour. A legend above the grid
+pairs each number, name and colour swatch with the tier's one-line definition, e.g. "5 Trash: folds everywhere".
+The colours are the `--tier-*` tokens in `:root` of `src/ui/app.css`. The tier cells are not selectable, and the
+action legend, cell details and justification are hidden. Pressing "Tiers" again, or picking a seat or
+situation, returns to the spot grid with the same spot and selection.
 
 Home's "Progress" entry opens `#/progress` (`src/ui/Progress.tsx`, figures in `src/core/mastery/mastery.ts`). It
 states "Progress is stored on this device only." and "Safari can clear this data when the app goes unopened for
