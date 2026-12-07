@@ -80,9 +80,11 @@ suit pair in every family, and that one seed always deals the same cards. `e2e/b
 fixes the page clock with `page.clock.setFixedTime`, so `clockSeed()` gives a known seed, and checks that
 30 answered cards are exactly that seed's sequence.
 
-Home's "Advanced drill" entry opens `#/advanced`, which deals one card in an unopened spot (UTG to BTN
-and SB, level 1) through `src/core/deal/advanced-card.ts` with the seeded random source: a spot, a hand
-class and its two hole cards (Basic suit rules). The screen shows the hole cards and a 9-seat table
+Home's "Advanced drill" entry opens `#/advanced`, which deals one card through `src/core/deal/level-deal.ts`
+with the seeded random source: a spot drawn uniformly from the drillable spots of the unlocked levels, a hand
+class and its two hole cards (Basic suit rules). A fresh install has only level 1 (unopened spots, UTG to BTN
+and SB); the next level unlocks at 90% Correct or Acceptable over the last 50 cards of the newest level,
+replayed from the answers stored on the device. The screen shows the hole cards and a 9-seat table
 diagram (`src/ui/TableDiagram.tsx`) with the learner's seat highlighted at the bottom, the dealer button
 on the BTN, the SB and BB blinds posted, and the seat named as "<seat> (<group>)", e.g. "CO (Late)". The
 prior action is an ordered list of `{seat, kind}` (`src/core/prior-action/seat-action.ts`); tests check
@@ -98,7 +100,7 @@ me, e.g. "UTG raises, MP re-raises. You're on the HJ.". Limpers cards get 1–3 
 rest folding (for the BB an SB completion counts as a limper), e.g. "MP limps, HJ limps. You're on the
 CO.". Blind-defence-early and blind-defence cards get one raise into my blind with every other seat folding
 (early: UTG to LJ; late: HJ, CO, BTN, or the SB when I am the BB), e.g. "BTN raises. You're on the BB."; the
-drill deals all of these once level unlocking (TASK-5.7) arrives.
+drill deals each of these once its level is unlocked.
 
 Below the action line the Advanced card shows only the legal answers, in one row and in this order: Check and
 Raise for the BB facing limpers, otherwise Fold, Call and Raise (`legalAnswers` in `src/core/answer/answer.ts`).

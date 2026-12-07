@@ -1,7 +1,11 @@
 import { expect, test, type Page } from '@playwright/test';
+import { createElement, Fragment } from 'react';
+import type { DealtAdvancedCard } from '../src/core/deal/advanced-card';
+import { LAYOUT_FIXTURES } from '../src/ui/advanced-fixtures';
+import { AdvancedCardView } from '../src/ui/AdvancedDrill';
 import { SEVEN_STUB_ROUTES } from '../src/ui/stub-routes';
 import { expectNoAxeViolations } from './support/axe';
-import { homeFixtureHtml } from './support/home-fixture';
+import { homeFixtureHtml, screenFixtureHtml } from './support/home-fixture';
 import { seedUnreadableProgress, withoutIndexedDB } from './support/storage-faults';
 import {
   expectDrillCardFits,
@@ -23,6 +27,32 @@ interface SweepState {
   readonly open: (page: Page) => Promise<void>;
   readonly drillCard?: boolean;
   readonly check?: (page: Page, name: string) => Promise<void>;
+}
+
+/** The Advanced drill screen for one fixture card (TASK-5.7 A-2): the back link and the card, with the real app.css. */
+async function openAdvancedFixture(
+  page: Page,
+  card: DealtAdvancedCard,
+  line: string,
+): Promise<void> {
+  await page.setContent(
+    screenFixtureHtml(
+      createElement(
+        Fragment,
+        null,
+        createElement('a', { className: 'back-link', href: '#/' }, 'Back to Home'),
+        createElement(AdvancedCardView, { card }),
+      ),
+    ),
+  );
+  await expect(page.getByRole('heading', { level: 1, name: 'Advanced drill' })).toBeVisible();
+  await expect(page.locator('[data-part="action-line"]')).toHaveText(line);
+  await expect(page.locator('ul[aria-label="Table"] li')).toHaveCount(9);
+  const answers = page.getByRole('group', { name: 'Your action' }).getByRole('button');
+  await expect(answers).toHaveCount(3);
+  for (let i = 0; i < 3; i++) {
+    await expect(answers.nth(i)).toBeVisible();
+  }
 }
 
 const SWEEP_STATES: readonly SweepState[] = [
@@ -200,6 +230,30 @@ const SWEEP_STATES: readonly SweepState[] = [
       await raise.click();
       await expect(raise).toHaveAttribute('aria-pressed', 'true');
     },
+  },
+  {
+    // TASK-5.7 AC#6: the longest raise line a dealt card can have.
+    name: 'Advanced drill raise card, longest line',
+    drillCard: true,
+    open: (page) =>
+      openAdvancedFixture(
+        page,
+        LAYOUT_FIXTURES['BTN raise, three limpers'],
+        "UTG limps, UTG+1 limps, MP limps, CO raises. You're on the BTN.",
+      ),
+    check: (page, name) => expectInView(page, 'ul[aria-label="Table"] li', name),
+  },
+  {
+    // TASK-5.7 AC#7: three seats with two markers each and the longest line of all.
+    name: 'Advanced drill BB re-raise card, three limpers',
+    drillCard: true,
+    open: (page) =>
+      openAdvancedFixture(
+        page,
+        LAYOUT_FIXTURES['BB re-raise, three limpers'],
+        "UTG limps, UTG+1 limps, SB completes, you raise, UTG+1 re-raises. You're on the BB.",
+      ),
+    check: (page, name) => expectInView(page, 'ul[aria-label="Table"] li', name),
   },
 ];
 

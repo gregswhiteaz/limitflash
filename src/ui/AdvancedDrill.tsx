@@ -1,11 +1,14 @@
-import { useEffect, useRef, useState, type JSX } from 'react';
+import { useContext, useEffect, useRef, useState, type JSX } from 'react';
 import { ANSWER_NAMES, legalAnswers, type Answer } from '../core/answer/answer';
-import { dealAdvancedCard, type DealtAdvancedCard } from '../core/deal/advanced-card';
+import type { DealtAdvancedCard } from '../core/deal/advanced-card';
+import { dealLevelCard } from '../core/deal/level-deal';
 import { gradeAdvanced, type Grade } from '../core/grade/grade';
+import { unlockedLevels } from '../core/level/level';
 import { actionLine } from '../core/prior-action/action-line';
 import { clockSeed, createRandom } from '../core/random/random';
 import { buildAnswerRecord, type AnswerRecord } from '../core/record/answer-record';
 import { PlayingCard } from './cards/PlayingCard';
+import { StoredAnswersContext } from './stored-answers';
 import { TableDiagram } from './TableDiagram';
 
 /** What the feedback step receives once per answered card. */
@@ -59,17 +62,21 @@ export function AdvancedCardView({ card, pick, onAnswer }: AdvancedCardViewProps
 export interface AdvancedDrillProps {
   /** Test hook; the route uses clockSeed(), read once per mount. Also names the deck id. */
   readonly seed?: number;
-  /** Test hook; the route deals with dealAdvancedCard. */
+  /** Test hook; the route deals with dealLevelCard from the stored answers' unlocked levels. */
   readonly card?: DealtAdvancedCard;
   /** The feedback step. Called exactly once per card, with the graded record. */
   readonly onAnswered?: (answered: AdvancedAnswered) => void;
 }
 
 export function AdvancedDrill({ seed, card, onAnswered }: AdvancedDrillProps): JSX.Element {
+  const answers = useContext(StoredAnswersContext);
   // One card per screen open; feedback and the next card come with TASK-6.2.
   const [dealt] = useState(() => {
     const resolvedSeed = seed ?? clockSeed();
-    return { seed: resolvedSeed, card: card ?? dealAdvancedCard(createRandom(resolvedSeed)) };
+    return {
+      seed: resolvedSeed,
+      card: card ?? dealLevelCard(createRandom(resolvedSeed), unlockedLevels(answers)),
+    };
   });
   const [pick, setPick] = useState<Answer | undefined>(undefined);
   const shownAt = useRef(0);

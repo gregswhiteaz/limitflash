@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type JSX, type ReactNode } from 'react';
 import { appStorage, type AppStorage, type StorageState } from '../storage/app-storage';
+import { StoredAnswersContext } from './stored-answers';
 
 export interface StorageGateProps {
   readonly storage?: AppStorage;
@@ -49,14 +50,20 @@ export function StorageGate({
   if (view === null) return null;
   switch (view.kind) {
     case 'loaded':
-      return <>{children}</>;
+      return (
+        <StoredAnswersContext.Provider value={view.progress.answers}>
+          {children}
+        </StoredAnswersContext.Provider>
+      );
     case 'unavailable':
       return (
         <>
           <header className="storage-notice">
             <p role="status">Progress won't be saved on this device</p>
           </header>
-          {children}
+          <StoredAnswersContext.Provider value={view.progress.answers}>
+            {children}
+          </StoredAnswersContext.Provider>
         </>
       );
     case 'unreadable':

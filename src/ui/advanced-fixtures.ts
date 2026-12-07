@@ -93,3 +93,26 @@ export const ACTION_FIXTURES: Readonly<Record<ActionFixtureId, DealtAdvancedCard
     ...folds('UTG+1', 'SB'),
   ]),
 };
+
+export type LayoutFixtureId = 'BTN raise, three limpers' | 'BB re-raise, three limpers';
+
+/** The longest raise line and the BB re-raise line with the most markers (TASK-5.7), for the layout sweep. */
+export const LAYOUT_FIXTURES: Readonly<Record<LayoutFixtureId, DealtAdvancedCard>> = {
+  'BTN raise, three limpers': card('BTN', 'raise', [
+    act('UTG', 'limp'),
+    act('UTG+1', 'limp'),
+    act('MP', 'limp'),
+    ...folds('LJ', 'CO'),
+    act('CO', 'raise'),
+  ]),
+  'BB re-raise, three limpers': card('BB', 're-raise', [
+    act('UTG', 'limp'),
+    act('UTG+1', 'limp'),
+    ...folds('MP', 'SB'),
+    act('SB', 'complete'),
+    act('BB', 'raise'),
+    act('UTG', 'fold'),
+    act('UTG+1', 're-raise'),
+    act('SB', 'fold'),
+  ]),
+};
