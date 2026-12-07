@@ -1,0 +1,11 @@
+{"reviewer":"code","round":1,
+"rubric":[
+{"item":"SPEC-01..06 correctness","result":"pass"},
+{"item":"SPEC-01..06 test strength","result":"pass"},
+{"item":"SPEC-07/08 correctness and test strength","result":"pass"},
+{"item":"SPEC-09 sweep additive","result":"pass"},
+{"item":"scope","result":"pass"},
+{"item":"concision","result":"pass"},
+{"item":"clarity","result":"pass"}],
+"findings":[{"fingerprint":"src/ui/Progress.tsx:docstring-over-long-line","severity":"NIT","file":"src/ui/Progress.tsx","line":19,"issue":"The doc comment's first line grew past the wrap width used elsewhere in the file.","evidence":"Prettier does not reflow comments.","fix":"Re-wrap the comment to about 120 columns."}],
+"summary":"Next rank comes from the current rank (nextRankRule uses evaluation.rank). Condition text is built from the condition data: levels use min(newest, through), empty pools show a dash via formatPercent, and the met flag comes from the raw ratio. The marks are aria-hidden with visually-hidden Met/Not met labels. Progress uses evaluateRank, and no locked tests were modified (only new test files were added). The sweep changes are additive. The 16 new tests pass, and the gate PASSes at 602 of 650 lines. No blockers."}
