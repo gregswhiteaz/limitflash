@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T11:01:00Z'
+updated_date: '2026-12-07T11:06:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -44,23 +44,23 @@ Plan key: E07-S08 · Dream: limit-flash
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given an Advanced deck of 20 with 5 cards answered and the page closed (e2e), When the app is launched again, Then Home shows "Resume deck" with mode Advanced and 15 cards remaining [REQ-010.3]
-- [ ] #2 Given that Home, When the learner picks "Resume deck", Then card 6 of the same deck is shown, the progress reads "5 / 20" and the 5 earlier answers are still recorded with the deck's id [REQ-028.2, REQ-028.1]
-- [ ] #3 Given a deck where card 2 was answered Wrong and the app closed after card 3, When the deck is resumed, Then the retry of card 2 still comes after 3 other cards and the total reads 21 [REQ-028.2]
-- [ ] #4 Given no deck in progress (fresh install, or the last deck finished), When Home opens, Then no "Resume deck" entry is shown [REQ-010.3]
-- [ ] #5 Given a resumed deck played to its last card, When the summary shows, Then it covers all 20 answers including the 5 from before closing [REQ-028.2]
+- [x] #1 Given an Advanced deck of 20 with 5 cards answered and the page closed (e2e), When the app is launched again, Then Home shows "Resume deck" with mode Advanced and 15 cards remaining [REQ-010.3]
+- [x] #2 Given that Home, When the learner picks "Resume deck", Then card 6 of the same deck is shown, the progress reads "5 / 20" and the 5 earlier answers are still recorded with the deck's id [REQ-028.2, REQ-028.1]
+- [x] #3 Given a deck where card 2 was answered Wrong and the app closed after card 3, When the deck is resumed, Then the retry of card 2 still comes after 3 other cards and the total reads 21 [REQ-028.2]
+- [x] #4 Given no deck in progress (fresh install, or the last deck finished), When Home opens, Then no "Resume deck" entry is shown [REQ-010.3]
+- [x] #5 Given a resumed deck played to its last card, When the summary shows, Then it covers all 20 answers including the 5 from before closing [REQ-028.2]
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
-- [ ] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
-- [ ] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
-- [ ] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
-- [ ] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
-- [ ] #6 No new request to another origin is added [REQ-049.1]
-- [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
-- [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+- [x] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [x] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [x] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [x] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [x] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [x] #6 No new request to another origin is added [REQ-049.1]
+- [x] #7 README or docs updated when a command, setting or behaviour visible to the user changes
+- [x] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
 
 ## Implementation Plan
