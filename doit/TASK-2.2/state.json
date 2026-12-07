@@ -207,6 +207,12 @@
       "event": "unlock",
       "file": "e2e/smoke.spec.ts",
       "reason": "TASK-10.2 Q-1/Q-2: Settings becomes Home entry 7; re-pin home list (append Settings, drop duplicate settings stub); no assertion dropped"
+    },
+    {
+      "t": "2026-12-07T13:33:56",
+      "event": "unlock",
+      "file": "e2e/deployed.spec.ts",
+      "reason": "TASK-2.8 Q-3 (auto-accepted): add one describe block checking CSP on the deployed site; additive"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-2.2",
@@ -228,6 +234,7 @@
     "e2e/smoke.spec.ts",
     "e2e/pages-base-path.spec.ts",
     "e2e/smoke.spec.ts",
-    "e2e/smoke.spec.ts"
+    "e2e/smoke.spec.ts",
+    "e2e/deployed.spec.ts"
   ]
 }

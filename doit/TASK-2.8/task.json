@@ -1,0 +1,183 @@
+{
+  "id": "TASK-2.8",
+  "title": "Block every request to another origin",
+  "status": "To Do",
+  "archived": false,
+  "type": "feature",
+  "priority": "medium",
+  "project": null,
+  "assignees": [],
+  "reporter": null,
+  "labels": [
+    "dream-limit-flash"
+  ],
+  "milestone": "m-1",
+  "parentTaskId": "TASK-2",
+  "acceptanceCriteriaCompleted": 0,
+  "acceptanceCriteriaCount": 4,
+  "references": [
+    "dreams/limit-flash/requirements.md"
+  ],
+  "modifiedFiles": [],
+  "ordinal": 21000,
+  "createdAt": "2026-12-06T05:19:00Z",
+  "updatedAt": "2026-12-06T12:11:00Z",
+  "dueDate": null,
+  "isReady": true,
+  "path": "backlog/tasks/task-2.8 - Block-every-request-to-another-origin.md",
+  "description": "As a learner, I want the app to load nothing from any other website, so that nobody can track my practice and nothing leaks off my device.\n\nREQ-049: no network request other than loading and updating the app's own files from its own origin. No analytics, tracking, fonts or scripts from other origins (049.1). A Content Security Policy limits scripts, styles, images and connections to the app's origin (049.2). GitHub Pages cannot set headers, so the CSP is a meta tag. Fit: e2e records all requests during a deck and finds only same-origin ones.\n\n## Requirements covered\n- REQ-049 (Should): Privacy \u2014 The app shall make no network request other than loading and updating its own files from its own origin.\n\nCovers: REQ-049\n\n## Notes\nSee limitholdem/tools/privacy/csp-plugin.ts (CSP injected before the precache hashes files) and its CSP-free e2e server switch. Inline styles from React need style-src handling; prefer CSS files over inline style attributes.\n\nPlan key: E02-S09 \u00b7 Dream: limit-flash",
+  "dependencies": [
+    "TASK-2.2"
+  ],
+  "dependencyGraph": {
+    "root": "TASK-2.8",
+    "nodes": [
+      {
+        "id": "TASK-2.8",
+        "title": "Block every request to another origin",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": 0,
+        "dependentDepth": 0
+      },
+      {
+        "id": "TASK-1.1",
+        "title": "Bootstrap a self-checking project with CI",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 2,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-2",
+        "title": "Launch and choose",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 1
+      },
+      {
+        "id": "TASK-2.1",
+        "title": "Open Home and start a Basic drill",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 2,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-2.2",
+        "title": "Reach the app on GitHub Pages after every green push to main",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 1,
+        "dependentDepth": null
+      }
+    ],
+    "edges": [
+      {
+        "from": "TASK-2",
+        "to": "TASK-2.8"
+      },
+      {
+        "from": "TASK-2.1",
+        "to": "TASK-1.1"
+      },
+      {
+        "from": "TASK-2.2",
+        "to": "TASK-1.1"
+      },
+      {
+        "from": "TASK-2.2",
+        "to": "TASK-2.1"
+      },
+      {
+        "from": "TASK-2.8",
+        "to": "TASK-2.2"
+      }
+    ]
+  },
+  "readiness": {
+    "isReady": true,
+    "isBlocked": false,
+    "blockingDependencies": [],
+    "missingDependencies": []
+  },
+  "documentation": [
+    "doc-1",
+    "doc-2"
+  ],
+  "subtasks": [],
+  "acceptanceCriteria": [
+    {
+      "index": 1,
+      "text": "Given the production build, When index.html is read, Then its Content Security Policy limits script-src, style-src, img-src and connect-src to 'self' with no other origin allowed [REQ-049.2]",
+      "checked": false
+    },
+    {
+      "index": 2,
+      "text": "Given the deployed build, When a page script tries to fetch from another origin or load a script or image from another origin, Then the browser blocks it and reports a CSP violation [REQ-049.2]",
+      "checked": false
+    },
+    {
+      "index": 3,
+      "text": "Given every request is recorded, When the learner opens Home and every screen registered in the route table (stub screens in this story's tests), Then every request is to the app's own origin; later screen stories keep this through the global DoD [REQ-049.1]",
+      "checked": false
+    },
+    {
+      "index": 4,
+      "text": "Given the production build output, When it is scanned for references to other origins, Then it contains no analytics, tracking, font or script URL from another origin [REQ-049.1]",
+      "checked": false
+    }
+  ],
+  "definitionOfDone": [
+    {
+      "index": 1,
+      "text": "All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI",
+      "checked": false
+    },
+    {
+      "index": 2,
+      "text": "Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]",
+      "checked": false
+    },
+    {
+      "index": 3,
+      "text": "Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]",
+      "checked": false
+    },
+    {
+      "index": 4,
+      "text": "Every new or changed screen passes the axe scan with zero violations [REQ-046.1]",
+      "checked": false
+    },
+    {
+      "index": 5,
+      "text": "Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 \u00d7 667; no story adds its own e2e for these checks [REQ-047.2]",
+      "checked": false
+    },
+    {
+      "index": 6,
+      "text": "No new request to another origin is added [REQ-049.1]",
+      "checked": false
+    },
+    {
+      "index": 7,
+      "text": "README or docs updated when a command, setting or behaviour visible to the user changes",
+      "checked": false
+    },
+    {
+      "index": 8,
+      "text": "Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 \u00d7 44 CSS px in the shared layout sweep [REQ-046.4]",
+      "checked": false
+    }
+  ],
+  "implementationPlan": null,
+  "implementationNotes": "From TASK-2.3: the CSP must allow the PWA manifest and icons (manifest-src 'self'; img-src 'self'). They are emitted at /limitflash/manifest.webmanifest and /limitflash/icons/*.png.\n\nFrom TASK-2.4: the service worker /limitflash/sw.js needs CSP worker-src 'self' (or script-src 'self' as the fallback). The CSP plugin must rewrite index.html in transformIndexHtml, before precachePlugin's closeBundle hashes the build; otherwise the precache version will not match the deployed HTML.",
+  "comments": [],
+  "finalSummary": null
+}

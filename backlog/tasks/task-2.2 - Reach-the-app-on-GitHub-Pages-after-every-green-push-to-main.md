@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T19:44:00Z'
+updated_date: '2026-12-07T20:33:00Z'
 labels:
   - dream-limit-flash
 milestone: m-0
@@ -102,6 +102,8 @@ TASK-7.7 Q-1 (autopilot): locked button-list test re-pinned by value only to inc
 TASK-9.1 (autopilot): locked test re-pinned to include the new Progress activity entry; no assertion dropped.
 
 Locked test re-pinned by TASK-10.2 (auto-accepted): Settings added as Home entry 7; home-list assertions extended, none dropped.
+
+Locked e2e/deployed.spec.ts extended by TASK-2.8 Q-3 (auto-accepted): one additive CSP describe block; nothing dropped.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

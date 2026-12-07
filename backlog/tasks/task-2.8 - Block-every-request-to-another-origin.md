@@ -1,10 +1,11 @@
 ---
 id: TASK-2.8
 title: Block every request to another origin
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T12:11:00Z'
+updated_date: '2026-12-07T20:33:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -59,10 +60,22 @@ Plan key: E02-S09 · Dream: limit-flash
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
 
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. tools/privacy CSP plugin (transformIndexHtml, before precache hashing) with the Q-1 directive list
+2. Playwright global bypassCSP; e2e/privacy.spec.ts: route journey recording requests + blocking probe with negative control
+3. Build-scan vitest for third-party URLs; deployed.spec CSP block (Q-3); sandbox copies tools/privacy; README; gates
+
+Full spec: doit/TASK-2.8/spec.md
+<!-- SECTION:PLAN:END -->
+
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
 From TASK-2.3: the CSP must allow the PWA manifest and icons (manifest-src 'self'; img-src 'self'). They are emitted at /limitflash/manifest.webmanifest and /limitflash/icons/*.png.
 
 From TASK-2.4: the service worker /limitflash/sw.js needs CSP worker-src 'self' (or script-src 'self' as the fallback). The CSP plugin must rewrite index.html in transformIndexHtml, before precachePlugin's closeBundle hashes the build; otherwise the precache version will not match the deployed HTML.
+
+Autopilot: Q-1..Q-3 auto-accepted (recommended), see doit/TASK-2.8/qa.md. deployed.spec.ts re-pinned additively under TASK-2.2.
 <!-- SECTION:NOTES:END -->
