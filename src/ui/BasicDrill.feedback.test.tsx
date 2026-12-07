@@ -144,11 +144,11 @@ it('JJ picked Strong is Acceptable and shows only the picked tier and the hand t
     ["Hand's tier", 'Premium'],
   ]);
   const text = joinedText(el);
-  expect(text.match(/\b(Premium|Strong|Playable|Speculative|Trash)\b/g)).toEqual([
-    'Strong',
-    'Premium',
-    'Premium',
-  ]);
+  const outsideGrid = el.cloneNode(true) as HTMLElement;
+  outsideGrid.querySelector('table')?.remove();
+  expect(joinedText(outsideGrid).match(/\b(Premium|Strong|Playable|Speculative|Trash)\b/g)).toEqual(
+    ['Strong', 'Premium', 'Premium'],
+  );
   expect(text).not.toMatch(/also\s*ok/i);
 });
 

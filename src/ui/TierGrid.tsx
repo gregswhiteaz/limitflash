@@ -9,9 +9,16 @@ const ROWS = tierGrid();
  * The 13×13 grid of all 169 hands coloured by Basic tier, each cell showing its tier number (REQ-029.5). Not
  * selectable: no role, tab stop or handlers. `highlight` outlines one hand (the Basic feedback, REQ-021.5).
  */
-export function TierGrid({ highlight }: { highlight?: HandClass }): JSX.Element {
+export function TierGrid({
+  highlight,
+  compact,
+}: {
+  highlight?: HandClass;
+  /** Adds class "chart-grid-tiers-compact": the Basic feedback size (TASK-6.7 Q-1). */
+  compact?: boolean;
+}): JSX.Element {
   return (
-    <table className="chart-grid chart-grid-tiers">
+    <table className={`chart-grid chart-grid-tiers${compact ? ' chart-grid-tiers-compact' : ''}`}>
       <caption>Tiers</caption>
       <GridHead />
       <tbody>

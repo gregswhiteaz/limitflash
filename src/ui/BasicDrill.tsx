@@ -16,6 +16,7 @@ import { DiscardGate } from './DiscardDeck';
 import { Feedback } from './Feedback';
 import { StoredProgressContext } from './stored-progress';
 import { isGuardedTap, useTapGuard } from './tap-guard';
+import { TierGrid } from './TierGrid';
 
 export interface BasicDrillProps {
   /** Test hook; the route uses clockSeed(), read once per mount. */
@@ -180,7 +181,8 @@ export interface BasicCardViewProps {
   readonly onContinue: () => void;
 }
 
-/** Hole cards, then the five tier answers or (once picked) the Basic feedback. No heading. */
+/** Hole cards, then the five tier answers or (once picked, hole cards hidden) the Basic feedback and tier grid. No
+ *  heading. */
 export function BasicCardView({
   card,
   pick,
@@ -196,7 +198,7 @@ export function BasicCardView({
   };
   return (
     <>
-      <ul className="hole-cards" aria-label="Hole cards">
+      <ul className="hole-cards" aria-label="Hole cards" hidden={pick !== undefined}>
         {card.cards.map((c) => (
           <li key={c}>
             <PlayingCard card={c} />
@@ -206,15 +208,18 @@ export function BasicCardView({
       {pick === undefined ? (
         <TierAnswers guarded={continued || guardFirstCard === true} onAnswer={onAnswer} />
       ) : (
-        <Feedback
-          grade={gradeBasic(card.hand, pick)}
-          lines={[
-            { label: 'Your pick', value: TIER_NAMES[pick] },
-            { label: "Hand's tier", value: TIER_NAMES[tierOf(card.hand)] },
-          ]}
-          reason={basicReason(card.hand)}
-          onContinue={continueAndGuard}
-        />
+        <>
+          <Feedback
+            grade={gradeBasic(card.hand, pick)}
+            lines={[
+              { label: 'Your pick', value: TIER_NAMES[pick] },
+              { label: "Hand's tier", value: TIER_NAMES[tierOf(card.hand)] },
+            ]}
+            reason={basicReason(card.hand)}
+            onContinue={continueAndGuard}
+          />
+          <TierGrid highlight={card.hand} compact />
+        </>
       )}
     </>
   );

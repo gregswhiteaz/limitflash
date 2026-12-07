@@ -1764,6 +1764,149 @@ const SWEEP_STATES: readonly SweepState[] = [
       await expectInView(page, '.tier-legend', name);
     },
   },
+  {
+    // TASK-6.7: the tallest Basic feedback with the compact tier grid; the hole cards are hidden (A-3).
+    name: 'Basic drill feedback with tier grid, storage notice, deck progress and End deck, longest reason',
+    drillCard: true,
+    open: async (page) => {
+      // The first longest Basic reason.
+      const hand = HAND_CLASSES.reduce((a, b) =>
+        basicReason(b).length > basicReason(a).length ? b : a,
+      );
+      const card = dealBasicCard(createRandom(1), hand);
+      await page.setContent(
+        screenFixtureHtml(
+          createElement(
+            Fragment,
+            null,
+            createElement('a', { className: 'back-link', href: '#/' }, 'Back to Home'),
+            createElement('h1', null, 'Basic drill'),
+            createElement(DeckProgress, { answered: 20, total: 20 }),
+            // Server-rendered: the handlers never run.
+            createElement(EndDeck, { onEnd: () => undefined }),
+            createElement(BasicCardView, {
+              card,
+              pick: tierOf(hand),
+              onAnswer: () => undefined,
+              onContinue: () => undefined,
+            }),
+          ),
+        ),
+      );
+      await page.evaluate(() =>
+        document
+          .getElementById('root')
+          ?.insertAdjacentHTML(
+            'afterbegin',
+            '<header class="storage-notice"><p role="status">Progress won\'t be saved on this device</p></header>',
+          ),
+      );
+      await expect(page.locator('#app-root').getByRole('status')).toBeVisible();
+      await expect(page.getByRole('button', { name: 'Continue' })).toBeVisible();
+      await expect(page.locator('table.chart-grid caption')).toHaveText('Tiers');
+    },
+    check: async (page, name) => {
+      // Imported here so this entry stays additive to the locked file.
+      const { tierNumber } = await import('../src/core/tier/tier');
+      const hand = HAND_CLASSES.reduce((a, b) =>
+        basicReason(b).length > basicReason(a).length ? b : a,
+      );
+      await expect(page.locator('.chart-grid tbody td'), name).toHaveCount(169);
+      const highlighted = page.locator('.chart-grid td[data-highlight]');
+      await expect(highlighted, name).toHaveCount(1);
+      await expect(highlighted, name).toHaveAttribute('data-hand', hand);
+      await expect(page.locator('ul.hole-cards'), name).toBeHidden();
+
+      const colours = await page.evaluate(() => {
+        const root = getComputedStyle(document.documentElement);
+        const probe = document.createElement('div');
+        document.body.append(probe);
+        const resolve = (token: string) => {
+          probe.style.background = root.getPropertyValue(token).trim();
+          return getComputedStyle(probe).backgroundColor;
+        };
+        const tokens = [
+          '--tier-premium',
+          '--tier-strong',
+          '--tier-playable',
+          '--tier-speculative',
+          '--tier-trash',
+        ].map(resolve);
+        probe.remove();
+        const cells = ['AA', 'AQs', 'KQo', '22', '72o'].map((h) => {
+          const td = document.querySelector(`.chart-grid td[data-hand="${h}"]`);
+          return td ? getComputedStyle(td).backgroundColor : null;
+        });
+        return { tokens, cells };
+      });
+      expect(colours.cells, name).toEqual(colours.tokens);
+      expect(new Set(colours.tokens).size, name).toBe(5);
+
+      await page.addStyleTag({ content: 'html { filter: grayscale(1) }' });
+      const outlines = await page.evaluate(() =>
+        [...document.querySelectorAll('.chart-grid tbody td')].map((td) => {
+          const style = getComputedStyle(td);
+          return {
+            highlighted: td.hasAttribute('data-highlight'),
+            style: style.outlineStyle,
+            width: style.outlineWidth,
+          };
+        }),
+      );
+      for (const outline of outlines) {
+        if (outline.highlighted) {
+          expect(outline, name).toEqual({ highlighted: true, style: 'solid', width: '3px' });
+        } else {
+          expect(outline.style, name).toBe('none');
+        }
+      }
+      const markers: readonly (readonly [string, string])[] = [
+        ['.chart-hand', hand],
+        ['.chart-tier', String(tierNumber(tierOf(hand)))],
+      ];
+      for (const [part, text] of markers) {
+        const marker = highlighted.locator(part);
+        await expect(marker, `${name} ${part}`).toHaveText(text);
+        const box = await marker.boundingBox();
+        expect(box?.width ?? 0, `${name} ${part} width`).toBeGreaterThan(1);
+      }
+
+      const original = page.viewportSize();
+      expect(original, name).not.toBeNull();
+      try {
+        for (const width of [320, 375, 559, 560, 1440]) {
+          await page.setViewportSize({ width, height: original?.height ?? 667 });
+          const cells = await page.evaluate(() =>
+            [...document.querySelectorAll('.chart-grid td')].map((td) => ({
+              hand: td.getAttribute('data-hand'),
+              clipped: td.scrollWidth > td.clientWidth,
+              fontSize: getComputedStyle(td).fontSize,
+            })),
+          );
+          const clipped = cells.filter((c) => c.clipped).map((c) => c.hand);
+          expect(clipped, `${name} at ${String(width)} px`).toEqual([]);
+          if (width === 375) expect(cells[0]?.fontSize, `${name} at 375 px`).toBe('8px');
+          if (width === 560) expect(cells[0]?.fontSize, `${name} at 560 px`).toBe('12px');
+        }
+      } finally {
+        if (original) await page.setViewportSize(original);
+      }
+
+      // TASK-1.17: at least 8 px to spare at 375 x 667, so CI fonts (Linux container) fit too.
+      const before = page.viewportSize();
+      try {
+        await page.setViewportSize({ width: 375, height: 667 });
+        const bottom = await page.evaluate(
+          () => document.getElementById('app-root')?.getBoundingClientRect().bottom ?? Infinity,
+        );
+        expect(bottom, `${name}: content bottom at 375 x 667`).toBeLessThanOrEqual(659);
+      } finally {
+        if (before) await page.setViewportSize(before);
+      }
+
+      await expectInView(page, '.feedback-continue', name);
+    },
+  },
 ];
 
 for (const state of SWEEP_STATES) {

@@ -635,6 +635,39 @@ body {
   font-size: clamp(0.5rem, 2.4vw, 0.875rem);
 }
 
+/* Basic feedback tier grid (TASK-6.7 Q-1): hand over number in 8 px lines below 560 px, one line from 560 px, so the
+   tallest Basic feedback fits 375 x 667. */
+.chart-grid.chart-grid-tiers-compact {
+  margin-top: 4px;
+  font-size: 0.5rem;
+}
+
+.chart-grid.chart-grid-tiers-compact caption {
+  margin-bottom: 2px;
+}
+
+.chart-grid.chart-grid-tiers-compact th,
+.chart-grid.chart-grid-tiers-compact td {
+  padding: 0;
+  line-height: 8px;
+}
+
+@media (min-width: 560px) {
+  .chart-grid.chart-grid-tiers-compact {
+    font-size: 0.75rem;
+  }
+
+  .chart-grid.chart-grid-tiers-compact th,
+  .chart-grid.chart-grid-tiers-compact td {
+    line-height: 13px;
+  }
+
+  .chart-grid-tiers-compact .chart-hand,
+  .chart-grid-tiers-compact .chart-tier {
+    display: inline;
+  }
+}
+
 .chart-view-toggle {
   align-self: flex-end;
   min-width: 44px;

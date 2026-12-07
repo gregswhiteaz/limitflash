@@ -113,6 +113,10 @@ Each grade shows its word with a colour and an icon (TLH Trainer's grade colours
 blue with a tick, Acceptable amber with a tilde, Wrong red with a cross. For a Major mistake "Major" follows
 "Wrong" ("Wrong — Major"). The icons are named "Tick", "Tilde" and "Cross" for screen readers, so the grade
 never relies on colour alone.
+Once answered, the hole cards are hidden and the compact tier grid shows under the feedback (`TierGrid` with
+`compact` and `highlight`): each cell reads "<hand> <number>" on its tier colour (hand over number in 8 px text
+below 560 px wide, one line from 560 px), and the hand's cell is outlined and read as "<hand> <Tier>, your hand",
+e.g. "AKo Premium, your hand". A tap on the grid does not continue. Lesson 1 practice shows the same grid.
 
 The Basic card set is `BASIC_CARD_SET` in `src/core/deal/basic-deal.ts`: the 169 hand classes, each
 with a tier. `src/core/deal/basic-card-set.test.ts` checks the suit rule over 10,000 seeded deals, every
@@ -209,7 +213,8 @@ Screen readers hear the tier name, e.g. "72o Trash", so the tier never relies on
 pairs each number, name and colour swatch with the tier's one-line definition, e.g. "5 Trash: folds everywhere".
 The colours are the `--tier-*` tokens in `:root` of `src/ui/app.css`. The tier cells are not selectable, and the
 action legend, cell details and justification are hidden. Pressing "Tiers" again, or picking a seat or
-situation, returns to the spot grid with the same spot and selection.
+situation, returns to the spot grid with the same spot and selection. `TierGrid` is shared with the Basic
+feedback, which shows it compact with the learner's hand outlined.
 
 Home's "Progress" entry opens `#/progress` (`src/ui/Progress.tsx`, figures in `src/core/mastery/mastery.ts`). It
 states "Progress is stored on this device only." and "Safari can clear this data when the app goes unopened for

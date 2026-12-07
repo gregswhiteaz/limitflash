@@ -58,3 +58,30 @@ it('TierGrid is inert and outlines only the highlighted hand', () => {
   expect(plain.querySelectorAll('tbody td')).toHaveLength(169);
   expect(plain.querySelector('td[data-highlight]')).toBeNull();
 });
+
+it('compact adds only the compact class', () => {
+  const plain = mount(<TierGrid />);
+  expect(plain.querySelector('table')?.className).toBe('chart-grid chart-grid-tiers');
+  const plainCells = new Map(
+    [...plain.querySelectorAll('tbody td')].map((td) => [
+      td.getAttribute('data-hand'),
+      td.outerHTML,
+    ]),
+  );
+
+  const el = mount(<TierGrid highlight="22" compact />);
+  expect(el.querySelector('table')?.className).toBe(
+    'chart-grid chart-grid-tiers chart-grid-tiers-compact',
+  );
+  const highlighted = [...el.querySelectorAll('td[data-highlight]')];
+  expect(highlighted.map((td) => td.getAttribute('data-hand'))).toEqual(['22']);
+  expect(spokenText(highlighted[0] as Node)).toBe('22 Speculative, your hand');
+
+  const cells = [...el.querySelectorAll('tbody td')];
+  expect(cells).toHaveLength(169);
+  for (const td of cells) {
+    const hand = td.getAttribute('data-hand');
+    if (hand === '22') continue;
+    expect(td.outerHTML, hand ?? '').toBe(plainCells.get(hand));
+  }
+});
