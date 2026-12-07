@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T02:31:00Z'
+updated_date: '2026-12-07T03:12:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -83,6 +83,8 @@ From TASK-6.2 spec: Advanced feedback is one row (grade badge + Continue) under 
 Build: chartAnswerText; 'Your answer'/'Chart' lines in Advanced feedback before the reason; additive sweep state; README; gate PASS
 
 TASK-6.6: e2e/layout-sweep.spec.ts unlocked for one additive sweep state.
+
+TASK-3.2: e2e/layout-sweep.spec.ts unlocked for additive lesson-practice states.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

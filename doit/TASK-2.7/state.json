@@ -381,6 +381,12 @@
       "event": "unlock",
       "file": "e2e/layout-sweep.spec.ts",
       "reason": "TASK-6.6: additive only \u2014 one new 'Basic drill feedback with reason, longest' state"
+    },
+    {
+      "t": "2026-12-06T20:12:00",
+      "event": "unlock",
+      "file": "e2e/layout-sweep.spec.ts",
+      "reason": "TASK-3.2: additive only \u2014 2 lesson-practice states + one expect line for the Start practice button"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-2.7",
@@ -393,6 +399,7 @@
   },
   "doc_id": "doc-27",
   "relock_pending": [
+    "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",

@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T02:42:00Z'
+updated_date: '2026-12-07T03:12:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -78,6 +78,8 @@ Full spec: doit/TASK-6.6/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Build: basicReason in reason.ts; Basic feedback shows the tier reason; TASK-6.1 JJ assertion re-pinned (Q-1); additive sweep state; README; gate PASS (8 files vs budget 7 — spec section 5 lists all 8; budget figure was a miscount).
+
+TASK-3.2: e2e/layout-sweep.spec.ts unlocked for additive lesson-practice states.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

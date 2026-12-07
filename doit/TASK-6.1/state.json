@@ -247,6 +247,12 @@
       "event": "unlock",
       "file": "src/ui/BasicDrill.feedback.test.tsx",
       "reason": "TASK-6.6 Q-1: JJ test's expected tier words become ['Strong','Premium','Premium'] because the reason repeats the hand's tier; still proves no third tier and no 'also OK'"
+    },
+    {
+      "t": "2026-12-06T20:12:01",
+      "event": "unlock",
+      "file": "e2e/layout-sweep.spec.ts",
+      "reason": "TASK-3.2: additive only \u2014 2 lesson-practice states + one expect line for the Start practice button"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-6.1",
@@ -269,6 +275,7 @@
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
-    "src/ui/BasicDrill.feedback.test.tsx"
+    "src/ui/BasicDrill.feedback.test.tsx",
+    "e2e/layout-sweep.spec.ts"
   ]
 }
