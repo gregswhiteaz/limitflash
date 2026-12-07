@@ -1,0 +1,35 @@
+---
+id: TASK-6.11
+title: Do not answer the next card when I double-tap Continue
+status: To Do
+assignee: []
+created_date: '2026-12-07T04:19:00Z'
+labels:
+  - follow-up
+  - dream-limit-flash
+milestone: m-1
+dependencies:
+  - TASK-6.10
+references:
+  - doc-50
+parent_task_id: TASK-6
+type: bug
+ordinal: 111000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Found while specifying TASK-6.10 (doc-50), which guards the feedback against a double-tap on an ANSWER. The reverse case remains: a double-click on Continue continues on the first click, then the next card's answer buttons appear where Continue was, and the second click answers the next card by accident, so the learner is graded on a card they never read. In the Basic drill and lesson practice BasicCardView swaps the answer group and Feedback in the same place (src/ui/BasicDrill.tsx:66-85), so this applies. In the Advanced drill the answers stay above the feedback, but the table diagram returns on the next card and may push the answers under Continue's old position; confirm in a browser at 375x667 before deciding the Advanced fix. Reuse the TASK-6.10 guard pattern (500 ms window, pointer clicks with detail>=1 only, keyboard never guarded, no visual change).
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Given a Basic drill card showing feedback, When I double-click Continue (second click within about 500 ms of the next card appearing), Then the next card is dealt once and is NOT answered by the second click
+- [ ] #2 Given a lesson practice card showing feedback (including the 4th to 5th card), When I double-click Continue, Then the next card appears unanswered and the position and record count advance by one only
+- [ ] #3 Given an Advanced drill card showing feedback, When I double-click Continue, Then the next card is not answered by the second click (first confirm in a browser whether the layout lets it happen; if it cannot, record that in the task and pin it with a test)
+- [ ] #4 Given a new card was just shown, When I tap an answer after the window (about 500 ms) has passed, Then it is answered normally, exactly once
+- [ ] #5 Given a new card was just shown, When I answer with the keyboard (Tab to an answer, Enter or Space) at once, Then it answers immediately and is never delayed
+- [ ] #6 The guard has a unit test with fake timers at the card-view level (499/500 ms boundary, pointer vs keyboard) and one real-browser e2e double-click on Continue in Chromium and WebKit that fails without the fix
+- [ ] #7 The TASK-6.10 answer-side guard, grading, answer records and lesson ticks are unchanged and written once; locked tests stay green and any added e2e cost is stated
+<!-- AC:END -->

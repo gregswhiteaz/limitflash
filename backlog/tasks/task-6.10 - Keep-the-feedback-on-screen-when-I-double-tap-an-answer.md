@@ -1,11 +1,11 @@
 ---
 id: TASK-6.10
 title: Keep the feedback on screen when I double-tap an answer
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-07T03:56:00Z'
-updated_date: '2026-12-07T04:18:00Z'
+updated_date: '2026-12-07T04:20:00Z'
 labels:
   - follow-up
   - dream-limit-flash
@@ -14,6 +14,8 @@ dependencies:
   - TASK-3.3
 references:
   - doc-49
+documentation:
+  - doc-50
 parent_task_id: TASK-6
 priority: high
 type: bug
@@ -51,4 +53,12 @@ Full spec: doit/TASK-6.10/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Build: 500 ms tap guard in Feedback (data-tap-guard + pointer-events:none; pointer clicks ignored, keyboard/programmatic not); component tests for Basic/Advanced/lesson; one e2e dblclick check; basic-drill-seed timeout (Q-1); README; gate PASS. Recorded deviation: SPEC-03 checks deal 2 by its action line and legal answers (no separate seat/situation field). Cost: basic-drill-seed e2e now ~27 s per browser (was ~4 s).
+
+Follow-up created: TASK-6.11 (double-tap on Continue answers the next card).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added a 500 ms tap guard to the shared Feedback component (data-tap-guard attribute set on mount, pointer-events none, clicks with detail>=1 ignored while set), so a double-tap on an answer no longer skips the feedback in the Basic drill, lesson practice (incl. 5th card) and Advanced drill. Keyboard Enter/Space and programmatic clicks are never guarded. Verified: npm test 373 passed, lint/typecheck clean, full Playwright 198 passed, new Feedback-level and screen-level tests plus a Chromium/WebKit e2e that fails without the fix; Judge r1 PASS on all 6 ACs. Assumptions to review: A-1..A-4 and Q-1 (auto-accepted: e2e/basic-drill-seed.spec.ts unlocked under TASK-4.2 for one test.setTimeout(60_000) line) - see doc-50. Risks/follow-ups: basic-drill-seed now ~27 s per browser (e2e critical path, no failure); the reverse double-tap on Continue is tracked as TASK-6.11. Doc: doc-50.
+<!-- SECTION:FINAL_SUMMARY:END -->
