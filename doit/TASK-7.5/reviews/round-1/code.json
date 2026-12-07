@@ -1,0 +1,10 @@
+{"reviewer":"code","round":1,
+ "rubric":[
+  {"item":"SPEC-01..09 correctness (placement A-1, cap, no retry of retry, time-out Wrong, seeded suits A-2, no schedule change, countedAnswers use, migration, 15-key validation, slot retries)","result":"pass"},
+  {"item":"test strength (retry.test, deck-retry acceptance, migration, level-counted, e2e)","result":"pass"},
+  {"item":"scope (DEV-1 retry-cards class only with shared CSS judged acceptable)","result":"pass"},
+  {"item":"concision","result":"pass"},
+  {"item":"clarity","result":"pass"}],
+ "findings":[
+  {"fingerprint":"src/storage/progress-store.ts:migration-idempotence-untested","severity":"NIT","file":"src/storage/progress-store.ts","line":107,"issue":"The 1->2 step skips values that already carry a retry key, but no test opens an already-migrated store twice to pin that.","evidence":"Guard is version-gated by runMigrations so a second run never occurs; guard is belt-and-braces.","fix":"Optional: none needed."}],
+ "summary":"Implementation matches the spec. addRetry places at min(at+4,total) with pending retries counted, caps at 5, skips retry cards, and isWrong treats time-outs as Wrong. Retry answers skip storeSchedule and call recordAnswer(record,null). countedAnswers is used in level.ts and summarizeDeck. The migration only rewrites plain-object v1 values without a retry key and leaves the rest for the load to report. isAnswerRecord demands 15 keys, version 2 and a boolean retry. Slot retries carry an index. DEV-1 is sound: the retry list drops wrong-cards so locked selectors stay valid, and the CSS is shared. Gate PASS. No blockers or majors."}

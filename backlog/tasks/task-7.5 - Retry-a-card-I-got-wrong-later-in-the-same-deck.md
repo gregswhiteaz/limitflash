@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T09:53:00Z'
+updated_date: '2026-12-07T10:06:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -95,4 +95,6 @@ From TASK-7.3: progress total = deck.cards.length (useDeckRun total), so retries
 AC#8 reworded under Q-4 (autopilot, auto-accepted): as written it could not happen (the Wrong answer that creates the retry is itself counted, so 49 Correct + 1 fills the window and unlocks level 2); precondition is now 45 counted Correct. AC order unchanged.
 
 Recorded deviation DEV-1 (autopilot): retry list uses class 'retry-cards' only (not 'wrong-cards retry-cards' as R3 said), so locked Wrong-row selectors (ul.wrong-cards li) keep matching only Wrong rows; CSS shared. See doit/TASK-7.5/fix-brief.md.
+
+Build: retry flag (record v2, DB v2 migration), countedAnswers selector, retry placement/cap/seeded suits, slot retries, summary 'Retry cards', levels via selector, deckSize test hook, locked re-pins, one e2e (deck-retry), sweep state, README; DEV-1 applied; gate PASS; full e2e 52 s. basic-drill-seed re-pin also walks deck 2's retry (deck 2's first card is Wrong under the tier cycle) — expected values only.
 <!-- SECTION:NOTES:END -->
