@@ -1641,6 +1641,46 @@ const SWEEP_STATES: readonly SweepState[] = [
       await expectInView(page, '.feedback-continue', name);
     },
   },
+  {
+    // TASK-8.2: the REQ-029 fit criterion: CO limpers, 22 selected by keyboard; the grid does not move (A-3).
+    name: 'Chart CO limpers with 22 details',
+    open: async (page) => {
+      await page.goto('/');
+      await page.getByRole('link', { name: 'Chart', exact: true }).press('Enter');
+      await expect(page.getByRole('heading', { level: 1, name: 'Chart' })).toBeVisible();
+      await page.getByLabel('Seat').selectOption('CO');
+      await page.getByLabel('Situation').selectOption('limpers');
+      await expect(page.locator('table.chart-grid caption')).toHaveText('CO (Late) limpers');
+      await expect(page.locator('.chart-details')).toHaveText('Tap a cell to see its details.');
+      const grid = page.locator('table.chart-grid');
+      // Page top, not viewport top: focusing 22 may scroll it into view.
+      const top = () => grid.evaluate((el) => el.getBoundingClientRect().top + window.scrollY);
+      const before = await top();
+      await page.locator('table.chart-grid td[data-hand="22"]').press('Enter');
+      await expect(page.locator('.chart-details dl')).toBeVisible();
+      expect(
+        Math.abs((await top()) - before),
+        'grid top shift on first selection',
+      ).toBeLessThanOrEqual(1);
+    },
+    check: async (page, name) => {
+      await expect(page.locator('.chart-details dt, .chart-details dd'), name).toHaveText([
+        'Hand',
+        '22',
+        'Action',
+        'Call',
+        'Also OK',
+        'None',
+        'Tier',
+        'Speculative',
+      ]);
+      await expect(page.locator('.chart-grid td[aria-selected="true"]'), name).toHaveAttribute(
+        'data-hand',
+        '22',
+      );
+      await expectInView(page, '.chart-details', name);
+    },
+  },
 ];
 
 for (const state of SWEEP_STATES) {
@@ -1766,4 +1806,27 @@ test('in-view check fails on a cut-off link, names it and passes when it fits', 
   await page.setContent('<!doctype html><body></body>');
   await expect(expectInView(page, 'a', 'probe')).rejects.toThrow('No visible a on probe at 320 px');
   expect(page.viewportSize()).toEqual(projectViewport);
+});
+
+test('touch-target check exempts chart-grid body cells and nothing else', async ({ page }) => {
+  skipOutsideProbeProjects();
+  const cell = '<td tabindex="0" style="width:20px;height:20px;padding:0">22</td>';
+
+  await page.setContent(
+    `<table class="chart-grid" style="border-spacing:0"><tbody><tr>${cell}</tr></tbody></table>`,
+  );
+  await expectTouchTargets(page, 'probe');
+
+  await page.setContent(`<table style="border-spacing:0"><tbody><tr>${cell}</tr></tbody></table>`);
+  await expect(expectTouchTargets(page, 'probe')).rejects.toThrow('td "22"');
+
+  await page.setContent(
+    `<table class="chart-grid" style="border-spacing:0"><thead><tr>${cell}</tr></thead></table>`,
+  );
+  await expect(expectTouchTargets(page, 'probe')).rejects.toThrow('td "22"');
+
+  await page.setContent(
+    '<table class="chart-grid"><tbody><tr><td><button style="width:20px;height:20px;padding:0">Go</button></td></tr></tbody></table>',
+  );
+  await expect(expectTouchTargets(page, 'probe')).rejects.toThrow('button "Go"');
 });

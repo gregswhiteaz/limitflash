@@ -1,8 +1,9 @@
 // @vitest-environment happy-dom
 import { act, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
-import { afterEach, expect, it } from 'vitest';
+import { afterEach, expect, it, vi } from 'vitest';
 import type { SpotId } from '../core/chart/chart';
+import type { HandClass } from '../core/chart/hand-class';
 import { ChartGrid } from './ChartGrid';
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -67,3 +68,49 @@ it('highlight and compact change only the named cell and the table class', () =>
   expect(spokenText(pair.querySelector('td[data-hand="22"]') as Node)).toBe('22 Call, your hand');
   expect(pair.querySelectorAll('td[data-highlight]')).toHaveLength(1);
 }, 30_000);
+
+it('compact grid stays inert and the selectable grid moves focus by the grid keys', () => {
+  const compact = mount(<ChartGrid spot={CO_LIMPERS} highlight="K9s" compact />);
+  expect(compact.querySelectorAll('[tabindex], [role], [aria-selected]')).toHaveLength(0);
+  const before = compact.innerHTML;
+  expect(() =>
+    act(() => compact.querySelector<HTMLElement>('td[data-hand="22"]')?.click()),
+  ).not.toThrow();
+  expect(compact.innerHTML).toBe(before);
+
+  const onSelect = vi.fn<(hand: HandClass) => void>();
+  const el = mount(<ChartGrid spot={CO_LIMPERS} onSelect={onSelect} />);
+  expect(el.querySelector('table')?.getAttribute('role')).toBe('grid');
+  const cell = (hand: string) => el.querySelector<HTMLElement>(`tbody td[data-hand="${hand}"]`);
+  const stops = () =>
+    [...el.querySelectorAll('tbody td[tabindex="0"]')].map((td) => td.getAttribute('data-hand'));
+  expect(stops()).toEqual(['AA']);
+
+  const keyTo = (from: string, key: string, ctrlKey = false) => {
+    act(() => cell(from)?.focus());
+    act(() => {
+      cell(from)?.dispatchEvent(new KeyboardEvent('keydown', { key, ctrlKey, bubbles: true }));
+    });
+    const now = document.activeElement?.getAttribute('data-hand');
+    expect(stops(), `${from} ${key}`).toEqual([now]);
+    return now;
+  };
+  expect(keyTo('AA', 'ArrowUp')).toBe('AA');
+  expect(keyTo('AA', 'ArrowLeft')).toBe('AA');
+  expect(keyTo('A2s', 'ArrowRight')).toBe('A2s');
+  expect(keyTo('22', 'ArrowDown')).toBe('22');
+  expect(keyTo('AA', 'ArrowRight')).toBe('AKs');
+  expect(keyTo('AA', 'ArrowDown')).toBe('AKo');
+  expect(keyTo('AKo', 'ArrowUp')).toBe('AA');
+  expect(keyTo('AKs', 'ArrowLeft')).toBe('AA');
+  expect(keyTo('K9s', 'Home')).toBe('AKo');
+  expect(keyTo('K9s', 'End')).toBe('K2s');
+  expect(keyTo('K9s', 'Home', true)).toBe('AA');
+  expect(keyTo('K9s', 'End', true)).toBe('22');
+  expect(keyTo('K9s', 'a')).toBe('K9s');
+  expect(onSelect).not.toHaveBeenCalled();
+
+  act(() => cell('K9s')?.click());
+  expect(onSelect).toHaveBeenCalledWith('K9s');
+  expect(stops()).toEqual(['K9s']);
+});

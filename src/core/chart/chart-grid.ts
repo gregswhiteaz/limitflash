@@ -1,5 +1,6 @@
 import { answerFor, chartAnswer, chartAnswerText, type Answer } from '../answer/answer';
 import { DRILLABLE_SPOTS } from '../deal/advanced-deal';
+import { tierOf, type Tier } from '../tier/tier';
 import { chartCell, SITUATIONS, type Chart, type Seat, type Situation, type SpotId } from './chart';
 import { handClassAt, type HandClass } from './hand-class';
 
@@ -23,6 +24,23 @@ export interface GridCell {
 }
 
 const RANKS = 13;
+
+/** What the Chart screen's details panel shows for one hand in one spot (REQ-029.3). */
+export interface CellDetails {
+  readonly hand: HandClass;
+  readonly answer: Answer;
+  readonly alternative: Answer | null;
+  readonly tier: Tier;
+}
+
+/** chartAnswer for the spot's cell plus the hand's tier; throws chartCell's RangeError for an unknown hand. */
+export function cellDetails(chart: Chart, spot: SpotId, hand: HandClass): CellDetails {
+  const { answer, alternative } = chartAnswer(
+    spot,
+    chartCell(chart, spot.seat, spot.situation, hand),
+  );
+  return { hand, answer, alternative, tier: tierOf(hand, chart) };
+}
 
 /** 13 rows × 13 cells; rows[r][c].hand === handClassAt(r, c). Throws chartCell's RangeError for an absent spot. */
 export function chartGrid(chart: Chart, spot: SpotId): readonly (readonly GridCell[])[] {

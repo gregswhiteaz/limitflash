@@ -1,12 +1,43 @@
 import { useState, type JSX } from 'react';
+import { ANSWER_NAMES } from '../core/answer/answer';
 import { SEATS, type SpotId } from '../core/chart/chart';
-import { FIRST_CHART_SPOT, situationsFor, switchSeat } from '../core/chart/chart-grid';
+import { cellDetails, FIRST_CHART_SPOT, situationsFor, switchSeat } from '../core/chart/chart-grid';
+import { FULL_RING_CHART } from '../core/chart/full-ring';
+import type { HandClass } from '../core/chart/hand-class';
+import { TIER_NAMES } from '../core/tier/tier';
 import { seatLabel } from '../core/seat/seat-group';
 import { ChartGrid } from './ChartGrid';
 
-/** Chart screen (REQ-029): pick a seat and one of its drillable situations, see the spot's grid. */
+/** The details panel for the selected hand in `spot`, or the placeholder (REQ-029.3). */
+function CellDetailsPanel({ spot, hand }: { spot: SpotId; hand: HandClass | null }): JSX.Element {
+  const details = hand === null ? null : cellDetails(FULL_RING_CHART, spot, hand);
+  return (
+    <section className="chart-details" aria-label="Cell details" aria-live="polite">
+      {details === null ? (
+        <p>Tap a cell to see its details.</p>
+      ) : (
+        <dl>
+          <dt>Hand</dt>
+          <dd>{details.hand}</dd>
+          <dt>Action</dt>
+          <dd>{ANSWER_NAMES[details.answer]}</dd>
+          <dt>Also OK</dt>
+          <dd>{details.alternative === null ? 'None' : ANSWER_NAMES[details.alternative]}</dd>
+          <dt>Tier</dt>
+          <dd>{TIER_NAMES[details.tier]}</dd>
+        </dl>
+      )}
+    </section>
+  );
+}
+
+/**
+ * Chart screen (REQ-029): pick a seat and one of its drillable situations, see the spot's grid, and select a cell
+ * to see its details. The selected hand is kept when the spot changes.
+ */
 export function Chart(): JSX.Element {
   const [spot, setSpot] = useState<SpotId>(FIRST_CHART_SPOT);
+  const [selected, setSelected] = useState<HandClass | null>(null);
   const situations = situationsFor(spot.seat);
   return (
     <>
@@ -46,7 +77,14 @@ export function Chart(): JSX.Element {
         </label>
       </div>
       <p className="chart-legend">R Raise · C Call · F Fold · K Check · * another action also OK</p>
-      <ChartGrid spot={spot} />
+      <CellDetailsPanel spot={spot} hand={selected} />
+      {/* Keyed by spot so the grid's tab stop starts over (at the selected hand, else AA) on every spot. */}
+      <ChartGrid
+        key={`${spot.seat} ${spot.situation}`}
+        spot={spot}
+        selected={selected ?? undefined}
+        onSelect={setSelected}
+      />
     </>
   );
 }

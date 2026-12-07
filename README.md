@@ -182,7 +182,20 @@ and an action letter, R raise, C call, F fold, or K for the chart's call in the 
 the letter when another action is also OK (the feedback's "also OK" rule). Screen readers hear the action in
 words, e.g. "K9s Fold (Call also OK)", so the action never relies on colour. Cells use the colour tokens
 `--action-raise`, `--action-call` (K too) and `--action-fold` in `:root` of `src/ui/app.css`. `ChartGrid` is
-shared with the Advanced feedback, which shows it compact with the learner's hand outlined.
+shared with the Advanced feedback, which shows it compact with the learner's hand outlined; that compact grid is
+not interactive.
+
+Tapping a Chart cell, or pressing Enter or Space on it, selects it: the cell gets a dark inset ring and the "Cell
+details" panel above the grid shows four lines, Hand, Action (Raise, Call, Fold, or Check in BB limpers), Also OK
+(the borderline alternative, or None) and Tier (the hand's Basic tier), e.g. CO limpers 22: Call, None,
+Speculative. The values come from `cellDetails` in `src/core/chart/chart-grid.ts`, the same rules as the grid
+letters, the feedback and the tiers. Before any selection it reads "Tap a cell to see its details."; it reserves
+four lines, so the grid does not move. The grid is one Tab stop (AA at first, then the last selected cell): the
+arrow keys move one cell and stop at the edges, Home and End go to the start and end of the row, Ctrl+Home to AA
+and Ctrl+End to 22. Moving focus never selects. Changing seat or situation keeps the selected hand and shows its
+details for the new spot. The cells are as large as a 13-column grid with row labels allows (about 20 px wide at
+320 px), so they are the one named exception to the 44 × 44 px touch-target check (`CHART_CELL_EXEMPTION` in
+`e2e/support/layout.ts`).
 
 Home's "Progress" entry opens `#/progress` (`src/ui/Progress.tsx`, figures in `src/core/mastery/mastery.ts`). It
 states "Progress is stored on this device only." and "Safari can clear this data when the app goes unopened for

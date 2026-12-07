@@ -21,6 +21,12 @@ const INTERACTIVE_SELECTOR = [
   '[tabindex]:not([tabindex="-1"])',
 ].join(', ');
 
+/**
+ * TASK-8.2 Q-1 exemption: the Chart screen's grid cells. 14 columns inside the 640 px content column cannot reach
+ * 44 px wide at any width, so body cells of a chart grid are the one named exception to the 44 x 44 rule.
+ */
+export const CHART_CELL_EXEMPTION = 'table.chart-grid > tbody > tr > td';
+
 function viewportOf(page: Page): { width: number; height: number } {
   const viewport = page.viewportSize();
   if (!viewport) {
@@ -58,11 +64,17 @@ export async function expectNoHorizontalScroll(
   }
 }
 
-/** Fails when a visible interactive element is under 44 x 44 CSS px (43.99 float tolerance). */
+/**
+ * Fails when a visible interactive element is under 44 x 44 CSS px (43.99 float tolerance). Chart grid body cells
+ * are exempt (CHART_CELL_EXEMPTION).
+ */
 export async function expectTouchTargets(page: Page, label: string): Promise<void> {
   const small = await page.evaluate(
-    ({ selector, min }) =>
+    ({ selector, exempt, min }) =>
       [...document.querySelectorAll(selector)].flatMap((el) => {
+        if (el.matches(exempt)) {
+          return [];
+        }
         const rect = el.getBoundingClientRect();
         const visible =
           rect.width > 0 && rect.height > 0 && getComputedStyle(el).visibility !== 'hidden';
@@ -79,7 +91,7 @@ export async function expectTouchTargets(page: Page, label: string): Promise<voi
           },
         ];
       }),
-    { selector: INTERACTIVE_SELECTOR, min: MIN_TARGET_PX - 0.01 },
+    { selector: INTERACTIVE_SELECTOR, exempt: CHART_CELL_EXEMPTION, min: MIN_TARGET_PX - 0.01 },
   );
   if (small.length > 0) {
     const lines = small.map((t) => `- ${t.tag} "${t.name}" (${t.width} x ${t.height})`);

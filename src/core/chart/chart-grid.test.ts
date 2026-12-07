@@ -2,9 +2,9 @@ import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { DRILLABLE_SPOTS } from '../deal/advanced-deal';
 import { SEATS, type SpotId } from './chart';
-import { chartGrid, FIRST_CHART_SPOT, situationsFor, switchSeat } from './chart-grid';
+import { cellDetails, chartGrid, FIRST_CHART_SPOT, situationsFor, switchSeat } from './chart-grid';
 import { FULL_RING_CHART } from './full-ring';
-import { handClassAt } from './hand-class';
+import { handClassAt, type HandClass } from './hand-class';
 
 const key = (spot: SpotId) => `${spot.seat} ${spot.situation}`;
 const DRILLABLE = new Set(DRILLABLE_SPOTS.map(key));
@@ -29,6 +29,14 @@ const NAMES: Record<string, string> = {
   raise: 'Raise',
 };
 const LETTERS: Record<string, string> = { fold: 'F', check: 'K', call: 'C', raise: 'R' };
+// Independent oracle for tiers, keyed by hand.
+const TIERS_BY_HAND = new Map(
+  readFileSync(new URL('../tier/full-ring.tiers.tsv', import.meta.url), 'utf8')
+    .split('\n')
+    .slice(1)
+    .filter((line) => line !== '')
+    .map((line) => line.split('\t') as [string, string]),
+);
 
 it('switchSeat keeps the situation when drillable and otherwise falls back to the first in level order', () => {
   expect(situationsFor('UTG')).toEqual(['unopened', 're-raise']);
@@ -109,3 +117,43 @@ it('chartGrid maps every cell of every drillable spot to its letter, borderline 
     new RangeError('Chart has no spot UTG limpers'),
   );
 });
+
+it('cellDetails gives action, alternative and tier from the chart', () => {
+  const co: SpotId = { seat: 'CO', situation: 'limpers' };
+  expect(cellDetails(FULL_RING_CHART, co, '22')).toEqual({
+    hand: '22',
+    answer: 'call',
+    alternative: null,
+    tier: 'speculative',
+  });
+  expect(cellDetails(FULL_RING_CHART, co, 'K9s')).toEqual({
+    hand: 'K9s',
+    answer: 'fold',
+    alternative: 'call',
+    tier: 'playable',
+  });
+  expect(cellDetails(FULL_RING_CHART, co, 'AA')).toEqual({
+    hand: 'AA',
+    answer: 'raise',
+    alternative: null,
+    tier: 'premium',
+  });
+  expect(cellDetails(FULL_RING_CHART, { seat: 'BB', situation: 'limpers' }, '72o')).toEqual({
+    hand: '72o',
+    answer: 'check',
+    alternative: null,
+    tier: 'trash',
+  });
+
+  expect(DRILLABLE_SPOTS).toHaveLength(47);
+  for (const spot of DRILLABLE_SPOTS) {
+    for (const cell of chartGrid(FULL_RING_CHART, spot).flat()) {
+      const details = cellDetails(FULL_RING_CHART, spot, cell.hand);
+      expect(details.answer, `${key(spot)} ${cell.hand}`).toBe(cell.answer);
+      expect(details.alternative !== null, `${key(spot)} ${cell.hand}`).toBe(cell.borderline);
+      expect(details.tier, `${key(spot)} ${cell.hand}`).toBe(TIERS_BY_HAND.get(cell.hand));
+    }
+  }
+
+  expect(() => cellDetails(FULL_RING_CHART, co, 'XYz' as HandClass)).toThrow(RangeError);
+}, 30_000);
