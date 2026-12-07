@@ -16,6 +16,8 @@ dependencies:
   - TASK-6.4
 references:
   - doc-71
+documentation:
+  - doc-72
 parent_task_id: TASK-1
 priority: high
 ordinal: 113000
@@ -57,3 +59,9 @@ Build: compact grid 13 px rows / 4 px / 2 px (Q-1), sweep spare check ≤659, le
 
 Judge r1 PASS 6/6 SPEC; branch CI run 47835575963 green. AC#4 (main green after merge) to be ticked after main's run.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Compact feedback grid tightened (13 px rows, 4 px top margin, 2 px caption gap) so the tallest Advanced chart-grid state fits CI's 375x667 (673 -> about 653, spare check <=659 added to the sweep). The 50-card levels test got a 30_000 ms timeout (5,902 ms on CI); the file was unlocked under TASK-5.7. Verified: 645/645 tests, lint and typecheck clean, judge PASS 6/6, branch CI run 47835575963 green. Assumptions to review: Q-1 layout values, A-1 threshold, A-3 lock owner. Risk: AC#4 (main green) is proven only after the merge. Heavy loop tests without a timeout remain, the closest at 1.8 s; not tracked.
+<!-- SECTION:FINAL_SUMMARY:END -->
