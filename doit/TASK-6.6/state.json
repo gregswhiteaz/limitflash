@@ -720,6 +720,12 @@
       "event": "unlock",
       "file": "e2e/layout-sweep.spec.ts",
       "reason": "TASK-9.4 A-5: append 3 recall expects to 'Progress with seeded history' check; additive only"
+    },
+    {
+      "t": "2026-12-07T10:04:34",
+      "event": "unlock",
+      "file": "e2e/layout-sweep.spec.ts",
+      "reason": "TASK-9.5: add one sweep state (Progress with 30 finished decks); additive only"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-6.6",
@@ -753,6 +759,7 @@
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "src/ui/BasicDrill.feedback.test.tsx",
+    "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts"
   ]

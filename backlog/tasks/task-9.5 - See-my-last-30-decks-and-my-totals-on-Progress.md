@@ -1,10 +1,11 @@
 ---
 id: TASK-9.5
 title: See my last 30 decks and my totals on Progress
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T06:02:00Z'
+updated_date: '2026-12-07T17:04:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -65,3 +66,20 @@ Plan key: E09-S02 · Dream: limit-flash
 - [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Session deck records: StoredDecksContext, provider decks prop + recordDeck, StorageGate passes loaded decks (validated, invalid skipped), finish() mirrors the finished record (D-1)
+2. Pure deck-history functions: last 30 finished decks by start, per-deck accuracy (countedAnswers), totals
+3. Progress 'Decks' section after Levels: totals, inline SVG line chart + hidden table, empty state (Q-1..Q-3)
+4. Tests, seedDecks helper + one sweep state, README; gates
+
+Full spec: doit/TASK-9.5/spec.md
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Autopilot: Q-1..Q-3 auto-accepted (recommended), see doit/TASK-9.5/qa.md. Deck records now kept in the session (storage read path) — security review will run.
+<!-- SECTION:NOTES:END -->

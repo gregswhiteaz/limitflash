@@ -1,0 +1,74 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1, DoD#1",
+    "verification": "acceptance `src/core/deck/deck-history.acceptance.test.ts::the chart holds the 30 most recently started finished decks, oldest first`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#2, DoD#1",
+    "verification": "acceptance `src/core/deck/deck-history.acceptance.test.ts::three finished decks give three points in start order`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#3, DoD#1",
+    "verification": "acceptance `src/core/deck/deck-history.acceptance.test.ts::a retry answer does not change the deck's point`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#4, DoD#1",
+    "verification": "acceptance `src/core/deck/deck-history.acceptance.test.ts::discarded and in-progress decks neither plot nor count`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#5, DoD#1",
+    "verification": "acceptance `src/core/deck/deck-history.acceptance.test.ts::cards answered leaves out retry and lesson answers`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "AC#6, DoD#1",
+    "verification": "acceptance `src/core/deck/deck-history.acceptance.test.ts::a fresh install has no points and zero totals`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-07",
+    "verifies": "AC#1, AC#2, AC#3, AC#4, AC#5, AC#6, DoD#1",
+    "verification": "acceptance `src/ui/Progress.decks.acceptance.test.tsx::Progress shows the last 30 finished decks and the totals`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-08",
+    "verifies": "DoD#1, DoD#3",
+    "verification": "unit `src/core/deck/deck-history.test.ts::deck history edges`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-09",
+    "verifies": "DoD#1, DoD#3",
+    "verification": "unit `src/ui/Progress.decks.test.tsx::chart geometry, a deck finished in session and invalid deck records`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-10",
+    "verifies": "DoD#4, DoD#5, DoD#6, DoD#8",
+    "verification": "command `npx playwright test e2e/layout-sweep.spec.ts -g \"Progress with\"`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-11",
+    "verifies": "DoD#1, DoD#2, DoD#3",
+    "verification": "command `npm test && npm run lint && npm run typecheck`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-12",
+    "verifies": "DoD#7",
+    "verification": "command `grep -n \"Decks finished\" README.md`",
+    "status": "pending"
+  }
+]
