@@ -1,0 +1,12 @@
+{"reviewer":"code","round":1,
+"rubric":[
+{"item":"SPEC-01 correctness","result":"pass"},{"item":"SPEC-01 test strength","result":"pass"},
+{"item":"SPEC-02 correctness","result":"pass"},{"item":"SPEC-02 test strength","result":"fail"},
+{"item":"SPEC-03 correctness","result":"pass"},{"item":"SPEC-03 test strength","result":"pass"},
+{"item":"SPEC-04 correctness","result":"pass"},{"item":"SPEC-04 test strength","result":"pass"},
+{"item":"SPEC-05 correctness","result":"pass"},{"item":"SPEC-05 test strength","result":"pass"},
+{"item":"SPEC-07 README","result":"pass"},
+{"item":"scope","result":"pass"},{"item":"concision","result":"pass"},{"item":"clarity","result":"pass"}],
+"findings":[
+{"fingerprint":"src/storage/lesson-counted.acceptance.test.ts:level-test-passes-without-change","severity":"MINOR","file":"src/storage/lesson-counted.acceptance.test.ts","line":84,"issue":"The AC#2 test would still pass if isCounted did not drop lessons, because level.ts line 55 already skips any mode other than advanced/focus. It guards against regression but does not prove this change.","evidence":"level.ts:55 `if ((answer.mode !== 'advanced' && answer.mode !== 'focus') || answer.spot === null) continue;`. Spec A-3 and level-rules.test.ts:68 acknowledge this.","fix":"None required; the spec accepts it as a regression guard. Optionally note it in the test comment."}],
+"summary":"isCounted now returns false for retry or mode lesson, and countedAnswers inherits it. The optional string-typed mode accepts every existing caller (level.ts and deck-summary.ts pass records with a RecordMode). The unit re-pin dropped no assertion: all three original isCounted assertions are kept, and the MIX expectations change from [1,3,4,6] to [1,3,6]. Acceptance tests 1, 3 and 4 would fail without the change. Test 2 (AC#2) already held and is only a regression guard, as the spec notes. I did not rerun the tests. I read the gate file fix-2.json, which reports PASS for test, lint and typecheck. There are no BLOCKER or MAJOR findings."}

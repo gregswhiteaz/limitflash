@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:30:00Z'
-updated_date: '2026-12-07T10:21:00Z'
+updated_date: '2026-12-07T10:24:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -73,3 +73,9 @@ Plan key: E03-S12 · Dream: limit-flash
 
 Full spec: doit/TASK-3.12/spec.md
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Build: isCounted drops mode 'lesson' (and retry); counted-answers unit re-pin; acceptance tests AC#1-4; README; gate PASS.
+<!-- SECTION:NOTES:END -->
