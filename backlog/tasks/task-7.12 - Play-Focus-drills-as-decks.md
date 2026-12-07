@@ -4,7 +4,7 @@ title: Play Focus drills as decks
 status: To Do
 assignee: []
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T10:28:00Z'
+updated_date: '2026-12-07T12:25:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -52,6 +52,7 @@ Plan key: E07-S12 · Dream: limit-flash
 - [ ] #4 Given the summary of a Focus deck for Late + level 2, When the learner picks "Another deck", Then a new Focus deck for Late + level 2 starts [REQ-027.4]
 - [ ] #5 Given an unfinished Focus deck closed after 3 answers, When Home opens, Then "Resume deck" shows mode Focus and the cards remaining [REQ-010.3]
 - [ ] #6 Given a stored Focus filter whose seat group is not one of SEAT_GROUPS (for example '__proto__' or 'Early'), When the filter is read back, Then it is rejected and treated as no seat-group filter, and the app does not crash
+- [ ] #7 Given an unfinished deck with at least 1 answer and a card left, When the learner starts a Focus drill, Then "Discard the unfinished deck?" is asked before any card is dealt, Yes discards the old deck and starts the Focus deck, and No goes Home with Resume deck still offered [REQ-057.2]
 <!-- AC:END -->
 
 ## Definition of Done

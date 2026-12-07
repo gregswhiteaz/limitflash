@@ -1,11 +1,11 @@
 ---
 id: TASK-7.9
 title: Choose to discard an unfinished deck when starting a new one
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T12:25:00Z'
+updated_date: '2026-12-07T12:26:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -16,6 +16,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-68
 parent_task_id: TASK-7
 priority: high
 type: feature
@@ -76,4 +77,12 @@ Full spec: doit/TASK-7.9/spec.md
 Autopilot: Q-1 auto-accepted (recommended), see doit/TASK-7.9/qa.md. Re-pins unlocked under TASK-3.9, 7.15, 7.5 and sweep owners.
 
 Build: DiscardGate + DiscardQuestion (Q-1), discardDeck on the shared chain, unfinishedDeckText, guardFirst tap guard, acceptance + unit tests, locked re-pins (one Yes step each), one sweep state, README; gate PASS.
+
+Follow-up: TASK-7.12 AC#7 added (Focus drill must ask the discard question).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Basic and Advanced drill now ask 'Discard the unfinished deck?' when a resumable deck exists. Yes marks the old record discarded (answers kept) and starts a new deck. No returns Home, which still offers Resume deck. This supersedes TASK-7.6 Q-3. Verified: judge round 1 PASS 12/12 in Chromium and WebKit, code review with no findings, one security NIT (last-writer-wins across two tabs, accepted). Three locked tests (TASK-3.9, 7.15, 7.5) were re-pinned with one Yes step each, and the sweep change is additive. Review assumptions A-1..A-7 in the story doc. Follow-up: Focus drills (TASK-7.12) must reuse DiscardGate.
+<!-- SECTION:FINAL_SUMMARY:END -->
