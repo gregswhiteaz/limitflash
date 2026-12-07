@@ -99,6 +99,8 @@ export function Feedback({
   const onSectionClick = (event: MouseEvent<HTMLElement>): void => {
     // A tap that lands in the first TAP_GUARD_MS (the second tap of a double-tap on an answer) is ignored.
     if (event.detail > 0 && event.currentTarget.hasAttribute('data-tap-guard')) return;
+    // Ctrl, Cmd or Alt with Space on Continue fires a native keyboard click (detail 0): a browser shortcut, not a continue.
+    if (event.detail === 0 && hasCommandModifier(event)) return;
     onContinue();
   };
 

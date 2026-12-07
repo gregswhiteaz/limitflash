@@ -152,6 +152,33 @@ it('Ctrl, Cmd or Alt with Enter or Space on the feedback deals nothing and is no
   expect(codes(el)).toEqual(deal2);
 });
 
+it('Ctrl, Cmd or Alt with Space on the focused Continue deals nothing and is not prevented', () => {
+  const [deal1, deal2] = twinDeals(2).map((d) => d.cards.map(formatCard));
+  const el = mount(<BasicDrill seed={SEED} />);
+  key('3');
+  const button = el.querySelector('.feedback-continue') as HTMLButtonElement;
+  expect(document.activeElement).toBe(button);
+  for (const m of MODIFIERS) {
+    const init = { key: ' ', bubbles: true, cancelable: true, [m]: true };
+    const down = new KeyboardEvent('keydown', init);
+    act(() => void button.dispatchEvent(down));
+    expect(down.defaultPrevented, m).toBe(false);
+    act(() => void button.dispatchEvent(new KeyboardEvent('keyup', init)));
+    // The browser's native Space activation: a click with detail 0 that carries the held modifier.
+    act(
+      () =>
+        void button.dispatchEvent(
+          new MouseEvent('click', { bubbles: true, cancelable: true, detail: 0, [m]: true }),
+        ),
+    );
+    expect(yourPick(el), m).toBe('Playable');
+    expect(codes(el), m).toEqual(deal1);
+  }
+  act(() => button.click());
+  expect(section(el)).toBeNull();
+  expect(codes(el)).toEqual(deal2);
+});
+
 it('lesson 1 practice answers with the number keys once per card', async () => {
   const store = createMemoryProgressStore();
   const cards = (['AA', 'K8s', '72o', 'QQ', 'T9s'] as const).map((hand) =>

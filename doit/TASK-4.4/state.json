@@ -7,7 +7,7 @@
   "review_round": 1,
   "judge_round": 1,
   "sendbacks": 1,
-  "gate_runs": 2,
+  "gate_runs": 4,
   "questions": 0,
   "assumptions": 0,
   "escalations": 0,
@@ -24,12 +24,12 @@
   },
   "locked_tests": {
     "e2e/layout-sweep.spec.ts": "e2fd23569b778801a2ba31c17f929ef721d408e11059f9859962e600ebcb4461",
-    "src/ui/BasicDrill.keys.acceptance.test.tsx": "1dd623f84690bea6ef4403db158404f254b1192f0dba7d1394ba9911aa4fb8d4"
+    "src/ui/BasicDrill.keys.acceptance.test.tsx": "64c3623b7398a389c755941193339cc2b6589cd91053b572f6b50cf5d8b5e343"
   },
   "test_snapshot": {
     "src/ui/BasicDrill.keys.acceptance.test.tsx": {
-      "sha": "1dd623f84690bea6ef4403db158404f254b1192f0dba7d1394ba9911aa4fb8d4",
-      "asserts": 31,
+      "sha": "64c3623b7398a389c755941193339cc2b6589cd91053b572f6b50cf5d8b5e343",
+      "asserts": 37,
       "skips": 0
     },
     "e2e/advanced-answers.spec.ts": {
@@ -1139,7 +1139,5 @@
       "judge r1"
     ]
   },
-  "relock_pending": [
-    "src/ui/BasicDrill.keys.acceptance.test.tsx"
-  ]
+  "relock_pending": []
 }
