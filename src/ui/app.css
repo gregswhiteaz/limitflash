@@ -26,15 +26,28 @@ body {
   list-style: none;
 }
 
-.home-entries a {
+.home-entries li {
   display: flex;
   align-items: center;
+  gap: 12px;
+}
+
+.home-entries a {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  min-width: 0;
   width: 100%;
   min-height: 44px;
   padding: 8px 16px;
   border: 1px solid;
   border-radius: 8px;
   text-decoration: none;
+}
+
+.start-here {
+  flex: none;
+  font-weight: 600;
 }
 
 .back-link {

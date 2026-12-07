@@ -449,6 +449,26 @@ const SWEEP_STATES: readonly SweepState[] = [
     },
   },
   {
+    name: 'Home, Start here',
+    open: async (page) => {
+      await page.goto('/');
+      await expect(page.getByRole('heading', { level: 1, name: 'LimitFlash' })).toBeVisible();
+      await expect(page.getByText('Start here', { exact: true })).toBeVisible();
+    },
+    check: async (page, name) => {
+      await page.addStyleTag({ content: 'html { filter: grayscale(1) }' });
+      const learn = page
+        .getByRole('navigation', { name: 'Activities' })
+        .getByRole('link', { name: 'Learn', exact: true });
+      const item = page
+        .getByRole('listitem')
+        .filter({ has: page.getByRole('link', { name: 'Learn', exact: true }) });
+      await expect(item.getByText('Start here', { exact: true }), name).toBeVisible();
+      await expect(learn, name).toHaveAccessibleDescription('Start here');
+      await expectInView(page, 'nav[aria-label="Activities"] a', name);
+    },
+  },
+  {
     name: 'Basic drill card',
     drillCard: true,
     open: async (page) => {

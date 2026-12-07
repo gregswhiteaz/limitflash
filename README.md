@@ -50,6 +50,10 @@ Home lists one entry per `ROUTES` entry in `src/ui/routes.ts` (fields `id`, `lab
 "Back to Home" link above it; browser Back also returns to Home. Unknown hashes show Home. A new screen adds one
 `ROUTES` line.
 
+Home marks Learn "Start here" (announced as the Learn link's description) until any card is answered or any
+lesson is completed. It is derived from the session's stored answers and lesson ticks, so nothing extra is
+stored and a progress reset brings it back.
+
 Each `ROUTES` entry must be one of the seven REQ-010.1 activities listed in `ACTIVITIES` (Learn, Basic drill,
 Advanced drill, Focus drill, Chart, Progress, Settings), with the same label and `order` equal to its position
 there; otherwise `routeTableErrors`, run by `src/ui/route-table.test.ts`, fails the build and names the entry.

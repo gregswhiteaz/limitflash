@@ -4,6 +4,6 @@ import { App } from './App';
 
 it('App renders the app root with its heading and the Learn and Basic drill and Advanced drill entries', () => {
   expect(renderToStaticMarkup(<App />)).toBe(
-    '<main id="app-root"><h1>LimitFlash</h1><nav aria-label="Activities"><ul class="home-entries"><li><a href="#/learn">Learn</a></li><li><a href="#/basic">Basic drill</a></li><li><a href="#/advanced">Advanced drill</a></li></ul></nav></main>',
+    '<main id="app-root"><h1>LimitFlash</h1><nav aria-label="Activities"><ul class="home-entries"><li><a href="#/learn" aria-describedby="home-start-here">Learn</a><span id="home-start-here" class="start-here">Start here</span></li><li><a href="#/basic">Basic drill</a></li><li><a href="#/advanced">Advanced drill</a></li></ul></nav></main>',
   );
 });
