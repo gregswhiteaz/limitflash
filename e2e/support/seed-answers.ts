@@ -57,3 +57,29 @@ export async function seedDecks(page: Page, records: readonly DeckRecord[]): Pro
     records,
   );
 }
+
+/** TASK-9.8: puts `value` under `key` in the `progress` store of the app's existing database through raw IndexedDB
+ *  in the page. The page must already have launched the app once; reload it afterwards. */
+export async function seedProgressSlot(page: Page, key: string, value: unknown): Promise<void> {
+  await page.evaluate(
+    ([slot, stored]) =>
+      new Promise<void>((resolve, reject) => {
+        const open = indexedDB.open('limitflash');
+        open.onerror = () => reject(open.error);
+        open.onsuccess = () => {
+          const db = open.result;
+          const t = db.transaction(['progress'], 'readwrite');
+          t.objectStore('progress').put(stored, slot);
+          t.oncomplete = () => {
+            db.close();
+            resolve();
+          };
+          t.onabort = () => {
+            db.close();
+            reject(t.error);
+          };
+        };
+      }),
+    [key, value] as const,
+  );
+}

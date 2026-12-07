@@ -56,7 +56,9 @@ stored and a progress reset brings it back.
 
 Under the title, Home shows "Current rank:" with the same readiness rank as Progress (`rankOf` over the session's
 stored answers; Novice on a fresh install). It updates with every recorded answer, so it is current when you return
-Home after a deck.
+Home after a deck. Beside it, "Best:" shows the highest rank you have ever reached, e.g. "Current rank: Apprentice ·
+Best: Regular"; the current rank can drop, the best never does (it reads Novice on a fresh install, and never less
+than the current rank).
 
 Each `ROUTES` entry must be one of the seven REQ-010.1 activities listed in `ACTIVITIES` (Learn, Basic drill,
 Advanced drill, Focus drill, Chart, Progress, Settings), with the same label and `order` equal to its position
@@ -222,7 +224,8 @@ feedback, which shows it compact with the learner's hand outlined.
 
 Home's "Progress" entry opens `#/progress` (`src/ui/Progress.tsx`, figures in `src/core/mastery/mastery.ts`). It
 states "Progress is stored on this device only." and "Safari can clear this data when the app goes unopened for
-weeks.", then "Current rank:" with the readiness rank, Novice, Apprentice, Regular, Solid or Casino-ready
+weeks.", then "Current rank:" with the readiness rank and, beside it, "Best:" with the highest rank ever reached (as on
+Home). The readiness rank is Novice, Apprentice, Regular, Solid or Casino-ready
 (`src/core/rank/rank.ts`), recomputed from the counted answers after every answer: Apprentice needs at least 100 Basic
 cards with at least 85.0% of the last 100 Correct or Acceptable; Regular needs Apprentice, levels 1 to 3 unlocked and
 at least 85.0% of the last 100 Advanced cards; Solid needs Regular, all 6 levels unlocked and at least 90.0% of the
@@ -348,6 +351,12 @@ the deck's mode and cards left, before any card is dealt. "Yes, discard it" stor
 starts the new deck, which replaces the slot. "No, keep it" returns to Home, which still offers "Resume deck". A
 deck with no answers is replaced without asking. `e2e/deck-resume.spec.ts` closes an Advanced
 deck after 5 answers, resumes it from Home at "5 / 20" and finishes it.
+
+The best rank is stored as its rank id (`novice` … `casino-ready`) in `progress/highestRank`. Each answer record
+is written in the same IndexedDB transaction as the best rank, which keeps the higher of the stored best and the
+best after that answer, so the two can't get out of step and the stored best never goes down. A learner whose
+answers were stored before the slot existed starts with their current rank as their best; it is saved with the next
+answer. An invalid slot is ignored, logged once and replaced by the next answer. A progress reset clears it.
 
 The code lives in `src/storage/` behind the `ProgressStore` interface (`src/storage/progress-store.ts`),
 which `src/core/` never imports. Unit tests run against fake-indexeddb, and

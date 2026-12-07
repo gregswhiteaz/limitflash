@@ -1,6 +1,6 @@
 import { useContext, useMemo, type JSX } from 'react';
 import { unfinishedDeckText } from '../core/deck/resume';
-import { RANK_NAMES, rankOf } from '../core/rank/rank';
+import { higherRank, RANK_NAMES, rankOf } from '../core/rank/rank';
 import { LessonTicksContext } from './lesson-ticks';
 import { homeEntries, hrefFor, RESUME_HREF, type RouteEntry } from './routes';
 import { StoredAnswersContext } from './stored-answers';
@@ -14,14 +14,20 @@ export function Home({ routes }: { readonly routes: readonly RouteEntry[] }): JS
   const answers = useContext(StoredAnswersContext);
   const rank = useMemo(() => rankOf(answers), [answers]);
   const { ticks } = useContext(LessonTicksContext);
-  const { unfinished } = useContext(StoredProgressContext);
+  const { unfinished, best } = useContext(StoredProgressContext);
   // Derived from session state on every render (TASK-3.5 D-1): nothing answered and no lesson completed.
   const startHere = answers.length === 0 && ticks.size === 0;
   return (
     <>
       <h1>LimitFlash</h1>
       <p className="home-rank">
-        Current rank: <strong data-part="rank">{RANK_NAMES[rank]}</strong>
+        <span>
+          Current rank: <strong data-part="rank">{RANK_NAMES[rank]}</strong>
+        </span>
+        <span aria-hidden="true"> · </span>
+        <span>
+          Best: <strong data-part="best-rank">{RANK_NAMES[higherRank(best, rank)]}</strong>
+        </span>
       </p>
       {unfinished !== null && (
         <p className="resume-deck">

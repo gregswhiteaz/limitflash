@@ -5,7 +5,9 @@ import type { GradeLevel } from '../grade/grade';
 import { isAdvancedCard } from '../mastery/mastery';
 import {
   evaluateRank,
+  higherRank,
   meetsPercent,
+  parseRankId,
   RANK_NAMES,
   RANK_RULES,
   rankOf,
@@ -278,4 +280,30 @@ it('isAdvancedCard selects counted Advanced cards with a spot', () => {
   expect(isAdvancedCard({ mode: 'focus', spot, grade: 'correct' })).toBe(false);
   expect(isAdvancedCard({ mode: 'lesson', spot, grade: 'correct' })).toBe(false);
   expect(isAdvancedCard({ mode: 'advanced', spot: null, grade: 'correct' })).toBe(false);
+});
+
+it('higherRank and parseRankId', () => {
+  for (const [i, a] of RANKS.entries()) {
+    for (const [j, b] of RANKS.entries()) {
+      expect(higherRank(a, b)).toBe(RANKS[Math.max(i, j)]);
+    }
+  }
+  for (const rank of RANKS) expect(parseRankId(rank)).toBe(rank);
+  for (const value of [
+    'Regular',
+    'NOVICE',
+    '',
+    ' novice',
+    'casino ready',
+    42,
+    0,
+    null,
+    undefined,
+    {},
+    [],
+    ['novice'],
+    true,
+  ]) {
+    expect(parseRankId(value)).toBeNull();
+  }
 });

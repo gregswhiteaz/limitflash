@@ -70,6 +70,7 @@ export function StorageGate({
           schedules={view.progress.schedules}
           unfinished={unfinished}
           decks={view.progress.decks}
+          highestRank={view.progress.highestRank}
         >
           <LessonTicksProvider stored={view.progress.lessonTicks}>{children}</LessonTicksProvider>
         </StoredProgressProvider>
@@ -86,6 +87,7 @@ export function StorageGate({
             schedules={view.progress.schedules}
             unfinished={unfinished}
             decks={view.progress.decks}
+            highestRank={view.progress.highestRank}
           >
             <LessonTicksProvider stored={view.progress.lessonTicks}>{children}</LessonTicksProvider>
           </StoredProgressProvider>

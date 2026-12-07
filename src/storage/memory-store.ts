@@ -2,6 +2,7 @@
 // Values are copied on write and on read, as IndexedDB copies them (A-12).
 
 import type { DeckRecord } from '../core/deck/deck-record';
+import { higherRank, parseRankId } from '../core/rank/rank';
 import type { AnswerRecord } from '../core/record/answer-record';
 import type { KeyedStore, ProgressSlot, ProgressStore, StoredValue } from './progress-store';
 
@@ -18,8 +19,16 @@ export function createMemoryProgressStore(): ProgressStore {
   const entriesOf = (store: KeyedStore) => entries.get(store) as Map<string, StoredValue>;
 
   return {
-    addAnswer: async (record) => {
-      answers.push(structuredClone(record));
+    addAnswer: async (record, highestRank) => {
+      // Cloned first, so an uncloneable record changes nothing.
+      const copy = structuredClone(record);
+      answers.push(copy);
+      if (highestRank !== undefined) {
+        slots.set(
+          'highestRank',
+          higherRank(parseRankId(slots.get('highestRank')) ?? 'novice', highestRank),
+        );
+      }
     },
     readAnswers: async () => structuredClone(answers),
     putDeck: async (record) => {

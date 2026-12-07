@@ -548,6 +548,9 @@ const SWEEP_STATES: readonly SweepState[] = [
       await expect(rank, name).toBeVisible();
       await expectInView(page, 'strong[data-part="rank"]', name);
       await expectInView(page, 'nav[aria-label="Activities"] a', name);
+      // TASK-9.8 AC#6: the best rank Novice beside it, in view.
+      await expect(page.locator('strong[data-part="best-rank"]'), name).toHaveText('Novice');
+      await expectInView(page, 'strong[data-part="best-rank"]', name);
     },
   },
   {
@@ -608,6 +611,8 @@ const SWEEP_STATES: readonly SweepState[] = [
       // TASK-9.7 AC#4: the rank stays in view at every width beside the widest Home entry list.
       await expect(page.locator('strong[data-part="rank"]')).toHaveText('Novice');
       await expectInView(page, 'strong[data-part="rank"]', 'Home with seven stub activities');
+      // TASK-9.8: the best rank stays in view beside it.
+      await expectInView(page, 'strong[data-part="best-rank"]', 'Home with seven stub activities');
     },
     check: (page, name) => expectInView(page, 'nav[aria-label="Activities"] a', name),
   },
@@ -1567,6 +1572,9 @@ const SWEEP_STATES: readonly SweepState[] = [
       await expect(page.locator('[data-part="recall"]'), name).toHaveText('0.0% (0 Acceptable)');
       await expect(page.locator('[data-part="recall-reviews"]'), name).toHaveText('9 reviews');
       await expect(page.locator('[data-part="recall-mark"]'), name).toHaveText('Below target');
+      // TASK-9.8 AC#6: no stored best, so the best is the current rank Novice.
+      await expect(page.locator('strong[data-part="best-rank"]'), name).toHaveText('Novice');
+      await expectInView(page, 'strong[data-part="best-rank"]', name);
     },
   },
   {
@@ -1611,6 +1619,46 @@ const SWEEP_STATES: readonly SweepState[] = [
       await expect(page.locator('svg[data-part="deck-chart"] circle'), name).toHaveCount(30);
       await expect(page.locator('[data-part="cards-answered"]'), name).toHaveText('30');
       await expect(page.locator('[data-part="decks-finished"]'), name).toHaveText('30');
+    },
+  },
+  {
+    // TASK-9.8 AC#2, AC#5: a stored best Regular above the current rank Apprentice, after a relaunch (A-1).
+    name: 'Home with best rank Regular above current rank Apprentice',
+    open: async (page) => {
+      // Imported here so this entry stays additive to the locked file.
+      const { seedProgressSlot } = await import('./support/seed-answers');
+      await page.goto('/');
+      await expect(page.getByRole('heading', { level: 1, name: 'LimitFlash' })).toBeVisible();
+      await seedAnswers(
+        page,
+        Array.from({ length: 100 }, (_, i) =>
+          buildAnswerRecord({
+            mode: 'basic',
+            hand: 'AA',
+            cards: dealBasicCard(createRandom(i), 'AA').cards,
+            spot: null,
+            answer: tierOf('AA'),
+            answerMs: 1000,
+            answeredAt: 1000 + i,
+            deckId: 'deck-0-0',
+            lessonId: null,
+          }),
+        ),
+      );
+      await seedProgressSlot(page, 'highestRank', 'regular');
+      await page.reload();
+      await expect(page.getByRole('heading', { level: 1, name: 'LimitFlash' })).toBeVisible();
+    },
+    check: async (page, name) => {
+      await expect(page.locator('strong[data-part="rank"]'), name).toHaveText('Apprentice');
+      await expect(page.locator('strong[data-part="best-rank"]'), name).toHaveText('Regular');
+      await expectInView(page, 'strong[data-part="rank"]', name);
+      await expectInView(page, 'strong[data-part="best-rank"]', name);
+      await page.getByRole('link', { name: 'Progress', exact: true }).press('Enter');
+      await expect(page.getByRole('heading', { level: 1, name: 'Progress' }), name).toBeVisible();
+      await expect(page.locator('strong[data-part="rank"]'), name).toHaveText('Apprentice');
+      await expect(page.locator('strong[data-part="best-rank"]'), name).toHaveText('Regular');
+      await expectInView(page, 'strong[data-part="best-rank"]', name);
     },
   },
   {

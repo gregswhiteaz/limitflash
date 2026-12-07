@@ -1,3 +1,4 @@
+import type { RankId } from '../core/rank/rank';
 import type { AnswerRecord } from '../core/record/answer-record';
 import {
   cardKey,
@@ -7,13 +8,15 @@ import {
 } from '../core/schedule/schedule';
 import { SCHEDULES_STORE, type ProgressStore } from './progress-store';
 
-/** Appends `record`, then stores its card's schedule (storeSchedule). Resolves with the new schedule; rejects with
- *  the store's error (the record may already be stored). */
+/** Appends `record` (with `highestRank`, raising the stored best in the same write), then stores its card's schedule
+ *  (storeSchedule). Resolves with the new schedule; rejects with the store's error (the record may already be
+ *  stored). */
 export async function storeAnswer(
   store: ProgressStore,
   record: AnswerRecord,
+  highestRank?: RankId,
 ): Promise<CardSchedule> {
-  await store.addAnswer(record);
+  await store.addAnswer(record, highestRank);
   return storeSchedule(store, record);
 }
 

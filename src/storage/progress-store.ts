@@ -2,6 +2,7 @@
 // APP_SCHEMA's migration steps bring every store up to (TASK-2.6).
 
 import type { DeckRecord } from '../core/deck/deck-record';
+import { higherRank, parseRankId, type RankId } from '../core/rank/rank';
 import type { AnswerRecord } from '../core/record/answer-record';
 import { checkSchema, runMigrations, type Schema } from './migrations';
 import {
@@ -32,8 +33,10 @@ export type KeyedStore = typeof SCHEDULES_STORE | typeof LESSON_TICKS_STORE;
 export type ProgressSlot = 'settings' | 'levels' | 'highestRank' | 'unfinishedDeck';
 
 export interface ProgressStore extends PersistentStorageReader, PersistentStorageWriter {
-  /** Appends one record; resolves once its transaction has committed. */
-  addAnswer(record: AnswerRecord): Promise<void>;
+  /** Appends one record; resolves once its transaction has committed. With `highestRank` (TASK-9.8 D-2), the same
+   *  transaction also raises the `highestRank` slot to the higher of it and the stored valid rank (never lowers it),
+   *  so the record and the best are written together or not at all. */
+  addAnswer(record: AnswerRecord, highestRank?: RankId): Promise<void>;
   /** Every stored answer record, in the order they were added. */
   readAnswers(): Promise<AnswerRecord[]>;
   /** Puts `record` in the decks store (replacing the record with its id); resolves once committed. */
@@ -227,7 +230,27 @@ export function openProgressStore(
     requested(query((await db()).transaction(store, 'readonly').objectStore(store)));
 
   return {
-    addAnswer: (record) => write(ANSWERS_STORE, record, undefined, true),
+    addAnswer: async (record, highestRank) => {
+      if (highestRank === undefined) return write(ANSWERS_STORE, record, undefined, true);
+      const transaction = (await db()).transaction([ANSWERS_STORE, PROGRESS_STORE], 'readwrite', {
+        durability: 'strict',
+      });
+      let added: IDBRequest;
+      try {
+        added = transaction.objectStore(ANSWERS_STORE).add(record);
+      } catch (error) {
+        // E.g. a DataCloneError: nothing is written.
+        transaction.abort();
+        throw error;
+      }
+      const progress = transaction.objectStore(PROGRESS_STORE);
+      const stored = progress.get('highestRank');
+      stored.onsuccess = () => {
+        const best = higherRank(parseRankId(stored.result) ?? 'novice', highestRank);
+        progress.put(best, 'highestRank');
+      };
+      await completed(transaction, added);
+    },
     readAnswers: () =>
       read(ANSWERS_STORE, (answers) => answers.getAll() as IDBRequest<AnswerRecord[]>),
     putDeck: (record) => write(DECKS_STORE, record),

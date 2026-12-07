@@ -67,7 +67,7 @@ function useLessonRun<P>(
   const done = useRef(false);
   const shownAt = useRef(0);
   const { add } = useContext(LessonTicksContext);
-  const { recordAnswer } = useContext(StoredProgressContext);
+  const { recordAnswer, bestAfter } = useContext(StoredProgressContext);
   useEffect(() => {
     shownAt.current = performance.now();
   }, [index]);
@@ -77,7 +77,7 @@ function useLessonRun<P>(
   const save = (picked: P, record: AnswerRecord): void => {
     setPick(picked);
     saves.current = saves.current
-      .then(() => storeAnswer(store ?? appStorage().current(), record))
+      .then(() => storeAnswer(store ?? appStorage().current(), record, bestAfter(record)))
       .then(
         (schedule) => recordAnswer(record, schedule),
         (error: unknown) => console.error('Answer could not be saved', error),

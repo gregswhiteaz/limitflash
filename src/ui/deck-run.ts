@@ -82,7 +82,7 @@ export function useDeckRun<C extends BasicDeckCard | AdvancedDeckCard, P>(option
   readonly answers: readonly AnswerRecord[];
 } {
   const { mode, build, seeds, deckSize = DEFAULT_SETTINGS.deckSize, resume } = options;
-  const { store, schedules, recordAnswer, noteDeck, recordDeck } =
+  const { store, schedules, recordAnswer, noteDeck, recordDeck, bestAfter } =
     useContext(StoredProgressContext);
   const session = useContext(StoredAnswersContext);
   const start = () => {
@@ -188,7 +188,7 @@ export function useDeckRun<C extends BasicDeckCard | AdvancedDeckCard, P>(option
     const position = index + 1;
     const previous = schedules.get(cardKey(answered.hand, answered.spot));
     chain.current = chain.current
-      .then(() => store.addAnswer(answered))
+      .then(() => store.addAnswer(answered, bestAfter(answered)))
       .then(
         async () => {
           saving.current = false;

@@ -3,7 +3,7 @@ import { formatAccuracy } from '../core/accuracy/accuracy';
 import { deckTotals, RECENT_DECKS, recentDeckChart } from '../core/deck/deck-history';
 import { LEVEL_SITUATIONS, LEVELS, unlockedLevels } from '../core/level/level';
 import { basedOnText, MASTERY_WINDOW, masteryByCategory } from '../core/mastery/mastery';
-import { RANK_NAMES, rankOf } from '../core/rank/rank';
+import { higherRank, RANK_NAMES, rankOf } from '../core/rank/rank';
 import {
   missedCardRecall,
   RECALL_TARGET_PERCENT,
@@ -12,14 +12,16 @@ import {
 } from '../core/recall/recall';
 import { DeckChart } from './DeckChart';
 import { StoredAnswersContext, StoredDecksContext } from './stored-answers';
+import { StoredProgressContext } from './stored-progress';
 
-/** Progress screen (REQ-030, REQ-031): the current rank, mastery per category, missed-card recall, the unlocked
+/** Progress screen (REQ-030, REQ-031): the current and best rank, mastery per category, missed-card recall, the unlocked
  *  levels, the deck totals and recent-deck chart, and the storage notices. */
 export function Progress(): JSX.Element {
   const answers = useContext(StoredAnswersContext);
   const mastery = useMemo(() => masteryByCategory(answers), [answers]);
   const unlocked = useMemo(() => unlockedLevels(answers), [answers]);
   const rank = useMemo(() => rankOf(answers), [answers]);
+  const { best } = useContext(StoredProgressContext);
   const recall = useMemo(() => missedCardRecall(answers), [answers]);
   const mark = recallTargetMark(recall);
   const decks = useContext(StoredDecksContext);
@@ -32,7 +34,13 @@ export function Progress(): JSX.Element {
       <p>Safari can clear this data when the app goes unopened for weeks.</p>
       <h2>Rank</h2>
       <p>
-        Current rank: <strong data-part="rank">{RANK_NAMES[rank]}</strong>
+        <span>
+          Current rank: <strong data-part="rank">{RANK_NAMES[rank]}</strong>
+        </span>
+        <span aria-hidden="true"> · </span>
+        <span>
+          Best: <strong data-part="best-rank">{RANK_NAMES[higherRank(best, rank)]}</strong>
+        </span>
       </p>
       <h2>Mastery</h2>
       <p>Accuracy over your last {MASTERY_WINDOW} cards in each category.</p>

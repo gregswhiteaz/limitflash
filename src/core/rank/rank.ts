@@ -211,3 +211,13 @@ export function evaluateRank(history: Iterable<RankAnswer>): RankEvaluation {
 export function rankOf(history: Iterable<RankAnswer>): RankId {
   return evaluateRank(history).rank;
 }
+
+/** Whichever of `a` and `b` comes later in RANKS. */
+export function higherRank(a: RankId, b: RankId): RankId {
+  return RANKS.indexOf(a) >= RANKS.indexOf(b) ? a : b;
+}
+
+/** `value` when it is one of the RANKS ids (case-sensitive), else null. */
+export function parseRankId(value: unknown): RankId | null {
+  return RANKS.find((rank) => rank === value) ?? null;
+}

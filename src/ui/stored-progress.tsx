@@ -1,7 +1,16 @@
-import { createContext, useCallback, useMemo, useState, type JSX, type ReactNode } from 'react';
+import {
+  createContext,
+  useCallback,
+  useMemo,
+  useRef,
+  useState,
+  type JSX,
+  type ReactNode,
+} from 'react';
 import { deckRecordsFrom } from '../core/deck/deck-history';
 import type { DeckRecord } from '../core/deck/deck-record';
 import type { ResumableDeck } from '../core/deck/resume';
+import { higherRank, parseRankId, rankOf, type RankId } from '../core/rank/rank';
 import type { AnswerRecord } from '../core/record/answer-record';
 import { cardKey, schedulesFrom, type CardSchedule } from '../core/schedule/schedule';
 import type { ProgressStore, StoredValue } from '../storage/progress-store';
@@ -21,10 +30,14 @@ export interface StoredProgressValue {
   readonly noteDeck: (deck: ResumableDeck | null) => void;
   /** Adds a stored deck record to the session, replacing the one with the same id (TASK-9.5). */
   readonly recordDeck: (record: DeckRecord) => void;
+  /** The session's best rank (TASK-9.8): the loaded slot or the launch rank, raised by each recorded answer. */
+  readonly best: RankId;
+  /** The best once `record` is stored: the higher of `best` and the rank of every recorded answer plus `record`. */
+  readonly bestAfter: (record: AnswerRecord) => RankId;
 }
 
-/** Default (no provider): no store, no schedules, nothing to resume, and recordAnswer, noteDeck and recordDeck do
- *  nothing. */
+/** Default (no provider): no store, no schedules, nothing to resume, best Novice, and recordAnswer, noteDeck and
+ *  recordDeck do nothing. */
 export const StoredProgressContext = createContext<StoredProgressValue>({
   store: null,
   schedules: new Map(),
@@ -32,6 +45,8 @@ export const StoredProgressContext = createContext<StoredProgressValue>({
   unfinished: null,
   noteDeck: () => undefined,
   recordDeck: () => undefined,
+  best: 'novice',
+  bestAfter: () => 'novice',
 });
 
 /** The session's stored answers, schedules and deck records (TASK-7.15 D-8, TASK-9.5 D-1): the launch load, refreshed
@@ -43,6 +58,7 @@ export function StoredProgressProvider({
   schedules,
   unfinished: loaded = null,
   decks = [],
+  highestRank,
   children,
 }: {
   readonly store: ProgressStore;
@@ -54,21 +70,42 @@ export function StoredProgressProvider({
   readonly unfinished?: ResumableDeck | null;
   /** LoadedProgress.decks; read once and validated (A-2). */
   readonly decks?: readonly unknown[];
+  /** LoadedProgress.highestRank; read once and validated (TASK-9.8 A-5). */
+  readonly highestRank?: StoredValue;
   readonly children: ReactNode;
 }): JSX.Element {
-  const [session, setSession] = useState(() => ({
-    answers,
-    schedules: schedulesFrom(schedules) as ReadonlyMap<string, CardSchedule>,
-  }));
-  const recordAnswer = useCallback((record: AnswerRecord, schedule: CardSchedule | null) => {
-    setSession((held) => ({
-      answers: [...held.answers, record],
-      schedules:
-        schedule === null
-          ? held.schedules
-          : new Map(held.schedules).set(cardKey(record.hand, record.spot), schedule),
-    }));
-  }, []);
+  const [session, setSession] = useState(() => {
+    const stored = parseRankId(highestRank);
+    if (highestRank !== undefined && stored === null) {
+      console.error('Stored best rank is invalid; ignoring', highestRank);
+    }
+    return {
+      answers,
+      schedules: schedulesFrom(schedules) as ReadonlyMap<string, CardSchedule>,
+      best: higherRank(stored ?? 'novice', rankOf(answers)),
+    };
+  });
+  // Updated synchronously by recordAnswer, so bestAfter sees every record stored before it (D-3).
+  const latest = useRef({ answers: session.answers, best: session.best });
+  const bestAfter = useCallback(
+    (record: AnswerRecord): RankId =>
+      higherRank(latest.current.best, rankOf([...latest.current.answers, record])),
+    [],
+  );
+  const recordAnswer = useCallback(
+    (record: AnswerRecord, schedule: CardSchedule | null) => {
+      const next = { answers: [...latest.current.answers, record], best: bestAfter(record) };
+      latest.current = next;
+      setSession((held) => ({
+        ...next,
+        schedules:
+          schedule === null
+            ? held.schedules
+            : new Map(held.schedules).set(cardKey(record.hand, record.spot), schedule),
+      }));
+    },
+    [bestAfter],
+  );
   const [sessionDecks, setSessionDecks] = useState<readonly DeckRecord[]>(() =>
     deckRecordsFrom(decks),
   );
@@ -81,8 +118,17 @@ export function StoredProgressProvider({
   }, []);
   const [unfinished, noteDeck] = useState(loaded);
   const value = useMemo(
-    () => ({ store, schedules: session.schedules, recordAnswer, unfinished, noteDeck, recordDeck }),
-    [store, session.schedules, recordAnswer, unfinished, recordDeck],
+    () => ({
+      store,
+      schedules: session.schedules,
+      recordAnswer,
+      unfinished,
+      noteDeck,
+      recordDeck,
+      best: session.best,
+      bestAfter,
+    }),
+    [store, session.schedules, recordAnswer, unfinished, recordDeck, session.best, bestAfter],
   );
   return (
     <StoredAnswersContext.Provider value={session.answers}>
