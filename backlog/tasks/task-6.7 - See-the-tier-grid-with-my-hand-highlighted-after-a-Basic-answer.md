@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T16:02:00Z'
+updated_date: '2026-12-07T16:12:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -45,23 +45,23 @@ Plan key: E06-S07 · Dream: limit-flash
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given a Basic card for AhKd (AKo) is answered, When the feedback is shown, Then a 13x13 tier grid of 169 cells is shown with only the AKo cell highlighted [REQ-021.5]
-- [ ] #2 Given the Basic feedback tier grid, When its cells are read, Then each shows its tier number beside the hand class (for example AA 1, 22 4, 72o 5) on its tier colour, and the counts are 6, 14, 21, 32 and 96 for tiers 1-5 [REQ-021.5, REQ-046.2]
-- [ ] #3 Given the Basic feedback tier grid, When it is viewed in greyscale or read by a screen reader, Then each cell's tier is given by its number and accessible tier name and the highlighted cell by a non-colour marker and the words "your hand" [REQ-046.2]
+- [x] #1 Given a Basic card for AhKd (AKo) is answered, When the feedback is shown, Then a 13x13 tier grid of 169 cells is shown with only the AKo cell highlighted [REQ-021.5]
+- [x] #2 Given the Basic feedback tier grid, When its cells are read, Then each shows its tier number beside the hand class (for example AA 1, 22 4, 72o 5) on its tier colour, and the counts are 6, 14, 21, 32 and 96 for tiers 1-5 [REQ-021.5, REQ-046.2]
+- [x] #3 Given the Basic feedback tier grid, When it is viewed in greyscale or read by a screen reader, Then each cell's tier is given by its number and accessible tier name and the highlighted cell by a non-colour marker and the words "your hand" [REQ-046.2]
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 e2e: Basic feedback with the grid has no horizontal scroll at 320 px and passes axe in Chromium and WebKit [REQ-021.5]
-- [ ] #2 e2e: Basic feedback with the tier grid fits a 375 x 667 viewport without vertical scrolling in Chromium and WebKit [REQ-047.3]
-- [ ] #3 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
-- [ ] #4 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
-- [ ] #5 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
-- [ ] #6 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
-- [ ] #7 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
-- [ ] #8 No new request to another origin is added [REQ-049.1]
-- [ ] #9 README or docs updated when a command, setting or behaviour visible to the user changes
-- [ ] #10 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+- [x] #1 e2e: Basic feedback with the grid has no horizontal scroll at 320 px and passes axe in Chromium and WebKit [REQ-021.5]
+- [x] #2 e2e: Basic feedback with the tier grid fits a 375 x 667 viewport without vertical scrolling in Chromium and WebKit [REQ-047.3]
+- [x] #3 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [x] #4 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [x] #5 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [x] #6 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [x] #7 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [x] #8 No new request to another origin is added [REQ-049.1]
+- [x] #9 README or docs updated when a command, setting or behaviour visible to the user changes
+- [x] #10 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
 
 ## Implementation Plan
