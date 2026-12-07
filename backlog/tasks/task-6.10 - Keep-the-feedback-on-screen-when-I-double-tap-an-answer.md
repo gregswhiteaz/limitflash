@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-07T03:56:00Z'
-updated_date: '2026-12-07T04:12:00Z'
+updated_date: '2026-12-07T04:18:00Z'
 labels:
   - follow-up
   - dream-limit-flash
@@ -28,12 +28,12 @@ Found by the TASK-3.3 judge in a real browser. After answering a practice card, 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given a Basic drill card, When I answer and then tap again within a short window (about 500 ms) in the same spot, Then the feedback stays and the next card is not dealt
-- [ ] #2 Given an Advanced drill card, When I answer and tap again within that window, Then the feedback stays and the next card is not dealt
-- [ ] #3 Given a lesson practice card (including the 5th), When I answer and tap again within that window, Then the feedback stays and the lesson does not move on
-- [ ] #4 Given feedback is showing, When I deliberately press Continue (click, tap, Enter or Space) after the window, Then it continues exactly once as today
-- [ ] #5 Given an answer was graded, When the guard is active, Then grading, the answer record and the lesson tick are unchanged and written once
-- [ ] #6 The guard is covered by a test at the shared Feedback level plus one real-browser e2e check on at least one drill screen
+- [x] #1 Given a Basic drill card, When I answer and then tap again within a short window (about 500 ms) in the same spot, Then the feedback stays and the next card is not dealt
+- [x] #2 Given an Advanced drill card, When I answer and tap again within that window, Then the feedback stays and the next card is not dealt
+- [x] #3 Given a lesson practice card (including the 5th), When I answer and tap again within that window, Then the feedback stays and the lesson does not move on
+- [x] #4 Given feedback is showing, When I deliberately press Continue (click, tap, Enter or Space) after the window, Then it continues exactly once as today
+- [x] #5 Given an answer was graded, When the guard is active, Then grading, the answer record and the lesson tick are unchanged and written once
+- [x] #6 The guard is covered by a test at the shared Feedback level plus one real-browser e2e check on at least one drill screen
 <!-- AC:END -->
 
 ## Implementation Plan
