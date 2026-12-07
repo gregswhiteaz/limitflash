@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T00:44:00Z'
+updated_date: '2026-12-07T00:49:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -47,22 +47,22 @@ Plan key: E05-S10 · Dream: limit-flash
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given a BB limpers card is shown, When the learner reads the answers, Then there are exactly two buttons, Check then Raise, and no Fold or Call [REQ-016.5, REQ-005.1, REQ-005.4]
-- [ ] #2 Given an SB unopened card is shown, When the learner reads the answers, Then there are exactly three buttons, Fold, Call, Raise in that order [REQ-016.5, REQ-005.2, REQ-005.4]
-- [ ] #3 Given an AA card in UTG unopened, When the learner answers Raise, Then the card marks Raise as the picked answer and the record handed to the feedback step has answer Raise and grade Correct; and given 72o in BB limpers, When the learner answers Check, Then the handed-over record has answer Check and grade Correct [REQ-016.5, REQ-005.3]
+- [x] #1 Given a BB limpers card is shown, When the learner reads the answers, Then there are exactly two buttons, Check then Raise, and no Fold or Call [REQ-016.5, REQ-005.1, REQ-005.4]
+- [x] #2 Given an SB unopened card is shown, When the learner reads the answers, Then there are exactly three buttons, Fold, Call, Raise in that order [REQ-016.5, REQ-005.2, REQ-005.4]
+- [x] #3 Given an AA card in UTG unopened, When the learner answers Raise, Then the card marks Raise as the picked answer and the record handed to the feedback step has answer Raise and grade Correct; and given 72o in BB limpers, When the learner answers Check, Then the handed-over record has answer Check and grade Correct [REQ-016.5, REQ-005.3]
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 An Advanced card with the table diagram and all its answer buttons fits a 375 x 667 viewport without vertical scrolling in Chromium and WebKit [REQ-047.3]
-- [ ] #2 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
-- [ ] #3 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
-- [ ] #4 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
-- [ ] #5 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
-- [ ] #6 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
-- [ ] #7 No new request to another origin is added [REQ-049.1]
-- [ ] #8 README or docs updated when a command, setting or behaviour visible to the user changes
-- [ ] #9 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+- [x] #1 An Advanced card with the table diagram and all its answer buttons fits a 375 x 667 viewport without vertical scrolling in Chromium and WebKit [REQ-047.3]
+- [x] #2 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [x] #3 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [x] #4 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [x] #5 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [x] #6 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [x] #7 No new request to another origin is added [REQ-049.1]
+- [x] #8 README or docs updated when a command, setting or behaviour visible to the user changes
+- [x] #9 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
 
 ## Implementation Plan

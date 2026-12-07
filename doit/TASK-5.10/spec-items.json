@@ -3,66 +3,66 @@
     "id": "SPEC-01",
     "verifies": "AC#1",
     "verification": "acceptance `src/ui/AdvancedDrill.answers.test.tsx::a BB limpers card offers exactly Check then Raise and no Fold or Call`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-02",
     "verifies": "AC#2",
     "verification": "acceptance `src/ui/AdvancedDrill.answers.test.tsx::an SB unopened card offers exactly Fold, Call, Raise in that order`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-03",
     "verifies": "AC#3",
     "verification": "acceptance `src/ui/AdvancedDrill.answers.test.tsx::answering Raise on AA in UTG and Check on 72o in BB limpers marks the pick and hands over a Correct record`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-04",
     "verifies": "AC#1, AC#2",
     "verification": "unit `src/ui/AdvancedDrill.answer-rules.test.tsx::every drillable spot shows exactly its legal answers in order`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-05",
     "verifies": "AC#3",
     "verification": "unit `src/ui/AdvancedDrill.answer-rules.test.tsx::a second click neither changes the pick nor hands over a second record`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-06",
     "verifies": "AC#3",
     "verification": "unit `src/ui/AdvancedDrill.answer-rules.test.tsx::the handed-over record has the screen's deck id, clock values and a valid shape`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-07",
     "verifies": "AC#2, AC#3",
     "verification": "unit `src/ui/AdvancedDrill.answer-rules.test.tsx::the routed drill deals unopened cards whose Raise can be picked without a handler`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-08",
     "verifies": "AC#1, AC#2, DoD#2",
     "verification": "integration `e2e/advanced-answers.spec.ts::fixture BB limpers and SB unopened cards show Check, Raise and Fold, Call, Raise`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-09",
     "verifies": "DoD#1, DoD#5, DoD#6, DoD#7, DoD#9",
     "verification": "command `npx playwright test e2e/layout-sweep.spec.ts`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-10",
     "verifies": "DoD#8",
     "verification": "manual `README.md` Advanced drill paragraph read by the Judge",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-11",
     "verifies": "DoD#2, DoD#3, DoD#4",
     "verification": "command `npm test && npm run e2e && npm run lint && npm run typecheck`",
-    "status": "pending"
+    "status": "pass"
   }
 ]
