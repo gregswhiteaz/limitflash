@@ -1,11 +1,11 @@
 ---
 id: TASK-5.10
 title: Answer an Advanced card with only the legal actions
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T00:49:00Z'
+updated_date: '2026-12-07T00:50:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -19,6 +19,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-40
 parent_task_id: TASK-5
 priority: high
 type: feature
@@ -81,3 +82,9 @@ Full spec: doit/TASK-5.10/spec.md
 <!-- SECTION:NOTES:BEGIN -->
 Build: legal answer row on the Advanced card, pick marks+locks, grade + record handed to onAnswered; one e2e journey; layout sweep states; README; gate PASS
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Advanced drill card now offers only the legal answers (Check/Raise in BB limpers; Fold/Call/Raise elsewhere). A tap grades via gradeAdvanced, builds the answer record, marks the pick, locks the card and hands {card, grade, record} to onAnswered. Feedback and next card remain with TASK-6.2. Verified: 292 unit tests (99.64% coverage), 140 e2e passed, layout sweep with 2 states; judge and review round 1 PASS (one NIT). Assumptions to review: Q-1 mark+lock with no feedback, Q-2 one-row buttons with no visible prompt, deckId advanced-<seed>, clock read at click, aria-disabled lock. Risk: dead end after answering until TASK-6.2; later e2e must click locked buttons with force.
+<!-- SECTION:FINAL_SUMMARY:END -->
