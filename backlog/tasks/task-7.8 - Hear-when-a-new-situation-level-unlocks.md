@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T11:45:00Z'
+updated_date: '2026-12-07T11:52:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -78,4 +78,6 @@ Full spec: doit/TASK-7.8/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Autopilot: Q-1 auto-accepted (recommended), see doit/TASK-7.8/qa.md. Sweep append unlocked under its owners. AC#1 arithmetic verified (45/50 ≥ 90%).
+
+Build: levelUnlocks + levelUnlockedText (level.ts), notice in Advanced feedback (Continue's description) and deck summary (Q-1), acceptance/unit tests, two sweep states, README; gate PASS.
 <!-- SECTION:NOTES:END -->

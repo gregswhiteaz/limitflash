@@ -1,0 +1,1 @@
+{"skipped": true, "reason": "pure level logic plus constant-text UI notices (React text nodes), CSS, tests and README; no storage I/O change, network, URL parsing or HTML-string rendering", "findings": []}

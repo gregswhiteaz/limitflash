@@ -1,0 +1,15 @@
+{"reviewer":"code","round":1,
+"rubric":[
+{"item":"SPEC-01..05 correctness","result":"pass"},
+{"item":"SPEC-06 levelUnlocks/levelUnlockedText correctness (newestUnlockedLevel refactor equivalent)","result":"pass"},
+{"item":"SPEC-01..05 test strength","result":"fail"},
+{"item":"SPEC-06/07 test strength","result":"pass"},
+{"item":"scope","result":"pass"},
+{"item":"concision","result":"pass"},
+{"item":"clarity","result":"pass"}],
+"findings":[
+{"fingerprint":"src/ui/AdvancedDrill.tsx:summary-deckid-filter-untested","severity":"MAJOR","file":"src/ui/AdvancedDrill.tsx","line":253,
+"issue":"The summary's deckId filter (A-2/D-3) is not pinned by any test. Mutating `u.answer.deckId === run.record.id` to `true` leaves all 30 tests in level-unlocked.*, src/core/level passing.",
+"evidence":"Mutation run: all 30 pass. Without the filter, any later deck's summary would repeat a level unlocked in an earlier deck, a user-visible bug.",
+"fix":"Add an acceptance case where the stored history already contains an earlier deck's unlock (for example 50 level-1 answers with deckId 'old' that unlocked level 2, and the deck then plays at levels 1-2), and assert the new deck's summary has no [data-part=level-unlocked]. A UI unit test with a foreign-deck unlock would also work."}],
+"summary":"Implementation is correct. levelUnlocks is the same replay with a recorded levels list, and newestUnlockedLevel (last level of the last entry, else 1) is equivalent. Retries and lessons are excluded by countedAnswers, which keeps object identity. Feedback lookup by identity is sound: recordAnswer appends the same `answered` object and show() runs in the same async callback, so run.answers.at(-1) is that object. A failed write gives no notice, by design (A-1). With no notices the Feedback markup and aria-describedby are unchanged (empty default array). The sweep append is additive. Mutations of the identity lookup and of the while-to-if replay are caught. The deckId filter mutation survives, hence the one MAJOR. Size is 983 changed lines against an 820 budget, but about 700 of them are tests and the src change is small, so I don't count it as scope creep."}
