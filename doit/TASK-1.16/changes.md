@@ -1,0 +1,2 @@
+- `src/core/record/answer-record-rules.test.ts`: 30_000 ms timeout + comment on grading sweep.
+- `src/ui/AdvancedDrill.raise.test.tsx`: 30_000 ms timeout + comment on raise cards test.

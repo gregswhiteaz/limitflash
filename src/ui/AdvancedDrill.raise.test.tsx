@@ -54,6 +54,7 @@ const seatLi = (el: Element, seat: Seat) => {
   return li as HTMLElement;
 };
 
+// 30_000 ms: took 846 ms under coverage on CI (run 47742207036); the default 5,000 ms is too close.
 it('50 raise and 50 raise-and-calls cards show the raise, call, limp and fold markers and the matching line', () => {
   const random = createRandom(35);
   const cards = [
@@ -97,7 +98,7 @@ it('50 raise and 50 raise-and-calls cards show the raise, call, limp and fold ma
       `${clauses.join(', ')}. You're on the ${learner}.`,
     );
   });
-});
+}, 30_000);
 
 it('with the learner in the CO the seat boxes are placed at 50% / 90% and the BTN at 25.6% / 80.6%', () => {
   const co: SpotId[] = [{ seat: 'CO', situation: 'raise' }];

@@ -84,6 +84,7 @@ function idsFor(mode: RecordMode): Pick<AnsweredCard, 'deckId' | 'lessonId'> {
   return mode === 'lesson' ? { deckId: null, lessonId: 'L' } : { deckId: 'D', lessonId: null };
 }
 
+// 30_000 ms: timed out at the 5,000 ms default under coverage on CI (run 47742207036).
 it('grades every Basic and Advanced answer exactly as gradeBasic and gradeAdvanced', () => {
   let basicCases = 0;
   let advancedCases = 0;
@@ -126,7 +127,7 @@ it('grades every Basic and Advanced answer exactly as gradeBasic and gradeAdvanc
   }
   expect(basicCases).toBe(845);
   expect(advancedCases).toBe(23660);
-});
+}, 30_000);
 
 it('the record is a fixed, versioned, plain-data shape', () => {
   const answered = buildAnswerRecord(ADVANCED);
