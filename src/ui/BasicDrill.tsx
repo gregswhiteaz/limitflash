@@ -1,4 +1,4 @@
-import { useContext, useRef, useState, type JSX, type RefObject } from 'react';
+import { useContext, useEffect, useRef, useState, type JSX, type RefObject } from 'react';
 import type { HandClass } from '../core/chart/hand-class';
 import { BASIC_CARD_SET, dealRandomBasicCard, type BasicCard } from '../core/deal/basic-deal';
 import { buildBasicDeck, type BasicDeckCard } from '../core/deck/deck';
@@ -8,12 +8,13 @@ import { clockSeed, createRandom, nextAppSeed } from '../core/random/random';
 import { basicReason } from '../core/reason/reason';
 import { buildAnswerRecord } from '../core/record/answer-record';
 import type { DeckSize } from '../core/settings/settings';
-import { TIER_NAMES, TIERS, tierOf, type Tier } from '../core/tier/tier';
+import { TIER_NAMES, TIERS, tierNumber, tierOf, type Tier } from '../core/tier/tier';
 import { PlayingCard } from './cards/PlayingCard';
 import { useDeckRun } from './deck-run';
 import { DeckProgress, DeckSummary, EndDeck } from './deck-view';
 import { DiscardGate } from './DiscardDeck';
 import { Feedback } from './Feedback';
+import { hasCommandModifier } from './keys';
 import { StoredProgressContext } from './stored-progress';
 import { isGuardedTap, useTapGuard } from './tap-guard';
 import { TierGrid } from './TierGrid';
@@ -235,20 +236,39 @@ function TierAnswers({
 }): JSX.Element {
   const ref = useRef<HTMLDivElement>(null);
   useTapGuard(ref, guarded);
+  useEffect(() => {
+    // Keys 1 to 5 pick a tier; a held key or a browser shortcut (Ctrl, Cmd or Alt) never does.
+    const onKeyDown = (event: KeyboardEvent): void => {
+      if (event.repeat || event.isComposing || hasCommandModifier(event)) return;
+      const tier = TIERS.find((t) => String(tierNumber(t)) === event.key);
+      if (tier === undefined) return;
+      event.preventDefault();
+      onAnswer(tier);
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [onAnswer]);
   return (
     <div ref={ref} className="tier-answers" role="group" aria-labelledby="basic-prompt">
       <p id="basic-prompt">Which tier is this hand?</p>
-      {TIERS.map((tier) => (
-        <button
-          key={tier}
-          type="button"
-          onClick={(event) => {
-            if (!isGuardedTap(event)) onAnswer(tier);
-          }}
-        >
-          {TIER_NAMES[tier]}
-        </button>
-      ))}
+      {TIERS.map((tier) => {
+        const shortcut = String(tierNumber(tier));
+        return (
+          // The digit badge is drawn by CSS from data-shortcut, so the name and text stay the tier name.
+          <button
+            key={tier}
+            type="button"
+            aria-label={TIER_NAMES[tier]}
+            aria-keyshortcuts={shortcut}
+            data-shortcut={shortcut}
+            onClick={(event) => {
+              if (!isGuardedTap(event)) onAnswer(tier);
+            }}
+          >
+            {TIER_NAMES[tier]}
+          </button>
+        );
+      })}
     </div>
   );
 }

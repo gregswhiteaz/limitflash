@@ -1,5 +1,6 @@
 import { useEffect, useId, useLayoutEffect, useRef, type JSX, type MouseEvent } from 'react';
 import { gradeText, type Grade } from '../core/grade/grade';
+import { hasCommandModifier } from './keys';
 
 export interface FeedbackLine {
   readonly label: string;
@@ -104,6 +105,8 @@ export function Feedback({
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent): void => {
       if (event.key !== 'Enter' && event.key !== ' ') return;
+      // Ctrl, Cmd or Alt with Enter/Space is a browser shortcut: never continue, never prevent (even when held).
+      if (hasCommandModifier(event)) return;
       // A held key (for example the one that answered) never continues.
       if (event.repeat) {
         event.preventDefault();

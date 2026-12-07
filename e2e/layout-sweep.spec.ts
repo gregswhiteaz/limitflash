@@ -2245,6 +2245,90 @@ const SWEEP_STATES: readonly SweepState[] = [
       }
     },
   },
+  {
+    // TASK-4.4 AC#2, AC#4: each answer shows its key 1-5, every control has a visible focus ring, and the
+    // drill runs on the keyboard alone (Tab, Space, Enter and the digit keys).
+    name: 'Basic drill, keyboard only',
+    drillCard: true,
+    open: async (page) => {
+      await page.goto('/');
+      await page.getByRole('link', { name: 'Basic drill' }).press('Enter');
+      await expect(page.getByRole('button', { name: 'Trash' })).toBeVisible();
+    },
+    check: async (page, name) => {
+      const tiers = ['Premium', 'Strong', 'Playable', 'Speculative', 'Trash'];
+      const answer = (tier: string) => page.getByRole('button', { name: tier, exact: true });
+      for (const [i, tier] of tiers.entries()) {
+        const badge = await answer(tier).evaluate((el) => getComputedStyle(el, '::before').content);
+        expect(badge, `${name}, ${tier} badge`).toBe(`"${i + 1}"`);
+        await expect(answer(tier), name).toHaveAttribute('aria-keyshortcuts', String(i + 1));
+      }
+
+      const expectRing = async (target: ReturnType<Page['locator']>, label: string) => {
+        const outline = await target.evaluate((el) => {
+          const style = getComputedStyle(el);
+          return { style: style.outlineStyle, width: parseFloat(style.outlineWidth) };
+        });
+        expect(outline.style, `${name}, ${label} outline`).not.toBe('none');
+        expect(outline.width, `${name}, ${label} outline width`).toBeGreaterThan(0);
+      };
+      const controls = [
+        page.getByRole('link', { name: 'Back to Home' }),
+        page.getByRole('button', { name: 'End deck' }),
+        ...tiers.map(answer),
+      ];
+      for (const [i, control] of controls.entries()) {
+        // A key press first, so the browser treats the focus as keyboard focus (:focus-visible).
+        await page.keyboard.press('Shift');
+        await control.focus();
+        await expectRing(control, `control ${i}`);
+      }
+
+      if (test.info().project.name.startsWith('chromium')) {
+        // Every visible link and button, by its index among all of them; Tab from the page start reaches each.
+        const controlIndex = () =>
+          page.evaluate(() =>
+            [...document.querySelectorAll('a[href], button')].indexOf(
+              document.activeElement as Element,
+            ),
+          );
+        const visible = await page
+          .locator('a[href], button')
+          .evaluateAll((els) => els.flatMap((el, i) => (el.checkVisibility() ? [i] : [])));
+        expect(visible.length, `${name}, visible controls`).toBeGreaterThanOrEqual(controls.length);
+        await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+        const reached = new Set<number>();
+        for (let i = 0; i < visible.length + 5; i++) {
+          await page.keyboard.press('Tab');
+          reached.add(await controlIndex());
+        }
+        expect(
+          visible.filter((i) => !reached.has(i)),
+          `${name}, controls Tab never reaches`,
+        ).toEqual([]);
+      }
+
+      const yourPick = page
+        .locator('section[aria-label="Feedback"] dl > div')
+        .filter({ hasText: 'Your pick' })
+        .locator('dd');
+      await answer('Playable').focus();
+      await page.keyboard.press('Space');
+      await expect(yourPick, name).toHaveText('Playable');
+
+      const continueButton = page.getByRole('button', { name: 'Continue' });
+      const isFocused = () => continueButton.evaluate((el) => el === document.activeElement);
+      for (let i = 0; i < 20 && !(await isFocused()); i++) await page.keyboard.press('Tab');
+      expect(await isFocused(), `${name}, Tab reaches Continue`).toBe(true);
+      await expectRing(continueButton, 'Continue');
+      await page.keyboard.press('Enter');
+      await expect(answer('Trash'), name).toBeVisible();
+      await expect(yourPick, name).toHaveCount(0);
+
+      await page.keyboard.press('5');
+      await expect(yourPick, name).toHaveText('Trash');
+    },
+  },
 ];
 
 for (const state of SWEEP_STATES) {

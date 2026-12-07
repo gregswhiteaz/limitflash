@@ -192,10 +192,26 @@ button:disabled {
 }
 
 .tier-answers button {
+  position: relative;
   width: 100%;
   min-height: 44px;
   padding: 8px 16px;
   font: inherit;
+}
+
+/* The key badge sits at the left edge, so the tier name stays centred. */
+.tier-answers button::before {
+  content: attr(data-shortcut);
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  transform: translateY(-50%);
+  min-width: 1.5em;
+  line-height: 1.5em;
+  border: 1px solid var(--text-muted);
+  border-radius: 4px;
+  color: var(--text-muted);
+  font-size: 0.875em;
 }
 
 .feedback {

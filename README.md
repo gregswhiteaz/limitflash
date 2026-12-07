@@ -117,6 +117,9 @@ learner continues: Continue, a tap anywhere on the feedback, or Enter or Space. 
 after answering is ignored, so a quick double tap on an answer never skips the feedback; Enter and Space are
 never delayed. Likewise, a tap on the answers in the first half second after Continue is ignored, so a quick
 double tap on Continue never answers the next card. It never advances on a timer.
+On a Basic card the keys pick the answer: 1 Premium, 2 Strong, 3 Playable, 4 Speculative, 5 Trash, and each
+answer button shows its key. Keys held with Ctrl, Cmd or Alt are left to the browser, so its shortcuts (such as
+Cmd+Enter) never answer or continue.
 Each grade shows its word with a colour and an icon (TLH Trainer's grade colours, white on the badge): Correct
 blue with a tick, Acceptable amber with a tilde, Wrong red with a cross. For a Major mistake "Major" follows
 "Wrong" ("Wrong — Major"). The icons are named "Tick", "Tilde" and "Cross" for screen readers, so the grade
