@@ -3,9 +3,11 @@ id: TASK-1.17
 title: >-
   Make the Advanced feedback chart grid fit on CI and stop the levels drill test
   timing out
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-07T13:45:00Z'
+updated_date: '2026-12-07T13:50:00Z'
 labels:
   - follow-up
   - dream-limit-flash
@@ -34,3 +36,20 @@ Main CI run 47833144747 went red after TASK-6.4 merged.
 - [ ] #3 Given src/ui/AdvancedDrill.levels.test.tsx, When it runs on CI, Then its 50-card loop test ends with the bare 30_000 timeout and passes, with every assertion unchanged
 - [ ] #4 Given main after this story merges, When CI runs, Then every job is green
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Compact grid CSS: 13 px rows, 4 px top margin, 2 px caption gap (Q-1)
+2. Sweep: ≥8 px spare check in the TASK-6.4 state (additive)
+3. Levels test: bare 30_000 timeout (A-2 comment)
+4. README 14→13 px; gates; push branch, prove on CI
+
+Full spec: doit/TASK-1.17/spec.md
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Autopilot: Q-1 auto-accepted (recommended). Lock owner of the levels test is TASK-5.7 (task text said 5.6); unlocked under TASK-5.7. CI-only items proven by the branch CI run.
+<!-- SECTION:NOTES:END -->

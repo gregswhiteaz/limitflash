@@ -1,0 +1,425 @@
+{
+  "id": "TASK-1.17",
+  "title": "Make the Advanced feedback chart grid fit on CI and stop the levels drill test timing out",
+  "status": "To Do",
+  "archived": false,
+  "type": null,
+  "priority": "high",
+  "project": null,
+  "assignees": [],
+  "reporter": null,
+  "labels": [
+    "follow-up",
+    "dream-limit-flash"
+  ],
+  "milestone": "m-1",
+  "parentTaskId": "TASK-1",
+  "acceptanceCriteriaCompleted": 0,
+  "acceptanceCriteriaCount": 4,
+  "references": [
+    "doc-71"
+  ],
+  "modifiedFiles": [],
+  "ordinal": 113000,
+  "createdAt": "2026-12-07T13:45:00Z",
+  "updatedAt": null,
+  "dueDate": null,
+  "isReady": true,
+  "path": "backlog/tasks/task-1.17 - Make-the-Advanced-feedback-chart-grid-fit-on-CI-and-stop-the-levels-drill-test-timing-out.md",
+  "description": "Main CI run 47833144747 went red after TASK-6.4 merged.\n1) e2e/layout-sweep.spec.ts state 'Advanced drill feedback with chart grid, deck progress, End deck and level 6 unlocked, longest line' fails in all 6 projects on the Linux CI runner: scrollHeight 673 > clientHeight 667 (the TASK-6.4 spec measured 643 on macOS fonts). The tallest Advanced feedback must fit 375x667 on CI fonts too (REQ-047.3).\n2) src/ui/AdvancedDrill.levels.test.tsx (locked, TASK-5.6) 'the drill screen deals 50 unopened cards on a fresh install and limpers cards once 45 of the last 50 level-1 answers are Correct' timed out at the default 5000 ms on CI. It renders 50+ drill screens; it needs the project's 30_000 timeout for heavy loops. No assertion may be weakened.",
+  "dependencies": [
+    "TASK-6.4"
+  ],
+  "dependencyGraph": {
+    "root": "TASK-1.17",
+    "nodes": [
+      {
+        "id": "TASK-1.17",
+        "title": "Make the Advanced feedback chart grid fit on CI and stop the levels drill test timing out",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": 0,
+        "dependentDepth": 0
+      },
+      {
+        "id": "TASK-1.1",
+        "title": "Bootstrap a self-checking project with CI",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 5,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.2",
+        "title": "Read any chart cell from the bundled full-ring chart",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 4,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.3",
+        "title": "Compute every hand's tier from the chart",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 5,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.4",
+        "title": "Grade a Basic tier answer",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 4,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.5",
+        "title": "Provide one seeded random source for every random choice",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 4,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.6",
+        "title": "Deal Advanced spots only from the 47 drillable spots",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 3,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.7",
+        "title": "Offer only the legal answers in each Advanced spot",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 3,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.8",
+        "title": "Grade an Advanced answer with Major mistakes flagged",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 4,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.9",
+        "title": "Build the answer record for every answered card",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 4,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.10",
+        "title": "Name every seat with its seat group",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 5,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-2.1",
+        "title": "Open Home and start a Basic drill",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 4,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-2.2",
+        "title": "Reach the app on GitHub Pages after every green push to main",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 4,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-2.9",
+        "title": "Choose any shipped activity from Home",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 3,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-4.1",
+        "title": "Deal one Basic card with five tier answers",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 4,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-5.1",
+        "title": "Classify a prior action into its situation with TLH Trainer's rules",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 5,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-5.8",
+        "title": "Drill an Advanced card in an unopened spot and see my hand, the table and my seat",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 4,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-5.10",
+        "title": "Answer an Advanced card with only the legal actions",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 3,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-6.1",
+        "title": "See my Basic answer graded with the hand's tier, then continue",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 3,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-6.2",
+        "title": "See the grade of an Advanced answer with colour, icon and Major flag",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 2,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-6.4",
+        "title": "See the spot's chart grid with my hand highlighted after an Advanced answer",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 1,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-8.1",
+        "title": "View the chart grid for a chosen seat and situation",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 2,
+        "dependentDepth": null
+      }
+    ],
+    "edges": [
+      {
+        "from": "TASK-1.2",
+        "to": "TASK-1.1"
+      },
+      {
+        "from": "TASK-1.3",
+        "to": "TASK-1.2"
+      },
+      {
+        "from": "TASK-1.4",
+        "to": "TASK-1.3"
+      },
+      {
+        "from": "TASK-1.5",
+        "to": "TASK-1.1"
+      },
+      {
+        "from": "TASK-1.6",
+        "to": "TASK-1.2"
+      },
+      {
+        "from": "TASK-1.6",
+        "to": "TASK-1.5"
+      },
+      {
+        "from": "TASK-1.7",
+        "to": "TASK-1.6"
+      },
+      {
+        "from": "TASK-1.8",
+        "to": "TASK-1.4"
+      },
+      {
+        "from": "TASK-1.8",
+        "to": "TASK-1.7"
+      },
+      {
+        "from": "TASK-1.9",
+        "to": "TASK-1.8"
+      },
+      {
+        "from": "TASK-1.10",
+        "to": "TASK-1.6"
+      },
+      {
+        "from": "TASK-1.17",
+        "to": "TASK-6.4"
+      },
+      {
+        "from": "TASK-2.1",
+        "to": "TASK-1.1"
+      },
+      {
+        "from": "TASK-2.2",
+        "to": "TASK-1.1"
+      },
+      {
+        "from": "TASK-2.2",
+        "to": "TASK-2.1"
+      },
+      {
+        "from": "TASK-2.9",
+        "to": "TASK-2.1"
+      },
+      {
+        "from": "TASK-4.1",
+        "to": "TASK-1.4"
+      },
+      {
+        "from": "TASK-4.1",
+        "to": "TASK-1.5"
+      },
+      {
+        "from": "TASK-4.1",
+        "to": "TASK-2.1"
+      },
+      {
+        "from": "TASK-5.8",
+        "to": "TASK-1.6"
+      },
+      {
+        "from": "TASK-5.8",
+        "to": "TASK-1.10"
+      },
+      {
+        "from": "TASK-5.8",
+        "to": "TASK-2.9"
+      },
+      {
+        "from": "TASK-5.8",
+        "to": "TASK-5.1"
+      },
+      {
+        "from": "TASK-5.10",
+        "to": "TASK-1.7"
+      },
+      {
+        "from": "TASK-5.10",
+        "to": "TASK-1.8"
+      },
+      {
+        "from": "TASK-5.10",
+        "to": "TASK-1.9"
+      },
+      {
+        "from": "TASK-5.10",
+        "to": "TASK-5.8"
+      },
+      {
+        "from": "TASK-6.1",
+        "to": "TASK-1.4"
+      },
+      {
+        "from": "TASK-6.1",
+        "to": "TASK-2.1"
+      },
+      {
+        "from": "TASK-6.1",
+        "to": "TASK-2.2"
+      },
+      {
+        "from": "TASK-6.1",
+        "to": "TASK-4.1"
+      },
+      {
+        "from": "TASK-6.2",
+        "to": "TASK-5.10"
+      },
+      {
+        "from": "TASK-6.2",
+        "to": "TASK-6.1"
+      },
+      {
+        "from": "TASK-6.4",
+        "to": "TASK-6.2"
+      },
+      {
+        "from": "TASK-6.4",
+        "to": "TASK-8.1"
+      },
+      {
+        "from": "TASK-8.1",
+        "to": "TASK-1.6"
+      },
+      {
+        "from": "TASK-8.1",
+        "to": "TASK-1.7"
+      },
+      {
+        "from": "TASK-8.1",
+        "to": "TASK-2.9"
+      }
+    ]
+  },
+  "readiness": {
+    "isReady": true,
+    "isBlocked": false,
+    "blockingDependencies": [],
+    "missingDependencies": []
+  },
+  "documentation": [],
+  "subtasks": [],
+  "acceptanceCriteria": [
+    {
+      "index": 1,
+      "text": "Given the CI runner (Linux, Playwright container), When the layout sweep runs the tallest Advanced feedback state with the chart grid, deck progress, End deck and the level 6 notice, Then it fits 375x667 with no vertical scroll in Chromium and WebKit, with at least 8 px to spare measured on CI",
+      "checked": false
+    },
+    {
+      "index": 2,
+      "text": "Given the TASK-6.4 chart-grid feedback, When it is shown after the fix, Then the grid still has 169 cells with the hand's cell outlined and named '\u2026, your hand', and every other TASK-6.4 acceptance test passes unchanged",
+      "checked": false
+    },
+    {
+      "index": 3,
+      "text": "Given src/ui/AdvancedDrill.levels.test.tsx, When it runs on CI, Then its 50-card loop test ends with the bare 30_000 timeout and passes, with every assertion unchanged",
+      "checked": false
+    },
+    {
+      "index": 4,
+      "text": "Given main after this story merges, When CI runs, Then every job is green",
+      "checked": false
+    }
+  ],
+  "definitionOfDone": [],
+  "implementationPlan": null,
+  "implementationNotes": null,
+  "comments": [],
+  "finalSummary": null
+}

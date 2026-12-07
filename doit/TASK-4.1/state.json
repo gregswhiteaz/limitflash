@@ -403,6 +403,12 @@
       "event": "unlock",
       "file": "e2e/layout-sweep.spec.ts",
       "reason": "TASK-6.4 Q-1: append one sweep state (Advanced feedback with highlighted chart grid); additive only"
+    },
+    {
+      "t": "2026-12-07T06:50:37",
+      "event": "unlock",
+      "file": "e2e/layout-sweep.spec.ts",
+      "reason": "TASK-1.17: add a \u22658 px spare check inside the TASK-6.4 chart-grid state's check; additive only"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-4.1",
@@ -452,6 +458,7 @@
     "e2e/layout-sweep.spec.ts",
     "e2e/smoke.spec.ts",
     "src/ui/BasicDrill.test.tsx",
+    "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts"
   ],

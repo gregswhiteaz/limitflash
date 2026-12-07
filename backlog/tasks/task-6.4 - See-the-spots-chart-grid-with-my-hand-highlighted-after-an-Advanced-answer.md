@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T13:40:00Z'
+updated_date: '2026-12-07T13:45:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -89,6 +89,8 @@ Autopilot: Q-1..Q-2 auto-accepted (recommended), see doit/TASK-6.4/qa.md. Talles
 Build: ChartGrid highlight/compact props, Advanced feedback hides hole cards and line and shows the compact highlighted grid outside the Feedback section (Q-1/Q-2), acceptance + unit tests, one sweep state, README; gate PASS.
 
 Follow-up: layout headroom note added to TASK-6.8.
+
+Main CI red after merge (run 47833144747): new sweep state 673/667 on Linux fonts, plus a TASK-5.6 levels test timeout. Fix story TASK-1.17.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

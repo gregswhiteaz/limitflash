@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T01:13:00Z'
+updated_date: '2026-12-07T13:50:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -91,6 +91,8 @@ AC#7 added from TASK-5.3 follow-up (BB re-raise card is the longest line / most 
 Build: pure level-deal module (dealableSpots/dealLevelCard, optional group/level filter); StoredAnswersContext from StorageGate; AdvancedDrill deals by unlocked levels; two layout-sweep states; README; gate PASS. Spec said the BB re-raise fixture line is 84 chars; it is 83 (test pins 83).
 
 Follow-up: TASK-7.15 AC#4 added (refresh unlocked levels after in-session answers).
+
+TASK-1.17 (autopilot): locked AdvancedDrill.levels.test.tsx 50-card loop got the bare 30_000 timeout (5.9 s on CI); no assertion changed.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
