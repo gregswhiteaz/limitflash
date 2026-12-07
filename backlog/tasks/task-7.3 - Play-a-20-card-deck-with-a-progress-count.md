@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T08:13:00Z'
+updated_date: '2026-12-07T08:17:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -43,25 +43,25 @@ Plan key: E07-S03 · Dream: limit-flash
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given a fresh install with no deck size stored, When the learner starts a Basic drill, Then a deck of 20 Basic cards is dealt and the progress indicator reads "0 / 20" [REQ-023.1, REQ-023.2]
-- [ ] #2 Given an Advanced deck of 20, When the learner has answered 7 cards, Then the progress indicator reads "7 / 20" [REQ-023.2]
-- [ ] #3 Given 4 Basic cards are due, When the learner starts a Basic drill, Then the first 4 cards dealt are those 4 due cards, oldest due first, and the other 16 are new cards [REQ-025.1, REQ-025.2]
-- [ ] #4 Given a Basic card never answered before, When it is answered Correct in a deck, Then the stored schedule puts it in box 2 due 1 day later [REQ-024.1, REQ-024.3]
-- [ ] #5 Given a Basic card answered Wrong in a finished deck, When the learner starts the next Basic drill straight away, Then that card is dealt among the due cards at the start of the deck [REQ-024.1, REQ-024.3]
-- [ ] #6 Given a deck in progress, When the learner continues after the 20th card's feedback, Then no further card is dealt and the deck ends [REQ-023.1]
-- [ ] #7 Given a card answered in lesson practice, When the next deck in the same session is built, Then that card is not dealt as a new card (lesson practice answers refresh the session's stored answers and schedules like drill answers do)
+- [x] #1 Given a fresh install with no deck size stored, When the learner starts a Basic drill, Then a deck of 20 Basic cards is dealt and the progress indicator reads "0 / 20" [REQ-023.1, REQ-023.2]
+- [x] #2 Given an Advanced deck of 20, When the learner has answered 7 cards, Then the progress indicator reads "7 / 20" [REQ-023.2]
+- [x] #3 Given 4 Basic cards are due, When the learner starts a Basic drill, Then the first 4 cards dealt are those 4 due cards, oldest due first, and the other 16 are new cards [REQ-025.1, REQ-025.2]
+- [x] #4 Given a Basic card never answered before, When it is answered Correct in a deck, Then the stored schedule puts it in box 2 due 1 day later [REQ-024.1, REQ-024.3]
+- [x] #5 Given a Basic card answered Wrong in a finished deck, When the learner starts the next Basic drill straight away, Then that card is dealt among the due cards at the start of the deck [REQ-024.1, REQ-024.3]
+- [x] #6 Given a deck in progress, When the learner continues after the 20th card's feedback, Then no further card is dealt and the deck ends [REQ-023.1]
+- [x] #7 Given a card answered in lesson practice, When the next deck in the same session is built, Then that card is not dealt as a new card (lesson practice answers refresh the session's stored answers and schedules like drill answers do)
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
-- [ ] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
-- [ ] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
-- [ ] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
-- [ ] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
-- [ ] #6 No new request to another origin is added [REQ-049.1]
-- [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
-- [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+- [x] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [x] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [x] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [x] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [x] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [x] #6 No new request to another origin is added [REQ-049.1]
+- [x] #7 README or docs updated when a command, setting or behaviour visible to the user changes
+- [x] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
 
 ## Implementation Plan
