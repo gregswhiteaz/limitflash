@@ -1,0 +1,1 @@
+{"skipped": true, "reason": "pure core template function plus React text (no raw HTML), tests and README; no storage, network or URL parsing", "findings": []}

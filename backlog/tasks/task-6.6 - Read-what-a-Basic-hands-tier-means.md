@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T02:31:00Z'
+updated_date: '2026-12-07T02:35:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -72,3 +72,9 @@ Plan key: E06-S05 · Dream: limit-flash
 
 Full spec: doit/TASK-6.6/spec.md
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Build: basicReason in reason.ts; Basic feedback shows the tier reason; TASK-6.1 JJ assertion re-pinned (Q-1); additive sweep state; README; gate PASS (8 files vs budget 7 — spec section 5 lists all 8; budget figure was a miscount).
+<!-- SECTION:NOTES:END -->
