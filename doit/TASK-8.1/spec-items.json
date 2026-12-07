@@ -3,78 +3,78 @@
     "id": "SPEC-01",
     "verifies": "AC#1",
     "verification": "acceptance `src/ui/Chart.acceptance.test.tsx::CO limpers shows 169 cells with pairs on the diagonal, suited above and offsuit below`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-02",
     "verifies": "AC#2",
     "verification": "acceptance `src/ui/Chart.acceptance.test.tsx::switching to UTG offers only unopened and re-raise and falls back to UTG unopened`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-03",
     "verifies": "AC#2, DoD#3",
     "verification": "unit `src/core/chart/chart-grid.test.ts::switchSeat keeps the situation when drillable and otherwise falls back to the first in level order`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-04",
     "verifies": "AC#3",
     "verification": "acceptance `src/ui/Chart.acceptance.test.tsx::the pickable seat and situation pairs are exactly the 47 drillable spots`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-05",
     "verifies": "AC#4",
     "verification": "acceptance `src/ui/Chart.acceptance.test.tsx::CO limpers cells show hand and letter and each action uses its own distinct colour token`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-06",
     "verifies": "AC#5",
     "verification": "acceptance `src/ui/Chart.acceptance.test.tsx::CO limpers marks K9s and ATo as borderline and not 22`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-07",
     "verifies": "AC#6",
     "verification": "acceptance `src/ui/Chart.acceptance.test.tsx::BB limpers shows K for call and no C or F`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-08",
     "verifies": "AC#7, AC#3",
     "verification": "acceptance `src/ui/Chart.acceptance.test.tsx::every cell of every pickable spot names its action in its letter and accessible text`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-09",
     "verifies": "AC#8",
     "verification": "acceptance `src/ui/Chart.acceptance.test.tsx::Home lists Chart fifth in REQ-010.1 order, Chart opens the chart screen and Back to Home returns`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-10",
     "verifies": "DoD#4, DoD#5, DoD#6, DoD#8",
     "verification": "command `npx playwright test e2e/layout-sweep.spec.ts -g \"Chart CO limpers\"`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-11",
     "verifies": "AC#4, AC#6, DoD#3",
     "verification": "unit `src/core/chart/chart-grid.test.ts::chartGrid maps every cell of every drillable spot to its letter, borderline mark and text`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-12",
     "verifies": "DoD#1, DoD#2, DoD#3",
     "verification": "command `npm test && npm run lint && npm run typecheck`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-13",
     "verifies": "DoD#7",
     "verification": "command `grep -n \"#/chart\" README.md`",
-    "status": "pending"
+    "status": "pass"
   }
 ]
