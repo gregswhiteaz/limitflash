@@ -1,11 +1,11 @@
 ---
 id: TASK-3.12
 title: Keep lesson practice out of my accuracy, levels, mastery, rank and totals
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:30:00Z'
-updated_date: '2026-12-07T10:28:00Z'
+updated_date: '2026-12-07T10:29:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -20,6 +20,7 @@ documentation:
   - doc-1
   - doc-2
   - doc-3
+  - doc-64
 parent_task_id: TASK-3
 priority: high
 type: feature
@@ -79,3 +80,9 @@ Full spec: doit/TASK-3.12/spec.md
 <!-- SECTION:NOTES:BEGIN -->
 Build: isCounted drops mode 'lesson' (and retry); counted-answers unit re-pin; acceptance tests AC#1-4; README; gate PASS.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Lesson-mode answers are now excluded by the shared countedAnswers selector (src/core/record/counted-answers.ts), so accuracy, levels, mastery, rank and totals ignore them while review scheduling still sees them. Verified: locked acceptance test + unit tests green, judge r1 PASS 7/7, code review one MINOR. Assumptions to review: A-1 widened selector input type, A-2 total asserted as selector length, A-3 level.ts left unchanged. Follow-up: mastery/rank/total wiring is owned by TASK-9.x.
+<!-- SECTION:FINAL_SUMMARY:END -->
