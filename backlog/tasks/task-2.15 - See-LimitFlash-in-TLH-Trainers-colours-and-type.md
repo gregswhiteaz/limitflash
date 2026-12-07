@@ -1,11 +1,11 @@
 ---
 id: TASK-2.15
 title: See LimitFlash in TLH Trainer's colours and type
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:30:00Z'
-updated_date: '2026-12-07T21:46:00Z'
+updated_date: '2026-12-07T21:47:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -17,6 +17,7 @@ documentation:
   - doc-1
   - doc-2
   - doc-3
+  - doc-89
 parent_task_id: TASK-2
 priority: medium
 type: feature
@@ -84,4 +85,12 @@ AC#6 added from TASK-8.1 follow-up (chart action tokens under the dark palette).
 Autopilot: Q-1..Q-3 auto-accepted (recommended), see doit/TASK-2.15/qa.md. AC#3 snapshot visual approval pending the user.
 
 Build: one :root token block in app.css (TLH palette), every colour via var(), dark controls/links/boxes per Q-2, DeckChart per Q-3, palette acceptance test, Home file snapshot (approval pending), smoke computed-style test, font scan, README; gate PASS (~519 lines vs 420, warning). Deviation: .chart-picker select gets height:44px because WebKit ignores min-height on styled selects (sweep touch-target check).
+
+Follow-ups: TASK-2.17 (unselected radio contrast, from J-1-01). TASK-1.18 created for the pre-existing Tooling timeout (not caused by this story). AC#3 baseline user visual approval pending (previews in doit/TASK-2.15/judge/).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Dark TLH palette and system-ui font on every screen, with all colours as tokens in one :root in src/ui/app.css; no font loaded. Verified: npm test 779 pass, full e2e 488 pass, judge 10/10, axe 0 violations in Chromium and WebKit, branch CI 47922099280 green. Review assumptions A-1..A-7 and the Chart select 44px deviation (WebKit ignores min-height). Pending: your visual approval of the Home snapshot (previews in doit/TASK-2.15/judge/). Follow-up: TASK-2.17 (unselected deck-size radios weak contrast in Chromium).
+<!-- SECTION:FINAL_SUMMARY:END -->

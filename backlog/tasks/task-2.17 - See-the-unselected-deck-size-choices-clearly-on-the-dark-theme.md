@@ -1,0 +1,28 @@
+---
+id: TASK-2.17
+title: See the unselected deck-size choices clearly on the dark theme
+status: To Do
+assignee: []
+created_date: '2026-12-07T21:46:00Z'
+labels:
+  - follow-up
+  - dream-limit-flash
+milestone: m-1
+dependencies:
+  - TASK-2.15
+parent_task_id: TASK-2
+priority: medium
+ordinal: 116000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+From TASK-2.15 judge finding J-1-01: in Chromium the unselected deck-size radios on Settings render as dark grey discs with almost no outline on the #0e0f12 page after the dark theme. Labels and the blue selected state keep them usable and axe passes, but WCAG 1.4.11 asks UI component boundaries to have at least 3:1 contrast. WebKit already shows a clear ring.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Given the Settings screen on the dark theme in Chromium and WebKit, When the deck-size options are shown, Then each unselected radio's boundary has at least 3:1 contrast against the page background
+- [ ] #2 Given a deck-size option is selected, When the options are shown, Then the selected one is still distinguishable from the unselected ones by more than colour alone, and the 44 x 44 target size is kept
+<!-- AC:END -->
