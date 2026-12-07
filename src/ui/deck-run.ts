@@ -12,11 +12,12 @@ import { addRetry, isWrong, playedCards, type DeckRetry } from '../core/deck/ret
 import { rankChanges, type RankStep } from '../core/rank/rank';
 import type { AnswerRecord } from '../core/record/answer-record';
 import { cardKey, scheduleAnswer } from '../core/schedule/schedule';
-import { DEFAULT_SETTINGS, type DeckSize } from '../core/settings/settings';
+import type { DeckSize } from '../core/settings/settings';
 import type { ProgressStore, StoredValue } from '../storage/progress-store';
 import { storeSchedule } from '../storage/store-answer';
 import { StoredAnswersContext } from './stored-answers';
 import { StoredProgressContext } from './stored-progress';
+import { useSettings } from './stored-settings';
 
 /** Replaces the unfinished-deck slot. The slot is plain JSON data (a StoredValue). */
 const writeSlot = (store: ProgressStore, slot: UnfinishedDeck): Promise<void> =>
@@ -54,7 +55,7 @@ export function useDeckRun<C extends BasicDeckCard | AdvancedDeckCard, P>(option
   /** Builds a deck from the current session state; called once per deck, never in a state updater. */
   readonly build: (seed: number, now: number, size: DeckSize) => readonly C[];
   readonly seeds: () => number;
-  /** Test hook (TASK-7.5 Q-2); default DEFAULT_SETTINGS.deckSize. Settings are read by TASK-7.13. */
+  /** Test hook (TASK-7.5 Q-2); default: the Settings deck size, read once when the deck starts (TASK-7.13). */
   readonly deckSize?: DeckSize;
   /** The write chain shared by consecutive decks of one drill screen (TASK-7.4 D-4); default: the deck's own. */
   readonly chain?: RefObject<Promise<void>>;
@@ -86,7 +87,8 @@ export function useDeckRun<C extends BasicDeckCard | AdvancedDeckCard, P>(option
   /** The rank changes caused by the deck's stored answers (TASK-9.10); empty until `ended` (A-4). */
   readonly rankChanges: readonly RankStep[];
 } {
-  const { mode, build, seeds, deckSize = DEFAULT_SETTINGS.deckSize, resume } = options;
+  const { deckSize: chosen } = useSettings();
+  const { mode, build, seeds, deckSize = chosen, resume } = options;
   const { store, schedules, recordAnswer, noteDeck, recordDeck, bestAfter } =
     useContext(StoredProgressContext);
   const session = useContext(StoredAnswersContext);

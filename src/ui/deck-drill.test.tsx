@@ -31,6 +31,7 @@ import {
   schedulesFrom,
   type CardSchedule,
 } from '../core/schedule/schedule';
+import type { DeckSize } from '../core/settings/settings';
 import { TIER_NAMES, TIERS, tierOf, type Tier } from '../core/tier/tier';
 import { createAppStorage } from '../storage/app-storage';
 import { createMemoryProgressStore } from '../storage/memory-store';
@@ -43,6 +44,7 @@ import { ROUTES } from './routes';
 import { StorageGate } from './StorageGate';
 import { StoredAnswersContext } from './stored-answers';
 import { StoredProgressContext, StoredProgressProvider } from './stored-progress';
+import { StoredSettingsContext, StoredSettingsProvider } from './stored-settings';
 
 // TASK-7.15: deck mode of the drill screens (slot, write failures, pending saves, session refresh).
 // TASK-7.3: the progress count and the deck end.
@@ -1100,4 +1102,52 @@ it('ending a deck early', async () => {
   expect(error).toHaveBeenCalledExactlyOnceWith('Deck progress could not be saved', diskFull);
   expect(el.querySelector('h1')?.textContent).toBe('Deck complete');
   expect(summaryCount(el)).toBe('0 / 20');
+});
+
+// TASK-7.13: a new deck takes the Settings deck size once, when it starts.
+
+let changeDeckSize: (size: DeckSize) => void = () => undefined;
+function SettingsProbe(): null {
+  const { setDeckSize } = useContext(StoredSettingsContext);
+  useEffect(() => {
+    changeDeckSize = setDeckSize;
+  });
+  return null;
+}
+
+function withSettings(store: ProgressStore, deckSize: DeckSize, drill: ReactNode): ReactNode {
+  return (
+    <StoredSettingsProvider store={store} loaded={{ deckSize, timer: 'off' }}>
+      <SettingsProbe />
+      {inProvider(store, drill)}
+    </StoredSettingsProvider>
+  );
+}
+
+it('a deck size change while a deck is mounted applies only to the next deck', async () => {
+  const store = createMemoryProgressStore();
+  const el = mount(withSettings(store, 20, <BasicDrill seeds={seedsOf(141, 142)} />));
+  await settle();
+  expect(progressOf(el)?.textContent).toBe('0 / 20');
+  const card = basicDeckOf(141)[0] as BasicDeckCard;
+  click(buttonByText(el, TIER_NAMES[tierOf(card.hand)]));
+  await settle();
+  act(() => changeDeckSize(30));
+  await settle();
+  expect(progressOf(el)?.textContent).toBe('1 / 20');
+  expect(await store.readDecks()).toMatchObject([{ size: 20 }]);
+
+  click(buttonByText(el, 'End deck'));
+  dispatchClick(buttonByText(el, 'Another deck'), 0);
+  await settle();
+  expect(progressOf(el)?.textContent).toBe('0 / 30');
+  expect(await store.readSlot('settings')).toEqual({ deckSize: 30, timer: 'off' });
+});
+
+it('an explicit deckSize prop overrides the Settings deck size', async () => {
+  const store = createMemoryProgressStore();
+  const el = mount(withSettings(store, 50, <BasicDrill seeds={seedsOf(143)} deckSize={10} />));
+  await settle();
+  expect(progressOf(el)?.textContent).toBe('0 / 10');
+  expect(await store.readDecks()).toMatchObject([{ size: 10 }]);
 });

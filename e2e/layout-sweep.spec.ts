@@ -2184,6 +2184,26 @@ const SWEEP_STATES: readonly SweepState[] = [
       expect(await readStoredSettings(page), name).toEqual({ deckSize: 10, timer: 'off' });
     },
   },
+  {
+    // TASK-7.13 AC#1: deck size 10 picked in Settings, then a new Basic deck of 10 cards.
+    name: 'Basic drill, deck size 10 from Settings',
+    drillCard: true,
+    open: async (page) => {
+      // Imported here so this entry stays additive to the locked file.
+      const { readStoredSettings } = await import('./support/seed-answers');
+      await page.goto('/');
+      await page.getByRole('link', { name: 'Settings', exact: true }).press('Enter');
+      await expect(page.getByRole('heading', { level: 1, name: 'Settings' })).toBeVisible();
+      await page.getByRole('radio', { name: '10 cards' }).check();
+      await expect.poll(() => readStoredSettings(page)).toEqual({ deckSize: 10, timer: 'off' });
+      await page.getByRole('link', { name: 'Back to Home' }).click();
+      await page.getByRole('link', { name: 'Basic drill' }).click();
+      await expect(page.getByRole('button', { name: 'Trash' })).toBeVisible();
+    },
+    check: async (page, name) => {
+      await expect(page.locator('.deck-progress'), name).toHaveText('0 / 10');
+    },
+  },
 ];
 
 for (const state of SWEEP_STATES) {

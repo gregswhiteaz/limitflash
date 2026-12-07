@@ -138,7 +138,7 @@ export interface AdvancedDrillProps {
   readonly onAnswered?: (answered: AdvancedAnswered) => void;
   /** Test hook for deck mode: called once per deck; default nextAppSeed. */
   readonly seeds?: () => number;
-  /** Test hook for deck mode (TASK-7.5 Q-2); the route deals DEFAULT_SETTINGS.deckSize cards. */
+  /** Test hook for deck mode (TASK-7.5 Q-2); wins over Settings; the route deals the Settings deck size. */
   readonly deckSize?: DeckSize;
   /** Deck mode: the stored deck the screen's first deck continues (TASK-7.6). */
   readonly resume?: AdvancedResume;
@@ -147,7 +147,7 @@ export interface AdvancedDrillProps {
 type AdvancedResume = Extract<ResumableDeck, { readonly mode: 'advanced' }>;
 
 /** With `seed` or `card` (test hooks): the seeded one-card stream, storing nothing. Otherwise (the route): a stored
- *  20-card deck from the unlocked levels (TASK-7.15 D-5). */
+ *  deck of the Settings deck size from the unlocked levels (TASK-7.15 D-5, TASK-7.13). */
 export function AdvancedDrill({
   seed,
   card,

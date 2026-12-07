@@ -25,7 +25,7 @@ export interface BasicDrillProps {
   readonly hands?: readonly HandClass[];
   /** Test hook for deck mode: called once per deck; default nextAppSeed. */
   readonly seeds?: () => number;
-  /** Test hook for deck mode (TASK-7.5 Q-2); the route deals DEFAULT_SETTINGS.deckSize cards. */
+  /** Test hook for deck mode (TASK-7.5 Q-2); wins over Settings; the route deals the Settings deck size. */
   readonly deckSize?: DeckSize;
   /** Deck mode: the stored deck the screen's first deck continues (TASK-7.6). */
   readonly resume?: BasicResume;
@@ -34,7 +34,7 @@ export interface BasicDrillProps {
 type BasicResume = Extract<ResumableDeck, { readonly mode: 'basic' }>;
 
 /** With `seed` or `hands` (test hooks): the seeded one-card stream, storing nothing. Otherwise (the route): a
- *  stored 20-card deck (TASK-7.15 D-5). */
+ *  stored deck of the Settings deck size (TASK-7.15 D-5, TASK-7.13). */
 export function BasicDrill({
   seed,
   hands,

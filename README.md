@@ -66,7 +66,7 @@ there; otherwise `routeTableErrors`, run by `src/ui/route-table.test.ts`, fails 
 The layout sweep also checks Home with all seven activities through test-only stub screens
 (`src/ui/stub-routes.tsx`), which never ship.
 
-Home's "Basic drill" entry opens `#/basic`, which plays a 20-card deck built by `buildBasicDeck` in
+Home's "Basic drill" entry opens `#/basic`, which plays a deck of the Settings deck size (20 by default) built by `buildBasicDeck` in
 `src/core/deck/deck.ts` with the seeded random source: the cards due for review first, then new hand classes
 from all 169, each shown as two hole cards (suited hands share a suit, offsuit hands and pairs use two
 different suits). Under the "Basic drill" heading the screen shows the deck's progress, "<answered> / <total>":
@@ -136,7 +136,7 @@ whole deck with the keyboard and checks the progress after each answer and the d
 `e2e/deck-summary.spec.ts` plays an Advanced deck with 3 Wrong answers, checks its summary and the finished deck
 record, then starts the next deck with "Another deck".
 
-Home's "Advanced drill" entry opens `#/advanced`, which plays a 20-card deck built by `buildAdvancedDeck` in
+Home's "Advanced drill" entry opens `#/advanced`, which plays a deck of the Settings deck size (20 by default) built by `buildAdvancedDeck` in
 `src/core/deck/deck.ts` with the seeded random source: due cards first, then new cards, each a spot from the
 drillable spots of the unlocked levels, a hand class and its two hole cards (Basic suit rules). A level
 unlocked during a deck applies from the next deck built; the current deck's cards never change. Like the Basic
@@ -258,8 +258,8 @@ the session counts at once.
 
 Home's "Settings" entry, the last one, opens `#/settings` (`src/ui/Settings.tsx`). Its "Deck size" choice offers 10,
 20, 30 or 50 cards, 20 by default. A pick is saved at once on this device, with no Save step, and survives a relaunch.
-Drills read it through `useSettings()` (`src/ui/stored-settings.tsx`), and it applies from the next deck once
-TASK-7.13 lands; until then decks stay 20 cards.
+Drills read it through `useSettings()` (`src/ui/stored-settings.tsx`), and it applies from the next deck; a deck in progress or
+resumed keeps its size.
 
 Each screen or state also adds one `SWEEP_STATES` entry in `e2e/layout-sweep.spec.ts`. For every entry
 the sweep runs axe, checks there is no horizontal scroll at 320, 375, 390, 768, 1024, 1280 and 1440 px,
