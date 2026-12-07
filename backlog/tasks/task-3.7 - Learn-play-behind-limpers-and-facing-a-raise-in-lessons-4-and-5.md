@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T06:17:00Z'
+updated_date: '2026-12-07T06:24:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -43,25 +43,25 @@ Plan key: E03-S07 · Dream: limit-flash
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given lessons 4 and 5, When the content test runs, Then each has 3 to 6 pages, no page over 120 words, at least one chart example, and every example is a structured reference whose stated action matches the chart [REQ-012.2, REQ-013.1, REQ-013.2]
-- [ ] #2 Given a fixed seed, When lesson 4's practice is run 1,000 times (property test), Then every run deals 5 Advanced cards, all in drillable limpers spots, with no card repeated within a run [REQ-012.3]
-- [ ] #3 Given a fixed seed, When lesson 5's practice is run 1,000 times (property test), Then every run deals 5 Advanced cards, all in drillable raise or raise-and-calls spots (never UTG raise, UTG raise-and-calls or UTG+1 raise-and-calls), and both situations appear across the runs [REQ-012.3]
-- [ ] #4 Given only level 1 unlocked, When lesson 5's practice runs, Then it deals raise and raise-and-calls cards and is not blocked [REQ-012.3]
-- [ ] #5 Given a lesson 4 practice card in BB limpers, When it is shown, Then the answers offered are Check and Raise, and the answer is graded, recorded with mode Lesson and lesson 4's id, and scheduled like an Advanced drill card [REQ-014.2]
-- [ ] #6 Given the layout-sweep lesson feedback state, When it renders, Then it uses the real AdvancedFeedback component (or a test fails if AdvancedFeedback's markup diverges from the fixture's Feedback props), so a markup change to lesson feedback is swept
+- [x] #1 Given lessons 4 and 5, When the content test runs, Then each has 3 to 6 pages, no page over 120 words, at least one chart example, and every example is a structured reference whose stated action matches the chart [REQ-012.2, REQ-013.1, REQ-013.2]
+- [x] #2 Given a fixed seed, When lesson 4's practice is run 1,000 times (property test), Then every run deals 5 Advanced cards, all in drillable limpers spots, with no card repeated within a run [REQ-012.3]
+- [x] #3 Given a fixed seed, When lesson 5's practice is run 1,000 times (property test), Then every run deals 5 Advanced cards, all in drillable raise or raise-and-calls spots (never UTG raise, UTG raise-and-calls or UTG+1 raise-and-calls), and both situations appear across the runs [REQ-012.3]
+- [x] #4 Given only level 1 unlocked, When lesson 5's practice runs, Then it deals raise and raise-and-calls cards and is not blocked [REQ-012.3]
+- [x] #5 Given a lesson 4 practice card in BB limpers, When it is shown, Then the answers offered are Check and Raise, and the answer is graded, recorded with mode Lesson and lesson 4's id, and scheduled like an Advanced drill card [REQ-014.2]
+- [x] #6 Given the layout-sweep lesson feedback state, When it renders, Then it uses the real AdvancedFeedback component (or a test fails if AdvancedFeedback's markup diverges from the fixture's Feedback props), so a markup change to lesson feedback is swept
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
 - [ ] #1 The user has reviewed and signed off the text of lessons 4 and 5 (sign-off recorded in the story notes or PR)
-- [ ] #2 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
-- [ ] #3 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
-- [ ] #4 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
-- [ ] #5 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
-- [ ] #6 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
-- [ ] #7 No new request to another origin is added [REQ-049.1]
-- [ ] #8 README or docs updated when a command, setting or behaviour visible to the user changes
-- [ ] #9 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+- [x] #2 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [x] #3 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [x] #4 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [x] #5 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [x] #6 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [x] #7 No new request to another origin is added [REQ-049.1]
+- [x] #8 README or docs updated when a command, setting or behaviour visible to the user changes
+- [x] #9 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -81,4 +81,6 @@ Full spec: doit/TASK-3.7/spec.md
 AC added from TASK-3.6 follow-up (doc-54): the TASK-3.6 sweep fixture passes AdvancedFeedback's props to Feedback and would stay green after an AdvancedFeedback markup change.
 
 Build: lessons 4-5 data + scopes, property/acceptance tests, locked re-pins (Q-3), real AdvancedFeedback lesson sweep fixture + 5 states, one e2e (lesson 5), README; gate PASS; full e2e 42 s. Extra import line in layout-sweep (ANSWER_NAMES, legalAnswers, Answer) for the real-component fixture. DoD#1 pending user.
+
+Judge r1: SPEC-01..10 PASS; SPEC-11 (DoD#1 user sign-off on lesson 4/5 text) NOT PROVEN by design (post-merge user item, spec §11). Verdict 'FAIL' is solely that item; no send-back. DoD#1 left unticked for the user.
 <!-- SECTION:NOTES:END -->
