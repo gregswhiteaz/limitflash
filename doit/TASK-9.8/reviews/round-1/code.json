@@ -1,0 +1,16 @@
+{"reviewer":"code","round":1,
+"rubric":[
+{"item":"SPEC-01..05 correctness","result":"pass"},
+{"item":"SPEC-01..05 test strength","result":"pass"},
+{"item":"SPEC-06 sweep correctness and test strength (AC#2 via reload)","result":"pass"},
+{"item":"SPEC-07 atomic write correctness and test strength","result":"pass"},
+{"item":"SPEC-08 seeding correctness and test strength","result":"pass"},
+{"item":"A-2/A-3 (lesson carry-forward, failed write leaves best) test strength","result":"fail"},
+{"item":"scope","result":"pass"},
+{"item":"concision","result":"pass"},
+{"item":"clarity","result":"pass"}],
+"findings":[
+{"fingerprint":"src/ui/LessonPractice.tsx:lesson-best-carry-untested","severity":"MINOR","file":"src/ui/LessonPractice.tsx","line":80,"issue":"A-2 (lesson answers write bestAfter) and A-3 (failed write leaves the session best unchanged) have no test.","evidence":"best-rank*.test.tsx never mounts LessonPractice or rejects addAnswer through the UI; reverting line 80 to storeAnswer(store, record) fails nothing.","fix":"Add a small test: seeded learner with no stored slot answers a lesson card and readSlot('highestRank') equals the launch rank; and a rejecting addAnswer leaves context best unchanged."},
+{"fingerprint":"e2e/layout-sweep.spec.ts:dynamic-import-seedProgressSlot","severity":"MINOR","file":"e2e/layout-sweep.spec.ts","line":1627,"issue":"seedProgressSlot is loaded with a dynamic import inside open() although the file already statically imports seedAnswers from the same module.","evidence":"'const { seedProgressSlot } = await import(./support/seed-answers)'","fix":"Add seedProgressSlot to the existing static import (one additive line) and drop the dynamic import and its comment."},
+{"fingerprint":"src/ui/stored-progress.tsx:invalid-slot-log-in-initializer","severity":"NIT","file":"src/ui/stored-progress.tsx","line":80,"issue":"console.error runs inside the useState initializer, so StrictMode dev double-invokes it (logged twice).","evidence":"Initializer side effect.","fix":"Acceptable; optionally note it. No change needed."}],
+"summary":"Atomic write is correct: one strict readwrite transaction over answers+progress, sync add throw aborts, get-then-put takes max with the stored value inside the transaction (safe across tabs), invalid slot replaced; memory store clones first so matches. Session best seeded as max(stored,current), bestAfter reads a synchronously updated ref in the serial chain, failed write skips recordAnswer so best is unchanged. Display markup keeps parentElement textContent on the rank strong unchanged, aria-hidden on the dot. No write-order change (best rides on addAnswer). App.test re-pin matches spec. Sweep additions additive; AC#2 uses seed + page.reload. 821 changed lines is slightly over the 800 budget (warn only). Gate run 2 PASS. No BLOCKER or MAJOR."}
