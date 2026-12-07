@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T13:00:00Z'
+updated_date: '2026-12-07T13:07:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -86,4 +86,6 @@ Full spec: doit/TASK-9.1/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Autopilot: Q-1..Q-3 auto-accepted (recommended), see doit/TASK-9.1/qa.md. Re-pins unlocked under their owners.
+
+Build: pure mastery module, Progress screen (Q-1..Q-3) + route, acceptance + unit tests, locked re-pins (Progress entry), one sweep state with seedAnswers helper, README; gate PASS.
 <!-- SECTION:NOTES:END -->

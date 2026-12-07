@@ -1,0 +1,1 @@
+{"skipped": true, "reason": "pure mastery module over the already-loaded, already-validated in-session answers; constant-text React UI; route-table entry; test-only IndexedDB seeding helper under e2e/support; no new storage read path, network, URL parsing or HTML-string rendering", "findings": []}
