@@ -1,0 +1,44 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1, DoD#1",
+    "verification": "acceptance `src/storage/lesson-counted.acceptance.test.ts::lesson practice records are left out of counted answers, accuracy and the total`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#2",
+    "verification": "acceptance `src/storage/lesson-counted.acceptance.test.ts::lesson practice cards do not unlock level 2`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#3",
+    "verification": "acceptance `src/storage/lesson-counted.acceptance.test.ts::only lesson and retry records count as nothing`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#4",
+    "verification": "acceptance `src/storage/lesson-counted.acceptance.test.ts::a lesson Wrong card stays in the history and is dealt due next deck`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#1, AC#3",
+    "verification": "unit `src/core/record/counted-answers.test.ts`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "DoD#2, DoD#3, DoD#4, DoD#5, DoD#6, DoD#8",
+    "verification": "command `npm run lint && npm run typecheck && npm test && test -z \"$(git diff --name-only db462a0 -- src/ui e2e index.html)\"`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-07",
+    "verifies": "DoD#7",
+    "verification": "manual `README.md` review",
+    "status": "pending"
+  }
+]
