@@ -1,0 +1,12 @@
+{"reviewer":"code","round":1,
+"rubric":[
+{"item":"SPEC-01..07 correctness","result":"pass"},
+{"item":"SPEC-01..07 test strength","result":"pass"},
+{"item":"SPEC-08..12 correctness and test strength (incl. SPEC-10 assertions kept, locked re-pin only additive)","result":"pass"},
+{"item":"SPEC-16/17 layout sweep and README","result":"pass"},
+{"item":"scope","result":"pass"},
+{"item":"concision","result":"pass"},
+{"item":"clarity","result":"pass"}],
+"findings":[
+{"fingerprint":"doit/TASK-7.3:line-budget-929-of-800","severity":"NIT","file":"src/ui/deck-run.ts","line":1,"issue":"Changed lines 929 vs budget 800 (gate warn). Source is ~90 lines; overage is in tests.","evidence":"gates/fix-3.json scope budget warn","fix":"None required."}],
+"summary":"No blocking issues. The deck end is correct: ended state blocks answer(), the drill returns DeckComplete so no card, Continue or Enter listener remains. answered follows A-1 (index plus pick shown, total once ended). Lesson refresh calls recordAnswer with the stored schedule and only logs on rejection. The rollover test keeps all its assertions, and the basic-drill-seed re-pin and sweep states are additive."}

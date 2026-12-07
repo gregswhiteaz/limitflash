@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T08:06:00Z'
+updated_date: '2026-12-07T08:13:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -81,4 +81,6 @@ Full spec: doit/TASK-7.3/spec.md
 From TASK-3.2: shared writer storeAnswer(store, record) in src/storage/store-answer.ts (append record, then schedule read-modify-write under basic:<hand>) is already built; reuse it and add the retry skip and save-before-feedback on top. It reads the whole schedules store per answer; a single-key read may be wanted. StoredAnswersContext is not refreshed after lesson practice answers.
 
 AC added from TASK-7.15 follow-up (doc-58, SC-1): lesson practice answers don't refresh the StoredProgressProvider session.
+
+Build: progress line + Deck complete end screen (deck-view.tsx), rollover removed in useDeckRun, lesson practice refreshes session (AC#7), acceptance/unit tests, one e2e (deck-end), 3 sweep states, basic-drill-seed re-pin, README; gate PASS; full e2e 49 s.
 <!-- SECTION:NOTES:END -->
