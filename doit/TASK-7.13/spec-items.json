@@ -3,54 +3,54 @@
     "id": "SPEC-01",
     "verifies": "AC#1",
     "verification": "acceptance `src/ui/deck-size.acceptance.test.tsx::with deck size 10 a Basic drill deals 10 cards, reads 0 / 10 and stores size 10`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-02",
     "verifies": "AC#2",
     "verification": "acceptance `src/ui/deck-size.acceptance.test.tsx::with deck size 50 and 40 Advanced cards due the deck has 50 cards and the first 30 are due`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-03",
     "verifies": "AC#3",
     "verification": "acceptance `src/ui/deck-size.acceptance.test.tsx::changing deck size to 30 during a 20-card deck keeps that deck at 20 and the next deck has 30`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-04",
     "verifies": "AC#4",
     "verification": "acceptance `src/ui/deck-size.acceptance.test.tsx::with deck size 30 an Advanced deck reads 0 / 30 and ends after the 30th card plus its retry`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-05",
     "verifies": "AC#3",
     "verification": "unit `src/ui/deck-drill.test.tsx::a deck size change while a deck is mounted applies only to the next deck`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-06",
     "verifies": "AC#1",
     "verification": "unit `src/ui/deck-drill.test.tsx::an explicit deckSize prop overrides the Settings deck size`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-07",
     "verifies": "DoD#4, DoD#5, DoD#6, DoD#8",
     "verification": "command `npm run build && npx playwright test e2e/layout-sweep.spec.ts -g \"deck size 10 from Settings\"`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-08",
     "verifies": "DoD#1, DoD#2, DoD#3",
     "verification": "command `npm test && npm run lint && npm run typecheck`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-09",
     "verifies": "DoD#7",
     "verification": "command `! grep -n \"until then decks stay 20\" README.md && grep -n \"keeps its size\" README.md`",
-    "status": "pending"
+    "status": "pass"
   }
 ]

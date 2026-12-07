@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T20:13:00Z'
+updated_date: '2026-12-07T20:19:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -43,22 +43,22 @@ Plan key: E07-S11 · Dream: limit-flash
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given Settings deck size 10, When the learner starts a Basic drill, Then the deck has 10 cards, progress reads "0 / 10" and the deck record's size is 10 [REQ-023.1, REQ-057.1]
-- [ ] #2 Given Settings deck size 50 and 40 Advanced cards due, When an Advanced deck starts, Then it has 50 cards of which the first 30 are due cards [REQ-023.1, REQ-025.1]
-- [ ] #3 Given a 20-card deck in progress, When the learner changes deck size to 30 in Settings and returns to the deck, Then the deck still totals 20; and the next deck has 30 cards [REQ-023.1]
-- [ ] #4 Given Settings deck size 30, When the learner starts an Advanced drill, Then the progress reads "0 / 30" and the deck ends after the 30th card (plus any retry cards) [REQ-023.1, REQ-023.2]
+- [x] #1 Given Settings deck size 10, When the learner starts a Basic drill, Then the deck has 10 cards, progress reads "0 / 10" and the deck record's size is 10 [REQ-023.1, REQ-057.1]
+- [x] #2 Given Settings deck size 50 and 40 Advanced cards due, When an Advanced deck starts, Then it has 50 cards of which the first 30 are due cards [REQ-023.1, REQ-025.1]
+- [x] #3 Given a 20-card deck in progress, When the learner changes deck size to 30 in Settings and returns to the deck, Then the deck still totals 20; and the next deck has 30 cards [REQ-023.1]
+- [x] #4 Given Settings deck size 30, When the learner starts an Advanced drill, Then the progress reads "0 / 30" and the deck ends after the 30th card (plus any retry cards) [REQ-023.1, REQ-023.2]
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
-- [ ] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
-- [ ] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
-- [ ] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
-- [ ] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
-- [ ] #6 No new request to another origin is added [REQ-049.1]
-- [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
-- [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+- [x] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [x] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [x] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [x] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [x] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [x] #6 No new request to another origin is added [REQ-049.1]
+- [x] #7 README or docs updated when a command, setting or behaviour visible to the user changes
+- [x] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
 
 ## Implementation Plan
