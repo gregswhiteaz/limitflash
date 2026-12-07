@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T07:03:00Z'
+updated_date: '2026-12-07T07:08:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -81,4 +81,6 @@ Full spec: doit/TASK-7.2/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 From TASK-7.1: schedule keys are 'basic:<hand>' / 'adv:<seat>:<situation>:<hand>'. There is no parseCardKey yet; add it (key to hand and spot) in this task if deck building needs concrete cards from due keys.
+
+Build: src/core/deck/deck.ts (buildBasicDeck, buildAdvancedDeck, dueShare; keys first then dealing on one stream), parseCardKey in schedule.ts, acceptance/property/rules tests (AC#5 0.8 s, AC#6 0.3 s, AC#8 0.2 s under coverage); gate PASS.
 <!-- SECTION:NOTES:END -->

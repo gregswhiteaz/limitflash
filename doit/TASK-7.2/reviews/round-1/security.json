@@ -1,0 +1,1 @@
+{"skipped": true, "reason": "pure src/core deck builder and key parser; no storage, network, URL parsing, DOM or HTML rendering (SPEC-16 grep clean)", "findings": []}
