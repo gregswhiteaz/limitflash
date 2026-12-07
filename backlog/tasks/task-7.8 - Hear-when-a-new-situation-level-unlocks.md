@@ -1,10 +1,11 @@
 ---
 id: TASK-7.8
 title: Hear when a new situation level unlocks
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T06:02:00Z'
+updated_date: '2026-12-07T11:45:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -61,3 +62,20 @@ Plan key: E07-S07 · Dream: limit-flash
 - [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. levelUnlocks (pure) + levelUnlockedText formatter in level.ts
+2. AdvancedDeck replay over session answers; notice in AdvancedFeedback (Q-1) and DeckSummary
+3. Acceptance AC#1-4 + retry threshold, unit tests, two sweep states, README
+4. Gates
+
+Full spec: doit/TASK-7.8/spec.md
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Autopilot: Q-1 auto-accepted (recommended), see doit/TASK-7.8/qa.md. Sweep append unlocked under its owners. AC#1 arithmetic verified (45/50 ≥ 90%).
+<!-- SECTION:NOTES:END -->

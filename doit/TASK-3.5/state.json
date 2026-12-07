@@ -834,6 +834,12 @@
       "event": "unlock",
       "file": "e2e/layout-sweep.spec.ts",
       "reason": "TASK-7.7 Q-1: End deck button added to deck screens; expected button lists re-pinned by value only (or sweep additive), no assertion dropped"
+    },
+    {
+      "t": "2026-12-07T04:45:50",
+      "event": "unlock",
+      "file": "e2e/layout-sweep.spec.ts",
+      "reason": "TASK-7.8 Q-1: append two layout-sweep states (level-unlocked feedback and summary) + import; additive only"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-3.5",
@@ -846,6 +852,7 @@
   },
   "doc_id": "doc-60",
   "relock_pending": [
+    "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
