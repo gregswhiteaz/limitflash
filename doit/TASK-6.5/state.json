@@ -568,7 +568,14 @@
       "skips": 0
     }
   },
-  "history": [],
+  "history": [
+    {
+      "t": "2026-12-06T19:31:25",
+      "event": "unlock",
+      "file": "e2e/layout-sweep.spec.ts",
+      "reason": "TASK-6.6: additive only \u2014 one new 'Basic drill feedback with reason, longest' state"
+    }
+  ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-6.5",
   "spec_sha256": "d3ae40a4bb184ea91b177f52d2ba71548661fd07c330696549c9a388c29b46d9",
   "review_findings": {
@@ -577,5 +584,8 @@
   "judge_results": {
     "1": "PASS"
   },
-  "doc_id": "doc-44"
+  "doc_id": "doc-44",
+  "relock_pending": [
+    "e2e/layout-sweep.spec.ts"
+  ]
 }

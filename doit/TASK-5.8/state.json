@@ -459,6 +459,12 @@
       "event": "unlock",
       "file": "e2e/layout-sweep.spec.ts",
       "reason": "TASK-6.5: additive only \u2014 one new 'Advanced drill feedback with answer lines' state; no check removed"
+    },
+    {
+      "t": "2026-12-06T19:31:24",
+      "event": "unlock",
+      "file": "e2e/layout-sweep.spec.ts",
+      "reason": "TASK-6.6: additive only \u2014 one new 'Basic drill feedback with reason, longest' state"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-5.8",
@@ -473,6 +479,7 @@
   "relock_pending": [
     "src/core/deal/advanced-card.test.ts",
     "src/core/deal/advanced-card.test.ts",
+    "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts"

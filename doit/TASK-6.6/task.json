@@ -1,0 +1,286 @@
+{
+  "id": "TASK-6.6",
+  "title": "Read what a Basic hand's tier means",
+  "status": "To Do",
+  "archived": false,
+  "type": "feature",
+  "priority": "high",
+  "project": null,
+  "assignees": [],
+  "reporter": null,
+  "labels": [
+    "dream-limit-flash"
+  ],
+  "milestone": "m-1",
+  "parentTaskId": "TASK-6",
+  "acceptanceCriteriaCompleted": 0,
+  "acceptanceCriteriaCount": 4,
+  "references": [
+    "dreams/limit-flash/requirements.md"
+  ],
+  "modifiedFiles": [],
+  "ordinal": 63000,
+  "createdAt": "2026-12-06T05:19:00Z",
+  "updatedAt": "2026-12-06T06:02:00Z",
+  "dueDate": null,
+  "isReady": true,
+  "path": "backlog/tasks/task-6.6 - Read-what-a-Basic-hands-tier-means.md",
+  "description": "As a learner, I want a one-sentence reason in Basic feedback that explains the hand's tier, so that I connect each tier to where the hand is played.\n\nPure template: '<Tier>: <definition>.' with the REQ-004.8 definitions: Premium \"re-raises even an early raise\", Strong \"opens from under the gun\", Playable \"opens from the middle seats\", Speculative \"plays only from late seats or behind limpers\", Trash \"folds everywhere\". The tier is the hand's chart tier (not the learner's pick). At most 200 characters, no empty slot, for all 169 Basic cards.\n\n## Requirements covered\n- REQ-021 (Must): Answer feedback \u2014 When the user answers a card, the app shall show the grade, the chart answer, a reason and the chart before the next card.\n- REQ-022 (Must): Reason text \u2014 The app shall build each reason sentence from a template filled with the card's data.\n\nCovers: REQ-021, REQ-022\n\n## Notes\nShare the tier-definition strings with E08-S04's legend.\n\nPlan key: E06-S05 \u00b7 Dream: limit-flash",
+  "dependencies": [
+    "TASK-6.1",
+    "TASK-1.3"
+  ],
+  "dependencyGraph": {
+    "root": "TASK-6.6",
+    "nodes": [
+      {
+        "id": "TASK-6.6",
+        "title": "Read what a Basic hand's tier means",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": 0,
+        "dependentDepth": 0
+      },
+      {
+        "id": "TASK-1.1",
+        "title": "Bootstrap a self-checking project with CI",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 3,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.2",
+        "title": "Read any chart cell from the bundled full-ring chart",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 2,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.3",
+        "title": "Compute every hand's tier from the chart",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 1,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.4",
+        "title": "Grade a Basic tier answer",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 2,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.5",
+        "title": "Provide one seeded random source for every random choice",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 3,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-2.1",
+        "title": "Open Home and start a Basic drill",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 2,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-2.2",
+        "title": "Reach the app on GitHub Pages after every green push to main",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 2,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-4.1",
+        "title": "Deal one Basic card with five tier answers",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 2,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-6",
+        "title": "Learn from each answer",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 1
+      },
+      {
+        "id": "TASK-6.1",
+        "title": "See my Basic answer graded with the hand's tier, then continue",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 1,
+        "dependentDepth": null
+      }
+    ],
+    "edges": [
+      {
+        "from": "TASK-1.2",
+        "to": "TASK-1.1"
+      },
+      {
+        "from": "TASK-1.3",
+        "to": "TASK-1.2"
+      },
+      {
+        "from": "TASK-1.4",
+        "to": "TASK-1.3"
+      },
+      {
+        "from": "TASK-1.5",
+        "to": "TASK-1.1"
+      },
+      {
+        "from": "TASK-2.1",
+        "to": "TASK-1.1"
+      },
+      {
+        "from": "TASK-2.2",
+        "to": "TASK-1.1"
+      },
+      {
+        "from": "TASK-2.2",
+        "to": "TASK-2.1"
+      },
+      {
+        "from": "TASK-4.1",
+        "to": "TASK-1.4"
+      },
+      {
+        "from": "TASK-4.1",
+        "to": "TASK-1.5"
+      },
+      {
+        "from": "TASK-4.1",
+        "to": "TASK-2.1"
+      },
+      {
+        "from": "TASK-6",
+        "to": "TASK-6.6"
+      },
+      {
+        "from": "TASK-6.1",
+        "to": "TASK-1.4"
+      },
+      {
+        "from": "TASK-6.1",
+        "to": "TASK-2.1"
+      },
+      {
+        "from": "TASK-6.1",
+        "to": "TASK-2.2"
+      },
+      {
+        "from": "TASK-6.1",
+        "to": "TASK-4.1"
+      },
+      {
+        "from": "TASK-6.6",
+        "to": "TASK-1.3"
+      },
+      {
+        "from": "TASK-6.6",
+        "to": "TASK-6.1"
+      }
+    ]
+  },
+  "readiness": {
+    "isReady": true,
+    "isBlocked": false,
+    "blockingDependencies": [],
+    "missingDependencies": []
+  },
+  "documentation": [
+    "doc-1",
+    "doc-2"
+  ],
+  "subtasks": [],
+  "acceptanceCriteria": [
+    {
+      "index": 1,
+      "text": "Given a Basic card for a Strong hand, When the feedback is shown, Then the reason is \"Strong: opens from under the gun.\" [REQ-022.2, REQ-021.3]",
+      "checked": false
+    },
+    {
+      "index": 2,
+      "text": "Given AA answered Trash, When the feedback is shown, Then the reason names the hand's tier, \"Premium: re-raises even an early raise.\", not the picked tier [REQ-022.2]",
+      "checked": false
+    },
+    {
+      "index": 3,
+      "text": "Given one hand of each tier, When reasons are built, Then Playable reads \"Playable: opens from the middle seats.\", Speculative \"Speculative: plays only from late seats or behind limpers.\" and Trash \"Trash: folds everywhere.\" [REQ-022.2]",
+      "checked": false
+    },
+    {
+      "index": 4,
+      "text": "Given all 169 hand classes, When every Basic reason is generated, Then each is one sentence of 1-200 characters with no empty slot or placeholder token [REQ-022.3, REQ-021.3]",
+      "checked": false
+    }
+  ],
+  "definitionOfDone": [
+    {
+      "index": 1,
+      "text": "All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI",
+      "checked": false
+    },
+    {
+      "index": 2,
+      "text": "Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]",
+      "checked": false
+    },
+    {
+      "index": 3,
+      "text": "Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]",
+      "checked": false
+    },
+    {
+      "index": 4,
+      "text": "Every new or changed screen passes the axe scan with zero violations [REQ-046.1]",
+      "checked": false
+    },
+    {
+      "index": 5,
+      "text": "Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 \u00d7 667; no story adds its own e2e for these checks [REQ-047.2]",
+      "checked": false
+    },
+    {
+      "index": 6,
+      "text": "No new request to another origin is added [REQ-049.1]",
+      "checked": false
+    },
+    {
+      "index": 7,
+      "text": "README or docs updated when a command, setting or behaviour visible to the user changes",
+      "checked": false
+    },
+    {
+      "index": 8,
+      "text": "Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 \u00d7 44 CSS px in the shared layout sweep [REQ-046.4]",
+      "checked": false
+    }
+  ],
+  "implementationPlan": null,
+  "implementationNotes": null,
+  "comments": [],
+  "finalSummary": null
+}

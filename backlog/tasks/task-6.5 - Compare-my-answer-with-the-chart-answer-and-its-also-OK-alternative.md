@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T02:22:00Z'
+updated_date: '2026-12-07T02:31:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -81,6 +81,8 @@ Full spec: doit/TASK-6.5/spec.md
 From TASK-6.2 spec: Advanced feedback is one row (grade badge + Continue) under the answered card and ends at ~647 px of 667 on the longest line. Adding a reason, chart grid or answer lines below will not fit 375x667; this story's spec must decide the layout (e.g. replace the answer row or a scrolling feedback panel).
 
 Build: chartAnswerText; 'Your answer'/'Chart' lines in Advanced feedback before the reason; additive sweep state; README; gate PASS
+
+TASK-6.6: e2e/layout-sweep.spec.ts unlocked for one additive sweep state.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
