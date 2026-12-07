@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T15:30:00Z'
+updated_date: '2026-12-07T15:35:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -83,4 +83,6 @@ Full spec: doit/TASK-9.2/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Autopilot: Q-1..Q-3 auto-accepted (recommended), see doit/TASK-9.2/qa.md. No locked re-pins, no sweep change.
+
+Build: rank.ts (RANK_RULES data, evaluateRank, rankOf, meetsPercent on raw ratio), isAdvancedCard export, Progress Rank section, tests, README; gate PASS. Deviations: data-part="rank" also used by PlayingCard, so tests scope to strong[data-part="rank"]; spec's 'levels [1,2,3]' with 100 BTN raises is really [1..4] (level 4 also unlocks) — rank outcomes unchanged, tests assert real values.
 <!-- SECTION:NOTES:END -->

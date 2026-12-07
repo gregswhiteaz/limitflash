@@ -1,0 +1,1 @@
+{"skipped": true, "reason": "pure rank logic over existing records plus a static Progress text line; no new storage, network, URL parsing or HTML-string rendering", "findings": []}
