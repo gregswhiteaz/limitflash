@@ -700,6 +700,12 @@
       "event": "unlock",
       "file": "e2e/layout-sweep.spec.ts",
       "reason": "TASK-6.7: append one sweep state (tallest Basic feedback with tier grid); additive only"
+    },
+    {
+      "t": "2026-12-07T09:44:07",
+      "event": "unlock",
+      "file": "e2e/layout-sweep.spec.ts",
+      "reason": "TASK-9.4 A-5: append 3 recall expects to 'Progress with seeded history' check; additive only"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-6.3",
@@ -712,6 +718,7 @@
   },
   "doc_id": "doc-43",
   "relock_pending": [
+    "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",

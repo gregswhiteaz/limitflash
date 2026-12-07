@@ -1,10 +1,11 @@
 ---
 id: TASK-9.4
 title: See how well I recall cards I once missed
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T06:02:00Z'
+updated_date: '2026-12-07T16:44:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -63,3 +64,19 @@ Plan key: E09-S03 · Dream: limit-flash
 - [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. src/core/recall/recall.ts: pure missed-card recall over full history (cardKey identity, retry skipped, lesson Wrongs count, each answer at most one review)
+2. Progress: 'Missed-card recall' section after Mastery with figure and 80% target (Q-1)
+3. Acceptance + unit tests (AC#1-8), 3 additive sweep expects, README; gates
+
+Full spec: doit/TASK-9.4/spec.md
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Autopilot: Q-1..Q-2 auto-accepted (recommended), see doit/TASK-9.4/qa.md. First target display on Progress (80%).
+<!-- SECTION:NOTES:END -->
