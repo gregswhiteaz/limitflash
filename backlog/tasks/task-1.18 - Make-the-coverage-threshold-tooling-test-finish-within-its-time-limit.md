@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-07T21:35:00Z'
-updated_date: '2026-12-07T22:11:00Z'
+updated_date: '2026-12-07T22:18:00Z'
 labels:
   - follow-up
   - dream-limit-flash
@@ -47,4 +47,6 @@ Full spec: doit/TASK-1.18/spec.md
 AC#4 added during spec: commands.test.ts npm-test cases are at 164-177 s of the 180 s limit on CI and will time out next; same cause and fix, so handled here rather than as a follow-up of a follow-up.
 
 Build: sandbox CONFIG_DIRS + dirs param; coverage.test and commands.test npm-test cases on config-only sandbox (re-pins per spec §5, nothing dropped). Local tooling 196.5 s -> 71.7 s; coverage 66.0 -> 1.19 s; npm-test-fails 39.2 -> 0.75 s; excludes 20.3 -> 0.93 s. Gate PASS.
+
+Branch Tooling run 47931407506: timings fixed on CI (coverage 2.3 s, npm-test-fails 1.4 s, excludes 1.7 s) but the added probe-count assertion failed on ANSI-coloured CI output; fixed with stripVTControlCharacters (assertion kept). Gate PASS.
 <!-- SECTION:NOTES:END -->
