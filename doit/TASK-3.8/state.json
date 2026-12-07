@@ -5,13 +5,25 @@
   "base_commit": "65fde3d3c942365e33f288037710b9b0395c25d4",
   "started": "2026-12-06T23:30:18",
   "review_round": 1,
-  "judge_round": 0,
+  "judge_round": 1,
   "sendbacks": 0,
   "gate_runs": 2,
   "questions": 0,
   "assumptions": 0,
   "escalations": 0,
-  "item_failures": {},
+  "item_failures": {
+    "SPEC-01": 0,
+    "SPEC-02": 0,
+    "SPEC-03": 0,
+    "SPEC-04": 0,
+    "SPEC-05": 0,
+    "SPEC-06": 0,
+    "SPEC-07": 0,
+    "SPEC-08": 0,
+    "SPEC-09": 0,
+    "SPEC-10": 0,
+    "SPEC-11": 1
+  },
   "locked_tests": {
     "e2e/layout-sweep.spec.ts": "1834929af34fddb9adbf52484d89dad790114c871de48ee83027a832a20700ea",
     "e2e/lesson-blinds.spec.ts": "0677b18be9d34d0a316dfd485ef76e667c8d12d83cf471339e4b28dfcc890a07",
@@ -736,5 +748,8 @@
   "spec_sha256": "4bb29b046be56eb814c06d58fc6a3f2959d0a45553ddc140a60b17ea0347e3a7",
   "review_findings": {
     "1": 0
+  },
+  "judge_results": {
+    "1": "FAIL"
   }
 }

@@ -3,66 +3,66 @@
     "id": "SPEC-01",
     "verifies": "AC#1, DoD#2",
     "verification": "acceptance `src/ui/Learn.reraise-blinds-practice.test.tsx::the Learn screen lists all 7 lessons in order and lessons 6 and 7 end in Start practice after 4 pages`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-02",
     "verifies": "AC#2, DoD#2",
     "verification": "acceptance `src/core/lesson/lessons-6-7.content.test.ts::lessons 6 and 7 have 3 to 6 pages of at most 120 words, chart examples from their own situations, and only structured references that match the chart`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-03",
     "verifies": "AC#3, DoD#2",
     "verification": "acceptance `src/core/lesson/reraise-blinds-practice.test.ts::with a fixed seed 1,000 practice runs of lesson 6 each deal 5 distinct cards in drillable re-raise or re-raise-not-mine spots and both situations appear`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-04",
     "verifies": "AC#4, DoD#2",
     "verification": "acceptance `src/core/lesson/reraise-blinds-practice.test.ts::with a fixed seed 1,000 practice runs of lesson 7 each deal 5 distinct blind-defence cards with the learner in SB or BB and both situations appear`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-05",
     "verifies": "AC#3, DoD#2",
     "verification": "acceptance `src/ui/Learn.reraise-blinds-practice.test.tsx::with only level 1 unlocked lesson 6's practice deals re-raise and re-raise-not-mine cards and is not blocked`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-06",
     "verifies": "AC#3, DoD#2",
     "verification": "acceptance `src/ui/Learn.reraise-blinds-practice.test.tsx::a lesson 6 card JJ in BB re-raise is graded, recorded and scheduled under adv:BB:re-raise:JJ`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-07",
     "verifies": "AC#5, DoD#2",
     "verification": "acceptance `e2e/lesson-blinds.spec.ts::on a fresh profile with only level 1 unlocked finishing lesson 7's practice records its answers under lesson-7 and ticks it on Learn`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-08",
     "verifies": "DoD#5, DoD#6, DoD#7, DoD#9",
     "verification": "acceptance `e2e/layout-sweep.spec.ts::Playing the blinds practice card passes the layout sweep`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-09",
     "verifies": "AC#3, AC#4",
     "verification": "unit `src/core/lesson/reraise-blinds-practice.test.ts::lessons 6 and 7 have their own practice scopes and deal deterministically per seed`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-10",
     "verifies": "DoD#3, DoD#4, DoD#8",
     "verification": "command `npm run lint && npm run typecheck && npm test`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-11",
     "verifies": "DoD#1",
     "verification": "manual \u2014 post-merge user item, not judge-provable. Compare `src/core/lesson/lessons.ts` lesson-6/lesson-7 against spec \u00a75; confirm qa.md Q-1 and the PR body quote. User sign-off is checked after merge.",
-    "status": "pending"
+    "status": "fail"
   }
 ]

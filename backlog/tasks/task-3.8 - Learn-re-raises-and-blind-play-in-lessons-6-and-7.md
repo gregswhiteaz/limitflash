@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T06:45:00Z'
+updated_date: '2026-12-07T06:51:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -44,24 +44,24 @@ Plan key: E03-S08 · Dream: limit-flash
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given the Learn screen, When it opens, Then it lists exactly 7 lessons in this order: 1 Hand tiers, 2 Position and seat groups, 3 Folded to you, 4 Behind limpers, 5 Facing a raise, 6 Re-raises, 7 Playing the blinds [REQ-012.1]
-- [ ] #2 Given lessons 6 and 7, When the content test runs, Then each has 3 to 6 pages, no page over 120 words, at least one chart example, and every example is a structured reference whose stated action matches the chart [REQ-012.2, REQ-013.1, REQ-013.2]
-- [ ] #3 Given a fixed seed, When lesson 6's practice is run 1,000 times (property test), Then every run deals 5 Advanced cards, all in drillable re-raise or re-raise-not-mine spots, and both situations appear across the runs [REQ-012.3]
-- [ ] #4 Given a fixed seed, When lesson 7's practice is run 1,000 times (property test), Then every run deals 5 Advanced cards, each with the user in SB or BB in a blind-defence-early or blind-defence spot, and both situations appear across the runs [REQ-012.3]
-- [ ] #5 Given only level 1 unlocked, When lesson 7's practice is finished (e2e), Then its answers are recorded with lesson 7's id and the Learn screen shows lesson 7 with a tick [REQ-012.3, REQ-012.4, REQ-014.2]
+- [x] #1 Given the Learn screen, When it opens, Then it lists exactly 7 lessons in this order: 1 Hand tiers, 2 Position and seat groups, 3 Folded to you, 4 Behind limpers, 5 Facing a raise, 6 Re-raises, 7 Playing the blinds [REQ-012.1]
+- [x] #2 Given lessons 6 and 7, When the content test runs, Then each has 3 to 6 pages, no page over 120 words, at least one chart example, and every example is a structured reference whose stated action matches the chart [REQ-012.2, REQ-013.1, REQ-013.2]
+- [x] #3 Given a fixed seed, When lesson 6's practice is run 1,000 times (property test), Then every run deals 5 Advanced cards, all in drillable re-raise or re-raise-not-mine spots, and both situations appear across the runs [REQ-012.3]
+- [x] #4 Given a fixed seed, When lesson 7's practice is run 1,000 times (property test), Then every run deals 5 Advanced cards, each with the user in SB or BB in a blind-defence-early or blind-defence spot, and both situations appear across the runs [REQ-012.3]
+- [x] #5 Given only level 1 unlocked, When lesson 7's practice is finished (e2e), Then its answers are recorded with lesson 7's id and the Learn screen shows lesson 7 with a tick [REQ-012.3, REQ-012.4, REQ-014.2]
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
 - [ ] #1 The user has reviewed and signed off the text of lessons 6 and 7 (sign-off recorded in the story notes or PR)
-- [ ] #2 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
-- [ ] #3 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
-- [ ] #4 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
-- [ ] #5 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
-- [ ] #6 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
-- [ ] #7 No new request to another origin is added [REQ-049.1]
-- [ ] #8 README or docs updated when a command, setting or behaviour visible to the user changes
-- [ ] #9 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+- [x] #2 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [x] #3 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [x] #4 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [x] #5 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [x] #6 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [x] #7 No new request to another origin is added [REQ-049.1]
+- [x] #8 README or docs updated when a command, setting or behaviour visible to the user changes
+- [x] #9 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -79,4 +79,6 @@ Full spec: doit/TASK-3.8/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Build: lessons 6-7 data + scopes, property/acceptance tests, locked re-pins (Q-2), 6 appended sweep states, one e2e (lesson 7), README; gate PASS; full e2e 47 s. DoD#1 pending user.
+
+Judge r1: SPEC-01..10 PASS, no findings; SPEC-11 (DoD#1 user sign-off on lesson 6/7 text) NOT PROVEN by design (post-merge user item). Verdict 'FAIL' is solely that item; no send-back. DoD#1 left unticked for the user.
 <!-- SECTION:NOTES:END -->
