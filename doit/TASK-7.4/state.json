@@ -4,7 +4,7 @@
   "branch": "doit/TASK-7.4",
   "base_commit": "34bffd63a44864a3c89205064d19b98938826570",
   "started": "2026-12-07T01:58:36",
-  "review_round": 1,
+  "review_round": 2,
   "judge_round": 0,
   "sendbacks": 0,
   "gate_runs": 4,
@@ -822,7 +822,8 @@
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-7.4",
   "spec_sha256": "058663c39daaabff006ad9003d7fd68b6d1d2a18ca71ccd87e22f4ff8bb6f45c",
   "review_findings": {
-    "1": 1
+    "1": 1,
+    "2": 0
   },
   "brief_history": {
     "src/ui/deck-view.tsx:tap-guard-attribute-flakes-locked-innerhtml-test": [

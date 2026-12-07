@@ -1,0 +1,15 @@
+{"reviewer":"code","round":2,
+"rubric":[
+{"item":"round-1 MAJOR tap-guard-attribute-flakes-locked-innerhtml-test fixed","result":"pass"},
+{"item":"A-6 correctness (detail>0 ignored within 500 ms, keyboard passes)","result":"pass"},
+{"item":"A-6 test strength (deck-drill.test.tsx:575-597)","result":"pass"},
+{"item":"no regression (r1 MINORs addressed, gates fix-4 no fails)","result":"pass"},
+{"item":"scope","result":"pass"},
+{"item":"concision","result":"pass"},
+{"item":"clarity","result":"pass"}],
+"findings":[
+{"fingerprint":"src/ui/deck-view.tsx:local-isguardedtap-duplicates-tap-guard-name","severity":"NIT","file":"src/ui/deck-view.tsx","line":56,
+"issue":"Local isGuardedTap shares its name with the export in tap-guard.ts, which has different semantics.",
+"evidence":"tap-guard.ts is still used by BasicDrill and AdvancedDrill.",
+"fix":"Optionally rename to isEarlyTap."}],
+"summary":"DeckSummary now holds a useRef flag cleared by a 500 ms timer, so the DOM carries no guard attribute and the CSS rule is gone. The locked innerHTML test can no longer flake. Clicks with detail>0 are ignored on both Another deck and Home while the flag is set, and detail 0 passes. The test sends detail 1 and 2 on the last Continue, then detail 1 and detail 0 on Another deck, so it would fail if the guard broke. The shadowed const was renamed and the identity-dedup comment was added. No regressions found."}

@@ -1,0 +1,1 @@
+{"skipped": true, "reason": "round-2 fix only changes the in-memory tap-guard mechanism (ref flag instead of DOM attribute), a rename and a comment; no storage, network, URL parsing or HTML rendering change", "findings": []}
