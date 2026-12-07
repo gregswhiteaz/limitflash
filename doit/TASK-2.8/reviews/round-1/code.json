@@ -1,0 +1,16 @@
+{"reviewer":"code","round":1,
+"rubric":[
+{"item":"SPEC-01 correctness","result":"pass"},{"item":"SPEC-01 test strength","result":"pass"},
+{"item":"SPEC-02 correctness","result":"pass"},{"item":"SPEC-02 test strength","result":"pass"},
+{"item":"SPEC-03 correctness","result":"pass"},{"item":"SPEC-03 test strength","result":"pass"},
+{"item":"SPEC-04 correctness","result":"pass"},{"item":"SPEC-04 test strength","result":"pass"},
+{"item":"SPEC-05 correctness","result":"pass"},{"item":"SPEC-05 test strength","result":"pass"},
+{"item":"SPEC-06 correctness","result":"pass"},{"item":"SPEC-06 test strength","result":"pass"},
+{"item":"SPEC-07 correctness","result":"pass"},{"item":"SPEC-07 test strength","result":"pass"},
+{"item":"SPEC-09 correctness","result":"pass"},
+{"item":"scope","result":"pass"},{"item":"concision","result":"pass"},{"item":"clarity","result":"pass"}],
+"findings":[
+{"fingerprint":"tests/privacy/privacy-build.acceptance.test.ts:allowed-url-parse-throws","severity":"MINOR","file":"tests/privacy/privacy-build.acceptance.test.ts","line":47,"issue":"allowedUrl calls new URL(url) on any regex match; a future bundle string like 'https://${x}' could make it throw a TypeError instead of reporting a finding.","evidence":"URL_PATTERN matches any https?:// followed by non-space chars; new URL is unguarded.","fix":"Use url.startsWith('http://www.w3.org/') || url.startsWith('https://www.w3.org/') || url.startsWith('https://react.dev/errors/') (no parsing)."},
+{"fingerprint":"tests/privacy/privacy-build.acceptance.test.ts:full-build-in-default-npm-test","severity":"MINOR","file":"tests/privacy/privacy-build.acceptance.test.ts","line":76,"issue":"A full production build runs in the default npm test group with a 30s hook timeout and imports sandbox helpers from tests/tooling/support. Placement is dictated by the spec, but the timeout could flake on a loaded CI box.","evidence":"vite.config.ts default group includes tests/**; only tests/tooling is excluded.","fix":"Raise the beforeAll timeout (e.g. 60_000) if it ever flakes; no move needed."},
+{"fingerprint":"e2e/privacy.spec.ts:size-over-budget","severity":"NIT","file":"e2e/privacy.spec.ts","line":1,"issue":"480 changed lines vs 380 budget (gate warn, under the 760 fail line); the overage is mostly the two test files.","evidence":"gates/fix-2.json scope budget warn.","fix":"None required."}],
+"summary":"All SPEC items implemented and tests can fail. CSP plugin sits before precachePlugin, uses a single split anchor and throws unless there is exactly one; the directive list matches D-1 exactly. bypassCSP is true globally; privacy.spec and the deployed block set it false, and the negative control (bypassCSP true) proves the probe succeeds. SPEC-03 covers every route via homeEntries(ROUTES); the Discard branch is followed by a mandatory heading assertion, so it cannot hide a failure. The build scan allow-lists only the w3.org host and the react.dev/errors/ prefix. deployed.spec.ts change is one additive describe block. One new e2e file, no CI scripts, tooling group untouched apart from adding tools/privacy to the sandbox dirs. No blockers or majors."}

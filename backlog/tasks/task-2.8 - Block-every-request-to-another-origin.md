@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T20:33:00Z'
+updated_date: '2026-12-07T20:42:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -78,4 +78,6 @@ From TASK-2.3: the CSP must allow the PWA manifest and icons (manifest-src 'self
 From TASK-2.4: the service worker /limitflash/sw.js needs CSP worker-src 'self' (or script-src 'self' as the fallback). The CSP plugin must rewrite index.html in transformIndexHtml, before precachePlugin's closeBundle hashes the build; otherwise the precache version will not match the deployed HTML.
 
 Autopilot: Q-1..Q-3 auto-accepted (recommended), see doit/TASK-2.8/qa.md. deployed.spec.ts re-pinned additively under TASK-2.2.
+
+Build: tools/privacy/csp-plugin.ts (Q-1 CSP via transformIndexHtml before precache), Playwright global bypassCSP, e2e/privacy.spec.ts (route journey + blocking probe with negative control), build-scan acceptance test, deployed.spec CSP block, README; gate PASS (scope ~480 lines vs 380, warning).
 <!-- SECTION:NOTES:END -->
