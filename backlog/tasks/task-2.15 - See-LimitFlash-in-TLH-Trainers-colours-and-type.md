@@ -4,7 +4,7 @@ title: See LimitFlash in TLH Trainer's colours and type
 status: To Do
 assignee: []
 created_date: '2026-12-06T05:30:00Z'
-updated_date: '2026-12-07T01:39:00Z'
+updated_date: '2026-12-07T12:49:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -48,6 +48,7 @@ Plan key: E02-S15 · Dream: limit-flash
 - [ ] #3 Given Home, When a visual snapshot is taken at 375 x 667 and 1280 x 800, Then it matches the approved baseline snapshot [REQ-050.1]
 - [ ] #4 Given the production build, When it is scanned, Then it loads no web font file and no font from another origin [REQ-050.1, REQ-049.1]
 - [ ] #5 Given the grade badge colours added by TASK-6.2 (Correct #2f6fe0, Acceptable #9a5b00, Wrong #a3151c in src/ui/app.css), When the palette tokens are introduced, Then the badges take their colours from the token file and still pass WCAG AA contrast with white text
+- [ ] #6 Given the chart action tokens added by TASK-8.1 (--action-raise #b42318, --action-call #1d6b3a, --action-fold #dfe2e6 in src/ui/app.css, with their cell text colours), When the TLH palette is applied, Then each cell's letter keeps at least 4.5:1 contrast on its action colour and the three action colours stay distinct from each other and from the page background [REQ-046.1]
 <!-- AC:END -->
 
 ## Definition of Done
@@ -66,4 +67,6 @@ Plan key: E02-S15 · Dream: limit-flash
 
 <!-- SECTION:NOTES:BEGIN -->
 AC added from TASK-6.2 follow-up (grade colours live in app.css until tokens exist).
+
+AC#6 added from TASK-8.1 follow-up (chart action tokens under the dark palette).
 <!-- SECTION:NOTES:END -->

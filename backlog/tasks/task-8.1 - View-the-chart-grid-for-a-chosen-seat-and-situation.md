@@ -1,11 +1,11 @@
 ---
 id: TASK-8.1
 title: View the chart grid for a chosen seat and situation
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T12:48:00Z'
+updated_date: '2026-12-07T12:49:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -18,6 +18,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-69
 parent_task_id: TASK-8
 priority: high
 type: feature
@@ -88,4 +89,12 @@ AC#2 reworded under Q-4 (autopilot, auto-accepted): UTG+1 raise-and-calls is not
 Autopilot: Q-1..Q-4 auto-accepted (recommended), see doit/TASK-8.1/qa.md. Re-pins unlocked under TASK-5.8, 7.6, 3.1, 4.1, 6.1 and sweep owners.
 
 Build: chart-grid.ts (pure), ChartGrid table + Chart screen with Seat/Situation selects, action colour tokens, Chart route, acceptance + unit tests, locked re-pins (Chart entry), one sweep state, README; gate PASS.
+
+Follow-up: TASK-2.15 AC#6 added (chart action-token contrast under the TLH palette). REQ-029 tap/fit already owned by TASK-8.2 AC#1.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added the Chart screen (#/chart, Home position 5): seat and situation selects, a 13x13 table with action letters, colours, borderline marks and spoken cell text. The grid is a separate component that TASK-6.4 can reuse. Verified: npm test 625 passed, Playwright 396 passed, judge PASS 13/13 in Chromium and WebKit at 320/375 px, all 47 spots x 169 cells matched the TSV, axe 0 violations. Assumptions A-1..A-4 to review; AC#2 was reworded (Q-4). Five locked tests were re-pinned by appending the Chart entry only. Follow-ups: re-check action-token contrast under TASK-2.15; the REQ-029 fit criterion belongs to TASK-8.2.
+<!-- SECTION:FINAL_SUMMARY:END -->
