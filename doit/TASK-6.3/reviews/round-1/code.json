@@ -1,0 +1,4 @@
+{"reviewer":"code","round":1,
+"rubric":[{"item":"SPEC-01..12 correctness","result":"pass"},{"item":"SPEC-01..12 test strength","result":"pass"},{"item":"scope","result":"pass"},{"item":"concision","result":"pass"},{"item":"clarity","result":"pass"}],
+"findings":[{"fingerprint":"README.md:long-line","severity":"NIT","file":"README.md","line":118,"issue":"One README line runs past the wrap width of its paragraph.","evidence":"Continue, a tap on the feedback, or Enter or Space deals the next Advanced card from the screen's seeded","fix":"Re-wrap the paragraph."}],
+"summary":"Implementation matches spec; sweep change is purely additive (no removed lines); gates PASS (320 tests, lint, typecheck)."}
