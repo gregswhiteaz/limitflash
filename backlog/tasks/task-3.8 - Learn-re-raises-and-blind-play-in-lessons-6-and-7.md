@@ -1,11 +1,11 @@
 ---
 id: TASK-3.8
 title: Learn re-raises and blind play in lessons 6 and 7
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T06:51:00Z'
+updated_date: '2026-12-07T06:52:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -19,6 +19,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-56
 parent_task_id: TASK-3
 priority: high
 type: feature
@@ -82,3 +83,9 @@ Build: lessons 6-7 data + scopes, property/acceptance tests, locked re-pins (Q-2
 
 Judge r1: SPEC-01..10 PASS, no findings; SPEC-11 (DoD#1 user sign-off on lesson 6/7 text) NOT PROVEN by design (post-merge user item). Verdict 'FAIL' is solely that item; no send-back. DoD#1 left unticked for the user.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Lessons 6 (Re-raises) and 7 (Playing the blinds) added as data with Advanced practice scopes, so Learn lists all 7 lessons. Verified: npm test 412 passed, full e2e 298 passed, 6 new layout-sweep states, judge r1 SPEC-01..10 PASS, code review no findings. AWAITING USER: DoD#1 sign-off on lesson text (auto-accepted Q-1). Assumptions A-1..A-9 to review (lesson 6 re-raise about 56%, lesson 7 50/50; locked re-pins incl. fake no-practice lesson to 99, Q-2). No follow-ups.
+<!-- SECTION:FINAL_SUMMARY:END -->
