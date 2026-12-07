@@ -1,11 +1,11 @@
 ---
 id: TASK-6.3
 title: Read why the chart plays an Advanced hand this way
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T02:04:00Z'
+updated_date: '2026-12-07T02:05:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -17,6 +17,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-43
 parent_task_id: TASK-6
 priority: high
 type: feature
@@ -85,3 +86,9 @@ Build: pure reason module (advancedReason, handWords); reason in Advanced feedba
 
 TASK-6.4 notes updated about the grid fit budget.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Advanced feedback now shows one reason sentence (situation, seat with group, chart action word, hand in words), e.g. 'Facing a raise in HJ (Middle), re-raise with ace-king suited.', built by the pure advancedReason in src/core/reason/reason.ts. The table diagram hides once a card is answered so the card fits 375x667 (491 px). Verified: npm test 81 files / 320 tests, lint and typecheck clean, e2e 164 passed / 0 failed (new sweep state in 6 projects), judge round 1 PASS. Review: assumptions Q-1 (table hides after answer, reason under badge row), Q-2 situation phrases and Q-3 action words (cap, complete, check) are user-visible wording, auto-accepted. Layout sweep was unlocked under 8 owners for one additive state. Follow-ups: TASK-6.4 notes on grid fit budget; README NIT not tracked.
+<!-- SECTION:FINAL_SUMMARY:END -->
