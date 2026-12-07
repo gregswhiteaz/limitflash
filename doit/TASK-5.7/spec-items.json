@@ -1,0 +1,80 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1",
+    "verification": "acceptance `src/core/deal/level-deal.test.ts::with only level 1 unlocked 10,000 dealt cards are all unopened`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#2",
+    "verification": "acceptance `src/core/deal/level-deal.test.ts::with levels 1 to 3 unlocked 10,000 cards are unopened, limpers or raise and each occurs`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#3",
+    "verification": "acceptance `src/core/deal/level-deal.test.ts::with all six levels unlocked 10,000 cards cover all 8 situations and no excluded spot`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#4",
+    "verification": "acceptance `src/core/deal/level-deal.test.ts::after 45 of the last 50 level-1 answers are Correct the next 1,000 cards include limpers and nothing from levels 3 to 6`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#5",
+    "verification": "acceptance `src/core/deal/level-deal.test.ts::the same seed deals the same 100 cards with the same spots, hands, suits and prior actions`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "AC#1, AC#4",
+    "verification": "acceptance `src/ui/AdvancedDrill.levels.test.tsx::the drill screen deals 50 unopened cards on a fresh install and limpers cards once 45 of the last 50 level-1 answers are Correct`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-07",
+    "verifies": "AC#1, AC#4",
+    "verification": "acceptance `src/ui/AdvancedDrill.levels.test.tsx::the drill deals from the levels unlocked by the answers stored on the device`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-08",
+    "verifies": "AC#1, DoD#3",
+    "verification": "unit `src/core/deal/level-deal-rules.test.ts::with level 1 only the level dealer makes the same cards as the unopened dealer`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-09",
+    "verifies": "AC#3, DoD#3",
+    "verification": "unit `src/core/deal/level-deal-rules.test.ts::the group and level filter narrows the drillable spots and an empty choice throws`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-10",
+    "verifies": "AC#6, AC#7",
+    "verification": "unit `src/ui/AdvancedDrill.levels-rules.test.tsx::the layout fixtures are dealable cards with the longest raise and re-raise lines`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-11",
+    "verifies": "AC#6, AC#7, DoD#1, DoD#4, DoD#5, DoD#6, DoD#8",
+    "verification": "command `npx playwright test e2e/layout-sweep.spec.ts`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-12",
+    "verifies": "DoD#7",
+    "verification": "manual `grep -n \"level-deal.ts\" README.md` shows the sentence, and `grep -n \"once level unlocking\" README.md` finds nothing",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-13",
+    "verifies": "DoD#1, DoD#2, DoD#3",
+    "verification": "command `npm run lint && npm run typecheck && npm test`",
+    "status": "pending"
+  }
+]
