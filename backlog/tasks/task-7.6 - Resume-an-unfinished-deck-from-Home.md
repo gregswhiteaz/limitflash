@@ -4,7 +4,7 @@ title: Resume an unfinished deck from Home
 status: To Do
 assignee: []
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T09:08:00Z'
+updated_date: '2026-12-07T09:47:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -66,4 +66,6 @@ Plan key: E07-S08 · Dream: limit-flash
 
 <!-- SECTION:NOTES:BEGIN -->
 From TASK-7.4 (Q-2): a finished deck leaves the unfinished slot at position 20/20; offer Resume only when the slot's deck record is in-progress and position < total. SC-2: Back to Home → drill right after a deck end uses a separate write chain (pre-existing race) — resume logic must tolerate it.
+
+From TASK-7.5 (Q-3): slot retries = [{ index, key, cards, prior }] (index = played position; cards stays the base deck; position counts played cards). On resume validate: ascending, in range, at most 5, valid key and codes for the hand.
 <!-- SECTION:NOTES:END -->

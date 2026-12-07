@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T09:08:00Z'
+updated_date: '2026-12-07T09:47:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -86,6 +86,8 @@ AC added from TASK-7.15 follow-up (doc-58, SC-1): lesson practice answers don't 
 Build: progress line + Deck complete end screen (deck-view.tsx), rollover removed in useDeckRun, lesson practice refreshes session (AC#7), acceptance/unit tests, one e2e (deck-end), 3 sweep states, basic-drill-seed re-pin, README; gate PASS; full e2e 49 s.
 
 TASK-7.4 (auto-accepted): deck-end.spec re-pinned — the end screen now has the 'Another deck' button (toHaveText(['Another deck']) instead of toHaveCount(0)).
+
+TASK-7.5 (auto-accepted): locked test(s) re-pinned for the retry flag (record v2 / DB v2) and retry play order, or a sweep state appended; no assertion dropped (see doit/TASK-7.5/qa.md).
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

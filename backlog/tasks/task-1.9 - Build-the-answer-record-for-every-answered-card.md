@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T11:27:00Z'
+updated_date: '2026-12-07T09:47:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -84,6 +84,8 @@ From TASK-1.11 (spec A-2): name the answer record's fields grade and timedOut so
 Build: src/core/record/answer-record.ts (AnswerRecord schemaVersion 1, 14 keys; buildAnswerRecord grades via gradeBasic/gradeAdvanced; time-out = 'Time-out'/Wrong/not Major); FULL_RING_CHART_VERSION exported. Gate PASS. SPEC-10: branch CI 47643295346 green on c0147b6. SPEC-11: scope/network/clock check exit 0.
 
 Step 6a: TASK-2.7 AC#9 added (revalidate records read back from storage); TASK-7.5 note added (retry flag + schemaVersion). Unknown mode, echo cut, check order and answerMs bounds are below the bar (doc-21).
+
+TASK-7.5 (auto-accepted): locked test(s) re-pinned for the retry flag (record v2 / DB v2) and retry play order, or a sweep state appended; no assertion dropped (see doit/TASK-7.5/qa.md).
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

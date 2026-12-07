@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T08:06:00Z'
+updated_date: '2026-12-07T09:47:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -92,6 +92,8 @@ TASK-6.11 Q-1 (auto-accepted): locked e2e click(s) right after Continue switched
 TASK-7.15 (auto-accepted): locked e2e re-pinned to deck-order expected values (drill routes now deal 20-card decks); no assertion removed.
 
 TASK-7.3 (auto-accepted): basic-drill-seed e2e re-pinned for the deck end after card 20 (asserts Deck complete, reopens drill); expected codes and every assertion kept.
+
+TASK-7.5 (auto-accepted): locked test(s) re-pinned for the retry flag (record v2 / DB v2) and retry play order, or a sweep state appended; no assertion dropped (see doit/TASK-7.5/qa.md).
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

@@ -1,10 +1,11 @@
 ---
 id: TASK-7.5
 title: Retry a card I got wrong later in the same deck
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T08:17:00Z'
+updated_date: '2026-12-07T09:47:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -51,8 +52,9 @@ Plan key: E07-S06 · Dream: limit-flash
 - [ ] #5 Given a retry card, When it is answered, Then its grade feedback is shown and the summary lists it marked "Retry" with its grade [REQ-023.5]
 - [ ] #6 Given a 10-card deck with 9 Correct and 1 Wrong whose retry is answered Wrong in 9.0 s while every other answer takes 1.0 s, When the summary shows, Then accuracy reads "90.0%", Correct 9, Acceptable 0, Wrong 1, Major 0 and median answer time "1.0 s", and the retry is listed separately marked "Retry" [REQ-023.5, REQ-023.7, REQ-027.1]
 - [ ] #7 Given a card that went to box 1 when answered Wrong, When its retry is answered Correct, Then the card stays in box 1 with the same due time [REQ-023.5]
-- [ ] #8 Given level 1 is newest with 49 counted level-1 answers all Correct, When a level-1 retry card is answered Correct, Then that answer is stored with the retry flag, it does not move the level-unlock window, level 2 stays locked and the next Advanced deck still deals only level-1 cards [REQ-019.3, REQ-023.5]
+- [ ] #8 Given level 1 is newest with 45 counted level-1 answers all Correct, When a deck's level-1 card 1 is answered Wrong, cards 2-4 Correct and its level-1 retry Correct, Then the retry answer is stored with the retry flag, it does not move the level-unlock window (49 counted answers), level 2 stays locked and the next Advanced deck still deals only level-1 cards [REQ-019.3, REQ-023.5]
 - [ ] #9 Given 6 time-out answers and 44 Correct answers as the last 50 cards on the newest level, When the unlocked levels are computed, Then the next level stays locked (time-outs count as Wrong even if a record carries a credited grade) [REQ-019.2]
+Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- AC:END -->
 
 ## Definition of Done
@@ -68,6 +70,18 @@ Plan key: E07-S06 · Dream: limit-flash
 - [ ] #9 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
 
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Record retry flag: schemaVersion 2 + DB v2 migration (Q-1); counted-answers selector
+2. Retry placement in useDeckRun (A-1), seeded suits (A-2), slot retries (Q-3), no schedule change
+3. Summary excludes retries, 'Retry cards' section (Q-5); levels via selector; AC#9 pin
+4. Tests (deckSize test hook, Q-2), one e2e (deck-retry), sweep state, locked re-pins, README
+5. Gates
+
+Full spec: doit/TASK-7.5/spec.md
+<!-- SECTION:PLAN:END -->
+
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
@@ -76,4 +90,6 @@ From TASK-1.9 (Q-1/Q-5): answer records (src/core/record/answer-record.ts, schem
 AC added from TASK-5.6 follow-up (judge J-1-01 / code review MINOR): TASK-5.6's time-out test passes whether time-outs count as Wrong or credited; this AC pins the 5-vs-6 time-out boundary in src/core/level.
 
 From TASK-7.3: progress total = deck.cards.length (useDeckRun total), so retries appended to the card list grow it. Must re-pin src/ui/deck-progress.acceptance.test.tsx and e2e/deck-end.spec.ts, which assume 20 / 20.
+
+AC#8 reworded under Q-4 (autopilot, auto-accepted): as written it could not happen (the Wrong answer that creates the retry is itself counted, so 49 Correct + 1 fills the window and unlocks level 2); precondition is now 45 counted Correct. AC order unchanged.
 <!-- SECTION:NOTES:END -->

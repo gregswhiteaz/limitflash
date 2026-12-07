@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T17:51:00Z'
+updated_date: '2026-12-07T09:47:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -78,6 +78,8 @@ Full spec: doit/TASK-2.6/spec.md
 Build: migrations.ts runner, APP_SCHEMA v1, abort on throwing step, close on versionchange, optional schema param; gate PASS
 
 doit: done. Story doc doc-26. Follow-ups: none new (TASK-2.7 failed/newer-schema open UX; TASK-2.10 AC#5 real-browser migration).
+
+TASK-7.5 (auto-accepted): locked test(s) re-pinned for the retry flag (record v2 / DB v2) and retry play order, or a sweep state appended; no assertion dropped (see doit/TASK-7.5/qa.md).
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

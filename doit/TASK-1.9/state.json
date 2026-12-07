@@ -229,7 +229,14 @@
       "skips": 0
     }
   },
-  "history": [],
+  "history": [
+    {
+      "t": "2026-12-07T02:47:16",
+      "event": "unlock",
+      "file": "src/core/record/answer-record.test.ts",
+      "reason": "TASK-7.5 Q-1..Q-5 (auto-accepted): retry flag / record v2 / retry play order re-pin; no assertion dropped"
+    }
+  ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-1.9",
   "spec_sha256": "2f87e25f21f9cf509f28debcadccb889e750efcef4d01e142f59b06d450132cf",
   "review_findings": {
@@ -238,5 +245,8 @@
   "judge_results": {
     "1": "PASS"
   },
-  "doc_id": "doc-21"
+  "doc_id": "doc-21",
+  "relock_pending": [
+    "src/core/record/answer-record.test.ts"
+  ]
 }

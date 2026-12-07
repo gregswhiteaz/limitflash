@@ -673,6 +673,12 @@
       "event": "unlock",
       "file": "e2e/layout-sweep.spec.ts",
       "reason": "TASK-7.4: 2 summary sweep states appended; nothing removed"
+    },
+    {
+      "t": "2026-12-07T02:47:09",
+      "event": "unlock",
+      "file": "e2e/layout-sweep.spec.ts",
+      "reason": "TASK-7.5: one summary-with-retries state appended"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-3.3",
@@ -686,6 +692,7 @@
   "doc_id": "doc-49",
   "relock_pending": [
     "e2e/lesson-tick.spec.ts",
+    "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
