@@ -1,10 +1,11 @@
 ---
 id: TASK-9.2
 title: Earn the Apprentice and Regular ranks
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T06:02:00Z'
+updated_date: '2026-12-07T15:30:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -66,3 +67,20 @@ Plan key: E09-S04 · Dream: limit-flash
 - [ ] #8 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #9 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. src/core/rank/rank.ts: RANK_RULES as data, evaluateRank (per-condition values), rankOf; raw-ratio thresholds
+2. Export mastery's Advanced selector (isAdvancedCard), shared by rank
+3. Progress: Rank section (Q-1), computed per render (Q-3), no notice (Q-2)
+4. Acceptance + unit tests (AC#1-8), README; gates
+
+Full spec: doit/TASK-9.2/spec.md
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Autopilot: Q-1..Q-3 auto-accepted (recommended), see doit/TASK-9.2/qa.md. No locked re-pins, no sweep change.
+<!-- SECTION:NOTES:END -->
