@@ -337,6 +337,18 @@
       "event": "unlock",
       "file": "e2e/layout-sweep.spec.ts",
       "reason": "TASK-7.9 Q-1: append one sweep state (discard question); additive only"
+    },
+    {
+      "t": "2026-12-07T05:38:29",
+      "event": "unlock",
+      "file": "src/ui/BasicDrill.test.tsx",
+      "reason": "TASK-8.1 Q-1: Chart route added; activity list expectations gain the Chart entry; no assertion dropped"
+    },
+    {
+      "t": "2026-12-07T05:38:29",
+      "event": "unlock",
+      "file": "e2e/layout-sweep.spec.ts",
+      "reason": "TASK-8.1: append one sweep state (Chart CO limpers); additive only"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-6.1",
@@ -374,6 +386,8 @@
     "src/ui/BasicDrill.test.tsx",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
+    "e2e/layout-sweep.spec.ts",
+    "src/ui/BasicDrill.test.tsx",
     "e2e/layout-sweep.spec.ts"
   ]
 }

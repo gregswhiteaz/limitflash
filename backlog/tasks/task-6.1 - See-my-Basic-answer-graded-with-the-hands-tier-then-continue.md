@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T11:20:00Z'
+updated_date: '2026-12-07T12:38:00Z'
 labels:
   - dream-limit-flash
 milestone: m-0
@@ -125,6 +125,8 @@ TASK-7.4 (auto-accepted): layout-sweep gained 2 deck-summary states; nothing rem
 TASK-7.5 (auto-accepted): locked test(s) re-pinned for the retry flag (record v2 / DB v2) and retry play order, or a sweep state appended; no assertion dropped (see doit/TASK-7.5/qa.md).
 
 TASK-7.7 Q-1 (autopilot): locked button-list test re-pinned by value only to include the new 'End deck' button; no assertion dropped.
+
+TASK-8.1 (autopilot): locked test re-pinned to include the new Chart activity entry; no assertion dropped.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

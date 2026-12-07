@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T11:07:00Z'
+updated_date: '2026-12-07T12:38:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -88,6 +88,8 @@ Autopilot: Q-1..Q-3 auto-accepted (recommended), see doit/TASK-7.6/qa.md. Layout
 Recorded deviation DEV-1 (autopilot): stored prior validation is structural only (≤12 {seat,kind} entries, known seat/kind, no ordering), because BB re-raise priors are 10–12 entries with repeated seats; A-6's ordering rule would have blocked resuming those decks. See doit/TASK-7.6/fix-brief.md.
 
 Build: resume.ts validation (DEV-1 structural prior check), launch load reads decks, Home Resume entry (Q-1), #/resume route, useDeckRun resume, origin 'resumed', acceptance AC#1-5, one e2e (deck-resume), sweep state, README; gate PASS. Sweep state answers the shown tier instead of pressing Premium (no fixed clock in the sweep; Premium could add a retry) — recorded deviation from SPEC-11 wording.
+
+TASK-8.1 (autopilot): locked test re-pinned to include the new Chart activity entry; no assertion dropped.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

@@ -881,7 +881,14 @@
       "skips": 0
     }
   },
-  "history": [],
+  "history": [
+    {
+      "t": "2026-12-07T05:38:29",
+      "event": "unlock",
+      "file": "src/ui/deck-resume.acceptance.test.tsx",
+      "reason": "TASK-8.1 Q-1: Chart route added; activity list expectations gain the Chart entry; no assertion dropped"
+    }
+  ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-7.6",
   "spec_sha256": "65748f954e6a66a63604e93e78ccf4c2dce8b6a8e7b1b5db47c197125f6810ac",
   "review_findings": {
@@ -890,5 +897,8 @@
   "judge_results": {
     "1": "PASS"
   },
-  "doc_id": "doc-65"
+  "doc_id": "doc-65",
+  "relock_pending": [
+    "src/ui/deck-resume.acceptance.test.tsx"
+  ]
 }

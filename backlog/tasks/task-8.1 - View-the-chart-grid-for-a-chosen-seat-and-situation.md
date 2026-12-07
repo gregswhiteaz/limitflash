@@ -1,10 +1,11 @@
 ---
 id: TASK-8.1
 title: View the chart grid for a chosen seat and situation
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T06:02:00Z'
+updated_date: '2026-12-07T12:38:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -47,7 +48,7 @@ Plan key: E08-S01 · Dream: limit-flash
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [ ] #1 Given the Chart screen, When the learner picks seat CO and situation limpers, Then the 13x13 grid for CO limpers is shown with 169 cells, pairs on the diagonal, suited hands above it and offsuit hands below it [REQ-029.1]
-- [ ] #2 Given seat UTG+1 with situation raise-and-calls shown, When the learner switches seat to UTG, Then the situation choices offer unopened and re-raise but not raise, raise-and-calls or re-raise-not-mine, and the grid falls back to UTG unopened [REQ-029.1]
+- [ ] #2 Given seat MP with situation raise-and-calls shown, When the learner switches seat to UTG, Then the situation choices offer unopened and re-raise but not raise, raise-and-calls or re-raise-not-mine, and the grid falls back to UTG unopened [REQ-029.1]
 - [ ] #3 Given every seat and situation choice, When all pickable combinations are counted, Then there are exactly 47 and they equal the drillable spots [REQ-029.1]
 - [ ] #4 Given the CO limpers grid, When the cells are read, Then each shows its hand class and action letter (for example 22 C, AA R, 72o F), R cells use the raise colour token, C cells the call colour token and F cells the fold colour token, and the three tokens are three distinct colours [REQ-029.2]
 - [ ] #5 Given the CO limpers grid, When the borderline cells are read, Then K9s (fold, also call) and ATo (raise, also fold) carry the borderline mark and 22 does not [REQ-029.2]
@@ -67,3 +68,22 @@ Plan key: E08-S01 · Dream: limit-flash
 - [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. chart-grid.ts (pure): chartGrid, situationsFor, switchSeat, letters, first spot
+2. ChartGrid (table semantics, tokens, borderline mark) + Chart screen with two selects; Chart route
+3. Acceptance (incl. 47-spot loop) + unit tests, locked re-pins (Chart entry), one sweep state, README
+4. Gates
+
+Full spec: doit/TASK-8.1/spec.md
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+AC#2 reworded under Q-4 (autopilot, auto-accepted): UTG+1 raise-and-calls is not a drillable spot, so the start state is now MP raise-and-calls. AC order unchanged.
+
+Autopilot: Q-1..Q-4 auto-accepted (recommended), see doit/TASK-8.1/qa.md. Re-pins unlocked under TASK-5.8, 7.6, 3.1, 4.1, 6.1 and sweep owners.
+<!-- SECTION:NOTES:END -->
