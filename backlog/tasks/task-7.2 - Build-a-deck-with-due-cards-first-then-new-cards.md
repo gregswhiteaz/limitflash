@@ -1,11 +1,11 @@
 ---
 id: TASK-7.2
 title: Build a deck with due cards first, then new cards
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T07:14:00Z'
+updated_date: '2026-12-07T07:15:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -20,6 +20,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-57
 parent_task_id: TASK-7
 priority: high
 type: task
@@ -84,3 +85,9 @@ From TASK-7.1: schedule keys are 'basic:<hand>' / 'adv:<seat>:<situation>:<hand>
 
 Build: src/core/deck/deck.ts (buildBasicDeck, buildAdvancedDeck, dueShare; keys first then dealing on one stream), parseCardKey in schedule.ts, acceptance/property/rules tests (AC#5 0.8 s, AC#6 0.3 s, AC#8 0.2 s under coverage); gate PASS.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added the pure seeded deck builder src/core/deck/deck.ts (buildBasicDeck, buildAdvancedDeck, dueShare) and parseCardKey in schedule.ts. Due cards come first (oldest first, capped at 60% rounded down), then uniform new cards, then soonest-due fill. The same seed and state give the same deck. Verified: judge round 1 PASS 16/16, 426 tests, deck.ts 100% coverage, 550-state oracle comparison and a 5-mutant check. Code review found nothing. Assumptions to review: A-1..A-9 in doc-57. Q-2: never answered means no schedule, so cards answered in today's non-deck drills still count as new. Not wired into the UI: TASK-7.3, 7.15, 7.12, 7.5 and 7.11 own that.
+<!-- SECTION:FINAL_SUMMARY:END -->
