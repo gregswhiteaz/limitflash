@@ -1,11 +1,11 @@
 ---
 id: TASK-8.4
 title: View all 169 hands coloured by tier
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T15:18:00Z'
+updated_date: '2026-12-07T15:19:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -17,6 +17,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-75
 parent_task_id: TASK-8
 priority: high
 type: feature
@@ -85,4 +86,12 @@ AC added from TASK-8.2 follow-up (doc-73): ChartGrid onKeyDown must ignore keys 
 Autopilot: Q-1..Q-3 auto-accepted (recommended), see doit/TASK-8.4/qa.md. Q-2 adds five tier colour tokens (listed for user review). Data verified: tier counts 6/14/21/32/96 and TIER_DEFINITIONS match the ACs.
 
 Build: tierNumber/tierGrid, TierGrid (inert, optional highlight), Tiers toggle + legend + 5 tier tokens, ChartGrid ignores Alt/Meta and Ctrl except Home/End, sweep state, README; gate PASS. Deviation from A-2 (reversible): Tiers grid font is clamp(0.5rem, 2.4vw, 0.875rem) = 8 px at 320 so hand + tier number keep ~2.9 px spare (9 px left <1 px on macOS).
+
+Pending user review (not a task): legibility of the 8 px Tiers grid font at 320 px (J-1-01); Q-2 tier colours.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added a Tiers view to Chart: 13x13 grid of 169 hands coloured by tier with number and legend; reusable TierGrid (optional highlight) for TASK-6.7. ChartGrid now ignores Alt/Meta and Ctrl combos except Home/End (TASK-8.2 follow-up, AC#6). Verified: judge round 1 PASS 10/10, 665 unit tests, 428 e2e, CI green, axe 0 violations, contrast 5.47-13.82. Review: Q-2 adds five new tier colour tokens; A-2 deviation: 8 px font at 320 px instead of 9 px (ask user to check legibility on small phones). Not tested in repo: selection kept across Tiers view (A-5).
+<!-- SECTION:FINAL_SUMMARY:END -->
