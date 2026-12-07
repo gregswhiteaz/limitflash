@@ -887,6 +887,12 @@
       "event": "unlock",
       "file": "src/ui/deck-resume.acceptance.test.tsx",
       "reason": "TASK-8.1 Q-1: Chart route added; activity list expectations gain the Chart entry; no assertion dropped"
+    },
+    {
+      "t": "2026-12-07T06:00:53",
+      "event": "unlock",
+      "file": "src/ui/deck-resume.acceptance.test.tsx",
+      "reason": "TASK-9.1: Progress route added; activity list expectations gain the Progress entry; no assertion dropped"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-7.6",
@@ -899,6 +905,7 @@
   },
   "doc_id": "doc-65",
   "relock_pending": [
+    "src/ui/deck-resume.acceptance.test.tsx",
     "src/ui/deck-resume.acceptance.test.tsx"
   ]
 }

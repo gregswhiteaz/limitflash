@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T12:38:00Z'
+updated_date: '2026-12-07T13:00:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -90,6 +90,8 @@ Recorded deviation DEV-1 (autopilot): stored prior validation is structural only
 Build: resume.ts validation (DEV-1 structural prior check), launch load reads decks, Home Resume entry (Q-1), #/resume route, useDeckRun resume, origin 'resumed', acceptance AC#1-5, one e2e (deck-resume), sweep state, README; gate PASS. Sweep state answers the shown tier instead of pressing Premium (no fixed clock in the sweep; Premium could add a retry) — recorded deviation from SPEC-11 wording.
 
 TASK-8.1 (autopilot): locked test re-pinned to include the new Chart activity entry; no assertion dropped.
+
+TASK-9.1 (autopilot): locked test re-pinned to include the new Progress activity entry; no assertion dropped.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

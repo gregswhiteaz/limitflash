@@ -133,6 +133,12 @@
       "event": "unlock",
       "file": "e2e/smoke.spec.ts",
       "reason": "TASK-5.8 Q-2 (auto-accepted): Advanced drill added to production Home; add-only edits per doit/TASK-5.8/spec.md D-2, no assertion removed"
+    },
+    {
+      "t": "2026-12-07T06:00:52",
+      "event": "unlock",
+      "file": "e2e/smoke.spec.ts",
+      "reason": "TASK-9.1: Progress route added; activity list expectations gain the Progress entry; no assertion dropped"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-1.1",
@@ -150,6 +156,7 @@
     "e2e/smoke.spec.ts",
     "tests/tooling/coverage.test.ts",
     "tests/tooling/workflows.test.ts",
+    "e2e/smoke.spec.ts",
     "e2e/smoke.spec.ts",
     "e2e/smoke.spec.ts"
   ]

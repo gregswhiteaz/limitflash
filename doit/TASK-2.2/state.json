@@ -195,6 +195,12 @@
       "event": "unlock",
       "file": "e2e/pages-base-path.spec.ts",
       "reason": "TASK-7.7 Q-1: End deck button added to deck screens; expected button lists re-pinned by value only (or sweep additive), no assertion dropped"
+    },
+    {
+      "t": "2026-12-07T06:00:53",
+      "event": "unlock",
+      "file": "e2e/smoke.spec.ts",
+      "reason": "TASK-9.1: Progress route added; activity list expectations gain the Progress entry; no assertion dropped"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-2.2",
@@ -214,6 +220,7 @@
     "tests/tooling/workflows.test.ts",
     "e2e/smoke.spec.ts",
     "e2e/smoke.spec.ts",
-    "e2e/pages-base-path.spec.ts"
+    "e2e/pages-base-path.spec.ts",
+    "e2e/smoke.spec.ts"
   ]
 }
