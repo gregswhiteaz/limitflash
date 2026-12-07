@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T00:41:00Z'
+updated_date: '2026-12-07T00:44:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -75,3 +75,9 @@ Plan key: E05-S10 · Dream: limit-flash
 
 Full spec: doit/TASK-5.10/spec.md
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Build: legal answer row on the Advanced card, pick marks+locks, grade + record handed to onAnswered; one e2e journey; layout sweep states; README; gate PASS
+<!-- SECTION:NOTES:END -->

@@ -1,0 +1,1 @@
+{"skipped": true, "reason": "React UI buttons, CSS, tests and README; no storage, network, URL parsing or raw-HTML rendering in the diff", "findings": []}
