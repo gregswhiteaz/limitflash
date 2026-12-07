@@ -1,0 +1,16 @@
+{"reviewer":"code","round":1,
+"rubric":[
+{"item":"SPEC-01..07 correctness (algorithm)","result":"pass"},
+{"item":"SPEC-08 correctness (Q-2, Focus, mark)","result":"pass"},
+{"item":"SPEC-09 Progress text and placement (Q-1)","result":"pass"},
+{"item":"SPEC-10 sweep additive","result":"pass"},
+{"item":"SPEC-11 locked Progress tests unchanged","result":"pass"},
+{"item":"SPEC-12 README","result":"pass"},
+{"item":"test strength AC#1-8 and Q-2","result":"pass"},
+{"item":"test strength: raw ratio vs rounded target","result":"fail"},
+{"item":"scope","result":"pass"},
+{"item":"concision","result":"pass"},
+{"item":"clarity","result":"pass"}],
+"findings":[
+{"fingerprint":"src/core/recall/recall.test.ts:target-mark-raw-ratio-not-pinned","severity":"MINOR","file":"src/core/recall/recall.test.ts","line":49,"issue":"A-4 says the mark uses the raw ratio, but no test sits between 79.95% and 80%, where the displayed figure rounds to 80.0%. A mutant comparing the rounded percent would pass every test.","evidence":"The boundary tests are acc(4,5) and acc(79,100). Neither is near 80% after rounding.","fix":"Add expect(recallTargetMark(acc(7999, 10000))).toBe('Below target'), where formatPercent reads 80.0%."}],
+"summary":"Implementation matches the spec. Card identity is cardKey. Retry answers are skipped. Lesson Wrongs set the pending flag, and lesson answers are never reviews. pending.delete gives at most one review per answer (Q-2). A time-out counts as Wrong. Stored order is used. The mark uses meetsPercent on the raw ratio. Q-1 text and placement match qa.md. The three locked Progress tests have an empty diff. The sweep change is 3 additive expects. No new CI or scripts. The gates pass (fix-2 PASS). One MINOR test-strength gap on the raw-ratio boundary."}

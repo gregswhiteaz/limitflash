@@ -1,0 +1,1 @@
+{"skipped": true, "reason": "pure src/core recall logic over existing records plus static Progress text; no storage writes, network, URL parsing or HTML-string rendering", "findings": []}

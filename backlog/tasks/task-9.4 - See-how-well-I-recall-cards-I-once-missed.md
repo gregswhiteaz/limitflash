@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T16:44:00Z'
+updated_date: '2026-12-07T16:48:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -79,4 +79,6 @@ Full spec: doit/TASK-9.4/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Autopilot: Q-1..Q-2 auto-accepted (recommended), see doit/TASK-9.4/qa.md. First target display on Progress (80%).
+
+Build: recall.ts (missedCardRecall, target mark), Progress 'Missed-card recall' section, tests, 3 additive sweep expects, README; gate PASS.
 <!-- SECTION:NOTES:END -->
