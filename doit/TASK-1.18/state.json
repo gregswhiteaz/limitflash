@@ -7,14 +7,14 @@
   "review_round": 1,
   "judge_round": 0,
   "sendbacks": 0,
-  "gate_runs": 3,
+  "gate_runs": 5,
   "questions": 0,
   "assumptions": 0,
   "escalations": 0,
   "item_failures": {},
   "locked_tests": {
     "tests/tooling/commands.test.ts": "5eeb0f9beac15dd9ebb83f60fd641d154966b8648b6e415ec926669c174f4345",
-    "tests/tooling/coverage.test.ts": "4539a8978834299295b3bab43c03dbb2d89b8f38b8905553db0c5fb7810b7eff"
+    "tests/tooling/coverage.test.ts": "50948829cd7f13aeb9efbfce2de36609a340dfcf10f9087957f7ef48d1d09305"
   },
   "test_snapshot": {
     "e2e/advanced-answers.spec.ts": {
@@ -1058,7 +1058,7 @@
       "skips": 0
     },
     "tests/tooling/coverage.test.ts": {
-      "sha": "4539a8978834299295b3bab43c03dbb2d89b8f38b8905553db0c5fb7810b7eff",
+      "sha": "50948829cd7f13aeb9efbfce2de36609a340dfcf10f9087957f7ef48d1d09305",
       "asserts": 11,
       "skips": 0
     },
@@ -1115,6 +1115,12 @@
       "event": "unlock",
       "file": "tests/tooling/commands.test.ts",
       "reason": "TASK-1.18 spec \u00a75 re-pin (owner TASK-1.1 unlocked with same reason); every assertion kept"
+    },
+    {
+      "t": "2026-12-07T15:16:25",
+      "event": "unlock",
+      "file": "tests/tooling/coverage.test.ts",
+      "reason": "CI Tooling run 47931407506: added 'Test Files  2 passed (2)' assertion fails because CI output carries ANSI colour codes; strip them before matching (assertion kept)"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-1.18",

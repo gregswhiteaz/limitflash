@@ -1,3 +1,4 @@
+import { stripVTControlCharacters } from 'node:util';
 import { describe, expect, it } from 'vitest';
 import { CONFIG_DIRS, runInSandbox, TOOLING_TIMEOUT_MS } from './support/sandbox';
 
@@ -74,7 +75,7 @@ describe('coverage thresholds via npm test', () => {
       // src/core 20 / 20 = 100%; overall 100 / 100 = 100%.
       const met = runInSandbox({ ...CORE_FULL, ...UI_FILLER }, 'test', undefined, {}, CONFIG_DIRS);
       expect(met.exitCode, met.output).toBe(0);
-      expect(met.output).toContain('Test Files  2 passed (2)');
+      expect(stripVTControlCharacters(met.output)).toContain('Test Files  2 passed (2)');
       expect(met.output).not.toContain('ERROR: Coverage');
     },
     TOOLING_TIMEOUT_MS,

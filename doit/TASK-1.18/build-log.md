@@ -25,3 +25,9 @@
   Other cases unchanged (commands 8.6/6.7/4.5/3.9/6.7/0 s; pure-boundary 20.8/8.2 s).
 - `npm test`: 175 files, 779 tests passed. `npm run lint`: clean. `npm run typecheck`: clean.
 - CI figures (SPEC-01, SPEC-05) pending the branch push by the orchestrator.
+
+## FIX (CI run 47931407506)
+- F-1: fixed. `tests/tooling/coverage.test.ts` imports `stripVTControlCharacters` from `node:util` and the `Test Files  2 passed (2)` assertion now matches the output with ANSI codes removed. No other assertion changed. The other new or changed assertions in coverage.test.ts and commands.test.ts check exit codes or existing strings, so none of them needed the same change.
+  - `FORCE_COLOR=1 TOOLING_TESTS=1 npx vitest run tests/tooling/coverage.test.ts`: 1/1 passed (1.21 s, coloured output)
+  - `TOOLING_TESTS=1 npx vitest run tests/tooling/coverage.test.ts`: 1/1 passed (1.21 s)
+  - `npm run lint`, `npm run typecheck`: clean; `npm run format`: no files changed.

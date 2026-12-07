@@ -163,6 +163,12 @@
       "event": "unlock",
       "file": "tests/tooling/commands.test.ts",
       "reason": "TASK-1.18 AC#4: npm test cases use the config-only sandbox; one passing probe added; every assertion kept, assert count 34 unchanged"
+    },
+    {
+      "t": "2026-12-07T15:16:25",
+      "event": "unlock",
+      "file": "tests/tooling/coverage.test.ts",
+      "reason": "TASK-1.18 CI fix: strip ANSI codes before matching the added probe-count assertion"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-1.1",
@@ -186,6 +192,7 @@
     "e2e/smoke.spec.ts",
     "e2e/smoke.spec.ts",
     "tests/tooling/coverage.test.ts",
-    "tests/tooling/commands.test.ts"
+    "tests/tooling/commands.test.ts",
+    "tests/tooling/coverage.test.ts"
   ]
 }
