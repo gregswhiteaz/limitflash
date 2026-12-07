@@ -53,8 +53,9 @@ Plan key: E07-S06 · Dream: limit-flash
 - [ ] #6 Given a 10-card deck with 9 Correct and 1 Wrong whose retry is answered Wrong in 9.0 s while every other answer takes 1.0 s, When the summary shows, Then accuracy reads "90.0%", Correct 9, Acceptable 0, Wrong 1, Major 0 and median answer time "1.0 s", and the retry is listed separately marked "Retry" [REQ-023.5, REQ-023.7, REQ-027.1]
 - [ ] #7 Given a card that went to box 1 when answered Wrong, When its retry is answered Correct, Then the card stays in box 1 with the same due time [REQ-023.5]
 - [ ] #8 Given level 1 is newest with 45 counted level-1 answers all Correct, When a deck's level-1 card 1 is answered Wrong, cards 2-4 Correct and its level-1 retry Correct, Then the retry answer is stored with the retry flag, it does not move the level-unlock window (49 counted answers), level 2 stays locked and the next Advanced deck still deals only level-1 cards [REQ-019.3, REQ-023.5]
-- [ ] #9 Given 6 time-out answers and 44 Correct answers as the last 50 cards on the newest level, When the unlocked levels are computed, Then the next level stays locked (time-outs count as Wrong even if a record carries a credited grade) [REQ-019.2]
 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+
+- [ ] #9 Given 6 time-out answers and 44 Correct answers as the last 50 cards on the newest level, When the unlocked levels are computed, Then the next level stays locked (time-outs count as Wrong even if a record carries a credited grade) [REQ-019.2]
 <!-- AC:END -->
 
 ## Definition of Done
