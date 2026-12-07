@@ -73,6 +73,10 @@ checks the cards are drawn with no image request and fit 375 × 667 with all fiv
 A pick replaces the answers with feedback from `src/ui/Feedback.tsx`: the grade, "Your pick" and
 "Hand's tier", and a Continue button. The next card is dealt from the same seeded stream only when the
 learner continues: Continue, a tap anywhere on the feedback, or Enter or Space. It never advances on a timer.
+Each grade shows its word with a colour and an icon (TLH Trainer's grade colours, white on the badge): Correct
+blue with a tick, Acceptable amber with a tilde, Wrong red with a cross. For a Major mistake "Major" follows
+"Wrong" ("Wrong — Major"). The icons are named "Tick", "Tilde" and "Cross" for screen readers, so the grade
+never relies on colour alone.
 
 The Basic card set is `BASIC_CARD_SET` in `src/core/deal/basic-deal.ts`: the 169 hand classes, each
 with a tier. `src/core/deal/basic-card-set.test.ts` checks the suit rule over 10,000 seeded deals, every
@@ -105,8 +109,10 @@ drill deals each of these once its level is unlocked.
 Below the action line the Advanced card shows only the legal answers, in one row and in this order: Check and
 Raise for the BB facing limpers, otherwise Fold, Call and Raise (`legalAnswers` in `src/core/answer/answer.ts`).
 A tap marks the picked button and locks the others, grades the answer (`gradeAdvanced`) and builds its answer
-record (`buildAnswerRecord`), which `AdvancedDrill` hands to the feedback step through `onAnswered`. Feedback
-and the next card are not shown yet (TASK-6.2), so the screen stays on the answered card until Back to Home.
+record (`buildAnswerRecord`), which `AdvancedDrill` hands to the feedback step through `onAnswered`. The
+answered card stays on screen and the feedback appears below the answers: the grade badge and Continue in one
+row. Continue, a tap on the feedback, or Enter or Space deals the next Advanced card from the screen's seeded
+stream; it never advances on a timer, and the answer time of each card counts from when that card was shown.
 
 Each screen or state also adds one `SWEEP_STATES` entry in `e2e/layout-sweep.spec.ts`. For every entry
 the sweep runs axe, checks there is no horizontal scroll at 320, 375, 390, 768, 1024, 1280 and 1440 px,

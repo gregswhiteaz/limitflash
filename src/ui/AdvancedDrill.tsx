@@ -8,6 +8,7 @@ import { actionLine } from '../core/prior-action/action-line';
 import { clockSeed, createRandom } from '../core/random/random';
 import { buildAnswerRecord, type AnswerRecord } from '../core/record/answer-record';
 import { PlayingCard } from './cards/PlayingCard';
+import { Feedback } from './Feedback';
 import { StoredAnswersContext } from './stored-answers';
 import { TableDiagram } from './TableDiagram';
 
@@ -60,9 +61,9 @@ export function AdvancedCardView({ card, pick, onAnswer }: AdvancedCardViewProps
 }
 
 export interface AdvancedDrillProps {
-  /** Test hook; the route uses clockSeed(), read once per mount. Also names the deck id. */
+  /** Test hook; the route uses clockSeed(), read once per mount. Seeds the card stream and names the deck id. */
   readonly seed?: number;
-  /** Test hook; the route deals with dealLevelCard from the stored answers' unlocked levels. */
+  /** Test hook for the first card; later cards (and the route's first) come from dealLevelCard on the stream. */
   readonly card?: DealtAdvancedCard;
   /** The feedback step. Called exactly once per card, with the graded record. */
   readonly onAnswered?: (answered: AdvancedAnswered) => void;
@@ -70,27 +71,30 @@ export interface AdvancedDrillProps {
 
 export function AdvancedDrill({ seed, card, onAnswered }: AdvancedDrillProps): JSX.Element {
   const answers = useContext(StoredAnswersContext);
-  // One card per screen open; feedback and the next card come with TASK-6.2.
-  const [dealt] = useState(() => {
+  // One stream per screen open; each Continue deals the next card from it.
+  const [drill, setDrill] = useState(() => {
     const resolvedSeed = seed ?? clockSeed();
+    const random = createRandom(resolvedSeed);
     return {
       seed: resolvedSeed,
-      card: card ?? dealLevelCard(createRandom(resolvedSeed), unlockedLevels(answers)),
+      random,
+      card: card ?? dealLevelCard(random, unlockedLevels(answers)),
     };
   });
   const [pick, setPick] = useState<Answer | undefined>(undefined);
+  const [grade, setGrade] = useState<Grade | undefined>(undefined);
   const shownAt = useRef(0);
   useEffect(() => {
     shownAt.current = performance.now();
-  }, []);
+  }, [drill.card]);
 
   // Built in the event handler, not a state updater, so StrictMode cannot hand over twice.
   const answer = (a: Answer): void => {
     if (pick !== undefined) return;
     const answeredAt = Date.now();
     const answerMs = performance.now() - shownAt.current;
-    const shown = dealt.card;
-    const grade = gradeAdvanced(shown.spot, shown.hand, a);
+    const shown = drill.card;
+    const graded = gradeAdvanced(shown.spot, shown.hand, a);
     const record = buildAnswerRecord({
       mode: 'advanced',
       hand: shown.hand,
@@ -99,12 +103,28 @@ export function AdvancedDrill({ seed, card, onAnswered }: AdvancedDrillProps): J
       answer: a,
       answerMs,
       answeredAt,
-      deckId: `advanced-${dealt.seed}`,
+      deckId: `advanced-${drill.seed}`,
       lessonId: null,
     });
     setPick(a);
-    onAnswered?.({ card: shown, grade, record });
+    setGrade(graded);
+    onAnswered?.({ card: shown, grade: graded, record });
   };
 
-  return <AdvancedCardView card={dealt.card} pick={pick} onAnswer={answer} />;
+  // Deals in the event handler, never in a state updater (StrictMode calls updaters twice).
+  const onContinue = (): void => {
+    const next = dealLevelCard(drill.random, unlockedLevels(answers));
+    setDrill({ ...drill, card: next });
+    setPick(undefined);
+    setGrade(undefined);
+  };
+
+  return (
+    <>
+      <AdvancedCardView card={drill.card} pick={pick} onAnswer={answer} />
+      {grade !== undefined && (
+        <Feedback grade={grade} lines={[]} layout="row" onContinue={onContinue} />
+      )}
+    </>
+  );
 }

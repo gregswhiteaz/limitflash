@@ -1,8 +1,10 @@
 import { expect, test, type Page } from '@playwright/test';
 import { createElement, Fragment } from 'react';
 import type { DealtAdvancedCard } from '../src/core/deal/advanced-card';
+import type { Grade } from '../src/core/grade/grade';
 import { LAYOUT_FIXTURES } from '../src/ui/advanced-fixtures';
 import { AdvancedCardView } from '../src/ui/AdvancedDrill';
+import { Feedback } from '../src/ui/Feedback';
 import { SEVEN_STUB_ROUTES } from '../src/ui/stub-routes';
 import { expectNoAxeViolations } from './support/axe';
 import { homeFixtureHtml, screenFixtureHtml } from './support/home-fixture';
@@ -53,6 +55,88 @@ async function openAdvancedFixture(
   for (let i = 0; i < 3; i++) {
     await expect(answers.nth(i)).toBeVisible();
   }
+}
+
+/**
+ * A feedback fixture page (TASK-6.2): `row` is the longest-line Advanced card answered Fold with the row feedback;
+ * `stacked` is the Basic-style feedback with its two lines. Waits for the status and Continue.
+ */
+async function openFeedbackFixture(
+  page: Page,
+  layout: 'row' | 'stacked',
+  grade: Grade,
+): Promise<void> {
+  // Server-rendered: the handler never runs.
+  const onContinue = (): void => undefined;
+  const body =
+    layout === 'row'
+      ? [
+          createElement(AdvancedCardView, {
+            key: 'card',
+            card: LAYOUT_FIXTURES['BB re-raise, three limpers'],
+            pick: 'fold',
+          }),
+          createElement(Feedback, { key: 'feedback', grade, lines: [], layout, onContinue }),
+        ]
+      : [
+          createElement('h1', { key: 'h1' }, 'Basic drill'),
+          createElement(Feedback, {
+            key: 'feedback',
+            grade,
+            lines: [
+              { label: 'Your pick', value: 'Strong' },
+              { label: "Hand's tier", value: 'Premium' },
+            ],
+            onContinue,
+          }),
+        ];
+  await page.setContent(
+    screenFixtureHtml(
+      createElement(
+        Fragment,
+        null,
+        createElement('a', { className: 'back-link', href: '#/' }, 'Back to Home'),
+        ...body,
+      ),
+    ),
+  );
+  await expect(page.getByRole('status')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Continue' })).toBeVisible();
+}
+
+const FEEDBACK_GRADES: readonly { grade: Grade; text: string; icon: string }[] = [
+  { grade: { grade: 'correct', major: false }, text: 'Correct', icon: 'Tick' },
+  { grade: { grade: 'acceptable', major: false }, text: 'Acceptable', icon: 'Tilde' },
+  { grade: { grade: 'wrong', major: true }, text: 'Wrong — Major', icon: 'Cross' },
+];
+
+/** TASK-6.2 AC#4, AC#5: every grade on both layouts passes axe and still reads by word and icon in greyscale. */
+async function checkFeedbackGrades(page: Page, name: string): Promise<void> {
+  const seen: Record<string, { backgrounds: string[]; paths: string[] }> = {};
+  for (const layout of ['row', 'stacked'] as const) {
+    const backgrounds: string[] = [];
+    const paths: string[] = [];
+    for (const { grade, text, icon } of FEEDBACK_GRADES) {
+      const label = `${name} (${layout}, ${text})`;
+      await openFeedbackFixture(page, layout, grade);
+      try {
+        await expectNoAxeViolations(page);
+      } catch (error) {
+        throw new Error(`axe on ${label}:\n${(error as Error).message}`, { cause: error });
+      }
+      const status = page.getByRole('status');
+      backgrounds.push(await status.evaluate((el) => getComputedStyle(el).backgroundColor));
+      paths.push((await status.locator('svg path').getAttribute('d')) ?? '');
+      await page.addStyleTag({ content: 'html { filter: grayscale(1) }' });
+      await expect(status, label).toHaveText(text);
+      await expect(status, label).toBeVisible();
+      await expect(status.getByRole('img', { name: icon }), label).toBeVisible();
+    }
+    expect(new Set(backgrounds).size, `${name} (${layout}) colours`).toBe(3);
+    expect(new Set(paths).size, `${name} (${layout}) icons`).toBe(3);
+    seen[layout] = { backgrounds, paths };
+  }
+  expect(seen.row, `${name}: row and stacked match`).toEqual(seen.stacked);
 }
 
 const SWEEP_STATES: readonly SweepState[] = [
@@ -229,6 +313,8 @@ const SWEEP_STATES: readonly SweepState[] = [
       });
       await raise.click();
       await expect(raise).toHaveAttribute('aria-pressed', 'true');
+      await expect(page.getByRole('status')).toBeVisible();
+      await expect(page.getByRole('button', { name: 'Continue' })).toBeVisible();
     },
   },
   {
@@ -254,6 +340,13 @@ const SWEEP_STATES: readonly SweepState[] = [
         "UTG limps, UTG+1 limps, SB completes, you raise, UTG+1 re-raises. You're on the BB.",
       ),
     check: (page, name) => expectInView(page, 'ul[aria-label="Table"] li', name),
+  },
+  {
+    // TASK-6.2: the longest line answered, with the row feedback below the answers.
+    name: 'Advanced drill feedback, longest line',
+    drillCard: true,
+    open: (page) => openFeedbackFixture(page, 'row', { grade: 'wrong', major: true }),
+    check: checkFeedbackGrades,
   },
 ];
 

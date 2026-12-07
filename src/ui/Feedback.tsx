@@ -8,10 +8,22 @@ export interface FeedbackLine {
 
 export interface FeedbackProps {
   readonly grade: Grade;
+  /** May be empty: then no `<dl>` is rendered. */
   readonly lines: readonly FeedbackLine[];
   /** Called exactly once per continue action: a click on the feedback, or Enter or Space. */
   readonly onContinue: () => void;
+  /** 'stacked' (default): grade, lines, full-width Continue. 'row': grade badge and Continue in one row. */
+  readonly layout?: 'stacked' | 'row';
 }
+
+/** Icon and its text alternative per grade word (TASK-6.2 D-2). */
+export const GRADE_ICONS: Readonly<
+  Record<Grade['grade'], { readonly label: string; readonly path: string }>
+> = {
+  correct: { label: 'Tick', path: 'M4 10.5 8 14.5 16 5.5' },
+  acceptable: { label: 'Tilde', path: 'M3 11c2.3-3 4.7-3 7 0s4.7 3 7 0' },
+  wrong: { label: 'Cross', path: 'M5 5 15 15M15 5 5 15' },
+};
 
 const CONTROLS = 'a[href], button, input, select, textarea, summary';
 
@@ -21,10 +33,41 @@ function gradeText({ grade, major }: Grade): string {
   return major ? 'Wrong — Major' : 'Wrong';
 }
 
-export function Feedback({ grade, lines, onContinue }: FeedbackProps): JSX.Element {
+function GradeIcon({ grade }: { readonly grade: Grade['grade'] }): JSX.Element {
+  const { label, path } = GRADE_ICONS[grade];
+  // aria-label rather than <title>, so the status text stays exactly the grade text.
+  return (
+    <svg
+      className="grade-icon"
+      role="img"
+      aria-label={label}
+      viewBox="0 0 20 20"
+      width="20"
+      height="20"
+      focusable="false"
+    >
+      <path
+        d={path}
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+export function Feedback({
+  grade,
+  lines,
+  onContinue,
+  layout = 'stacked',
+}: FeedbackProps): JSX.Element {
   const gradeId = useId();
   const linesId = useId();
   const continueRef = useRef<HTMLButtonElement>(null);
+  const hasLines = lines.length > 0;
 
   useEffect(() => {
     continueRef.current?.focus();
@@ -49,23 +92,30 @@ export function Feedback({ grade, lines, onContinue }: FeedbackProps): JSX.Eleme
 
   return (
     // The whole block is the tap area; Continue has no handler of its own, so its click continues once.
-    <section className="feedback" aria-label="Feedback" onClick={onContinue}>
-      <p className="feedback-grade" id={gradeId} role="status">
+    <section
+      className={layout === 'row' ? 'feedback feedback-row' : 'feedback'}
+      aria-label="Feedback"
+      onClick={onContinue}
+    >
+      <p className="feedback-grade" id={gradeId} role="status" data-grade={grade.grade}>
+        <GradeIcon grade={grade.grade} />
         {gradeText(grade)}
       </p>
-      <dl className="feedback-lines" id={linesId}>
-        {lines.map(({ label, value }) => (
-          <div key={label}>
-            <dt>{label}</dt>
-            <dd>{value}</dd>
-          </div>
-        ))}
-      </dl>
+      {hasLines && (
+        <dl className="feedback-lines" id={linesId}>
+          {lines.map(({ label, value }) => (
+            <div key={label}>
+              <dt>{label}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
       <button
         ref={continueRef}
         type="button"
         className="feedback-continue"
-        aria-describedby={`${gradeId} ${linesId}`}
+        aria-describedby={hasLines ? `${gradeId} ${linesId}` : gradeId}
       >
         Continue
       </button>

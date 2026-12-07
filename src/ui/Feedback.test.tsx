@@ -138,3 +138,27 @@ it('Feedback continues once per click, tap, Enter or Space and ignores repeats, 
   key(document.body, 'Enter');
   expect(onContinue).not.toHaveBeenCalled();
 });
+
+it('row layout with no lines renders the badge and Continue only and describes Continue by the grade', () => {
+  const onContinue = vi.fn();
+  const el = mount(
+    <Feedback
+      grade={{ grade: 'correct', major: false }}
+      lines={[]}
+      layout="row"
+      onContinue={onContinue}
+    />,
+  );
+  expect(section(el)?.className).toBe('feedback feedback-row');
+  expect(el.querySelector('dl')).toBeNull();
+  expect(buttons(el).map((b) => b.textContent)).toEqual(['Continue']);
+  const button = buttons(el)[0];
+  expect(document.activeElement).toBe(button);
+  expect(button?.getAttribute('aria-describedby')).toBe(status(el)?.id);
+  click(button);
+  expect(onContinue).toHaveBeenCalledTimes(1);
+
+  const stacked = feedback(vi.fn());
+  expect(section(stacked)?.className).toBe('feedback');
+  expect(stacked.querySelector('dl')).not.toBeNull();
+});

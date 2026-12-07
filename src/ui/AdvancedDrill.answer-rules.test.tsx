@@ -7,6 +7,8 @@ import { makeCard } from '../core/cards/cards';
 import { FULL_RING_CHART_VERSION } from '../core/chart/full-ring';
 import { priorActionFor } from '../core/deal/advanced-card';
 import { DRILLABLE_SPOTS } from '../core/deal/advanced-deal';
+import { dealLevelCard } from '../core/deal/level-deal';
+import { unlockedLevels } from '../core/level/level';
 import { createRandom } from '../core/random/random';
 import { isAnswerRecord } from '../core/record/answer-record';
 import { ADVANCED_FIXTURES } from './advanced-fixtures';
@@ -119,5 +121,35 @@ it('the routed drill deals unopened cards whose Raise can be picked without a ha
     expect(answerTexts(el), `seed ${seed}`).toEqual(['Fold', 'Call', 'Raise']);
     expect(() => click(answerButtons(el)[2])).not.toThrow();
     expect(attr(el, 'aria-pressed'), `seed ${seed}`).toEqual(['false', 'false', 'true']);
+  }
+});
+
+it('each Advanced card hands over one record timed from when that card was shown', () => {
+  const seed = 5;
+  const twin = createRandom(seed);
+  const levels = unlockedLevels([]);
+  dealLevelCard(twin, levels);
+  const deal2 = dealLevelCard(twin, levels);
+
+  let now = 1000;
+  const clock = vi.spyOn(performance, 'now').mockImplementation(() => now);
+  try {
+    const spy = vi.fn<(answered: AdvancedAnswered) => void>();
+    const el = mount(<AdvancedDrill seed={seed} onAnswered={spy} />);
+    now = 1500;
+    click(answerButtons(el)[0]);
+    now = 9000;
+    click([...el.querySelectorAll('button')].find((b) => b.textContent === 'Continue'));
+    now = 9400;
+    click(answerButtons(el)[0]);
+
+    expect(spy).toHaveBeenCalledTimes(2);
+    const records = spy.mock.calls.map(([handed]) => handed.record);
+    expect(records.map((r) => r.answerMs)).toEqual([500, 400]);
+    expect(records.map((r) => r.deckId)).toEqual([`advanced-${seed}`, `advanced-${seed}`]);
+    expect(records[1]?.hand).toBe(deal2.hand);
+    expect(records[1]?.spot).toEqual(deal2.spot);
+  } finally {
+    clock.mockRestore();
   }
 });
