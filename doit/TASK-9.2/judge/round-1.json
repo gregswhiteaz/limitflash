@@ -1,0 +1,109 @@
+{
+ "round": 1,
+ "test_suite": {
+  "command": "npm test",
+  "result": "PASS",
+  "passed": 676,
+  "failed": 0,
+  "notes": "150 test files; exit 0; lint and typecheck also clean"
+ },
+ "end_to_end": {
+  "command": "npm run build && npm run preview (Playwright, Chromium + WebKit at 375x667)",
+  "result": "PASS",
+  "expected": "Fresh install Novice; 99 seeded Correct Basic + one correct played Basic card \u2192 Apprentice; 100 Basic with 84 credited \u2192 Novice (85 \u2192 Apprentice); Regular history \u2192 Regular (84/100 Advanced \u2192 Apprentice); axe 0 violations on Progress",
+  "actual": "All observed as expected in both browsers (12/12); axe 0 violations on Novice, Apprentice and Regular Progress pages; Apprentice persists after reload"
+ },
+ "integrity": {
+  "result": "PASS",
+  "notes": "doit.py test-integrity exit 0 with no findings. Diff reviewed: pure derivation from countedAnswers/accuracyOf/newestUnlockedLevel, no test-input recognition, hard-coded results, early returns or mocks of the unit. Locked test and sweep file untouched."
+ },
+ "items": [
+  {
+   "spec": "SPEC-01",
+   "result": "PASS",
+   "evidence": "Progress.rank acceptance 'a fresh install shows the rank Novice on Progress' passes; asserts rank text, parent text 'Current rank: Novice', h1 list and DOM order notice<rank<Mastery. Holdout e2e (Chromium+WebKit, built preview): fresh install Progress shows 'Novice', h2 order Rank/Mastery/Levels, axe 0 violations."
+  },
+  {
+   "spec": "SPEC-02",
+   "result": "PASS",
+   "evidence": "rank.acceptance 'Apprentice needs 85\u2026' passes; asserts 80C/5A/15W incl. one time-out \u2192 apprentice, 84 \u2192 novice. Holdout: exact 85/100 Acceptable \u2192 apprentice; one Acceptable timed out (84) \u2192 novice; 1500 random histories match an independent integer-ratio oracle. E2E: seeded 85/100 \u2192 Apprentice, 84/100 \u2192 Novice."
+  },
+  {
+   "spec": "SPEC-03",
+   "result": "PASS",
+   "evidence": "rank.acceptance '99 Correct Basic answers stay Novice' passes (99 \u2192 novice, 100 \u2192 apprentice). Holdout e2e: 99 seeded Correct reads Novice."
+  },
+  {
+   "spec": "SPEC-04",
+   "result": "PASS",
+   "evidence": "rank.acceptance window test passes. Holdout: 101 cards where the oldest Correct drops out \u2192 novice (84/100); oldest Wrong drops out \u2192 apprentice; adding one Wrong to 85/100 drops to novice."
+  },
+  {
+   "spec": "SPEC-05",
+   "result": "PASS",
+   "evidence": "Progress.rank acceptance 'the 100th Correct Basic answer\u2026' passes; clicks the correct tier with real BasicDrill + provider and asserts Progress text flips Novice\u2192Apprentice. Holdout e2e: seeded 99 Correct Basic into IndexedDB, played one Basic deck card correctly in the UI, Progress reads 'Apprentice' (also after reload) in Chromium and WebKit."
+  },
+  {
+   "spec": "SPEC-06",
+   "result": "PASS",
+   "evidence": "rank.acceptance retry/lesson test passes and includes a control that the same records, if counted, give apprentice. Holdout: interleaved retry Wrongs do not shift the window; oracle excludes retry/lesson and agrees on random histories containing them."
+  },
+  {
+   "spec": "SPEC-07",
+   "result": "PASS",
+   "evidence": "rank.acceptance Regular test passes (85 \u2192 regular, 84 \u2192 apprentice, levels [1,2] \u2192 apprentice with Advanced 100/100). Holdout: structured histories k=80..100 Acceptable BTN-raise answers \u2192 regular iff k>=85. E2E: seeded Regular history reads 'Regular'; 84/100 Advanced reads 'Apprentice'."
+  },
+  {
+   "spec": "SPEC-08",
+   "result": "PASS",
+   "evidence": "rank.acceptance test passes; asserts Regular conditions met = [false,true,true] and rank novice. Deviation (levels [1..4] instead of [1,2,3]) is correct: 100/100 BTN raise passes level 3's unlock window; the outcome under test is unchanged."
+  },
+  {
+   "spec": "SPEC-09",
+   "result": "PASS",
+   "evidence": "rank.test passes; asserts RANK_RULES deep-equal to \u00a75 data, names, meetsPercent edges (849/850/1000, 1699/2000 with '85.0%', 85/84/100, empty), empty evaluation values, Regular condition values, pool exclusions, time-out, level/count flips, input immutability, rankOf==evaluateRank. Holdout: generator input works for rankOf and evaluateRank."
+  },
+  {
+   "spec": "SPEC-10",
+   "result": "PASS",
+   "evidence": "rank.test 'isAdvancedCard\u2026' passes (advanced+spot true; basic/focus/lesson/null-spot false). Existing mastery and locked Progress suites pass unchanged (locked file not in diff). Holdout: masteryByCategory Advanced overall still counts only spot-bearing advanced records."
+  },
+  {
+   "spec": "SPEC-11",
+   "result": "PASS",
+   "evidence": "Progress.rank acceptance 'Progress shows Regular\u2026' passes (Regular, h1 ['Progress'], 12 rows). Holdout e2e confirms 'Regular' on the built app with axe 0 violations."
+  },
+  {
+   "spec": "SPEC-12",
+   "result": "PASS",
+   "evidence": "`npx playwright test e2e/layout-sweep.spec.ts -g \"Progress with seeded history\"` \u2192 6 passed (chromium+webkit \u00d7 3 viewports). Sweep file unchanged."
+  },
+  {
+   "spec": "SPEC-13",
+   "result": "PASS",
+   "evidence": "npm test exit 0, 150 files / 676 tests passed, coverage thresholds met; lint clean (prettier/eslint), typecheck clean. Locked Progress.acceptance.test.tsx unchanged."
+  },
+  {
+   "spec": "SPEC-14",
+   "result": "PASS",
+   "evidence": "grep shows README lines 216-219: current rank Novice/Apprentice/Regular, recomputed from counted answers after every answer, Apprentice and Regular rules with 85.0% on the unrounded ratio, Solid/Casino-ready in TASK-9.3."
+  }
+ ],
+ "findings": [
+  {
+   "id": "J-1-01",
+   "severity": "LOW",
+   "spec": "SPEC-09",
+   "expected_vs_actual": "Spec wording expects Regular's levels value 3 for the SPEC-07 history; the test asserts 4 because the 100/100 BTN raise answers also unlock level 4. Behaviour is correct; the spec text is just imprecise.",
+   "fix": "None required; optionally note in the spec."
+  },
+  {
+   "id": "J-1-02",
+   "severity": "LOW",
+   "spec": "SPEC-01",
+   "expected_vs_actual": "data-part=\"rank\" is also used by PlayingCard, so a bare [data-part=\"rank\"] selector is ambiguous on screens with cards; tests scope it to strong. Not user-visible.",
+   "fix": "Optionally use a distinct attribute name (for example data-part=\"current-rank\") before TASK-9.7 shows the rank on Home."
+  }
+ ],
+ "summary": "All 14 SPEC items PASS. Full suite 676/676, lint and typecheck clean, layout sweep state passes on 6 projects. Independent oracle (exact integer ratio over counted answers) agrees with rankOf on 1500 random histories plus threshold sweeps. Built-app e2e in Chromium and WebKit matches every scenario with axe clean. No tampering. Two LOW notes only."
+}

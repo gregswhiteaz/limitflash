@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T15:35:00Z'
+updated_date: '2026-12-07T15:39:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -45,27 +45,27 @@ Plan key: E09-S04 · Dream: limit-flash
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given a fresh install, When Progress opens, Then the rank reads "Novice" [REQ-031.1]
-- [ ] #2 Given 100 Basic answers with 85 Correct or Acceptable (85.0%), When the rank is computed, Then it is Apprentice; and with 84 of 100 (84.0%), Then it is Novice [REQ-031.2]
-- [ ] #3 Given 99 Basic answers, all Correct, When the rank is computed, Then it is Novice [REQ-031.2]
-- [ ] #4 Given 150 Basic answers whose earliest 50 are Wrong and whose last 100 have 85 Correct, When the rank is computed, Then it is Apprentice [REQ-031.2]
-- [ ] #5 Given 99 Basic answers all Correct, When the learner answers a 100th Basic card Correct in a deck, Then the rank computed straight after that answer is Apprentice and Progress shows "Apprentice" [REQ-031.2]
-- [ ] #6 Given 100 Basic answers with 84 Correct plus 5 retry-flagged Basic answers and 5 lesson practice Basic answers that are all Correct, When the rank is computed, Then it is Novice [REQ-031.2]
-- [ ] #7 Given Apprentice is met and levels 1 to 3 are unlocked, When the last 100 Advanced cards have 85 Correct or Acceptable, Then the rank is Regular; with 84 of 100, Then it is Apprentice; and with only levels 1 and 2 unlocked and 100 of 100, Then it is Apprentice [REQ-031.3]
-- [ ] #8 Given levels 1 to 3 are unlocked and the last 100 Advanced cards are all Correct but only 99 Basic cards are answered, When the rank is computed, Then it is Novice [REQ-031.3]
+- [x] #1 Given a fresh install, When Progress opens, Then the rank reads "Novice" [REQ-031.1]
+- [x] #2 Given 100 Basic answers with 85 Correct or Acceptable (85.0%), When the rank is computed, Then it is Apprentice; and with 84 of 100 (84.0%), Then it is Novice [REQ-031.2]
+- [x] #3 Given 99 Basic answers, all Correct, When the rank is computed, Then it is Novice [REQ-031.2]
+- [x] #4 Given 150 Basic answers whose earliest 50 are Wrong and whose last 100 have 85 Correct, When the rank is computed, Then it is Apprentice [REQ-031.2]
+- [x] #5 Given 99 Basic answers all Correct, When the learner answers a 100th Basic card Correct in a deck, Then the rank computed straight after that answer is Apprentice and Progress shows "Apprentice" [REQ-031.2]
+- [x] #6 Given 100 Basic answers with 84 Correct plus 5 retry-flagged Basic answers and 5 lesson practice Basic answers that are all Correct, When the rank is computed, Then it is Novice [REQ-031.2]
+- [x] #7 Given Apprentice is met and levels 1 to 3 are unlocked, When the last 100 Advanced cards have 85 Correct or Acceptable, Then the rank is Regular; with 84 of 100, Then it is Apprentice; and with only levels 1 and 2 unlocked and 100 of 100, Then it is Apprentice [REQ-031.3]
+- [x] #8 Given levels 1 to 3 are unlocked and the last 100 Advanced cards are all Correct but only 99 Basic cards are answered, When the rank is computed, Then it is Novice [REQ-031.3]
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Unit tests cover every threshold edge of Apprentice and Regular (84.9%/85.0%, 99/100 cards, level 3 locked/unlocked) [REQ-031.2, REQ-031.3]
-- [ ] #2 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
-- [ ] #3 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
-- [ ] #4 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
-- [ ] #5 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
-- [ ] #6 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
-- [ ] #7 No new request to another origin is added [REQ-049.1]
-- [ ] #8 README or docs updated when a command, setting or behaviour visible to the user changes
-- [ ] #9 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+- [x] #1 Unit tests cover every threshold edge of Apprentice and Regular (84.9%/85.0%, 99/100 cards, level 3 locked/unlocked) [REQ-031.2, REQ-031.3]
+- [x] #2 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [x] #3 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [x] #4 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [x] #5 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [x] #6 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [x] #7 No new request to another origin is added [REQ-049.1]
+- [x] #8 README or docs updated when a command, setting or behaviour visible to the user changes
+- [x] #9 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
 
 ## Implementation Plan
