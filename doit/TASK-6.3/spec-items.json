@@ -3,72 +3,72 @@
     "id": "SPEC-01",
     "verifies": "AC#1",
     "verification": "acceptance `src/core/reason/reason.test.ts::AKs in HJ facing a raise is \"Facing a raise in HJ (Middle), re-raise with ace-king suited.\"`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-02",
     "verifies": "AC#2",
     "verification": "acceptance `src/core/reason/reason.test.ts::each situation's reason names its situation, the seat with its group, the chart action and the hand in words`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-03",
     "verifies": "AC#3",
     "verification": "acceptance `src/core/reason/reason.test.ts::72o in BB limpers names the chart's call as check, not call`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-04",
     "verifies": "AC#4, DoD#3",
     "verification": "acceptance `src/core/reason/reason.test.ts::all 47 x 169 Advanced reasons are one sentence of 1-200 characters with no empty or unfilled slot`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-05",
     "verifies": "AC#2, AC#4",
     "verification": "unit `src/core/reason/reason-rules.test.ts::hand words spell every hand class and an unknown hand class throws`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-06",
     "verifies": "AC#2, AC#3",
     "verification": "unit `src/core/reason/reason-rules.test.ts::the action word fits the situation for every spot and action`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-07",
     "verifies": "AC#5, AC#1",
     "verification": "acceptance `src/ui/AdvancedDrill.reason.test.tsx::an answered Advanced card shows exactly one reason sentence for its spot and hand`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-08",
     "verifies": "AC#5, DoD#5",
     "verification": "acceptance `src/ui/AdvancedDrill.reason.test.tsx::the table diagram gives way to the feedback after an answer and returns with the next card`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-09",
     "verifies": "AC#5, DoD#4",
     "verification": "unit `src/ui/Feedback.test.tsx::an optional reason renders between the grade and Continue and describes Continue`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-10",
     "verifies": "AC#5, DoD#4, DoD#5, DoD#6, DoD#8",
     "verification": "acceptance `e2e/layout-sweep.spec.ts::Advanced drill feedback with reason, longest line passes the layout sweep`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-11",
     "verifies": "DoD#1, DoD#2, DoD#3, DoD#6",
     "verification": "command `npm run lint && npm run typecheck && npm test && npm run e2e && npm run test:tooling`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-12",
     "verifies": "DoD#7",
     "verification": "command `grep -q \"src/core/reason/reason.ts\" README.md && grep -q \"Facing a raise in HJ (Middle), re-raise with ace-king suited.\" README.md`",
-    "status": "pending"
+    "status": "pass"
   }
 ]

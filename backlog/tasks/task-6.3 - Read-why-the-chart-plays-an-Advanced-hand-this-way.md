@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T01:58:00Z'
+updated_date: '2026-12-07T02:04:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -46,23 +46,23 @@ Plan key: E06-S04 · Dream: limit-flash
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given AKs in HJ raise whose chart action is raise, When its reason is built, Then it is "Facing a raise in HJ (Middle), re-raise with ace-king suited." [REQ-022.1, REQ-003.2]
-- [ ] #2 Given each of the 8 situations, When a reason is built for one of its drillable spots, Then the sentence contains a phrase specific to that situation, the exact seat as its "<seat> (<group>)" label (for example "UTG+1 (Early)", "BB (Blinds)"), the chart action in words and the hand in words (for example "ace-king offsuit", "a pair of sevens" or equivalent) [REQ-022.1, REQ-003.2]
-- [ ] #3 Given 72o in BB limpers (chart call), When its reason is built, Then the action is named as check, not call [REQ-022.1, REQ-005.3]
-- [ ] #4 Given all 47 drillable spots x 169 hand classes, When every reason is generated, Then each is one sentence of 1-200 characters with no empty slot, no placeholder token, no "undefined", "null" or doubled space [REQ-022.3, REQ-021.3]
-- [ ] #5 Given an Advanced card is answered, When the feedback is shown, Then exactly one reason sentence for that card's spot and hand is shown [REQ-021.3]
+- [x] #1 Given AKs in HJ raise whose chart action is raise, When its reason is built, Then it is "Facing a raise in HJ (Middle), re-raise with ace-king suited." [REQ-022.1, REQ-003.2]
+- [x] #2 Given each of the 8 situations, When a reason is built for one of its drillable spots, Then the sentence contains a phrase specific to that situation, the exact seat as its "<seat> (<group>)" label (for example "UTG+1 (Early)", "BB (Blinds)"), the chart action in words and the hand in words (for example "ace-king offsuit", "a pair of sevens" or equivalent) [REQ-022.1, REQ-003.2]
+- [x] #3 Given 72o in BB limpers (chart call), When its reason is built, Then the action is named as check, not call [REQ-022.1, REQ-005.3]
+- [x] #4 Given all 47 drillable spots x 169 hand classes, When every reason is generated, Then each is one sentence of 1-200 characters with no empty slot, no placeholder token, no "undefined", "null" or doubled space [REQ-022.3, REQ-021.3]
+- [x] #5 Given an Advanced card is answered, When the feedback is shown, Then exactly one reason sentence for that card's spot and hand is shown [REQ-021.3]
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
-- [ ] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
-- [ ] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
-- [ ] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
-- [ ] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
-- [ ] #6 No new request to another origin is added [REQ-049.1]
-- [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
-- [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+- [x] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [x] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [x] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [x] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [x] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [x] #6 No new request to another origin is added [REQ-049.1]
+- [x] #7 README or docs updated when a command, setting or behaviour visible to the user changes
+- [x] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -82,4 +82,6 @@ Full spec: doit/TASK-6.3/spec.md
 From TASK-6.2 spec: Advanced feedback is one row (grade badge + Continue) under the answered card and ends at ~647 px of 667 on the longest line. Adding a reason, chart grid or answer lines below will not fit 375x667; this story's spec must decide the layout (e.g. replace the answer row or a scrolling feedback panel).
 
 Build: pure reason module (advancedReason, handWords); reason in Advanced feedback, table hidden once answered; additive sweep state; README; gate PASS
+
+TASK-6.4 notes updated about the grid fit budget.
 <!-- SECTION:NOTES:END -->
