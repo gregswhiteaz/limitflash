@@ -3,66 +3,66 @@
     "id": "SPEC-01",
     "verifies": "AC#1",
     "verification": "acceptance `src/ui/Learn.advanced-practice.test.tsx::the Learn screen lists 1 Hand tiers, 2 Position and seat groups and 3 Folded to you in that order`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-02",
     "verifies": "AC#2",
     "verification": "acceptance `src/core/lesson/lessons-2-3.content.test.ts::lessons 2 and 3 have 3 to 6 pages of at most 120 words, a chart example, and only structured references that match the chart`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-03",
     "verifies": "AC#3, DoD#2",
     "verification": "acceptance `src/core/lesson/advanced-practice.test.ts::with a fixed seed 1,000 practice runs of lesson 2 and of lesson 3 each deal 5 Advanced unopened cards with every seat before the learner folding and no card repeated`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-04",
     "verifies": "AC#4, DoD#2",
     "verification": "acceptance `src/ui/Learn.advanced-practice.test.tsx::with only level 1 unlocked lesson 3's practice deals 5 unopened Advanced cards and is not blocked`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-05",
     "verifies": "AC#5, DoD#2",
     "verification": "acceptance `src/ui/Learn.advanced-practice.test.tsx::a lesson 3 card AJo in UTG unopened is graded as Advanced, shows Advanced feedback, and is recorded and scheduled under adv:UTG:unopened:AJo`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-06",
     "verifies": "AC#6, DoD#2",
     "verification": "acceptance `e2e/lesson-advanced-practice.spec.ts::reading lesson 2 and answering its 5 practice cards ticks it on Learn`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-07",
     "verifies": "DoD#5, DoD#6, DoD#7, DoD#9",
     "verification": "acceptance `e2e/layout-sweep.spec.ts::Lesson practice feedback, longest unopened reason passes the layout sweep`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-08",
     "verifies": "DoD#1, DoD#2, DoD#3, DoD#4, DoD#8",
     "verification": "command `npm run lint && npm run typecheck && npm test`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-09",
     "verifies": "AC#2",
     "verification": "unit `src/core/lesson/lesson-seat.test.ts::a seat reference renders the seat with its group and is not a chart example`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-10",
     "verifies": "AC#3",
     "verification": "unit `src/core/lesson/advanced-practice.test.ts::the same seed deals the same practice, the scope filters spots, and an empty scope throws`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-11",
     "verifies": "AC#6",
     "verification": "acceptance `src/ui/Learn.advanced-practice.test.tsx::a pointer click on Start practice guards lesson 2's first card and a keyboard press does not`",
-    "status": "pending"
+    "status": "pass"
   }
 ]

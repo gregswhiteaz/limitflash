@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T05:38:00Z'
+updated_date: '2026-12-07T05:52:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -50,25 +50,25 @@ Plan key: E03-S06 · Dream: limit-flash
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given the Learn screen, When it opens, Then it lists "1 Hand tiers", "2 Position and seat groups" and "3 Folded to you" in that order [REQ-012.1]
-- [ ] #2 Given lessons 2 and 3, When the content test runs, Then each has 3 to 6 pages, no page over 120 words, at least one chart example, and every example is a structured reference whose stated action matches the chart [REQ-012.2, REQ-013.1, REQ-013.2]
-- [ ] #3 Given a fixed seed, When the practice of lesson 2 and of lesson 3 is each run 1,000 times (property test), Then every run deals 5 Advanced cards, each in a drillable unopened spot, with every seat before the user folding and no card repeated within a run [REQ-012.3]
-- [ ] #4 Given only level 1 unlocked, When lesson 3's practice runs, Then it deals unopened cards and is not blocked [REQ-012.3]
-- [ ] #5 Given a lesson 3 practice card AJo in UTG unopened, When the learner answers, Then it is graded as an Advanced card in UTG unopened, the Advanced feedback is shown, the record has mode Lesson, spot UTG unopened and lesson 3's id, and the card's schedule for UTG unopened AJo is updated by the Leitner rules [REQ-014.2, REQ-042.4]
-- [ ] #6 Given lesson 2 opened (e2e), When the learner reads its pages and answers its 5 practice cards, Then the Learn screen shows lesson 2 with a tick [REQ-012.4]
+- [x] #1 Given the Learn screen, When it opens, Then it lists "1 Hand tiers", "2 Position and seat groups" and "3 Folded to you" in that order [REQ-012.1]
+- [x] #2 Given lessons 2 and 3, When the content test runs, Then each has 3 to 6 pages, no page over 120 words, at least one chart example, and every example is a structured reference whose stated action matches the chart [REQ-012.2, REQ-013.1, REQ-013.2]
+- [x] #3 Given a fixed seed, When the practice of lesson 2 and of lesson 3 is each run 1,000 times (property test), Then every run deals 5 Advanced cards, each in a drillable unopened spot, with every seat before the user folding and no card repeated within a run [REQ-012.3]
+- [x] #4 Given only level 1 unlocked, When lesson 3's practice runs, Then it deals unopened cards and is not blocked [REQ-012.3]
+- [x] #5 Given a lesson 3 practice card AJo in UTG unopened, When the learner answers, Then it is graded as an Advanced card in UTG unopened, the Advanced feedback is shown, the record has mode Lesson, spot UTG unopened and lesson 3's id, and the card's schedule for UTG unopened AJo is updated by the Leitner rules [REQ-014.2, REQ-042.4]
+- [x] #6 Given lesson 2 opened (e2e), When the learner reads its pages and answers its 5 practice cards, Then the Learn screen shows lesson 2 with a tick [REQ-012.4]
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
 - [ ] #1 The user has reviewed and signed off the text of lessons 2 and 3 (sign-off recorded in the story notes or PR)
-- [ ] #2 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
-- [ ] #3 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
-- [ ] #4 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
-- [ ] #5 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
-- [ ] #6 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
-- [ ] #7 No new request to another origin is added [REQ-049.1]
-- [ ] #8 README or docs updated when a command, setting or behaviour visible to the user changes
-- [ ] #9 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+- [x] #2 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [x] #3 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [x] #4 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [x] #5 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [x] #6 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [x] #7 No new request to another origin is added [REQ-049.1]
+- [x] #8 README or docs updated when a command, setting or behaviour visible to the user changes
+- [x] #9 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -87,4 +87,6 @@ Full spec: doit/TASK-3.6/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Build: lessons 2-3 data (seat part), Advanced lesson practice dealer and mode-aware LessonPractice, AdvancedFeedback export, Learn hasPractice, property/component tests, one e2e journey, 4 sweep states, locked re-pins per qa.md, README; gate PASS. Full e2e 41 s. DoD#1 (user sign-off on lesson text) pending.
+
+DoD#1 deliberately left unticked: the lesson 2/3 text was auto-accepted in autopilot (qa.md Q-1); it needs the user's own sign-off.
 <!-- SECTION:NOTES:END -->
