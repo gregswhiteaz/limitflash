@@ -1,11 +1,11 @@
 ---
 id: TASK-6.11
 title: Do not answer the next card when I double-tap Continue
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-07T04:19:00Z'
-updated_date: '2026-12-07T04:45:00Z'
+updated_date: '2026-12-07T04:47:00Z'
 labels:
   - follow-up
   - dream-limit-flash
@@ -14,6 +14,8 @@ dependencies:
   - TASK-6.10
 references:
   - doc-50
+documentation:
+  - doc-51
 parent_task_id: TASK-6
 type: bug
 ordinal: 111000
@@ -53,4 +55,12 @@ Full spec: doit/TASK-6.11/spec.md
 AC#3: confirmed in Chromium and WebKit (60 cards each at 375x667, 390x844, 1280x800, 320x568) that Continue never overlaps the next Advanced card's answers (gap >= 104 px; 65 px at 320x568, table diagram returns under Continue), so Advanced is not affected today; guarded anyway and pinned by a unit test (A-3).
 
 Build: useTapGuard hook; Basic/lesson answers guarded 500 ms after each Continue, Advanced guarded per card; unit tests + one e2e (Chromium/WebKit); locked e2e re-pinned to press('Enter') (Q-1); README; gate PASS. e2e cost: basic-drill-seed 26.9/28.3 s -> 0.85/1.7 s; new spec 2.1/2.8 s; full suite 38.9 -> 37.7 s.
+
+AC#3: Advanced drill is not affected today (Continue never overlaps next card's answers, gap >= 104 px, 65 px at 320x568); guarded anyway and pinned by a unit test. Follow-up for Learn -> Start practice double-click: TASK-6.12.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Guarded the answers after Continue (Basic drill, lesson practice, Advanced) with a shared useTapGuard (500 ms, pointer only, keyboard never delayed), so a double-click on Continue no longer answers the next card. Verified: npm test 380 passed, full e2e 200 passed (red-checked on old code, Chromium+WebKit), judge r1 PASS. E2E cost: basic-drill-seed 26.9 s -> 0.85 s after re-pinning 4 locked clicks to Enter (Q-1); suite 38.9 -> 37.3 s. Review assumptions A-1..A-5 in doc-51. Advanced drill unaffected today (guarded anyway). Follow-up: TASK-6.12 (Start practice double-click answers lesson card 1).
+<!-- SECTION:FINAL_SUMMARY:END -->

@@ -1,0 +1,35 @@
+---
+id: TASK-6.12
+title: Do not answer lesson card 1 when I double-click Start practice
+status: To Do
+assignee: []
+created_date: '2026-12-07T04:46:00Z'
+labels:
+  - follow-up
+  - dream-limit-flash
+milestone: m-1
+dependencies:
+  - TASK-6.11
+references:
+  - doc-51
+parent_task_id: TASK-6
+priority: high
+type: bug
+ordinal: 112000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Found while specifying TASK-6.11 (doc-51). In a real Chromium browser, a double-click on Learn -> Start practice answers lesson card 1, because the first card of a screen is not guarded (TASK-6.11 assumption A-2) and the answers appear where Start practice was. Home -> Basic drill is not affected. Reuse the TASK-6.10/6.11 guard pattern (500 ms, pointer clicks with detail>=1 only, keyboard never guarded).
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Given I open Learn and double-click Start practice, When lesson card 1 appears, Then it shows unanswered (no feedback, record count unchanged) and the second click answers nothing
+- [ ] #2 Given lesson card 1 just appeared, When I tap an answer after about 500 ms, Then it is answered normally, exactly once
+- [ ] #3 Given lesson card 1 just appeared, When I answer with the keyboard (Tab to an answer, Enter or Space) at once, Then it answers immediately and is never delayed
+- [ ] #4 Given Home -> Basic drill and Advanced drill first cards, When opened, Then behaviour is unchanged unless shown affected in a browser; other screens where a button is replaced in place by answers (for example lesson pages) are checked in Chromium and WebKit at 375x667 and guarded if affected
+- [ ] #5 The fix reuses useTapGuard from src/ui/tap-guard.ts with no visual change, and grading, records and ticks stay unchanged
+- [ ] #6 One e2e (or a state in e2e/continue-double-tap.spec.ts) double-clicks Start practice in Chromium and WebKit and fails without the fix; locked e2e that answer card 1 right after opening are re-pinned to press('Enter') where needed and the added e2e time is stated
+<!-- AC:END -->
