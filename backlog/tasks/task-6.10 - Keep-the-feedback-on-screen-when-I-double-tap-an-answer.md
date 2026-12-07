@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-07T03:56:00Z'
-updated_date: '2026-12-07T04:08:00Z'
+updated_date: '2026-12-07T04:12:00Z'
 labels:
   - follow-up
   - dream-limit-flash
@@ -46,3 +46,9 @@ Found by the TASK-3.3 judge in a real browser. After answering a practice card, 
 
 Full spec: doit/TASK-6.10/spec.md
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Build: 500 ms tap guard in Feedback (data-tap-guard + pointer-events:none; pointer clicks ignored, keyboard/programmatic not); component tests for Basic/Advanced/lesson; one e2e dblclick check; basic-drill-seed timeout (Q-1); README; gate PASS. Recorded deviation: SPEC-03 checks deal 2 by its action line and legal answers (no separate seat/situation field). Cost: basic-drill-seed e2e now ~27 s per browser (was ~4 s).
+<!-- SECTION:NOTES:END -->
