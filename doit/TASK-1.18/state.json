@@ -4,7 +4,7 @@
   "branch": "doit/TASK-1.18",
   "base_commit": "e6a82c917b10a1bd73d07ac54876d2c7dc221477",
   "started": "2026-12-07T14:54:50",
-  "review_round": 0,
+  "review_round": 1,
   "judge_round": 0,
   "sendbacks": 0,
   "gate_runs": 3,
@@ -1119,5 +1119,8 @@
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-1.18",
   "spec_sha256": "cf570273866e9dcf068fa2dc4113dda41240ee802795dda320e0d0c25011795d",
-  "relock_pending": []
+  "relock_pending": [],
+  "review_findings": {
+    "1": 0
+  }
 }
