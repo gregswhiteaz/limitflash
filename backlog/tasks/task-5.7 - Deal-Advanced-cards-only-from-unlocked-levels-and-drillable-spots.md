@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T01:07:00Z'
+updated_date: '2026-12-07T01:12:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -48,25 +48,25 @@ Plan key: E05-S07 · Dream: limit-flash
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given a fresh install (only level 1 unlocked) and a fixed seed, When the learner is dealt 50 Advanced cards on the drill screen and 10,000 more are dealt in a property test, Then every card is in an unopened spot [REQ-019.2, REQ-019.1]
-- [ ] #2 Given levels 1 to 3 are unlocked and a fixed seed, When 10,000 Advanced cards are dealt, Then every card's situation is unopened, limpers or raise, and each of the three occurs [REQ-019.1]
-- [ ] #3 Given all six levels are unlocked and a fixed seed, When 10,000 Advanced cards are dealt, Then all 8 situations occur and no card uses one of the 5 excluded spots (UTG raise, UTG raise-and-calls, UTG re-raise-not-mine, UTG+1 raise-and-calls, UTG+1 re-raise-not-mine) [REQ-019.1, REQ-002.3]
-- [ ] #4 Given level 1's last 50 counted answers reach 45 Correct (90.0%), When the next 1,000 Advanced cards are dealt with a fixed seed, Then limpers cards occur and no card is in a level-3 to level-6 situation [REQ-019.1, REQ-019.3]
-- [ ] #5 Given the same seed twice, When 100 Advanced cards are dealt each time, Then the spots, hand classes, suits and prior actions are identical [REQ-048.3]
-- [ ] #6 Given levels unlocked so raise and raise-and-calls cards are dealt, When the shared layout sweep measures an Advanced card with the longest action line (e.g. 'UTG raises, UTG+1 calls, HJ calls. You're on the BTN.'), Then the drill card fits 375 x 667 without vertical scrolling and no width from 320 to 1440 px scrolls sideways [REQ-047.2, REQ-047.3]
-- [ ] #7 Given levels unlocked so re-raise cards are dealt, When the shared layout sweep measures a BB re-raise card with three limpers (three seats each showing two markers, e.g. 'UTG limps, MP limps, SB completes, you raise, MP re-raises. You're on the BB.'), Then the drill card fits 375 x 667 without vertical scrolling and no width from 320 to 1440 px scrolls sideways [REQ-047.2, REQ-047.3]
+- [x] #1 Given a fresh install (only level 1 unlocked) and a fixed seed, When the learner is dealt 50 Advanced cards on the drill screen and 10,000 more are dealt in a property test, Then every card is in an unopened spot [REQ-019.2, REQ-019.1]
+- [x] #2 Given levels 1 to 3 are unlocked and a fixed seed, When 10,000 Advanced cards are dealt, Then every card's situation is unopened, limpers or raise, and each of the three occurs [REQ-019.1]
+- [x] #3 Given all six levels are unlocked and a fixed seed, When 10,000 Advanced cards are dealt, Then all 8 situations occur and no card uses one of the 5 excluded spots (UTG raise, UTG raise-and-calls, UTG re-raise-not-mine, UTG+1 raise-and-calls, UTG+1 re-raise-not-mine) [REQ-019.1, REQ-002.3]
+- [x] #4 Given level 1's last 50 counted answers reach 45 Correct (90.0%), When the next 1,000 Advanced cards are dealt with a fixed seed, Then limpers cards occur and no card is in a level-3 to level-6 situation [REQ-019.1, REQ-019.3]
+- [x] #5 Given the same seed twice, When 100 Advanced cards are dealt each time, Then the spots, hand classes, suits and prior actions are identical [REQ-048.3]
+- [x] #6 Given levels unlocked so raise and raise-and-calls cards are dealt, When the shared layout sweep measures an Advanced card with the longest action line (e.g. 'UTG raises, UTG+1 calls, HJ calls. You're on the BTN.'), Then the drill card fits 375 x 667 without vertical scrolling and no width from 320 to 1440 px scrolls sideways [REQ-047.2, REQ-047.3]
+- [x] #7 Given levels unlocked so re-raise cards are dealt, When the shared layout sweep measures a BB re-raise card with three limpers (three seats each showing two markers, e.g. 'UTG limps, MP limps, SB completes, you raise, MP re-raises. You're on the BB.'), Then the drill card fits 375 x 667 without vertical scrolling and no width from 320 to 1440 px scrolls sideways [REQ-047.2, REQ-047.3]
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
-- [ ] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
-- [ ] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
-- [ ] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
-- [ ] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
-- [ ] #6 No new request to another origin is added [REQ-049.1]
-- [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
-- [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+- [x] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [x] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [x] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [x] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [x] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [x] #6 No new request to another origin is added [REQ-049.1]
+- [x] #7 README or docs updated when a command, setting or behaviour visible to the user changes
+- [x] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
 
 ## Implementation Plan
