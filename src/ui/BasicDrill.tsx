@@ -12,6 +12,7 @@ import { TIER_NAMES, TIERS, tierOf, type Tier } from '../core/tier/tier';
 import { PlayingCard } from './cards/PlayingCard';
 import { useDeckRun } from './deck-run';
 import { DeckProgress, DeckSummary, EndDeck } from './deck-view';
+import { DiscardGate } from './DiscardDeck';
 import { Feedback } from './Feedback';
 import { StoredProgressContext } from './stored-progress';
 import { isGuardedTap, useTapGuard } from './tap-guard';
@@ -60,14 +61,19 @@ function BasicDecks({
   const [deckNo, setDeckNo] = useState(0);
   const chain = useRef(Promise.resolve());
   return (
-    <BasicDeck
-      key={deckNo}
-      seeds={seeds}
-      deckSize={deckSize}
-      resume={deckNo === 0 ? resume : undefined}
-      chain={chain}
-      onAnother={() => setDeckNo((n) => n + 1)}
-    />
+    <DiscardGate resumed={resume !== undefined} chain={chain}>
+      {(discarded) => (
+        <BasicDeck
+          key={deckNo}
+          seeds={seeds}
+          deckSize={deckSize}
+          resume={deckNo === 0 ? resume : undefined}
+          guardFirst={discarded && deckNo === 0}
+          chain={chain}
+          onAnother={() => setDeckNo((n) => n + 1)}
+        />
+      )}
+    </DiscardGate>
   );
 }
 
@@ -75,12 +81,15 @@ function BasicDeck({
   seeds,
   deckSize,
   resume,
+  guardFirst,
   chain,
   onAnother,
 }: {
   readonly seeds: () => number;
   readonly deckSize?: DeckSize;
   readonly resume?: BasicResume;
+  /** Guard card 1's answers against the tap on "Yes, discard it" (TASK-7.9 A-4). */
+  readonly guardFirst: boolean;
   readonly chain: RefObject<Promise<void>>;
   readonly onAnother: () => void;
 }): JSX.Element {
@@ -126,7 +135,13 @@ function BasicDeck({
       <h1>Basic drill</h1>
       <DeckProgress answered={run.answered} total={run.total} />
       <EndDeck onEnd={run.end} />
-      <BasicCardView card={card} pick={run.pick} onAnswer={onAnswer} onContinue={run.next} />
+      <BasicCardView
+        card={card}
+        pick={run.pick}
+        guardFirstCard={guardFirst}
+        onAnswer={onAnswer}
+        onContinue={run.next}
+      />
     </>
   );
 }

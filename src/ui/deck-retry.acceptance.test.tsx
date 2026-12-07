@@ -532,6 +532,8 @@ it('a level-1 retry answered Correct is stored flagged and leaves level 2 locked
 
   act(() => root?.render(tree('second', <AdvancedDrill seeds={seedsOf(N)} />)));
   await settle();
+  click(buttonByText(el, 'Yes, discard it'));
+  await settle();
   const slot = (await store.readSlot('unfinishedDeck')) as unknown as UnfinishedDeck;
   expect(slot.deckId).toBe(startDeckRecord('advanced', 20, T, N).id);
   expect(slot.cards).toHaveLength(20);

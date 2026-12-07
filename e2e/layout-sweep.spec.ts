@@ -1428,6 +1428,38 @@ const SWEEP_STATES: readonly SweepState[] = [
       await expectActionsInFirstScreen(page, name);
     },
   },
+  {
+    // TASK-7.9: the discard question when a drill is opened over an unfinished deck.
+    name: 'Discard the unfinished deck? question',
+    open: async (page) => {
+      await page.goto('/');
+      await page.getByRole('link', { name: 'Basic drill' }).click();
+      // The shown hand's tier, so no retry card is added and 19 cards are left.
+      const holeCards = page.locator('ul[aria-label="Hole cards"] [data-card]');
+      await expect(holeCards).toHaveCount(2);
+      const [a = '', b = ''] = await holeCards.evaluateAll((nodes) =>
+        nodes.map((n) => n.getAttribute('data-card') ?? ''),
+      );
+      const suited = a.charAt(1) === b.charAt(1) ? 's' : 'o';
+      const hand = a.charAt(0) + b.charAt(0) + (a.charAt(0) === b.charAt(0) ? '' : suited);
+      await page
+        .getByRole('button', { name: TIER_NAMES[tierOf(hand)], exact: true })
+        .press('Enter');
+      await expect(page.getByRole('status')).toBeVisible();
+      await page.getByRole('link', { name: 'Back to Home' }).click();
+      await expect(page.getByRole('link', { name: 'Resume deck' })).toBeVisible();
+      await page.getByRole('link', { name: 'Advanced drill' }).click();
+      await expect(
+        page.getByRole('heading', { level: 1, name: 'Discard the unfinished deck?' }),
+      ).toBeVisible();
+    },
+    check: async (page, name) => {
+      await expect(page.locator('.discard-detail'), name).toHaveText('Basic · 19 cards left');
+      await expect(page.getByRole('button', { name: 'No, keep it' }), name).toBeVisible();
+      await expect(page.getByRole('button', { name: 'Yes, discard it' }), name).toBeVisible();
+      await expectInView(page, '.discard-actions button', name);
+    },
+  },
 ];
 
 for (const state of SWEEP_STATES) {

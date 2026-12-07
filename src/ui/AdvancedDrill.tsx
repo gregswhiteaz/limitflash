@@ -15,6 +15,7 @@ import type { DeckSize } from '../core/settings/settings';
 import { PlayingCard } from './cards/PlayingCard';
 import { useDeckRun } from './deck-run';
 import { DeckProgress, DeckSummary, EndDeck } from './deck-view';
+import { DiscardGate } from './DiscardDeck';
 import { Feedback } from './Feedback';
 import { isGuardedTap, useTapGuard } from './tap-guard';
 import { StoredAnswersContext } from './stored-answers';
@@ -171,15 +172,20 @@ function AdvancedDecks({
   const [deckNo, setDeckNo] = useState(0);
   const chain = useRef(Promise.resolve());
   return (
-    <AdvancedDeck
-      key={deckNo}
-      seeds={seeds}
-      onAnswered={onAnswered}
-      deckSize={deckSize}
-      resume={deckNo === 0 ? resume : undefined}
-      chain={chain}
-      onAnother={() => setDeckNo((n) => n + 1)}
-    />
+    <DiscardGate resumed={resume !== undefined} chain={chain}>
+      {(discarded) => (
+        <AdvancedDeck
+          key={deckNo}
+          seeds={seeds}
+          onAnswered={onAnswered}
+          deckSize={deckSize}
+          resume={deckNo === 0 ? resume : undefined}
+          guardFirst={discarded && deckNo === 0}
+          chain={chain}
+          onAnother={() => setDeckNo((n) => n + 1)}
+        />
+      )}
+    </DiscardGate>
   );
 }
 
@@ -188,6 +194,7 @@ function AdvancedDeck({
   onAnswered,
   deckSize,
   resume,
+  guardFirst,
   chain,
   onAnother,
 }: {
@@ -195,6 +202,8 @@ function AdvancedDeck({
   readonly onAnswered?: (answered: AdvancedAnswered) => void;
   readonly deckSize?: DeckSize;
   readonly resume?: AdvancedResume;
+  /** Guard card 1's answers against the tap on "Yes, discard it" (TASK-7.9 A-4). */
+  readonly guardFirst: boolean;
   readonly chain: RefObject<Promise<void>>;
   readonly onAnother: () => void;
 }): JSX.Element {
@@ -215,8 +224,9 @@ function AdvancedDeck({
     chain,
     resume,
   });
-  // After the first Continue, each new card's answers start guarded (a double-click on Continue).
-  const [continued, setContinued] = useState(false);
+  // After the first Continue, each new card's answers start guarded (a double-click on Continue), and card 1's after
+  // "Yes, discard it" (TASK-7.9 A-4).
+  const [continued, setContinued] = useState(guardFirst);
   const { card: shown, pick } = run;
   // Replayed from the stored session, so an answer that was not stored never shows a notice (A-1).
   const unlocks = useMemo(() => levelUnlocks(answers), [answers]);

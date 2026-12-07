@@ -189,3 +189,11 @@ export function resumableOf<C extends DeckCard>(
 export function cardsLeft(deck: ResumableDeck): number {
   return deck.cards.length + deck.retries.length - deck.position;
 }
+
+const MODE_WORDS = { basic: 'Basic', advanced: 'Advanced' } as const;
+
+/** The unfinished deck's mode and cards left, e.g. "Basic · 16 cards left" (Home's Resume deck and TASK-7.9). */
+export function unfinishedDeckText(deck: ResumableDeck): string {
+  const left = cardsLeft(deck);
+  return `${MODE_WORDS[deck.mode]} · ${String(left)} ${left === 1 ? 'card' : 'cards'} left`;
+}

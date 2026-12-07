@@ -263,7 +263,11 @@ the same deck from the stored card list, retries and position (nothing is re-dea
 card; the progress count and the summary include the answers given before closing. Home updates as you play, so
 it is right after Back to Home without a relaunch. The slot and its deck record are checked field by field on
 launch (`resumableDeck` in `src/core/deck/resume.ts`); an invalid slot is ignored, logged once and left in place.
-Opening a drill starts a new deck as before, which replaces the slot. `e2e/deck-resume.spec.ts` closes an Advanced
+Opening Basic or Advanced drill while Home offers "Resume deck" first asks "Discard the unfinished deck?" with
+the deck's mode and cards left, before any card is dealt. "Yes, discard it" stores that deck's record as
+`discarded` with its end time and no summary, keeps its answers (they still count toward levels and schedules) and
+starts the new deck, which replaces the slot. "No, keep it" returns to Home, which still offers "Resume deck". A
+deck with no answers is replaced without asking. `e2e/deck-resume.spec.ts` closes an Advanced
 deck after 5 answers, resumes it from Home at "5 / 20" and finishes it.
 
 The code lives in `src/storage/` behind the `ProgressStore` interface (`src/storage/progress-store.ts`),

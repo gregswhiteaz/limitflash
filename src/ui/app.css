@@ -494,3 +494,8 @@ body {
   border: 3px solid;
   font-weight: bold;
 }
+
+/* Tap guard (DiscardDeck.tsx): the second tap of a double-tap on Home's drill link passes through the question. */
+.discard-actions[data-tap-guard] {
+  pointer-events: none;
+}

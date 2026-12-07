@@ -54,6 +54,7 @@ test('a fresh install opens Basic and Advanced drills from Home with no lesson p
 
   await activities(page).getByRole('link', { name: 'Advanced drill' }).click();
   await expect(page).toHaveURL(/#\/advanced$/);
+  await page.getByRole('button', { name: 'Yes, discard it' }).press('Enter');
   await expect(page.getByRole('heading', { level: 1, name: 'Advanced drill' })).toBeVisible();
   await expect(holeCards(page)).toHaveCount(2);
   const actions = page.getByRole('group', { name: 'Your action' });

@@ -12,7 +12,13 @@ import {
   type BasicDeckCard,
 } from './deck';
 import { startDeckRecord, unfinishedDeckOf, type DeckRecord } from './deck-record';
-import { cardsLeft, resumableDeck, resumableOf, type ResumableDeck } from './resume';
+import {
+  cardsLeft,
+  resumableDeck,
+  resumableOf,
+  unfinishedDeckText,
+  type ResumableDeck,
+} from './resume';
 import { addRetry, MAX_RETRIES, playedCards, type DeckRetry } from './retry';
 
 // TASK-7.6 SPEC-07: slot validation and rebuild rules (R1, R2, A-6 as amended by DEV-1).
@@ -344,4 +350,23 @@ it('resumableOf is the in-session deck while 1 <= position < total, and cardsLef
   expect(cardsLeft(deck as ResumableDeck)).toBe(1);
   expect(resumableOf(advancedRecord, S, advancedCards, [], 1)?.mode).toBe('advanced');
   expect(cardsLeft(resumableOf(record, S, basicCards, [], 1) as ResumableDeck)).toBe(19);
+});
+
+// TASK-7.9 SPEC-08: the words Home's Resume deck and the discard question share.
+it('unfinishedDeckText names the mode and the cards left, retries included, singular for one', () => {
+  const basic = (retries: readonly DeckRetry<BasicDeckCard>[], position: number) =>
+    resumableOf(basicRecord, S, basicCards, retries, position) as ResumableDeck;
+  expect(unfinishedDeckText(basic([], 4))).toBe('Basic · 16 cards left');
+  expect(unfinishedDeckText(basic(basicRetries, 1))).toBe('Basic · 21 cards left');
+  const cards = buildAdvancedDeck({
+    size: 20,
+    schedules: new Map(),
+    unlocked: [1],
+    now: T,
+    seed: S,
+  });
+  const record = startDeckRecord('advanced', 20, T, S);
+  const retries = addRetry(cards, [], 0, true, S);
+  const advanced = resumableOf(record, S, cards, retries, 20) as ResumableDeck;
+  expect(unfinishedDeckText(advanced)).toBe('Advanced · 1 card left');
 });

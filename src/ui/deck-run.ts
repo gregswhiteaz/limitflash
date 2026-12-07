@@ -25,6 +25,18 @@ const logDeckError = (error: unknown): void => {
   console.error('Deck progress could not be saved', error);
 };
 
+/** Stores `record` as discarded, ended now, on the screen's write chain (TASK-7.9 D-4). The slot is left to the
+ *  new deck's own write; the deck's answers are kept. */
+export function discardDeck(
+  store: ProgressStore,
+  record: DeckRecord,
+  chain: RefObject<Promise<void>>,
+): void {
+  chain.current = chain.current
+    .then(() => store.putDeck({ ...record, status: 'discarded', endedAt: Date.now() }))
+    .catch(logDeckError);
+}
+
 /**
  * One drill screen's deck (TASK-7.15): deals `build`'s cards in order, each Wrong card's retry among them
  * (TASK-7.5), and ends after the last (TASK-7.3 D-4). A retry answer is stored but never moves its card's schedule.

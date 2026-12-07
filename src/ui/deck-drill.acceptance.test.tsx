@@ -280,6 +280,8 @@ it('one more Correct level-1 answer in the session unlocks level 2 for the next 
 
   act(() => root?.render(tree('second', seedsOf(S2))));
   await settle();
+  click(buttonByText(el, 'Yes, discard it'));
+  await settle();
   expect(shownCodes(el)).toEqual(codesOf(next));
   click(firstAdvancedAnswer(el));
   await settle();

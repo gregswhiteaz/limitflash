@@ -422,6 +422,8 @@ it('a card answered Wrong is due first in the next deck of the session', async (
 
   act(() => root?.render(tree('second', 62)));
   await settle();
+  click(buttonByText(el, 'Yes, discard it'));
+  await settle();
   const next = buildBasicDeck({ size: 20, schedules: session.schedules, now: T, seed: 62 })[0];
   expect(next).toMatchObject({ hand: card.hand, origin: 'due' });
   const slot = (await store.readSlot('unfinishedDeck')) as {
@@ -861,8 +863,10 @@ it('resuming a deck', async () => {
   expect(el.querySelector('.resume-deck a')?.textContent).toBe('Resume deck');
   expect(detail()).toBe('Basic · 19 cards left');
 
-  // Opening Basic drill again starts a new deck: no entry until it has an answer (Q-3).
+  // Opening Basic drill again starts a new deck: no entry until it has an answer (TASK-7.9: Yes discards the first deck).
   await open('Basic drill');
+  click(buttonByText(el, 'Yes, discard it'));
+  await settle();
   await open('Back to Home');
   expect(el.querySelector('.resume-deck')).toBeNull();
   await open('Basic drill');
