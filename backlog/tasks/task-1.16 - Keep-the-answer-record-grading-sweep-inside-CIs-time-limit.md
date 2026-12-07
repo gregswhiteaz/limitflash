@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-07T03:31:00Z'
-updated_date: '2026-12-07T03:32:00Z'
+updated_date: '2026-12-07T03:33:00Z'
 labels:
   - follow-up
   - dream-limit-flash
@@ -37,3 +37,9 @@ Main CI run 47742207036 (merge of TASK-3.2, head 1078033) failed: src/core/recor
 
 Full spec: doit/TASK-1.16/spec.md
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Build: bare 30_000 timeouts + run-id comments on the two heavy its; gate PASS
+<!-- SECTION:NOTES:END -->

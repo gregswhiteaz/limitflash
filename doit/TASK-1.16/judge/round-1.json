@@ -1,0 +1,11 @@
+{"round":1,
+"test_suite":{"command":"npm test","result":"PASS","passed":358,"failed":0,"notes":"91 files"},
+"end_to_end":{"command":"N/A","result":"N/A","expected":"N/A","actual":"test-only change"},
+"integrity":{"result":"PASS","notes":"test-integrity rc=0; diff vs base has only 2 comments and 2 closers; no assertion changed in the unlocked AdvancedDrill.raise.test.tsx"},
+"items":[
+{"spec":"SPEC-01","result":"PASS","evidence":"grep -c closers 1 and 1; comments citing 47742207036 directly above both its"},
+{"spec":"SPEC-02","result":"PASS","evidence":"diff -U0: 2 removed '});' lines, 4 added lines (2 comments, 2 '}, 30_000);')"},
+{"spec":"SPEC-03","result":"PASS","evidence":"npm test: 358 passed, 91 files"},
+{"spec":"SPEC-04","result":"PASS","evidence":"Deferred to orchestrator merge + CI watch as instructed; nothing pre-merge contradicts it"}],
+"findings":[],
+"summary":"All items pass."}
