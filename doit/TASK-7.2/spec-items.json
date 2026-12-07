@@ -1,0 +1,98 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1",
+    "verification": "acceptance `src/core/deck/deck.test.ts::with 15 Basic cards due a deck of 20 starts with the 12 oldest due cards, oldest first, then 8 new cards`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#2",
+    "verification": "acceptance `src/core/deck/deck.test.ts::with 4 Basic cards due a deck of 20 holds those 4 due cards and 16 new cards`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#3",
+    "verification": "acceptance `src/core/deck/deck.test.ts::an Advanced deck with levels 1 and 2 unlocked holds no level-3 due card and no Basic due card`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#4",
+    "verification": "acceptance `src/core/deck/deck.test.ts::with 160 classes answered and none due a deck of 20 holds the 9 never-answered classes then the 11 cards due soonest`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#5",
+    "verification": "acceptance `src/core/deck/deck.test.ts::10,000 Basic decks from an empty history repeat no card and draw each class within 20% of its uniform share`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "AC#6",
+    "verification": "acceptance `src/core/deck/deck.test.ts::1,000 Advanced decks with levels 1 and 2 unlocked pick only unopened and limpers spots, each within 20% of its uniform share`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-07",
+    "verifies": "AC#7",
+    "verification": "acceptance `src/core/deck/deck.test.ts::the same seed and stored state give the same deck with the same suits and prior actions, and another seed gives another deck`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-08",
+    "verifies": "AC#8",
+    "verification": "acceptance `src/core/deck/deck.test.ts::3,000 Basic decks of 10 draw new cards only from the 30 never-answered classes, each within 20% of its uniform share`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-09",
+    "verifies": "AC#1, AC#4",
+    "verification": "unit `src/core/deck/deck-rules.test.ts::the due share is 60 percent rounded down and spare due cards come first in the soonest-due fill`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-10",
+    "verifies": "AC#6",
+    "verification": "unit `src/core/deck/deck-rules.test.ts::a spot with every class already answered is never picked for a new Advanced card`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-11",
+    "verifies": "AC#3",
+    "verification": "unit `src/core/deck/deck-rules.test.ts::the Advanced soonest-due fill uses only cards in unlocked levels`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-12",
+    "verifies": "AC#1, AC#3",
+    "verification": "unit `src/core/deck/deck-rules.test.ts::schedules under unreadable or undealable keys are ignored`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-13",
+    "verifies": "AC#7",
+    "verification": "unit `src/core/deck/deck-rules.test.ts::the deck is the same whatever order the schedules were stored in`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-14",
+    "verifies": "AC#3, AC#7",
+    "verification": "unit `src/core/schedule/parse-card-key.test.ts::parseCardKey returns the hand and spot of every card key and null for anything else`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-15",
+    "verifies": "DoD#1, DoD#2, DoD#3",
+    "verification": "command `npm run lint && npm run typecheck && npm test && npm run test:tooling`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-16",
+    "verifies": "DoD#4, DoD#5, DoD#6, DoD#7, DoD#8",
+    "verification": "command `test -z \"$(git diff --name-only a84b839383bfb9358c0a770591bacc422a9af5cb -- src tests e2e .github package.json package-lock.json eslint.config.js vite.config.ts playwright.config.ts index.html README.md .prettierignore ':!src/core/deck' ':!src/core/schedule/schedule.ts' ':!src/core/schedule/parse-card-key.test.ts')\" && test -f src/core/deck/deck.ts && ! grep -rnE \"fetch|XMLHttpRequest|WebSocket|EventSource|import\\(|storage/|indexedDB|Math\\.random\" src/core/deck`",
+    "status": "pending"
+  }
+]

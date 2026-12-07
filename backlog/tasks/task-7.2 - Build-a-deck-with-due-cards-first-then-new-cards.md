@@ -1,10 +1,11 @@
 ---
 id: TASK-7.2
 title: Build a deck with due cards first, then new cards
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T03:00:00Z'
+updated_date: '2026-12-07T07:03:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -64,6 +65,17 @@ Plan key: E07-S02 · Dream: limit-flash
 - [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. parseCardKey in schedule.ts
+2. src/core/deck/deck.ts: buildBasicDeck / buildAdvancedDeck / dueShare (keys first, then concrete dealing)
+3. Acceptance + property tests (AC#5/6/8 in normal suite, bare 30_000 timeouts)
+4. Gates
+
+Full spec: doit/TASK-7.2/spec.md
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
