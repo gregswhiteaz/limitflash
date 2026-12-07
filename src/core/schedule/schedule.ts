@@ -1,5 +1,6 @@
 import type { SpotId } from '../chart/chart';
-import type { HandClass } from '../chart/hand-class';
+import { HAND_CLASSES, type HandClass } from '../chart/hand-class';
+import { DRILLABLE_SPOTS } from '../deal/advanced-deal';
 import type { GradeLevel } from '../grade/grade';
 
 /** A Leitner box (REQ-024). */
@@ -36,6 +37,25 @@ const isEpochMs = (value: unknown): value is number =>
 /** 'basic:<hand>' when spot is null, else 'adv:<seat>:<situation>:<hand>' (REQ-024.4). */
 export function cardKey(hand: HandClass, spot: SpotId | null): string {
   return spot === null ? `basic:${hand}` : `adv:${spot.seat}:${spot.situation}:${hand}`;
+}
+
+export interface ParsedCardKey {
+  readonly hand: HandClass;
+  /** null for a Basic card. */
+  readonly spot: SpotId | null;
+}
+
+/** The inverse of cardKey: { hand, spot } for 'basic:<hand>' or 'adv:<seat>:<situation>:<hand>' with hand in
+ *  HAND_CLASSES and the spot one of DRILLABLE_SPOTS; null for anything else. Never throws. The returned spot is
+ *  the DRILLABLE_SPOTS object itself. */
+export function parseCardKey(key: string): ParsedCardKey | null {
+  const parts = key.split(':');
+  const hand = parts[parts.length - 1] as string;
+  if (!HAND_CLASSES.includes(hand)) return null;
+  if (parts.length === 2 && parts[0] === 'basic') return { hand, spot: null };
+  if (parts.length !== 4 || parts[0] !== 'adv') return null;
+  const spot = DRILLABLE_SPOTS.find((s) => s.seat === parts[1] && s.situation === parts[2]);
+  return spot === undefined ? null : { hand, spot };
 }
 
 function nextBox(previous: CardSchedule | undefined, grade: GradeLevel): Box {
