@@ -3,72 +3,72 @@
     "id": "SPEC-01",
     "verifies": "AC#1",
     "verification": "acceptance `src/ui/Progress.acceptance.test.tsx::Home lists Progress after Chart and before Settings, Progress opens and Back to Home returns`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-02",
     "verifies": "AC#2",
     "verification": "acceptance `src/ui/Progress.acceptance.test.tsx::a fresh install lists the 12 categories with Not enough cards yet and both storage notices`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-03",
     "verifies": "AC#3",
     "verification": "acceptance `src/ui/Progress.acceptance.test.tsx::Basic mastery is over the last 50 of 60 answers`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-04",
     "verifies": "AC#4",
     "verification": "acceptance `src/ui/Progress.acceptance.test.tsx::Advanced overall reads 75.0% over 12 answers`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-05",
     "verifies": "AC#5",
     "verification": "acceptance `src/ui/Progress.acceptance.test.tsx::LJ unopened and BB limpers answers fill Middle, Blinds, Level 1 and Level 2 only`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-06",
     "verifies": "AC#6",
     "verification": "acceptance `src/ui/Progress.acceptance.test.tsx::Basic needs 10 answers before it shows a percentage`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-07",
     "verifies": "AC#7",
     "verification": "acceptance `src/ui/Progress.acceptance.test.tsx::retry and lesson answers are left out of Basic mastery`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-08",
     "verifies": "AC#8",
     "verification": "acceptance `src/ui/Progress.acceptance.test.tsx::levels 1 to 3 show as unlocked and 4 to 6 as locked`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-09",
     "verifies": "DoD#1, AC#2, AC#5",
     "verification": "unit `src/core/mastery/mastery.test.ts::masteryByCategory counts each category over its last 50 counted answers with a 10-card minimum`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-10",
     "verifies": "DoD#5, DoD#6, DoD#7, DoD#9",
     "verification": "command `npx playwright test e2e/layout-sweep.spec.ts -g \"Progress with seeded history\"`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-11",
     "verifies": "DoD#2, DoD#3, DoD#4",
     "verification": "command `npm test && npm run lint && npm run typecheck`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-12",
     "verifies": "DoD#8",
     "verification": "command `grep -n \"#/progress\" README.md`",
-    "status": "pending"
+    "status": "pass"
   }
 ]

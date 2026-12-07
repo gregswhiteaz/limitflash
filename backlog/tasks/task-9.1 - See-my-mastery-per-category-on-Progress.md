@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T13:07:00Z'
+updated_date: '2026-12-07T13:11:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -48,27 +48,27 @@ Plan key: E09-S01 · Dream: limit-flash
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given the Progress screen is registered, When Home opens, Then Progress is listed after Chart (and before Settings when Settings is registered), and picking it opens Progress, from which the learner can return to Home [REQ-010.1]
-- [ ] #2 Given a fresh install, When Progress opens, Then it lists the categories Basic, Advanced overall, Early, Middle, Late, Blinds and Level 1 to Level 6, every one shows "Not enough cards yet", and the screen states "Progress is stored on this device only." and "Safari can clear this data when the app goes unopened for weeks." [REQ-030.2, REQ-030.3, REQ-030.6, REQ-030.8]
-- [ ] #3 Given 60 Basic answers where the earliest 10 are Wrong and the last 50 are 45 Correct, 2 Acceptable and 3 Wrong, When Progress opens, Then Basic mastery reads "94.0%" with "2 Acceptable" and is based on 50 cards [REQ-030.1]
-- [ ] #4 Given 12 Advanced answers with 9 Correct and 3 Wrong, When Progress opens, Then Advanced overall reads "75.0%" with "0 Acceptable" and is based on 12 cards [REQ-030.1]
-- [ ] #5 Given 10 Advanced answers in LJ unopened, all Correct, and 10 Advanced answers in BB limpers, all Wrong, When Progress opens, Then Middle and Level 1 read "100.0%" based on 10 cards, Blinds and Level 2 read "0.0%" based on 10 cards, Advanced overall reads "50.0%" based on 20 cards, and Early, Late and Levels 3 to 6 show "Not enough cards yet" [REQ-030.1, REQ-030.2, REQ-030.3]
-- [ ] #6 Given 9 answered Basic cards, When Progress opens, Then Basic shows "Not enough cards yet"; and given a 10th answered Basic card, Then Basic shows a percentage based on 10 cards [REQ-030.3]
-- [ ] #7 Given 10 Basic deck answers all Correct plus 2 retry-flagged Basic answers and 5 lesson practice Basic answers, all Wrong, When Progress opens, Then Basic mastery reads "100.0%" based on 10 cards [REQ-030.1]
-- [ ] #8 Given levels 1 to 3 are unlocked, When Progress opens, Then it shows levels 1, 2 and 3 as unlocked and levels 4, 5 and 6 as locked [REQ-030.2]
+- [x] #1 Given the Progress screen is registered, When Home opens, Then Progress is listed after Chart (and before Settings when Settings is registered), and picking it opens Progress, from which the learner can return to Home [REQ-010.1]
+- [x] #2 Given a fresh install, When Progress opens, Then it lists the categories Basic, Advanced overall, Early, Middle, Late, Blinds and Level 1 to Level 6, every one shows "Not enough cards yet", and the screen states "Progress is stored on this device only." and "Safari can clear this data when the app goes unopened for weeks." [REQ-030.2, REQ-030.3, REQ-030.6, REQ-030.8]
+- [x] #3 Given 60 Basic answers where the earliest 10 are Wrong and the last 50 are 45 Correct, 2 Acceptable and 3 Wrong, When Progress opens, Then Basic mastery reads "94.0%" with "2 Acceptable" and is based on 50 cards [REQ-030.1]
+- [x] #4 Given 12 Advanced answers with 9 Correct and 3 Wrong, When Progress opens, Then Advanced overall reads "75.0%" with "0 Acceptable" and is based on 12 cards [REQ-030.1]
+- [x] #5 Given 10 Advanced answers in LJ unopened, all Correct, and 10 Advanced answers in BB limpers, all Wrong, When Progress opens, Then Middle and Level 1 read "100.0%" based on 10 cards, Blinds and Level 2 read "0.0%" based on 10 cards, Advanced overall reads "50.0%" based on 20 cards, and Early, Late and Levels 3 to 6 show "Not enough cards yet" [REQ-030.1, REQ-030.2, REQ-030.3]
+- [x] #6 Given 9 answered Basic cards, When Progress opens, Then Basic shows "Not enough cards yet"; and given a 10th answered Basic card, Then Basic shows a percentage based on 10 cards [REQ-030.3]
+- [x] #7 Given 10 Basic deck answers all Correct plus 2 retry-flagged Basic answers and 5 lesson practice Basic answers, all Wrong, When Progress opens, Then Basic mastery reads "100.0%" based on 10 cards [REQ-030.1]
+- [x] #8 Given levels 1 to 3 are unlocked, When Progress opens, Then it shows levels 1, 2 and 3 as unlocked and levels 4, 5 and 6 as locked [REQ-030.2]
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Mastery figures are a pure function of the answer history with unit tests for every category and the 10-card boundary [REQ-030.1, REQ-030.3]
-- [ ] #2 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
-- [ ] #3 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
-- [ ] #4 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
-- [ ] #5 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
-- [ ] #6 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
-- [ ] #7 No new request to another origin is added [REQ-049.1]
-- [ ] #8 README or docs updated when a command, setting or behaviour visible to the user changes
-- [ ] #9 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+- [x] #1 Mastery figures are a pure function of the answer history with unit tests for every category and the 10-card boundary [REQ-030.1, REQ-030.3]
+- [x] #2 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [x] #3 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [x] #4 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [x] #5 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [x] #6 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [x] #7 No new request to another origin is added [REQ-049.1]
+- [x] #8 README or docs updated when a command, setting or behaviour visible to the user changes
+- [x] #9 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
 
 ## Implementation Plan
