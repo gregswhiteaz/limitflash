@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T06:24:00Z'
+updated_date: '2026-12-07T06:41:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -84,6 +84,8 @@ AC added from TASK-3.6 follow-up (doc-54): the TASK-3.6 sweep fixture passes Adv
 Build: lessons 4-5 data + scopes, property/acceptance tests, locked re-pins (Q-3), real AdvancedFeedback lesson sweep fixture + 5 states, one e2e (lesson 5), README; gate PASS; full e2e 42 s. Extra import line in layout-sweep (ANSWER_NAMES, legalAnswers, Answer) for the real-component fixture. DoD#1 pending user.
 
 Judge r1: SPEC-01..10 PASS; SPEC-11 (DoD#1 user sign-off on lesson 4/5 text) NOT PROVEN by design (post-merge user item, spec §11). Verdict 'FAIL' is solely that item; no send-back. DoD#1 left unticked for the user.
+
+TASK-3.8 Q-2 (auto-accepted): locked test(s) re-pinned for lessons 6-7 (7-lesson list / fake no-practice lesson -> 99 / sweep states appended); no assertion or state removed.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

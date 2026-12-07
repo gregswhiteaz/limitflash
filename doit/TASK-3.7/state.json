@@ -723,7 +723,20 @@
       "skips": 0
     }
   },
-  "history": [],
+  "history": [
+    {
+      "t": "2026-12-06T23:41:20",
+      "event": "unlock",
+      "file": "src/ui/Learn.limpers-raise-practice.test.tsx",
+      "reason": "TASK-3.8 Q-2: 7-lesson list"
+    },
+    {
+      "t": "2026-12-06T23:41:20",
+      "event": "unlock",
+      "file": "src/core/lesson/limpers-raise-practice.test.ts",
+      "reason": "TASK-3.8 Q-2: fake no-practice lesson 6 -> 99"
+    }
+  ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-3.7",
   "spec_sha256": "519f2ca66b4070f47e0d1b8b4a6efd9faaed8a5cc83a26205f42b0ed13e168cd",
   "review_findings": {
@@ -732,5 +745,9 @@
   "judge_results": {
     "1": "FAIL"
   },
-  "doc_id": "doc-55"
+  "doc_id": "doc-55",
+  "relock_pending": [
+    "src/ui/Learn.limpers-raise-practice.test.tsx",
+    "src/core/lesson/limpers-raise-practice.test.ts"
+  ]
 }

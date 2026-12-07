@@ -721,6 +721,18 @@
       "event": "unlock",
       "file": "e2e/layout-sweep.spec.ts",
       "reason": "TASK-3.7 Q-3/AC#6: lesson feedback fixture renders real AdvancedFeedback; 5 states appended; no state removed"
+    },
+    {
+      "t": "2026-12-06T23:41:19",
+      "event": "unlock",
+      "file": "src/ui/Learn.advanced-practice.test.tsx",
+      "reason": "TASK-3.8 Q-2: 7-lesson list"
+    },
+    {
+      "t": "2026-12-06T23:41:20",
+      "event": "unlock",
+      "file": "src/core/lesson/advanced-practice.test.ts",
+      "reason": "TASK-3.8 Q-2: fake no-practice lesson 6 -> 99"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-3.6",
@@ -735,6 +747,8 @@
   "relock_pending": [
     "src/ui/Learn.advanced-practice.test.tsx",
     "src/core/lesson/advanced-practice.test.ts",
-    "e2e/layout-sweep.spec.ts"
+    "e2e/layout-sweep.spec.ts",
+    "src/ui/Learn.advanced-practice.test.tsx",
+    "src/core/lesson/advanced-practice.test.ts"
   ]
 }

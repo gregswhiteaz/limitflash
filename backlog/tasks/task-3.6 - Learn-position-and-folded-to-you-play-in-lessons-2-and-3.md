@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T06:09:00Z'
+updated_date: '2026-12-07T06:41:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -94,6 +94,8 @@ DoD#1 deliberately left unticked: the lesson 2/3 text was auto-accepted in autop
 Follow-up: AC added to TASK-3.7 (lesson feedback sweep state must render the real AdvancedFeedback).
 
 TASK-3.7 Q-3 (auto-accepted): locked test(s) re-pinned for lessons 4-5 / real AdvancedFeedback sweep fixture; no assertion or state removed.
+
+TASK-3.8 Q-2 (auto-accepted): locked test(s) re-pinned for lessons 6-7 (7-lesson list / fake no-practice lesson -> 99 / sweep states appended); no assertion or state removed.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

@@ -1,10 +1,11 @@
 ---
 id: TASK-3.8
 title: Learn re-raises and blind play in lessons 6 and 7
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T06:02:00Z'
+updated_date: '2026-12-07T06:41:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -62,3 +63,14 @@ Plan key: E03-S08 · Dream: limit-flash
 - [ ] #8 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #9 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Lessons 6 and 7 as data; scopes 6: re-raise + re-raise-not-mine, 7: blind-defence-early + blind-defence
+2. Property/acceptance tests; locked re-pins (Q-2)
+3. Sweep: 6 appended states; one e2e (lesson 7, AC#5); README
+4. Gates
+
+Full spec: doit/TASK-3.8/spec.md
+<!-- SECTION:PLAN:END -->
