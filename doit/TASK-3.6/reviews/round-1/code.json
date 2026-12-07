@@ -1,0 +1,12 @@
+{"reviewer":"code","round":1,
+"rubric":[
+{"item":"SPEC-01..11 correctness","result":"pass"},
+{"item":"SPEC-01..11 test strength","result":"pass"},
+{"item":"scope","result":"pass"},
+{"item":"concision","result":"pass"},
+{"item":"clarity","result":"pass"}],
+"findings":[
+{"fingerprint":"e2e/layout-sweep.spec.ts:feedback-fixture-bypasses-advanced-feedback","severity":"MINOR","file":"e2e/layout-sweep.spec.ts","line":0,"issue":"The lesson feedback sweep fixture renders Feedback directly with AdvancedFeedback's props (to inject the longest reason), so a future change to AdvancedFeedback's markup would not be swept.","evidence":"AdvancedFeedback derives reason from the card, so the longest reason cannot be injected through it; builder chose Feedback with the same lines/layout. Accepted on substance, as AdvancedFeedback is a thin wrapper.","fix":"None needed now; optionally note in the fixture comment that it mirrors AdvancedFeedback."},
+{"fingerprint":"src/ui/LessonPractice.tsx:grade-recomputed-not-from-record","severity":"NIT","file":"src/ui/LessonPractice.tsx","line":205,"issue":"Card grade shown is gradeAdvanced(...) recomputed each render rather than the record's grade.","evidence":"buildAnswerRecord uses the same gradeAdvanced, SPEC-05 asserts status and record together; same function so no divergence. Judged fine."}
+],
+"summary":"All SPEC items implemented; lessons 2-3 data, dealer (levels ignored, redraw on repeated cardKey, RangeError), mode-aware LessonPractice with shared hook, heading prop, AdvancedFeedback extraction all match spec. Lesson 1 Basic path unchanged in behaviour. Locked-file edits verified: Learn.test.tsx only the two list re-pins (same expectations expanded), Learn.practice.test.tsx only lesson3->lesson4 rename with both expects intact, layout-sweep has zero removed lines (additive only). Tests would fail on broken impls (level-1-only test proves level independence; AJo test pins grade, lines, reason, record and schedule). One e2e journey, 4 sweep states: Lean CI respected. 1109 changed lines vs 1000 budget is warn-level and mostly test/data. No storage code changed."}

@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T05:31:00Z'
+updated_date: '2026-12-07T05:38:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -82,3 +82,9 @@ Plan key: E03-S06 · Dream: limit-flash
 
 Full spec: doit/TASK-3.6/spec.md
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Build: lessons 2-3 data (seat part), Advanced lesson practice dealer and mode-aware LessonPractice, AdvancedFeedback export, Learn hasPractice, property/component tests, one e2e journey, 4 sweep states, locked re-pins per qa.md, README; gate PASS. Full e2e 41 s. DoD#1 (user sign-off on lesson text) pending.
+<!-- SECTION:NOTES:END -->
