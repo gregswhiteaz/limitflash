@@ -5,13 +5,28 @@
   "base_commit": "332c28a1f2f10293c14cb2e11a81e73a4fecd7dd",
   "started": "2026-12-06T20:05:13",
   "review_round": 1,
-  "judge_round": 0,
+  "judge_round": 1,
   "sendbacks": 0,
   "gate_runs": 2,
   "questions": 0,
   "assumptions": 0,
   "escalations": 0,
-  "item_failures": {},
+  "item_failures": {
+    "SPEC-01": 0,
+    "SPEC-02": 0,
+    "SPEC-03": 0,
+    "SPEC-04": 0,
+    "SPEC-05": 0,
+    "SPEC-06": 0,
+    "SPEC-07": 0,
+    "SPEC-08": 0,
+    "SPEC-09": 0,
+    "SPEC-10": 0,
+    "SPEC-11": 0,
+    "SPEC-12": 0,
+    "SPEC-13": 0,
+    "SPEC-14": 0
+  },
   "locked_tests": {
     "src/core/lesson/practice.test.ts": "e1c6b653aae49a6f4601488e7b31ef7ffffe78176dcf49d8c211d6685979f84d",
     "src/ui/Learn.practice.test.tsx": "43900eda3db498fe5e245f3af3e6171f940a1b7557761ec59ecdcf04c4ace9bd",
@@ -604,5 +619,8 @@
   "spec_sha256": "a8dba3443e62441379f32a72022e9d2c395d47d873b541be25a45df12066637e",
   "review_findings": {
     "1": 0
+  },
+  "judge_results": {
+    "1": "PASS"
   }
 }
