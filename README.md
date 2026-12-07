@@ -133,7 +133,10 @@ after the 20th card's Continue the deck ends with "Deck complete" and the same d
 also shows its spot ("LJ (Middle) unopened") and reads "Your answer" and "Chart"; "Another deck" starts a new
 Advanced deck. Opening the drill again also starts a new deck. A fresh install has only level 1 (unopened spots, UTG to BTN
 and SB); the next level unlocks at 90% Correct or Acceptable over the last 50 cards of the newest level,
-replayed from the answers stored on the device. The screen shows the hole cards and a 9-seat table
+replayed from the answers stored on the device. When a stored answer unlocks the next level, its feedback shows
+a line such as "Level 2 unlocked: limpers" (`levelUnlocks` and `levelUnlockedText` in `src/core/level/level.ts`),
+and the deck summary names each level unlocked during the deck the same way; retry and lesson answers never
+unlock a level. The screen shows the hole cards and a 9-seat table
 diagram (`src/ui/TableDiagram.tsx`) with the learner's seat highlighted at the bottom, the dealer button
 on the BTN, the SB and BB blinds posted, and the seat named as "<seat> (<group>)", e.g. "CO (Late)". The
 prior action is an ordered list of `{seat, kind}` (`src/core/prior-action/seat-action.ts`); tests check

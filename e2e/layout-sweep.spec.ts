@@ -16,6 +16,7 @@ import { dealBasicCard } from '../src/core/deal/basic-deal';
 import { dealableSpots } from '../src/core/deal/level-deal';
 import { spotText } from '../src/core/deck/deck-summary';
 import { gradeAdvanced, gradeBasic, type Grade } from '../src/core/grade/grade';
+import { levelUnlockedText } from '../src/core/level/level';
 import { createRandom } from '../src/core/random/random';
 import { advancedReason, basicReason } from '../src/core/reason/reason';
 import { buildAnswerRecord, type AnswerRecord } from '../src/core/record/answer-record';
@@ -1335,6 +1336,95 @@ const SWEEP_STATES: readonly SweepState[] = [
         name,
       ).toHaveText('— (0 Acceptable)');
       await expect(page.locator('ul.wrong-cards'), name).toHaveCount(0);
+      await expectActionsInFirstScreen(page, name);
+    },
+  },
+  {
+    // TASK-7.8: the TASK-7.7 tallest feedback plus the longest level-unlocked notice.
+    name: 'Advanced drill feedback with answer lines, deck progress, End deck and level 6 unlocked, longest line',
+    drillCard: true,
+    open: async (page) => {
+      const reason = longestReason();
+      await page.setContent(
+        screenFixtureHtml(
+          createElement(
+            Fragment,
+            null,
+            createElement('a', { className: 'back-link', href: '#/' }, 'Back to Home'),
+            createElement('h1', null, 'Advanced drill'),
+            createElement(DeckProgress, { answered: 20, total: 20 }),
+            // Server-rendered: the handlers never run.
+            createElement(EndDeck, { onEnd: () => undefined }),
+            createElement(AdvancedCardView, {
+              card: LAYOUT_FIXTURES['BB re-raise, three limpers'],
+              pick: 'fold',
+              heading: null,
+            }),
+            createElement(Feedback, {
+              grade: { grade: 'wrong', major: true },
+              lines: [
+                { label: 'Your answer', value: 'Fold' },
+                { label: 'Chart', value: longestChartAnswerText() },
+              ],
+              layout: 'row',
+              reason,
+              notices: [levelUnlockedText(6)],
+              onContinue: (): void => undefined,
+            }),
+          ),
+        ),
+      );
+      await expect(page.getByRole('status')).toBeVisible();
+      await expect(page.getByRole('button', { name: 'Continue' })).toBeVisible();
+      await expect(page.locator('[data-part="reason"]')).toHaveText(reason);
+    },
+    check: async (page, name) => {
+      const notice = page.locator('[data-part="level-unlocked"]');
+      await expect(notice, name).toHaveText('Level 6 unlocked: blind-defence-early, blind-defence');
+      await expect(notice, name).toBeVisible();
+      await expectInView(page, '.feedback-continue', name);
+    },
+  },
+  {
+    // TASK-7.8: the summary of a deck in which level 5 unlocked.
+    name: 'Deck summary with level 5 unlocked',
+    open: async (page) => {
+      const records = Array.from({ length: 20 }, (_, i) =>
+        buildAnswerRecord({
+          mode: 'advanced',
+          hand: 'AA',
+          cards: dealBasicCard(createRandom(i), 'AA').cards,
+          spot: { seat: 'UTG', situation: 'unopened' },
+          answer: 'raise',
+          answerMs: 1000 + i * 100,
+          answeredAt: 0,
+          deckId: 'deck-0-0',
+          lessonId: null,
+        }),
+      );
+      await page.setContent(
+        screenFixtureHtml(
+          createElement(
+            Fragment,
+            null,
+            createElement('a', { className: 'back-link', href: '#/' }, 'Back to Home'),
+            createElement(DeckSummary, {
+              answered: 20,
+              total: 20,
+              records,
+              unlocked: [5],
+              onAnother: (): void => undefined,
+            }),
+          ),
+        ),
+      );
+      await expect(page.getByRole('heading', { level: 1, name: 'Deck complete' })).toBeVisible();
+    },
+    check: async (page, name) => {
+      await expect(
+        page.getByText('Level 5 unlocked: re-raise, re-raise-not-mine', { exact: true }),
+        name,
+      ).toBeVisible();
       await expectActionsInFirstScreen(page, name);
     },
   },

@@ -19,6 +19,8 @@ export interface FeedbackProps {
   readonly layout?: 'stacked' | 'row';
   /** One reason sentence (REQ-021.3). Absent: no reason paragraph. */
   readonly reason?: string;
+  /** Notices shown after the reason, in order, such as a level unlock (TASK-7.8). */
+  readonly notices?: readonly string[];
 }
 
 /** Icon and its text alternative per grade word (TASK-6.2 D-2). */
@@ -66,14 +68,17 @@ export function Feedback({
   onContinue,
   layout = 'stacked',
   reason,
+  notices = [],
 }: FeedbackProps): JSX.Element {
   const gradeId = useId();
   const reasonId = useId();
   const linesId = useId();
+  const noticeId = useId();
+  const noticeIds = notices.map((_, i) => `${noticeId}-${i}`);
   const continueRef = useRef<HTMLButtonElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
   const hasLines = lines.length > 0;
-  const describedBy = [gradeId, reason !== undefined && reasonId, hasLines && linesId]
+  const describedBy = [gradeId, reason !== undefined && reasonId, hasLines && linesId, ...noticeIds]
     .filter(Boolean)
     .join(' ');
 
@@ -141,6 +146,11 @@ export function Feedback({
           {reason}
         </p>
       )}
+      {notices.map((text, i) => (
+        <p key={i} className="feedback-notice" id={noticeIds[i]} data-part="level-unlocked">
+          {text}
+        </p>
+      ))}
       <button
         ref={continueRef}
         type="button"

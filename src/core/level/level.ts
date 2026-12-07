@@ -47,17 +47,41 @@ function windowPasses(cards: readonly GradedAnswer[]): boolean {
   return 10 * (acc.correct + acc.acceptable) >= 9 * UNLOCK_WINDOW;
 }
 
-/** The highest unlocked level after replaying `history`'s counted answers oldest first (REQ-019.2–.5). */
-export function newestUnlockedLevel(history: Iterable<LevelAnswer>): Level {
+/** One counted answer after which the newest unlocked level rose, and the levels it unlocked, ascending. */
+export interface LevelUnlock<T extends LevelAnswer = LevelAnswer> {
+  readonly answer: T;
+  readonly levels: readonly Level[];
+}
+
+/** Replays `history`'s counted answers oldest first (REQ-019.2–.5) and reports each answer that unlocked levels. */
+export function levelUnlocks<T extends LevelAnswer>(
+  history: Iterable<T>,
+): readonly LevelUnlock<T>[] {
+  const unlocks: LevelUnlock<T>[] = [];
   let newest: Level = 1;
   const cards: Record<Level, LevelAnswer[]> = { 1: [], 2: [], 3: [], 4: [], 5: [], 6: [] };
   for (const answer of countedAnswers(history)) {
     if ((answer.mode !== 'advanced' && answer.mode !== 'focus') || answer.spot === null) continue;
     cards[levelOf(answer.spot.situation)].push(answer);
+    const levels: Level[] = [];
     // An unlock can expose a higher level whose window is already full (A-4), so check again at once.
-    while (newest < 6 && windowPasses(cards[newest])) newest = (newest + 1) as Level;
+    while (newest < 6 && windowPasses(cards[newest])) {
+      newest = (newest + 1) as Level;
+      levels.push(newest);
+    }
+    if (levels.length > 0) unlocks.push({ answer, levels });
   }
-  return newest;
+  return unlocks;
+}
+
+/** The highest unlocked level after replaying `history`'s counted answers oldest first (REQ-019.2–.5). */
+export function newestUnlockedLevel(history: Iterable<LevelAnswer>): Level {
+  return levelUnlocks(history).at(-1)?.levels.at(-1) ?? 1;
+}
+
+/** The notice for a newly unlocked level, naming its situations by id (TASK-7.8 D-4). */
+export function levelUnlockedText(level: Level): string {
+  return `Level ${level} unlocked: ${LEVEL_SITUATIONS[level].join(', ')}`;
 }
 
 /** Levels 1..newestUnlockedLevel(history), ascending. */

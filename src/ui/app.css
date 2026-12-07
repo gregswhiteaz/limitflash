@@ -241,6 +241,17 @@ body {
   flex-basis: 100%;
 }
 
+/* A level-unlocked notice (TASK-7.8): last, under the reason. */
+.feedback-notice {
+  margin: 0;
+  font-weight: bold;
+}
+
+.feedback-row .feedback-notice {
+  order: 3;
+  flex-basis: 100%;
+}
+
 .storage-notice {
   max-width: 640px;
   margin: 0 auto;
@@ -325,6 +336,11 @@ body {
 
 .deck-summary dd {
   margin: 0;
+  font-weight: bold;
+}
+
+.level-unlocked {
+  margin: 8px 0 0;
   font-weight: bold;
 }
 

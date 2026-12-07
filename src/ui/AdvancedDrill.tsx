@@ -1,4 +1,4 @@
-import { useContext, useEffect, useRef, useState, type JSX, type RefObject } from 'react';
+import { useContext, useEffect, useMemo, useRef, useState, type JSX, type RefObject } from 'react';
 import { ANSWER_NAMES, chartAnswerText, legalAnswers, type Answer } from '../core/answer/answer';
 import { readCell } from '../core/chart/full-ring';
 import type { DealtAdvancedCard } from '../core/deal/advanced-card';
@@ -6,7 +6,7 @@ import { dealLevelCard } from '../core/deal/level-deal';
 import { buildAdvancedDeck, type AdvancedDeckCard } from '../core/deck/deck';
 import type { ResumableDeck } from '../core/deck/resume';
 import { gradeAdvanced, type Grade } from '../core/grade/grade';
-import { unlockedLevels } from '../core/level/level';
+import { levelUnlockedText, levelUnlocks, unlockedLevels, type Level } from '../core/level/level';
 import { actionLine } from '../core/prior-action/action-line';
 import { clockSeed, createRandom, nextAppSeed } from '../core/random/random';
 import { advancedReason } from '../core/reason/reason';
@@ -93,6 +93,8 @@ export interface AdvancedFeedbackProps {
   readonly pick: Answer;
   readonly grade: Grade;
   readonly onContinue: () => void;
+  /** Levels this answer unlocked (TASK-7.8); each shows a notice. */
+  readonly unlocked?: readonly Level[];
 }
 
 /** The feedback of an answered Advanced card: the answer, the chart's answer and the reason. */
@@ -101,6 +103,7 @@ export function AdvancedFeedback({
   pick,
   grade,
   onContinue,
+  unlocked,
 }: AdvancedFeedbackProps): JSX.Element {
   const { spot, hand } = card;
   const cell = readCell(spot.seat, spot.situation, hand);
@@ -113,6 +116,7 @@ export function AdvancedFeedback({
       ]}
       layout="row"
       reason={advancedReason(spot, hand, cell)}
+      notices={unlocked?.map(levelUnlockedText)}
       onContinue={onContinue}
     />
   );
@@ -214,6 +218,8 @@ function AdvancedDeck({
   // After the first Continue, each new card's answers start guarded (a double-click on Continue).
   const [continued, setContinued] = useState(false);
   const { card: shown, pick } = run;
+  // Replayed from the stored session, so an answer that was not stored never shows a notice (A-1).
+  const unlocks = useMemo(() => levelUnlocks(answers), [answers]);
 
   const answer = (a: Answer): void => {
     const record = buildAnswerRecord({
@@ -244,6 +250,7 @@ function AdvancedDeck({
         total={run.total}
         records={run.answers}
         onAnother={onAnother}
+        unlocked={unlocks.filter((u) => u.answer.deckId === run.record.id).flatMap((u) => u.levels)}
       />
     );
   }
@@ -264,6 +271,7 @@ function AdvancedDeck({
           card={shown}
           pick={pick}
           grade={gradeAdvanced(shown.spot, shown.hand, pick)}
+          unlocked={unlocks.find((u) => u.answer === run.answers.at(-1))?.levels}
           onContinue={onContinue}
         />
       )}

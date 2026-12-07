@@ -1,6 +1,7 @@
 import { useEffect, useRef, type JSX } from 'react';
 import { formatAccuracy } from '../core/accuracy/accuracy';
 import { formatSeconds, summarizeDeck } from '../core/deck/deck-summary';
+import { levelUnlockedText, type Level } from '../core/level/level';
 import type { AnswerRecord } from '../core/record/answer-record';
 import { TAP_GUARD_MS } from './Feedback';
 
@@ -44,6 +45,8 @@ export interface DeckSummaryProps extends DeckCountProps {
   /** The deck's answer records, in answer order. */
   readonly records: readonly AnswerRecord[];
   readonly onAnother: () => void;
+  /** Levels this deck's answers unlocked, ascending; one notice line each (TASK-7.8). */
+  readonly unlocked?: readonly Level[];
 }
 
 /** The deck summary (TASK-7.4 Q-1): the figures, "Another deck" and "Home", then any Wrong cards, then any retry
@@ -53,6 +56,7 @@ export function DeckSummary({
   total,
   records,
   onAnother,
+  unlocked = [],
 }: DeckSummaryProps): JSX.Element {
   const { accuracy, major, medianMs, wrong, retries } = summarizeDeck(records);
   // A double tap on the last Continue must not land on the actions (A-6). A ref, not a DOM attribute, so the
@@ -86,6 +90,11 @@ export function DeckSummary({
           </div>
         ))}
       </dl>
+      {unlocked.map((level) => (
+        <p key={level} className="level-unlocked" data-part="level-unlocked">
+          {levelUnlockedText(level)}
+        </p>
+      ))}
       <div className="deck-actions">
         <button
           type="button"
