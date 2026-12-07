@@ -715,6 +715,12 @@
       "event": "unlock",
       "file": "e2e/layout-sweep.spec.ts",
       "reason": "TASK-9.8: one new best-rank state + appended checks in Home/Progress states; additive only"
+    },
+    {
+      "t": "2026-12-07T11:56:18",
+      "event": "unlock",
+      "file": "e2e/layout-sweep.spec.ts",
+      "reason": "TASK-9.10: append one deck-summary sweep state (level 6 + two rank changes + retries); additive only"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-6.2",
@@ -727,6 +733,7 @@
   },
   "doc_id": "doc-42",
   "relock_pending": [
+    "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",

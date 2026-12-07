@@ -1,0 +1,62 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1, DoD#1",
+    "verification": "acceptance `src/ui/rank-change.acceptance.test.tsx::after 95 Correct Basic answers a 20-card all-Correct Basic deck names the rank change from Novice to Apprentice`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#2, DoD#1",
+    "verification": "acceptance `src/ui/rank-change.acceptance.test.tsx::an Advanced deck that brings the last 100 Advanced cards below 85.0% names the rank change from Regular to Apprentice`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#3, DoD#1",
+    "verification": "acceptance `src/ui/rank-change.acceptance.test.tsx::a deck that raises the rank from Novice to Apprentice and then drops it back names both changes in order`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#4, DoD#1",
+    "verification": "acceptance `src/ui/rank-change.acceptance.test.tsx::a deck in which the rank does not change, or only a retry answer reaches the threshold, names no rank change`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#5, DoD#1",
+    "verification": "acceptance `src/ui/rank-change.acceptance.test.tsx::End deck after the answer that raises the rank from Novice to Apprentice names that change`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "AC#1, AC#2, AC#3, AC#4, DoD#3",
+    "verification": "unit `src/core/rank/rank-changes.test.ts::rankChanges`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-07",
+    "verifies": "AC#1, AC#4, AC#5, DoD#3",
+    "verification": "unit `src/ui/rank-change.test.tsx::rank-change lines`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-08",
+    "verifies": "DoD#4, DoD#5, DoD#6, DoD#8",
+    "verification": "integration `e2e/layout-sweep.spec.ts::Deck summary with level 6 unlocked, two rank changes and 5 retry cards passes the layout sweep`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-09",
+    "verifies": "DoD#1",
+    "verification": "command `git diff --stat $(jq -r .base_commit doit/TASK-9.10/state.json) -- 'src/*.acceptance.test.ts' 'src/*.acceptance.test.tsx' e2e/ ':!e2e/layout-sweep.spec.ts' ':!src/ui/rank-change.acceptance.test.tsx'`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-10",
+    "verifies": "DoD#1, DoD#2, DoD#3, DoD#7",
+    "verification": "command `npm run lint && npm run typecheck && npm test && npm run e2e && grep -n \"Rank: Novice \u2192 Apprentice\" README.md`",
+    "status": "pending"
+  }
+]

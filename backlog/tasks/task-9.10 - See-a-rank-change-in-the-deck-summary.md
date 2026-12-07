@@ -1,10 +1,11 @@
 ---
 id: TASK-9.10
 title: See a rank change in the deck summary
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T06:02:00Z'
+updated_date: '2026-12-07T18:56:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -62,3 +63,20 @@ Plan key: E09-S09 · Dream: limit-flash
 - [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. rank.ts: shared rule-evaluation helper; rankChanges(history, deckId) in one pass (counted answers only)
+2. useDeckRun exposes rankChanges once ended; BasicDeck/AdvancedDeck pass it to DeckSummary
+3. DeckSummary: 'Rank: X → Y' lines after level notices (Q-1, Q-2)
+4. Tests (AC#1-5, retry, property vs rankOf), one sweep state, README; gates
+
+Full spec: doit/TASK-9.10/spec.md
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Autopilot: Q-1..Q-2 auto-accepted (recommended), see doit/TASK-9.10/qa.md. No locked re-pins.
+<!-- SECTION:NOTES:END -->
