@@ -53,3 +53,33 @@ test("Home's only interactive controls are the registered activity entries", asy
     'Settings',
   ]);
 });
+
+// TASK-2.15 AC#2, AC#4: TLH Trainer's dark palette and system font stack, with no web font loaded.
+test("Home uses TLH Trainer's background, text colour and font with no font request", async ({
+  page,
+}) => {
+  const fonts: string[] = [];
+  page.on('request', (request) => {
+    if (request.resourceType() === 'font') fonts.push(request.url());
+  });
+
+  await page.goto('/', { waitUntil: 'load' });
+  await expect(
+    page.locator('#app-root').getByRole('heading', { level: 1, name: 'LimitFlash' }),
+  ).toBeVisible();
+
+  const body = await page.evaluate(() => {
+    const style = getComputedStyle(document.body);
+    return {
+      backgroundColor: style.backgroundColor,
+      color: style.color,
+      fontFamily: style.fontFamily,
+    };
+  });
+  expect(body).toEqual({
+    backgroundColor: 'rgb(14, 15, 18)',
+    color: 'rgb(242, 243, 245)',
+    fontFamily: 'system-ui, sans-serif',
+  });
+  expect(fonts).toEqual([]);
+});

@@ -162,7 +162,9 @@ it('the highlighted cell is named your hand and outlined', () => {
   );
   expect(rules).toHaveLength(1);
   const body = rules[0]?.[2] ?? '';
-  expect(body).toMatch(/(^|;|\s)outline:\s*3px solid #14171c\s*;/);
+  expect(body).toMatch(/(^|;|\s)outline:\s*3px solid var\(--ink-dark\)\s*;/);
+  // TASK-2.15 re-pin: the outline colour is the :root --ink-dark token.
+  expect(/:root\s*\{([^}]*)\}/.exec(css)?.[1]).toMatch(/--ink-dark:\s*#14171c\s*;/);
   expect(body).toMatch(/outline-offset:\s*-3px\s*;/);
 });
 

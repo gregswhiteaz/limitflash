@@ -138,7 +138,17 @@ it('Basic and Advanced feedback use three distinct colours and icons for Correct
     expect(rules, g).toHaveLength(1);
     return /background:\s*([^;]+);/.exec(rules[0]?.[1] ?? '')?.[1]?.trim();
   });
-  expect(backgrounds).toEqual(['#2f6fe0', '#9a5b00', '#a3151c']);
+  expect(backgrounds).toEqual([
+    'var(--grade-correct)',
+    'var(--grade-acceptable)',
+    'var(--grade-wrong)',
+  ]);
+  // TASK-2.15 re-pin: the badge hexes now live in the :root token block.
+  const tokenBlock = /:root\s*\{([^}]*)\}/.exec(css)?.[1] ?? '';
+  const tokens = ['correct', 'acceptable', 'wrong'].map((g) =>
+    new RegExp(String.raw`--grade-${g}:\s*([^;]+);`).exec(tokenBlock)?.[1]?.trim(),
+  );
+  expect(tokens).toEqual(['#2f6fe0', '#9a5b00', '#a3151c']);
   expect(distinct(backgrounds)).toBe(3);
 });
 

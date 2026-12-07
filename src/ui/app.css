@@ -1,19 +1,36 @@
-/* Layout only; the grade colours (TLH palette) and the chart action tokens are the only colours until the palette lands (TASK-2.15). */
+/* Every colour is a token in the :root block below (TASK-2.15); rules use colours only through var(--…). */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
-/* Chart action colours (TASK-8.1); K uses the call token. */
 :root {
+  color-scheme: dark;
+  /* TLH Trainer palette (REQ-050.1) */
+  --bg: #0e0f12;
+  --text: #f2f3f5;
+  --text-muted: #a7aeb8;
+  --surface: #1a1d22;
+  --border: #343a43;
+  --felt: #2f6b4f;
+  --rail: #24543e;
+  --control-border: #4a515c;
+  --link: #f2f3f5;
+  --chart-line: #6ea8ff;
+  /* Ink on coloured cells and badges; marks inside chart cells */
+  --ink-light: #ffffff;
+  --ink-dark: #14171c;
+  --cell-focus: #1a5fb4;
+  /* Grade badges (TASK-6.2) */
+  --grade-correct: #2f6fe0;
+  --grade-acceptable: #9a5b00;
+  --grade-wrong: #a3151c;
+  /* Chart actions (TASK-8.1); K uses the call token */
   --action-raise: #b42318;
   --action-call: #1d6b3a;
   --action-fold: #dfe2e6;
-}
-
-/* Basic tier colours (TASK-8.4 Q-2): the Tiers view cells and legend swatches. */
-:root {
+  /* Basic tiers (TASK-8.4) */
   --tier-premium: #6d28d9;
   --tier-strong: #1d4ed8;
   --tier-playable: #0f766e;
@@ -23,7 +40,25 @@
 
 body {
   margin: 0;
+  background: var(--bg);
+  color: var(--text);
   font-family: system-ui, sans-serif;
+}
+
+a {
+  color: var(--link);
+}
+
+button,
+select {
+  background-color: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--control-border);
+  border-radius: 8px;
+}
+
+button:disabled {
+  color: var(--text-muted);
 }
 
 #app-root {
@@ -58,6 +93,7 @@ body {
   min-height: 44px;
   padding: 8px 16px;
   border: 1px solid;
+  border-color: var(--control-border);
   border-radius: 8px;
   text-decoration: none;
 }
@@ -77,6 +113,7 @@ body {
   min-height: 44px;
   padding: 8px 16px;
   border: 1px solid;
+  border-color: var(--control-border);
   border-radius: 8px;
   font-weight: 600;
   text-decoration: none;
@@ -189,19 +226,19 @@ body {
   border-radius: 16px;
   font-size: 1.25rem;
   font-weight: bold;
-  color: #ffffff;
+  color: var(--ink-light);
 }
 
 .feedback-grade[data-grade='correct'] {
-  background: #2f6fe0;
+  background: var(--grade-correct);
 }
 
 .feedback-grade[data-grade='acceptable'] {
-  background: #9a5b00;
+  background: var(--grade-acceptable);
 }
 
 .feedback-grade[data-grade='wrong'] {
-  background: #a3151c;
+  background: var(--grade-wrong);
 }
 
 .grade-icon {
@@ -431,7 +468,9 @@ body {
   position: absolute;
   inset: 20% 14%;
   border: 2px solid;
+  border-color: var(--rail);
   border-radius: 50%;
+  background: var(--felt);
 }
 
 .table-you {
@@ -466,8 +505,8 @@ body {
   border: 1px solid;
   border-radius: 6px;
   font-size: 0.75rem;
-  background: Canvas;
-  color: CanvasText;
+  background: var(--surface);
+  color: var(--text);
   transform: translate(-50%, -50%);
   white-space: nowrap;
 }
@@ -536,7 +575,9 @@ body {
   max-width: 100%;
 }
 
+/* WebKit ignores min-height on a select once its background or border is styled, so the height is explicit. */
 .chart-picker select {
+  height: 44px;
   min-height: 44px;
   max-width: 100%;
   font: inherit;
@@ -569,7 +610,7 @@ body {
 }
 
 .chart-grid td {
-  border: 1px solid #ffffff;
+  border: 1px solid var(--bg);
 }
 
 .chart-hand,
@@ -585,49 +626,49 @@ body {
 
 .chart-grid td[data-action='raise'] {
   background: var(--action-raise);
-  color: #ffffff;
+  color: var(--ink-light);
 }
 
 .chart-grid td[data-action='call'],
 .chart-grid td[data-action='check'] {
   background: var(--action-call);
-  color: #ffffff;
+  color: var(--ink-light);
 }
 
 .chart-grid td[data-action='fold'] {
   background: var(--action-fold);
-  color: #14171c;
+  color: var(--ink-dark);
 }
 
 /* Tiers view cells and legend swatches (TASK-8.4): white text on the 3 dark tiers, near-black on the 2 light. */
 .chart-grid td[data-tier='premium'],
 .tier-swatch[data-tier='premium'] {
   background: var(--tier-premium);
-  color: #ffffff;
+  color: var(--ink-light);
 }
 
 .chart-grid td[data-tier='strong'],
 .tier-swatch[data-tier='strong'] {
   background: var(--tier-strong);
-  color: #ffffff;
+  color: var(--ink-light);
 }
 
 .chart-grid td[data-tier='playable'],
 .tier-swatch[data-tier='playable'] {
   background: var(--tier-playable);
-  color: #ffffff;
+  color: var(--ink-light);
 }
 
 .chart-grid td[data-tier='speculative'],
 .tier-swatch[data-tier='speculative'] {
   background: var(--tier-speculative);
-  color: #14171c;
+  color: var(--ink-dark);
 }
 
 .chart-grid td[data-tier='trash'],
 .tier-swatch[data-tier='trash'] {
   background: var(--tier-trash);
-  color: #14171c;
+  color: var(--ink-dark);
 }
 
 /* One size step under the spot grid at narrow widths (8 px at 320), so the hand text clears the cell with room for
@@ -689,17 +730,17 @@ body {
   margin-bottom: 4px;
 }
 
-/* A border so the light Speculative and Trash swatches show on white (TASK-8.4 A-6). */
+/* A border so the swatches show on the dark page (TASK-8.4 A-6, TASK-2.15). */
 .tier-swatch {
   flex: none;
   width: 16px;
   height: 16px;
-  border: 1px solid #14171c;
+  border: 1px solid var(--text-muted);
 }
 
 /* The learner's hand in the feedback grid: a shape, not a colour; inside the cell, so no layout shift (TASK-6.4). */
 .chart-grid td[data-highlight] {
-  outline: 3px solid #14171c;
+  outline: 3px solid var(--ink-dark);
   outline-offset: -3px;
 }
 
@@ -737,11 +778,11 @@ body {
 
 /* Selected cell: an inset ring; the focused cell: an outline, so both marks can show at once (TASK-8.2 A-2). */
 .chart-grid td[aria-selected='true'] {
-  box-shadow: inset 0 0 0 3px #14171c;
+  box-shadow: inset 0 0 0 3px var(--ink-dark);
 }
 
 .chart-grid td:focus-visible {
-  outline: 3px solid #1a5fb4;
+  outline: 3px solid var(--cell-focus);
   outline-offset: -3px;
 }
 
@@ -772,7 +813,7 @@ body {
   padding: 6px 8px 6px 0;
   text-align: left;
   vertical-align: top;
-  border-bottom: 1px solid #dfe2e6;
+  border-bottom: 1px solid var(--border);
 }
 
 .level-list {
@@ -803,6 +844,7 @@ body {
   margin: 0 0 16px;
   padding: 8px 16px;
   border: 1px solid;
+  border-color: var(--control-border);
   border-radius: 8px;
 }
 

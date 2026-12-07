@@ -270,6 +270,18 @@ the project viewport. The helpers live in `e2e/support/layout.ts`.
 DOM component tests opt in to happy-dom with `// @vitest-environment happy-dom` as the first line of the
 file and render with `react-dom/client` and `act`.
 
+## Look and feel
+
+Colours follow TLH Trainer's dark palette (page `#0e0f12`, text `#f2f3f5`) and the `system-ui, sans-serif` font
+stack. No web fonts are loaded or bundled. All colours are tokens in the single `:root` block at the top of
+`src/ui/app.css`; every other rule (and `src/ui/DeckChart.tsx`) uses them only through `var(--…)`, which
+`src/ui/palette.acceptance.test.tsx` enforces along with WCAG AA contrast for the text, badge and chart pairs.
+
+`src/ui/__snapshots__/home.html` is the approved Home snapshot: first-run Home with the app.css rules that apply to
+it. After a deliberate change to Home or those rules, update it with `npx vitest run src/ui/palette -u`, then open
+the file at 375 × 667 and 1280 × 800 and re-approve it before merging. CI never writes snapshots, so a stale file
+fails `npm test`.
+
 ## Lessons
 
 Home's first entry, Learn (`#/learn`), lists the lessons in number order: "1 Hand tiers",

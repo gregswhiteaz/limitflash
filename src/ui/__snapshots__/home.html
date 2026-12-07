@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LimitFlash</title>
+<style>
+*,
+*::before,
+*::after{
+  box-sizing: border-box;
+}
+:root{
+  color-scheme: dark;
+  --bg: #0e0f12;
+  --text: #f2f3f5;
+  --text-muted: #a7aeb8;
+  --surface: #1a1d22;
+  --border: #343a43;
+  --felt: #2f6b4f;
+  --rail: #24543e;
+  --control-border: #4a515c;
+  --link: #f2f3f5;
+  --chart-line: #6ea8ff;
+  --ink-light: #ffffff;
+  --ink-dark: #14171c;
+  --cell-focus: #1a5fb4;
+  --grade-correct: #2f6fe0;
+  --grade-acceptable: #9a5b00;
+  --grade-wrong: #a3151c;
+  --action-raise: #b42318;
+  --action-call: #1d6b3a;
+  --action-fold: #dfe2e6;
+  --tier-premium: #6d28d9;
+  --tier-strong: #1d4ed8;
+  --tier-playable: #0f766e;
+  --tier-speculative: #f2c94c;
+  --tier-trash: #dfe2e6;
+}
+body{
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+}
+a{
+  color: var(--link);
+}
+#app-root{
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 16px;
+  overflow-wrap: anywhere;
+  position: relative;
+}
+.home-entries{
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.home-entries li{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.home-entries a{
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  min-width: 0;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid;
+  border-color: var(--control-border);
+  border-radius: 8px;
+  text-decoration: none;
+}
+.start-here{
+  flex: none;
+  font-weight: 600;
+}
+</style>
+</head>
+<body><div id="root"><main id="app-root"><h1>LimitFlash</h1><p class="home-rank"><span>Current rank: <strong data-part="rank">Novice</strong></span><span aria-hidden="true"> · </span><span>Best: <strong data-part="best-rank">Novice</strong></span></p><nav aria-label="Activities"><ul class="home-entries"><li><a href="#/learn" aria-describedby="home-start-here">Learn</a><span id="home-start-here" class="start-here">Start here</span></li><li><a href="#/basic">Basic drill</a></li><li><a href="#/advanced">Advanced drill</a></li><li><a href="#/chart">Chart</a></li><li><a href="#/progress">Progress</a></li><li><a href="#/settings">Settings</a></li></ul></nav></main></div></body>
+</html>

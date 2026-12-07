@@ -158,4 +158,25 @@ describe('privacy of the production build', () => {
     const version = /const PRECACHE_VERSION = "([^"]*)";/.exec(sw)?.[1];
     expect(version).toBe(precacheVersion(outDir, listOutputFiles(outDir)));
   });
+
+  // TASK-2.15 AC#4: system-ui only; other-origin fonts are covered by the third-party URL scan above.
+  it('the build loads no web font file and no font from another origin', () => {
+    const fontFindings = (names: string[], read: (name: string) => string): string[] => [
+      ...names.filter((name) => /\.(woff2?|ttf|otf|eot)$/i.test(name)).map((n) => `font file ${n}`),
+      ...names
+        .filter((name) => /\.(css|js|html)$/.test(name) && read(name).includes('@font-face'))
+        .map((n) => `@font-face in ${n}`),
+    ];
+    const files = listOutputFiles(outDir);
+    const read = (name: string): string => readFileSync(join(outDir, name), 'utf8');
+    expect(fontFindings(files, read)).toEqual([]);
+
+    const css = files.filter((name) => name.endsWith('.css'));
+    expect(css.length).toBeGreaterThan(0);
+    expect(css.some((name) => read(name).includes('font-family:system-ui,sans-serif'))).toBe(true);
+
+    // The scan can fail.
+    expect(fontFindings(['a.woff2'], () => '')).toEqual(['font file a.woff2']);
+    expect(fontFindings(['probe.css'], () => '@font-face{}')).toEqual(['@font-face in probe.css']);
+  });
 });

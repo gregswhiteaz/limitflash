@@ -37,7 +37,7 @@ export function DeckChart({ chart }: { readonly chart: DeckChartData }): JSX.Ele
       >
         {GRID.map(({ label, y }) => (
           <g key={label}>
-            <line x1={LEFT} x2={LEFT + WIDTH} y1={y} y2={y} stroke="#dfe2e6" />
+            <line x1={LEFT} x2={LEFT + WIDTH} y1={y} y2={y} stroke="var(--border)" />
             <text x={34} y={y + 4} textAnchor="end" fontSize={11} fill="currentColor">
               {label}
             </text>
@@ -50,12 +50,12 @@ export function DeckChart({ chart }: { readonly chart: DeckChartData }): JSX.Ele
           <polyline
             points={xy.map(({ x, y }) => `${String(x)},${String(y)}`).join(' ')}
             fill="none"
-            stroke="var(--tier-strong)"
+            stroke="var(--chart-line)"
             strokeWidth={2}
           />
         )}
         {xy.map(({ x, y }, i) => (
-          <circle key={chart.points[i]?.deckId} cx={x} cy={y} r={3} fill="var(--tier-strong)" />
+          <circle key={chart.points[i]?.deckId} cx={x} cy={y} r={3} fill="var(--chart-line)" />
         ))}
       </svg>
       <div className="deck-points">

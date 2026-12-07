@@ -9,3 +9,4 @@ doit
 .claude
 CLAUDE.md
 src/core/chart/full-ring.json
+src/ui/__snapshots__/home.html
