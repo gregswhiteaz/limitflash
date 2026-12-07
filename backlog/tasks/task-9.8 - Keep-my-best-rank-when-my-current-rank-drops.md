@@ -1,11 +1,11 @@
 ---
 id: TASK-9.8
 title: Keep my best rank when my current rank drops
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T18:40:00Z'
+updated_date: '2026-12-07T18:41:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -18,6 +18,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-83
 parent_task_id: TASK-9
 priority: high
 type: feature
@@ -83,3 +84,9 @@ Autopilot: Q-1..Q-2 auto-accepted (recommended), see doit/TASK-9.8/qa.md. Q-1 is
 
 Build: addAnswer(record, highestRank?) one transaction over answers+progress (IDB + memory), parseRankId/higherRank, session best + bestAfter, deck-run/LessonPractice pass best, Home/Progress 'Current rank: X · Best: Y', tests, App.test.tsx re-pin, sweep state with reload, README; gate PASS.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Shows the best rank beside the current rank on Home and Progress ('Current rank: X · Best: Y'). The best is stored in the existing progress/highestRank slot as a rank id, in the same transaction as the answer record, and is never lowered. Verified: judge round 1 PASS 9/9, e2e in Chromium 320 and WebKit 375 with a reload, axe 0 violations, gates PASS. Review: no blocking findings. Please review Q-1 (persisted format: reused slot, no DB bump, existing users seeded in memory) and Q-2 (wording), both auto-accepted, plus A-1 to A-5. Risks: A-2 and A-3 have no repo test; scope 821/800 lines.
+<!-- SECTION:FINAL_SUMMARY:END -->
