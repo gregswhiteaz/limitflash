@@ -44,6 +44,8 @@ export interface BasicCardViewProps {
   readonly card: BasicCard;
   /** undefined until answered; then Feedback replaces the tier answers. */
   readonly pick?: Tier;
+  /** Guard card 1's answers against the tap that opened it. */
+  readonly guardFirstCard?: boolean;
   readonly onAnswer: (tier: Tier) => void;
   readonly onContinue: () => void;
 }
@@ -52,6 +54,7 @@ export interface BasicCardViewProps {
 export function BasicCardView({
   card,
   pick,
+  guardFirstCard,
   onAnswer,
   onContinue,
 }: BasicCardViewProps): JSX.Element {
@@ -71,7 +74,7 @@ export function BasicCardView({
         ))}
       </ul>
       {pick === undefined ? (
-        <TierAnswers guarded={continued} onAnswer={onAnswer} />
+        <TierAnswers guarded={continued || guardFirstCard === true} onAnswer={onAnswer} />
       ) : (
         <Feedback
           grade={gradeBasic(card.hand, pick)}

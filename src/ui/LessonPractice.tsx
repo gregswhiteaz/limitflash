@@ -21,6 +21,8 @@ export interface LessonPracticeProps {
   readonly cards?: readonly BasicCard[];
   /** Test hook; default appStorage().current(), read at each save. */
   readonly store?: ProgressStore;
+  /** Arm the tap guard on card 1 (practice opened by a pointer click). */
+  readonly guardFirstCard?: boolean;
   /** Called exactly once, on the last card's continue. */
   readonly onDone: () => void;
 }
@@ -30,6 +32,7 @@ export function LessonPractice({
   seed,
   cards,
   store,
+  guardFirstCard,
   onDone,
 }: LessonPracticeProps): JSX.Element {
   // One deal per practice open (StrictMode-safe: the initialiser's result is kept once).
@@ -94,7 +97,13 @@ export function LessonPractice({
     <>
       <h1>{`${lesson.title} practice`}</h1>
       <p className="lesson-position">{`${index + 1} / ${PRACTICE_CARD_COUNT}`}</p>
-      <BasicCardView card={card} pick={pick} onAnswer={answer} onContinue={next} />
+      <BasicCardView
+        card={card}
+        pick={pick}
+        guardFirstCard={guardFirstCard}
+        onAnswer={answer}
+        onContinue={next}
+      />
     </>
   );
 }

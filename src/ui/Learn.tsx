@@ -18,7 +18,12 @@ export interface LearnProps {
 
 export function Learn({ lessons = LESSONS, store, seed }: LearnProps): JSX.Element {
   // page is 0-based; opening a lesson always starts at its first page.
-  const [open, setOpen] = useState<{ id: string; page: number; practice: boolean } | null>(null);
+  const [open, setOpen] = useState<{
+    id: string;
+    page: number;
+    practice: boolean;
+    guardFirst?: boolean;
+  } | null>(null);
   // The title of the lesson just completed, shown until a lesson is opened (A-7).
   const [completed, setCompleted] = useState<string | null>(null);
   const { ticks } = useContext(LessonTicksContext);
@@ -81,6 +86,7 @@ export function Learn({ lessons = LESSONS, store, seed }: LearnProps): JSX.Eleme
         lesson={lesson}
         seed={seed}
         store={store}
+        guardFirstCard={open.guardFirst}
         onDone={() => {
           setOpen(null);
           setCompleted(lesson.title);
@@ -113,7 +119,10 @@ export function Learn({ lessons = LESSONS, store, seed }: LearnProps): JSX.Eleme
           </button>
         )}
         {page === count - 1 && hasBasicPractice(lesson) && (
-          <button type="button" onClick={() => setOpen({ ...open, practice: true })}>
+          <button
+            type="button"
+            onClick={(e) => setOpen({ ...open, practice: true, guardFirst: e.detail > 0 })}
+          >
             Start practice
           </button>
         )}
