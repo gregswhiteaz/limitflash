@@ -1,0 +1,1 @@
+{"skipped": true, "reason": "pure chart logic and React UI over static data; keyboard handling; e2e helper change; no storage, network, URL parsing or HTML-string rendering", "findings": []}

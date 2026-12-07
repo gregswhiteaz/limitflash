@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T14:14:00Z'
+updated_date: '2026-12-07T14:21:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -76,4 +76,6 @@ Full spec: doit/TASK-8.2/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Autopilot: Q-1..Q-5 auto-accepted (recommended), see doit/TASK-8.2/qa.md. Q-1 (chart cells exempt from the 44 px touch-target check) is a requirement-level exception flagged for user review.
+
+Build: cellDetails, selectable ChartGrid (roving tabindex, opt-in), Cell details panel above the grid, chart-cell touch-target exemption + probe, sweep state, README; gate PASS.
 <!-- SECTION:NOTES:END -->

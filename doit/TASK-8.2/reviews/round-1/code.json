@@ -1,0 +1,19 @@
+{"reviewer":"code","round":1,
+"rubric":[
+{"item":"SPEC-01 correctness","result":"pass"},{"item":"SPEC-01 test strength","result":"pass"},
+{"item":"SPEC-02..07 correctness","result":"pass"},{"item":"SPEC-02..07 test strength","result":"pass"},
+{"item":"SPEC-08 correctness (Q-1 exemption narrow, sweep additive)","result":"pass"},{"item":"SPEC-08 test strength","result":"pass"},
+{"item":"SPEC-09 correctness","result":"pass"},{"item":"SPEC-09 test strength","result":"pass"},
+{"item":"scope","result":"pass"},{"item":"concision","result":"pass"},{"item":"clarity","result":"pass"}],
+"findings":[
+{"fingerprint":"src/ui/ChartGrid.tsx:modifier-keys-hijacked","severity":"MINOR","file":"src/ui/ChartGrid.tsx","line":62,
+"issue":"Grid keys ignore Alt/Meta. Alt+ArrowLeft and Cmd+ArrowLeft/Right (browser back/forward) get preventDefault on a focused cell; Cmd+Arrow and Ctrl+Enter also act as plain keys.",
+"evidence":"moveTo and the Enter/Space branch test only e.key (and ctrlKey for Home/End).",
+"fix":"At the top of onKeyDown return when e.altKey || e.metaKey (and shiftKey is optional), then add one assertion in ChartGrid.test.tsx."},
+{"fingerprint":"src/ui/ChartGrid.tsx:redundant-setactive-on-move","severity":"NIT","file":"src/ui/ChartGrid.tsx","line":71,
+"issue":"setActive(target) before focus() is redundant because the cell's onFocus already calls setActive.",
+"evidence":"onFocus: () => setActive(cell.hand).","fix":"Drop the explicit setActive in onKeyDown, or keep it deliberately and say why."},
+{"fingerprint":"src/ui/Chart.tsx:import-order","severity":"NIT","file":"src/ui/Chart.tsx","line":6,
+"issue":"tier import sits before seat-group import (alphabetical order broken).","evidence":"lines 6-7","fix":"Swap the two imports."}
+],
+"summary":"No BLOCKER or MAJOR. Q-1: CHART_CELL_EXEMPTION is 'table.chart-grid > tbody > tr > td', and el.matches(exempt) skips only the td itself. A button inside a chart cell, a header cell, and a td outside a chart grid are still measured, and the new probe proves all four cases (exempt, non-grid, thead, nested button). Keyboard: edges clamp, Home/End/Ctrl+Home/Ctrl+End, one tab stop, focus never selects, Enter/Space/click select, and the tab stop follows the selected cell. The grid is keyed by spot, so the tab stop restarts at the selected hand (else AA) on a spot change while the selection persists. The compact grid gets no role, tabindex or handlers, and the inert test asserts that. ARIA: role=grid on the table, role=gridcell on the cells, aria-selected on the cells. cellDetails reuses chartAnswer and tierOf, and the all-47-spots test uses an independent tier TSV oracle. The sweep state and probe are additive, and the state checks panel-in-view and grid-top shift (A-3). No new spec file. The 617 changed lines include doit/state files. Source plus tests is about 520 lines, so there is no scope creep. The only gap is modifier-key handling (MINOR)."}
