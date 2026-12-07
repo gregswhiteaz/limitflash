@@ -1,0 +1,11 @@
+{"reviewer":"code","round":1,"rubric":[
+{"item":"SPEC-01 correctness","result":"pass"},{"item":"SPEC-01 test strength","result":"pass"},
+{"item":"SPEC-02 correctness","result":"pass"},{"item":"SPEC-02 test strength","result":"pass"},
+{"item":"SPEC-03 correctness","result":"pass"},{"item":"SPEC-03 test strength","result":"pass"},
+{"item":"SPEC-04 correctness","result":"pass"},{"item":"SPEC-04 test strength","result":"pass"},
+{"item":"SPEC-05 correctness","result":"pass"},{"item":"SPEC-05 test strength","result":"pass"},
+{"item":"SPEC-06 docs and gates","result":"pass"},
+{"item":"scope","result":"pass"},{"item":"concision","result":"pass"},{"item":"clarity","result":"pass"}],
+"findings":[
+{"fingerprint":"e2e/layout-sweep.spec.ts:expected-text-from-loader","severity":"NIT","file":"e2e/layout-sweep.spec.ts","line":1706,"issue":"The sweep state compares the rendered text with spotJustification(FULL_RING_CHART), so it uses the loader as the oracle.","evidence":"The spec asks for this in SPEC-05. The raw-JSON check lives in the acceptance and unit tests.","fix":"None needed."}],
+"summary":"All SPEC items are implemented. The parser rejects missing, blank and non-string justifications. spotJustification reuses spotIndex and throws the specified RangeError. The section is the grid's nextElementSibling, with the h2 'Why this range'. Acceptance tests read the raw JSON. The sweep diff is pure additions (two imports, a constant, one appended state), which is acceptable as additive. The existing states are untouched. Gates pass."}

@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T14:43:00Z'
+updated_date: '2026-12-07T14:47:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -71,4 +71,6 @@ Full spec: doit/TASK-8.3/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Autopilot: Q-1 auto-accepted (recommended), see doit/TASK-8.3/qa.md. Data verified: all 52 spots have a non-empty justification.
+
+Build: ChartSpot.justification + parse check + spotJustification, 'Why this range' section under the grid (Q-1), tests, one sweep state (pure additions incl. 2 imports and a constant), README; gate PASS.
 <!-- SECTION:NOTES:END -->
