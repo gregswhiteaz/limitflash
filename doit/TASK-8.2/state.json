@@ -944,7 +944,14 @@
       "skips": 0
     }
   },
-  "history": [],
+  "history": [
+    {
+      "t": "2026-12-07T07:43:37",
+      "event": "unlock",
+      "file": "e2e/layout-sweep.spec.ts",
+      "reason": "TASK-8.3: append one sweep state (Chart justification longest text); additive only"
+    }
+  ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-8.2",
   "spec_sha256": "826ccbad6483a61d5122fc362c78caee623e18d67f34e06f9e671919f6178fe0",
   "review_findings": {
@@ -953,5 +960,8 @@
   "judge_results": {
     "1": "PASS"
   },
-  "doc_id": "doc-73"
+  "doc_id": "doc-73",
+  "relock_pending": [
+    "e2e/layout-sweep.spec.ts"
+  ]
 }

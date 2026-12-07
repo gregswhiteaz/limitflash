@@ -821,6 +821,12 @@
       "event": "unlock",
       "file": "e2e/layout-sweep.spec.ts",
       "reason": "TASK-8.2: append one sweep state (Chart CO limpers with 22 details) and one probe; additive only"
+    },
+    {
+      "t": "2026-12-07T07:43:36",
+      "event": "unlock",
+      "file": "e2e/layout-sweep.spec.ts",
+      "reason": "TASK-8.3: append one sweep state (Chart justification longest text); additive only"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-3.8",
@@ -833,6 +839,7 @@
   },
   "doc_id": "doc-56",
   "relock_pending": [
+    "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
