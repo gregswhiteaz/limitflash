@@ -1,11 +1,11 @@
 ---
 id: TASK-3.3
 title: See a tick on a lesson once I finish its practice cards
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T03:55:00Z'
+updated_date: '2026-12-07T03:56:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -17,6 +17,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-49
 parent_task_id: TASK-3
 priority: high
 type: feature
@@ -78,4 +79,12 @@ Full spec: doit/TASK-3.3/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Build: lesson ticks {lessonId, completedAt} saved after the 5th answer (first completion kept), LessonTicksProvider under StorageGate, Learn tick + 'Completed' + status line, one e2e journey (complete + restart), additive sweep state, README; gate PASS
+
+Follow-up created: TASK-6.10 (double-tap on an answer skips the feedback; shared Feedback component).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Lesson 1 is marked completed when its 5th practice card is answered; the Learn list shows a tick with "Completed" beside the lesson, plus a "Hand tiers completed" status line after the 5th Continue. The tick {lessonId, completedAt} is stored in the lessonTicks store, loaded at launch, and a replay keeps the first time. Verified: npm test 365 passed (99.7% lines), lint and typecheck clean, full Playwright 196 passed, judge r1 PASS with a real-browser restart check. Review the assumptions A-1..A-7 and Q-1..Q-3 (tick format, tick+Completed look, status line) and the additive layout-sweep unlock. Follow-up: TASK-6.10 (double-tap skips feedback, pre-existing). One NIT: inline SVG in Learn.tsx, as spec'd.
+<!-- SECTION:FINAL_SUMMARY:END -->
