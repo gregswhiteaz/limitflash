@@ -7,7 +7,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T23:46:00Z'
+updated_date: '2026-12-07T00:21:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -94,6 +94,8 @@ Build: SeatAction model, unopened Advanced deal, AdvancedDrill screen with 9-sea
 Follow-ups (Step 6a): AC added to TASK-5.2 (rendered seat placement test).
 
 TASK-5.4 Q-2 (auto-accepted): src/core/deal/advanced-card.test.ts unlocked to re-pin the unbuilt-situation assertion from CO limpers to BB blind-defence; no check removed.
+
+TASK-5.5 Q-2 (auto-accepted): advanced-card.test.ts unlocked; the BB blind-defence no-random assertion now expects 'A random source is needed' (no-prior-action branch retired) and the test is renamed; no check removed.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

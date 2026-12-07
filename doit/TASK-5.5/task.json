@@ -1,0 +1,1085 @@
+{
+  "id": "TASK-5.5",
+  "title": "Drill blind-defence spots with a realistic raise into my blind",
+  "status": "To Do",
+  "archived": false,
+  "type": "feature",
+  "priority": "high",
+  "project": null,
+  "assignees": [],
+  "reporter": null,
+  "labels": [
+    "dream-limit-flash"
+  ],
+  "milestone": "m-1",
+  "parentTaskId": "TASK-5",
+  "acceptanceCriteriaCompleted": 0,
+  "acceptanceCriteriaCount": 5,
+  "references": [
+    "dreams/limit-flash/requirements.md"
+  ],
+  "modifiedFiles": [],
+  "ordinal": 36000,
+  "createdAt": "2026-12-06T05:19:00Z",
+  "updatedAt": "2026-12-06T23:46:00Z",
+  "dueDate": null,
+  "isReady": true,
+  "path": "backlog/tasks/task-5.5 - Build-the-prior-action-for-blind-defence-spots.md",
+  "description": "As a learner, I want a realistic single raise into my blind in blind-defence spots, so that I practise defending the blinds against early and late raisers.\n\nblind-defence-early: the learner is SB or BB facing a single raise from UTG, UTG+1, MP or LJ; every other seat before the learner folds (no limpers, no callers). blind-defence: SB or BB facing a single raise from HJ, CO, BTN or (BB only) SB; every other seat before the learner folds (no limpers, no callers). Each family is added to the Advanced drill screen built in TASK-5.8/S09, so the learner sees these cards rendered as soon as this story is done (the level-aware dealer TASK-5.7 decides when they are dealt in normal play).\n\n## Requirements covered\n- REQ-016 (Must): Advanced card \u2014 While an Advanced or Focus deck is running, the app shall show each card as the hand, the table and the action before the user.\n- REQ-017 (Must): Concrete prior action per situation \u2014 When the app builds an Advanced card, the app shall generate a random prior action that matches the card's situation.\n\nCovers: REQ-016, REQ-017\n\nPlan key: E05-S05 \u00b7 Dream: limit-flash",
+  "dependencies": [
+    "TASK-5.9",
+    "TASK-5.1",
+    "TASK-1.6"
+  ],
+  "dependencyGraph": {
+    "root": "TASK-5.5",
+    "nodes": [
+      {
+        "id": "TASK-5.5",
+        "title": "Drill blind-defence spots with a realistic raise into my blind",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": 0,
+        "dependentDepth": 0
+      },
+      {
+        "id": "TASK-1.1",
+        "title": "Bootstrap a self-checking project with CI",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 3,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.2",
+        "title": "Read any chart cell from the bundled full-ring chart",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 2,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.5",
+        "title": "Provide one seeded random source for every random choice",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 2,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.6",
+        "title": "Deal Advanced spots only from the 47 drillable spots",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 1,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.10",
+        "title": "Name every seat with its seat group",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 3,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-2.1",
+        "title": "Open Home and start a Basic drill",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 4,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-2.9",
+        "title": "Choose any shipped activity from Home",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 3,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-3",
+        "title": "Learn the chart",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 2
+      },
+      {
+        "id": "TASK-3.5",
+        "title": "See Learn marked \"Start here\" until I have learned or answered any card",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 4
+      },
+      {
+        "id": "TASK-3.8",
+        "title": "Learn re-raises and blind play in lessons 6 and 7",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 1
+      },
+      {
+        "id": "TASK-3.9",
+        "title": "Open the Basic and Advanced drills without doing any lesson",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 4
+      },
+      {
+        "id": "TASK-3.10",
+        "title": "Open the Focus drill without doing any lesson",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 3
+      },
+      {
+        "id": "TASK-3.12",
+        "title": "Keep lesson practice out of my accuracy, levels, mastery, rank and totals",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 4
+      },
+      {
+        "id": "TASK-5",
+        "title": "Drill Advanced: make the play",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 1
+      },
+      {
+        "id": "TASK-5.1",
+        "title": "Classify a prior action into its situation with TLH Trainer's rules",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 1,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-5.7",
+        "title": "Deal Advanced cards only from the levels I have unlocked",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 1
+      },
+      {
+        "id": "TASK-5.8",
+        "title": "Drill an Advanced card in an unopened spot and see my hand, the table and my seat",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 2,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-5.9",
+        "title": "Show the action before me on the table and as one line of text",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 1,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-5.11",
+        "title": "Deal re-raise cards only with hands my open-raise could hold",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 2
+      },
+      {
+        "id": "TASK-7",
+        "title": "Review the deck",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 3
+      },
+      {
+        "id": "TASK-7.2",
+        "title": "Build a deck with due cards first, then new cards",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 2
+      },
+      {
+        "id": "TASK-7.3",
+        "title": "Play a 20-card deck with a progress count",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 3
+      },
+      {
+        "id": "TASK-7.4",
+        "title": "See a summary of my deck when it ends",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 4
+      },
+      {
+        "id": "TASK-7.5",
+        "title": "Retry a card I got wrong later in the same deck",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 5
+      },
+      {
+        "id": "TASK-7.6",
+        "title": "Resume an unfinished deck from Home",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 5
+      },
+      {
+        "id": "TASK-7.7",
+        "title": "End a deck early and see the summary so far",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 5
+      },
+      {
+        "id": "TASK-7.8",
+        "title": "Hear when a new situation level unlocks",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 5
+      },
+      {
+        "id": "TASK-7.9",
+        "title": "Choose to discard an unfinished deck when starting a new one",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 6
+      },
+      {
+        "id": "TASK-7.10",
+        "title": "Keep my deck running when an app update arrives",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 4
+      },
+      {
+        "id": "TASK-7.11",
+        "title": "Favour hands near the decision edge in new Advanced cards",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 3
+      },
+      {
+        "id": "TASK-7.12",
+        "title": "Play Focus drills as decks",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 3
+      },
+      {
+        "id": "TASK-7.13",
+        "title": "Get decks of the size I chose in Settings",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 4
+      },
+      {
+        "id": "TASK-7.14",
+        "title": "Get the next card and the feedback without waiting",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 5
+      },
+      {
+        "id": "TASK-7.15",
+        "title": "Keep my deck and each answer stored as I play",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 3
+      },
+      {
+        "id": "TASK-7.16",
+        "title": "Keep the answer timer fixed for the whole deck",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 5
+      },
+      {
+        "id": "TASK-9",
+        "title": "Track mastery and rank",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 4
+      },
+      {
+        "id": "TASK-9.1",
+        "title": "See my mastery per category on Progress",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 6
+      },
+      {
+        "id": "TASK-9.2",
+        "title": "Earn the Apprentice and Regular ranks",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 6
+      },
+      {
+        "id": "TASK-9.3",
+        "title": "Reach the Solid and Casino-ready ranks",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 7
+      },
+      {
+        "id": "TASK-9.4",
+        "title": "See how well I recall cards I once missed",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 6
+      },
+      {
+        "id": "TASK-9.5",
+        "title": "See my last 30 decks and my totals on Progress",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 5
+      },
+      {
+        "id": "TASK-9.6",
+        "title": "Use a deck, a lesson, the chart and Progress with no network",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 4
+      },
+      {
+        "id": "TASK-9.7",
+        "title": "See my current rank on Home",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 6
+      },
+      {
+        "id": "TASK-9.8",
+        "title": "Keep my best rank when my current rank drops",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 7
+      },
+      {
+        "id": "TASK-9.9",
+        "title": "See what I need for the next rank",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 8
+      },
+      {
+        "id": "TASK-9.10",
+        "title": "See a rank change in the deck summary",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 5
+      },
+      {
+        "id": "TASK-9.11",
+        "title": "Count Focus cards toward my levels, mastery and rank",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 3
+      },
+      {
+        "id": "TASK-9.12",
+        "title": "Reset my progress to a fresh start",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 4
+      },
+      {
+        "id": "TASK-10",
+        "title": "Tune the drills",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 3
+      },
+      {
+        "id": "TASK-10.1",
+        "title": "Start a Focus drill dealt only from my chosen seat group and level",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 2
+      },
+      {
+        "id": "TASK-10.6",
+        "title": "See which Focus choices are locked or have no spots",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 3
+      }
+    ],
+    "edges": [
+      {
+        "from": "TASK-1.2",
+        "to": "TASK-1.1"
+      },
+      {
+        "from": "TASK-1.5",
+        "to": "TASK-1.1"
+      },
+      {
+        "from": "TASK-1.6",
+        "to": "TASK-1.2"
+      },
+      {
+        "from": "TASK-1.6",
+        "to": "TASK-1.5"
+      },
+      {
+        "from": "TASK-1.10",
+        "to": "TASK-1.6"
+      },
+      {
+        "from": "TASK-2.1",
+        "to": "TASK-1.1"
+      },
+      {
+        "from": "TASK-2.9",
+        "to": "TASK-2.1"
+      },
+      {
+        "from": "TASK-3",
+        "to": "TASK-3.5"
+      },
+      {
+        "from": "TASK-3",
+        "to": "TASK-3.8"
+      },
+      {
+        "from": "TASK-3",
+        "to": "TASK-3.9"
+      },
+      {
+        "from": "TASK-3",
+        "to": "TASK-3.10"
+      },
+      {
+        "from": "TASK-3",
+        "to": "TASK-3.12"
+      },
+      {
+        "from": "TASK-3.5",
+        "to": "TASK-7.3"
+      },
+      {
+        "from": "TASK-3.8",
+        "to": "TASK-5.5"
+      },
+      {
+        "from": "TASK-3.9",
+        "to": "TASK-3.5"
+      },
+      {
+        "from": "TASK-3.9",
+        "to": "TASK-7.3"
+      },
+      {
+        "from": "TASK-3.10",
+        "to": "TASK-3.9"
+      },
+      {
+        "from": "TASK-3.10",
+        "to": "TASK-10.1"
+      },
+      {
+        "from": "TASK-3.12",
+        "to": "TASK-7.3"
+      },
+      {
+        "from": "TASK-3.12",
+        "to": "TASK-7.5"
+      },
+      {
+        "from": "TASK-5",
+        "to": "TASK-5.5"
+      },
+      {
+        "from": "TASK-5",
+        "to": "TASK-5.7"
+      },
+      {
+        "from": "TASK-5",
+        "to": "TASK-5.11"
+      },
+      {
+        "from": "TASK-5.5",
+        "to": "TASK-1.6"
+      },
+      {
+        "from": "TASK-5.5",
+        "to": "TASK-5.1"
+      },
+      {
+        "from": "TASK-5.5",
+        "to": "TASK-5.9"
+      },
+      {
+        "from": "TASK-5.7",
+        "to": "TASK-5.5"
+      },
+      {
+        "from": "TASK-5.8",
+        "to": "TASK-1.6"
+      },
+      {
+        "from": "TASK-5.8",
+        "to": "TASK-1.10"
+      },
+      {
+        "from": "TASK-5.8",
+        "to": "TASK-2.9"
+      },
+      {
+        "from": "TASK-5.8",
+        "to": "TASK-5.1"
+      },
+      {
+        "from": "TASK-5.9",
+        "to": "TASK-5.8"
+      },
+      {
+        "from": "TASK-5.11",
+        "to": "TASK-5.7"
+      },
+      {
+        "from": "TASK-7",
+        "to": "TASK-7.2"
+      },
+      {
+        "from": "TASK-7",
+        "to": "TASK-7.3"
+      },
+      {
+        "from": "TASK-7",
+        "to": "TASK-7.4"
+      },
+      {
+        "from": "TASK-7",
+        "to": "TASK-7.5"
+      },
+      {
+        "from": "TASK-7",
+        "to": "TASK-7.6"
+      },
+      {
+        "from": "TASK-7",
+        "to": "TASK-7.7"
+      },
+      {
+        "from": "TASK-7",
+        "to": "TASK-7.8"
+      },
+      {
+        "from": "TASK-7",
+        "to": "TASK-7.9"
+      },
+      {
+        "from": "TASK-7",
+        "to": "TASK-7.10"
+      },
+      {
+        "from": "TASK-7",
+        "to": "TASK-7.11"
+      },
+      {
+        "from": "TASK-7",
+        "to": "TASK-7.12"
+      },
+      {
+        "from": "TASK-7",
+        "to": "TASK-7.13"
+      },
+      {
+        "from": "TASK-7",
+        "to": "TASK-7.14"
+      },
+      {
+        "from": "TASK-7",
+        "to": "TASK-7.15"
+      },
+      {
+        "from": "TASK-7",
+        "to": "TASK-7.16"
+      },
+      {
+        "from": "TASK-7.2",
+        "to": "TASK-5.7"
+      },
+      {
+        "from": "TASK-7.3",
+        "to": "TASK-7.2"
+      },
+      {
+        "from": "TASK-7.3",
+        "to": "TASK-7.15"
+      },
+      {
+        "from": "TASK-7.4",
+        "to": "TASK-7.3"
+      },
+      {
+        "from": "TASK-7.4",
+        "to": "TASK-7.15"
+      },
+      {
+        "from": "TASK-7.5",
+        "to": "TASK-7.4"
+      },
+      {
+        "from": "TASK-7.6",
+        "to": "TASK-7.4"
+      },
+      {
+        "from": "TASK-7.6",
+        "to": "TASK-7.5"
+      },
+      {
+        "from": "TASK-7.7",
+        "to": "TASK-7.4"
+      },
+      {
+        "from": "TASK-7.8",
+        "to": "TASK-7.4"
+      },
+      {
+        "from": "TASK-7.9",
+        "to": "TASK-7.6"
+      },
+      {
+        "from": "TASK-7.10",
+        "to": "TASK-7.3"
+      },
+      {
+        "from": "TASK-7.11",
+        "to": "TASK-5.11"
+      },
+      {
+        "from": "TASK-7.11",
+        "to": "TASK-7.2"
+      },
+      {
+        "from": "TASK-7.12",
+        "to": "TASK-7.2"
+      },
+      {
+        "from": "TASK-7.12",
+        "to": "TASK-7.9"
+      },
+      {
+        "from": "TASK-7.12",
+        "to": "TASK-10.1"
+      },
+      {
+        "from": "TASK-7.13",
+        "to": "TASK-7.3"
+      },
+      {
+        "from": "TASK-7.13",
+        "to": "TASK-7.15"
+      },
+      {
+        "from": "TASK-7.14",
+        "to": "TASK-7.13"
+      },
+      {
+        "from": "TASK-7.15",
+        "to": "TASK-7.2"
+      },
+      {
+        "from": "TASK-7.16",
+        "to": "TASK-7.5"
+      },
+      {
+        "from": "TASK-7.16",
+        "to": "TASK-7.13"
+      },
+      {
+        "from": "TASK-9",
+        "to": "TASK-9.1"
+      },
+      {
+        "from": "TASK-9",
+        "to": "TASK-9.2"
+      },
+      {
+        "from": "TASK-9",
+        "to": "TASK-9.3"
+      },
+      {
+        "from": "TASK-9",
+        "to": "TASK-9.4"
+      },
+      {
+        "from": "TASK-9",
+        "to": "TASK-9.5"
+      },
+      {
+        "from": "TASK-9",
+        "to": "TASK-9.6"
+      },
+      {
+        "from": "TASK-9",
+        "to": "TASK-9.7"
+      },
+      {
+        "from": "TASK-9",
+        "to": "TASK-9.8"
+      },
+      {
+        "from": "TASK-9",
+        "to": "TASK-9.9"
+      },
+      {
+        "from": "TASK-9",
+        "to": "TASK-9.10"
+      },
+      {
+        "from": "TASK-9",
+        "to": "TASK-9.11"
+      },
+      {
+        "from": "TASK-9",
+        "to": "TASK-9.12"
+      },
+      {
+        "from": "TASK-9.1",
+        "to": "TASK-7.5"
+      },
+      {
+        "from": "TASK-9.2",
+        "to": "TASK-7.5"
+      },
+      {
+        "from": "TASK-9.2",
+        "to": "TASK-9.1"
+      },
+      {
+        "from": "TASK-9.3",
+        "to": "TASK-9.2"
+      },
+      {
+        "from": "TASK-9.4",
+        "to": "TASK-7.5"
+      },
+      {
+        "from": "TASK-9.4",
+        "to": "TASK-9.1"
+      },
+      {
+        "from": "TASK-9.5",
+        "to": "TASK-7.4"
+      },
+      {
+        "from": "TASK-9.5",
+        "to": "TASK-7.5"
+      },
+      {
+        "from": "TASK-9.5",
+        "to": "TASK-7.7"
+      },
+      {
+        "from": "TASK-9.5",
+        "to": "TASK-7.9"
+      },
+      {
+        "from": "TASK-9.5",
+        "to": "TASK-9.1"
+      },
+      {
+        "from": "TASK-9.6",
+        "to": "TASK-7.3"
+      },
+      {
+        "from": "TASK-9.6",
+        "to": "TASK-7.4"
+      },
+      {
+        "from": "TASK-9.6",
+        "to": "TASK-9.1"
+      },
+      {
+        "from": "TASK-9.6",
+        "to": "TASK-9.5"
+      },
+      {
+        "from": "TASK-9.7",
+        "to": "TASK-7.7"
+      },
+      {
+        "from": "TASK-9.7",
+        "to": "TASK-9.2"
+      },
+      {
+        "from": "TASK-9.8",
+        "to": "TASK-9.2"
+      },
+      {
+        "from": "TASK-9.8",
+        "to": "TASK-9.7"
+      },
+      {
+        "from": "TASK-9.9",
+        "to": "TASK-9.3"
+      },
+      {
+        "from": "TASK-9.9",
+        "to": "TASK-9.8"
+      },
+      {
+        "from": "TASK-9.10",
+        "to": "TASK-7.4"
+      },
+      {
+        "from": "TASK-9.10",
+        "to": "TASK-7.7"
+      },
+      {
+        "from": "TASK-9.10",
+        "to": "TASK-7.8"
+      },
+      {
+        "from": "TASK-9.10",
+        "to": "TASK-9.2"
+      },
+      {
+        "from": "TASK-9.11",
+        "to": "TASK-7.12"
+      },
+      {
+        "from": "TASK-9.11",
+        "to": "TASK-9.3"
+      },
+      {
+        "from": "TASK-9.11",
+        "to": "TASK-9.4"
+      },
+      {
+        "from": "TASK-9.11",
+        "to": "TASK-9.5"
+      },
+      {
+        "from": "TASK-9.11",
+        "to": "TASK-10.1"
+      },
+      {
+        "from": "TASK-9.12",
+        "to": "TASK-3.5"
+      },
+      {
+        "from": "TASK-9.12",
+        "to": "TASK-7.6"
+      },
+      {
+        "from": "TASK-9.12",
+        "to": "TASK-7.13"
+      },
+      {
+        "from": "TASK-9.12",
+        "to": "TASK-9.5"
+      },
+      {
+        "from": "TASK-9.12",
+        "to": "TASK-9.8"
+      },
+      {
+        "from": "TASK-9.12",
+        "to": "TASK-10.6"
+      },
+      {
+        "from": "TASK-10",
+        "to": "TASK-10.1"
+      },
+      {
+        "from": "TASK-10",
+        "to": "TASK-10.6"
+      },
+      {
+        "from": "TASK-10.1",
+        "to": "TASK-5.7"
+      },
+      {
+        "from": "TASK-10.6",
+        "to": "TASK-10.1"
+      }
+    ]
+  },
+  "readiness": {
+    "isReady": true,
+    "isBlocked": false,
+    "blockingDependencies": [],
+    "missingDependencies": []
+  },
+  "documentation": [
+    "doc-1",
+    "doc-2"
+  ],
+  "subtasks": [],
+  "acceptanceCriteria": [
+    {
+      "index": 1,
+      "text": "Given the SB and BB blind-defence-early spots and a fixed seed, When 10,000 prior actions are generated, Then exactly one seat raises, the raiser is UTG, UTG+1, MP or LJ, each of the four appears, and every other seat before the learner folds (no limp, no call) [REQ-017.7]",
+      "checked": false
+    },
+    {
+      "index": 2,
+      "text": "Given the SB blind-defence spot and a fixed seed, When 10,000 prior actions are generated, Then exactly one seat raises, the raiser is HJ, CO or BTN, and every other seat before the learner folds (no limp, no call) [REQ-017.8]",
+      "checked": false
+    },
+    {
+      "index": 3,
+      "text": "Given the BB blind-defence spot and a fixed seed, When 10,000 prior actions are generated, Then exactly one seat raises, the raiser is HJ, CO, BTN or SB, each of the four appears, and every other seat before the learner folds (no limp, no call) [REQ-017.8]",
+      "checked": false
+    },
+    {
+      "index": 4,
+      "text": "Given a fixed seed, When 10,000 prior actions are generated for each of the blind-defence-early and blind-defence situations, Then the classifier returns the card's situation for every one [REQ-017.9, REQ-017.7, REQ-017.8]",
+      "checked": false
+    },
+    {
+      "index": 5,
+      "text": "Given a fixed seed, When 50 blind-defence-early and 50 blind-defence cards are generated and each is shown on the Advanced drill screen, Then only the raiser's seat shows a raise marker, every other seat before the learner shows a fold marker, and the text reads \"<raiser> raises. You're on the <SB or BB>.\" [REQ-017.7, REQ-017.8, REQ-016.4]",
+      "checked": false
+    }
+  ],
+  "definitionOfDone": [
+    {
+      "index": 1,
+      "text": "All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI",
+      "checked": false
+    },
+    {
+      "index": 2,
+      "text": "Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]",
+      "checked": false
+    },
+    {
+      "index": 3,
+      "text": "Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]",
+      "checked": false
+    },
+    {
+      "index": 4,
+      "text": "Every new or changed screen passes the axe scan with zero violations [REQ-046.1]",
+      "checked": false
+    },
+    {
+      "index": 5,
+      "text": "Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 \u00d7 667; no story adds its own e2e for these checks [REQ-047.2]",
+      "checked": false
+    },
+    {
+      "index": 6,
+      "text": "No new request to another origin is added [REQ-049.1]",
+      "checked": false
+    },
+    {
+      "index": 7,
+      "text": "README or docs updated when a command, setting or behaviour visible to the user changes",
+      "checked": false
+    },
+    {
+      "index": 8,
+      "text": "Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 \u00d7 44 CSS px in the shared layout sweep [REQ-046.4]",
+      "checked": false
+    }
+  ],
+  "implementationPlan": null,
+  "implementationNotes": "From TASK-5.4 spec: blind-defence and blind-defence-early are the last unbuilt situations. The unbuilt-situation assertions (src/core/deal/advanced-card.test.ts:123-125, locked by TASK-5.8, plus the unbuilt lists in advanced-card-raise-rules, -reraise-rules and -limpers-rules tests) will have nothing left to point at; plan a re-pin to another error path (e.g. an excluded spot) without dropping any check.",
+  "comments": [],
+  "finalSummary": null
+}

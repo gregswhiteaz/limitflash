@@ -1,10 +1,11 @@
 ---
 id: TASK-5.5
 title: Drill blind-defence spots with a realistic raise into my blind
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T23:46:00Z'
+updated_date: '2026-12-07T00:23:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -59,6 +60,17 @@ Plan key: E05-S05 · Dream: limit-flash
 - [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Private blindDefenceStory (uniform raiser pick, rest fold) in priorActionFor; exhaustive switch retires the no-prior-action branch
+2. Acceptance tests: advanced-card.blind-defence.test.ts (AC#1–4, 30_000 ms timeouts) and AdvancedDrill.blind-defence.test.tsx (AC#5)
+3. Unit rules tests; re-pin TASK-5.8 locked assertion (Q-2) and the unbuilt lists; README
+4. Gates
+
+Full spec: doit/TASK-5.5/spec.md
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 

@@ -1,0 +1,74 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1, DoD#1",
+    "verification": "acceptance `src/core/deal/advanced-card.blind-defence.test.ts::10,000 blind-defence-early prior actions per blind have one raise from UTG to LJ, every raiser appearing, and folds elsewhere`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#2, DoD#1",
+    "verification": "acceptance `src/core/deal/advanced-card.blind-defence.test.ts::10,000 SB blind-defence prior actions have one raise from HJ, CO or BTN and folds elsewhere`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#3, DoD#1",
+    "verification": "acceptance `src/core/deal/advanced-card.blind-defence.test.ts::10,000 BB blind-defence prior actions have one raise from HJ, CO, BTN or SB, every raiser appearing, and folds elsewhere`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#4, DoD#1",
+    "verification": "acceptance `src/core/deal/advanced-card.blind-defence.test.ts::the classifier returns the card's situation for 10,000 dealt blind-defence-early and 10,000 blind-defence cards`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#5, DoD#1",
+    "verification": "acceptance `src/ui/AdvancedDrill.blind-defence.test.tsx::50 blind-defence-early and 50 blind-defence cards show one raise marker, folds on every other earlier seat and \"<raiser> raises. You're on the <blind>.\"`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "AC#1, AC#2, AC#3",
+    "verification": "unit `src/core/deal/advanced-card-blind-defence-rules.test.ts::priorActionFor rejects a missing random source for blind-defence stories and non-blind seats in blind spots`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-07",
+    "verifies": "AC#4, DoD#1",
+    "verification": "unit `src/core/deal/advanced-card-blind-defence-rules.test.ts::blind-defence cards draw spot, hand, suits, then the prior action from one stream and repeat for the same seed`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-08",
+    "verifies": "AC#1, AC#2, AC#3",
+    "verification": "unit `src/core/deal/advanced-card-blind-defence-rules.test.ts::the raiser is one uniform pick from the allowed raisers`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-09",
+    "verifies": "AC#1, AC#2, AC#3",
+    "verification": "unit `src/core/deal/advanced-card-blind-defence-rules.test.ts::blind-defence raiser tallies are uniform over the allowed raisers`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-10",
+    "verifies": "AC#4",
+    "verification": "unit `src/core/deal/advanced-card-blind-defence-rules.test.ts::every drillable spot has a prior action that classifies back to its situation`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-11",
+    "verifies": "DoD#2, DoD#3, DoD#6, DoD#7",
+    "verification": "command `npm run lint && npm run typecheck && npm test && ! grep -rn \"No prior action yet\" src`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-12",
+    "verifies": "DoD#4, DoD#5, DoD#8",
+    "verification": "command `npm run e2e`",
+    "status": "pending"
+  }
+]
