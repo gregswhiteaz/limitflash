@@ -1,7 +1,7 @@
 ---
 id: TASK-9.3
 title: Reach the Solid and Casino-ready ranks
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
@@ -16,6 +16,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-78
 parent_task_id: TASK-9
 priority: high
 type: feature
@@ -81,3 +82,9 @@ Autopilot: no questions; A-1..A-4 in spec. Re-pin of TASK-9.2 rank.test.ts (addi
 
 Build: Solid and Casino-ready rules (situations and no-major condition kinds, optional major on RankAnswer), rank.test.ts additive re-pins + SPEC-07 test, acceptance tests, README; gate PASS.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Solid and Casino-ready ranks now computed from the last 200 Advanced cards (accuracy, 8 situations, no Major in last 100); Progress shows the rank. Verified: judge r1 PASS 11/11, Chromium e2e with axe 0 violations, 1,500-history holdout matched incl. 200th/201st card edge and time-out not Major. Assumptions A-1 to A-4 to review (window semantics, Major = major flag, no sweep change, literal 8 situations). Risk: situations window edge not repo-tested (MINOR, proven in holdout). No follow-ups.
+<!-- SECTION:FINAL_SUMMARY:END -->
