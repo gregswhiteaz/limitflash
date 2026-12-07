@@ -3,7 +3,8 @@ import { formatAccuracy } from '../core/accuracy/accuracy';
 import { deckTotals, RECENT_DECKS, recentDeckChart } from '../core/deck/deck-history';
 import { LEVEL_SITUATIONS, LEVELS, unlockedLevels } from '../core/level/level';
 import { basedOnText, MASTERY_WINDOW, masteryByCategory } from '../core/mastery/mastery';
-import { higherRank, RANK_NAMES, rankOf } from '../core/rank/rank';
+import { nextRankRule } from '../core/rank/next-rank';
+import { evaluateRank, higherRank, RANK_NAMES } from '../core/rank/rank';
 import {
   missedCardRecall,
   RECALL_TARGET_PERCENT,
@@ -11,16 +12,18 @@ import {
   reviewsText,
 } from '../core/recall/recall';
 import { DeckChart } from './DeckChart';
+import { NextRank } from './NextRank';
 import { StoredAnswersContext, StoredDecksContext } from './stored-answers';
 import { StoredProgressContext } from './stored-progress';
 
-/** Progress screen (REQ-030, REQ-031): the current and best rank, mastery per category, missed-card recall, the unlocked
+/** Progress screen (REQ-030, REQ-031): the current and best rank, the next rank's conditions, mastery per category, missed-card recall, the unlocked
  *  levels, the deck totals and recent-deck chart, and the storage notices. */
 export function Progress(): JSX.Element {
   const answers = useContext(StoredAnswersContext);
   const mastery = useMemo(() => masteryByCategory(answers), [answers]);
   const unlocked = useMemo(() => unlockedLevels(answers), [answers]);
-  const rank = useMemo(() => rankOf(answers), [answers]);
+  const evaluation = useMemo(() => evaluateRank(answers), [answers]);
+  const { rank } = evaluation;
   const { best } = useContext(StoredProgressContext);
   const recall = useMemo(() => missedCardRecall(answers), [answers]);
   const mark = recallTargetMark(recall);
@@ -42,6 +45,7 @@ export function Progress(): JSX.Element {
           Best: <strong data-part="best-rank">{RANK_NAMES[higherRank(best, rank)]}</strong>
         </span>
       </p>
+      <NextRank next={nextRankRule(evaluation)} />
       <h2>Mastery</h2>
       <p>Accuracy over your last {MASTERY_WINDOW} cards in each category.</p>
       <table className="mastery-table">

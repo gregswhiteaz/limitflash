@@ -1575,6 +1575,13 @@ const SWEEP_STATES: readonly SweepState[] = [
       // TASK-9.8 AC#6: no stored best, so the best is the current rank Novice.
       await expect(page.locator('strong[data-part="best-rank"]'), name).toHaveText('Novice');
       await expectInView(page, 'strong[data-part="best-rank"]', name);
+      // TASK-9.9 SPEC-09: no Basic cards, so Apprentice's rows read "—" and 0.
+      await expect(page.locator('[data-part="next-rank"]'), name).toHaveText('Apprentice');
+      await expect(page.locator('[data-part="condition-text"]'), name).toHaveText([
+        'Basic accuracy over the last 100 cards: — (needs 85.0%)',
+        'Basic cards answered: 0 (needs 100)',
+      ]);
+      await expectInView(page, '[data-part="next-rank"]', name);
     },
   },
   {
@@ -1659,6 +1666,13 @@ const SWEEP_STATES: readonly SweepState[] = [
       await expect(page.locator('strong[data-part="rank"]'), name).toHaveText('Apprentice');
       await expect(page.locator('strong[data-part="best-rank"]'), name).toHaveText('Regular');
       await expectInView(page, 'strong[data-part="best-rank"]', name);
+      // TASK-9.9 SPEC-09: the next rank follows the current rank Apprentice, not the best.
+      await expect(page.locator('[data-part="next-rank"]'), name).toHaveText('Regular');
+      await expect(page.locator('[data-part="condition-text"]'), name).toHaveText([
+        'Apprentice met: yes',
+        'Levels 1 to 3 unlocked: no (1 of 3)',
+        'Advanced accuracy over the last 100 cards: — (needs 85.0%)',
+      ]);
     },
   },
   {
@@ -2068,6 +2082,67 @@ const SWEEP_STATES: readonly SweepState[] = [
       ).toBeVisible();
       await expect(page.locator('ul.retry-cards li'), name).toHaveCount(5);
       await expectActionsInFirstScreen(page, name);
+    },
+  },
+  {
+    // TASK-9.9 A-4: the widest condition rows (Casino-ready at 93.5%, 7 of 8, 1 Major) and Top rank reached.
+    name: 'Progress next-rank block with the Casino-ready conditions and Top rank reached',
+    open: async (page) => {
+      // Imported here so this entry stays additive to the locked file.
+      const { NextRank } = await import('../src/ui/NextRank');
+      const { RANK_RULES } = await import('../src/core/rank/rank');
+      const rule = RANK_RULES.find((r) => r.rank === 'casino-ready');
+      const [solid, accuracy, situations, noMajor] = rule?.conditions ?? [];
+      if (
+        rule === undefined ||
+        solid?.kind !== 'rule' ||
+        accuracy?.kind !== 'accuracy' ||
+        situations?.kind !== 'situations' ||
+        noMajor?.kind !== 'no-major'
+      ) {
+        throw new Error('unexpected Casino-ready rule');
+      }
+      const next = {
+        rank: rule.rank,
+        met: false,
+        conditions: [
+          { condition: solid, met: true, value: true },
+          {
+            condition: accuracy,
+            met: false,
+            value: { answered: 200, correct: 187, acceptable: 0, wrong: 13, ratio: 0.935 },
+          },
+          { condition: situations, met: false, value: situations.situations.slice(0, 7) },
+          { condition: noMajor, met: false, value: 1 },
+        ],
+      };
+      await page.setContent(
+        screenFixtureHtml(
+          createElement(
+            Fragment,
+            null,
+            createElement('h1', null, 'Progress'),
+            createElement('h2', null, 'Rank'),
+            createElement(NextRank, { next }),
+            createElement(NextRank, { next: null }),
+          ),
+        ),
+      );
+      await expect(page.getByRole('heading', { level: 1, name: 'Progress' })).toBeVisible();
+    },
+    check: async (page, name) => {
+      await expect(page.locator('[data-part="next-rank"]'), name).toHaveText('Casino-ready');
+      const rows = page.locator('[data-part="condition-text"]');
+      await expect(rows, name).toHaveText([
+        'Solid met: yes',
+        'Advanced accuracy over the last 200 cards: 93.5% (needs 95.0%)',
+        'Situations in the last 200 cards: 7 of 8 (needs 8)',
+        'Major errors in the last 100 cards: 1 (needs 0)',
+      ]);
+      for (let i = 0; i < 4; i++) await expect(rows.nth(i), name).toBeVisible();
+      const top = page.locator('[data-part="next-rank-top"]');
+      await expect(top, name).toHaveText('Top rank reached');
+      await expect(top, name).toBeVisible();
     },
   },
 ];

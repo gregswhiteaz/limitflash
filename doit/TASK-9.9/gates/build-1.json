@@ -1,0 +1,63 @@
+{
+  "task": "TASK-9.9",
+  "phase": "build",
+  "run": 1,
+  "result": "PASS",
+  "changed_lines": 602,
+  "changed_files": [
+    "README.md",
+    "e2e/layout-sweep.spec.ts",
+    "src/core/rank/next-rank.test.ts",
+    "src/core/rank/next-rank.ts",
+    "src/ui/NextRank.tsx",
+    "src/ui/Progress.tsx",
+    "src/ui/next-rank.acceptance.test.tsx"
+  ],
+  "checks": [
+    {
+      "name": "test command",
+      "status": "pass",
+      "detail": "$ npm test\nexit 0\n  100 | 74                \n  deck-summary.ts  |     100 |    94.44 |     100 |     100 | 88                \n core/rank         |     100 |    97.91 |     100 |     100 |                   \n  rank.ts          |     100 |    96.87 |     100 |     100 | 263               \n core/record       |     100 |    98.95 |     100 |     100 |                   \n  answer-record.ts |     100 |    98.93 |     100 |     100 | 84                \n core/schedule     |     100 |    96.36 |     100 |     100 |                   \n  schedule.ts      |     100 |    96.36 |     100 |     100 | 31,96             \n pwa               |     100 |     87.5 |     100 |     100 |                   \n  ...ice-worker.ts |     100 |     87.5 |     100 |     100 | 22                \n storage           |   97.84 |     93.7 |    97.7 |   98.78 |                   \n  app-storage.ts   |   95.83 |    97.22 |     100 |   95.45 | 117-118           \n  memory-store.ts  |     100 |     87.5 |     100 |     100 | 38-46             \n  ...ress-store.ts |   97.01 |    88.63 |   95.83 |   99.15 | 163               \n ui                |    98.4 |    94.75 |    99.2 |   99.67 |                   \n  ...ncedDrill.tsx |   98.55 |    97.14 |     100 |     100 | 326               \n  Chart.tsx        |     100 |     87.5 |     100 |     100 | 56-75             \n  DeckChart.tsx    |     100 |     87.5 |     100 |     100 | 27                \n  DiscardDeck.tsx  |     100 |     87.5 |     100 |     100 | 39                \n  Feedback.tsx     |   97.87 |    96.42 |     100 |     100 | 92                \n  ...nPractice.tsx |   94.73 |    76.66 |     100 |     100 | 48-80,88,118-173  \n  StorageGate.tsx  |   97.61 |    89.47 |     100 |     100 | 52,127            \n  TableDiagram.tsx |     100 |       90 |     100 |     100 | 7                 \n  deck-run.ts      |   98.26 |    94.44 |     100 |     100 | 128,230,240       \n  deck-view.tsx    |   92.59 |    95.83 |   93.75 |   95.83 | 72                \n  ...-progress.tsx |   96.55 |    92.85 |   93.33 |   96.29 | 47                \n-------------------|---------|----------|---------|---------|-------------------\n\n=============================== Coverage summary ===============================\nStatements   : 99.19% ( 2094/2111 )\nBranches     : 96.88% ( 1305/1347 )\nFunctions    : 99.38% ( 648/652 )\nLines        : 99.72% ( 1825/1830 )\n================================================================================\n(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:\n  - import \"./tools/pwa/install-plugin\" without a file extension (vite.config.ts:3:31). Add the file extension\n  - import \"./tools/pwa/precache-plugin\" without a file extension (vite.config.ts:4:32). Add the file extension\n  - import \"./app-icons\" without a file extension (tools/pwa/install-plugin.ts:2:53). Add the file extension\nSet `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.\n"
+    },
+    {
+      "name": "lint command",
+      "status": "pass",
+      "detail": "$ npm run lint\nexit 0\n\n> limitflash@0.1.0 lint\n> eslint . --max-warnings 0 && prettier --check .\n\nChecking formatting...\nAll matched files use Prettier code style!\n"
+    },
+    {
+      "name": "typecheck command",
+      "status": "pass",
+      "detail": "$ npm run typecheck\nexit 0\n\n> limitflash@0.1.0 typecheck\n> tsc -p tsconfig.json\n\n"
+    },
+    {
+      "name": "spec unchanged",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "scope budget (lines)",
+      "status": "pass",
+      "detail": "602 changed lines vs budget 650 (fail above 1300)"
+    },
+    {
+      "name": "scope budget (files)",
+      "status": "pass",
+      "detail": "7 files vs budget 8"
+    },
+    {
+      "name": "files outside spec",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "all changes listed in changes.md",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "tests locked",
+      "status": "pass",
+      "detail": "1 acceptance test file(s) locked; 209 test files snapshotted"
+    }
+  ]
+}

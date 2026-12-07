@@ -233,7 +233,10 @@ cards with at least 85.0% of the last 100 Correct or Acceptable; Regular needs A
 at least 85.0% of the last 100 Advanced cards; Solid needs Regular, all 6 levels unlocked and at least 90.0% of the
 last 200 Advanced cards; Casino-ready needs Solid, at least 95.0% of the last 200 Advanced cards, all 8 situations
 among those 200 cards and no Major error in the last 100 Advanced cards. Each percentage is compared on the unrounded
-ratio, and a time-out counts as Wrong but never as a Major error. It then shows
+ratio, and a time-out counts as Wrong but never as a Major error. Below them, "Next rank:" names the rank above the
+current rank (never the best) and lists each condition of its rule with the current value, the threshold and a ✓ or ✗
+mark read out as "Met:" or "Not met:", e.g. "Basic cards answered: 0 (needs 100)" or "Levels 1 to 3 unlocked: no (2 of
+3)" (`src/core/rank/next-rank.ts`); at Casino-ready it reads "Top rank reached" instead. It then shows
 mastery for 12 categories: Basic, Advanced overall, Early, Middle, Late, Blinds and Level 1 to
 Level 6. Seat-group and level rows hold Advanced cards only. Mastery is the accuracy, with its Acceptable count,
 over the category's last 50 counted answers, beside the number of cards it is based on; below 10 cards it reads
