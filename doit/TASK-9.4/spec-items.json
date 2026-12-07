@@ -3,72 +3,72 @@
     "id": "SPEC-01",
     "verifies": "AC#1, DoD#1",
     "verification": "acceptance `src/core/recall/recall.acceptance.test.ts::a recalled and a re-missed card give 50.0% over 2 reviews`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-02",
     "verifies": "AC#2, DoD#1",
     "verification": "acceptance `src/core/recall/recall.acceptance.test.ts::a retry card answered Correct is not a review`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-03",
     "verifies": "AC#3, AC#4, DoD#1",
     "verification": "acceptance `src/core/recall/recall.acceptance.test.ts::the next answer after each Wrong is its first review`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-04",
     "verifies": "AC#5, DoD#1",
     "verification": "acceptance `src/core/recall/recall.acceptance.test.ts::the same hand in another spot is another card`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-05",
     "verifies": "AC#6, DoD#1",
     "verification": "acceptance `src/core/recall/recall.acceptance.test.ts::an Acceptable review and a timed-out card count`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-06",
     "verifies": "AC#7, DoD#1",
     "verification": "acceptance `src/core/recall/recall.acceptance.test.ts::the 80% target is met at 8 of 10 reviews`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-07",
     "verifies": "AC#8, DoD#1",
     "verification": "acceptance `src/core/recall/recall.acceptance.test.ts::a lesson Wrong counts and its review is the next drill answer`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-08",
     "verifies": "DoD#1, DoD#3",
     "verification": "unit `src/core/recall/recall.test.ts::recall edges, reviews text and target mark`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-09",
     "verifies": "AC#1, AC#2, AC#7, DoD#1",
     "verification": "acceptance `src/ui/Progress.recall.acceptance.test.tsx::Progress shows missed-card recall with its reviews and 80% target`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-10",
     "verifies": "DoD#4, DoD#5, DoD#6, DoD#8",
     "verification": "command `npx playwright test e2e/layout-sweep.spec.ts -g \"Progress with seeded history\"`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-11",
     "verifies": "DoD#1, DoD#2, DoD#3",
     "verification": "command `npm test && npm run lint && npm run typecheck`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-12",
     "verifies": "DoD#7",
     "verification": "command `grep -n \"Missed-card recall\" README.md`",
-    "status": "pending"
+    "status": "pass"
   }
 ]

@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T16:48:00Z'
+updated_date: '2026-12-07T16:52:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -43,26 +43,26 @@ Plan key: E09-S03 · Dream: limit-flash
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given AKo (Basic) answered Wrong and later answered Correct, and 72o (Basic) answered Wrong and later answered Wrong, When Progress opens, Then Missed-card recall reads "50.0%" with "0 Acceptable" based on 2 reviews [REQ-030.7]
-- [ ] #2 Given a card answered Wrong whose retry card in the same deck was answered Correct and which has not been answered since, When Progress opens, Then Missed-card recall reads "—" based on 0 reviews [REQ-030.7]
-- [ ] #3 Given a card answered Wrong, then Correct, then Correct again, When Progress opens, Then Missed-card recall is based on 1 review [REQ-030.7]
-- [ ] #4 Given a card answered Wrong, then Wrong, then Correct, When Progress opens, Then Missed-card recall reads "50.0%" based on 2 reviews [REQ-030.7]
-- [ ] #5 Given KQo in LJ unopened answered Wrong and later KQo in CO unopened answered Correct, When Progress opens, Then Missed-card recall is based on 0 reviews [REQ-030.7]
-- [ ] #6 Given one card answered Wrong whose first review is Acceptable and another card that timed out whose first review is Correct, When Progress opens, Then Missed-card recall reads "100.0%" with "1 Acceptable" based on 2 reviews [REQ-030.7]
-- [ ] #7 Given 10 first reviews of missed cards with 8 Correct, When Progress opens, Then Missed-card recall reads "80.0%" with the target "80%" and is marked "Target met"; and with 7 Correct of 10, Then it reads "70.0%" and is marked "Below target"; and with 0 reviews, Then it reads "—" with no target mark [REQ-030.9]
-- [ ] #8 Given AKo answered Wrong as a lesson practice card, then answered Correct as a lesson practice card, then answered Wrong in a Basic deck, When Progress opens, Then Missed-card recall reads "0.0%" based on 1 review [REQ-030.7]
+- [x] #1 Given AKo (Basic) answered Wrong and later answered Correct, and 72o (Basic) answered Wrong and later answered Wrong, When Progress opens, Then Missed-card recall reads "50.0%" with "0 Acceptable" based on 2 reviews [REQ-030.7]
+- [x] #2 Given a card answered Wrong whose retry card in the same deck was answered Correct and which has not been answered since, When Progress opens, Then Missed-card recall reads "—" based on 0 reviews [REQ-030.7]
+- [x] #3 Given a card answered Wrong, then Correct, then Correct again, When Progress opens, Then Missed-card recall is based on 1 review [REQ-030.7]
+- [x] #4 Given a card answered Wrong, then Wrong, then Correct, When Progress opens, Then Missed-card recall reads "50.0%" based on 2 reviews [REQ-030.7]
+- [x] #5 Given KQo in LJ unopened answered Wrong and later KQo in CO unopened answered Correct, When Progress opens, Then Missed-card recall is based on 0 reviews [REQ-030.7]
+- [x] #6 Given one card answered Wrong whose first review is Acceptable and another card that timed out whose first review is Correct, When Progress opens, Then Missed-card recall reads "100.0%" with "1 Acceptable" based on 2 reviews [REQ-030.7]
+- [x] #7 Given 10 first reviews of missed cards with 8 Correct, When Progress opens, Then Missed-card recall reads "80.0%" with the target "80%" and is marked "Target met"; and with 7 Correct of 10, Then it reads "70.0%" and is marked "Below target"; and with 0 reviews, Then it reads "—" with no target mark [REQ-030.9]
+- [x] #8 Given AKo answered Wrong as a lesson practice card, then answered Correct as a lesson practice card, then answered Wrong in a Basic deck, When Progress opens, Then Missed-card recall reads "0.0%" based on 1 review [REQ-030.7]
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
-- [ ] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
-- [ ] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
-- [ ] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
-- [ ] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
-- [ ] #6 No new request to another origin is added [REQ-049.1]
-- [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
-- [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+- [x] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [x] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [x] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [x] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [x] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [x] #6 No new request to another origin is added [REQ-049.1]
+- [x] #7 README or docs updated when a command, setting or behaviour visible to the user changes
+- [x] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
 
 ## Implementation Plan
