@@ -1,7 +1,7 @@
 ---
 id: TASK-9.5
 title: See my last 30 decks and my totals on Progress
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
@@ -20,6 +20,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-80
 parent_task_id: TASK-9
 priority: high
 type: feature
@@ -85,3 +86,9 @@ Autopilot: Q-1..Q-3 auto-accepted (recommended), see doit/TASK-9.5/qa.md. Deck r
 
 Build: deck records in session (validated, invalid skipped; finish mirrors finished record), deck-history.ts, DeckChart (inline SVG + hidden table), Progress Decks section, seedDecks + sweep state, README; gate PASS. Deviation: hidden points table wrapped in div.deck-points (relative, overflow hidden) — it caused horizontal scroll at 320 px.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Progress now has a Decks section: a line chart of accuracy for the 30 most recently started finished decks (oldest to newest) plus Cards answered and Decks finished totals. Deck records are kept in the session and validated; invalid ones are skipped. Verified: judge r1 PASS 12/12, branch CI 47875974701 green, Chromium and WebKit e2e (new deck appears without reload, 35 seeded decks match an independent calculation, 7 malformed record kinds ignored), axe 0 violations. Review assumptions A-1..A-5 (empty decks get no point, even spacing, plain integers). Deviation: div.deck-points wrapper fixes a 320px overflow. Scope 943 lines vs 850 budget. No follow-ups.
+<!-- SECTION:FINAL_SUMMARY:END -->
