@@ -1,7 +1,7 @@
 ---
 id: TASK-4.4
 title: Answer a Basic card with number keys
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
@@ -16,6 +16,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-92
 parent_task_id: TASK-4
 priority: medium
 type: feature
@@ -80,3 +81,9 @@ Autopilot: Q-1..Q-2 auto-accepted (recommended), see doit/TASK-4.4/qa.md.
 
 Build: keys.ts hasCommandModifier; TierAnswers 1-5 listener (no repeat/IME/modifiers), CSS key badges with aria-label + aria-keyshortcuts; Feedback modifier guard (AC#5, also Advanced); lesson practice covered; appended keyboard-only sweep state; README. Gate PASS (~346 lines vs 300, warning). SPEC-08 grep count is 2 (phrase pre-existed in the Tiers paragraph); judge on substance.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Keys 1-5 now answer a Basic card (deck, stream, lesson 1 practice); each answer button shows its key via a CSS badge, with accessible name unchanged plus aria-keyshortcuts. Ctrl/Cmd/Alt combos are left to the browser, including Enter/Space continue in Feedback (also the keyboard-click path found by judge r1). Verified: unit acceptance tests, new keyboard-only layout-sweep state, axe 0 issues, Chromium and WebKit; judge r2 PASS 9/9. Review: assumptions A-1..A-6, Q-1/Q-2 (CSS badge, name = tier). Real VoiceOver untested (low risk). Scope ~375 lines vs 300 budget. No follow-ups.
+<!-- SECTION:FINAL_SUMMARY:END -->
