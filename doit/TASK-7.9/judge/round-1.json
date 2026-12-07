@@ -1,0 +1,84 @@
+{
+  "round": 1,
+  "test_suite": {
+    "command": "npm test",
+    "result": "PASS",
+    "passed": 615,
+    "failed": 0,
+    "notes": "137 test files; lint and typecheck also exit 0; npm run e2e 390 passed, 22 skipped, 0 failed."
+  },
+  "end_to_end": {
+    "command": "npm run build && npm run preview -- --port 4173 (via Playwright webServer), Chromium + WebKit at 375x667",
+    "result": "PASS",
+    "expected": "Question before dealing with mode/cards-left detail and no IndexedDB write; Yes → no summary, new deck 0 / 20, answers kept, old record discarded with endedAt; No → Home with Resume deck and nothing written; no question without an unfinished deck or on the Resume route; reload on a drill URL asks; h1 focused, keyboard works, tap guard blocks fast taps.",
+    "actual": "All observed as expected in both browsers (10/10 holdout checks). Note: the holdout answered cards without choosing correct tiers, so retries made the detail read e.g. 'Basic · 20 cards left'; the detail always matched Home's Resume text, and the exact 'Basic · 16 cards left' (all-correct) case is covered by the acceptance test."
+  },
+  "integrity": {
+    "result": "PASS",
+    "notes": "doit.py test-integrity exit 0 with no findings. Locked-test diffs are insert-only (the specified 'Yes, discard it' step). Product diff has no test-input recognition, hard-coded expected values, or early returns; the gate reads unfinished once at mount as specified."
+  },
+  "items": [
+    {
+      "spec": "SPEC-01",
+      "result": "PASS",
+      "evidence": "npm test → deck-discard.acceptance SPEC-01 test passes; it asserts h1 text + activeElement, detail 'Basic · 16 cards left', exact button list, no hole cards/progress/End deck, seeds called once, 1 stored deck/slot position 4/4 answers, plus the relaunch path. holdout e2e (Chromium + WebKit, 375x667, built preview): after 4 Basic answers → Home → Advanced drill, URL #/advanced, h1 'Discard the unfinished deck?' focused, detail matches Home's resume text, only the two buttons, no cards; IndexedDB decks/progress/answers byte-identical to before → PASS in both browsers."
+    },
+    {
+      "spec": "SPEC-02",
+      "result": "PASS",
+      "evidence": "Acceptance test asserts no 'Deck complete'/dl.deck-summary right after the click and after settle, 'Advanced drill' at 0 / 20 with the S2 deck's card 1, 4 answers all on deckId(T,S), new slot at 0, Home shows no Resume. holdout e2e (Chromium + WebKit, 375x667, built preview): a MutationObserver saw no summary at any point after Yes; 'Advanced drill' '0 / 20' with 2 hole cards; answers store equal to before; Home and a reload show no Resume deck → PASS."
+    },
+    {
+      "spec": "SPEC-03",
+      "result": "PASS",
+      "evidence": "Acceptance test asserts exactly 2 decks: Basic record with status discarded and endedAt T+5000, new Advanced in-progress record; unchanged after relaunch. holdout e2e (Chromium + WebKit, 375x667, built preview): old record is status 'discarded' with a numeric endedAt and every other field unchanged; a new advanced in-progress record exists → PASS."
+    },
+    {
+      "spec": "SPEC-04",
+      "result": "PASS",
+      "evidence": "Acceptance test asserts hash #/, Home h1, Resume deck + detail, seeds once, stored state deep-equal before/after, record in-progress with endedAt null, then Resume shows 4 / 20 with card 5. holdout e2e (Chromium + WebKit, 375x667, built preview): Tab from focused h1 lands on 'No, keep it', Enter → #/ Home with Resume deck and the same detail; IndexedDB identical; browser Back after No asks again → PASS."
+    },
+    {
+      "spec": "SPEC-05",
+      "result": "PASS",
+      "evidence": "Acceptance test covers fresh install, 0-answer deck, End-deck'ed deck, orphan in-progress record with no slot, slot to a discarded record. holdout e2e (Chromium + WebKit, 375x667, built preview): fresh Advanced drill and a 0-answer Basic deck → Home → Basic drill both start at 0 / 20 with no question → PASS."
+    },
+    {
+      "spec": "SPEC-06",
+      "result": "PASS",
+      "evidence": "Acceptance test asserts no question, 'Basic drill' 4 / 20, 1 in-progress record after Resume. holdout e2e (Chromium + WebKit, 375x667, built preview): Resume deck after a reload shows Basic drill at 4 / n with no question, and a reload on the resume URL also does not ask → PASS."
+    },
+    {
+      "spec": "SPEC-07",
+      "result": "PASS",
+      "evidence": "deck-discard.test.tsx 'discard gate' (a)-(g) pass within npm test; tests use a spying store asserting exact call order, console.error once, no calls on No, all mode pairs, detail:1 vs detail:0 clicks, Another deck, stream drills. holdout e2e (Chromium + WebKit, 375x667, built preview): a dblclick on Home's Advanced drill link and immediate pointer taps on both question buttons within 500 ms did nothing (question stays, storage unchanged); after Yes via keyboard an immediate pointer tap on the first Advanced action showed no feedback, and a later click did → PASS."
+    },
+    {
+      "spec": "SPEC-08",
+      "result": "PASS",
+      "evidence": "resume.test.ts asserts 'Basic · 16 cards left', 'Basic · 21 cards left', 'Advanced · 1 card left'; passes. Home now uses the shared function; locked deck-resume acceptance and sweep state pass unedited → PASS."
+    },
+    {
+      "spec": "SPEC-09",
+      "result": "PASS",
+      "evidence": "git diff -U0 base -- the 3 locked files: grep '^-[^-]' prints nothing; only the specified Yes step was added (and the unlocked deck-drill.test.tsx comment change specified). All those vitest files pass in npm test, drills-without-lessons passes in npm run e2e → PASS."
+    },
+    {
+      "spec": "SPEC-10",
+      "result": "PASS",
+      "evidence": "layout-sweep diff is additive only (no removed lines); npm run e2e passes including the sweep across all viewports. Holdout: at 375 both buttons ≥ 44x44, inside the viewport, no horizontal scroll → PASS."
+    },
+    {
+      "spec": "SPEC-11",
+      "result": "PASS",
+      "evidence": "npm run lint exit 0, npm run typecheck exit 0, npm test 137 files / 615 tests passed (coverage lines 99.74%, gate reports core 100%), npm run e2e 390 passed / 22 skipped / 0 failed → PASS."
+    },
+    {
+      "spec": "SPEC-12",
+      "result": "PASS",
+      "evidence": "grep finds README.md:266 'Opening Basic or Advanced drill while Home offers \"Resume deck\" first asks \"Discard the unfinished deck?\"…' describing Yes (discarded, no summary, answers kept), No (Home), 0-answer decks replaced without asking; tests/readme.test.ts passes in npm test → PASS."
+    }
+  ],
+  "findings": [],
+  "summary": "All 12 SPEC items PASS. Unit/acceptance (615), lint, typecheck and full e2e (390) pass. Holdout end-to-end in Chromium and WebKit confirms the question, Yes/No storage effects, no-ask cases, Resume route, reload, focus/keyboard and tap guards. No blocking findings. The security review's two-tab stale-record NIT is the spec's accepted cross-tab last-writer-wins behaviour (§7) and was not escalated."
+}
