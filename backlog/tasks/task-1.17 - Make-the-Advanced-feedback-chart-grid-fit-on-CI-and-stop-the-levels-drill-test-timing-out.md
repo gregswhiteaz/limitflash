@@ -3,11 +3,11 @@ id: TASK-1.17
 title: >-
   Make the Advanced feedback chart grid fit on CI and stop the levels drill test
   timing out
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-07T13:45:00Z'
-updated_date: '2026-12-07T14:02:00Z'
+updated_date: '2026-12-07T14:09:00Z'
 labels:
   - follow-up
   - dream-limit-flash
@@ -36,7 +36,7 @@ Main CI run 47833144747 went red after TASK-6.4 merged.
 - [x] #1 Given the CI runner (Linux, Playwright container), When the layout sweep runs the tallest Advanced feedback state with the chart grid, deck progress, End deck and the level 6 notice, Then it fits 375x667 with no vertical scroll in Chromium and WebKit, with at least 8 px to spare measured on CI
 - [x] #2 Given the TASK-6.4 chart-grid feedback, When it is shown after the fix, Then the grid still has 169 cells with the hand's cell outlined and named '…, your hand', and every other TASK-6.4 acceptance test passes unchanged
 - [x] #3 Given src/ui/AdvancedDrill.levels.test.tsx, When it runs on CI, Then its 50-card loop test ends with the bare 30_000 timeout and passes, with every assertion unchanged
-- [ ] #4 Given main after this story merges, When CI runs, Then every job is green
+- [x] #4 Given main after this story merges, When CI runs, Then every job is green
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -58,6 +58,8 @@ Autopilot: Q-1 auto-accepted (recommended). Lock owner of the levels test is TAS
 Build: compact grid 13 px rows / 4 px / 2 px (Q-1), sweep spare check ≤659, levels test 30_000 timeout, README; gate PASS (local bottom 623.4).
 
 Judge r1 PASS 6/6 SPEC; branch CI run 47835575963 green. AC#4 (main green after merge) to be ticked after main's run.
+
+AC#4 proven: main CI run 47837314905 green (all jobs incl. deploy and deployed smoke).
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
