@@ -1,0 +1,1 @@
+{"skipped": true, "reason": "static chart data rendered as React text, a new route-table entry (no new hash parsing), CSS tokens, tests and README; no storage, network, URL parsing or HTML-string rendering", "findings": []}

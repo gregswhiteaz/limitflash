@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T12:38:00Z'
+updated_date: '2026-12-07T12:44:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -86,4 +86,6 @@ Full spec: doit/TASK-8.1/spec.md
 AC#2 reworded under Q-4 (autopilot, auto-accepted): UTG+1 raise-and-calls is not a drillable spot, so the start state is now MP raise-and-calls. AC order unchanged.
 
 Autopilot: Q-1..Q-4 auto-accepted (recommended), see doit/TASK-8.1/qa.md. Re-pins unlocked under TASK-5.8, 7.6, 3.1, 4.1, 6.1 and sweep owners.
+
+Build: chart-grid.ts (pure), ChartGrid table + Chart screen with Seat/Situation selects, action colour tokens, Chart route, acceptance + unit tests, locked re-pins (Chart entry), one sweep state, README; gate PASS.
 <!-- SECTION:NOTES:END -->

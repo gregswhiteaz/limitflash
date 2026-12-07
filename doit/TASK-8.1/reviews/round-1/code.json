@@ -1,0 +1,10 @@
+{"reviewer":"code","round":1,
+"rubric":[
+{"item":"SPEC-01..13 correctness","result":"pass"},
+{"item":"SPEC-01..13 test strength","result":"pass"},
+{"item":"scope","result":"pass"},
+{"item":"concision","result":"pass"},
+{"item":"clarity","result":"pass"}],
+"findings":[
+{"fingerprint":"src/ui/ChartGrid.tsx:empty-corner-td","severity":"NIT","file":"src/ui/ChartGrid.tsx","line":13,"issue":"The header corner is an empty td with no accessible name.","evidence":"<td /> in thead","fix":"Optional: add a visually-hidden 'Hand' label if the sweep ever flags it. Not needed now."}],
+"summary":"Grid orientation, BB K mapping, A-1 borderline rule and the 47-spot set are correct. The unit test checks all 47 spots against full-ring.expected.tsv, independent of the code. switchSeat has a fallback test across all seat pairs. The table has a caption, scoped headers and a per-cell accessible name. The letter is aria-hidden but present as text, and the spoken text names the action in words, so colour is not the only signal. The re-pins only append the Chart entry. The AdvancedDrill stub filter drops 'chart' as an input change and keeps every assertion. The sweep addition is one additive state, and there is no new e2e spec. I did not run the Playwright sweep."}
