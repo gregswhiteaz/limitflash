@@ -1,0 +1,34 @@
+File: /Users/gregwhite/Documents/claudeworkspaces/limitflash/backlog/tasks/task-1.18 - Make-the-coverage-threshold-tooling-test-finish-within-its-time-limit.md
+
+Task TASK-1.18 - Make the coverage-threshold tooling test finish within its time limit
+==================================================
+
+Status: ◒ In Progress
+Priority: High
+Ordinal: 115000
+Assignee: @claude
+Created: 2026-12-07 21:35 (UTC)
+Updated: 2026-12-07 21:59 (UTC)
+Labels: follow-up, dream-limit-flash, infra
+Milestone: m-1
+Parent: TASK-1 - Trust every answer to the chart
+
+Description:
+--------------------------------------------------
+Main's Tooling workflow has been red since the scheduled run 47888184843 (2026-12-07 18:14 UTC, ea9a281) and again on push run 47917635125 (37f1aae) and branch runs 47914560864 / 47922099135: tests/tooling/coverage.test.ts 'npm test enforces 90% lines in src/core and 70% overall' times out at TOOLING_TIMEOUT_MS (180 s). It runs the full app npm test three times in a sandbox, with probe modules sized from APP_LINES, so its run time grows with every story. Test/timing problem, not a product bug: make the check reliable without weakening any assertion (keep all three threshold cases and their exit-code/output checks).
+
+Acceptance Criteria:
+--------------------------------------------------
+- [ ] #1 Given the Tooling workflow runs on main, When tests/tooling/coverage.test.ts runs, Then it passes within its timeout on the CI runner with margin (run time recorded)
+- [ ] #2 Given the three threshold cases (src/core below 90%, overall below 70%, both met), When the test runs, Then each still asserts the same exit code and output as before; no assertion is dropped or loosened
+- [ ] #3 Given the app keeps growing, When stories add source files and tests, Then the test's run time no longer scales with the size of the app's own test suite
+- [ ] #4 Given tests/tooling/commands.test.ts runs npm test in the sandbox (164-177 s of 180 s on CI in the same runs), When the Tooling workflow runs, Then those npm test cases also use a sandbox whose run time does not scale with the app's own suite and pass with margin, with every assertion kept
+
+Definition of Done:
+--------------------------------------------------
+No Definition of Done items defined
+
+Implementation Notes:
+--------------------------------------------------
+AC#4 added during spec: commands.test.ts npm-test cases are at 164-177 s of the 180 s limit on CI and will time out next; same cause and fix, so handled here rather than as a follow-up of a follow-up.
+

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1",
+    "verification": "command `gh run watch <tooling-run-id> --exit-status && gh run view <tooling-run-id> --log | grep \"enforces 90% lines\"`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#2",
+    "verification": "acceptance `tests/tooling/coverage.test.ts::coverage thresholds via npm test > npm test enforces 90% lines in src/core and 70% overall`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#3",
+    "verification": "acceptance `tests/tooling/coverage.test.ts::coverage thresholds via npm test > npm test enforces 90% lines in src/core and 70% overall`; command `! grep -nE \"APP_LINES|readdirSync|REPO_ROOT\" tests/tooling/coverage.test.ts`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#2, AC#4",
+    "verification": "command `npm run test:tooling`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#4",
+    "verification": "acceptance `tests/tooling/commands.test.ts::npm commands > npm test fails when a unit test fails`;",
+    "status": "pending"
+  }
+]

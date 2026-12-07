@@ -1,9 +1,11 @@
 ---
 id: TASK-1.18
 title: Make the coverage-threshold tooling test finish within its time limit
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-07T21:35:00Z'
+updated_date: '2026-12-07T22:03:00Z'
 labels:
   - follow-up
   - dream-limit-flash
@@ -26,4 +28,21 @@ Main's Tooling workflow has been red since the scheduled run 47888184843 (2026-1
 - [ ] #1 Given the Tooling workflow runs on main, When tests/tooling/coverage.test.ts runs, Then it passes within its timeout on the CI runner with margin (run time recorded)
 - [ ] #2 Given the three threshold cases (src/core below 90%, overall below 70%, both met), When the test runs, Then each still asserts the same exit code and output as before; no assertion is dropped or loosened
 - [ ] #3 Given the app keeps growing, When stories add source files and tests, Then the test's run time no longer scales with the size of the app's own test suite
+- [ ] #4 Given tests/tooling/commands.test.ts runs npm test in the sandbox (164-177 s of 180 s on CI in the same runs), When the Tooling workflow runs, Then those npm test cases also use a sandbox whose run time does not scale with the app's own suite and pass with margin, with every assertion kept
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. sandbox.ts: export CONFIG_DIRS, optional dirs parameter (default unchanged)
+2. coverage.test.ts: config-only sandbox, fixed probe sizes, + probe-count assertion
+3. commands.test.ts npm test/test:slow cases on CONFIG_DIRS + one passing probe; measure before/after; push branch so Tooling runs on CI
+
+Full spec: doit/TASK-1.18/spec.md
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+AC#4 added during spec: commands.test.ts npm-test cases are at 164-177 s of the 180 s limit on CI and will time out next; same cause and fix, so handled here rather than as a follow-up of a follow-up.
+<!-- SECTION:NOTES:END -->
