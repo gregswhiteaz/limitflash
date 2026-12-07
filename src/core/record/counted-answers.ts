@@ -1,13 +1,18 @@
-// REQ-023.5: the one counted-answers selector (TASK-7.5 D-6).
+// REQ-023.5, REQ-014.3: the one counted-answers selector (TASK-7.5 D-6, TASK-3.12 D-1).
 
-/** True unless `answer` is retry-flagged. */
-export function isCounted(answer: { readonly retry?: boolean }): boolean {
-  return answer.retry !== true;
+interface Countable {
+  readonly mode?: string;
+  readonly retry?: boolean;
 }
 
-/** The records every accuracy, level, mastery, rank and cards-answered figure counts (REQ-023.5): drops
- *  retry-flagged records, in order, without mutating the input. TASK-3.12 adds the Lesson exclusion here. Recall
- *  (TASK-9.4) reads the full history. */
-export function countedAnswers<T extends { readonly retry?: boolean }>(answers: Iterable<T>): T[] {
+/** True unless `answer` is retry-flagged or a lesson practice record. */
+export function isCounted(answer: Countable): boolean {
+  return answer.retry !== true && answer.mode !== 'lesson';
+}
+
+/** The records every accuracy, level, mastery, rank and cards-answered figure counts (REQ-023.5, REQ-014.3):
+ *  drops retry-flagged and lesson records, in order, without mutating the input. Lesson records still move the
+ *  card's schedule, and recall (TASK-9.4) reads the full history. */
+export function countedAnswers<T extends Countable>(answers: Iterable<T>): T[] {
   return [...answers].filter(isCounted);
 }

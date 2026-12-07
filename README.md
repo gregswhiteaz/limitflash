@@ -78,7 +78,9 @@ other cards, or at the end of the deck when fewer than 3 are left. A deck has at
 card answered Wrong is never retried. Each retry adds one to the total, so a missed second card reads "2 / 21".
 A retry card is graded with its usual feedback and stored, but it is left out of every counted figure (the
 summary's accuracy, counts and median, and level unlocks, through `countedAnswers` in
-`src/core/record/counted-answers.ts`) and never moves the card's review box. The summary lists retries apart under
+`src/core/record/counted-answers.ts`) and never moves the card's review box. Lesson practice answers are left out of every counted figure the same way (accuracy,
+level unlocks, and the future mastery, rank and cards-answered total), but they still move the card's review
+schedule, so a card missed in a lesson comes up as due in the next drill deck. The summary lists retries apart under
 "Retry cards", each marked "Retry" with its grade. The placement rules are in `src/core/deck/retry.ts`.
 `e2e/deck-retry.spec.ts` misses the second card of a Basic deck and checks that it comes back as card 6. Opening the drill again starts a new deck, built from the updated schedules. Under the cards are the five answers
 Premium, Strong, Playable, Speculative and Trash, and a pick is graded as Correct, Acceptable, Wrong or
