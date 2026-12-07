@@ -5,13 +5,21 @@
   "base_commit": "db462a02372efc09de4127edf1ab6e8665265898",
   "started": "2026-12-07T03:18:52",
   "review_round": 1,
-  "judge_round": 0,
+  "judge_round": 1,
   "sendbacks": 0,
   "gate_runs": 2,
   "questions": 0,
   "assumptions": 0,
   "escalations": 0,
-  "item_failures": {},
+  "item_failures": {
+    "SPEC-01": 0,
+    "SPEC-02": 0,
+    "SPEC-03": 0,
+    "SPEC-04": 0,
+    "SPEC-05": 0,
+    "SPEC-06": 0,
+    "SPEC-07": 0
+  },
   "locked_tests": {
     "src/storage/lesson-counted.acceptance.test.ts": "3ed867cb48685d80d3768044a11bf7aeeb92e709266aa9b5b472d27dde406c97"
   },
@@ -857,5 +865,8 @@
   "spec_sha256": "b7b57153fe48d9a673b96987d74ab4c8b921c9027455e690c22def39e7739680",
   "review_findings": {
     "1": 0
+  },
+  "judge_results": {
+    "1": "PASS"
   }
 }
