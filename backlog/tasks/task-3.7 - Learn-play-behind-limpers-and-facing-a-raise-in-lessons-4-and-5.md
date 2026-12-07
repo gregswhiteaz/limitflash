@@ -4,7 +4,7 @@ title: Learn play behind limpers and facing a raise in lessons 4 and 5
 status: To Do
 assignee: []
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T06:02:00Z'
+updated_date: '2026-12-07T05:53:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -47,6 +47,7 @@ Plan key: E03-S07 · Dream: limit-flash
 - [ ] #3 Given a fixed seed, When lesson 5's practice is run 1,000 times (property test), Then every run deals 5 Advanced cards, all in drillable raise or raise-and-calls spots (never UTG raise, UTG raise-and-calls or UTG+1 raise-and-calls), and both situations appear across the runs [REQ-012.3]
 - [ ] #4 Given only level 1 unlocked, When lesson 5's practice runs, Then it deals raise and raise-and-calls cards and is not blocked [REQ-012.3]
 - [ ] #5 Given a lesson 4 practice card in BB limpers, When it is shown, Then the answers offered are Check and Raise, and the answer is graded, recorded with mode Lesson and lesson 4's id, and scheduled like an Advanced drill card [REQ-014.2]
+- [ ] #6 Given the layout-sweep lesson feedback state, When it renders, Then it uses the real AdvancedFeedback component (or a test fails if AdvancedFeedback's markup diverges from the fixture's Feedback props), so a markup change to lesson feedback is swept
 <!-- AC:END -->
 
 ## Definition of Done
@@ -61,3 +62,9 @@ Plan key: E03-S07 · Dream: limit-flash
 - [ ] #8 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #9 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+AC added from TASK-3.6 follow-up (doc-54): the TASK-3.6 sweep fixture passes AdvancedFeedback's props to Feedback and would stay green after an AdvancedFeedback markup change.
+<!-- SECTION:NOTES:END -->

@@ -1,11 +1,11 @@
 ---
 id: TASK-3.6
 title: Learn position and folded-to-you play in lessons 2 and 3
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T05:52:00Z'
+updated_date: '2026-12-07T05:53:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -21,6 +21,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-54
 parent_task_id: TASK-3
 priority: high
 type: feature
@@ -89,4 +90,12 @@ Full spec: doit/TASK-3.6/spec.md
 Build: lessons 2-3 data (seat part), Advanced lesson practice dealer and mode-aware LessonPractice, AdvancedFeedback export, Learn hasPractice, property/component tests, one e2e journey, 4 sweep states, locked re-pins per qa.md, README; gate PASS. Full e2e 41 s. DoD#1 (user sign-off on lesson text) pending.
 
 DoD#1 deliberately left unticked: the lesson 2/3 text was auto-accepted in autopilot (qa.md Q-1); it needs the user's own sign-off.
+
+Follow-up: AC added to TASK-3.7 (lesson feedback sweep state must render the real AdvancedFeedback).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added lessons 2 (Position and seat groups) and 3 (Folded to you) to Learn: 4 chart-checked pages each, then 5 Advanced unopened practice cards (levels ignored, no repeated card), graded with Advanced feedback, recorded as mode Lesson, scheduled adv:<seat>:unopened:<class>, tick on completion. Added a seat lesson part, Advanced lesson-practice dealer, mode-aware LessonPractice, extracted AdvancedFeedback, README, 4 layout-sweep states. Verified: judge r1 PASS, 11/11 SPEC items, npm test 398 passed (99.72% lines), lint/typecheck clean, Playwright 204 passed, manual Chromium+WebKit check at 375x667. AWAITING USER: DoD#1 (sign-off of lesson 2 and 3 text) is NOT ticked; Q-1 was auto-accepted. Review assumptions A-1..A-10 and the locked re-pins (Learn.test, Learn.practice.test, layout-sweep additions). Follow-up: sweep fixture should render real AdvancedFeedback (suggest AC on TASK-3.7). Doc: doc-54.
+<!-- SECTION:FINAL_SUMMARY:END -->
