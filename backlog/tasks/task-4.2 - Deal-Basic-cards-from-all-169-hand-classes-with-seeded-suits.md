@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T20:34:00Z'
+updated_date: '2026-12-07T04:08:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -84,6 +84,8 @@ Build: BASIC_CARD_SET default for dealRandomBasicCard/BasicDrill, seeded 10,000-
 Correction (doc): "fast-check is available" above is wrong; fast-check is not installed and was not added (see spec A-1). "AC#13 added from TASK-4.1 follow-up" should read AC#5.
 
 Follow-ups (Step 6a): none.
+
+TASK-6.10 Q-1 (auto-accepted): e2e/basic-drill-seed.spec.ts gains test.setTimeout(60_000) because the Feedback tap guard slows its 30 Continue clicks; no assertion changed.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

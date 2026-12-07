@@ -358,7 +358,14 @@
       "skips": 0
     }
   },
-  "history": [],
+  "history": [
+    {
+      "t": "2026-12-06T21:08:08",
+      "event": "unlock",
+      "file": "e2e/basic-drill-seed.spec.ts",
+      "reason": "TASK-6.10 Q-1: add test.setTimeout(60_000) only; the 500 ms tap guard slows its 30 Continue clicks"
+    }
+  ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-4.2",
   "spec_sha256": "861b6c687ca810a70d5d0fa2ea27da7f9ba82054dfc06fed1f7d58155bac5744",
   "review_findings": {
@@ -367,5 +374,8 @@
   "judge_results": {
     "1": "PASS"
   },
-  "doc_id": "doc-29"
+  "doc_id": "doc-29",
+  "relock_pending": [
+    "e2e/basic-drill-seed.spec.ts"
+  ]
 }

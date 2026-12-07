@@ -1,0 +1,68 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1, AC#2, AC#3, AC#6",
+    "verification": "acceptance `src/ui/Feedback.tap-guard.test.tsx::Feedback ignores pointer taps for 500 ms after it appears and then a tap continues once`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#1, AC#5",
+    "verification": "acceptance `src/ui/Feedback.double-tap.test.tsx::Basic drill keeps the feedback and deals no card on a double-tap after answering`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#2, AC#5",
+    "verification": "acceptance `src/ui/Feedback.double-tap.test.tsx::Advanced drill keeps the feedback, deals no card and grades once on a double-tap`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#4, AC#6",
+    "verification": "acceptance `src/ui/Feedback.tap-guard.test.tsx::after the window Continue click, tap, Enter or Space each continue exactly once`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#4",
+    "verification": "acceptance `src/ui/Feedback.tap-guard.test.tsx::Enter, Space and keyboard activation of Continue continue at once during the window`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "AC#1, AC#6",
+    "verification": "unit `src/ui/Feedback.tap-guard.test.tsx::a new feedback starts its own guard and unmount clears the timer`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-07",
+    "verifies": "AC#3, AC#5",
+    "verification": "acceptance `src/ui/Feedback.double-tap.test.tsx::lesson practice does not move on after a double-tap on any card and writes each record and the tick once`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-08",
+    "verifies": "AC#1",
+    "verification": "unit `src/ui/Feedback.double-tap.test.tsx::taps outside the feedback never continue`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-09",
+    "verifies": "AC#1, AC#4, AC#6",
+    "verification": "acceptance `e2e/feedback-double-tap.spec.ts::a double-click on a Basic answer keeps the feedback and Continue then deals exactly the next card`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-10",
+    "verifies": "AC#4, AC#5",
+    "verification": "command `npm run lint && npm run typecheck && npm test && npx playwright test`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-11",
+    "verifies": "AC#4",
+    "verification": "manual Judge reads `README.md` around line 78",
+    "status": "pending"
+  }
+]

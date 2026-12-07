@@ -1,9 +1,11 @@
 ---
 id: TASK-6.10
 title: Keep the feedback on screen when I double-tap an answer
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-07T03:56:00Z'
+updated_date: '2026-12-07T04:08:00Z'
 labels:
   - follow-up
   - dream-limit-flash
@@ -33,3 +35,14 @@ Found by the TASK-3.3 judge in a real browser. After answering a practice card, 
 - [ ] #5 Given an answer was graded, When the guard is active, Then grading, the answer record and the lesson tick are unchanged and written once
 - [ ] #6 The guard is covered by a test at the shared Feedback level plus one real-browser e2e check on at least one drill screen
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Feedback tap guard: TAP_GUARD_MS=500, data-tap-guard attribute + pointer-events:none for 500 ms after mount; pointer clicks (detail>=1) ignored while set; keyboard/programmatic never guarded
+2. Feedback-level + Basic/Advanced/lesson double-tap component tests (fake timers); one e2e dblclick check at 375x667
+3. basic-drill-seed.spec.ts timeout (Q-1); README
+4. Gates
+
+Full spec: doit/TASK-6.10/spec.md
+<!-- SECTION:PLAN:END -->
