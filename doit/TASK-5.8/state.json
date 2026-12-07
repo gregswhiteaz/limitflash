@@ -537,6 +537,12 @@
       "event": "unlock",
       "file": "e2e/layout-sweep.spec.ts",
       "reason": "TASK-7.8 Q-1: append two layout-sweep states (level-unlocked feedback and summary) + import; additive only"
+    },
+    {
+      "t": "2026-12-07T05:14:35",
+      "event": "unlock",
+      "file": "e2e/layout-sweep.spec.ts",
+      "reason": "TASK-7.9 Q-1: append one sweep state (discard question); additive only"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-5.8",
@@ -551,6 +557,7 @@
   "relock_pending": [
     "src/core/deal/advanced-card.test.ts",
     "src/core/deal/advanced-card.test.ts",
+    "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",

@@ -871,7 +871,14 @@
       "skips": 0
     }
   },
-  "history": [],
+  "history": [
+    {
+      "t": "2026-12-07T05:14:35",
+      "event": "unlock",
+      "file": "src/ui/deck-retry.acceptance.test.tsx",
+      "reason": "TASK-7.9 Q-1: drill start with a resumable deck now asks 'Discard the unfinished deck?'; re-pin adds one 'Yes, discard it' step, no assertion dropped"
+    }
+  ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-7.5",
   "spec_sha256": "9c0e21a32c99c52d0a06b3f8790a589680a3cc2e7b0d2c5c5febc17b4cca6a73",
   "review_findings": {
@@ -880,5 +887,8 @@
   "judge_results": {
     "1": "PASS"
   },
-  "doc_id": "doc-63"
+  "doc_id": "doc-63",
+  "relock_pending": [
+    "src/ui/deck-retry.acceptance.test.tsx"
+  ]
 }

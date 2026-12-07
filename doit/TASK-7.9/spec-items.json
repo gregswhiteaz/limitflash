@@ -1,0 +1,74 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1, DoD#1",
+    "verification": "acceptance `src/ui/deck-discard.acceptance.test.tsx::with an unfinished Basic deck opening Advanced drill asks \"Discard the unfinished deck?\" before dealing any card`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#2, DoD#1",
+    "verification": "acceptance `src/ui/deck-discard.acceptance.test.tsx::Yes shows no summary, starts the Advanced deck at 0 / 20 and keeps the 4 Basic answers stored`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#3, DoD#1",
+    "verification": "acceptance `src/ui/deck-discard.acceptance.test.tsx::a deck discarded with Yes is stored with status discarded`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#4, DoD#1",
+    "verification": "acceptance `src/ui/deck-discard.acceptance.test.tsx::No starts no deck, keeps the record in progress and Home still shows Resume deck`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#5, DoD#1",
+    "verification": "acceptance `src/ui/deck-discard.acceptance.test.tsx::with no unfinished deck opening a drill asks nothing and starts the deck`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "AC#4, AC#5",
+    "verification": "acceptance `src/ui/deck-discard.acceptance.test.tsx::Resume deck continues the unfinished deck without asking`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-07",
+    "verifies": "AC#1, AC#2, AC#3, AC#4, DoD#3",
+    "verification": "unit `src/ui/deck-discard.test.tsx::discard gate`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-08",
+    "verifies": "AC#1, DoD#3",
+    "verification": "unit `src/core/deck/resume.test.ts::unfinishedDeckText`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-09",
+    "verifies": "DoD#1",
+    "verification": "command `git diff -U0 $(jq -r .base_commit doit/TASK-7.9/state.json) -- e2e/drills-without-lessons.spec.ts src/ui/deck-drill.acceptance.test.tsx src/ui/deck-retry.acceptance.test.tsx | grep '^-[^-]' ; npx vitest run src/ui/deck-drill.acceptance.test.tsx src/ui/deck-retry.acceptance.test.tsx src/ui/deck-drill.test.tsx && npx playwright test e2e/drills-without-lessons.spec.ts`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-10",
+    "verifies": "DoD#4, DoD#5, DoD#6, DoD#8",
+    "verification": "command `npx playwright test e2e/layout-sweep.spec.ts`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-11",
+    "verifies": "DoD#1, DoD#2, DoD#3, DoD#6",
+    "verification": "command `npm run lint && npm run typecheck && npm test && npm run e2e`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-12",
+    "verifies": "DoD#7",
+    "verification": "command `grep -n \"Discard the unfinished deck?\" README.md && npx vitest run tests/readme.test.ts`",
+    "status": "pending"
+  }
+]

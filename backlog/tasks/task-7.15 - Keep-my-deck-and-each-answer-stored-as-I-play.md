@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:30:00Z'
-updated_date: '2026-12-07T07:53:00Z'
+updated_date: '2026-12-07T12:14:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -96,6 +96,8 @@ AC#4 reworded under Q-4 (autopilot, auto-accepted): an unlock applies from the n
 Build: drill routes deal 20-card decks (useDeckRun), deck record + unfinished slot writes, storeSchedule split, StoredProgressProvider (answers + validated schedules refreshed per answer), save-before-feedback, rollover; 4 locked e2e re-pinned; one e2e (deck-storage); README; gate PASS; full e2e 48 s.
 
 Follow-up: AC added to TASK-7.3 (lesson practice answers refresh session schedules). SC-3 already covered by TASK-9.5 AC#1/#4.
+
+TASK-7.9 Q-1 (autopilot): locked test re-pinned to answer the new discard question with 'Yes, discard it'; no assertion dropped.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

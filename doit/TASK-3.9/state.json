@@ -805,7 +805,14 @@
       "skips": 0
     }
   },
-  "history": [],
+  "history": [
+    {
+      "t": "2026-12-07T05:14:35",
+      "event": "unlock",
+      "file": "e2e/drills-without-lessons.spec.ts",
+      "reason": "TASK-7.9 Q-1: drill start with a resumable deck now asks 'Discard the unfinished deck?'; re-pin adds one 'Yes, discard it' step, no assertion dropped"
+    }
+  ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-3.9",
   "spec_sha256": "66d6d0a35eab11308b26069df7aa820a1e09f20ab2d6d03dbbed778135f68a94",
   "review_findings": {
@@ -814,5 +821,8 @@
   "judge_results": {
     "1": "PASS"
   },
-  "doc_id": "doc-61"
+  "doc_id": "doc-61",
+  "relock_pending": [
+    "e2e/drills-without-lessons.spec.ts"
+  ]
 }
