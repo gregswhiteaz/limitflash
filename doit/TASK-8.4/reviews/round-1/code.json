@@ -1,0 +1,15 @@
+{"reviewer":"code","round":1,
+"rubric":[
+{"item":"SPEC-01..05 correctness","result":"pass"},
+{"item":"SPEC-06 correctness (modifier rule)","result":"pass"},
+{"item":"SPEC-07/08 correctness","result":"pass"},
+{"item":"SPEC-09/10 correctness","result":"pass"},
+{"item":"test strength","result":"pass"},
+{"item":"scope","result":"pass"},
+{"item":"concision","result":"pass"},
+{"item":"clarity","result":"pass"}],
+"findings":[
+{"fingerprint":"src/ui/app.css:tiers-grid-8px-font","severity":"MINOR","file":"src/ui/app.css","line":634,"issue":"Deviation from A-2 (9 px to 8 px at 320) makes hand and tier text very small on the narrowest phones.","evidence":"build-log: Q4o has only 0.94/1.02 px spare at 9 px, 2.83/2.92 px at 8 px. The clip check is a hard fail in CI fonts, so the trade is sound, and the legend and spoken text carry the tier.","fix":"Accept. Note the deviation in the final summary so the user can judge legibility."},
+{"fingerprint":"src/ui/Chart.tiers.acceptance.test.tsx:selection-kept-untested","severity":"MINOR","file":"src/ui/Chart.tiers.acceptance.test.tsx","line":199,"issue":"A-5 (selected hand kept across the Tiers view) is not asserted; SPEC-05 only checks the justification returns.","evidence":"No test selects a cell, opens Tiers, and returns. Behaviour holds because Chart state stays mounted.","fix":"Optional: select AKs, toggle Tiers twice, and assert aria-selected on AKs."},
+{"fingerprint":"README.md:long-line","severity":"NIT","file":"README.md","line":195,"issue":"The edited README line runs over the wrapped width.","evidence":"'Changing seat or situation keeps...' was joined onto the end of the new sentence.","fix":"Re-wrap the paragraph."}],
+"summary":"All SPEC items are implemented and correct. tierNumber and tierGrid match TIERS and tierOf. TierGrid is inert (no role, tabindex or handlers) and its highlight works. ChartGrid markup is unchanged, since GridHead is the same thead extracted and RANKS is exported. The AC#6 rule ignores Alt/Meta, allows only Ctrl+Home/End, and returns before any preventDefault. Seat and Situation changes reset the view, aria-pressed follows the view, and selection state is kept because Chart stays mounted. The second :root block is fine: the 8.1 regex reads only the first block and the new test reads all of them. The contrast figures check out (white on the three dark tiers, #14171c on the two light ones). Legend text is built from TIER_DEFINITIONS and the test pins the literals. The sweep state is purely appended. Tests would fail if the behaviour broke (the build-log records a mutation check). Lean CI holds: no new e2e file. The line count (671 vs a budget of 620) is mostly the 277-line test file with copied helpers, which is justified. The 8 px deviation is acceptable on substance."}

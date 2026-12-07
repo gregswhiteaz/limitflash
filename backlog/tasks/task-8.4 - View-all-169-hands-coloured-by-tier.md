@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T15:01:00Z'
+updated_date: '2026-12-07T15:08:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -83,4 +83,6 @@ Full spec: doit/TASK-8.4/spec.md
 AC added from TASK-8.2 follow-up (doc-73): ChartGrid onKeyDown must ignore keys with Alt/Meta (code review MINOR ChartGrid.tsx:62, judge J-1-01).
 
 Autopilot: Q-1..Q-3 auto-accepted (recommended), see doit/TASK-8.4/qa.md. Q-2 adds five tier colour tokens (listed for user review). Data verified: tier counts 6/14/21/32/96 and TIER_DEFINITIONS match the ACs.
+
+Build: tierNumber/tierGrid, TierGrid (inert, optional highlight), Tiers toggle + legend + 5 tier tokens, ChartGrid ignores Alt/Meta and Ctrl except Home/End, sweep state, README; gate PASS. Deviation from A-2 (reversible): Tiers grid font is clamp(0.5rem, 2.4vw, 0.875rem) = 8 px at 320 so hand + tier number keep ~2.9 px spare (9 px left <1 px on macOS).
 <!-- SECTION:NOTES:END -->
