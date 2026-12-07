@@ -1,7 +1,7 @@
 ---
 id: TASK-3.7
 title: Learn play behind limpers and facing a raise in lessons 4 and 5
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
@@ -18,6 +18,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-55
 parent_task_id: TASK-3
 priority: high
 type: feature
@@ -84,3 +85,9 @@ Build: lessons 4-5 data + scopes, property/acceptance tests, locked re-pins (Q-3
 
 Judge r1: SPEC-01..10 PASS; SPEC-11 (DoD#1 user sign-off on lesson 4/5 text) NOT PROVEN by design (post-merge user item, spec §11). Verdict 'FAIL' is solely that item; no send-back. DoD#1 left unticked for the user.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Lessons 4 (Behind limpers) and 5 (Facing a raise) added as 4-page lessons with Start practice (5 distinct Advanced cards each, level 1 only). Production change is lesson data plus two scope entries; the TASK-3.6 runner is reused. Sweep fixture now renders the real AdvancedFeedback (closes TASK-3.6 follow-up). Verified: npm test 405 pass, coverage 99.72%, lint/typecheck clean, Playwright sweep + new e2e 204 pass, judge r1 SPEC-01..10 PASS. AWAITING USER: DoD#1, sign-off on lesson 4/5 text (auto-accepted Q-1, not approved). Review assumptions A-1..A-9 (Q-2: lesson 5 spot uniform over 11 spots, raise about 54.5%; Q-3: locked re-pins). Risks: wording unapproved; two NITs untracked.
+<!-- SECTION:FINAL_SUMMARY:END -->
