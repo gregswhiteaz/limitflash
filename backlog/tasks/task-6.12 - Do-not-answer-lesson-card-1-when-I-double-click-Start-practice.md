@@ -1,11 +1,11 @@
 ---
 id: TASK-6.12
 title: Do not answer lesson card 1 when I double-click Start practice
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-07T04:46:00Z'
-updated_date: '2026-12-07T05:00:00Z'
+updated_date: '2026-12-07T05:01:00Z'
 labels:
   - follow-up
   - dream-limit-flash
@@ -14,6 +14,8 @@ dependencies:
   - TASK-6.11
 references:
   - doc-51
+documentation:
+  - doc-52
 parent_task_id: TASK-6
 priority: high
 type: bug
@@ -53,3 +55,9 @@ AC#4: scratch Playwright run (Chromium + WebKit, 375x667) — Start practice dou
 
 Build: guardFirstCard threaded Learn -> LessonPractice -> BasicCardView when Start practice is a pointer click; 4 unit tests + one e2e (Chromium 0.96 s, WebKit 1.5 s); no locked test changed; full e2e 37.9 s; gate PASS
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Arm the 500 ms tap guard on lesson card 1 when Start practice was a pointer click (detail>0) via optional guardFirstCard prop; keyboard and Home drills unchanged. Verified: unit tests SPEC-01..04, e2e double-click in Chromium+WebKit (+~1-1.5 s per browser), full suite green, judge r1 PASS. Review: one NIT (183 lines vs 150 budget). Assumptions A-1..A-3 to review. Lesson page Next checked: not affected. No follow-ups.
+<!-- SECTION:FINAL_SUMMARY:END -->
