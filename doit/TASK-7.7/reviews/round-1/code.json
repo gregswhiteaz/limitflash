@@ -1,0 +1,19 @@
+{"reviewer":"code","round":1,
+"rubric":[
+{"item":"SPEC-01..07 correctness (end(), R1/R2, write order, A-3, Q-3, noteDeck(null), post-end no-ops)","result":"pass"},
+{"item":"SPEC-01..07 test strength","result":"pass"},
+{"item":"SPEC-08 re-pins value-only, no assertion dropped","result":"pass"},
+{"item":"SPEC-09 sweep additive","result":"pass"},
+{"item":"scope (no new e2e, no store/schema change)","result":"pass"},
+{"item":"concision","result":"pass"},
+{"item":"clarity","result":"pass"}],
+"findings":[
+{"fingerprint":"src/ui/deck-run.ts:duplicated-end-requested-branch","severity":"MINOR","file":"src/ui/deck-run.ts","line":184,
+"issue":"The success and failure handlers of answer() both repeat `setOwn(...); endAfter(position, nextRetries)` for the deferred end.",
+"evidence":"Lines ~184-187 and ~199-202 are identical.",
+"fix":"Optional: a small local `endWith = () => {setOwn(...); endAfter(...)}` next to show()."},
+{"fingerprint":"src/ui/deck-run.ts:next-ended-guard-behaviour-change","severity":"NIT","file":"src/ui/deck-run.ts","line":157,
+"issue":"next() gained `if (ended) return;`. It is required by R4 and is a no-op for the old flow (the Continue button is gone once ended).",
+"evidence":"finish() refactor keeps the same put-once guard and the same chain append. Otherwise the same as before.",
+"fix":"None."}],
+"summary":"No blockers or majors. finish() is a verbatim extraction of next()'s end branch. In the in-flight case it appends to chain.current from inside the answer's own chained callback, so putDeck runs after that answer's schedule and slot writes. This is pinned by the writes-order assertion in SPEC-07a. A second press while saving only re-sets the flag. end() is a no-op once ended. noteDeck(null) is called in endAfter. Count is answered / (base + retries below answered). Re-pins change expected values only (End deck added, 5 to 6). The layout-sweep diff only swaps the import line and appends. No new e2e specs. I did not rerun the suites. Gate fix-2 reports PASS."}

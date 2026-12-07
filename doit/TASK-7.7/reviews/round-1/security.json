@@ -1,0 +1,1 @@
+{"reviewer":"security","round":1,"findings":[],"summary":"No findings. End deck adds no input, parsing or rendering. finish() queues putDeck on the same serial chain, after the in-flight answer, schedule and slot writes, and is guarded by finished.current, so there is no write race or double finish. Logs are the existing fixed messages. Matches spec section 8."}
