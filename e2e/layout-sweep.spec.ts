@@ -41,6 +41,15 @@ import {
   expectTouchTargets,
   recordRequestOrigins,
 } from './support/layout';
+import { spotJustification } from '../src/core/chart/chart';
+import { FULL_RING_CHART } from '../src/core/chart/full-ring';
+
+// TASK-8.3: the drillable spot with the longest justification text (today BB blind-defence-early).
+const LONGEST_JUSTIFICATION_SPOT = DRILLABLE_SPOTS.reduce((a, b) =>
+  spotJustification(FULL_RING_CHART, b).length > spotJustification(FULL_RING_CHART, a).length
+    ? b
+    : a,
+);
 
 // Shared layout sweep (REQ-046.1, REQ-046.4, REQ-047.2, REQ-047.3, REQ-049.1).
 // Each story adds one SWEEP_STATES entry per new screen or state it ships. `open` navigates and sets up the
@@ -1679,6 +1688,26 @@ const SWEEP_STATES: readonly SweepState[] = [
         '22',
       );
       await expectInView(page, '.chart-details', name);
+    },
+  },
+  {
+    // TASK-8.3: the longest justification text under the grid; no fit claim (A-3).
+    name: 'Chart justification longest text',
+    open: async (page) => {
+      await page.goto('/');
+      await page.getByRole('link', { name: 'Chart', exact: true }).press('Enter');
+      await expect(page.getByRole('heading', { level: 1, name: 'Chart' })).toBeVisible();
+      await page.getByLabel('Seat').selectOption(LONGEST_JUSTIFICATION_SPOT.seat);
+      await page.getByLabel('Situation').selectOption(LONGEST_JUSTIFICATION_SPOT.situation);
+      await expect(page.locator('.chart-justification p')).toHaveText(
+        spotJustification(FULL_RING_CHART, LONGEST_JUSTIFICATION_SPOT),
+      );
+    },
+    check: async (page, name) => {
+      await expect(page.locator('.chart-justification p'), name).toHaveText(
+        spotJustification(FULL_RING_CHART, LONGEST_JUSTIFICATION_SPOT),
+      );
+      await expectInView(page, '.chart-justification', name);
     },
   },
 ];

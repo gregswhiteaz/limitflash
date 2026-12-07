@@ -197,6 +197,10 @@ details for the new spot. The cells are as large as a 13-column grid with row la
 320 px), so they are the one named exception to the 44 × 44 px touch-target check (`CHART_CELL_EXEMPTION` in
 `e2e/support/layout.ts`).
 
+Under the grid, a "Why this range" heading shows the spot's justification from the bundled chart (the spot's
+`justification` in `full-ring.json`, read by `spotJustification` in `src/core/chart/chart.ts`); it changes with the
+seat or situation and not with the selected cell.
+
 Home's "Progress" entry opens `#/progress` (`src/ui/Progress.tsx`, figures in `src/core/mastery/mastery.ts`). It
 states "Progress is stored on this device only." and "Safari can clear this data when the app goes unopened for
 weeks.", then shows mastery for 12 categories: Basic, Advanced overall, Early, Middle, Late, Blinds and Level 1 to

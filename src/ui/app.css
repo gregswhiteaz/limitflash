@@ -619,6 +619,12 @@ body {
   margin: 0;
 }
 
+/* Spot justification under the grid (TASK-8.3 A-3). */
+.chart-justification {
+  margin-top: 16px;
+  line-height: normal;
+}
+
 /* Selected cell: an inset ring; the focused cell: an outline, so both marks can show at once (TASK-8.2 A-2). */
 .chart-grid td[aria-selected='true'] {
   box-shadow: inset 0 0 0 3px #14171c;

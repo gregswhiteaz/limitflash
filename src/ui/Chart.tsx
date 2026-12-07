@@ -1,6 +1,6 @@
 import { useState, type JSX } from 'react';
 import { ANSWER_NAMES } from '../core/answer/answer';
-import { SEATS, type SpotId } from '../core/chart/chart';
+import { SEATS, spotJustification, type SpotId } from '../core/chart/chart';
 import { cellDetails, FIRST_CHART_SPOT, situationsFor, switchSeat } from '../core/chart/chart-grid';
 import { FULL_RING_CHART } from '../core/chart/full-ring';
 import type { HandClass } from '../core/chart/hand-class';
@@ -33,7 +33,8 @@ function CellDetailsPanel({ spot, hand }: { spot: SpotId; hand: HandClass | null
 
 /**
  * Chart screen (REQ-029): pick a seat and one of its drillable situations, see the spot's grid, and select a cell
- * to see its details. The selected hand is kept when the spot changes.
+ * to see its details. The selected hand is kept when the spot changes. The spot's justification shows under the grid
+ * (REQ-029.4).
  */
 export function Chart(): JSX.Element {
   const [spot, setSpot] = useState<SpotId>(FIRST_CHART_SPOT);
@@ -85,6 +86,10 @@ export function Chart(): JSX.Element {
         selected={selected ?? undefined}
         onSelect={setSelected}
       />
+      <section className="chart-justification" aria-labelledby="chart-justification-heading">
+        <h2 id="chart-justification-heading">Why this range</h2>
+        <p>{spotJustification(FULL_RING_CHART, spot)}</p>
+      </section>
     </>
   );
 }

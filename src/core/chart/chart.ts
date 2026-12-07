@@ -27,6 +27,8 @@ export interface SpotId {
 /** One spot's 169 cells, keyed by hand class. */
 export interface ChartSpot extends SpotId {
   readonly cells: ReadonlyMap<HandClass, ChartCell>;
+  /** Why the chart plays the spot this way (the spot's `justification` in the file). */
+  readonly justification: string;
 }
 
 /** The 52 spots in CHART_SPOTS order. */
@@ -159,7 +161,15 @@ export function parseChart(raw: unknown): Chart {
       problems.push(`duplicate spot ${key}`);
       continue;
     }
-    found.set(key, { ...spot, cells: parseGrid(data.grid, spot, problems) });
+    const justification = data.justification;
+    if (typeof justification !== 'string' || justification.trim() === '') {
+      problems.push(`spot ${key} needs a justification text`);
+    }
+    found.set(key, {
+      ...spot,
+      cells: parseGrid(data.grid, spot, problems),
+      justification: typeof justification === 'string' ? justification : '',
+    });
   }
   for (const key of SPOT_IDS.keys()) {
     if (!found.has(key)) problems.push(`missing spot ${key}`);
@@ -195,4 +205,16 @@ export function chartCell(
   const cell = spot.cells.get(hand);
   if (cell === undefined) throw new RangeError(`Unknown hand class ${echo(hand)}`);
   return cell;
+}
+
+/**
+ * The justification text of `spot`.
+ * Throws RangeError('Chart has no spot <seat> <situation>') if the spot is absent.
+ */
+export function spotJustification(chart: Chart, spot: SpotId): string {
+  const found = spotIndex(chart).get(spotKey(spot.seat, spot.situation));
+  if (found === undefined) {
+    throw new RangeError(`Chart has no spot ${spot.seat} ${spot.situation}`);
+  }
+  return found.justification;
 }

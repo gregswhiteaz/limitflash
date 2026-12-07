@@ -6,9 +6,11 @@ import {
   parseChart,
   SEATS,
   SITUATIONS,
+  spotJustification,
   type SpotId,
 } from './chart';
 import { FULL_RING_CHART } from './full-ring';
+import fullRingRaw from './full-ring.json';
 import { HAND_CLASSES, handClassAt } from './hand-class';
 
 interface RawSpot {
@@ -175,4 +177,30 @@ it('chartCell throws RangeError for an absent spot or an unknown hand class', ()
       `Unknown hand class ${hand}`,
     );
   }
+});
+
+it("parseChart keeps each spot's justification and rejects a missing or blank one", () => {
+  for (const bad of [undefined, '', '  ', 5]) {
+    const raw = syntheticChart();
+    const spot: { justification?: unknown } = findSpot(raw, 'MP', 'raise');
+    if (bad === undefined) delete spot.justification;
+    else spot.justification = bad;
+    expect(problemsOf(raw), String(bad)).toContain('spot MP raise needs a justification text');
+  }
+
+  const raw = syntheticChart();
+  findSpot(raw, 'CO', 'limpers').justification = 'CO limpers text';
+  expect(spotJustification(parseChart(raw), { seat: 'CO', situation: 'limpers' })).toBe(
+    'CO limpers text',
+  );
+
+  expect(fullRingRaw.spots).toHaveLength(52);
+  for (const s of fullRingRaw.spots) {
+    const spot = { seat: s.position, situation: s.situation } as SpotId;
+    expect(spotJustification(FULL_RING_CHART, spot)).toBe(s.justification);
+  }
+
+  expect(() => spotJustification({ spots: [] }, { seat: 'UTG', situation: 'unopened' })).toThrow(
+    new RangeError('Chart has no spot UTG unopened'),
+  );
 });
