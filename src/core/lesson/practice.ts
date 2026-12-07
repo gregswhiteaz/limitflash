@@ -19,6 +19,8 @@ export function hasBasicPractice(lesson: Lesson): boolean {
 export const LESSON_PRACTICE_SITUATIONS: Readonly<Partial<Record<number, readonly Situation[]>>> = {
   2: ['unopened'],
   3: ['unopened'],
+  4: ['limpers'],
+  5: ['raise', 'raise-and-calls'],
 };
 
 /** The lesson's Advanced practice situations; undefined when it has none. */

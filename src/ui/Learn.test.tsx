@@ -102,6 +102,8 @@ it('picking 1 Hand tiers shows page 1 with its position and Next and Previous mo
     '1 Hand tiers',
     '2 Position and seat groups',
     '3 Folded to you',
+    '4 Behind limpers',
+    '5 Facing a raise',
   ]);
   await click(buttonByText(el, '1 Hand tiers'));
 
@@ -129,6 +131,8 @@ it('picking 1 Hand tiers shows page 1 with its position and Next and Previous mo
     '1 Hand tiers',
     '2 Position and seat groups',
     '3 Folded to you',
+    '4 Behind limpers',
+    '5 Facing a raise',
   ]);
 
   await click(buttonByText(el, '1 Hand tiers'));

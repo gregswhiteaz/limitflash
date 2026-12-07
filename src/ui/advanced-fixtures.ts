@@ -116,3 +116,43 @@ export const LAYOUT_FIXTURES: Readonly<Record<LayoutFixtureId, DealtAdvancedCard
     act('SB', 'fold'),
   ]),
 };
+
+export type LessonFixtureId =
+  'SB unopened Q8s' | 'BTN limpers, three limpers' | 'SB limpers KQo' | 'BTN raise-and-calls AQs';
+
+const SB_UNOPENED = { seat: 'SB', situation: 'unopened' } as const;
+
+/** Worst-case lesson practice cards for the layout sweep (TASK-3.7 A-5, A-9). */
+export const LESSON_FIXTURES: Readonly<Record<LessonFixtureId, DealtAdvancedCard>> = {
+  'SB unopened Q8s': {
+    spot: SB_UNOPENED,
+    hand: 'Q8s',
+    cards: [makeCard(10, 3), makeCard(6, 3)],
+    prior: priorActionFor(SB_UNOPENED),
+  },
+  'BTN limpers, three limpers': card('BTN', 'limpers', [
+    act('UTG', 'limp'),
+    act('UTG+1', 'limp'),
+    ...folds('MP', 'HJ'),
+    act('HJ', 'limp'),
+    act('CO', 'fold'),
+  ]),
+  'SB limpers KQo': {
+    spot: { seat: 'SB', situation: 'limpers' },
+    hand: 'KQo',
+    cards: [makeCard(11, 2), makeCard(10, 1)],
+    prior: [act('UTG', 'limp'), act('UTG+1', 'limp'), ...folds('MP', 'BTN'), act('BTN', 'limp')],
+  },
+  'BTN raise-and-calls AQs': {
+    spot: { seat: 'BTN', situation: 'raise-and-calls' },
+    hand: 'AQs',
+    cards: [makeCard(12, 2), makeCard(10, 2)],
+    prior: [
+      act('UTG', 'raise'),
+      act('UTG+1', 'call'),
+      ...folds('MP', 'HJ'),
+      act('HJ', 'call'),
+      act('CO', 'fold'),
+    ],
+  },
+};

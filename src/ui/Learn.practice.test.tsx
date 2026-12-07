@@ -80,9 +80,9 @@ it("continuing from lesson 1's last page shows a Basic practice card with the fi
   );
   expect(el.querySelector('section[aria-label="Feedback"]')).toBeNull();
 
-  const lesson4 = { ...LESSON_1, id: 'lesson-4', number: 4, title: 'Behind limpers' };
-  const other = mount(<Learn lessons={[lesson4]} store={createMemoryProgressStore()} />);
-  await toLastPage(other, '4 Behind limpers');
+  const lesson6 = { ...LESSON_1, id: 'lesson-6', number: 6, title: 'Re-raises' };
+  const other = mount(<Learn lessons={[lesson6]} store={createMemoryProgressStore()} />);
+  await toLastPage(other, '6 Re-raises');
   expect(buttonByText(other, 'All lessons')).toBeDefined();
   expect(buttonByText(other, 'Start practice')).toBeUndefined();
 });

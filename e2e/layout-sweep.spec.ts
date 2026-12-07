@@ -1,10 +1,15 @@
 import { expect, test, type Page } from '@playwright/test';
 import { createElement, Fragment } from 'react';
-import { chartAnswerText } from '../src/core/answer/answer';
+import {
+  ANSWER_NAMES,
+  chartAnswerText,
+  legalAnswers,
+  type Answer,
+} from '../src/core/answer/answer';
 import { readCell } from '../src/core/chart/full-ring';
 import { HAND_CLASSES } from '../src/core/chart/hand-class';
 import type { HandClass } from '../src/core/chart/hand-class';
-import type { SpotId } from '../src/core/chart/chart';
+import type { Situation, SpotId } from '../src/core/chart/chart';
 import type { DealtAdvancedCard } from '../src/core/deal/advanced-card';
 import { DRILLABLE_SPOTS } from '../src/core/deal/advanced-deal';
 import { dealBasicCard } from '../src/core/deal/basic-deal';
@@ -13,12 +18,12 @@ import { createRandom } from '../src/core/random/random';
 import { advancedReason, basicReason } from '../src/core/reason/reason';
 import { TIER_NAMES, tierOf } from '../src/core/tier/tier';
 import { LAYOUT_FIXTURES } from '../src/ui/advanced-fixtures';
-import { AdvancedCardView } from '../src/ui/AdvancedDrill';
+import { AdvancedCardView, AdvancedFeedback } from '../src/ui/AdvancedDrill';
 import { BasicCardView } from '../src/ui/BasicDrill';
 import { PlayingCard } from '../src/ui/cards/PlayingCard';
 import { Feedback } from '../src/ui/Feedback';
 import { SEVEN_STUB_ROUTES } from '../src/ui/stub-routes';
-import { ADVANCED_FIXTURES } from '../src/ui/advanced-fixtures';
+import { LESSON_FIXTURES } from '../src/ui/advanced-fixtures';
 import { expectNoAxeViolations } from './support/axe';
 import { homeFixtureHtml, screenFixtureHtml } from './support/home-fixture';
 import { seedUnreadableProgress, withoutIndexedDB } from './support/storage-faults';
@@ -347,49 +352,91 @@ function longestUnopened(text: (spot: SpotId, hand: HandClass) => string): strin
   return longest;
 }
 
-/** TASK-3.6: lesson 3's 5th practice card (SB fixture) answered Fold, with the longest unopened reason and
- *  Chart line through the Advanced feedback's props. */
-async function openLessonAdvancedFeedbackFixture(page: Page): Promise<void> {
-  const reason = longestUnopened((spot, hand) =>
-    advancedReason(spot, hand, readCell(spot.seat, spot.situation, hand)),
-  );
-  const chart = longestUnopened((spot, hand) =>
-    chartAnswerText(spot, readCell(spot.seat, spot.situation, hand)),
-  );
+/** TASK-3.7: the first longest advancedReason over the drillable spots in `situations` and every hand. */
+function longestReasonIn(situations: readonly Situation[]): string {
+  let longest = '';
+  for (const spot of DRILLABLE_SPOTS.filter((s) => situations.includes(s.situation))) {
+    for (const hand of HAND_CLASSES) {
+      const t = advancedReason(spot, hand, readCell(spot.seat, spot.situation, hand));
+      if (t.length > longest.length) longest = t;
+    }
+  }
+  return longest;
+}
+
+/** TASK-3.7: a lesson practice screen for `card` — back link, h1 `title`, `position`, AdvancedCardView (no heading);
+ *  when `pick` is set, the real AdvancedFeedback with grade wrong/major. Asserts the single h1 and the position;
+ *  answered: status, Continue, the reason = advancedReason(card) and the feedback lines exactly
+ *  ['Your answer', ANSWER_NAMES[pick], 'Chart', chartAnswerText(card)]; unanswered: 9 table seats and every legal
+ *  answer visible. */
+async function openLessonFeedbackFixture(
+  page: Page,
+  title: string,
+  card: DealtAdvancedCard,
+  position: string,
+  pick?: Answer,
+): Promise<void> {
+  // Server-rendered: the handler never runs.
+  const onContinue = (): void => undefined;
   await page.setContent(
     screenFixtureHtml(
       createElement(
         Fragment,
         null,
         createElement('a', { className: 'back-link', href: '#/' }, 'Back to Home'),
-        createElement('h1', null, 'Folded to you practice'),
-        createElement('p', { className: 'lesson-position' }, '5 / 5'),
-        createElement(AdvancedCardView, {
-          card: ADVANCED_FIXTURES.SB,
-          heading: null,
-          pick: 'fold',
-        }),
-        createElement(Feedback, {
-          grade: { grade: 'wrong', major: true },
-          lines: [
-            { label: 'Your answer', value: 'Fold' },
-            { label: 'Chart', value: chart },
-          ],
-          layout: 'row',
-          reason,
-          // Server-rendered: the handler never runs.
-          onContinue: (): void => undefined,
-        }),
+        createElement('h1', null, title),
+        createElement('p', { className: 'lesson-position' }, position),
+        createElement(AdvancedCardView, { card, heading: null, pick }),
+        pick === undefined
+          ? null
+          : createElement(AdvancedFeedback, {
+              card,
+              pick,
+              grade: { grade: 'wrong', major: true },
+              onContinue,
+            }),
       ),
     ),
   );
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText(['Folded to you practice']);
-  await expect(page.getByText('5 / 5')).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText([title]);
+  await expect(page.getByText(position)).toBeVisible();
+  if (pick === undefined) {
+    await expect(page.locator('ul[aria-label="Table"] li')).toHaveCount(9);
+    const answers = page.getByRole('group', { name: 'Your action' });
+    for (const answer of legalAnswers(card.spot)) {
+      await expect(answers.getByRole('button', { name: ANSWER_NAMES[answer] })).toBeVisible();
+    }
+    return;
+  }
+  const { spot, hand } = card;
+  const cell = readCell(spot.seat, spot.situation, hand);
   await expect(page.getByRole('status')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Continue' })).toBeVisible();
-  await expect(page.locator('[data-part="reason"]')).toHaveText(reason);
-  await expect(page.locator('[data-part="reason"]')).toBeVisible();
   await expect(page.locator('dl.feedback-lines')).toBeVisible();
+  await expect(page.locator('dl.feedback-lines dt, dl.feedback-lines dd')).toHaveText([
+    'Your answer',
+    ANSWER_NAMES[pick],
+    'Chart',
+    chartAnswerText(spot, cell),
+  ]);
+  await expect(page.locator('[data-part="reason"]')).toHaveText(advancedReason(spot, hand, cell));
+  await expect(page.locator('[data-part="reason"]')).toBeVisible();
+}
+
+/** TASK-3.6, re-pinned in TASK-3.7: lesson 3's 5th practice card (SB unopened Q8s) answered Fold, with the
+ *  real AdvancedFeedback and the longest unopened reason. */
+async function openLessonAdvancedFeedbackFixture(page: Page): Promise<void> {
+  const reason = longestUnopened((spot, hand) =>
+    advancedReason(spot, hand, readCell(spot.seat, spot.situation, hand)),
+  );
+  await openLessonFeedbackFixture(
+    page,
+    'Folded to you practice',
+    LESSON_FIXTURES['SB unopened Q8s'],
+    '5 / 5',
+    'fold',
+  );
+  await expect(page.locator('[data-part="reason"]')).toHaveText(reason);
 }
 
 const SWEEP_STATES: readonly SweepState[] = [
@@ -729,6 +776,69 @@ const SWEEP_STATES: readonly SweepState[] = [
     name: 'Lesson practice feedback, longest unopened reason',
     drillCard: true,
     open: openLessonAdvancedFeedbackFixture,
+  },
+  {
+    name: 'Behind limpers last page',
+    open: (page) => openLessonLastPage(page, '4 Behind limpers', 'Behind limpers'),
+  },
+  {
+    name: 'Facing a raise last page',
+    open: (page) => openLessonLastPage(page, '5 Facing a raise', 'Facing a raise'),
+  },
+  {
+    // TASK-3.7: the tallest lesson card, an unanswered limpers card with three limpers.
+    name: 'Behind limpers practice card, longest line',
+    drillCard: true,
+    open: async (page) => {
+      await openLessonFeedbackFixture(
+        page,
+        'Behind limpers practice',
+        LESSON_FIXTURES['BTN limpers, three limpers'],
+        '1 / 5',
+      );
+      await expect(page.locator('[data-part="action-line"]')).toHaveText(
+        "UTG limps, UTG+1 limps, HJ limps. You're on the BTN.",
+      );
+    },
+    check: (page, name) => expectInView(page, 'ul[aria-label="Table"] li', name),
+  },
+  {
+    // TASK-3.7: the answered limpers card with the longest limpers reason.
+    name: 'Behind limpers practice feedback, longest reason',
+    drillCard: true,
+    open: async (page) => {
+      await openLessonFeedbackFixture(
+        page,
+        'Behind limpers practice',
+        LESSON_FIXTURES['SB limpers KQo'],
+        '5 / 5',
+        'fold',
+      );
+      await expect(page.locator('[data-part="action-line"]')).toHaveText(
+        "UTG limps, UTG+1 limps, BTN limps. You're on the SB.",
+      );
+      await expect(page.locator('[data-part="reason"]')).toHaveText(longestReasonIn(['limpers']));
+    },
+  },
+  {
+    // TASK-3.7: the answered raise-and-calls card with the longest action line.
+    name: 'Facing a raise practice feedback, longest line',
+    drillCard: true,
+    open: async (page) => {
+      await openLessonFeedbackFixture(
+        page,
+        'Facing a raise practice',
+        LESSON_FIXTURES['BTN raise-and-calls AQs'],
+        '5 / 5',
+        'fold',
+      );
+      await expect(page.locator('[data-part="action-line"]')).toHaveText(
+        "UTG raises, UTG+1 calls, HJ calls. You're on the BTN.",
+      );
+      await expect(page.locator('[data-part="reason"]')).toHaveText(
+        'Facing a raise and callers in BTN (Late), re-raise with ace-queen suited.',
+      );
+    },
   },
 ];
 

@@ -1,4 +1,4 @@
-import type { ChartAction, Seat } from '../chart/chart';
+import type { ChartAction, Seat, Situation } from '../chart/chart';
 import type { HandClass } from '../chart/hand-class';
 import type { ActionExample, Lesson, SeatReference } from './lesson';
 
@@ -80,6 +80,12 @@ const unopened = (hand: HandClass, seat: Seat, action: ChartAction): ActionExamp
   hand,
   action,
 });
+const example = (
+  hand: HandClass,
+  seat: Seat,
+  situation: Situation,
+  action: ChartAction,
+): ActionExample => ({ kind: 'action', seat, situation, hand, action });
 
 const POSITION: Lesson = {
   id: 'lesson-2',
@@ -227,4 +233,168 @@ const FOLDED_TO_YOU: Lesson = {
   ],
 };
 
-export const LESSONS: readonly Lesson[] = [HAND_TIERS, POSITION, FOLDED_TO_YOU];
+const BEHIND_LIMPERS: Lesson = {
+  id: 'lesson-4',
+  number: 4,
+  title: 'Behind limpers',
+  pages: [
+    [
+      [
+        'A limper is a player who comes in for just one bet instead of opening for two. When players have limped before you, the pot already holds their chips and nobody has shown much strength yet.',
+      ],
+      [
+        'That changes the chart in two ways. Your best hands put in a second bet to make the limpers pay and to thin the field: ',
+        example('AQo', 'HJ', 'limpers', 'raise'),
+        '.',
+      ],
+      [
+        'Hands that do well in a big pot come along for one bet behind them: ',
+        example('98s', 'HJ', 'limpers', 'call'),
+        '.',
+      ],
+    ],
+    [
+      [
+        'In an Early seat, with one limper ahead of you, seven players still act behind you, so the list stays short.',
+      ],
+      [
+        'Big pairs and big aces go in for two bets: ',
+        example('AKo', 'UTG+1', 'limpers', 'raise'),
+        '.',
+      ],
+      [
+        'Small pairs come along for one bet, hoping to make three of a kind: ',
+        example('44', 'UTG+1', 'limpers', 'call'),
+        '.',
+      ],
+      [
+        'Most other hands wait for a better spot, even good-looking ones: ',
+        example('KQo', 'UTG+1', 'limpers', 'fold'),
+        '.',
+      ],
+    ],
+    [
+      [
+        'Further round the table the list grows, because fewer players are left to act behind you. From the ',
+        S('BTN'),
+        ' the same hand goes in for two bets: ',
+        example('KQo', 'BTN', 'limpers', 'raise'),
+        '.',
+      ],
+      [
+        'Suited hands that can make straights and flushes like a crowd, so they come along cheaply rather than build the pot: ',
+        example('T9s', 'CO', 'limpers', 'call'),
+        '.',
+      ],
+      [
+        'Offsuit hands without two high cards still stay out: ',
+        example('K9o', 'BTN', 'limpers', 'fold'),
+        '.',
+      ],
+    ],
+    [
+      [
+        'In the ',
+        S('SB'),
+        ' half a bet is in already, so completing costs only half a bet and many hands come along: ',
+        example('QTs', 'SB', 'limpers', 'call'),
+        '. You act first after the flop, so only the very best go in for more: ',
+        example('AQo', 'SB', 'limpers', 'raise'),
+        '.',
+      ],
+      [
+        'In the ',
+        S('BB'),
+        ' your blind already covers the limpers, so you never need to give up a hand: you can check and see the flop for free. With its best hands the chart puts in more: ',
+        example('AJo', 'BB', 'limpers', 'raise'),
+        '.',
+      ],
+      [
+        'To sum up: behind limpers, go in for more with the best hands, come along cheaply with hands that like a crowd, and let the rest go.',
+      ],
+    ],
+  ],
+};
+
+const FACING_A_RAISE: Lesson = {
+  id: 'lesson-5',
+  number: 5,
+  title: 'Facing a raise',
+  pages: [
+    [
+      [
+        'When a player before you opens for two bets, the pot is no longer cheap, and that player has told you their hand is good. An opener holds far better hands than a limper, so your list shrinks a lot.',
+      ],
+      [
+        'Facing an opener you can put in a third bet, match the two bets, or let the hand go. With most hands you let it go, even ones you would open yourself: ',
+        example('KQo', 'HJ', 'raise', 'fold'),
+        '.',
+      ],
+    ],
+    [
+      [
+        'The best hands put in the third bet, to play against the opener alone: ',
+        example('AKo', 'MP', 'raise', 'raise'),
+        '.',
+      ],
+      [
+        'Some good hands just match the two bets. A third bet would mostly run into better hands, but they are too good to let go: ',
+        example('TT', 'MP', 'raise', 'call'),
+        '.',
+      ],
+      [
+        'Further round the table the opener may have come from a later seat with more hands, so the list grows. From the ',
+        S('CO'),
+        ' the same pair goes in for three bets: ',
+        example('TT', 'CO', 'raise', 'raise'),
+        '.',
+      ],
+    ],
+    [
+      [
+        "Sometimes other players have already matched the opener's two bets before your turn. These callers make the pot bigger, and they make your hand worth less, because now you must beat several players.",
+      ],
+      [
+        'Even a pair that goes in for three bets against a lone opener now just comes along: ',
+        example('JJ', 'HJ', 'raise', 'raise'),
+        ' but ',
+        example('JJ', 'HJ', 'raise-and-calls', 'call'),
+        '.',
+      ],
+      [
+        'Small pairs and suited connectors like a big pot with many players, so they join in: ',
+        example('55', 'HJ', 'raise-and-calls', 'call'),
+        '. Against a lone opener they stay out: ',
+        example('55', 'HJ', 'raise', 'fold'),
+        '.',
+      ],
+    ],
+    [
+      [
+        'From the ',
+        S('BTN'),
+        ' only the blinds act after you, so the list is at its widest: ',
+        example('KQs', 'BTN', 'raise', 'raise'),
+        ' and ',
+        example('KJs', 'BTN', 'raise', 'call'),
+        '.',
+      ],
+      [
+        'Offsuit hands that you would open when nobody is in still stay out against an opener: ',
+        example('KJo', 'BTN', 'raise', 'fold'),
+        '.',
+      ],
+      [
+        'To sum up: against an opener, go in for three bets only with the best hands, match the two bets with good hands just below them, and let the rest go. When others have come along too, go in for three bets less often and play more small pairs and suited hands. The practice cards that follow come from both spots.',
+      ],
+    ],
+  ],
+};
+
+export const LESSONS: readonly Lesson[] = [
+  HAND_TIERS,
+  POSITION,
+  FOLDED_TO_YOU,
+  BEHIND_LIMPERS,
+  FACING_A_RAISE,
+];
