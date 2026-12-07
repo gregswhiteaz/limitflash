@@ -3,36 +3,36 @@
     "id": "SPEC-01",
     "verifies": "AC#1, DoD#1",
     "verification": "acceptance `src/ui/Home.rank.acceptance.test.tsx::a fresh install shows the rank Novice on Home`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-02",
     "verifies": "AC#2, DoD#1",
     "verification": "acceptance `src/ui/Home.rank.acceptance.test.tsx::the 100th Correct Basic answer then End deck shows Apprentice on Home`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-03",
     "verifies": "AC#3, DoD#1",
     "verification": "acceptance `src/ui/Home.rank.acceptance.test.tsx::Home shows Apprentice when a Regular learner's last 100 Advanced cards fall to 80.0%`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-04",
     "verifies": "AC#4, DoD#4, DoD#5, DoD#8",
     "verification": "integration `e2e/layout-sweep.spec.ts::Home with seven stub activities passes the layout sweep`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-05",
     "verifies": "AC#1, DoD#6",
     "verification": "integration `e2e/layout-sweep.spec.ts::Home passes the layout sweep`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-06",
     "verifies": "DoD#2, DoD#3, DoD#7",
     "verification": "command `npm test && npm run lint && npm run typecheck`",
-    "status": "pending"
+    "status": "pass"
   }
 ]

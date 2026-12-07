@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T17:37:00Z'
+updated_date: '2026-12-07T17:41:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -41,22 +41,22 @@ Plan key: E09-S08 · Dream: limit-flash
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given a fresh install, When Home opens, Then it shows rank "Novice" [REQ-010.2]
-- [ ] #2 Given 99 Basic answers all Correct, When the learner answers a 100th Basic card Correct, ends the deck and returns Home, Then Home shows rank "Apprentice" [REQ-010.2]
-- [ ] #3 Given the learner reached Regular and the last 100 Advanced cards fall to 80.0%, When Home opens, Then it shows rank "Apprentice" [REQ-010.2]
-- [ ] #4 Given Home with a rank shown, When it is rendered at 320 px wide, Then the rank and every entry are visible without horizontal scroll [REQ-010.2]
+- [x] #1 Given a fresh install, When Home opens, Then it shows rank "Novice" [REQ-010.2]
+- [x] #2 Given 99 Basic answers all Correct, When the learner answers a 100th Basic card Correct, ends the deck and returns Home, Then Home shows rank "Apprentice" [REQ-010.2]
+- [x] #3 Given the learner reached Regular and the last 100 Advanced cards fall to 80.0%, When Home opens, Then it shows rank "Apprentice" [REQ-010.2]
+- [x] #4 Given Home with a rank shown, When it is rendered at 320 px wide, Then the rank and every entry are visible without horizontal scroll [REQ-010.2]
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
-- [ ] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
-- [ ] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
-- [ ] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
-- [ ] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
-- [ ] #6 No new request to another origin is added [REQ-049.1]
-- [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
-- [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+- [x] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [x] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [x] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [x] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [x] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [x] #6 No new request to another origin is added [REQ-049.1]
+- [x] #7 README or docs updated when a command, setting or behaviour visible to the user changes
+- [x] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
 
 ## Implementation Plan
