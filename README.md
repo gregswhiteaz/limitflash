@@ -139,6 +139,13 @@ Home's first entry, Learn (`#/learn`), lists the lessons in number order ("1 Han
 opens it at page 1 with its position ("1 / 4"); Previous and Next move between pages, and All lessons
 returns to the list.
 
+Lesson 1's last page has "Start practice". It deals 5 Basic cards with no hand class repeated
+(`src/core/lesson/practice.ts`) and shows the count ("1 / 5"). Each card uses the Basic drill's card view, tier
+answers and feedback. Every answer is saved in the background as an answer record with mode `lesson` and the
+lesson id (no deck id), and its `basic:<hand>` schedule is updated like a drill card's
+(`src/storage/store-answer.ts`); a failed save is logged and the practice goes on. The 5th card's Continue
+returns to the lesson list.
+
 Lessons are data in `src/core/lesson/lessons.ts`, typed by `src/core/lesson/lesson.ts`. Each page is
 paragraphs of text and structured references: a tier example (hand class and tier), an action example
 (seat, situation, hand class and action) or a tier definition. The text shows each reference, so tier

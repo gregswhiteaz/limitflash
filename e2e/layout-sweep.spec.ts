@@ -12,6 +12,7 @@ import { advancedReason, basicReason } from '../src/core/reason/reason';
 import { TIER_NAMES, tierOf } from '../src/core/tier/tier';
 import { LAYOUT_FIXTURES } from '../src/ui/advanced-fixtures';
 import { AdvancedCardView } from '../src/ui/AdvancedDrill';
+import { BasicCardView } from '../src/ui/BasicDrill';
 import { PlayingCard } from '../src/ui/cards/PlayingCard';
 import { Feedback } from '../src/ui/Feedback';
 import { SEVEN_STUB_ROUTES } from '../src/ui/stub-routes';
@@ -279,6 +280,38 @@ async function openBasicReasonFixture(page: Page): Promise<void> {
   await expect(page.locator('[data-part="reason"]')).toBeVisible();
 }
 
+/** TASK-3.2: lesson 1's 5th practice card of the first longest Basic reason, answered Premium. */
+async function openPracticeReasonFixture(page: Page): Promise<void> {
+  let hand = HAND_CLASSES[0] as string;
+  for (const candidate of HAND_CLASSES) {
+    if (basicReason(candidate).length > basicReason(hand).length) hand = candidate;
+  }
+  await page.setContent(
+    screenFixtureHtml(
+      createElement(
+        Fragment,
+        null,
+        createElement('a', { className: 'back-link', href: '#/' }, 'Back to Home'),
+        createElement('h1', null, 'Hand tiers practice'),
+        createElement('p', { className: 'lesson-position' }, '5 / 5'),
+        createElement(BasicCardView, {
+          card: dealBasicCard(createRandom(1), hand),
+          pick: 'premium',
+          // Server-rendered: the handlers never run.
+          onAnswer: (): void => undefined,
+          onContinue: (): void => undefined,
+        }),
+      ),
+    ),
+  );
+  await expect(page.getByText('5 / 5')).toBeVisible();
+  await expect(page.getByRole('status')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Continue' })).toBeVisible();
+  await expect(page.locator('dl.feedback-lines')).toBeVisible();
+  await expect(page.locator('[data-part="reason"]')).toHaveText(basicReason(hand));
+  await expect(page.locator('[data-part="reason"]')).toBeVisible();
+}
+
 const SWEEP_STATES: readonly SweepState[] = [
   {
     name: 'Home',
@@ -423,7 +456,36 @@ const SWEEP_STATES: readonly SweepState[] = [
       await expect(page.getByText(/^([3-6]) \/ \1$/)).toBeVisible();
       await expect(page.getByRole('button', { name: 'Previous' })).toBeVisible();
       await expect(page.getByRole('button', { name: 'All lessons' })).toBeVisible();
+      await expect(page.getByRole('button', { name: 'Start practice' })).toBeVisible();
     },
+  },
+  {
+    name: 'Hand tiers practice card',
+    drillCard: true,
+    open: async (page) => {
+      await page.goto('/');
+      await page.getByRole('link', { name: 'Learn' }).click();
+      await page.getByRole('button', { name: '1 Hand tiers' }).click();
+      await expect(page.getByRole('heading', { level: 1, name: 'Hand tiers' })).toBeVisible();
+      const next = page.getByRole('button', { name: 'Next' });
+      const position = page.getByText(/^\d+ \/ \d+$/);
+      for (let clicks = 0; clicks < 5 && (await next.count()) > 0; clicks++) {
+        const before = await position.textContent();
+        await next.click();
+        await expect(position).not.toHaveText(before ?? '');
+      }
+      await page.getByRole('button', { name: 'Start practice' }).click();
+      await expect(
+        page.getByRole('heading', { level: 1, name: 'Hand tiers practice' }),
+      ).toBeVisible();
+      await expect(page.getByText('1 / 5')).toBeVisible();
+      await expect(page.getByRole('button', { name: 'Trash' })).toBeVisible();
+    },
+  },
+  {
+    name: 'Hand tiers practice feedback, longest reason',
+    drillCard: true,
+    open: openPracticeReasonFixture,
   },
   {
     name: 'Advanced drill card',
