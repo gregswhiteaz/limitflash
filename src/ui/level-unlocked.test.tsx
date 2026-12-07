@@ -241,6 +241,48 @@ describe('level-unlocked notices', () => {
     expect(notices(el)).toEqual(['Level 2 unlocked: limpers']);
   });
 
+  it('(f) an earlier deck’s unlock is not repeated in the new deck’s summary', async () => {
+    const h50: AnswerRecord[] = [
+      ...H49,
+      buildAnswerRecord({
+        mode: 'advanced',
+        hand: 'AA',
+        cards: [makeCard(12, 2), makeCard(12, 3)],
+        spot: { seat: 'UTG', situation: 'unopened' },
+        answer: 'raise',
+        answerMs: 1000,
+        answeredAt: T - 100_000 + 49,
+        deckId: 'old',
+        lessonId: null,
+      }),
+    ];
+    const next = buildAdvancedDeck({
+      size: 20,
+      schedules: new Map(),
+      unlocked: [1, 2],
+      now: T,
+      seed: S,
+    })[0] as AdvancedDeckCard;
+    const el = mount(
+      <StoredProgressProvider
+        store={createMemoryProgressStore()}
+        answers={h50}
+        schedules={new Map()}
+      >
+        <AdvancedDrill seeds={seedsOf(S)} />
+      </StoredProgressProvider>,
+    );
+    await settle();
+    expect(shownCodes(el)).toEqual(codesOf(next));
+    click(answerButton(el, correctAnswer(next)));
+    await settle();
+    expect(notices(el)).toEqual([]);
+    click(buttonByText(el, 'End deck'));
+    await settle();
+    expect(el.querySelector('h1')?.textContent).toBe('Deck complete');
+    expect(notices(el)).toEqual([]);
+  });
+
   it('(e) outside a StorageGate nothing is stored, so no notice shows', async () => {
     const el = mount(
       <StoredAnswersContext.Provider value={H49}>

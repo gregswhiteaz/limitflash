@@ -19,3 +19,8 @@
   - SPEC-09 `git diff --stat <base> -- <locked tests>` — empty. SPEC-11 grep — README.md:137.
 - Scope: ~975 changed lines vs budget 820 (UI unit test 257 lines vs ~130 planned: copied mount/settle helpers and
   an id-normalising markup comparison for SPEC-07a/b). Within the 2x warn band.
+
+## FIX r1
+
+- Item 1 [MAJOR] summary-deckid-filter-untested: fixed. Added test (f) in `src/ui/level-unlocked.test.tsx`: stored history has 50 deck-'old' answers that unlock level 2; the new deck (built at levels 1-2) answers one card, ends, and the summary shows no `[data-part="level-unlocked"]`. Mutating the filter to `true` makes (f) fail (Received "Level 2 unlocked: limpers"); filter restored, no diff to `src/ui/AdvancedDrill.tsx`.
+- Commands: `npm run format` ok; `npm test` 135 files, 601 tests passed; `npm run lint` clean; `npm run typecheck` clean.

@@ -7,7 +7,7 @@
   "review_round": 1,
   "judge_round": 0,
   "sendbacks": 0,
-  "gate_runs": 2,
+  "gate_runs": 4,
   "questions": 0,
   "assumptions": 0,
   "escalations": 0,
@@ -892,5 +892,10 @@
   "spec_sha256": "1ed279dceef54fdd676b54368415052be2254d9cd12daf8bb60988651b6c981d",
   "review_findings": {
     "1": 1
+  },
+  "brief_history": {
+    "src/ui/AdvancedDrill.tsx:summary-deckid-filter-untested": [
+      "review r1"
+    ]
   }
 }

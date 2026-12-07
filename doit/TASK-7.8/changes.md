@@ -8,7 +8,7 @@
 - `README.md` — Advanced drill paragraph describes the level-unlocked notice.
 - `src/core/level/level-unlocks.test.ts` — new, SPEC-06 unit tests.
 - `src/ui/level-unlocked.acceptance.test.tsx` — new, SPEC-01..05 acceptance tests.
-- `src/ui/level-unlocked.test.tsx` — new, SPEC-07 rendering and session edge-case tests.
+- `src/ui/level-unlocked.test.tsx` — new, SPEC-07 rendering and session edge-case tests; (f) pins the summary deckId filter with a foreign-deck unlock (fix r1).
 - `e2e/layout-sweep.spec.ts` — SPEC-08: `levelUnlockedText` import and two appended `SWEEP_STATES` entries (additive only).
 - `doit/TASK-7.8/changes.md` — this list.
 - `doit/TASK-7.8/build-log.md` — build log.
