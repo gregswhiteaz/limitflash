@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T23:03:00Z'
+updated_date: '2026-12-07T23:11:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -77,4 +77,6 @@ Full spec: doit/TASK-4.4/spec.md
 AC#13 added from TASK-6.1 follow-up (judge J-1-01: modifier+Enter/Space also continues and swallows browser shortcuts; fix at src/ui/Feedback.tsx; doc-14).
 
 Autopilot: Q-1..Q-2 auto-accepted (recommended), see doit/TASK-4.4/qa.md.
+
+Build: keys.ts hasCommandModifier; TierAnswers 1-5 listener (no repeat/IME/modifiers), CSS key badges with aria-label + aria-keyshortcuts; Feedback modifier guard (AC#5, also Advanced); lesson practice covered; appended keyboard-only sweep state; README. Gate PASS (~346 lines vs 300, warning). SPEC-08 grep count is 2 (phrase pre-existed in the Tiers paragraph); judge on substance.
 <!-- SECTION:NOTES:END -->
