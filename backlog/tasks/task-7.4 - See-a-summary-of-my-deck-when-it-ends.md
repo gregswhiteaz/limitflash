@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T09:08:00Z'
+updated_date: '2026-12-07T09:20:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -86,4 +86,6 @@ Full spec: doit/TASK-7.4/spec.md
 From TASK-7.3: replaces the minimal 'Deck complete' screen (src/ui/deck-view.tsx DeckComplete). Must re-pin e2e/deck-end.spec.ts, src/ui/deck-progress.acceptance.test.tsx and the basic-drill-seed deck-end steps. The deck record stays in-progress and the slot at position 20 until AC#7. Optional: at 320x667 the tallest Advanced card scrolls 24 px when the storage-failure notice shows (consider an AC).
 
 AC#3 reworded under Q-3 (autopilot, auto-accepted): the bundled chart answers Raise for KQo in LJ unopened (full-ring.expected.tsv), so the AC now says chart answer Raise. AC order unchanged.
+
+Build: summarizeDeck (core), DeckSummary UI (figures, Another deck/Home, Wrong list), finished record + endedAt, shared write chain across decks, tests, one e2e (deck-summary), 2 sweep states, deck-end re-pin, README; gate PASS; full e2e 51 s. Builder flagged a possible timing risk in locked deck-progress.acceptance (innerHTML snapshot vs 500 ms tap-guard attribute).
 <!-- SECTION:NOTES:END -->
