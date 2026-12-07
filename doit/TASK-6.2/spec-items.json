@@ -1,0 +1,74 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1",
+    "verification": "acceptance `src/ui/AdvancedDrill.feedback.test.tsx::AA in UTG answered Raise shows Correct with the Correct colour and icon`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#2",
+    "verification": "acceptance `src/ui/AdvancedDrill.feedback.test.tsx::JJ in UTG+1 facing a raise answered Call shows Acceptable with its colour and icon`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#3",
+    "verification": "acceptance `src/ui/AdvancedDrill.feedback.test.tsx::AA in UTG answered Fold is Wrong with Major and KQo in LJ answered Call is Wrong without Major`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#4",
+    "verification": "acceptance `src/ui/Feedback.grades.test.tsx::Basic and Advanced feedback use three distinct colours and icons for Correct, Acceptable and Wrong`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#5",
+    "verification": "acceptance `src/ui/Feedback.grades.test.tsx::the grade word and Major are text and each grade icon has a text alternative`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "AC#6",
+    "verification": "acceptance `src/ui/AdvancedDrill.feedback.test.tsx::Advanced feedback stays and no new card is dealt after 10 seconds with no input`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-07",
+    "verifies": "AC#6",
+    "verification": "acceptance `src/ui/AdvancedDrill.feedback.test.tsx::Continue, a tap on the feedback, Enter or Space deals exactly the next Advanced card`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-08",
+    "verifies": "AC#1, AC#6",
+    "verification": "unit `src/ui/Feedback.test.tsx::row layout with no lines renders the badge and Continue only and describes Continue by the grade`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-09",
+    "verifies": "AC#4, AC#5, DoD#4, DoD#5, DoD#6, DoD#8",
+    "verification": "acceptance `e2e/layout-sweep.spec.ts::Advanced drill feedback, longest line passes the layout sweep`, acceptance `e2e/layout-sweep.spec.ts::Advanced drill answered passes the layout sweep`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-10",
+    "verifies": "AC#6",
+    "verification": "unit `src/ui/AdvancedDrill.answer-rules.test.tsx::each Advanced card hands over one record timed from when that card was shown`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-11",
+    "verifies": "DoD#1, DoD#2, DoD#3",
+    "verification": "command `npm run lint && npm run typecheck && npm test && npm run e2e && npm run test:tooling`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-12",
+    "verifies": "DoD#7",
+    "verification": "command `! grep -q \"Feedback and the next card are not shown yet\" README.md && grep -q \"next Advanced card\" README.md && grep -q \"colour and an icon\" README.md`",
+    "status": "pending"
+  }
+]

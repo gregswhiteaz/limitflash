@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T21:47:00Z'
+updated_date: '2026-12-07T01:24:00Z'
 labels:
   - dream-limit-flash
 milestone: m-0
@@ -93,6 +93,8 @@ Locked test(s) unlocked by TASK-3.1 Q-3 (auto-accepted, autopilot): Learn added 
 Locked test src/ui/BasicDrill.test.tsx:125 unlocked by TASK-4.3 Q-3 (autopilot): the hole cards are now SVG, so 'no svg' became 'no img/canvas, and every svg inside a [data-card] card'. See doit/TASK-4.3/qa.md.
 
 Locked test(s) unlocked by TASK-5.8 Q-2 (auto-accepted, autopilot): Advanced drill added to production Home; add-only edits, no assertion removed. See doit/TASK-5.8/qa.md.
+
+TASK-6.2 (auto-accepted): e2e/layout-sweep.spec.ts unlocked for additive changes only (two waits + one new feedback state).
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

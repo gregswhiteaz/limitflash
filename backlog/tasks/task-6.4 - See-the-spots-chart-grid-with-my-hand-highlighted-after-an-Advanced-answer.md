@@ -4,7 +4,7 @@ title: See the spot's chart grid with my hand highlighted after an Advanced answ
 status: To Do
 assignee: []
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T06:02:00Z'
+updated_date: '2026-12-07T01:25:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -63,3 +63,9 @@ Plan key: E06-S06 · Dream: limit-flash
 - [ ] #9 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #10 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+From TASK-6.2 spec: Advanced feedback is one row (grade badge + Continue) under the answered card and ends at ~647 px of 667 on the longest line. Adding a reason, chart grid or answer lines below will not fit 375x667; this story's spec must decide the layout (e.g. replace the answer row or a scrolling feedback panel).
+<!-- SECTION:NOTES:END -->

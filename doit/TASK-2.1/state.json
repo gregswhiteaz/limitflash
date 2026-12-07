@@ -181,6 +181,12 @@
       "event": "unlock",
       "file": "e2e/layout-sweep.spec.ts",
       "reason": "TASK-5.8 Q-2 (auto-accepted): Advanced drill added to production Home; add-only edits per doit/TASK-5.8/spec.md D-2, no assertion removed"
+    },
+    {
+      "t": "2026-12-06T18:24:58",
+      "event": "unlock",
+      "file": "e2e/layout-sweep.spec.ts",
+      "reason": "TASK-6.2 Q-1: additive only \u2014 two waits on 'Advanced drill answered' and a new 'Advanced drill feedback, longest line' state; no check removed"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-2.1",
@@ -193,6 +199,7 @@
   },
   "doc_id": "doc-10",
   "relock_pending": [
+    "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
