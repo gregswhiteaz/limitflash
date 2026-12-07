@@ -1,0 +1,14 @@
+{"reviewer":"code","round":1,
+"rubric":[
+{"item":"SPEC-01 correctness","result":"pass"},{"item":"SPEC-01 test strength","result":"pass"},
+{"item":"SPEC-02 correctness","result":"pass"},{"item":"SPEC-02 test strength","result":"pass"},
+{"item":"SPEC-03 correctness","result":"pass"},{"item":"SPEC-03 test strength","result":"pass"},
+{"item":"SPEC-04 correctness","result":"pass"},{"item":"SPEC-04 test strength","result":"pass"},
+{"item":"SPEC-05 correctness","result":"pass"},{"item":"SPEC-05 test strength","result":"pass"},
+{"item":"SPEC-06 correctness","result":"pass"},{"item":"SPEC-06 test strength","result":"pass"},
+{"item":"SPEC-08/09","result":"pass"},
+{"item":"scope","result":"pass"},{"item":"concision","result":"pass"},{"item":"clarity","result":"pass"}],
+"findings":[
+{"fingerprint":"src/core/random/random.ts:default-clock-deviation","severity":"NIT","file":"src/core/random/random.ts","line":102,"issue":"Default clock is () => Date.now() instead of Date.now (spec D-1).","evidence":"Needed so nextAppSeed (built at module load) reads a frozen Date at call time; SPEC-05(b) would fail otherwise. Sound deviation.","fix":"None; accept."},
+{"fingerprint":"doit/TASK-3.4:line-budget-335-vs-300","severity":"NIT","file":"src/ui/Learn.replay.test.tsx","line":1,"issue":"335 changed lines vs budget 300.","evidence":"Gate fix-2.json changed_lines 335; excess is test helpers.","fix":"None."}],
+"summary":"All SPEC items implemented; seed source matches worked examples, Learn draws once per Start practice in the click handler, tests assert exact seeds and deals and would fail on a broken implementation. Deviation accepted. No e2e/CSS change."}

@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T05:08:00Z'
+updated_date: '2026-12-07T05:11:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -69,3 +69,9 @@ Plan key: E03-S04 · Dream: limit-flash
 
 Full spec: doit/TASK-3.4/spec.md
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Build: createSeedSource/nextAppSeed (strictly increasing clock seeds), Learn draws one seed per Start practice, replay acceptance tests, README; gate PASS. Recorded deviation: createSeedSource default clock is () => Date.now() (not Date.now) so a frozen Date is honoured.
+<!-- SECTION:NOTES:END -->
