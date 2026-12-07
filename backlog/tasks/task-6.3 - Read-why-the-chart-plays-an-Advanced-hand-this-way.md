@@ -1,10 +1,11 @@
 ---
 id: TASK-6.3
 title: Read why the chart plays an Advanced hand this way
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T01:25:00Z'
+updated_date: '2026-12-07T01:53:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -63,6 +64,17 @@ Plan key: E06-S04 · Dream: limit-flash
 - [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Pure reason module: advancedReason(spot, hand, cell) and handWords(hand) with the approved situation phrases and action words
+2. Feedback reason prop (inside the tappable block, in aria-describedby); AdvancedDrill passes the card's reason and hides the table once answered
+3. Acceptance + all-cells tests; one additive layout-sweep state; README
+4. Gates
+
+Full spec: doit/TASK-6.3/spec.md
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 

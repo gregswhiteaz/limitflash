@@ -547,7 +547,14 @@
       "skips": 0
     }
   },
-  "history": [],
+  "history": [
+    {
+      "t": "2026-12-06T18:51:59",
+      "event": "unlock",
+      "file": "e2e/layout-sweep.spec.ts",
+      "reason": "TASK-6.3 Q-1: additive only \u2014 one new 'Advanced feedback with reason' state; no check removed"
+    }
+  ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-6.2",
   "spec_sha256": "551c7f2792ff93066fcd28efd64a1405ae0e40d09a1af0d4531f9a84e36c3d1a",
   "review_findings": {
@@ -556,5 +563,8 @@
   "judge_results": {
     "1": "PASS"
   },
-  "doc_id": "doc-42"
+  "doc_id": "doc-42",
+  "relock_pending": [
+    "e2e/layout-sweep.spec.ts"
+  ]
 }

@@ -4,7 +4,7 @@ title: See the spot's chart grid with my hand highlighted after an Advanced answ
 status: To Do
 assignee: []
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T01:25:00Z'
+updated_date: '2026-12-07T01:51:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -68,4 +68,6 @@ Plan key: E06-S06 · Dream: limit-flash
 
 <!-- SECTION:NOTES:BEGIN -->
 From TASK-6.2 spec: Advanced feedback is one row (grade badge + Continue) under the answered card and ends at ~647 px of 667 on the longest line. Adding a reason, chart grid or answer lines below will not fit 375x667; this story's spec must decide the layout (e.g. replace the answer row or a scrolling feedback panel).
+
+From TASK-6.3 spec: after TASK-6.3 the Advanced feedback hides the table diagram and ends at ~491 px of 667 at 375 wide (176 px free). A ~343 px 13x13 grid will not fit below it; this story must rework the feedback layout (e.g. hide hole cards/answers or show the grid in place of the card).
 <!-- SECTION:NOTES:END -->

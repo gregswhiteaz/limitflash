@@ -7,7 +7,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T01:24:00Z'
+updated_date: '2026-12-07T01:51:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -98,6 +98,8 @@ TASK-5.4 Q-2 (auto-accepted): src/core/deal/advanced-card.test.ts unlocked to re
 TASK-5.5 Q-2 (auto-accepted): advanced-card.test.ts unlocked; the BB blind-defence no-random assertion now expects 'A random source is needed' (no-prior-action branch retired) and the test is renamed; no check removed.
 
 TASK-6.2 (auto-accepted): e2e/layout-sweep.spec.ts unlocked for additive changes only (two waits + one new feedback state).
+
+TASK-6.3 (auto-accepted): e2e/layout-sweep.spec.ts unlocked for one additive sweep state.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

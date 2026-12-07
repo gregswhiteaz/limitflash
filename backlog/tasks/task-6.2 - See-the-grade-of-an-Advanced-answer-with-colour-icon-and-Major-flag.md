@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T01:39:00Z'
+updated_date: '2026-12-07T01:51:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -84,6 +84,8 @@ Build: grade badge (colour, SVG icon with text alternative, Major) in shared Fee
 Notes added to TASK-6.3/6.4/6.5 about the 375x667 fit budget for more Advanced feedback.
 
 Follow-up: TASK-2.15 AC added (grade colours to palette tokens).
+
+TASK-6.3 (auto-accepted): e2e/layout-sweep.spec.ts unlocked for one additive sweep state.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

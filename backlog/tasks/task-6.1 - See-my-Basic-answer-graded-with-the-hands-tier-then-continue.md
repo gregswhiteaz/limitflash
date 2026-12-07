@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T01:24:00Z'
+updated_date: '2026-12-07T01:51:00Z'
 labels:
   - dream-limit-flash
 milestone: m-0
@@ -95,6 +95,8 @@ Locked test src/ui/BasicDrill.test.tsx:125 unlocked by TASK-4.3 Q-3 (autopilot):
 Locked test(s) unlocked by TASK-5.8 Q-2 (auto-accepted, autopilot): Advanced drill added to production Home; add-only edits, no assertion removed. See doit/TASK-5.8/qa.md.
 
 TASK-6.2 (auto-accepted): e2e/layout-sweep.spec.ts unlocked for additive changes only (two waits + one new feedback state).
+
+TASK-6.3 (auto-accepted): e2e/layout-sweep.spec.ts unlocked for one additive sweep state.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
