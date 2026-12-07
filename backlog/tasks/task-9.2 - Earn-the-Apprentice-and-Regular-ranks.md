@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T15:39:00Z'
+updated_date: '2026-12-07T16:24:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -88,6 +88,8 @@ Autopilot: Q-1..Q-3 auto-accepted (recommended), see doit/TASK-9.2/qa.md. No loc
 Build: rank.ts (RANK_RULES data, evaluateRank, rankOf, meetsPercent on raw ratio), isAdvancedCard export, Progress Rank section, tests, README; gate PASS. Deviations: data-part="rank" also used by PlayingCard, so tests scope to strong[data-part="rank"]; spec's 'levels [1,2,3]' with 100 BTN raises is really [1..4] (level 4 also unlocks) — rank outcomes unchanged, tests assert real values.
 
 Follow-up: note added on TASK-9.7 (rank selector clash with PlayingCard data-part).
+
+TASK-9.3 re-pinned rank.test.ts 'rank rules evaluate each condition…': expected RANK_RULES, RANKS and rule lists extended with Solid and Casino-ready. No assertion dropped.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

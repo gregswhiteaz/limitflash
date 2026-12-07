@@ -1,0 +1,68 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1, DoD#1",
+    "verification": "acceptance `src/core/rank/rank-casino-ready.acceptance.test.ts::Solid needs all 6 levels and 180 of the last 200 Advanced cards`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#2, DoD#1",
+    "verification": "acceptance `src/core/rank/rank-casino-ready.acceptance.test.ts::five unlocked levels stay Regular even at 100%`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#3, DoD#1",
+    "verification": "acceptance `src/core/rank/rank-casino-ready.acceptance.test.ts::Casino-ready needs 190 of the last 200 Advanced cards`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#4, DoD#1",
+    "verification": "acceptance `src/core/rank/rank-casino-ready.acceptance.test.ts::seven of the eight situations stay Solid`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#5, DoD#1",
+    "verification": "acceptance `src/core/rank/rank-casino-ready.acceptance.test.ts::a Major error counts only in the last 100 Advanced cards`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "AC#6",
+    "verification": "acceptance `src/core/rank/rank-casino-ready.acceptance.test.ts::a retry-flagged Major never blocks Casino-ready`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-07",
+    "verifies": "DoD#1, DoD#4",
+    "verification": "unit `src/core/rank/rank.test.ts::Solid and Casino-ready conditions report their values`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-08",
+    "verifies": "AC#3, DoD#2",
+    "verification": "acceptance `src/ui/Progress.casino-ready.acceptance.test.tsx::Progress shows Casino-ready and drops to Solid after a Major error`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-09",
+    "verifies": "DoD#5, DoD#6, DoD#7, DoD#9",
+    "verification": "command `npx playwright test e2e/layout-sweep.spec.ts -g \"Progress with seeded history\"`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-10",
+    "verifies": "DoD#2, DoD#3, DoD#4",
+    "verification": "command `npm test && npm run lint && npm run typecheck`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-11",
+    "verifies": "DoD#8",
+    "verification": "command `grep -n \"Casino-ready\" README.md`",
+    "status": "pending"
+  }
+]
