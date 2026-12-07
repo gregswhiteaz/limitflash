@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type JSX } from 'react';
+import { useContext, useEffect, useRef, useState, type JSX } from 'react';
 import type { BasicCard } from '../core/deal/basic-deal';
 import type { Lesson } from '../core/lesson/lesson';
 import { dealBasicPractice, PRACTICE_CARD_COUNT } from '../core/lesson/practice';
@@ -8,7 +8,9 @@ import type { Tier } from '../core/tier/tier';
 import { appStorage } from '../storage/app-storage';
 import type { ProgressStore } from '../storage/progress-store';
 import { storeAnswer } from '../storage/store-answer';
+import { storeLessonTick } from '../storage/store-lesson-tick';
 import { BasicCardView } from './BasicDrill';
+import { LessonTicksContext } from './lesson-ticks';
 
 export interface LessonPracticeProps {
   /** Heading text and the records' lessonId. */
@@ -37,6 +39,7 @@ export function LessonPractice({
   const saves = useRef<Promise<void>>(Promise.resolve());
   const done = useRef(false);
   const shownAt = useRef(0);
+  const { add } = useContext(LessonTicksContext);
   useEffect(() => {
     shownAt.current = performance.now();
   }, [index]);
@@ -66,6 +69,15 @@ export function LessonPractice({
         () => undefined,
         (error: unknown) => console.error('Answer could not be saved', error),
       );
+    // Answering the last card completes the lesson, whatever the grades (D-1); the tick follows the answer's save.
+    if (index === PRACTICE_CARD_COUNT - 1) {
+      saves.current = saves.current
+        .then(() => storeLessonTick(store ?? appStorage().current(), lesson.id, answeredAt))
+        .then(add, (error: unknown) => {
+          console.error('Lesson tick could not be saved', error);
+          add({ lessonId: lesson.id, completedAt: answeredAt });
+        });
+    }
   };
 
   const next = (): void => {

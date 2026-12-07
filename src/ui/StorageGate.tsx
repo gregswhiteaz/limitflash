@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type JSX, type ReactNode } from 'react';
 import { appStorage, type AppStorage, type StorageState } from '../storage/app-storage';
+import { LessonTicksProvider } from './lesson-ticks';
 import { StoredAnswersContext } from './stored-answers';
 
 export interface StorageGateProps {
@@ -52,7 +53,7 @@ export function StorageGate({
     case 'loaded':
       return (
         <StoredAnswersContext.Provider value={view.progress.answers}>
-          {children}
+          <LessonTicksProvider stored={view.progress.lessonTicks}>{children}</LessonTicksProvider>
         </StoredAnswersContext.Provider>
       );
     case 'unavailable':
@@ -62,7 +63,7 @@ export function StorageGate({
             <p role="status">Progress won't be saved on this device</p>
           </header>
           <StoredAnswersContext.Provider value={view.progress.answers}>
-            {children}
+            <LessonTicksProvider stored={view.progress.lessonTicks}>{children}</LessonTicksProvider>
           </StoredAnswersContext.Provider>
         </>
       );

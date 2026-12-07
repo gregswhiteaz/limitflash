@@ -1,41 +1,92 @@
-import { useState, type JSX } from 'react';
+import { useContext, useState, type JSX } from 'react';
 import { lessonsInOrder, paragraphText, type Lesson } from '../core/lesson/lesson';
 import { LESSONS } from '../core/lesson/lessons';
 import { hasBasicPractice } from '../core/lesson/practice';
 import type { ProgressStore } from '../storage/progress-store';
+import { GRADE_ICONS } from './Feedback';
 import { LessonPractice } from './LessonPractice';
+import { LessonTicksContext } from './lesson-ticks';
 
 export interface LearnProps {
   /** Test hook; the route shows LESSONS. */
   readonly lessons?: readonly Lesson[];
   /** Test hook, passed to the practice; the route saves to appStorage().current(). */
   readonly store?: ProgressStore;
+  /** Test hook, passed to the practice; default clockSeed(). */
+  readonly seed?: number;
 }
 
-export function Learn({ lessons = LESSONS, store }: LearnProps): JSX.Element {
+export function Learn({ lessons = LESSONS, store, seed }: LearnProps): JSX.Element {
   // page is 0-based; opening a lesson always starts at its first page.
   const [open, setOpen] = useState<{ id: string; page: number; practice: boolean } | null>(null);
+  // The title of the lesson just completed, shown until a lesson is opened (A-7).
+  const [completed, setCompleted] = useState<string | null>(null);
+  const { ticks } = useContext(LessonTicksContext);
   const lesson = open && lessons.find((l) => l.id === open.id);
 
   if (!open || !lesson) {
     return (
       <>
         <h1>Learn</h1>
+        {completed !== null && (
+          <p role="status" className="lesson-completed">{`${completed} completed`}</p>
+        )}
         <ul className="lesson-list" aria-label="Lessons">
-          {lessonsInOrder(lessons).map((l) => (
-            <li key={l.id}>
-              <button type="button" onClick={() => setOpen({ id: l.id, page: 0, practice: false })}>
-                {`${l.number} ${l.title}`}
-              </button>
-            </li>
-          ))}
+          {lessonsInOrder(lessons).map((l) => {
+            const ticked = ticks.has(l.id);
+            return (
+              <li key={l.id}>
+                <button
+                  type="button"
+                  aria-describedby={ticked ? `lesson-tick-${l.id}` : undefined}
+                  onClick={() => {
+                    setCompleted(null);
+                    setOpen({ id: l.id, page: 0, practice: false });
+                  }}
+                >
+                  {`${l.number} ${l.title}`}
+                </button>
+                {ticked && (
+                  <span id={`lesson-tick-${l.id}`} className="lesson-tick">
+                    <svg
+                      aria-hidden="true"
+                      focusable="false"
+                      viewBox="0 0 20 20"
+                      width="20"
+                      height="20"
+                    >
+                      <path
+                        d={GRADE_ICONS.correct.path}
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                    Completed
+                  </span>
+                )}
+              </li>
+            );
+          })}
         </ul>
       </>
     );
   }
 
   if (open.practice) {
-    return <LessonPractice lesson={lesson} store={store} onDone={() => setOpen(null)} />;
+    return (
+      <LessonPractice
+        lesson={lesson}
+        seed={seed}
+        store={store}
+        onDone={() => {
+          setOpen(null);
+          setCompleted(lesson.title);
+        }}
+      />
+    );
   }
 
   const { page } = open;

@@ -488,6 +488,39 @@ const SWEEP_STATES: readonly SweepState[] = [
     open: openPracticeReasonFixture,
   },
   {
+    // TASK-3.3: the Learn list straight after lesson 1's 5th Continue, with the status line and the tick.
+    name: 'Learn, lesson 1 completed',
+    open: async (page) => {
+      await page.goto('/');
+      await page.getByRole('link', { name: 'Learn' }).click();
+      await page.getByRole('button', { name: '1 Hand tiers' }).click();
+      await expect(page.getByRole('heading', { level: 1, name: 'Hand tiers' })).toBeVisible();
+      const next = page.getByRole('button', { name: 'Next' });
+      const position = page.getByText(/^\d+ \/ \d+$/);
+      for (let clicks = 0; clicks < 5 && (await next.count()) > 0; clicks++) {
+        const before = await position.textContent();
+        await next.click();
+        await expect(position).not.toHaveText(before ?? '');
+      }
+      await page.getByRole('button', { name: 'Start practice' }).click();
+      for (let card = 1; card <= 5; card++) {
+        await expect(page.getByText(`${card} / 5`)).toBeVisible();
+        await page.getByRole('button', { name: 'Premium' }).click();
+        await page.getByRole('button', { name: 'Continue' }).click();
+      }
+      await expect(page.getByRole('heading', { level: 1, name: 'Learn' })).toBeVisible();
+      await expect(page.getByText('Hand tiers completed')).toBeVisible();
+      await expect(page.getByText('Completed', { exact: true })).toBeVisible();
+    },
+    check: async (page, name) => {
+      await page.addStyleTag({ content: 'html { filter: grayscale(1) }' });
+      const item = page
+        .getByRole('listitem')
+        .filter({ has: page.getByRole('button', { name: '1 Hand tiers' }) });
+      await expect(item.getByText('Completed', { exact: true }), name).toBeVisible();
+    },
+  },
+  {
     name: 'Advanced drill card',
     drillCard: true,
     open: async (page) => {

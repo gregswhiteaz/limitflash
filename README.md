@@ -146,6 +146,13 @@ lesson id (no deck id), and its `basic:<hand>` schedule is updated like a drill 
 (`src/storage/store-answer.ts`); a failed save is logged and the practice goes on. The 5th card's Continue
 returns to the lesson list.
 
+Answering the 5th practice card completes the lesson, whatever the grades; leaving before then does not.
+Learn then shows a tick with the text "Completed" next to the lesson, and right after the 5th Continue a
+"<title> completed" line ("Hand tiers completed") above the list. The tick is stored as
+`{ lessonId, completedAt }` (epoch ms) under the lesson id in the `lessonTicks` store
+(`src/storage/store-lesson-tick.ts`). A replay keeps the first completion time. Ticks survive restarts and
+are cleared only by a progress reset; an invalid stored tick is ignored until the lesson is completed again.
+
 Lessons are data in `src/core/lesson/lessons.ts`, typed by `src/core/lesson/lesson.ts`. Each page is
 paragraphs of text and structured references: a tier example (hand class and tier), an action example
 (seat, situation, hand class and action) or a tier definition. The text shows each reference, so tier
