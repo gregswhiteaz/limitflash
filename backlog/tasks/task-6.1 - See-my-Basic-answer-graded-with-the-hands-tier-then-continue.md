@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T13:00:00Z'
+updated_date: '2026-12-07T15:57:00Z'
 labels:
   - dream-limit-flash
 milestone: m-0
@@ -129,6 +129,8 @@ TASK-7.7 Q-1 (autopilot): locked button-list test re-pinned by value only to inc
 TASK-8.1 (autopilot): locked test re-pinned to include the new Chart activity entry; no assertion dropped.
 
 TASK-9.1 (autopilot): locked test re-pinned to include the new Progress activity entry; no assertion dropped.
+
+TASK-6.7 re-pinned BasicDrill.feedback.test.tsx 'JJ picked Strong…': tier words counted with the feedback tier grid table removed (grid adds 169 tier names). No assertion dropped.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

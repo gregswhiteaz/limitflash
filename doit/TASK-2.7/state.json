@@ -513,6 +513,12 @@
       "event": "unlock",
       "file": "e2e/layout-sweep.spec.ts",
       "reason": "TASK-8.4: append one sweep state (Chart Tiers view); additive only"
+    },
+    {
+      "t": "2026-12-07T08:57:01",
+      "event": "unlock",
+      "file": "e2e/layout-sweep.spec.ts",
+      "reason": "TASK-6.7: append one sweep state (tallest Basic feedback with tier grid); additive only"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-2.7",
@@ -542,6 +548,7 @@
     "e2e/layout-sweep.spec.ts",
     "src/storage/app-storage.acceptance.test.ts",
     "src/ui/StorageGate.test.tsx",
+    "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",

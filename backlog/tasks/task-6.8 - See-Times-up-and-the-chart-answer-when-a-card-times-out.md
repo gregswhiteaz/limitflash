@@ -4,7 +4,7 @@ title: See Time's up and the chart answer when a card times out
 status: To Do
 assignee: []
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T13:40:00Z'
+updated_date: '2026-12-07T15:57:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -62,4 +62,6 @@ Plan key: E06-S08 · Dream: limit-flash
 
 <!-- SECTION:NOTES:BEGIN -->
 From TASK-6.4 (doc-71): Advanced feedback now shows a compact chart grid and its tallest state ends at 643/667 px at 375×667 — only 24 px headroom. The Time's up state must make its own layout decision and keep the drill-card fit (REQ-047.3) in the layout sweep.
+
+From TASK-6.7: with the tier grid, the tallest Basic feedback is 626/667 at 375×667 (33 px to the 659 spare line). A Basic time-out feedback that adds lines needs its own fit check (CI Linux fonts ~30 px taller).
 <!-- SECTION:NOTES:END -->

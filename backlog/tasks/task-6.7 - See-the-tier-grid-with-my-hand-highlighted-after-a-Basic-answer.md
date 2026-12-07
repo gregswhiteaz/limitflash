@@ -1,10 +1,11 @@
 ---
 id: TASK-6.7
 title: See the tier grid with my hand highlighted after a Basic answer
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T06:02:00Z'
+updated_date: '2026-12-07T15:57:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -62,3 +63,20 @@ Plan key: E06-S07 · Dream: limit-flash
 - [ ] #9 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #10 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. TierGrid compact prop (chart-grid-tiers-compact: stacked 8 px <560 px, one-line 12 px from 560 px)
+2. BasicCardView: hide hole cards once answered; compact TierGrid with highlight below Continue (all Basic surfaces)
+3. Re-pin BasicDrill.feedback.test.tsx (owners 6.1, 6.6); tests; one sweep state; README
+4. Gates; push branch so CI (Linux fonts) proves the fit
+
+Full spec: doit/TASK-6.7/spec.md
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Autopilot: Q-1 auto-accepted (recommended, option A), see doit/TASK-6.7/qa.md; 8 px legibility flag extends to Basic feedback (user review). TASK-6.8 note added (33 px headroom).
+<!-- SECTION:NOTES:END -->
