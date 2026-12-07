@@ -1,11 +1,11 @@
 ---
 id: TASK-7.1
 title: Schedule each card in five Leitner boxes
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T03:00:00Z'
+updated_date: '2026-12-07T03:01:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -18,6 +18,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-46
 parent_task_id: TASK-7
 priority: high
 type: task
@@ -79,3 +80,9 @@ Full spec: doit/TASK-7.1/spec.md
 <!-- SECTION:NOTES:BEGIN -->
 Build: pure schedule module (cardKey, scheduleAnswer, isDue, dueCards, isCardSchedule) with fake-clock tests; gate PASS
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added pure Leitner scheduling module src/core/schedule/schedule.ts (cardKey, scheduleAnswer, isDue, dueCards, isCardSchedule) for REQ-024: 5 boxes, 0/1/3/7/21-day intervals, clock-back safe via max(now, previous.answeredAt). Verified: 14 new tests, npm test 347 pass, coverage 99.67% (schedule.ts 100%), lint/typecheck clean, judge r1 PASS, code review clean. Assumptions to review: Q-1 persisted format {box,dueAt,answeredAt} with keys basic:<hand>/adv:<seat>:<situation>:<hand>, A-1 day = 24h (due shifts 1h across DST), A-2..A-7. Follow-ups: TASK-7.15 to validate schedules with isCardSchedule on load; TASK-7.2 may need parseCardKey. Low risk: isCardSchedule can throw on a throwing Proxy (unreachable from storage).
+<!-- SECTION:FINAL_SUMMARY:END -->

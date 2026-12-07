@@ -4,7 +4,7 @@ title: Build a deck with due cards first, then new cards
 status: To Do
 assignee: []
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T06:02:00Z'
+updated_date: '2026-12-07T03:00:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -64,3 +64,9 @@ Plan key: E07-S02 · Dream: limit-flash
 - [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+From TASK-7.1: schedule keys are 'basic:<hand>' / 'adv:<seat>:<situation>:<hand>'. There is no parseCardKey yet; add it (key to hand and spot) in this task if deck building needs concrete cards from due keys.
+<!-- SECTION:NOTES:END -->
