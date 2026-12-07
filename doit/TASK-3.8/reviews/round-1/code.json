@@ -1,0 +1,12 @@
+{"reviewer":"code","round":1,
+ "rubric":[
+  {"item":"SPEC-01..SPEC-07 correctness","result":"pass"},
+  {"item":"SPEC-01..SPEC-07 test strength","result":"pass"},
+  {"item":"SPEC-08 layout sweep (additive only, 6 states)","result":"pass"},
+  {"item":"SPEC-09/10 scopes, README","result":"pass"},
+  {"item":"locked-test edits limited to Q-2, nothing loosened","result":"pass"},
+  {"item":"scope","result":"pass"},
+  {"item":"concision","result":"pass"},
+  {"item":"clarity","result":"pass"}],
+ "findings":[],
+ "summary":"Lesson 6/7 text matches spec section 5 verbatim; practice.ts adds exactly the two entries; fixtures are test-only; the six locked-file edits match Q-2 (list appends, lesson6->lesson99, sweep appended only, no existing lines changed); gate fix-2 PASS. Property tests assert story shape, seats, distinctness, both situations and share bounds with fixed seeds. No findings."}
