@@ -1,0 +1,18 @@
+{"reviewer":"code","round":1,
+"rubric":[
+{"item":"SPEC-01 correctness","result":"pass"},{"item":"SPEC-01 test strength","result":"pass"},
+{"item":"SPEC-02 correctness","result":"pass"},{"item":"SPEC-02 test strength","result":"pass"},
+{"item":"SPEC-03 correctness","result":"pass"},{"item":"SPEC-03 test strength","result":"pass"},
+{"item":"SPEC-04 correctness","result":"pass"},{"item":"SPEC-04 test strength","result":"pass"},
+{"item":"SPEC-05 correctness","result":"pass"},{"item":"SPEC-05 test strength","result":"pass"},
+{"item":"SPEC-06 correctness","result":"pass"},{"item":"SPEC-06 test strength","result":"pass"},
+{"item":"SPEC-07 correctness","result":"pass"},{"item":"SPEC-07 test strength","result":"pass"},
+{"item":"SPEC-08 correctness","result":"pass"},{"item":"SPEC-08 test strength","result":"pass"},
+{"item":"SPEC-10 correctness","result":"pass"},
+{"item":"scope","result":"pass"},{"item":"concision","result":"pass"},{"item":"clarity","result":"pass"}],
+"findings":[
+{"fingerprint":"src/ui/palette.acceptance.test.tsx:over-line-budget","severity":"MINOR","file":"src/ui/palette.acceptance.test.tsx","line":1,"issue":"Change is 519 lines against a 420 budget (test file 248 vs ~190, snapshot 89 vs ~60). The overshoot is mostly the snapshot (a kept `*` and full :root) and test scaffolding; no dead code found.","evidence":"gates/fix-2.json changed_lines=519","fix":"Accepted as is; no bloat that needs cutting. Optionally drop the duplicate highlight/--ink-dark assertions in the 'text, muted text' test, since re-pin 2 already covers them."},
+{"fingerprint":"src/ui/app.css:disabled-button-untested","severity":"MINOR","file":"src/ui/app.css","line":62,"issue":"A-6 `button:disabled { color: var(--text-muted) }` has no assertion; deleting the rule would pass all tests (the token-only invariant does not cover it).","evidence":"grep of palette.acceptance.test.tsx finds no 'disabled'","fix":"Add expect(declaration(bodyOf('button:disabled'),'color')).toBe('var(--text-muted)') to the contrast test."},
+{"fingerprint":"src/ui/app.css:select-height-and-min-height","severity":"NIT","file":"src/ui/app.css","line":579,"issue":"The deviation (`height: 44px` beside `min-height: 44px` on .chart-picker select) is justified: WebKit ignores min-height on a styled select, and the comment explains it. min-height is now redundant but harmless and keeps the sweep's intent visible.","evidence":"app.css:578-582","fix":"None required."}
+],
+"summary":"Every colour in app.css and DeckChart goes through var(); the tokens match the TLH palette and Q-2/Q-3. Both re-pins swap hex for var() and add a token-value assertion, so no check is weakened or dropped. The Home snapshot keeps :root plus every rule matching a Home element, with a throwing selector counted as no match. It excludes @media, as A-5 allows, and asserts that :root, body and .home-entries a are kept. The WCAG helper is correct (21 for white on black, 17.26 for the text pair). The font scan has probe cases that prove it can fail. The 44px select deviation is sound. Lean CI holds: the scan reuses the one existing build and adds no workflow change. Only MINOR and NIT findings remain."}

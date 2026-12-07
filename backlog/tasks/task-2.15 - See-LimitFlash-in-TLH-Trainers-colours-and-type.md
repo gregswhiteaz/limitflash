@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:30:00Z'
-updated_date: '2026-12-07T21:14:00Z'
+updated_date: '2026-12-07T21:22:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -82,4 +82,6 @@ AC added from TASK-6.2 follow-up (grade colours live in app.css until tokens exi
 AC#6 added from TASK-8.1 follow-up (chart action tokens under the dark palette).
 
 Autopilot: Q-1..Q-3 auto-accepted (recommended), see doit/TASK-2.15/qa.md. AC#3 snapshot visual approval pending the user.
+
+Build: one :root token block in app.css (TLH palette), every colour via var(), dark controls/links/boxes per Q-2, DeckChart per Q-3, palette acceptance test, Home file snapshot (approval pending), smoke computed-style test, font scan, README; gate PASS (~519 lines vs 420, warning). Deviation: .chart-picker select gets height:44px because WebKit ignores min-height on styled selects (sweep touch-target check).
 <!-- SECTION:NOTES:END -->
