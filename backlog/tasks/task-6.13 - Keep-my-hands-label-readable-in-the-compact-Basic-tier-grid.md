@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-07T16:12:00Z'
-updated_date: '2026-12-07T23:51:00Z'
+updated_date: '2026-12-07T23:59:00Z'
 labels:
   - follow-up
   - dream-limit-flash
@@ -47,4 +47,6 @@ Full spec: doit/TASK-6.13/spec.md
 Autopilot: Q-1 auto-accepted (recommended A), see doit/TASK-6.13/qa.md.
 
 Build: compact-grid dealt cell below 560px gets two 3px --ink-dark inset bars + padding 5px 0, no outline; TASK-6.7 sweep marker check re-pinned (nothing dropped); appended 169-cell non-overlap/greyscale/fit state; README. Gate PASS.
+
+Branch CI 47948428359 failed the 375x667 fit (667.4 > 659) on Linux fonts: the 5px padding adds ~10px and CI headroom was ~2px. Recorded deviation: marker must add no net height (local tallest <= 625); fix brief F-1.
 <!-- SECTION:NOTES:END -->
