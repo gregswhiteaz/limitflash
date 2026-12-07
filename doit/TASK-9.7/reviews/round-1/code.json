@@ -1,0 +1,10 @@
+{"reviewer":"code","round":1,
+"rubric":[
+{"item":"SPEC-01 correctness","result":"pass"},{"item":"SPEC-01 test strength","result":"pass"},
+{"item":"SPEC-02 correctness","result":"pass"},{"item":"SPEC-02 test strength","result":"pass"},
+{"item":"SPEC-03 correctness","result":"pass"},{"item":"SPEC-03 test strength","result":"pass"},
+{"item":"SPEC-04/05 sweep","result":"pass"},{"item":"SPEC-06 re-pin and gates","result":"pass"},
+{"item":"scope","result":"pass"},{"item":"concision","result":"pass"},{"item":"clarity","result":"pass"}],
+"findings":[
+{"fingerprint":"e2e/layout-sweep.spec.ts:stub-home-rank-checks-in-open","severity":"NIT","file":"e2e/layout-sweep.spec.ts","line":608,"issue":"Rank checks sit in open, not check, for the stub-activities state.","evidence":"open and check both run once per project viewport (test body at ~1975-1987), so widths are covered equally; the deviation is harmless.","fix":"None required."}],
+"summary":"Home.tsx renders the rank paragraph under the h1 and before the resume line and nav, computed with useMemo(rankOf(answers)) from StoredAnswersContext as spec'd. Tests are strong: SPEC-02 drives the real App through Basic drill, End deck and Home, and asserts 100 session answers with the last Correct. SPEC-03 asserts rankOf regular then apprentice and 80/100 accuracy. App.test.tsx keeps every assertion, with the rank paragraph inserted. Sweep edits are additive only. Gates pass. The line budget is exceeded (260 vs 230) but is within the fail limit and is test code."}
