@@ -5,13 +5,25 @@
   "base_commit": "a5143499b5aebd92c5d7a8803ccd0d6c0d966135",
   "started": "2026-12-07T04:39:39",
   "review_round": 2,
-  "judge_round": 0,
+  "judge_round": 1,
   "sendbacks": 0,
   "gate_runs": 4,
   "questions": 0,
   "assumptions": 0,
   "escalations": 0,
-  "item_failures": {},
+  "item_failures": {
+    "SPEC-01": 0,
+    "SPEC-02": 0,
+    "SPEC-03": 0,
+    "SPEC-04": 0,
+    "SPEC-05": 0,
+    "SPEC-06": 0,
+    "SPEC-07": 0,
+    "SPEC-08": 0,
+    "SPEC-09": 0,
+    "SPEC-10": 0,
+    "SPEC-11": 0
+  },
   "locked_tests": {
     "src/ui/level-unlocked.acceptance.test.tsx": "47c393163850560b374517e713944fd604834516fe0cea9de8b2545b6e7a5b5f"
   },
@@ -898,5 +910,8 @@
     "src/ui/AdvancedDrill.tsx:summary-deckid-filter-untested": [
       "review r1"
     ]
+  },
+  "judge_results": {
+    "1": "PASS"
   }
 }

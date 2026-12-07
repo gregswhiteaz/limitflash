@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T11:52:00Z'
+updated_date: '2026-12-07T12:00:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -45,22 +45,22 @@ Plan key: E07-S07 · Dream: limit-flash
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given level 1 is newest with 49 answered level-1 cards of which 44 are Correct, When the learner answers a level-1 card Correct in a deck, Then the feedback shows "Level 2 unlocked: limpers" [REQ-019.6]
-- [ ] #2 Given level 2 unlocked during a deck, When the deck's summary shows, Then it shows "Level 2 unlocked: limpers" [REQ-019.6, REQ-027.3]
-- [ ] #3 Given an answer unlocks level 5, When its feedback shows, Then it reads "Level 5 unlocked: re-raise, re-raise-not-mine" [REQ-019.6]
-- [ ] #4 Given an answer that does not unlock a level, When its feedback and the deck summary show, Then neither shows a level-unlocked notice [REQ-019.6]
+- [x] #1 Given level 1 is newest with 49 answered level-1 cards of which 44 are Correct, When the learner answers a level-1 card Correct in a deck, Then the feedback shows "Level 2 unlocked: limpers" [REQ-019.6]
+- [x] #2 Given level 2 unlocked during a deck, When the deck's summary shows, Then it shows "Level 2 unlocked: limpers" [REQ-019.6, REQ-027.3]
+- [x] #3 Given an answer unlocks level 5, When its feedback shows, Then it reads "Level 5 unlocked: re-raise, re-raise-not-mine" [REQ-019.6]
+- [x] #4 Given an answer that does not unlock a level, When its feedback and the deck summary show, Then neither shows a level-unlocked notice [REQ-019.6]
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
-- [ ] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
-- [ ] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
-- [ ] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
-- [ ] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
-- [ ] #6 No new request to another origin is added [REQ-049.1]
-- [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
-- [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+- [x] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [x] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [x] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [x] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [x] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [x] #6 No new request to another origin is added [REQ-049.1]
+- [x] #7 README or docs updated when a command, setting or behaviour visible to the user changes
+- [x] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
 
 ## Implementation Plan

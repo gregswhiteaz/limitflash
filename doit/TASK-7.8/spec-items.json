@@ -3,66 +3,66 @@
     "id": "SPEC-01",
     "verifies": "AC#1, DoD#1",
     "verification": "acceptance `src/ui/level-unlocked.acceptance.test.tsx::with 44 of 49 level-1 answers Correct the next Correct level-1 answer shows \"Level 2 unlocked: limpers\" in its feedback and the next card does not`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-02",
     "verifies": "AC#2, DoD#1",
     "verification": "acceptance `src/ui/level-unlocked.acceptance.test.tsx::the summary of the deck in which level 2 unlocked shows \"Level 2 unlocked: limpers\" once`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-03",
     "verifies": "AC#3, DoD#1",
     "verification": "acceptance `src/ui/level-unlocked.acceptance.test.tsx::an answer that unlocks level 5 shows \"Level 5 unlocked: re-raise, re-raise-not-mine\"`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-04",
     "verifies": "AC#4, DoD#1",
     "verification": "acceptance `src/ui/level-unlocked.acceptance.test.tsx::a deck whose answers unlock nothing shows no level-unlocked notice in any feedback or its summary`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-05",
     "verifies": "AC#4, DoD#1",
     "verification": "acceptance `src/ui/level-unlocked.acceptance.test.tsx::a Correct retry at the threshold shows no notice and the next counted Correct answer shows \"Level 2 unlocked: limpers\"`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-06",
     "verifies": "AC#1, AC#3, AC#4, DoD#3",
     "verification": "unit `src/core/level/level-unlocks.test.ts::levelUnlocks`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-07",
     "verifies": "AC#1, AC#2, AC#4, DoD#3",
     "verification": "unit `src/ui/level-unlocked.test.tsx::level-unlocked notices`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-08",
     "verifies": "DoD#4, DoD#5, DoD#6, DoD#8",
     "verification": "command `npx playwright test e2e/layout-sweep.spec.ts`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-09",
     "verifies": "DoD#1",
     "verification": "command `git diff --stat $(jq -r .base_commit doit/TASK-7.8/state.json) -- src/ui/*.acceptance.test.tsx src/ui/Feedback*.test.tsx src/ui/AdvancedDrill*.test.tsx src/core/level/level.test.ts src/core/level/level-counted.test.ts e2e/*.spec.ts ':!e2e/layout-sweep.spec.ts' ':!src/ui/level-unlocked.acceptance.test.tsx'`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-10",
     "verifies": "DoD#1, DoD#2, DoD#3",
     "verification": "command `npm run lint && npm run typecheck && npm test && npm run e2e`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-11",
     "verifies": "DoD#7",
     "verification": "command `grep -n \"Level 2 unlocked: limpers\" README.md && npx vitest run tests/readme.test.ts`",
-    "status": "pending"
+    "status": "pass"
   }
 ]
