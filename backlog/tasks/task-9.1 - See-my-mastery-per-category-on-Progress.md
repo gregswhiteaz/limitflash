@@ -1,11 +1,11 @@
 ---
 id: TASK-9.1
 title: See my mastery per category on Progress
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T13:11:00Z'
+updated_date: '2026-12-07T13:12:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -21,6 +21,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-70
 parent_task_id: TASK-9
 priority: high
 type: feature
@@ -89,3 +90,9 @@ Autopilot: Q-1..Q-3 auto-accepted (recommended), see doit/TASK-9.1/qa.md. Re-pin
 
 Build: pure mastery module, Progress screen (Q-1..Q-3) + route, acceptance + unit tests, locked re-pins (Progress entry), one sweep state with seedAnswers helper, README; gate PASS.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added the Progress screen (#/progress, Home entry after Chart): mastery over the last 50 counted answers for 12 categories (Basic, Advanced overall, 4 seat groups, Levels 1-6), 'Not enough cards yet' below 10 cards, levels unlocked list and both storage notices. Pure logic in src/core/mastery/mastery.ts. Verification: judge round 1 PASS 12/12; e2e in Chromium and WebKit at 375 and 320 px with independently computed figures; axe 0 violations; npm test, lint and typecheck pass. Code review 1 NIT; security review skipped. Assumptions to review: A-1..A-5 (stored order for 'last 50', window after filters, null-spot skipped, session answers via context, one sweep state). Locked Home-list tests under TASK-1.1, 2.2, 3.1, 4.1, 5.8, 8.1, 6.1, 7.6 re-pinned to add only the Progress entry. Out of scope: rank (9.2), recall (9.4), 30-deck chart (9.5), totals (9.9), Focus as Advanced (9.11).
+<!-- SECTION:FINAL_SUMMARY:END -->
