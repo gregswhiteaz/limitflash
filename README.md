@@ -59,7 +59,10 @@ The layout sweep also checks Home with all seven activities through test-only st
 Home's "Basic drill" entry opens `#/basic`, which plays a 20-card deck built by `buildBasicDeck` in
 `src/core/deck/deck.ts` with the seeded random source: the cards due for review first, then new hand classes
 from all 169, each shown as two hole cards (suited hands share a suit, offsuit hands and pairs use two
-different suits). After the last card's Continue a new deck starts at once, built from the updated schedules. Under the cards are the five answers
+different suits). Under the "Basic drill" heading the screen shows the deck's progress, "<answered> / <total>":
+"0 / 20" on the first card, and each answer counts once its feedback shows. After the 20th card's Continue no
+card is dealt: the deck ends with "Deck complete" and "20 / 20", and Back to Home is the way out. Opening the
+drill again starts a new deck, built from the updated schedules. Under the cards are the five answers
 Premium, Strong, Playable, Speculative and Trash, and a pick is graded as Correct, Acceptable, Wrong or
 Wrong — Major.
 
@@ -89,12 +92,16 @@ The Basic card set is `BASIC_CARD_SET` in `src/core/deal/basic-deal.ts`: the 169
 with a tier. `src/core/deal/basic-card-set.test.ts` checks the suit rule over 10,000 seeded deals, every
 suit pair in every family, and that one seed always deals the same cards. `e2e/basic-drill-seed.spec.ts`
 fixes the page clock with `page.clock.setFixedTime`, so each deck gets a known seed, and checks 30 cards
-across two decks: all 20 of the first deck, then the first 10 of the next, led by the cards due again.
+across two decks: it plays the first deck to its end ("Deck complete"), then goes Back to Home → Basic drill
+and checks the first 10 cards of the next deck, led by the cards due again. `e2e/deck-end.spec.ts` plays a
+whole deck with the keyboard and checks the progress after each answer and the deck end.
 
 Home's "Advanced drill" entry opens `#/advanced`, which plays a 20-card deck built by `buildAdvancedDeck` in
 `src/core/deck/deck.ts` with the seeded random source: due cards first, then new cards, each a spot from the
 drillable spots of the unlocked levels, a hand class and its two hole cards (Basic suit rules). A level
-unlocked during a deck applies from the next deck built; the current deck's cards never change. A fresh install has only level 1 (unopened spots, UTG to BTN
+unlocked during a deck applies from the next deck built; the current deck's cards never change. Like the Basic
+drill, the screen shows the progress ("7 / 20" once 7 cards are answered) under the "Advanced drill" heading, and
+after the 20th card's Continue the deck ends with "Deck complete"; opening the drill again starts a new deck. A fresh install has only level 1 (unopened spots, UTG to BTN
 and SB); the next level unlocks at 90% Correct or Acceptable over the last 50 cards of the newest level,
 replayed from the answers stored on the device. The screen shows the hole cards and a 9-seat table
 diagram (`src/ui/TableDiagram.tsx`) with the learner's seat highlighted at the bottom, the dealer button
@@ -149,7 +156,9 @@ Lesson 1's last page has "Start practice". It deals 5 Basic cards with no hand c
 (`src/core/lesson/practice.ts`) and shows the count ("1 / 5"). Each card uses the Basic drill's card view, tier
 answers and feedback. Every answer is saved in the background as an answer record with mode `lesson` and the
 lesson id (no deck id), and its `basic:<hand>` schedule is updated like a drill card's
-(`src/storage/store-answer.ts`); a failed save is logged and the practice goes on. The 5th card's Continue
+(`src/storage/store-answer.ts`); a failed save is logged and the practice goes on. Each saved practice answer
+also updates the session's answers and schedules, so the next drill deck sees it: a hand missed in practice is
+due first, and a hand answered Correct is not dealt again as a new card. The 5th card's Continue
 returns to the lesson list.
 
 Lessons 2 and 3 end in 5 Advanced practice cards instead, whatever levels are unlocked. Each card is in a

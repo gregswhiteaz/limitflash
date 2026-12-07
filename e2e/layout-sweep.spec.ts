@@ -21,6 +21,7 @@ import { LAYOUT_FIXTURES } from '../src/ui/advanced-fixtures';
 import { AdvancedCardView, AdvancedFeedback } from '../src/ui/AdvancedDrill';
 import { BasicCardView } from '../src/ui/BasicDrill';
 import { PlayingCard } from '../src/ui/cards/PlayingCard';
+import { DeckComplete, DeckProgress } from '../src/ui/deck-view';
 import { Feedback } from '../src/ui/Feedback';
 import { SEVEN_STUB_ROUTES } from '../src/ui/stub-routes';
 import { LESSON_FIXTURES } from '../src/ui/advanced-fixtures';
@@ -933,6 +934,100 @@ const SWEEP_STATES: readonly SweepState[] = [
         'Chart',
         'Raise',
       ]);
+    },
+  },
+  {
+    // TASK-7.3: the tallest unanswered Advanced deck card, with the progress line under the h1.
+    name: 'Advanced drill BB re-raise card with deck progress, three limpers',
+    drillCard: true,
+    open: async (page) => {
+      await page.setContent(
+        screenFixtureHtml(
+          createElement(
+            Fragment,
+            null,
+            createElement('a', { className: 'back-link', href: '#/' }, 'Back to Home'),
+            createElement('h1', null, 'Advanced drill'),
+            createElement(DeckProgress, { answered: 19, total: 20 }),
+            createElement(AdvancedCardView, {
+              card: LAYOUT_FIXTURES['BB re-raise, three limpers'],
+              heading: null,
+            }),
+          ),
+        ),
+      );
+      await expect(page.getByRole('heading', { level: 1, name: 'Advanced drill' })).toBeVisible();
+      await expect(page.locator('.deck-progress')).toHaveText('19 / 20');
+      await expect(page.locator('[data-part="action-line"]')).toHaveText(
+        "UTG limps, UTG+1 limps, SB completes, you raise, UTG+1 re-raises. You're on the BB.",
+      );
+      await expect(page.locator('ul[aria-label="Table"] li')).toHaveCount(9);
+    },
+    check: (page, name) => expectInView(page, 'ul[aria-label="Table"] li', name),
+  },
+  {
+    // TASK-7.3: the answer-lines feedback with the longest line and reason, under the h1 and the progress line.
+    name: 'Advanced drill feedback with answer lines and deck progress, longest line',
+    drillCard: true,
+    open: async (page) => {
+      const reason = longestReason();
+      await page.setContent(
+        screenFixtureHtml(
+          createElement(
+            Fragment,
+            null,
+            createElement('a', { className: 'back-link', href: '#/' }, 'Back to Home'),
+            createElement('h1', null, 'Advanced drill'),
+            createElement(DeckProgress, { answered: 20, total: 20 }),
+            createElement(AdvancedCardView, {
+              card: LAYOUT_FIXTURES['BB re-raise, three limpers'],
+              pick: 'fold',
+              heading: null,
+            }),
+            createElement(Feedback, {
+              grade: { grade: 'wrong', major: true },
+              lines: [
+                { label: 'Your answer', value: 'Fold' },
+                { label: 'Chart', value: longestChartAnswerText() },
+              ],
+              layout: 'row',
+              reason,
+              // Server-rendered: the handler never runs.
+              onContinue: (): void => undefined,
+            }),
+          ),
+        ),
+      );
+      await expect(page.locator('.deck-progress')).toHaveText('20 / 20');
+      await expect(page.getByRole('status')).toBeVisible();
+      await expect(page.getByRole('button', { name: 'Continue' })).toBeVisible();
+      await expect(page.locator('[data-part="reason"]')).toHaveText(reason);
+      await expect(page.locator('dl.feedback-lines')).toBeVisible();
+    },
+    check: async (page, name) => {
+      await expect(page.locator('ul[aria-label="Table"]'), name).toHaveCount(0);
+    },
+  },
+  {
+    // TASK-7.3: the deck end, until TASK-7.4's summary replaces it.
+    name: 'Deck complete',
+    open: async (page) => {
+      await page.setContent(
+        screenFixtureHtml(
+          createElement(
+            Fragment,
+            null,
+            createElement('a', { className: 'back-link', href: '#/' }, 'Back to Home'),
+            createElement(DeckComplete, { answered: 20, total: 20 }),
+          ),
+        ),
+      );
+      await expect(page.getByRole('heading', { level: 1, name: 'Deck complete' })).toBeVisible();
+    },
+    check: async (page, name) => {
+      await expect(page.getByText('20 / 20', { exact: true }), name).toBeVisible();
+      await expect(page.locator('ul[aria-label="Hole cards"]'), name).toHaveCount(0);
+      await expect(page.getByRole('button'), name).toHaveCount(0);
     },
   },
 ];

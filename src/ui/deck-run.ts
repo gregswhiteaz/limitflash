@@ -25,7 +25,7 @@ const logDeckError = (error: unknown): void => {
 };
 
 /**
- * One drill screen's deck (TASK-7.15): deals `build`'s cards in order and starts a new deck after the last (Q-3).
+ * One drill screen's deck (TASK-7.15): deals `build`'s cards in order and ends after the last (TASK-7.3 D-4).
  * Inside a StorageGate it stores the deck record and the unfinished-deck slot, and stores each answer record
  * before its feedback shows (REQ-028.1); the schedule and slot writes follow in the background, all on one serial
  * chain. Outside one it stores nothing (A-7).
@@ -45,6 +45,12 @@ export function useDeckRun<C extends BasicDeckCard | AdvancedDeckCard, P>(option
    *  Ignored while a pick is shown or being saved (A-6). */
   readonly answer: (pick: P, answer: AnswerRecord, onShown?: () => void) => void;
   readonly next: () => void;
+  /** Cards whose feedback has been shown (TASK-7.3 A-1). */
+  readonly answered: number;
+  /** The deck's card count. */
+  readonly total: number;
+  /** True once the last card is continued; nothing more is dealt in this mount. */
+  readonly ended: boolean;
 } {
   const { mode, build, seeds } = options;
   const { store, schedules, recordAnswer } = useContext(StoredProgressContext);
@@ -53,8 +59,9 @@ export function useDeckRun<C extends BasicDeckCard | AdvancedDeckCard, P>(option
     const now = Date.now();
     return { record: startDeckRecord(mode, DECK_SIZE, now, seed), cards: build(seed, now) };
   };
-  const [deck, setDeck] = useState(start);
+  const [deck] = useState(start);
   const [index, setIndex] = useState(0);
+  const [ended, setEnded] = useState(false);
   const [pick, setPick] = useState<P | undefined>();
   const saving = useRef(false);
   const chain = useRef<Promise<void>>(Promise.resolve());
@@ -75,7 +82,7 @@ export function useDeckRun<C extends BasicDeckCard | AdvancedDeckCard, P>(option
   }, [deck, store]);
 
   const answer = (picked: P, answered: AnswerRecord, onShown?: () => void): void => {
-    if (pick !== undefined || saving.current) return;
+    if (ended || pick !== undefined || saving.current) return;
     const show = (): void => {
       setPick(picked);
       onShown?.();
@@ -111,13 +118,25 @@ export function useDeckRun<C extends BasicDeckCard | AdvancedDeckCard, P>(option
     if (index + 1 < deck.cards.length) {
       setIndex(index + 1);
     } else {
-      setDeck(start());
-      setIndex(0);
+      setEnded(true);
     }
     setPick(undefined);
   };
 
   const elapsed = (): number => performance.now() - shownAt.current;
 
-  return { record: deck.record, card: deck.cards[index] as C, pick, elapsed, answer, next };
+  const total = deck.cards.length;
+  const answered = ended ? total : index + (pick === undefined ? 0 : 1);
+
+  return {
+    record: deck.record,
+    card: deck.cards[index] as C,
+    pick,
+    elapsed,
+    answer,
+    next,
+    answered,
+    total,
+    ended,
+  };
 }

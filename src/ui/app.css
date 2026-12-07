@@ -258,6 +258,10 @@ body {
   margin: 0;
 }
 
+.deck-progress {
+  margin: 0;
+}
+
 .lesson-page p {
   line-height: 1.5;
 }

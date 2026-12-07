@@ -23,11 +23,13 @@ import { createMemoryProgressStore } from '../storage/memory-store';
 import { openProgressStore, type ProgressStore } from '../storage/progress-store';
 import { AdvancedDrill } from './AdvancedDrill';
 import { BasicDrill } from './BasicDrill';
+import { TAP_GUARD_MS } from './Feedback';
 import { StorageGate } from './StorageGate';
 import { StoredAnswersContext } from './stored-answers';
 import { StoredProgressContext, StoredProgressProvider } from './stored-progress';
 
-// TASK-7.15: deck mode of the drill screens (slot, rollover, write failures, pending saves, session refresh).
+// TASK-7.15: deck mode of the drill screens (slot, write failures, pending saves, session refresh).
+// TASK-7.3: the progress count and the deck end.
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -141,9 +143,9 @@ it('the unfinished-deck slot holds the 20 cards and the count answered', async (
   expect(await store.readSlot('unfinishedDeck')).toEqual(unfinishedDeckOf(record, deck, 2));
 });
 
-it('Continue after the 20th card starts a new deck built from the refreshed schedules', async () => {
+it('after the deck ends the next deck opened is built from the refreshed schedules', async () => {
   const store = createMemoryProgressStore();
-  const el = mount(inProvider(store, <BasicDrill seeds={seedsOf(11, 12)} />));
+  const el = mount(inProvider(store, <BasicDrill seeds={seedsOf(11)} />));
   await settle();
   const deck1 = buildBasicDeck({ size: 20, schedules: new Map(), now: T, seed: 11 });
   const expected = new Map<string, CardSchedule>();
@@ -157,9 +159,14 @@ it('Continue after the 20th card starts a new deck built from the refreshed sche
     click(buttonByText(el, 'Continue'));
     await settle();
   }
+  expect(el.querySelector('h1')?.textContent).toBe('Deck complete');
+  expect(shownCodes(el)).toEqual([]);
   expect(session.schedules).toEqual(expected);
   expect(await store.readEntries('schedules')).toEqual(expected);
 
+  // Back to Home, then Basic drill again: a new mount in the same session (A-5).
+  act(() => root?.render(inProvider(store, <BasicDrill key="second" seeds={seedsOf(12)} />)));
+  await settle();
   const deck2 = buildBasicDeck({ size: 20, schedules: expected, now: T, seed: 12 });
   const next = deck2[0] as BasicDeckCard;
   expect(shownCodes(el)).toEqual(codesOf(next));
@@ -180,6 +187,89 @@ it('Continue after the 20th card starts a new deck built from the refreshed sche
   expect(slot).toEqual(unfinishedDeckOf(startDeckRecord('basic', 20, T, 12), deck2, 0));
   expect(slot.deckId).toBe('deck-1767225600000-12');
   expect(slot.position).toBe(0);
+  expect(await store.readAnswers()).toHaveLength(20);
+}, 30_000);
+
+const progressOf = (el: HTMLElement) => el.querySelector('.deck-progress');
+const firstAdvancedAnswer = (el: HTMLElement) =>
+  el.querySelector('[role="group"][aria-label="Your action"] button');
+
+it('the progress counts a card once its feedback shows and the deck ends after the last card', async () => {
+  // A held save: the count waits for the feedback.
+  const memory = createMemoryProgressStore();
+  let release = (): void => undefined;
+  const held = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  const holding: ProgressStore = {
+    ...memory,
+    addAnswer: async (record) => {
+      await held;
+      await memory.addAnswer(record);
+    },
+  };
+  let el = mount(inProvider(holding, <BasicDrill seeds={seedsOf(81)} />));
+  await settle();
+  const progress = progressOf(el);
+  expect(progress?.textContent).toBe('0 / 20');
+  expect(progress?.hasAttribute('role')).toBe(false);
+  expect(progress?.hasAttribute('aria-live')).toBe(false);
+  click(buttonByText(el, 'Premium'));
+  await settle();
+  expect(status(el)).toBeNull();
+  expect(progressOf(el)?.textContent).toBe('0 / 20');
+  release();
+  await settle();
+  expect(status(el)).not.toBeNull();
+  expect(progressOf(el)?.textContent).toBe('1 / 20');
+
+  // A rejected save still counts the answer (A-2).
+  vi.spyOn(console, 'error').mockImplementation(() => undefined);
+  const other = createMemoryProgressStore();
+  const failing: ProgressStore = {
+    ...other,
+    addAnswer: () => Promise.reject(new Error('disk full')),
+  };
+  el = mount(inProvider(failing, <BasicDrill seeds={seedsOf(82)} />));
+  await settle();
+  click(buttonByText(el, 'Premium'));
+  await settle();
+  expect(status(el)).not.toBeNull();
+  expect(progressOf(el)?.textContent).toBe('1 / 20');
+
+  // An Advanced deck ends the same way; a double click on the last Continue is harmless.
+  const seeds = vi.fn(seedsOf(83));
+  const store = createMemoryProgressStore();
+  el = mount(inProvider(store, <AdvancedDrill seeds={seeds} />));
+  await settle();
+  for (let i = 0; i < 20; i++) {
+    expect(progressOf(el)?.textContent, `card ${i}`).toBe(`${i} / 20`);
+    click(firstAdvancedAnswer(el));
+    await settle();
+    expect(progressOf(el)?.textContent, `card ${i}`).toBe(`${i + 1} / 20`);
+    const next = buttonByText(el, 'Continue');
+    if (i < 19) {
+      click(next);
+    } else {
+      // Pointer taps land once Feedback's tap guard has lapsed.
+      await act(() => new Promise<void>((resolve) => setTimeout(resolve, TAP_GUARD_MS)));
+      act(() => {
+        for (const detail of [1, 2]) {
+          next?.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, detail }));
+        }
+      });
+    }
+    await settle();
+  }
+  const heading = el.querySelector('h1');
+  expect(heading?.textContent).toBe('Deck complete');
+  expect(document.activeElement).toBe(heading);
+  expect(progressOf(el)?.textContent).toBe('20 / 20');
+  expect(shownCodes(el)).toEqual([]);
+  expect(el.querySelectorAll('button')).toHaveLength(0);
+  expect(status(el)).toBeNull();
+  expect(seeds).toHaveBeenCalledOnce();
+  expect(await store.readDecks()).toHaveLength(1);
   expect(await store.readAnswers()).toHaveLength(20);
 }, 30_000);
 
@@ -372,4 +462,11 @@ it('outside a StorageGate a deck drill stores nothing and shows the feedback at 
   expect(status(el)).not.toBeNull();
   click(buttonByText(el, 'Continue'));
   expect(shownCodes(el)).toEqual(codesOf(deck[1] as BasicDeckCard));
-});
+  expect(progressOf(el)?.textContent).toBe('1 / 20');
+  for (let i = 1; i < 20; i++) {
+    click(buttonByText(el, 'Premium'));
+    click(buttonByText(el, 'Continue'));
+  }
+  expect(el.querySelector('h1')?.textContent).toBe('Deck complete');
+  expect(progressOf(el)?.textContent).toBe('20 / 20');
+}, 30_000);

@@ -13,6 +13,7 @@ import { buildAnswerRecord, type AnswerRecord } from '../core/record/answer-reco
 import { DEFAULT_SETTINGS } from '../core/settings/settings';
 import { PlayingCard } from './cards/PlayingCard';
 import { useDeckRun } from './deck-run';
+import { DeckComplete, DeckProgress } from './deck-view';
 import { Feedback } from './Feedback';
 import { isGuardedTap, useTapGuard } from './tap-guard';
 import { StoredAnswersContext } from './stored-answers';
@@ -188,9 +189,18 @@ function AdvancedDeck({
     setContinued(true);
   };
 
+  if (run.ended) return <DeckComplete answered={run.answered} total={run.total} />;
   return (
     <>
-      <AdvancedCardView card={shown} pick={pick} onAnswer={answer} guardAnswers={continued} />
+      <h1>Advanced drill</h1>
+      <DeckProgress answered={run.answered} total={run.total} />
+      <AdvancedCardView
+        heading={null}
+        card={shown}
+        pick={pick}
+        onAnswer={answer}
+        guardAnswers={continued}
+      />
       {pick !== undefined && (
         <AdvancedFeedback
           card={shown}

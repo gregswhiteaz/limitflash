@@ -8,8 +8,9 @@ import { scheduleAnswer, type CardSchedule } from '../src/core/schedule/schedule
 import { TIER_NAMES, TIERS } from '../src/core/tier/tier';
 import { expectOnlyOrigin, recordRequestOrigins } from './support/layout';
 
-// The route plays 20-card decks (TASK-7.15): deck 1 has seed clockSeed(FIXED_TIME_MS); after its 20th card a
-// second deck (seed clockSeed(FIXED_TIME_MS + 1)) is built from the schedules of deck 1's answers.
+// The route plays 20-card decks (TASK-7.15): deck 1 has seed clockSeed(FIXED_TIME_MS) and ends after its 20th card
+// (TASK-7.3). Back to Home → Basic drill then opens deck 2 (seed clockSeed(FIXED_TIME_MS + 1)), built from the
+// schedules of deck 1's answers.
 const FIXED_TIME_MS = Date.UTC(2026, 0, 1); // 1767225600000; clockSeed → 1994041344
 const CARD_COUNT = 30;
 const DECK_SIZE = 20;
@@ -62,6 +63,11 @@ test("with a fixed seed the Basic drill deals exactly that seed's 30 cards from 
     await expect(page.getByRole('status')).toBeVisible();
     await page.getByRole('button', { name: 'Continue' }).press('Enter');
     await expect(page.getByRole('status')).toHaveCount(0);
+    if (i === DECK_SIZE - 1) {
+      await expect(page.getByRole('heading', { level: 1, name: 'Deck complete' })).toBeVisible();
+      await page.getByRole('link', { name: 'Back to Home' }).click();
+      await page.getByRole('link', { name: 'Basic drill' }).click();
+    }
   }
 
   expect(observed).toEqual(expectedCodes());

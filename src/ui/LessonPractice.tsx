@@ -22,6 +22,7 @@ import { storeLessonTick } from '../storage/store-lesson-tick';
 import { AdvancedCardView, AdvancedFeedback } from './AdvancedDrill';
 import { BasicCardView } from './BasicDrill';
 import { LessonTicksContext } from './lesson-ticks';
+import { StoredProgressContext } from './stored-progress';
 
 export interface LessonPracticeProps {
   /** Heading text and the records' lessonId. */
@@ -66,17 +67,19 @@ function useLessonRun<P>(
   const done = useRef(false);
   const shownAt = useRef(0);
   const { add } = useContext(LessonTicksContext);
+  const { recordAnswer } = useContext(StoredProgressContext);
   useEffect(() => {
     shownAt.current = performance.now();
   }, [index]);
 
-  // Saves run in the background, in answer order; the feedback never waits for them.
+  // Saves run in the background, in answer order; the feedback never waits for them. Each stored answer
+  // refreshes the session so the next deck sees it (TASK-7.3 A-6).
   const save = (picked: P, record: AnswerRecord): void => {
     setPick(picked);
     saves.current = saves.current
       .then(() => storeAnswer(store ?? appStorage().current(), record))
       .then(
-        () => undefined,
+        (schedule) => recordAnswer(record, schedule),
         (error: unknown) => console.error('Answer could not be saved', error),
       );
     // Answering the last card completes the lesson, whatever the grades (D-1); the tick follows the answer's save.

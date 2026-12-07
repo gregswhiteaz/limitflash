@@ -10,6 +10,7 @@ import { DEFAULT_SETTINGS } from '../core/settings/settings';
 import { TIER_NAMES, TIERS, tierOf, type Tier } from '../core/tier/tier';
 import { PlayingCard } from './cards/PlayingCard';
 import { useDeckRun } from './deck-run';
+import { DeckComplete, DeckProgress } from './deck-view';
 import { Feedback } from './Feedback';
 import { StoredProgressContext } from './stored-progress';
 import { isGuardedTap, useTapGuard } from './tap-guard';
@@ -57,9 +58,11 @@ function BasicDeck({ seeds }: { readonly seeds: () => number }): JSX.Element {
     run.answer(tier, record);
   };
 
+  if (run.ended) return <DeckComplete answered={run.answered} total={run.total} />;
   return (
     <>
       <h1>Basic drill</h1>
+      <DeckProgress answered={run.answered} total={run.total} />
       <BasicCardView card={card} pick={run.pick} onAnswer={onAnswer} onContinue={run.next} />
     </>
   );
