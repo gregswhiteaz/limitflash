@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T08:33:00Z'
+updated_date: '2026-12-07T08:36:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -45,23 +45,23 @@ Plan key: E03-S05 · Dream: limit-flash
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given a fresh install (e2e), When Home opens, Then the Learn entry is marked "Start here" [REQ-010.4]
-- [ ] #2 Given no lesson completed and no card answered, When one Basic drill card is answered in a deck and the learner returns to Home, Then Learn is not marked "Start here" [REQ-010.4, REQ-010.5]
-- [ ] #3 Given no lesson completed and no card answered, When exactly one lesson 1 practice card is answered and the learner leaves to Home before the lesson is completed, Then Learn is not marked "Start here" [REQ-010.5]
-- [ ] #4 Given stored state with a completed lesson tick and no answer records, When Home opens, Then Learn is not marked "Start here" [REQ-010.4]
-- [ ] #5 Given one Basic drill card answered in a deck and the app closed, When the app is launched again, Then Learn is still not marked "Start here" [REQ-010.4, REQ-010.5]
+- [x] #1 Given a fresh install (e2e), When Home opens, Then the Learn entry is marked "Start here" [REQ-010.4]
+- [x] #2 Given no lesson completed and no card answered, When one Basic drill card is answered in a deck and the learner returns to Home, Then Learn is not marked "Start here" [REQ-010.4, REQ-010.5]
+- [x] #3 Given no lesson completed and no card answered, When exactly one lesson 1 practice card is answered and the learner leaves to Home before the lesson is completed, Then Learn is not marked "Start here" [REQ-010.5]
+- [x] #4 Given stored state with a completed lesson tick and no answer records, When Home opens, Then Learn is not marked "Start here" [REQ-010.4]
+- [x] #5 Given one Basic drill card answered in a deck and the app closed, When the app is launched again, Then Learn is still not marked "Start here" [REQ-010.4, REQ-010.5]
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
-- [ ] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
-- [ ] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
-- [ ] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
-- [ ] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
-- [ ] #6 No new request to another origin is added [REQ-049.1]
-- [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
-- [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+- [x] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [x] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [x] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [x] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [x] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [x] #6 No new request to another origin is added [REQ-049.1]
+- [x] #7 README or docs updated when a command, setting or behaviour visible to the user changes
+- [x] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
 
 ## Implementation Plan
