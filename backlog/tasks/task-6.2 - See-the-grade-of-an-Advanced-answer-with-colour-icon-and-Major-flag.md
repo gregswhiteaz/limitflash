@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T01:32:00Z'
+updated_date: '2026-12-07T01:38:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -44,24 +44,24 @@ Plan key: E06-S02 · Dream: limit-flash
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given an Advanced card AA in UTG unopened, When the learner answers Raise, Then the feedback shows the text "Correct" with the Correct colour and icon [REQ-021.1]
-- [ ] #2 Given an Advanced card JJ in UTG+1 raise (cell raise, also call), When the learner answers Call, Then the feedback shows the text "Acceptable" with the Acceptable colour and icon [REQ-021.1]
-- [ ] #3 Given an Advanced card AA in UTG unopened, When the learner answers Fold, Then the feedback shows the text "Wrong" with the Wrong colour and icon and "Major" next to it; and given KQo in LJ unopened answered Call, Then "Wrong" is shown without "Major" [REQ-021.1]
-- [ ] #4 Given a Basic card and an Advanced card each graded Correct, Acceptable and Wrong, When the feedback is shown, Then the three grades use three different colours and three different icons on both card types [REQ-021.1]
-- [ ] #5 Given feedback for each grade, When the page is rendered in greyscale and through the accessibility tree, Then the grade word (and "Major" when Major) is present as text and each icon has a text alternative, so the grade is not conveyed by colour alone [REQ-046.2]
-- [ ] #6 Given Advanced feedback is shown, When 10 seconds pass with no input, Then no new card is dealt; When the learner activates Continue, taps the feedback, or presses Enter or Space, Then the next Advanced card is shown [REQ-021.6]
+- [x] #1 Given an Advanced card AA in UTG unopened, When the learner answers Raise, Then the feedback shows the text "Correct" with the Correct colour and icon [REQ-021.1]
+- [x] #2 Given an Advanced card JJ in UTG+1 raise (cell raise, also call), When the learner answers Call, Then the feedback shows the text "Acceptable" with the Acceptable colour and icon [REQ-021.1]
+- [x] #3 Given an Advanced card AA in UTG unopened, When the learner answers Fold, Then the feedback shows the text "Wrong" with the Wrong colour and icon and "Major" next to it; and given KQo in LJ unopened answered Call, Then "Wrong" is shown without "Major" [REQ-021.1]
+- [x] #4 Given a Basic card and an Advanced card each graded Correct, Acceptable and Wrong, When the feedback is shown, Then the three grades use three different colours and three different icons on both card types [REQ-021.1]
+- [x] #5 Given feedback for each grade, When the page is rendered in greyscale and through the accessibility tree, Then the grade word (and "Major" when Major) is present as text and each icon has a text alternative, so the grade is not conveyed by colour alone [REQ-046.2]
+- [x] #6 Given Advanced feedback is shown, When 10 seconds pass with no input, Then no new card is dealt; When the learner activates Continue, taps the feedback, or presses Enter or Space, Then the next Advanced card is shown [REQ-021.6]
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
-- [ ] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
-- [ ] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
-- [ ] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
-- [ ] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
-- [ ] #6 No new request to another origin is added [REQ-049.1]
-- [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
-- [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+- [x] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [x] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [x] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [x] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [x] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [x] #6 No new request to another origin is added [REQ-049.1]
+- [x] #7 README or docs updated when a command, setting or behaviour visible to the user changes
+- [x] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -79,4 +79,6 @@ Full spec: doit/TASK-6.2/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Build: grade badge (colour, SVG icon with text alternative, Major) in shared Feedback; Advanced one-row feedback with Continue dealing the next level-aware card; additive layout-sweep state with axe + greyscale; README; gate PASS
+
+Notes added to TASK-6.3/6.4/6.5 about the 375x667 fit budget for more Advanced feedback.
 <!-- SECTION:NOTES:END -->
