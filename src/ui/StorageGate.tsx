@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type JSX, type ReactNode } from 'react';
+import { resumableDeck, type ResumableDeck } from '../core/deck/resume';
 import { appStorage, type AppStorage, type StorageState } from '../storage/app-storage';
 import { LessonTicksProvider } from './lesson-ticks';
 import { StoredProgressProvider } from './stored-progress';
@@ -7,6 +8,12 @@ export interface StorageGateProps {
   readonly storage?: AppStorage;
   readonly children: ReactNode;
 }
+
+/** The loaded deck to resume; the slot is validated once per load (D-5). */
+const unfinishedOf = (state: StorageState): ResumableDeck | null =>
+  state.kind === 'unreadable'
+    ? null
+    : resumableDeck(state.progress.unfinishedDeck, state.progress.decks);
 
 type View = StorageState | { readonly kind: 'confirm'; readonly settingsReadable: boolean };
 
@@ -17,13 +24,17 @@ export function StorageGate({
   children,
 }: StorageGateProps): JSX.Element | null {
   const [view, setView] = useState<View | null>(null);
+  const [unfinished, setUnfinished] = useState<ResumableDeck | null>(null);
   const [busy, setBusy] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
     let current = true;
     void storage.load().then((state) => {
-      if (current) setView(state);
+      if (current) {
+        setUnfinished(unfinishedOf(state));
+        setView(state);
+      }
     });
     return () => {
       current = false;
@@ -43,6 +54,7 @@ export function StorageGate({
     setBusy(true);
     void action().then((state) => {
       pending.current = false;
+      setUnfinished(unfinishedOf(state));
       setView(state);
       setBusy(false);
     });
@@ -56,6 +68,7 @@ export function StorageGate({
           store={storage.current()}
           answers={view.progress.answers}
           schedules={view.progress.schedules}
+          unfinished={unfinished}
         >
           <LessonTicksProvider stored={view.progress.lessonTicks}>{children}</LessonTicksProvider>
         </StoredProgressProvider>
@@ -70,6 +83,7 @@ export function StorageGate({
             store={storage.current()}
             answers={view.progress.answers}
             schedules={view.progress.schedules}
+            unfinished={unfinished}
           >
             <LessonTicksProvider stored={view.progress.lessonTicks}>{children}</LessonTicksProvider>
           </StoredProgressProvider>

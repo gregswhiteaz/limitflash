@@ -1,6 +1,7 @@
 import { useSyncExternalStore, type JSX } from 'react';
 import { Home } from './Home';
-import { HOME_HREF, ROUTES, routeForHash, type RouteEntry } from './routes';
+import { ResumeDeck } from './ResumeDeck';
+import { HOME_HREF, RESUME_HREF, ROUTES, routeForHash, type RouteEntry } from './routes';
 
 export interface AppProps {
   readonly routes?: readonly RouteEntry[];
@@ -17,6 +18,13 @@ export function App({ routes = ROUTES }: AppProps): JSX.Element {
     () => window.location.hash,
     () => '',
   );
+  if (hash === RESUME_HREF) {
+    return (
+      <main id="app-root">
+        <ResumeDeck routes={routes} />
+      </main>
+    );
+  }
   const entry = routeForHash(routes, hash);
   if (entry) {
     return (

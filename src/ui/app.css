@@ -45,6 +45,26 @@ body {
   text-decoration: none;
 }
 
+.resume-deck {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 0 0 16px;
+}
+
+.resume-deck a {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid;
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
 .start-here {
   flex: none;
   font-weight: 600;

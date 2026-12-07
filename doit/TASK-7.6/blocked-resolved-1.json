@@ -1,0 +1,10 @@
+{
+  "spec": "SPEC-07",
+  "reason": "Assumption A-6 (used by R1.4 and SPEC-07) says a valid slot prior action has at most 9 entries in strictly ascending seat order. The app's own BB re-raise cards break both rules, so resumableDeck would reject every valid in-progress Advanced deck that holds one. That deck would never get a Resume entry, which contradicts AC#1/AC#2 for learners at level 5 and above. SPEC-07 also requires 'prior seat out of order' -> null, so implementing A-6 as written pins this defect in a test.",
+  "evidence": "src/core/deal/advanced-card.ts:75-84 bbReRaiseStory returns [...limpRound(SEATS UTG..SB) (8 entries), {seat:'BB',kind:'raise'}, ...limpers (1-3 entries, seats before BB)]: 10-12 entries, with seats repeating after BB (not ascending). src/core/deal/advanced-card.ts:130 uses it for spot BB re-raise. src/core/chart/chart.ts:62 has spotsOf('re-raise', [...OPENERS, 'SB', 'BB']). BB re-raise is not in EXCLUDED (src/core/deal/advanced-deal.ts:11-17), so it is in DRILLABLE_SPOTS. src/core/level/level.ts:15 puts 're-raise' at level 5, so buildAdvancedDeck can deal it once level 5 is unlocked. slotCard (src/core/deck/deck-record.ts:73-79) copies prior as-is into the slot. The layout sweep already has an 'Advanced drill BB re-raise card' state.",
+  "options": [
+    "(a) Recommended: amend A-6 so a prior is valid when it is an array of at most 12 {seat, kind} objects (exactly those keys) with seat in SEATS and kind in ACTION_KINDS. Drop the strict-ascending rule. The SPEC-07 'out of order' case becomes another single violation, e.g. an unknown seat or kind, or 13 entries. Rendering is still text nodes only, and work stays bounded.",
+    "(b) Amend A-6 to accept either a strictly ascending prior of at most 9 entries, or the BB re-raise shape for spot BB re-raise (8 ascending UTG..SB, then BB raise, then 1-3 ascending earlier seats that limped or completed).",
+    "(c) Keep A-6 and accept that decks with a BB re-raise card are not resumable. Record this as a known limitation in the spec and README."
+  ]
+}

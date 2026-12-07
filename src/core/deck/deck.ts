@@ -15,8 +15,9 @@ import {
 } from '../schedule/schedule';
 import type { DeckSize } from '../settings/settings';
 
-/** Where a deck card came from: due share, new card, or the soonest-due fill (REQ-025.1, .2). */
-export type DeckCardOrigin = 'due' | 'new' | 'soonest';
+/** Where a deck card came from: due share, new card, the soonest-due fill (REQ-025.1, .2), or a resumed deck's
+ *  slot (TASK-7.6 A-3). */
+export type DeckCardOrigin = 'due' | 'new' | 'soonest' | 'resumed';
 
 export interface BasicDeckCard extends BasicCard {
   /** cardKey(hand, null). */

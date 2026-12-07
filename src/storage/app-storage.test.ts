@@ -4,6 +4,7 @@ import { StrictMode, act, createElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { makeCard } from '../core/cards/cards';
+import { startDeckRecord, type DeckRecord } from '../core/deck/deck-record';
 import { buildAnswerRecord, type AnswerRecord } from '../core/record/answer-record';
 import { App } from '../ui/App';
 import { StorageGate } from '../ui/StorageGate';
@@ -312,4 +313,28 @@ it('a failed Reset clear switches to the in-memory store and shows the notice', 
     window.removeEventListener('error', onError);
     window.removeEventListener('unhandledrejection', onError);
   }
+});
+
+// TASK-7.6 SPEC-09 (A-2).
+it('the launch load includes the stored deck records', async () => {
+  const store = openProgressStore(new IDBFactory());
+  const a = startDeckRecord('basic', 20, AT, 1);
+  const b = { ...startDeckRecord('advanced', 10, AT, 2), status: 'finished', endedAt: AT + 1 };
+  await store.putDeck(a);
+  await store.putDeck(b as DeckRecord);
+  const loaded = await loadProgress(store);
+  expect(loaded.kind).toBe('loaded');
+  const decks = loaded.kind === 'loaded' ? loaded.progress.decks : [];
+  expect(decks).toEqual(await store.readDecks());
+  expect(decks).toEqual([a, b]);
+
+  const failure = new Error('decks unreadable');
+  const rejecting: ProgressStore = { ...store, readDecks: () => Promise.reject(failure) };
+  expect(await loadProgress(rejecting)).toEqual({ kind: 'unreadable', settingsReadable: true });
+  expect(console.error).toHaveBeenCalledWith('Progress could not be loaded', failure);
+
+  const memory = await loadProgress(createMemoryProgressStore());
+  expect(memory.kind === 'loaded' ? memory.progress.decks : undefined).toEqual([]);
+  const fallback = await createAppStorage(openProgressStore(undefined)).load();
+  expect(fallback.kind === 'unavailable' ? fallback.progress.decks : undefined).toEqual([]);
 });

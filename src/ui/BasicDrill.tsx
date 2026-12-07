@@ -2,6 +2,7 @@ import { useContext, useRef, useState, type JSX, type RefObject } from 'react';
 import type { HandClass } from '../core/chart/hand-class';
 import { BASIC_CARD_SET, dealRandomBasicCard, type BasicCard } from '../core/deal/basic-deal';
 import { buildBasicDeck, type BasicDeckCard } from '../core/deck/deck';
+import type { ResumableDeck } from '../core/deck/resume';
 import { gradeBasic } from '../core/grade/grade';
 import { clockSeed, createRandom, nextAppSeed } from '../core/random/random';
 import { basicReason } from '../core/reason/reason';
@@ -24,7 +25,11 @@ export interface BasicDrillProps {
   readonly seeds?: () => number;
   /** Test hook for deck mode (TASK-7.5 Q-2); the route deals DEFAULT_SETTINGS.deckSize cards. */
   readonly deckSize?: DeckSize;
+  /** Deck mode: the stored deck the screen's first deck continues (TASK-7.6). */
+  readonly resume?: BasicResume;
 }
+
+type BasicResume = Extract<ResumableDeck, { readonly mode: 'basic' }>;
 
 /** With `seed` or `hands` (test hooks): the seeded one-card stream, storing nothing. Otherwise (the route): a
  *  stored 20-card deck (TASK-7.15 D-5). */
@@ -33,11 +38,12 @@ export function BasicDrill({
   hands,
   seeds = nextAppSeed,
   deckSize,
+  resume,
 }: BasicDrillProps): JSX.Element {
   return seed !== undefined || hands !== undefined ? (
     <BasicStream seed={seed} hands={hands} />
   ) : (
-    <BasicDecks seeds={seeds} deckSize={deckSize} />
+    <BasicDecks seeds={seeds} deckSize={deckSize} resume={resume} />
   );
 }
 
@@ -45,9 +51,11 @@ export function BasicDrill({
 function BasicDecks({
   seeds,
   deckSize,
+  resume,
 }: {
   readonly seeds: () => number;
   readonly deckSize?: DeckSize;
+  readonly resume?: BasicResume;
 }): JSX.Element {
   const [deckNo, setDeckNo] = useState(0);
   const chain = useRef(Promise.resolve());
@@ -56,6 +64,7 @@ function BasicDecks({
       key={deckNo}
       seeds={seeds}
       deckSize={deckSize}
+      resume={deckNo === 0 ? resume : undefined}
       chain={chain}
       onAnother={() => setDeckNo((n) => n + 1)}
     />
@@ -65,11 +74,13 @@ function BasicDecks({
 function BasicDeck({
   seeds,
   deckSize,
+  resume,
   chain,
   onAnother,
 }: {
   readonly seeds: () => number;
   readonly deckSize?: DeckSize;
+  readonly resume?: BasicResume;
   readonly chain: RefObject<Promise<void>>;
   readonly onAnother: () => void;
 }): JSX.Element {
@@ -80,6 +91,7 @@ function BasicDeck({
     seeds,
     deckSize,
     chain,
+    resume,
   });
   const { card } = run;
 

@@ -247,6 +247,16 @@ saved the error is logged and the feedback still shows. When the last card is co
 set to `finished` with its end time; the unfinished-deck slot is left as written. Deck records are kept until a
 progress reset. `e2e/deck-storage.spec.ts` answers 3 cards, closes the page and reads the records back.
 
+While the unfinished-deck slot holds a valid deck whose record is in-progress, with at least one answer and at
+least one card left, Home shows a "Resume deck" link above the activities, described by the deck's mode and the
+cards left ("Advanced · 15 cards left", retry cards added so far included). It opens `#/resume`, which continues
+the same deck from the stored card list, retries and position (nothing is re-dealt) with the next unanswered
+card; the progress count and the summary include the answers given before closing. Home updates as you play, so
+it is right after Back to Home without a relaunch. The slot and its deck record are checked field by field on
+launch (`resumableDeck` in `src/core/deck/resume.ts`); an invalid slot is ignored, logged once and left in place.
+Opening a drill starts a new deck as before, which replaces the slot. `e2e/deck-resume.spec.ts` closes an Advanced
+deck after 5 answers, resumes it from Home at "5 / 20" and finishes it.
+
 The code lives in `src/storage/` behind the `ProgressStore` interface (`src/storage/progress-store.ts`),
 which `src/core/` never imports. Unit tests run against fake-indexeddb, and
 `e2e/storage-restart.spec.ts` saves progress, restarts the browser on the same profile and reads it back.

@@ -14,7 +14,13 @@ import {
   type AdvancedDeckCard,
   type BasicDeckCard,
 } from '../core/deck/deck';
-import { startDeckRecord, unfinishedDeckOf, type UnfinishedDeck } from '../core/deck/deck-record';
+import {
+  startDeckRecord,
+  unfinishedDeckOf,
+  type DeckRecord,
+  type UnfinishedDeck,
+} from '../core/deck/deck-record';
+import type { ResumableDeck } from '../core/deck/resume';
 import { addRetry, isWrong, playedCards, type DeckRetry } from '../core/deck/retry';
 import { gradeBasic } from '../core/grade/grade';
 import { createRandom } from '../core/random/random';
@@ -30,8 +36,10 @@ import { createAppStorage } from '../storage/app-storage';
 import { createMemoryProgressStore } from '../storage/memory-store';
 import { openProgressStore, type ProgressStore } from '../storage/progress-store';
 import { AdvancedDrill } from './AdvancedDrill';
+import { App } from './App';
 import { BasicDrill } from './BasicDrill';
 import { TAP_GUARD_MS } from './Feedback';
+import { ROUTES } from './routes';
 import { StorageGate } from './StorageGate';
 import { StoredAnswersContext } from './stored-answers';
 import { StoredProgressContext, StoredProgressProvider } from './stored-progress';
@@ -788,4 +796,127 @@ it('retry cards in a deck run', async () => {
     position: 0,
     retries: [],
   });
+}, 30_000);
+
+// TASK-7.6 SPEC-08: session tracking of the resumable deck and resumed-run edge cases.
+
+it('resuming a deck', async () => {
+  vi.spyOn(console, 'error').mockImplementation(() => undefined);
+  const memory = createMemoryProgressStore();
+  let failing = false;
+  const store: ProgressStore = {
+    ...memory,
+    addAnswer: (record) =>
+      failing ? Promise.reject(new Error('disk full')) : memory.addAnswer(record),
+    putDeck: vi.fn(memory.putDeck),
+    writeSlot: vi.fn(memory.writeSlot),
+  };
+  const held: { unfinished: ResumableDeck | null } = { unfinished: null };
+  function UnfinishedProbe(): null {
+    const { unfinished } = useContext(StoredProgressContext);
+    useEffect(() => {
+      held.unfinished = unfinished;
+    });
+    return null;
+  }
+  const seeds = seedsOf(1, 2, 3);
+  const routes = ROUTES.map((route) =>
+    route.id === 'basic' ? { ...route, Screen: () => <BasicDrill seeds={seeds} /> } : route,
+  );
+  history.replaceState(null, '', '/#/basic');
+  const el = mount(
+    inProvider(
+      store,
+      <>
+        <UnfinishedProbe />
+        <App routes={routes} />
+      </>,
+    ),
+  );
+  await settle();
+  const linkByText = (text: string) =>
+    [...el.querySelectorAll('a')].find((a) => a.textContent === text);
+  const detail = () => el.querySelector('#home-resume-detail')?.textContent;
+  const tierOfShown = () => {
+    const [a = '', b = ''] = shownCodes(el) as string[];
+    const suited = a.charAt(1) === b.charAt(1) ? 's' : 'o';
+    return TIER_NAMES[
+      tierOf(a.charAt(0) + b.charAt(0) + (a.charAt(0) === b.charAt(0) ? '' : suited))
+    ];
+  };
+  async function answerShown(): Promise<void> {
+    click(buttonByText(el, tierOfShown()));
+    await settle();
+    click(buttonByText(el, 'Continue'));
+    await settle();
+  }
+  async function open(text: string): Promise<void> {
+    click(linkByText(text));
+    await settle();
+  }
+
+  // After 1 answer and Back to Home, Home offers the deck without a relaunch.
+  await answerShown();
+  await open('Back to Home');
+  expect(el.querySelector('.resume-deck a')?.textContent).toBe('Resume deck');
+  expect(detail()).toBe('Basic · 19 cards left');
+
+  // Opening Basic drill again starts a new deck: no entry until it has an answer (Q-3).
+  await open('Basic drill');
+  await open('Back to Home');
+  expect(el.querySelector('.resume-deck')).toBeNull();
+  await open('Basic drill');
+  await answerShown();
+  await open('Back to Home');
+  expect(detail()).toBe('Basic · 19 cards left');
+  expect(held.unfinished?.record.id).toBe('deck-1767225600000-3');
+
+  // A resumed run writes no record or slot at mount.
+  vi.mocked(store.putDeck).mockClear();
+  vi.mocked(store.writeSlot).mockClear();
+  vi.mocked(Date.now).mockReturnValue(T + 5000);
+  await open('Resume deck');
+  expect(location.hash).toBe('#/resume');
+  expect(progressOf(el)?.textContent).toBe('1 / 20');
+  const deck3 = basicDeckOf(3);
+  expect(shownCodes(el)).toEqual(codesOf(deck3[1] as BasicDeckCard));
+  expect(store.putDeck).not.toHaveBeenCalled();
+  expect(store.writeSlot).not.toHaveBeenCalled();
+
+  // A failed answer write leaves the resumable deck unchanged.
+  const before = held.unfinished;
+  failing = true;
+  await answerShown();
+  failing = false;
+  expect(held.unfinished).toBe(before);
+  expect(held.unfinished?.position).toBe(1);
+  expect(store.writeSlot).not.toHaveBeenCalled();
+
+  // Played to the end: the finished record keeps its startedAt.
+  for (let i = 2; i < 20; i++) await answerShown();
+  expect(el.querySelector('h1')?.textContent).toBe('Deck complete');
+  expect(held.unfinished).toBeNull();
+  const decks = (await memory.readDecks()) as unknown as DeckRecord[];
+  expect(decks.find((d) => d.id === 'deck-1767225600000-3')).toEqual({
+    ...startDeckRecord('basic', 20, T, 3),
+    status: 'finished',
+    endedAt: T + 5000,
+  });
+
+  // Another deck after a resumed deck starts a new deck.
+  dispatchClick(buttonByText(el, 'Another deck'), 0);
+  await settle();
+  expect(progressOf(el)?.textContent).toBe('0 / 20');
+  // The resume screen's drill draws the app's seeds; the new deck starts now.
+  expect(await memory.readSlot('unfinishedDeck')).toMatchObject({
+    deckId: expect.stringMatching(/^deck-1767225605000-\d+$/) as unknown,
+    position: 0,
+  });
+
+  // #/resume with nothing to resume shows Home.
+  history.replaceState(null, '', '/#/resume');
+  const home = mount(inProvider(createMemoryProgressStore(), <App routes={routes} />));
+  expect(home.querySelector('h1')?.textContent).toBe('LimitFlash');
+  expect(home.querySelectorAll('nav[aria-label="Activities"] a')).toHaveLength(3);
+  expect(home.querySelector('.resume-deck')).toBeNull();
 }, 30_000);

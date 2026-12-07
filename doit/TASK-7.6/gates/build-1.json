@@ -1,0 +1,76 @@
+{
+  "task": "TASK-7.6",
+  "phase": "build",
+  "run": 1,
+  "result": "PASS",
+  "changed_lines": 1400,
+  "changed_files": [
+    "README.md",
+    "e2e/deck-resume.spec.ts",
+    "e2e/layout-sweep.spec.ts",
+    "src/core/deck/deck.ts",
+    "src/core/deck/resume.test.ts",
+    "src/core/deck/resume.ts",
+    "src/storage/app-storage.test.ts",
+    "src/storage/app-storage.ts",
+    "src/ui/AdvancedDrill.tsx",
+    "src/ui/App.tsx",
+    "src/ui/BasicDrill.tsx",
+    "src/ui/Home.tsx",
+    "src/ui/ResumeDeck.tsx",
+    "src/ui/StorageGate.tsx",
+    "src/ui/app.css",
+    "src/ui/deck-drill.test.tsx",
+    "src/ui/deck-resume.acceptance.test.tsx",
+    "src/ui/deck-run.ts",
+    "src/ui/routes.ts",
+    "src/ui/stored-progress.tsx"
+  ],
+  "checks": [
+    {
+      "name": "test command",
+      "status": "pass",
+      "detail": "$ npm test\nexit 0\n------|-------------------\nAll files          |   99.12 |    97.05 |   99.21 |   99.66 |                   \n core/chart        |     100 |    92.15 |     100 |     100 |                   \n  chart.ts         |     100 |    91.48 |     100 |     100 | 118,124,150-151   \n core/deck         |     100 |    99.44 |     100 |     100 |                   \n  deck-summary.ts  |     100 |    94.44 |     100 |     100 | 88                \n core/record       |     100 |    98.95 |     100 |     100 |                   \n  answer-record.ts |     100 |    98.93 |     100 |     100 | 84                \n core/schedule     |     100 |    96.36 |     100 |     100 |                   \n  schedule.ts      |     100 |    96.36 |     100 |     100 | 31,96             \n pwa               |     100 |     87.5 |     100 |     100 |                   \n  ...ice-worker.ts |     100 |     87.5 |     100 |     100 | 22                \n storage           |   97.72 |    93.27 |   97.67 |    98.7 |                   \n  app-storage.ts   |   95.83 |    97.22 |     100 |   95.45 | 117-118           \n  memory-store.ts  |     100 |    83.33 |     100 |     100 | 29-37             \n  ...ress-store.ts |   96.72 |     87.5 |   95.74 |   99.06 | 160               \n ui                |    98.2 |    94.56 |   98.83 |   99.55 |                   \n  ...ncedDrill.tsx |   98.41 |    96.96 |     100 |     100 | 300               \n  Feedback.tsx     |   97.67 |    96.29 |     100 |     100 | 87                \n  Home.tsx         |     100 |    93.75 |     100 |     100 | 29                \n  ...nPractice.tsx |   94.73 |    76.66 |     100 |     100 | 48-80,88,118-173  \n  StorageGate.tsx  |   97.61 |    89.47 |     100 |     100 | 52,123            \n  TableDiagram.tsx |     100 |       90 |     100 |     100 | 7                 \n  deck-run.ts      |     100 |    97.22 |     100 |     100 | 101               \n  deck-view.tsx    |   91.66 |    95.45 |    92.3 |   95.23 | 54                \n  ...-progress.tsx |   91.66 |      100 |   85.71 |      90 | 28                \n-------------------|---------|----------|---------|---------|-------------------\n\n=============================== Coverage summary ===============================\nStatements   : 99.12% ( 1695/1710 )\nBranches     : 97.05% ( 1053/1085 )\nFunctions    : 99.21% ( 505/509 )\nLines        : 99.66% ( 1477/1482 )\n================================================================================\n(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:\n  - import \"./tools/pwa/install-plugin\" without a file extension (vite.config.ts:3:31). Add the file extension\n  - import \"./tools/pwa/precache-plugin\" without a file extension (vite.config.ts:4:32). Add the file extension\n  - import \"./app-icons\" without a file extension (tools/pwa/install-plugin.ts:2:53). Add the file extension\nSet `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.\n"
+    },
+    {
+      "name": "lint command",
+      "status": "pass",
+      "detail": "$ npm run lint\nexit 0\n\n> limitflash@0.1.0 lint\n> eslint . --max-warnings 0 && prettier --check .\n\nChecking formatting...\nAll matched files use Prettier code style!\n"
+    },
+    {
+      "name": "typecheck command",
+      "status": "pass",
+      "detail": "$ npm run typecheck\nexit 0\n\n> limitflash@0.1.0 typecheck\n> tsc -p tsconfig.json\n\n"
+    },
+    {
+      "name": "spec unchanged",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "scope budget (lines)",
+      "status": "warn",
+      "detail": "1400 changed lines vs budget 1250 (fail above 2500)"
+    },
+    {
+      "name": "scope budget (files)",
+      "status": "pass",
+      "detail": "20 files vs budget 22"
+    },
+    {
+      "name": "files outside spec",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "all changes listed in changes.md",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "tests locked",
+      "status": "pass",
+      "detail": "2 acceptance test file(s) locked; 170 test files snapshotted"
+    }
+  ]
+}

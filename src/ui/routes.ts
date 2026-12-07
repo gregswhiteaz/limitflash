@@ -21,6 +21,8 @@ export const ROUTES: readonly RouteEntry[] = [
 ];
 
 export const HOME_HREF = '#/';
+/** The Resume deck screen (TASK-7.6 A-4): handled by App, not a ROUTES entry. */
+export const RESUME_HREF = '#/resume';
 
 export function hrefFor(entry: Pick<RouteEntry, 'path'>): string {
   return `#${entry.path}`;

@@ -7,6 +7,7 @@ import {
   type DeckRecord,
   type UnfinishedDeck,
 } from '../core/deck/deck-record';
+import { resumableOf, type ResumableDeck } from '../core/deck/resume';
 import { addRetry, isWrong, playedCards, type DeckRetry } from '../core/deck/retry';
 import type { AnswerRecord } from '../core/record/answer-record';
 import { cardKey, scheduleAnswer } from '../core/schedule/schedule';
@@ -30,6 +31,7 @@ const logDeckError = (error: unknown): void => {
  * Inside a StorageGate it stores the deck record and the unfinished-deck slot, and stores each answer record
  * before its feedback shows (REQ-028.1); the schedule and slot writes follow in the background, all on one serial
  * chain. Outside one it stores nothing (A-7). Continuing the last card stores the record as finished (TASK-7.4).
+ * With `resume` it continues that stored deck at its position and writes nothing at mount (TASK-7.6 A-5).
  */
 export function useDeckRun<C extends BasicDeckCard | AdvancedDeckCard, P>(options: {
   readonly mode: DeckMode;
@@ -40,6 +42,8 @@ export function useDeckRun<C extends BasicDeckCard | AdvancedDeckCard, P>(option
   readonly deckSize?: DeckSize;
   /** The write chain shared by consecutive decks of one drill screen (TASK-7.4 D-4); default: the deck's own. */
   readonly chain?: RefObject<Promise<void>>;
+  /** A stored deck of the same mode to continue instead of building one (TASK-7.6); read once. */
+  readonly resume?: ResumableDeck;
 }): {
   readonly record: DeckRecord;
   readonly card: C;
@@ -61,8 +65,8 @@ export function useDeckRun<C extends BasicDeckCard | AdvancedDeckCard, P>(option
   /** The deck's answer records: its earlier ones from the session, then each this mount accepted (TASK-7.4 A-1). */
   readonly answers: readonly AnswerRecord[];
 } {
-  const { mode, build, seeds, deckSize = DEFAULT_SETTINGS.deckSize } = options;
-  const { store, schedules, recordAnswer } = useContext(StoredProgressContext);
+  const { mode, build, seeds, deckSize = DEFAULT_SETTINGS.deckSize, resume } = options;
+  const { store, schedules, recordAnswer, noteDeck } = useContext(StoredProgressContext);
   const session = useContext(StoredAnswersContext);
   const start = () => {
     const seed = seeds();
@@ -71,11 +75,23 @@ export function useDeckRun<C extends BasicDeckCard | AdvancedDeckCard, P>(option
       record: startDeckRecord(mode, deckSize, now, seed),
       cards: build(seed, now, deckSize),
       seed,
+      resumed: false,
     };
   };
-  const [deck] = useState(start);
-  const [retries, setRetries] = useState<readonly DeckRetry<C>[]>([]);
-  const [index, setIndex] = useState(0);
+  const [deck] = useState(() =>
+    resume === undefined
+      ? start()
+      : {
+          record: resume.record,
+          cards: resume.cards as readonly C[],
+          seed: resume.seed,
+          resumed: true,
+        },
+  );
+  const [retries, setRetries] = useState<readonly DeckRetry<C>[]>(
+    () => (resume?.retries ?? []) as readonly DeckRetry<C>[],
+  );
+  const [index, setIndex] = useState(resume?.position ?? 0);
   const [ended, setEnded] = useState(false);
   const [pick, setPick] = useState<P | undefined>();
   const [own, setOwn] = useState<readonly AnswerRecord[]>([]);
@@ -91,13 +107,15 @@ export function useDeckRun<C extends BasicDeckCard | AdvancedDeckCard, P>(option
 
   // Same values on a repeat run (StrictMode), so the writes are idempotent.
   useEffect(() => {
-    if (store === null) return;
+    if (store === null || deck.resumed) return;
     const { record, cards } = deck;
+    // A new deck replaces the slot, so there is nothing to resume until it has an answer (Q-3).
+    noteDeck(null);
     chain.current = chain.current
       .then(() => store.putDeck(record))
       .then(() => writeSlot(store, unfinishedDeckOf(record, cards, 0)))
       .catch(logDeckError);
-  }, [chain, deck, store]);
+  }, [chain, deck, store, noteDeck]);
 
   const played = playedCards(deck.cards, retries);
   const retry = retries.some((r) => r.index === index);
@@ -117,7 +135,7 @@ export function useDeckRun<C extends BasicDeckCard | AdvancedDeckCard, P>(option
       return;
     }
     saving.current = true;
-    const { record, cards } = deck;
+    const { record, cards, seed } = deck;
     const position = index + 1;
     const previous = schedules.get(cardKey(answered.hand, answered.spot));
     chain.current = chain.current
@@ -131,6 +149,7 @@ export function useDeckRun<C extends BasicDeckCard | AdvancedDeckCard, P>(option
             retry ? null : scheduleAnswer(previous, answered.grade, answered.answeredAt),
           );
           show();
+          noteDeck(resumableOf(record, seed, cards, nextRetries, position));
           if (!retry) await storeSchedule(store, answered);
           await writeSlot(store, unfinishedDeckOf(record, cards, position, nextRetries));
         },

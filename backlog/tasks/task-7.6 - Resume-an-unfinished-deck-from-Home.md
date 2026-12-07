@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T10:41:00Z'
+updated_date: '2026-12-07T10:43:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -83,4 +83,6 @@ From TASK-7.4 (Q-2): a finished deck leaves the unfinished slot at position 20/2
 From TASK-7.5 (Q-3): slot retries = [{ index, key, cards, prior }] (index = played position; cards stays the base deck; position counts played cards). On resume validate: ascending, in range, at most 5, valid key and codes for the hand.
 
 Autopilot: Q-1..Q-3 auto-accepted (recommended), see doit/TASK-7.6/qa.md. Layout-sweep append unlocked under its owners.
+
+Recorded deviation DEV-1 (autopilot): stored prior validation is structural only (≤12 {seat,kind} entries, known seat/kind, no ordering), because BB re-raise priors are 10–12 entries with repeated seats; A-6's ordering rule would have blocked resuming those decks. See doit/TASK-7.6/fix-brief.md.
 <!-- SECTION:NOTES:END -->

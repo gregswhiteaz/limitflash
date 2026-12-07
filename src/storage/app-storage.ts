@@ -13,6 +13,8 @@ export interface LoadedProgress {
   readonly levels: StoredValue | undefined;
   readonly highestRank: StoredValue | undefined;
   readonly unfinishedDeck: StoredValue | undefined;
+  /** The stored deck records, unvalidated (TASK-7.6 A-2). */
+  readonly decks: readonly StoredValue[];
   readonly settings: Settings;
 }
 
@@ -31,6 +33,7 @@ const EMPTY_PROGRESS: LoadedProgress = {
   levels: undefined,
   highestRank: undefined,
   unfinishedDeck: undefined,
+  decks: [],
   settings: DEFAULT_SETTINGS,
 };
 
@@ -44,17 +47,34 @@ export async function loadProgress(store: ProgressStore): Promise<StorageState> 
       console.error(LOAD_FAILED, error);
       return { kind: 'unavailable', progress: EMPTY_PROGRESS };
     }
-    const [answers, schedules, lessonTicks, levels, highestRank, unfinishedDeck, rawSettings] =
-      await Promise.allSettled([
-        store.readAnswers(),
-        store.readEntries('schedules'),
-        store.readEntries('lessonTicks'),
-        store.readSlot('levels'),
-        store.readSlot('highestRank'),
-        store.readSlot('unfinishedDeck'),
-        store.readSlot('settings'),
-      ]);
-    for (const read of [answers, schedules, lessonTicks, levels, highestRank, unfinishedDeck]) {
+    const [
+      answers,
+      schedules,
+      lessonTicks,
+      levels,
+      highestRank,
+      unfinishedDeck,
+      decks,
+      rawSettings,
+    ] = await Promise.allSettled([
+      store.readAnswers(),
+      store.readEntries('schedules'),
+      store.readEntries('lessonTicks'),
+      store.readSlot('levels'),
+      store.readSlot('highestRank'),
+      store.readSlot('unfinishedDeck'),
+      store.readDecks(),
+      store.readSlot('settings'),
+    ]);
+    for (const read of [
+      answers,
+      schedules,
+      lessonTicks,
+      levels,
+      highestRank,
+      unfinishedDeck,
+      decks,
+    ]) {
       if (read.status === 'rejected') console.error(LOAD_FAILED, read.reason);
     }
     const validAnswers =
@@ -70,7 +90,8 @@ export async function loadProgress(store: ProgressStore): Promise<StorageState> 
       lessonTicks.status === 'rejected' ||
       levels.status === 'rejected' ||
       highestRank.status === 'rejected' ||
-      unfinishedDeck.status === 'rejected'
+      unfinishedDeck.status === 'rejected' ||
+      decks.status === 'rejected'
     ) {
       return { kind: 'unreadable', settingsReadable: settings !== null };
     }
@@ -88,6 +109,7 @@ export async function loadProgress(store: ProgressStore): Promise<StorageState> 
         levels: levels.value,
         highestRank: highestRank.value,
         unfinishedDeck: unfinishedDeck.value,
+        decks: decks.value,
         settings: settings ?? DEFAULT_SETTINGS,
       },
     };
