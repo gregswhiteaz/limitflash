@@ -1,11 +1,11 @@
 ---
 id: TASK-7.5
 title: Retry a card I got wrong later in the same deck
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T10:11:00Z'
+updated_date: '2026-12-07T10:12:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -17,6 +17,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-63
 parent_task_id: TASK-7
 priority: high
 type: feature
@@ -98,3 +99,9 @@ Recorded deviation DEV-1 (autopilot): retry list uses class 'retry-cards' only (
 
 Build: retry flag (record v2, DB v2 migration), countedAnswers selector, retry placement/cap/seeded suits, slot retries, summary 'Retry cards', levels via selector, deckSize test hook, locked re-pins, one e2e (deck-retry), sweep state, README; DEV-1 applied; gate PASS; full e2e 52 s. basic-drill-seed re-pin also walks deck 2's retry (deck 2's first card is Wrong under the tier cycle) — expected values only.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Wrong deck cards (time-outs included) now return once as a retry after 3 other cards or at the end, max 5 per deck, never a retry of a retry; total grows; retries are stored with retry:true, never touch the Leitner box, and are excluded from every counted figure via one countedAnswers selector. Summary lists them under 'Retry cards'. Verified: npm test 512/512, e2e 352 passed/0 failed, judge r1 PASS 20/20, v1->v2 browser migration kept all data. Review: 1 NIT, security none. Assumptions to review: Q-1 record v2 plus IndexedDB v2 (the DB version cannot be lowered), Q-2 deckSize test hook, Q-3 slot retries format, Q-4 AC#8 reworded, Q-5 Retry cards section; DEV-1 retry list uses class retry-cards only. Risks: TASK-7.6 must validate slot retries on read; e2e uses 20-card deck until TASK-7.13.
+<!-- SECTION:FINAL_SUMMARY:END -->
