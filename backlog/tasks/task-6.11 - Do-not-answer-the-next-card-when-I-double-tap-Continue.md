@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-07T04:19:00Z'
-updated_date: '2026-12-07T04:40:00Z'
+updated_date: '2026-12-07T04:45:00Z'
 labels:
   - follow-up
   - dream-limit-flash
@@ -27,13 +27,13 @@ Found while specifying TASK-6.10 (doc-50), which guards the feedback against a d
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given a Basic drill card showing feedback, When I double-click Continue (second click within about 500 ms of the next card appearing), Then the next card is dealt once and is NOT answered by the second click
-- [ ] #2 Given a lesson practice card showing feedback (including the 4th to 5th card), When I double-click Continue, Then the next card appears unanswered and the position and record count advance by one only
-- [ ] #3 Given an Advanced drill card showing feedback, When I double-click Continue, Then the next card is not answered by the second click (first confirm in a browser whether the layout lets it happen; if it cannot, record that in the task and pin it with a test)
-- [ ] #4 Given a new card was just shown, When I tap an answer after the window (about 500 ms) has passed, Then it is answered normally, exactly once
-- [ ] #5 Given a new card was just shown, When I answer with the keyboard (Tab to an answer, Enter or Space) at once, Then it answers immediately and is never delayed
-- [ ] #6 The guard has a unit test with fake timers at the card-view level (499/500 ms boundary, pointer vs keyboard) and one real-browser e2e double-click on Continue in Chromium and WebKit that fails without the fix
-- [ ] #7 The TASK-6.10 answer-side guard, grading, answer records and lesson ticks are unchanged and written once; locked tests stay green and any added e2e cost is stated
+- [x] #1 Given a Basic drill card showing feedback, When I double-click Continue (second click within about 500 ms of the next card appearing), Then the next card is dealt once and is NOT answered by the second click
+- [x] #2 Given a lesson practice card showing feedback (including the 4th to 5th card), When I double-click Continue, Then the next card appears unanswered and the position and record count advance by one only
+- [x] #3 Given an Advanced drill card showing feedback, When I double-click Continue, Then the next card is not answered by the second click (first confirm in a browser whether the layout lets it happen; if it cannot, record that in the task and pin it with a test)
+- [x] #4 Given a new card was just shown, When I tap an answer after the window (about 500 ms) has passed, Then it is answered normally, exactly once
+- [x] #5 Given a new card was just shown, When I answer with the keyboard (Tab to an answer, Enter or Space) at once, Then it answers immediately and is never delayed
+- [x] #6 The guard has a unit test with fake timers at the card-view level (499/500 ms boundary, pointer vs keyboard) and one real-browser e2e double-click on Continue in Chromium and WebKit that fails without the fix
+- [x] #7 The TASK-6.10 answer-side guard, grading, answer records and lesson ticks are unchanged and written once; locked tests stay green and any added e2e cost is stated
 <!-- AC:END -->
 
 ## Implementation Plan

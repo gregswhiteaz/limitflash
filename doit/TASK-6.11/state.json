@@ -5,13 +5,24 @@
   "base_commit": "baf943d315bca5be8fdc3fed1eaff2cb1119af36",
   "started": "2026-12-06T21:25:05",
   "review_round": 1,
-  "judge_round": 0,
+  "judge_round": 1,
   "sendbacks": 0,
   "gate_runs": 2,
   "questions": 0,
   "assumptions": 0,
   "escalations": 0,
-  "item_failures": {},
+  "item_failures": {
+    "SPEC-01": 0,
+    "SPEC-02": 0,
+    "SPEC-03": 0,
+    "SPEC-04": 0,
+    "SPEC-05": 0,
+    "SPEC-06": 0,
+    "SPEC-07": 0,
+    "SPEC-08": 0,
+    "SPEC-09": 0,
+    "SPEC-10": 0
+  },
   "locked_tests": {
     "e2e/continue-double-tap.spec.ts": "6d566b605175fc62a373a2a010e68647d1afd30921c067c17c8e1eace012dbd8",
     "src/ui/continue-tap-guard.test.tsx": "545c422590aa9f046aaf2675e476630cd779a8088667245ee41734ec03c44600"
@@ -648,5 +659,8 @@
   "spec_sha256": "ac0f98ecd544ea64b985cab5f3e54bcf46a98d4f6419d4dc7c7c5c57caf50bb9",
   "review_findings": {
     "1": 0
+  },
+  "judge_results": {
+    "1": "PASS"
   }
 }
