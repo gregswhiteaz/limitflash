@@ -1,0 +1,11 @@
+{"reviewer":"code","round":1,
+"rubric":[
+{"item":"SPEC-01 correctness","result":"pass"},{"item":"SPEC-01 test strength","result":"pass"},
+{"item":"SPEC-02 correctness","result":"pass"},{"item":"SPEC-02 test strength","result":"pass"},
+{"item":"SPEC-03 correctness","result":"pass"},{"item":"SPEC-03 test strength","result":"pass"},
+{"item":"SPEC-04 gates and additions-only","result":"pass"},
+{"item":"scope","result":"pass"},{"item":"concision","result":"pass"},{"item":"clarity","result":"pass"}],
+"findings":[
+{"fingerprint":"e2e/layout-sweep.spec.ts:unused-scale-return","severity":"MINOR","file":"e2e/layout-sweep.spec.ts","line":2397,"issue":"radioPixels returns `scale` but no caller reads it.","evidence":"Only `ring` and `centre` are destructured at the call site.","fix":"Drop `scale` from the return type and value."},
+{"fingerprint":"e2e/layout-sweep.spec.ts:line-budget-128-vs-80","severity":"NIT","file":"e2e/layout-sweep.spec.ts","line":2207,"issue":"128 changed lines vs a budget of 80 (gate warns, under the 160 fail line). The overage is the helper plus per-size bounding-box checks, and it is justified by the clip-rounding deviation.","evidence":"The gate reports 128 lines; css is 18, e2e 110.","fix":"None required."}],
+"summary":"CSS matches D-1: appearance none, 2px --text-muted ring, checked --chart-line ring and dot, forced-colors falls back to appearance auto, and only var() is used outside :root. Targets are checked at 44x44 per radio. I reran the new state, and it passes in all 6 projects. With the original CSS restored it fails in all 6, at 1.79 in Chromium and 1.18 in WebKit, which are the spec's red values. The helper's DPR scaling (image.width over clip width), edge offsets and WCAG maths are correct, and the whole-CSS-px clip is sound for subpixel layout. The sweep diff is additions only. No new CI jobs or files, so Lean CI holds. The focus ring is the UA outline (spec edge case, covered by axe), and no pixel assertion covers it."}

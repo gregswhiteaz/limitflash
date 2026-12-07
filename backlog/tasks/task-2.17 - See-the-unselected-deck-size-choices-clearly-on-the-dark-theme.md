@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-07T21:46:00Z'
-updated_date: '2026-12-07T22:37:00Z'
+updated_date: '2026-12-07T22:41:00Z'
 labels:
   - follow-up
   - dream-limit-flash
@@ -43,4 +43,6 @@ Full spec: doit/TASK-2.17/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Autopilot: Q-1 auto-accepted (recommended), see doit/TASK-2.17/qa.md.
+
+Build: custom CSS radios (2px --text-muted ring, --chart-line selected ring+dot, forced-colors native fallback); appended sweep state with pixel-contrast helper (red before fix, green after in 6 projects); helper samples from a whole-px page clip (recorded deviation); gate PASS (128 lines vs 80, warning).
 <!-- SECTION:NOTES:END -->
