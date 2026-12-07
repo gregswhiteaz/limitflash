@@ -295,6 +295,12 @@
       "event": "unlock",
       "file": "e2e/layout-sweep.spec.ts",
       "reason": "TASK-6.11 Q-1: answer via press('Enter') at :508; no assertion change"
+    },
+    {
+      "t": "2026-12-06T22:31:05",
+      "event": "unlock",
+      "file": "e2e/layout-sweep.spec.ts",
+      "reason": "TASK-3.6: additive only \u2014 4 lesson 2/3 states"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-4.1",
@@ -321,6 +327,7 @@
     "e2e/layout-sweep.spec.ts",
     "e2e/smoke.spec.ts",
     "src/ui/BasicDrill.test.tsx",
+    "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",

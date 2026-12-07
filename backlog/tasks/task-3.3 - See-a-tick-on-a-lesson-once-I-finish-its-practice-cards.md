@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T04:36:00Z'
+updated_date: '2026-12-07T05:31:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -83,6 +83,8 @@ Build: lesson ticks {lessonId, completedAt} saved after the 5th answer (first co
 Follow-up created: TASK-6.10 (double-tap on an answer skips the feedback; shared Feedback component).
 
 TASK-6.11 Q-1 (auto-accepted): locked e2e click(s) right after Continue switched to press('Enter') so the answer tap guard adds no CI time; no assertion changed.
+
+TASK-3.6: locked test(s) unlocked for lessons 2-3 (re-pins / additive sweep states); no check dropped.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

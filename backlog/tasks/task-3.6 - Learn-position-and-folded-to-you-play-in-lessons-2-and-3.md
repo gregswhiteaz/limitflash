@@ -1,10 +1,11 @@
 ---
 id: TASK-3.6
 title: Learn position and folded-to-you play in lessons 2 and 3
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T06:02:00Z'
+updated_date: '2026-12-07T05:31:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -69,3 +70,15 @@ Plan key: E03-S06 · Dream: limit-flash
 - [ ] #8 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #9 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Lessons 2 and 3 as data (seat part, 4 pages each), content test coverage
+2. Advanced lesson practice dealer (scope per lesson, no repeated card key, ignores levels)
+3. Mode-aware LessonPractice (Basic unchanged, Advanced via AdvancedCardView/AdvancedFeedback)
+4. Property test, component tests, one e2e journey, 4 sweep states, locked re-pins, README
+5. Gates
+
+Full spec: doit/TASK-3.6/spec.md
+<!-- SECTION:PLAN:END -->
