@@ -5,13 +5,35 @@
   "base_commit": "9dd9be824c04e4e4f11bd88f91bfd1d831bce845",
   "started": "2026-12-07T00:20:36",
   "review_round": 1,
-  "judge_round": 0,
+  "judge_round": 1,
   "sendbacks": 0,
   "gate_runs": 2,
   "questions": 0,
   "assumptions": 0,
   "escalations": 0,
-  "item_failures": {},
+  "item_failures": {
+    "SPEC-01": 0,
+    "SPEC-02": 0,
+    "SPEC-03": 0,
+    "SPEC-04": 0,
+    "SPEC-05": 0,
+    "SPEC-06": 0,
+    "SPEC-07": 0,
+    "SPEC-08": 0,
+    "SPEC-09": 0,
+    "SPEC-10": 0,
+    "SPEC-11": 0,
+    "SPEC-12": 0,
+    "SPEC-13": 0,
+    "SPEC-14": 0,
+    "SPEC-15": 0,
+    "SPEC-16": 0,
+    "SPEC-17": 0,
+    "SPEC-18": 0,
+    "SPEC-19": 0,
+    "SPEC-20": 0,
+    "SPEC-21": 0
+  },
   "locked_tests": {
     "e2e/deck-storage.spec.ts": "3d627663900b6e8f0380273e18d592090b31031f4f7e764d1281c3d56a2403c4",
     "src/ui/deck-drill.acceptance.test.tsx": "4a9c25eee8eaa7b076bef857cdb40cae9289a43f27ec53a15aa26cd7a698da75"
@@ -778,5 +800,8 @@
   "spec_sha256": "15b57a7fbd560007cf5a433ca029c49eedf72d5bc4303a96485305ec131ea790",
   "review_findings": {
     "1": 0
+  },
+  "judge_results": {
+    "1": "PASS"
   }
 }

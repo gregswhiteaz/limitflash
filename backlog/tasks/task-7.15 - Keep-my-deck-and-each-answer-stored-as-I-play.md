@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:30:00Z'
-updated_date: '2026-12-07T07:46:00Z'
+updated_date: '2026-12-07T07:52:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -51,22 +51,22 @@ Plan key: E07-S16 · Dream: limit-flash
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given a deck has started, When the deck record is read from storage, Then it holds a deck id, mode Advanced (or Basic), deck size 20, the start time, no end time and status in progress [REQ-057.1]
-- [ ] #2 Given a deck in progress, When the learner answers a card, Then the answer record holding the deck's id is stored before the feedback is shown (storage write observed completing before the feedback renders) [REQ-028.1, REQ-042.4]
-- [ ] #3 Given a deck in progress with 3 cards answered, When the page is closed and the stored answers are read, Then all 3 answer records are present with the deck's id [REQ-028.1, REQ-042.4]
-- [ ] #4 Given level 1 has 44 Correct of its last 50 counted Advanced answers stored and a deck in progress, When the learner answers one more level-1 card Correct in the same session, Then the stored answers are refreshed after that stored answer (not only the launch snapshot of TASK-5.7's StoredAnswersContext) and the next Advanced deck built in that session is dealt with level 2 unlocked; the current deck's cards do not change [REQ-019.3]
+- [x] #1 Given a deck has started, When the deck record is read from storage, Then it holds a deck id, mode Advanced (or Basic), deck size 20, the start time, no end time and status in progress [REQ-057.1]
+- [x] #2 Given a deck in progress, When the learner answers a card, Then the answer record holding the deck's id is stored before the feedback is shown (storage write observed completing before the feedback renders) [REQ-028.1, REQ-042.4]
+- [x] #3 Given a deck in progress with 3 cards answered, When the page is closed and the stored answers are read, Then all 3 answer records are present with the deck's id [REQ-028.1, REQ-042.4]
+- [x] #4 Given level 1 has 44 Correct of its last 50 counted Advanced answers stored and a deck in progress, When the learner answers one more level-1 card Correct in the same session, Then the stored answers are refreshed after that stored answer (not only the launch snapshot of TASK-5.7's StoredAnswersContext) and the next Advanced deck built in that session is dealt with level 2 unlocked; the current deck's cards do not change [REQ-019.3]
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
-- [ ] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
-- [ ] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
-- [ ] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
-- [ ] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
-- [ ] #6 No new request to another origin is added [REQ-049.1]
-- [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
-- [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+- [x] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [x] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [x] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [x] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [x] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [x] #6 No new request to another origin is added [REQ-049.1]
+- [x] #7 README or docs updated when a command, setting or behaviour visible to the user changes
+- [x] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
 
 ## Implementation Plan
