@@ -541,6 +541,14 @@ const SWEEP_STATES: readonly SweepState[] = [
       await page.goto('/');
       await expect(page.getByRole('heading', { level: 1, name: 'LimitFlash' })).toBeVisible();
     },
+    // TASK-9.7 AC#1, AC#4: a fresh install shows the rank Novice, in view with every entry at each width.
+    check: async (page, name) => {
+      const rank = page.locator('strong[data-part="rank"]');
+      await expect(rank, name).toHaveText('Novice');
+      await expect(rank, name).toBeVisible();
+      await expectInView(page, 'strong[data-part="rank"]', name);
+      await expectInView(page, 'nav[aria-label="Activities"] a', name);
+    },
   },
   {
     name: 'Home, Start here',
@@ -597,6 +605,9 @@ const SWEEP_STATES: readonly SweepState[] = [
         'Progress',
         'Settings',
       ]);
+      // TASK-9.7 AC#4: the rank stays in view at every width beside the widest Home entry list.
+      await expect(page.locator('strong[data-part="rank"]')).toHaveText('Novice');
+      await expectInView(page, 'strong[data-part="rank"]', 'Home with seven stub activities');
     },
     check: (page, name) => expectInView(page, 'nav[aria-label="Activities"] a', name),
   },
@@ -1257,6 +1268,8 @@ const SWEEP_STATES: readonly SweepState[] = [
         name,
       ).toHaveAccessibleDescription('Basic · 19 cards left');
       await expectInView(page, '.resume-deck a', name);
+      await expectInView(page, 'strong[data-part="rank"]', name);
+      await expectInView(page, 'nav[aria-label="Activities"] a', name);
     },
   },
   {

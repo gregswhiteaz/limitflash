@@ -54,6 +54,10 @@ Home marks Learn "Start here" (announced as the Learn link's description) until 
 lesson is completed. It is derived from the session's stored answers and lesson ticks, so nothing extra is
 stored and a progress reset brings it back.
 
+Under the title, Home shows "Current rank:" with the same readiness rank as Progress (`rankOf` over the session's
+stored answers; Novice on a fresh install). It updates with every recorded answer, so it is current when you return
+Home after a deck.
+
 Each `ROUTES` entry must be one of the seven REQ-010.1 activities listed in `ACTIVITIES` (Learn, Basic drill,
 Advanced drill, Focus drill, Chart, Progress, Settings), with the same label and `order` equal to its position
 there; otherwise `routeTableErrors`, run by `src/ui/route-table.test.ts`, fails the build and names the entry.
