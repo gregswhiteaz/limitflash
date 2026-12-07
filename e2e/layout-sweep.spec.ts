@@ -2015,6 +2015,61 @@ const SWEEP_STATES: readonly SweepState[] = [
       await expectInView(page, '.feedback-continue', name);
     },
   },
+  {
+    // TASK-9.10: the tallest summary above the actions: a 2-line level notice and two rank changes.
+    name: 'Deck summary with level 6 unlocked, two rank changes and 5 retry cards',
+    open: async (page) => {
+      const records = Array.from({ length: 25 }, (_, i) =>
+        buildAnswerRecord({
+          mode: 'advanced',
+          hand: 'AA',
+          cards: dealBasicCard(createRandom(i), 'AA').cards,
+          spot: { seat: 'UTG', situation: 'unopened' },
+          answer: i < 20 ? 'raise' : 'fold',
+          answerMs: 1000 + i * 100,
+          answeredAt: 0,
+          deckId: 'deck-0-0',
+          lessonId: null,
+          retry: i >= 20,
+        }),
+      );
+      await page.setContent(
+        screenFixtureHtml(
+          createElement(
+            Fragment,
+            null,
+            createElement('a', { className: 'back-link', href: '#/' }, 'Back to Home'),
+            createElement(DeckSummary, {
+              answered: 25,
+              total: 25,
+              records,
+              unlocked: [6],
+              rankChanges: [
+                { from: 'casino-ready', to: 'apprentice' },
+                { from: 'apprentice', to: 'casino-ready' },
+              ],
+              onAnother: (): void => undefined,
+            }),
+          ),
+        ),
+      );
+      await expect(page.getByRole('heading', { level: 1, name: 'Deck complete' })).toBeVisible();
+    },
+    check: async (page, name) => {
+      const changes = page.locator('[data-part="rank-change"]');
+      await expect(changes, name).toHaveText([
+        'Rank: Casino-ready → Apprentice',
+        'Rank: Apprentice → Casino-ready',
+      ]);
+      for (let i = 0; i < 2; i++) await expect(changes.nth(i), name).toBeVisible();
+      await expect(
+        page.getByText('Level 6 unlocked: blind-defence-early, blind-defence', { exact: true }),
+        name,
+      ).toBeVisible();
+      await expect(page.locator('ul.retry-cards li'), name).toHaveCount(5);
+      await expectActionsInFirstScreen(page, name);
+    },
+  },
 ];
 
 for (const state of SWEEP_STATES) {

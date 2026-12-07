@@ -128,6 +128,7 @@ function BasicDeck({
         total={run.total}
         records={run.answers}
         onAnother={onAnother}
+        rankChanges={run.rankChanges}
       />
     );
   }

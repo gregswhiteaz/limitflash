@@ -361,7 +361,8 @@ body {
   font-weight: bold;
 }
 
-.level-unlocked {
+.level-unlocked,
+.rank-change {
   margin: 8px 0 0;
   font-weight: bold;
 }

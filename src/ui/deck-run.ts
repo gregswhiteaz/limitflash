@@ -1,4 +1,4 @@
-import { useContext, useEffect, useRef, useState, type RefObject } from 'react';
+import { useContext, useEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import type { AdvancedDeckCard, BasicDeckCard } from '../core/deck/deck';
 import {
   startDeckRecord,
@@ -9,6 +9,7 @@ import {
 } from '../core/deck/deck-record';
 import { resumableOf, type ResumableDeck } from '../core/deck/resume';
 import { addRetry, isWrong, playedCards, type DeckRetry } from '../core/deck/retry';
+import { rankChanges, type RankStep } from '../core/rank/rank';
 import type { AnswerRecord } from '../core/record/answer-record';
 import { cardKey, scheduleAnswer } from '../core/schedule/schedule';
 import { DEFAULT_SETTINGS, type DeckSize } from '../core/settings/settings';
@@ -20,6 +21,8 @@ import { StoredProgressContext } from './stored-progress';
 /** Replaces the unfinished-deck slot. The slot is plain JSON data (a StoredValue). */
 const writeSlot = (store: ProgressStore, slot: UnfinishedDeck): Promise<void> =>
   store.writeSlot('unfinishedDeck', slot as unknown as StoredValue);
+
+const NO_CHANGES: readonly RankStep[] = [];
 
 const logDeckError = (error: unknown): void => {
   console.error('Deck progress could not be saved', error);
@@ -80,6 +83,8 @@ export function useDeckRun<C extends BasicDeckCard | AdvancedDeckCard, P>(option
   readonly ended: boolean;
   /** The deck's answer records: its earlier ones from the session, then each this mount accepted (TASK-7.4 A-1). */
   readonly answers: readonly AnswerRecord[];
+  /** The rank changes caused by the deck's stored answers (TASK-9.10); empty until `ended` (A-4). */
+  readonly rankChanges: readonly RankStep[];
 } {
   const { mode, build, seeds, deckSize = DEFAULT_SETTINGS.deckSize, resume } = options;
   const { store, schedules, recordAnswer, noteDeck, recordDeck, bestAfter } =
@@ -244,6 +249,10 @@ export function useDeckRun<C extends BasicDeckCard | AdvancedDeckCard, P>(option
 
   const total = cut?.total ?? played.length;
   const answered = cut?.answered ?? (ended ? total : index + (pick === undefined ? 0 : 1));
+  const changes = useMemo(
+    () => (ended ? rankChanges(session, deck.record.id) : NO_CHANGES),
+    [ended, session, deck.record.id],
+  );
   const answers = [
     // By identity: a record this mount added to the session is the same object as in `own`.
     ...session.filter((r) => r.deckId === deck.record.id && !own.includes(r)),
@@ -263,5 +272,6 @@ export function useDeckRun<C extends BasicDeckCard | AdvancedDeckCard, P>(option
     total,
     ended,
     answers,
+    rankChanges: changes,
   };
 }

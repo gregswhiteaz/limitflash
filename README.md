@@ -77,7 +77,9 @@ the median answer time ("1.8 s"), then "Another deck" (a new deck in the same mo
 cards in answer order, each with the hand, the learner's pick ("Your pick") and the hand's tier. A tap on the
 summary's actions in its first half second is ignored, so a double tap on the last Continue never skips it. The
 summary is built by `summarizeDeck` in `src/core/deck/deck-summary.ts` from the deck's answer records. Back to
-Home is another way out.
+Home is another way out. Above the actions the summary names each rank change caused by a stored answer of the
+deck, in order, such as "Rank: Novice → Apprentice" (`rankChanges` and `rankChangeText` in
+`src/core/rank/rank.ts`); retry and lesson answers never change the rank.
 
 Every card and feedback screen of a Basic or Advanced deck has an "End deck" button, on the Back to Home row. It
 ends the deck at once, with no confirmation, and shows the same summary over the cards answered so far: 6

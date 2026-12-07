@@ -266,6 +266,7 @@ function AdvancedDeck({
         total={run.total}
         records={run.answers}
         onAnother={onAnother}
+        rankChanges={run.rankChanges}
         unlocked={unlocks.filter((u) => u.answer.deckId === run.record.id).flatMap((u) => u.levels)}
       />
     );

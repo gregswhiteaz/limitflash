@@ -1,6 +1,6 @@
 import { accuracyOf, type Accuracy } from '../accuracy/accuracy';
 import type { Situation } from '../chart/chart';
-import { newestUnlockedLevel, type Level, type LevelAnswer } from '../level/level';
+import { levelUnlocks, newestUnlockedLevel, type Level, type LevelAnswer } from '../level/level';
 import { isAdvancedCard } from '../mastery/mastery';
 import { countedAnswers } from '../record/counted-answers';
 
@@ -158,16 +158,10 @@ export function meetsPercent(acc: Accuracy, percent: number): boolean {
   return acc.ratio !== null && acc.ratio >= percent / 100;
 }
 
-/** Evaluates every rule over the counted history (oldest first, input untouched). rank = last met rule's rank,
- *  else 'novice'. */
-export function evaluateRank(history: Iterable<RankAnswer>): RankEvaluation {
-  const all = [...history];
-  const counted = countedAnswers(all);
-  const pools: Record<RankPool, readonly RankAnswer[]> = {
-    basic: counted.filter((a) => a.mode === 'basic'),
-    advanced: counted.filter(isAdvancedCard),
-  };
-  const newest = newestUnlockedLevel(all);
+type RankPools = Readonly<Record<RankPool, readonly RankAnswer[]>>;
+
+/** Evaluates RANK_RULES in order over the counted pools and the newest unlocked level. */
+function evaluateRules(pools: RankPools, newest: Level): RankEvaluation {
   const rules: RuleResult[] = [];
 
   const evaluate = (condition: RankCondition): ConditionResult => {
@@ -207,6 +201,17 @@ export function evaluateRank(history: Iterable<RankAnswer>): RankEvaluation {
   return { rank: rules.findLast((r) => r.met)?.rank ?? 'novice', rules };
 }
 
+/** Evaluates every rule over the counted history (oldest first, input untouched). rank = last met rule's rank,
+ *  else 'novice'. */
+export function evaluateRank(history: Iterable<RankAnswer>): RankEvaluation {
+  const all = [...history];
+  const counted = countedAnswers(all);
+  return evaluateRules(
+    { basic: counted.filter((a) => a.mode === 'basic'), advanced: counted.filter(isAdvancedCard) },
+    newestUnlockedLevel(all),
+  );
+}
+
 /** The current rank: evaluateRank(history).rank. */
 export function rankOf(history: Iterable<RankAnswer>): RankId {
   return evaluateRank(history).rank;
@@ -220,4 +225,53 @@ export function higherRank(a: RankId, b: RankId): RankId {
 /** `value` when it is one of the RANKS ids (case-sensitive), else null. */
 export function parseRankId(value: unknown): RankId | null {
   return RANKS.find((rank) => rank === value) ?? null;
+}
+
+export interface RankStep {
+  readonly from: RankId;
+  readonly to: RankId;
+}
+
+export interface RankChange<T> extends RankStep {
+  /** The counted deck answer after which the rank became `to`. */
+  readonly answer: T;
+}
+
+/** REQ-027.3: each counted answer with this `deckId` after which the rank differs from the rank just before it, in
+ *  history order. One pass over `history` (TASK-9.10 D-3); the input is untouched. */
+export function rankChanges<T extends RankAnswer & { readonly deckId?: string | null }>(
+  history: Iterable<T>,
+  deckId: string,
+): readonly RankChange<T>[] {
+  const all = [...history];
+  const counted = countedAnswers(all);
+  const first = counted.findIndex((a) => a.deckId === deckId);
+  if (first === -1) return [];
+  const unlocks = levelUnlocks(all);
+  let unlock = 0;
+  let newest: Level = 1;
+  const pools: Record<RankPool, RankAnswer[]> = { basic: [], advanced: [] };
+  const changes: RankChange<T>[] = [];
+  let prev: RankId = 'novice';
+  counted.forEach((answer, i) => {
+    if (i === first) prev = evaluateRules(pools, newest).rank;
+    if (answer.mode === 'basic') pools.basic.push(answer);
+    if (isAdvancedCard(answer)) pools.advanced.push(answer);
+    // levelUnlocks reports counted answers in the same order, by identity.
+    const next = unlocks[unlock];
+    if (next?.answer === answer) {
+      newest = next.levels.at(-1) ?? newest;
+      unlock += 1;
+    }
+    if (i < first) return;
+    const rank = evaluateRules(pools, newest).rank;
+    if (answer.deckId === deckId && rank !== prev) changes.push({ answer, from: prev, to: rank });
+    prev = rank;
+  });
+  return changes;
+}
+
+/** The deck summary's line for one rank change (TASK-9.10 Q-1). */
+export function rankChangeText({ from, to }: RankStep): string {
+  return `Rank: ${RANK_NAMES[from]} → ${RANK_NAMES[to]}`;
 }
