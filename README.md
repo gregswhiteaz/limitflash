@@ -98,8 +98,13 @@ me, e.g. "UTG raises, MP re-raises. You're on the HJ.". Limpers cards get 1–3 
 rest folding (for the BB an SB completion counts as a limper), e.g. "MP limps, HJ limps. You're on the
 CO.". Blind-defence-early and blind-defence cards get one raise into my blind with every other seat folding
 (early: UTG to LJ; late: HJ, CO, BTN, or the SB when I am the BB), e.g. "BTN raises. You're on the BB."; the
-drill deals all of these once level unlocking (TASK-5.7) arrives. There are no answer buttons yet: answers and the
-next card come later, so the screen stays on its card until Back to Home.
+drill deals all of these once level unlocking (TASK-5.7) arrives.
+
+Below the action line the Advanced card shows only the legal answers, in one row and in this order: Check and
+Raise for the BB facing limpers, otherwise Fold, Call and Raise (`legalAnswers` in `src/core/answer/answer.ts`).
+A tap marks the picked button and locks the others, grades the answer (`gradeAdvanced`) and builds its answer
+record (`buildAnswerRecord`), which `AdvancedDrill` hands to the feedback step through `onAnswered`. Feedback
+and the next card are not shown yet (TASK-6.2), so the screen stays on the answered card until Back to Home.
 
 Each screen or state also adds one `SWEEP_STATES` entry in `e2e/layout-sweep.spec.ts`. For every entry
 the sweep runs axe, checks there is no horizontal scroll at 320, 375, 390, 768, 1024, 1280 and 1440 px,

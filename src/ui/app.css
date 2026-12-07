@@ -266,3 +266,21 @@ body {
 .action-line {
   margin: 0 0 16px;
 }
+
+.advanced-answers {
+  display: flex;
+  gap: 8px;
+}
+
+.advanced-answers button {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 16px;
+  font: inherit;
+}
+
+.advanced-answers button[aria-pressed='true'] {
+  border: 3px solid;
+  font-weight: bold;
+}

@@ -180,8 +180,26 @@ const SWEEP_STATES: readonly SweepState[] = [
       await expect(page.getByRole('heading', { level: 1, name: 'Advanced drill' })).toBeVisible();
       await expect(page.locator('ul[aria-label="Hole cards"] [data-card]')).toHaveCount(2);
       await expect(page.locator('ul[aria-label="Table"] li')).toHaveCount(9);
+      const answers = page.getByRole('group', { name: 'Your action' }).getByRole('button');
+      await expect(answers).toHaveCount(3);
+      for (let i = 0; i < 3; i++) {
+        await expect(answers.nth(i)).toBeVisible();
+      }
     },
     check: (page, name) => expectInView(page, 'ul[aria-label="Table"] li', name),
+  },
+  {
+    name: 'Advanced drill answered',
+    drillCard: true,
+    open: async (page) => {
+      await page.goto('/');
+      await page.getByRole('link', { name: 'Advanced drill' }).click();
+      const raise = page.getByRole('group', { name: 'Your action' }).getByRole('button', {
+        name: 'Raise',
+      });
+      await raise.click();
+      await expect(raise).toHaveAttribute('aria-pressed', 'true');
+    },
   },
 ];
 
