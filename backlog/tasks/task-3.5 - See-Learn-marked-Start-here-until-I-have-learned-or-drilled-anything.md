@@ -1,11 +1,11 @@
 ---
 id: TASK-3.5
 title: See Learn marked "Start here" until I have learned or answered any card
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T08:36:00Z'
+updated_date: '2026-12-07T08:37:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -19,6 +19,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-60
 parent_task_id: TASK-3
 priority: high
 type: feature
@@ -79,3 +80,9 @@ Full spec: doit/TASK-3.5/spec.md
 <!-- SECTION:NOTES:BEGIN -->
 Build: Home derives the Start here marker from session answers + lesson ticks; span + aria-describedby; CSS; tests (Home.start-here), App.test markup, one e2e (start-here), one sweep state, README; gate PASS; full e2e 49 s.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Home now shows 'Start here' on the Learn entry while the session holds no answer record and no lesson tick; derived from existing contexts, nothing new stored. Verified: npm test 466 passed, e2e 328 passed/0 failed, judge PASS 10/10, review 1 NIT. Review assumptions A-1..A-6 and auto-accepted Q-1 (marker placement, text, accessibility; one additive layout-sweep state). Follow-up: TASK-9.12 reset must refresh session providers so the marker returns (already noted there).
+<!-- SECTION:FINAL_SUMMARY:END -->
