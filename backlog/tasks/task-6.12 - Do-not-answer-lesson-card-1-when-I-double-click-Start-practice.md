@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-07T04:46:00Z'
-updated_date: '2026-12-07T04:52:00Z'
+updated_date: '2026-12-07T04:54:00Z'
 labels:
   - follow-up
   - dream-limit-flash
@@ -50,4 +50,6 @@ Full spec: doit/TASK-6.12/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 AC#4: scratch Playwright run (Chromium + WebKit, 375x667) — Start practice double-click answers card 1 (bug confirmed); lesson page Next double-click is not affected; no other in-place answer swaps exist.
+
+Build: guardFirstCard threaded Learn -> LessonPractice -> BasicCardView when Start practice is a pointer click; 4 unit tests + one e2e (Chromium 0.96 s, WebKit 1.5 s); no locked test changed; full e2e 37.9 s; gate PASS
 <!-- SECTION:NOTES:END -->

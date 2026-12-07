@@ -1,0 +1,9 @@
+{"reviewer":"code","round":1,
+"rubric":[{"item":"SPEC-01 correctness","result":"pass"},{"item":"SPEC-01 test strength","result":"pass"},
+{"item":"SPEC-02 correctness","result":"pass"},{"item":"SPEC-02 test strength","result":"pass"},
+{"item":"SPEC-03 correctness","result":"pass"},{"item":"SPEC-03 test strength","result":"pass"},
+{"item":"SPEC-04 correctness","result":"pass"},{"item":"SPEC-04 test strength","result":"pass"},
+{"item":"SPEC-05 correctness","result":"pass"},{"item":"SPEC-05 test strength","result":"pass"},
+{"item":"scope","result":"pass"},{"item":"concision","result":"pass"},{"item":"clarity","result":"pass"}],
+"findings":[{"fingerprint":"doit/TASK-6.12:line-budget-over","severity":"NIT","file":"src/ui/practice-start-guard.test.tsx","line":1,"issue":"183 changed lines vs budget 150 (gate warn only); overage is the unit test file.","evidence":"gate fix-2.json scope warn","fix":"None required."}],
+"summary":"Guard threaded Learn -> LessonPractice -> BasicCardView with detail>0 rule; optional prop leaves Home drills unchanged. No locked tests modified (only 2 new test files added). Gates PASS."}
