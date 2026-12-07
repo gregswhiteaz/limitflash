@@ -1,11 +1,11 @@
 ---
 id: TASK-7.15
 title: Keep my deck and each answer stored as I play
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:30:00Z'
-updated_date: '2026-12-07T07:52:00Z'
+updated_date: '2026-12-07T07:53:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -23,6 +23,7 @@ documentation:
   - doc-1
   - doc-2
   - doc-3
+  - doc-58
 parent_task_id: TASK-7
 priority: high
 type: feature
@@ -93,4 +94,12 @@ From TASK-3.2: shared writer storeAnswer(store, record) in src/storage/store-ans
 AC#4 reworded under Q-4 (autopilot, auto-accepted): an unlock applies from the next deck built in the same session, consistent with E07-S07 and TASK-7.6's deterministic resume.
 
 Build: drill routes deal 20-card decks (useDeckRun), deck record + unfinished slot writes, storeSchedule split, StoredProgressProvider (answers + validated schedules refreshed per answer), save-before-feedback, rollover; 4 locked e2e re-pinned; one e2e (deck-storage); README; gate PASS; full e2e 48 s.
+
+Follow-up: AC added to TASK-7.3 (lesson practice answers refresh session schedules). SC-3 already covered by TASK-9.5 AC#1/#4.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Deck and answer storage built: Basic/Advanced drills deal 20-card decks, store a deck record and an unfinished-deck slot, save each answer with its deck id before feedback, then update the schedule in the background. Verified: npm test 448 pass, full e2e 300 pass, judge r1 PASS 21/21, security clean. Review assumptions A-1..A-11 and auto-accepted Q-1..Q-4 (record format, slot format, rollover to a new deck after card 20, AC#4 unlock applies from next deck); 4 locked e2e specs re-pinned (expected values only). Follow-ups: lesson practice does not refresh session schedules (TASK-7.3 AC); in-progress records remain until TASK-7.3/7.4.
+<!-- SECTION:FINAL_SUMMARY:END -->

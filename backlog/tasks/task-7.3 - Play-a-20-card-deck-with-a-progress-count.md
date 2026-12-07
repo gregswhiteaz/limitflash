@@ -4,7 +4,7 @@ title: Play a 20-card deck with a progress count
 status: To Do
 assignee: []
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T03:24:00Z'
+updated_date: '2026-12-07T07:53:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -48,6 +48,7 @@ Plan key: E07-S03 · Dream: limit-flash
 - [ ] #4 Given a Basic card never answered before, When it is answered Correct in a deck, Then the stored schedule puts it in box 2 due 1 day later [REQ-024.1, REQ-024.3]
 - [ ] #5 Given a Basic card answered Wrong in a finished deck, When the learner starts the next Basic drill straight away, Then that card is dealt among the due cards at the start of the deck [REQ-024.1, REQ-024.3]
 - [ ] #6 Given a deck in progress, When the learner continues after the 20th card's feedback, Then no further card is dealt and the deck ends [REQ-023.1]
+- [ ] #7 Given a card answered in lesson practice, When the next deck in the same session is built, Then that card is not dealt as a new card (lesson practice answers refresh the session's stored answers and schedules like drill answers do)
 <!-- AC:END -->
 
 ## Definition of Done
@@ -66,4 +67,6 @@ Plan key: E07-S03 · Dream: limit-flash
 
 <!-- SECTION:NOTES:BEGIN -->
 From TASK-3.2: shared writer storeAnswer(store, record) in src/storage/store-answer.ts (append record, then schedule read-modify-write under basic:<hand>) is already built; reuse it and add the retry skip and save-before-feedback on top. It reads the whole schedules store per answer; a single-key read may be wanted. StoredAnswersContext is not refreshed after lesson practice answers.
+
+AC added from TASK-7.15 follow-up (doc-58, SC-1): lesson practice answers don't refresh the StoredProgressProvider session.
 <!-- SECTION:NOTES:END -->
