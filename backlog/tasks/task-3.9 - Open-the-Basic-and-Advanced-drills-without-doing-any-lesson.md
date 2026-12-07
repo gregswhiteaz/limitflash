@@ -1,7 +1,7 @@
 ---
 id: TASK-3.9
 title: Open the Basic and Advanced drills without doing any lesson
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
@@ -18,6 +18,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-61
 parent_task_id: TASK-3
 priority: high
 type: feature
@@ -73,3 +74,9 @@ Full spec: doit/TASK-3.9/spec.md
 <!-- SECTION:NOTES:BEGIN -->
 Build: e2e/drills-without-lessons.spec.ts (fresh install → Basic and Advanced level-1 cards answered with no lesson gate); no src change; gate PASS; full e2e 49 s.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added e2e/drills-without-lessons.spec.ts (Chromium + WebKit): a fresh install opens and answers the Basic and Advanced drills with no lesson gate, dialog or lesson text. Test-only, no src change. Judge r1 PASS 2/2, including a mutation check (the guard fails when a lesson gate or alert dialog is injected). Code review found nothing; security review skipped. Review assumptions A-1..A-3 in the story doc. Follow-up: the Focus drill guard belongs to E03-S11 (M3).
+<!-- SECTION:FINAL_SUMMARY:END -->
