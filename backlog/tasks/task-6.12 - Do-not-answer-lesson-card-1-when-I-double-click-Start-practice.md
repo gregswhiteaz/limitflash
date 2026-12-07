@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-07T04:46:00Z'
-updated_date: '2026-12-07T04:54:00Z'
+updated_date: '2026-12-07T05:00:00Z'
 labels:
   - follow-up
   - dream-limit-flash
@@ -28,12 +28,12 @@ Found while specifying TASK-6.11 (doc-51). In a real Chromium browser, a double-
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given I open Learn and double-click Start practice, When lesson card 1 appears, Then it shows unanswered (no feedback, record count unchanged) and the second click answers nothing
-- [ ] #2 Given lesson card 1 just appeared, When I tap an answer after about 500 ms, Then it is answered normally, exactly once
-- [ ] #3 Given lesson card 1 just appeared, When I answer with the keyboard (Tab to an answer, Enter or Space) at once, Then it answers immediately and is never delayed
-- [ ] #4 Given Home -> Basic drill and Advanced drill first cards, When opened, Then behaviour is unchanged unless shown affected in a browser; other screens where a button is replaced in place by answers (for example lesson pages) are checked in Chromium and WebKit at 375x667 and guarded if affected
-- [ ] #5 The fix reuses useTapGuard from src/ui/tap-guard.ts with no visual change, and grading, records and ticks stay unchanged
-- [ ] #6 One e2e (or a state in e2e/continue-double-tap.spec.ts) double-clicks Start practice in Chromium and WebKit and fails without the fix; locked e2e that answer card 1 right after opening are re-pinned to press('Enter') where needed and the added e2e time is stated
+- [x] #1 Given I open Learn and double-click Start practice, When lesson card 1 appears, Then it shows unanswered (no feedback, record count unchanged) and the second click answers nothing
+- [x] #2 Given lesson card 1 just appeared, When I tap an answer after about 500 ms, Then it is answered normally, exactly once
+- [x] #3 Given lesson card 1 just appeared, When I answer with the keyboard (Tab to an answer, Enter or Space) at once, Then it answers immediately and is never delayed
+- [x] #4 Given Home -> Basic drill and Advanced drill first cards, When opened, Then behaviour is unchanged unless shown affected in a browser; other screens where a button is replaced in place by answers (for example lesson pages) are checked in Chromium and WebKit at 375x667 and guarded if affected
+- [x] #5 The fix reuses useTapGuard from src/ui/tap-guard.ts with no visual change, and grading, records and ticks stay unchanged
+- [x] #6 One e2e (or a state in e2e/continue-double-tap.spec.ts) double-clicks Start practice in Chromium and WebKit and fails without the fix; locked e2e that answer card 1 right after opening are re-pinned to press('Enter') where needed and the added e2e time is stated
 <!-- AC:END -->
 
 ## Implementation Plan

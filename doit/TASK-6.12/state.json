@@ -5,13 +5,19 @@
   "base_commit": "40ffe09f5a6d791cc0e5ef2a02604388a2ef6d80",
   "started": "2026-12-06T21:51:06",
   "review_round": 1,
-  "judge_round": 0,
+  "judge_round": 1,
   "sendbacks": 0,
   "gate_runs": 2,
   "questions": 0,
   "assumptions": 0,
   "escalations": 0,
-  "item_failures": {},
+  "item_failures": {
+    "SPEC-01": 0,
+    "SPEC-02": 0,
+    "SPEC-03": 0,
+    "SPEC-04": 0,
+    "SPEC-05": 0
+  },
   "locked_tests": {
     "e2e/practice-double-click.spec.ts": "ae6538f446948de20551dd2c74ada2a72429b4080307db75df512e92e630c7fa",
     "src/ui/practice-start-guard.test.tsx": "2762424146a9f954b04b15841aa072a05095d9d632f9d774f56900ffdd3ea36b"
@@ -658,5 +664,8 @@
   "spec_sha256": "78eda9b735f25c2a71643c5e7dc28d6c1fb6d1c659ebac5400e6d0b1762c4602",
   "review_findings": {
     "1": 0
+  },
+  "judge_results": {
+    "1": "PASS"
   }
 }

@@ -1,0 +1,23 @@
+{"round": 1,
+ "test_suite": {"command": "npm test", "result": "PASS", "passed": 384, "failed": 0,
+   "notes": "98 files / 384 tests pass. npm run lint and npm run typecheck exit 0. Full Playwright suite (npx playwright test, all projects): 202 passed, 22 skipped (pre-existing skips), 0 failed."},
+ "end_to_end": {"command": "npm run build && npm run preview -- --port 4173, then Learn -> 1 Hand tiers -> last page -> double-click Start practice, wait 1 s, tap Strong (Chromium and WebKit, 375x667)",
+   "result": "PASS",
+   "expected": "Card 1 shows 1 / 5 with the five tier buttons and no status after the double-click; a later tap answers it once.",
+   "actual": "Both browsers: position '1 / 5', 0 status elements, tier buttons [Premium, Strong, Playable, Speculative, Trash] after the double-click; after 1 s a tap on Strong showed exactly 1 status with graded Feedback (Your pick Strong)."},
+ "integrity": {"result": "PASS",
+   "notes": "doit.py test-integrity TASK-6.12 exit 0, no output. git diff 40ffe09 touches only the 5 spec files (Learn.tsx, LessonPractice.tsx, BasicDrill.tsx, 2 new test files). No locked test changed. No special-casing: guard is armed from event.detail > 0 on Start practice and reuses the existing useTapGuard path. Without-fix check: in a temporary worktree at base 40ffe09 with only the 2 new test files copied in, the unit tests 'a pointer click on Start practice guards card 1' and 'a tap after 500 ms answers card 1 exactly once' FAIL (Feedback rendered), and the e2e spec FAILS in chromium-375x667 and webkit-375x667 (status count 1, expected 0). The keyboard and Basic drill unit tests pass on base, as expected for regression guards. Worktree removed."},
+ "items": [
+  {"spec": "SPEC-01", "result": "PASS",
+   "evidence": "Unit test passes and fails on unfixed base. Holdout e2e (Chromium and WebKit): after a double-click on Start practice, two raw mouse taps on Premium and Trash at once leave 0 status and 5 tier buttons. A single pointer click on Start practice followed by an immediate raw tap also leaves card 1 unanswered. Practice reopened after finishing 5 cards and then double-clicked is guarded again (A-3)."},
+  {"spec": "SPEC-02", "result": "PASS",
+   "evidence": "Unit test asserts no answer at 499 ms, then an answer at 500 ms with addAnswer called exactly once; it fails on base. Holdout e2e: a tap after 600 ms shows exactly 1 status, the position stays 1 / 5, and the tier buttons are replaced. Grading is unchanged (Feedback shows the normal grade text). Existing lesson-tick e2e and Learn.ticks unit tests pass unchanged."},
+  {"spec": "SPEC-03", "result": "PASS",
+   "evidence": "Unit test checks both halves: pointer start + keyboard answer (detail 0) answers at once, and keyboard start + pointer tap answers at once. Holdout e2e (both browsers): keyboard Enter on Start practice + immediate keyboard Enter on Premium answers; keyboard start + immediate raw mouse tap answers; pointer start + immediate keyboard answer answers."},
+  {"spec": "SPEC-04", "result": "PASS",
+   "evidence": "Unit test 'the Basic drill first card stays unguarded' passes. Holdout e2e: Home -> Basic drill + immediate raw tap on Premium answers in both browsers. npm test 384/384 pass. Full e2e passes, including continue-double-tap (TASK-6.11), feedback-double-tap (TASK-6.10), lesson-tick and layout-sweep."},
+  {"spec": "SPEC-05", "result": "PASS",
+   "evidence": "e2e/practice-double-click.spec.ts passes in chromium-375x667 and webkit-375x667 on the fix and fails in both browsers on the unfixed base (status 1 instead of 0). It asserts 1 / 5, 0 status, the five tier texts, then 1 status after a 600 ms wait and a click."}
+ ],
+ "findings": [],
+ "summary": "All 5 SPEC items PASS. The fix threads an optional guardFirstCard prop from a pointer-click Start practice down to card 1's TierAnswers. The new unit and e2e tests fail without the fix and pass with it. Keyboard is never delayed, Home Basic drill is unchanged, and the TASK-6.10/6.11 guards still pass. No tampering. No blocking findings."}
