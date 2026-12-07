@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T05:53:00Z'
+updated_date: '2026-12-07T06:09:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -92,6 +92,8 @@ Build: lessons 2-3 data (seat part), Advanced lesson practice dealer and mode-aw
 DoD#1 deliberately left unticked: the lesson 2/3 text was auto-accepted in autopilot (qa.md Q-1); it needs the user's own sign-off.
 
 Follow-up: AC added to TASK-3.7 (lesson feedback sweep state must render the real AdvancedFeedback).
+
+TASK-3.7 Q-3 (auto-accepted): locked test(s) re-pinned for lessons 4-5 / real AdvancedFeedback sweep fixture; no assertion or state removed.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

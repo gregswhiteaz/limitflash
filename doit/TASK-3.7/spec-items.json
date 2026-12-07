@@ -1,0 +1,68 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1, DoD#2",
+    "verification": "acceptance `src/ui/Learn.limpers-raise-practice.test.tsx::the Learn screen lists lessons 1 to 5 in order and lessons 4 and 5 end in Start practice after 4 pages`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#1, DoD#2",
+    "verification": "acceptance `src/core/lesson/lessons-4-5.content.test.ts::lessons 4 and 5 have 3 to 6 pages of at most 120 words, chart examples from their own situations, and only structured references that match the chart`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#2, DoD#2",
+    "verification": "acceptance `src/core/lesson/limpers-raise-practice.test.ts::with a fixed seed 1,000 practice runs of lesson 4 each deal 5 distinct Advanced cards in drillable limpers spots with a limp story before the learner`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#3, DoD#2",
+    "verification": "acceptance `src/core/lesson/limpers-raise-practice.test.ts::with a fixed seed 1,000 practice runs of lesson 5 each deal 5 distinct cards in drillable raise or raise-and-calls spots and both situations appear`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#4, DoD#2",
+    "verification": "acceptance `src/ui/Learn.limpers-raise-practice.test.tsx::with only level 1 unlocked lesson 5's practice deals raise and raise-and-calls cards and is not blocked`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "AC#5, DoD#2",
+    "verification": "acceptance `src/ui/Learn.limpers-raise-practice.test.tsx::a lesson 4 card QJs in BB limpers offers Check and Raise and is graded, recorded and scheduled under adv:BB:limpers:QJs`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-07",
+    "verifies": "AC#4, DoD#2",
+    "verification": "acceptance `e2e/lesson-facing-raise.spec.ts::on a fresh profile reading lesson 5 and answering its 5 raise practice cards ticks it on Learn`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-08",
+    "verifies": "AC#6, DoD#5, DoD#6, DoD#7, DoD#9",
+    "verification": "acceptance `e2e/layout-sweep.spec.ts::Lesson practice feedback, longest unopened reason passes the layout sweep`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-09",
+    "verifies": "AC#2, AC#3",
+    "verification": "unit `src/core/lesson/limpers-raise-practice.test.ts::lessons 4 and 5 have their own practice scopes and deal deterministically per seed`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-10",
+    "verifies": "DoD#3, DoD#4, DoD#8",
+    "verification": "command `npm run lint && npm run typecheck && npm test`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-11",
+    "verifies": "DoD#1",
+    "verification": "manual \u2014 compare `src/core/lesson/lessons.ts` lesson-4/lesson-5 against spec \u00a75; confirm qa.md Q-1 and the PR body quote. User sign-off is checked after merge.",
+    "status": "pending"
+  }
+]

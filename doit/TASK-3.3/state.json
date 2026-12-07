@@ -649,6 +649,12 @@
       "event": "unlock",
       "file": "e2e/layout-sweep.spec.ts",
       "reason": "TASK-3.6: additive only \u2014 4 lesson 2/3 states"
+    },
+    {
+      "t": "2026-12-06T23:09:35",
+      "event": "unlock",
+      "file": "e2e/layout-sweep.spec.ts",
+      "reason": "TASK-3.7 Q-3/AC#6: lesson feedback fixture renders real AdvancedFeedback; 5 states appended; no state removed"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-3.3",
@@ -662,6 +668,7 @@
   "doc_id": "doc-49",
   "relock_pending": [
     "e2e/lesson-tick.spec.ts",
+    "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts"
   ]

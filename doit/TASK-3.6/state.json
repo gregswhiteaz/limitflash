@@ -703,7 +703,26 @@
       "skips": 0
     }
   },
-  "history": [],
+  "history": [
+    {
+      "t": "2026-12-06T23:09:35",
+      "event": "unlock",
+      "file": "src/ui/Learn.advanced-practice.test.tsx",
+      "reason": "TASK-3.7 Q-3: lesson list now 5 lessons"
+    },
+    {
+      "t": "2026-12-06T23:09:35",
+      "event": "unlock",
+      "file": "src/core/lesson/advanced-practice.test.ts",
+      "reason": "TASK-3.7 Q-3: fake no-practice lesson 4 -> 6"
+    },
+    {
+      "t": "2026-12-06T23:09:35",
+      "event": "unlock",
+      "file": "e2e/layout-sweep.spec.ts",
+      "reason": "TASK-3.7 Q-3/AC#6: lesson feedback fixture renders real AdvancedFeedback; 5 states appended; no state removed"
+    }
+  ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-3.6",
   "spec_sha256": "91caebf5a483bb1dd3cb3ae61d4539556dd2837346bd818a398163ec47fa741c",
   "review_findings": {
@@ -712,5 +731,10 @@
   "judge_results": {
     "1": "PASS"
   },
-  "doc_id": "doc-54"
+  "doc_id": "doc-54",
+  "relock_pending": [
+    "src/ui/Learn.advanced-practice.test.tsx",
+    "src/core/lesson/advanced-practice.test.ts",
+    "e2e/layout-sweep.spec.ts"
+  ]
 }

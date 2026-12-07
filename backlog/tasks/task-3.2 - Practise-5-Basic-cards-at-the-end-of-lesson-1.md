@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T05:31:00Z'
+updated_date: '2026-12-07T06:09:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -88,6 +88,8 @@ Full spec: doit/TASK-3.2/spec.md
 Build: shared storeAnswer writer (record + Leitner schedule), LessonPractice (5 distinct seeded Basic cards, count, Basic feedback), Learn 'Start practice'; additive sweep states; README; gate PASS. Recorded deviation: SPEC-07's Acceptable-over-box-4 case uses JJ picked Strong instead of QQ (QQ can never grade Acceptable; same behaviour checked).
 
 TASK-3.6: locked test(s) unlocked for lessons 2-3 (re-pins / additive sweep states); no check dropped.
+
+TASK-3.7 Q-3 (auto-accepted): locked test(s) re-pinned for lessons 4-5 / real AdvancedFeedback sweep fixture; no assertion or state removed.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

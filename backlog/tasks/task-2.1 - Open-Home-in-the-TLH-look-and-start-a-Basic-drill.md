@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T05:31:00Z'
+updated_date: '2026-12-07T06:09:00Z'
 labels:
   - dream-limit-flash
 milestone: m-0
@@ -111,6 +111,8 @@ TASK-3.3: e2e/layout-sweep.spec.ts unlocked for one additive state.
 TASK-6.11 Q-1 (auto-accepted): locked e2e click(s) right after Continue switched to press('Enter') so the answer tap guard adds no CI time; no assertion changed.
 
 TASK-3.6: locked test(s) unlocked for lessons 2-3 (re-pins / additive sweep states); no check dropped.
+
+TASK-3.7 Q-3 (auto-accepted): locked test(s) re-pinned for lessons 4-5 / real AdvancedFeedback sweep fixture; no assertion or state removed.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
