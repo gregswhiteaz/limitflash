@@ -1,0 +1,1 @@
+{"reviewer":"security","round":1,"findings":[],"summary":"storeAnswer validates stored schedules with a strict isCardSchedule guard that never throws. It writes only a rebuilt whitelisted object to a fixed store. The key is derived from the record, and the error log prints only the key. No injection, secret, or dependency issue is reachable."}

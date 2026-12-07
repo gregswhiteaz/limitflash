@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T03:12:00Z'
+updated_date: '2026-12-07T03:17:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -80,3 +80,9 @@ Plan key: E03-S02 · Dream: limit-flash
 
 Full spec: doit/TASK-3.2/spec.md
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Build: shared storeAnswer writer (record + Leitner schedule), LessonPractice (5 distinct seeded Basic cards, count, Basic feedback), Learn 'Start practice'; additive sweep states; README; gate PASS. Recorded deviation: SPEC-07's Acceptable-over-box-4 case uses JJ picked Strong instead of QQ (QQ can never grade Acceptable; same behaviour checked).
+<!-- SECTION:NOTES:END -->

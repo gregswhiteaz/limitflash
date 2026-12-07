@@ -1,0 +1,15 @@
+{
+ "reviewer": "code",
+ "round": 1,
+ "rubric": [
+  {"item": "SPEC-01..11 correctness", "result": "pass"},
+  {"item": "SPEC-01..11 test strength", "result": "pass"},
+  {"item": "SPEC-12 layout sweep additive (Lean CI)", "result": "pass"},
+  {"item": "SPEC-14 README", "result": "pass"},
+  {"item": "scope", "result": "pass"},
+  {"item": "concision", "result": "pass"},
+  {"item": "clarity", "result": "pass"}
+ ],
+ "findings": [],
+ "summary": "Recorded by the orchestrator from the code reviewer's hand-back (it had no write access this run). practice.ts uses a partial Fisher-Yates on a copy of BASIC_CARD_SET; storeAnswer appends the record then reschedules from a validated stored schedule; LessonPractice builds lesson records with deckId null, serialises saves, fires onDone once; Learn shows Start practice only on lesson 1's last page. Recorded deviation (JJ picked Strong instead of QQ for the Acceptable-over-box-4 case) accepted: QQ can never grade Acceptable and the test still checks box 4 / 7 days on both stores. Layout-sweep edit is purely additive."
+}
