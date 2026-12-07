@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T19:29:00Z'
+updated_date: '2026-12-07T19:34:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -43,24 +43,24 @@ Plan key: E09-S07 · Dream: limit-flash
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given a fresh install, When Progress opens, Then the next rank is Apprentice with the conditions Basic accuracy over the last 100 cards: "—" (needs 85.0%) and Basic cards answered: 0 (needs 100) [REQ-031.7]
-- [ ] #2 Given a current rank of Apprentice, levels 1 and 2 unlocked and the last 100 Advanced cards at 80.0%, When Progress opens, Then the next rank is Regular with the conditions Apprentice met: yes, levels 1 to 3 unlocked: no (2 of 3), and Advanced accuracy over the last 100 cards: 80.0% (needs 85.0%) [REQ-031.7]
-- [ ] #3 Given a current rank of Regular, 5 levels unlocked and the last 200 Advanced cards at 88.0%, When Progress opens, Then the next rank is Solid with the conditions all 6 levels unlocked: no (5 of 6) and Advanced accuracy over the last 200 cards: 88.0% (needs 90.0%) [REQ-031.7]
-- [ ] #4 Given a current rank of Solid with the last 200 Advanced cards at 93.5% covering 7 of 8 situations and 1 Major error in the last 100, When Progress opens, Then the next rank is Casino-ready with Advanced accuracy over the last 200 cards 93.5% (needs 95.0%), situations 7 of 8 (needs 8) and Major errors in the last 100: 1 (needs 0) [REQ-031.7]
-- [ ] #5 Given a current rank of Apprentice and a best rank of Solid, When Progress opens, Then the conditions shown are those of Regular [REQ-031.7]
-- [ ] #6 Given a current rank of Casino-ready, When Progress opens, Then it shows "Top rank reached" instead of next-rank conditions [REQ-031.7]
+- [x] #1 Given a fresh install, When Progress opens, Then the next rank is Apprentice with the conditions Basic accuracy over the last 100 cards: "—" (needs 85.0%) and Basic cards answered: 0 (needs 100) [REQ-031.7]
+- [x] #2 Given a current rank of Apprentice, levels 1 and 2 unlocked and the last 100 Advanced cards at 80.0%, When Progress opens, Then the next rank is Regular with the conditions Apprentice met: yes, levels 1 to 3 unlocked: no (2 of 3), and Advanced accuracy over the last 100 cards: 80.0% (needs 85.0%) [REQ-031.7]
+- [x] #3 Given a current rank of Regular, 5 levels unlocked and the last 200 Advanced cards at 88.0%, When Progress opens, Then the next rank is Solid with the conditions all 6 levels unlocked: no (5 of 6) and Advanced accuracy over the last 200 cards: 88.0% (needs 90.0%) [REQ-031.7]
+- [x] #4 Given a current rank of Solid with the last 200 Advanced cards at 93.5% covering 7 of 8 situations and 1 Major error in the last 100, When Progress opens, Then the next rank is Casino-ready with Advanced accuracy over the last 200 cards 93.5% (needs 95.0%), situations 7 of 8 (needs 8) and Major errors in the last 100: 1 (needs 0) [REQ-031.7]
+- [x] #5 Given a current rank of Apprentice and a best rank of Solid, When Progress opens, Then the conditions shown are those of Regular [REQ-031.7]
+- [x] #6 Given a current rank of Casino-ready, When Progress opens, Then it shows "Top rank reached" instead of next-rank conditions [REQ-031.7]
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
-- [ ] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
-- [ ] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
-- [ ] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
-- [ ] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
-- [ ] #6 No new request to another origin is added [REQ-049.1]
-- [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
-- [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+- [x] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [x] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [x] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [x] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [x] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [x] #6 No new request to another origin is added [REQ-049.1]
+- [x] #7 README or docs updated when a command, setting or behaviour visible to the user changes
+- [x] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
 
 ## Implementation Plan
