@@ -110,8 +110,12 @@ Below the action line the Advanced card shows only the legal answers, in one row
 Raise for the BB facing limpers, otherwise Fold, Call and Raise (`legalAnswers` in `src/core/answer/answer.ts`).
 A tap marks the picked button and locks the others, grades the answer (`gradeAdvanced`) and builds its answer
 record (`buildAnswerRecord`), which `AdvancedDrill` hands to the feedback step through `onAnswered`. The
-answered card stays on screen and the feedback appears below the answers: the grade badge and Continue in one
-row. Continue, a tap on the feedback, or Enter or Space deals the next Advanced card from the screen's seeded
+answered card's hole cards, action line and marked answers stay on screen, the table diagram is hidden while
+the feedback is shown (so it fits 375 × 667), and the feedback appears below the answers: the grade badge and
+Continue in one row, then one reason sentence naming the situation, the seat with its group, the chart's
+action and the hand in words, built by `advancedReason` in `src/core/reason/reason.ts`, for example
+"Facing a raise in HJ (Middle), re-raise with ace-king suited.". The reason is about the chart, so it is the
+same whatever was picked; the BB's call against limpers reads "check". Continue, a tap on the feedback, or Enter or Space deals the next Advanced card from the screen's seeded
 stream; it never advances on a timer, and the answer time of each card counts from when that card was shown.
 
 Each screen or state also adds one `SWEEP_STATES` entry in `e2e/layout-sweep.spec.ts`. For every entry

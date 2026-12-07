@@ -14,6 +14,8 @@ export interface FeedbackProps {
   readonly onContinue: () => void;
   /** 'stacked' (default): grade, lines, full-width Continue. 'row': grade badge and Continue in one row. */
   readonly layout?: 'stacked' | 'row';
+  /** One reason sentence (REQ-021.3). Absent: no reason paragraph. */
+  readonly reason?: string;
 }
 
 /** Icon and its text alternative per grade word (TASK-6.2 D-2). */
@@ -63,11 +65,16 @@ export function Feedback({
   lines,
   onContinue,
   layout = 'stacked',
+  reason,
 }: FeedbackProps): JSX.Element {
   const gradeId = useId();
+  const reasonId = useId();
   const linesId = useId();
   const continueRef = useRef<HTMLButtonElement>(null);
   const hasLines = lines.length > 0;
+  const describedBy = [gradeId, reason !== undefined && reasonId, hasLines && linesId]
+    .filter(Boolean)
+    .join(' ');
 
   useEffect(() => {
     continueRef.current?.focus();
@@ -101,6 +108,11 @@ export function Feedback({
         <GradeIcon grade={grade.grade} />
         {gradeText(grade)}
       </p>
+      {reason !== undefined && (
+        <p className="feedback-reason" id={reasonId} data-part="reason">
+          {reason}
+        </p>
+      )}
       {hasLines && (
         <dl className="feedback-lines" id={linesId}>
           {lines.map(({ label, value }) => (
@@ -115,7 +127,7 @@ export function Feedback({
         ref={continueRef}
         type="button"
         className="feedback-continue"
-        aria-describedby={hasLines ? `${gradeId} ${linesId}` : gradeId}
+        aria-describedby={describedBy}
       >
         Continue
       </button>

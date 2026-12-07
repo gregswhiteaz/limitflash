@@ -1,11 +1,13 @@
 import { useContext, useEffect, useRef, useState, type JSX } from 'react';
 import { ANSWER_NAMES, legalAnswers, type Answer } from '../core/answer/answer';
+import { readCell } from '../core/chart/full-ring';
 import type { DealtAdvancedCard } from '../core/deal/advanced-card';
 import { dealLevelCard } from '../core/deal/level-deal';
 import { gradeAdvanced, type Grade } from '../core/grade/grade';
 import { unlockedLevels } from '../core/level/level';
 import { actionLine } from '../core/prior-action/action-line';
 import { clockSeed, createRandom } from '../core/random/random';
+import { advancedReason } from '../core/reason/reason';
 import { buildAnswerRecord, type AnswerRecord } from '../core/record/answer-record';
 import { PlayingCard } from './cards/PlayingCard';
 import { Feedback } from './Feedback';
@@ -39,7 +41,8 @@ export function AdvancedCardView({ card, pick, onAnswer }: AdvancedCardViewProps
           </li>
         ))}
       </ul>
-      <TableDiagram learner={card.spot.seat} prior={card.prior} />
+      {/* Hidden once answered so the feedback fits one screen (TASK-6.3 D-1). */}
+      {!answered && <TableDiagram learner={card.spot.seat} prior={card.prior} />}
       <p className="action-line" data-part="action-line">
         {actionLine(card.prior, card.spot.seat)}
       </p>
@@ -123,7 +126,17 @@ export function AdvancedDrill({ seed, card, onAnswered }: AdvancedDrillProps): J
     <>
       <AdvancedCardView card={drill.card} pick={pick} onAnswer={answer} />
       {grade !== undefined && (
-        <Feedback grade={grade} lines={[]} layout="row" onContinue={onContinue} />
+        <Feedback
+          grade={grade}
+          lines={[]}
+          layout="row"
+          reason={advancedReason(
+            drill.card.spot,
+            drill.card.hand,
+            readCell(drill.card.spot.seat, drill.card.spot.situation, drill.card.hand),
+          )}
+          onContinue={onContinue}
+        />
       )}
     </>
   );

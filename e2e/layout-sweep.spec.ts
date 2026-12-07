@@ -1,7 +1,11 @@
 import { expect, test, type Page } from '@playwright/test';
 import { createElement, Fragment } from 'react';
+import { readCell } from '../src/core/chart/full-ring';
+import { HAND_CLASSES } from '../src/core/chart/hand-class';
 import type { DealtAdvancedCard } from '../src/core/deal/advanced-card';
+import { DRILLABLE_SPOTS } from '../src/core/deal/advanced-deal';
 import type { Grade } from '../src/core/grade/grade';
+import { advancedReason } from '../src/core/reason/reason';
 import { LAYOUT_FIXTURES } from '../src/ui/advanced-fixtures';
 import { AdvancedCardView } from '../src/ui/AdvancedDrill';
 import { Feedback } from '../src/ui/Feedback';
@@ -137,6 +141,48 @@ async function checkFeedbackGrades(page: Page, name: string): Promise<void> {
     seen[layout] = { backgrounds, paths };
   }
   expect(seen.row, `${name}: row and stacked match`).toEqual(seen.stacked);
+}
+
+/** The first longest Advanced reason over every drillable spot and hand (TASK-6.3). */
+function longestReason(): string {
+  let longest = '';
+  for (const spot of DRILLABLE_SPOTS) {
+    for (const hand of HAND_CLASSES) {
+      const reason = advancedReason(spot, hand, readCell(spot.seat, spot.situation, hand));
+      if (reason.length > longest.length) longest = reason;
+    }
+  }
+  return longest;
+}
+
+/** TASK-6.3: the longest-line Advanced card answered Fold, with the row feedback and the longest reason. */
+async function openReasonFixture(page: Page): Promise<void> {
+  const reason = longestReason();
+  await page.setContent(
+    screenFixtureHtml(
+      createElement(
+        Fragment,
+        null,
+        createElement('a', { className: 'back-link', href: '#/' }, 'Back to Home'),
+        createElement(AdvancedCardView, {
+          card: LAYOUT_FIXTURES['BB re-raise, three limpers'],
+          pick: 'fold',
+        }),
+        createElement(Feedback, {
+          grade: { grade: 'wrong', major: true },
+          lines: [],
+          layout: 'row',
+          reason,
+          // Server-rendered: the handler never runs.
+          onContinue: (): void => undefined,
+        }),
+      ),
+    ),
+  );
+  await expect(page.getByRole('status')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Continue' })).toBeVisible();
+  await expect(page.locator('[data-part="reason"]')).toHaveText(reason);
+  await expect(page.locator('[data-part="reason"]')).toBeVisible();
 }
 
 const SWEEP_STATES: readonly SweepState[] = [
@@ -347,6 +393,15 @@ const SWEEP_STATES: readonly SweepState[] = [
     drillCard: true,
     open: (page) => openFeedbackFixture(page, 'row', { grade: 'wrong', major: true }),
     check: checkFeedbackGrades,
+  },
+  {
+    // TASK-6.3: the longest reason under the row feedback; the table diagram gives way once answered.
+    name: 'Advanced drill feedback with reason, longest line',
+    drillCard: true,
+    open: openReasonFixture,
+    check: async (page, name) => {
+      await expect(page.locator('ul[aria-label="Table"]'), name).toHaveCount(0);
+    },
   },
 ];
 

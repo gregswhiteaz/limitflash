@@ -1,0 +1,66 @@
+{
+  "task": "TASK-6.3",
+  "phase": "build",
+  "run": 1,
+  "result": "PASS",
+  "changed_lines": 625,
+  "changed_files": [
+    "README.md",
+    "e2e/layout-sweep.spec.ts",
+    "src/core/reason/reason-rules.test.ts",
+    "src/core/reason/reason.test.ts",
+    "src/core/reason/reason.ts",
+    "src/ui/AdvancedDrill.reason.test.tsx",
+    "src/ui/AdvancedDrill.tsx",
+    "src/ui/Feedback.test.tsx",
+    "src/ui/Feedback.tsx",
+    "src/ui/app.css"
+  ],
+  "checks": [
+    {
+      "name": "test command",
+      "status": "pass",
+      "detail": "$ npm test\nexit 0\n before me and no action of mine 1534ms\n \u2713 src/core/deal/advanced-card.reraise.test.ts > the classifier returns re-raise or re-raise-not-mine for 10,000 dealt cards of each 110ms\n\n Test Files  81 passed (81)\n      Tests  320 passed (320)\n   Start at  18:58:08\n   Duration  4.73s (tests 74%, environment 11%, import 8%, transform 4%, worker 3%)\n\n    Isolate  81 workers spawned \u00b7 ~107ms startup each (spawn + environment, per file)\n             at least ~560ms faster with isolate: false \u2014 reuses workers across files instead of one per file\n\n\u001b[34m % \u001b[39m\u001b[2mCoverage report from \u001b[22m\u001b[33mv8\u001b[39m\n-------------------|---------|----------|---------|---------|-------------------\nFile               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s \n-------------------|---------|----------|---------|---------|-------------------\nAll files          |   99.22 |    97.24 |   99.34 |   99.66 |                   \n core/chart        |     100 |    92.15 |     100 |     100 |                   \n  chart.ts         |     100 |    91.48 |     100 |     100 | 118,124,150-151   \n core/record       |     100 |    98.87 |     100 |     100 |                   \n  answer-record.ts |     100 |    98.87 |     100 |     100 | 79                \n pwa               |     100 |     87.5 |     100 |     100 |                   \n  ...ice-worker.ts |     100 |     87.5 |     100 |     100 | 22                \n storage           |   97.35 |    92.78 |   97.29 |   98.49 |                   \n  app-storage.ts   |   95.83 |    97.14 |     100 |   95.45 | 95-96             \n  memory-store.ts  |     100 |     87.5 |     100 |     100 | 27                \n  ...ress-store.ts |   96.33 |    83.87 |   95.23 |   98.94 | 129               \n ui                |   99.01 |    96.36 |     100 |     100 |                   \n  ...ncedDrill.tsx |   96.87 |    93.75 |     100 |     100 | 96                \n  StorageGate.tsx  |   97.29 |    88.23 |     100 |     100 | 40,100            \n  TableDiagram.tsx |     100 |       90 |     100 |     100 | 7                 \n-------------------|---------|----------|---------|---------|-------------------\n\n=============================== Coverage summary ===============================\nStatements   : 99.22% ( 1027/1035 )\nBranches     : 97.24% ( 599/616 )\nFunctions    : 99.34% ( 303/305 )\nLines        : 99.66% ( 896/899 )\n================================================================================\n(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:\n  - import \"./tools/pwa/install-plugin\" without a file extension (vite.config.ts:3:31). Add the file extension\n  - import \"./tools/pwa/precache-plugin\" without a file extension (vite.config.ts:4:32). Add the file extension\n  - import \"./app-icons\" without a file extension (tools/pwa/install-plugin.ts:2:53). Add the file extension\nSet `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.\n"
+    },
+    {
+      "name": "lint command",
+      "status": "pass",
+      "detail": "$ npm run lint\nexit 0\n\n> limitflash@0.1.0 lint\n> eslint . --max-warnings 0 && prettier --check .\n\nChecking formatting...\nAll matched files use Prettier code style!\n"
+    },
+    {
+      "name": "typecheck command",
+      "status": "pass",
+      "detail": "$ npm run typecheck\nexit 0\n\n> limitflash@0.1.0 typecheck\n> tsc -p tsconfig.json\n\n"
+    },
+    {
+      "name": "spec unchanged",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "scope budget (lines)",
+      "status": "pass",
+      "detail": "625 changed lines vs budget 640 (fail above 1280)"
+    },
+    {
+      "name": "scope budget (files)",
+      "status": "pass",
+      "detail": "10 files vs budget 10"
+    },
+    {
+      "name": "files outside spec",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "all changes listed in changes.md",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "tests locked",
+      "status": "pass",
+      "detail": "3 acceptance test file(s) locked; 106 test files snapshotted"
+    }
+  ]
+}

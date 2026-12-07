@@ -162,3 +162,55 @@ it('row layout with no lines renders the badge and Continue only and describes C
   expect(section(stacked)?.className).toBe('feedback');
   expect(stacked.querySelector('dl')).not.toBeNull();
 });
+
+it('an optional reason renders between the grade and Continue and describes Continue', () => {
+  const following = (a: Node | null | undefined, b: Node | null | undefined) =>
+    ((a as Node).compareDocumentPosition(b as Node) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0;
+  const onContinue = vi.fn();
+  const el = mount(
+    <Feedback
+      grade={{ grade: 'correct', major: false }}
+      lines={[]}
+      layout="row"
+      reason="R."
+      onContinue={onContinue}
+    />,
+  );
+  const reasons = el.querySelectorAll('p.feedback-reason[data-part="reason"]');
+  expect(reasons).toHaveLength(1);
+  const reason = reasons[0];
+  expect(reason?.textContent).toBe('R.');
+  expect(reason?.id).toBeTruthy();
+  const button = buttons(el)[0];
+  expect(following(status(el), reason)).toBe(true);
+  expect(following(reason, button)).toBe(true);
+  expect(button?.getAttribute('aria-describedby')).toBe(`${status(el)?.id} ${reason?.id}`);
+  click(reason);
+  expect(onContinue).toHaveBeenCalledTimes(1);
+
+  const stacked = mount(
+    <Feedback
+      grade={{ grade: 'correct', major: false }}
+      lines={LINES}
+      reason="R."
+      onContinue={vi.fn()}
+    />,
+  );
+  const stackedReason = stacked.querySelector('[data-part="reason"]');
+  expect(buttons(stacked)[0]?.getAttribute('aria-describedby')).toBe(
+    `${status(stacked)?.id} ${stackedReason?.id} ${stacked.querySelector('dl')?.id}`,
+  );
+
+  const none = mount(
+    <Feedback
+      grade={{ grade: 'correct', major: false }}
+      lines={[]}
+      layout="row"
+      onContinue={vi.fn()}
+    />,
+  );
+  expect(none.querySelector('[data-part="reason"]')).toBeNull();
+  expect(none.querySelector('.feedback-reason')).toBeNull();
+  expect(buttons(none)[0]?.getAttribute('aria-describedby')).toBe(status(none)?.id);
+  expect(section(none)?.children).toHaveLength(2);
+});
