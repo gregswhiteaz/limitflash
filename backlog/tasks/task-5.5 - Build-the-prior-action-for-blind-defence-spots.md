@@ -1,11 +1,11 @@
 ---
 id: TASK-5.5
 title: Drill blind-defence spots with a realistic raise into my blind
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T00:31:00Z'
+updated_date: '2026-12-07T00:32:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -18,6 +18,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-39
 parent_task_id: TASK-5
 priority: high
 type: feature
@@ -79,3 +80,9 @@ From TASK-5.4 spec: blind-defence and blind-defence-early are the last unbuilt s
 
 Build: blind-defence(-early) stories via blindDefenceStory; exhaustive switch retires 'No prior action yet'; TASK-5.8 assertion re-pinned (Q-2); unbuilt lists re-pinned to non-blind seats; README; gate PASS
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Blind-defence(-early) prior actions are now generated: one uniformly drawn raiser (UTG-LJ early; HJ/CO/BTN for SB, plus SB for BB, late), all other earlier seats fold. Classifier round-trips every story and the drill card shows one raise marker and the line. Changes are in advanced-card.ts only, plus tests and README. Verified: 285 unit and 132 e2e passed, lint and typecheck clean, 99.63% coverage, judge PASS round 1, review clean. Assumptions to review: Q-1 uniform raiser draw; Q-2 one locked TASK-5.8 assertion re-pinned (message and title), plus three unbuilt lists re-pinned with the same check counts. Risk: the routed drill still deals unopened cards only until TASK-5.7.
+<!-- SECTION:FINAL_SUMMARY:END -->
