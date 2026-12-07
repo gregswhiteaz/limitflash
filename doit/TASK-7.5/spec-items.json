@@ -3,120 +3,120 @@
     "id": "SPEC-01",
     "verifies": "AC#1",
     "verification": "acceptance `src/ui/deck-retry.acceptance.test.tsx::in a 10-card deck card 2 answered Wrong comes back as card 6 and the progress reads 2 / 11`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-02",
     "verifies": "AC#2",
     "verification": "acceptance `src/ui/deck-retry.acceptance.test.tsx::in a 10-card deck card 9 answered Wrong gets its retry as card 11 at the end before the summary`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-03",
     "verifies": "AC#3",
     "verification": "acceptance `src/ui/deck-retry.acceptance.test.tsx::a 20-card deck with 7 Wrong cards in its first 12 adds exactly 5 retries and stops at 25`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-04",
     "verifies": "AC#4",
     "verification": "acceptance `src/ui/deck-retry.acceptance.test.tsx::a retry answered Wrong again does not come back`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-05",
     "verifies": "AC#5",
     "verification": "acceptance `src/ui/deck-retry.acceptance.test.tsx::a retry card shows its grade feedback and the summary lists it marked Retry with its grade`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-06",
     "verifies": "AC#6",
     "verification": "acceptance `src/ui/deck-retry.acceptance.test.tsx::a deck with 9 Correct and 1 Wrong whose retry is Wrong in 9.0 s reads 90.0% and a median of 1.0 s with the retry listed separately`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-07",
     "verifies": "AC#7",
     "verification": "acceptance `src/ui/deck-retry.acceptance.test.tsx::a retry answered Correct leaves the card in box 1 with the same due time`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-08",
     "verifies": "AC#8",
     "verification": "acceptance `src/ui/deck-retry.acceptance.test.tsx::a level-1 retry answered Correct is stored flagged and leaves level 2 locked for the next deck`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-09",
     "verifies": "AC#9",
     "verification": "acceptance `src/core/level/level-counted.test.ts::6 time-outs and 44 Correct as the last 50 keep the next level locked even with a credited grade`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-10",
     "verifies": "AC#1, DoD#7, DoD#2",
     "verification": "acceptance `e2e/deck-retry.spec.ts::a card answered Wrong comes back once after 3 other cards and the deck ends after 21 cards`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-11",
     "verifies": "DoD#1",
     "verification": "unit `src/core/record/counted-answers.test.ts` and command `grep -rln \"accuracyOf(\" src --include=*.ts | grep -v test | xargs grep -L countedAnswers | grep -v accuracy.ts` prints nothing",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-12",
     "verifies": "AC#1, AC#2, AC#3, AC#4",
     "verification": "unit `src/core/deck/retry.test.ts`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-13",
     "verifies": "AC#8, DoD#2",
     "verification": "acceptance `src/storage/answer-migration.acceptance.test.ts::a version 1 store opens at version 2 with every answer record flagged retry false and nothing lost`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-14",
     "verifies": "AC#5, AC#7",
     "verification": "unit `src/ui/deck-drill.test.tsx::retry cards in a deck run`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-15",
     "verifies": "DoD#2",
     "verification": "command `npx vitest run src/core/record/answer-record.test.ts src/ui/LessonPractice.test.tsx src/storage/migrations.acceptance.test.ts src/storage/app-storage.acceptance.test.ts src/ui/StorageGate.test.tsx src/ui/deck-progress.acceptance.test.tsx src/ui/deck-summary.acceptance.test.tsx && npx playwright test e2e/deck-summary.spec.ts e2e/basic-drill-seed.spec.ts e2e/deck-end.spec.ts`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-16",
     "verifies": "DoD#2",
     "verification": "command `npm test && npm run e2e`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-17",
     "verifies": "DoD#3",
     "verification": "command `npm run lint && npm run typecheck`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-18",
     "verifies": "DoD#4",
     "verification": "command `npm test`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-19",
     "verifies": "DoD#5, DoD#6, DoD#9",
     "verification": "command `npx playwright test e2e/layout-sweep.spec.ts`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-20",
     "verifies": "DoD#8",
     "verification": "command `grep -n \"Retry cards\" README.md && grep -n \"now 2\" README.md && npx vitest run tests/readme.test.ts`",
-    "status": "pending"
+    "status": "pass"
   }
 ]

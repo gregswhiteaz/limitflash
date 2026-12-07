@@ -1,0 +1,124 @@
+{
+ "round": 1,
+ "test_suite": {
+  "command": "npm test",
+  "result": "PASS",
+  "passed": 512,
+  "failed": 0,
+  "notes": "128 test files; coverage thresholds met. npm run e2e: 352 passed, 22 skipped (pre-existing skips), 0 failed."
+ },
+ "end_to_end": {
+  "command": "npm run build && npm run preview -- --port 4174 --strictPort; Playwright Chromium + WebKit at 375x667",
+  "result": "PASS",
+  "expected": "Early Wrong retried after 3 other cards with total growing; late Wrong retried at the end; cap 5 retries (25 / 25); retry answered Wrong not repeated; summary figures exclude retries and list them under 'Retry cards'; IndexedDB v2 records carry boolean retry, retry card box unchanged; v1 DB migrates with retry false and no loss.",
+  "actual": "All 4 journeys x 2 browsers passed: card 1 Wrong reads '1 / 21', same hand returns as card 5, 21 cards, retry Wrong again not repeated, summary 95.0% (0 Acceptable)/Correct 19/Wrong 1 with one Retry row; Wrong on last two base cards \u2192 '19 / 21', '20 / 22', retries are cards 21 and 22; 8 Wrong \u2192 only 5 retries, 25 / 25, 5 retry:true records; DB version 2, every record schemaVersion 2 with boolean retry; retried keys stay at box 1 while a Correct key is at box 2; a seeded v1 DB (60 records + a schedule) opens at version 2 with identical keys, every record = old + schemaVersion 2 + retry false, schedule intact, no Reset prompt, Basic drill starts at 0 / 20."
+ },
+ "integrity": {
+  "result": "PASS",
+  "notes": "doit.py test-integrity exit 0 with no findings. Diff review of src: no test-input recognition, hard-coded expected values, early returns or overridden equality; deckSize is a prop only passed by tests (route default 20 observed at runtime). Locked re-pins change expected values/inputs only; no assertion removed or loosened."
+ },
+ "items": [
+  {
+   "spec": "SPEC-01",
+   "result": "PASS",
+   "evidence": "Named acceptance test passes (asserts '1 / 10', '2 / 11', 3..11 / 11 sequence, card 6 codes = retryCard, 11 cards, Deck complete 11 / 11). Holdout: core placement for an early Wrong gives index at+4; e2e on preview (Chromium+WebKit 375x667) card 1 Wrong reads '1 / 21', same hand returns as card 5, 21 cards shown."
+  },
+  {
+   "spec": "SPEC-02",
+   "result": "PASS",
+   "evidence": "Named test passes (card 11 = card 9's hand, '11 / 11', slot retries [index 10]). Holdout: Wrong on base cards 19 and 20 of a 20-card route deck reads '19 / 21' then '20 / 22'; both retries come last in answer order; 22 / 22 summary."
+  },
+  {
+   "spec": "SPEC-03",
+   "result": "PASS",
+   "evidence": "Named test passes (progress sequence, 25 cards, 5 retry records, slot indices [4,5,6,7,12]). Holdout: core reproduces [4,5,6,7,12]; e2e with 8 Wrong base cards reads 1/21..4/24, 5..8/24, 9/25, ends 25 / 25 with exactly 5 Retry rows and 5 retry:true records; Wrong 8, Correct 12, Accuracy 60.0%."
+  },
+  {
+   "spec": "SPEC-04",
+   "result": "PASS",
+   "evidence": "Named test passes (total stays 11, hand shown twice). Holdout: e2e retry answered Wrong again: totals stay '/ 21', hand appears exactly twice, 21 cards; core addRetry at a retry index returns unchanged retries."
+  },
+  {
+   "spec": "SPEC-05",
+   "result": "PASS",
+   "evidence": "Named test passes (status 'Correct', Retry row tag/hand/spot/grade/answer/chart, Wrong list only the original; Basic variant 'Your pick'/'Hand's tier'). Holdout: summary h2 'Retry cards' + ul.retry-cards rows tagged 'Retry' with grade text ('Wrong \u2014 Major', 'Wrong' for a time-out, 'Acceptable', 'Correct'); no heading/list when no retries. DEV-1 judged on substance: list is ul.retry-cards only, rows share the Wrong-list styling, locked ul.wrong-cards selectors still count only Wrong rows; layout sweep passes."
+  },
+  {
+   "spec": "SPEC-06",
+   "result": "PASS",
+   "evidence": "Named test passes with 11 records (90.0% (0 Acceptable), Correct 9, Acceptable 0, Wrong 1, Major 0, median 1.0 s, 1 Wrong row, 1 Retry row) plus the strengthened discriminating set (5 counted + 3 retries at 9 s \u2192 median 1.0 s, Correct 5). Holdout: retries with Major/time-out/Acceptable grades and 9 s times leave Accuracy 80.0%, Major 0, median 1.0 s, 1 Wrong row; 3 Retry rows."
+  },
+  {
+   "spec": "SPEC-07",
+   "result": "PASS",
+   "evidence": "Named test passes (stored + session schedule unchanged {box 1, dueAt T, answeredAt T} after retry Correct at T+60s; record retry:true). Holdout e2e: retries answered Correct leave their keys at box 1 while a Correct base card is at box 2."
+  },
+  {
+   "spec": "SPEC-08",
+   "result": "PASS",
+   "evidence": "Judged against the reworded AC#8 (45 counted Correct). Named test passes: 5th record retry:true, 49 counted, unlockedLevels [1], flag-cleared history gives [1,2], next deck slot keys all adv:<seat>:unopened:<hand>. Holdout: same window logic at core level with a retry Correct and with 10 retry Wrongs on a passing window."
+  },
+  {
+   "spec": "SPEC-09",
+   "result": "PASS",
+   "evidence": "Named test passes. Holdout: 6 credited time-outs + 44 Correct \u2192 [1]; 5 + 45 \u2192 [1,2]."
+  },
+  {
+   "spec": "SPEC-10",
+   "result": "PASS",
+   "evidence": "Named e2e test passes in chromium-375x667 and webkit-375x667 (full e2e run 352 passed, 22 skipped pre-existing)."
+  },
+  {
+   "spec": "SPEC-11",
+   "result": "PASS",
+   "evidence": "counted-answers unit tests pass; the grep command prints nothing. Holdout: countedAnswers keeps records with retry false/absent and drops retry:true."
+  },
+  {
+   "spec": "SPEC-12",
+   "result": "PASS",
+   "evidence": "retry.test.ts 9 tests pass. Holdout: placement, end placement for two trailing Wrongs, cap 5 with all Wrong, strictly increasing indices, RangeError for -1, total and 1.5, isWrong for Acceptable/time-out, retryCard keeps hand/key/spot and is deterministic."
+  },
+  {
+   "spec": "SPEC-13",
+   "result": "PASS",
+   "evidence": "Named test and 2 sibling migration tests pass. Holdout (fake-indexeddb): v1 store at version 1 opens at 2, same autoIncrement keys, each record = old + schemaVersion 2 + retry false, schedules intact; stray non-v1 values left as is \u2192 load unreadable; isAnswerRecord rejects retry 'yes'/undefined/missing and version 1; lesson+retry throws RangeError."
+  },
+  {
+   "spec": "SPEC-14",
+   "result": "PASS",
+   "evidence": "'retry cards in a deck run' passes."
+  },
+  {
+   "spec": "SPEC-15",
+   "result": "PASS",
+   "evidence": "All re-pinned locked tests pass (in npm test and npm run e2e); deck-end.spec.ts unedited and passes. Diff review: no assertion removed \u2014 only expected values/inputs changed (schemaVersion 2 + retry:false literals, version numbers 1\u21922 / 2\u21923, play loops walking retries, 20/20\u219223/23). basic-drill-seed: deck 2's retries are walked in the expected-codes oracle only; every expect call unchanged and CARD_COUNT 30."
+  },
+  {
+   "spec": "SPEC-16",
+   "result": "PASS",
+   "evidence": "npm test: 128 files / 512 tests passed; npm run e2e: 352 passed, 0 failed."
+  },
+  {
+   "spec": "SPEC-17",
+   "result": "PASS",
+   "evidence": "npm run lint and npm run typecheck exit 0."
+  },
+  {
+   "spec": "SPEC-18",
+   "result": "PASS",
+   "evidence": "npm test exits 0 with coverage thresholds enforced (overall lines 99.7%, core \u2265 90%)."
+  },
+  {
+   "spec": "SPEC-19",
+   "result": "PASS",
+   "evidence": "New sweep state 'Deck summary with 20 Wrong and 5 Retry Advanced cards, longest rows' passes in all 6 projects."
+  },
+  {
+   "spec": "SPEC-20",
+   "result": "PASS",
+   "evidence": "README line 82 'Retry cards', line 252 'now 2' with the 1\u21922 step; tests/readme.test.ts passes in the suite."
+  }
+ ],
+ "findings": [],
+ "summary": "All 20 SPEC items PASS. Unit 512/512, e2e 352 passed, lint/typecheck clean. Independent holdout unit (9) and browser (4 journeys x Chromium/WebKit) checks pass, including boundaries (end placement, cap, retry-of-retry, time-out grades, bad positions) and the v1\u2192v2 migration. DEV-1 acceptable on substance. No blocking findings."
+}

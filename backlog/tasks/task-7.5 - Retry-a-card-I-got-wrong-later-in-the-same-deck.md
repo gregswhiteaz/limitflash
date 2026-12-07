@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T10:06:00Z'
+updated_date: '2026-12-07T10:11:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -45,30 +45,30 @@ Plan key: E07-S06 · Dream: limit-flash
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given a 10-card deck, When card 2 is answered Wrong and the other cards Correct (e2e), Then 11 cards are dealt before the summary, the retry of card 2 appears as card 6 (after 3 other cards), and the progress reads "2 / 11" after card 2 [REQ-023.4, REQ-023.2]
-- [ ] #2 Given a 10-card deck, When card 9 is answered Wrong (1 card left), Then its retry is dealt as card 11, at the end of the deck after card 10, and the summary follows it [REQ-023.4, REQ-023.6]
-- [ ] #3 Given a 20-card deck, When 7 different cards in the first 12 are answered Wrong, Then exactly 5 retry cards are added and the progress total stops at 25 [REQ-023.4]
-- [ ] #4 Given a retry card, When it is answered Wrong again, Then it does not come back a second time [REQ-023.4]
-- [ ] #5 Given a retry card, When it is answered, Then its grade feedback is shown and the summary lists it marked "Retry" with its grade [REQ-023.5]
-- [ ] #6 Given a 10-card deck with 9 Correct and 1 Wrong whose retry is answered Wrong in 9.0 s while every other answer takes 1.0 s, When the summary shows, Then accuracy reads "90.0%", Correct 9, Acceptable 0, Wrong 1, Major 0 and median answer time "1.0 s", and the retry is listed separately marked "Retry" [REQ-023.5, REQ-023.7, REQ-027.1]
-- [ ] #7 Given a card that went to box 1 when answered Wrong, When its retry is answered Correct, Then the card stays in box 1 with the same due time [REQ-023.5]
-- [ ] #8 Given level 1 is newest with 45 counted level-1 answers all Correct, When a deck's level-1 card 1 is answered Wrong, cards 2-4 Correct and its level-1 retry Correct, Then the retry answer is stored with the retry flag, it does not move the level-unlock window (49 counted answers), level 2 stays locked and the next Advanced deck still deals only level-1 cards [REQ-019.3, REQ-023.5]
+- [x] #1 Given a 10-card deck, When card 2 is answered Wrong and the other cards Correct (e2e), Then 11 cards are dealt before the summary, the retry of card 2 appears as card 6 (after 3 other cards), and the progress reads "2 / 11" after card 2 [REQ-023.4, REQ-023.2]
+- [x] #2 Given a 10-card deck, When card 9 is answered Wrong (1 card left), Then its retry is dealt as card 11, at the end of the deck after card 10, and the summary follows it [REQ-023.4, REQ-023.6]
+- [x] #3 Given a 20-card deck, When 7 different cards in the first 12 are answered Wrong, Then exactly 5 retry cards are added and the progress total stops at 25 [REQ-023.4]
+- [x] #4 Given a retry card, When it is answered Wrong again, Then it does not come back a second time [REQ-023.4]
+- [x] #5 Given a retry card, When it is answered, Then its grade feedback is shown and the summary lists it marked "Retry" with its grade [REQ-023.5]
+- [x] #6 Given a 10-card deck with 9 Correct and 1 Wrong whose retry is answered Wrong in 9.0 s while every other answer takes 1.0 s, When the summary shows, Then accuracy reads "90.0%", Correct 9, Acceptable 0, Wrong 1, Major 0 and median answer time "1.0 s", and the retry is listed separately marked "Retry" [REQ-023.5, REQ-023.7, REQ-027.1]
+- [x] #7 Given a card that went to box 1 when answered Wrong, When its retry is answered Correct, Then the card stays in box 1 with the same due time [REQ-023.5]
+- [x] #8 Given level 1 is newest with 45 counted level-1 answers all Correct, When a deck's level-1 card 1 is answered Wrong, cards 2-4 Correct and its level-1 retry Correct, Then the retry answer is stored with the retry flag, it does not move the level-unlock window (49 counted answers), level 2 stays locked and the next Advanced deck still deals only level-1 cards [REQ-019.3, REQ-023.5]
 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 
-- [ ] #9 Given 6 time-out answers and 44 Correct answers as the last 50 cards on the newest level, When the unlocked levels are computed, Then the next level stays locked (time-outs count as Wrong even if a record carries a credited grade) [REQ-019.2]
+- [x] #9 Given 6 time-out answers and 44 Correct answers as the last 50 cards on the newest level, When the unlocked levels are computed, Then the next level stays locked (time-outs count as Wrong even if a record carries a credited grade) [REQ-019.2]
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Every accuracy, level-unlock, mastery, rank and cards-answered computation reads answers through one shared counted-answers selector that drops retry-flagged records; a unit test shows it returns no retry-flagged record [REQ-023.5]
-- [ ] #2 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
-- [ ] #3 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
-- [ ] #4 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
-- [ ] #5 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
-- [ ] #6 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
-- [ ] #7 No new request to another origin is added [REQ-049.1]
-- [ ] #8 README or docs updated when a command, setting or behaviour visible to the user changes
-- [ ] #9 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+- [x] #1 Every accuracy, level-unlock, mastery, rank and cards-answered computation reads answers through one shared counted-answers selector that drops retry-flagged records; a unit test shows it returns no retry-flagged record [REQ-023.5]
+- [x] #2 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [x] #3 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [x] #4 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [x] #5 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [x] #6 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [x] #7 No new request to another origin is added [REQ-049.1]
+- [x] #8 README or docs updated when a command, setting or behaviour visible to the user changes
+- [x] #9 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
 
 ## Implementation Plan
