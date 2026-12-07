@@ -1,0 +1,44 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1, DoD#1, DoD#2",
+    "verification": "acceptance `e2e/offline-journey.spec.ts::with the network off after a first visit, a Basic deck, an Advanced deck, lesson 1, the Chart and Progress all work`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#2, DoD#1, DoD#2",
+    "verification": "acceptance `e2e/offline-journey.spec.ts::with the network off after a first visit, a Basic deck, an Advanced deck, lesson 1, the Chart and Progress all work`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#3, DoD#1, DoD#2",
+    "verification": "acceptance `e2e/offline-journey.spec.ts::with the network off after a first visit, a Basic deck, an Advanced deck, lesson 1, the Chart and Progress all work`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#4, DoD#1, DoD#2",
+    "verification": "acceptance `e2e/offline-journey.spec.ts::with the network off after a first visit, a Basic deck, an Advanced deck, lesson 1, the Chart and Progress all work`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#5, DoD#1, DoD#2",
+    "verification": "acceptance `e2e/offline-journey.spec.ts::with the network off after a first visit, a Basic deck, an Advanced deck, lesson 1, the Chart and Progress all work`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "AC#1, AC#2, AC#5, DoD#1, DoD#7",
+    "verification": "acceptance `e2e/offline-journey.spec.ts::with the network off after a first visit, a Basic deck, an Advanced deck, lesson 1, the Chart and Progress all work`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-07",
+    "verifies": "DoD#2, DoD#3, DoD#4, DoD#5, DoD#6, DoD#8, DoD#9",
+    "verification": "command `npm test && npm run lint && npm run typecheck && git diff --exit-code cd527df -- src tools e2e/layout-sweep.spec.ts`",
+    "status": "pending"
+  }
+]

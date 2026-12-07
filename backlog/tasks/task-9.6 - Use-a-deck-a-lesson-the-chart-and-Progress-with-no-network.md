@@ -1,10 +1,11 @@
 ---
 id: TASK-9.6
 title: Use a deck, a lesson, the chart and Progress with no network
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T06:02:00Z'
+updated_date: '2026-12-07T17:57:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -64,3 +65,19 @@ Plan key: E09-S10 · Dream: limit-flash
 - [ ] #8 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #9 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. e2e/offline-journey.spec.ts: one test — online first visit, then offline: 20-card Basic deck, 20-card Advanced deck, lesson 1 + tick, Chart BTN raise + Tiers, Progress figures; no failed request
+2. README Offline sentence; no app/SW change (prototype passed offline)
+3. Gates; CI run proves both browsers
+
+Full spec: doit/TASK-9.6/spec.md
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Autopilot: no questions. Prototype passed offline in Chromium and WebKit with no fix needed. Orchestrator dropped the playwright.config.ts comment edit (would trigger the Tooling workflow).
+<!-- SECTION:NOTES:END -->
