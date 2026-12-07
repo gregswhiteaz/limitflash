@@ -1,0 +1,473 @@
+{
+  "id": "TASK-3.4",
+  "title": "Replay a lesson at any time",
+  "status": "To Do",
+  "archived": false,
+  "type": "feature",
+  "priority": "high",
+  "project": null,
+  "assignees": [],
+  "reporter": null,
+  "labels": [
+    "dream-limit-flash"
+  ],
+  "milestone": "m-1",
+  "parentTaskId": "TASK-3",
+  "acceptanceCriteriaCompleted": 0,
+  "acceptanceCriteriaCount": 5,
+  "references": [
+    "dreams/limit-flash/requirements.md"
+  ],
+  "modifiedFiles": [],
+  "ordinal": 41000,
+  "createdAt": "2026-12-06T05:19:00Z",
+  "updatedAt": "2026-12-06T06:02:00Z",
+  "dueDate": null,
+  "isReady": true,
+  "path": "backlog/tasks/task-3.4 - Replay-a-lesson-at-any-time.md",
+  "description": "As a learner, I want to replay any lesson from its first page through its practice cards, so that I can refresh a concept whenever I feel shaky on it.\n\nAny lesson can be reopened and replayed at any time, completed or not (REQ-012.5). A replay starts at page 1 and ends with 5 fresh practice cards drawn from the lesson's scope with a new seed; those answers are graded, recorded with the lesson id and scheduled like any practice card (E03-S02). Replaying a completed lesson keeps its tick, whether or not the replay is finished.\n\n## Requirements covered\n- REQ-012 (Must): Lessons \u2014 The app shall provide 7 short lessons, each ending in practice cards.\n- REQ-014 (Should): Lessons never block drills \u2014 The app shall keep every drill available whether or not lessons are completed.\n\nCovers: REQ-012, REQ-014\n\nPlan key: E03-S04 \u00b7 Dream: limit-flash",
+  "dependencies": [
+    "TASK-3.3"
+  ],
+  "dependencyGraph": {
+    "root": "TASK-3.4",
+    "nodes": [
+      {
+        "id": "TASK-3.4",
+        "title": "Replay a lesson at any time",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": 0,
+        "dependentDepth": 0
+      },
+      {
+        "id": "TASK-1.1",
+        "title": "Bootstrap a self-checking project with CI",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 5,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.2",
+        "title": "Read any chart cell from the bundled full-ring chart",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 5,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.3",
+        "title": "Compute every hand's tier from the chart",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 4,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.4",
+        "title": "Grade a Basic tier answer",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 4,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.5",
+        "title": "Provide one seeded random source for every random choice",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 5,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.6",
+        "title": "Deal Advanced spots only from the 47 drillable spots",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 4,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.7",
+        "title": "Offer only the legal answers in each Advanced spot",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 5,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.8",
+        "title": "Grade an Advanced answer with Major mistakes flagged",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 4,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.9",
+        "title": "Build the answer record for every answered card",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 3,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-2.1",
+        "title": "Open Home and start a Basic drill",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 4,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-2.2",
+        "title": "Reach the app on GitHub Pages after every green push to main",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 4,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-2.5",
+        "title": "Keep my progress on this device across restarts",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 2,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-2.9",
+        "title": "Choose any shipped activity from Home",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 4,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-3",
+        "title": "Learn the chart",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 1
+      },
+      {
+        "id": "TASK-3.1",
+        "title": "Read lesson 1 Hand tiers from the Learn screen",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 3,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-3.2",
+        "title": "Practise 5 Basic cards at the end of lesson 1",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 2,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-3.3",
+        "title": "See a tick on a lesson once I finish its practice cards",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 1,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-4.1",
+        "title": "Deal one Basic card with five tier answers",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 4,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-4.2",
+        "title": "Practise every one of the 169 hand classes in the Basic drill",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 3,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-6.1",
+        "title": "See my Basic answer graded with the hand's tier, then continue",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 3,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-7.1",
+        "title": "Schedule each card in five Leitner boxes",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 3,
+        "dependentDepth": null
+      }
+    ],
+    "edges": [
+      {
+        "from": "TASK-1.2",
+        "to": "TASK-1.1"
+      },
+      {
+        "from": "TASK-1.3",
+        "to": "TASK-1.2"
+      },
+      {
+        "from": "TASK-1.4",
+        "to": "TASK-1.3"
+      },
+      {
+        "from": "TASK-1.5",
+        "to": "TASK-1.1"
+      },
+      {
+        "from": "TASK-1.6",
+        "to": "TASK-1.2"
+      },
+      {
+        "from": "TASK-1.6",
+        "to": "TASK-1.5"
+      },
+      {
+        "from": "TASK-1.7",
+        "to": "TASK-1.6"
+      },
+      {
+        "from": "TASK-1.8",
+        "to": "TASK-1.4"
+      },
+      {
+        "from": "TASK-1.8",
+        "to": "TASK-1.7"
+      },
+      {
+        "from": "TASK-1.9",
+        "to": "TASK-1.8"
+      },
+      {
+        "from": "TASK-2.1",
+        "to": "TASK-1.1"
+      },
+      {
+        "from": "TASK-2.2",
+        "to": "TASK-1.1"
+      },
+      {
+        "from": "TASK-2.2",
+        "to": "TASK-2.1"
+      },
+      {
+        "from": "TASK-2.5",
+        "to": "TASK-1.9"
+      },
+      {
+        "from": "TASK-2.9",
+        "to": "TASK-2.1"
+      },
+      {
+        "from": "TASK-3",
+        "to": "TASK-3.4"
+      },
+      {
+        "from": "TASK-3.1",
+        "to": "TASK-1.3"
+      },
+      {
+        "from": "TASK-3.1",
+        "to": "TASK-2.9"
+      },
+      {
+        "from": "TASK-3.2",
+        "to": "TASK-1.9"
+      },
+      {
+        "from": "TASK-3.2",
+        "to": "TASK-2.5"
+      },
+      {
+        "from": "TASK-3.2",
+        "to": "TASK-3.1"
+      },
+      {
+        "from": "TASK-3.2",
+        "to": "TASK-4.2"
+      },
+      {
+        "from": "TASK-3.2",
+        "to": "TASK-6.1"
+      },
+      {
+        "from": "TASK-3.2",
+        "to": "TASK-7.1"
+      },
+      {
+        "from": "TASK-3.3",
+        "to": "TASK-2.5"
+      },
+      {
+        "from": "TASK-3.3",
+        "to": "TASK-3.2"
+      },
+      {
+        "from": "TASK-3.4",
+        "to": "TASK-3.3"
+      },
+      {
+        "from": "TASK-4.1",
+        "to": "TASK-1.4"
+      },
+      {
+        "from": "TASK-4.1",
+        "to": "TASK-1.5"
+      },
+      {
+        "from": "TASK-4.1",
+        "to": "TASK-2.1"
+      },
+      {
+        "from": "TASK-4.2",
+        "to": "TASK-4.1"
+      },
+      {
+        "from": "TASK-6.1",
+        "to": "TASK-1.4"
+      },
+      {
+        "from": "TASK-6.1",
+        "to": "TASK-2.1"
+      },
+      {
+        "from": "TASK-6.1",
+        "to": "TASK-2.2"
+      },
+      {
+        "from": "TASK-6.1",
+        "to": "TASK-4.1"
+      },
+      {
+        "from": "TASK-7.1",
+        "to": "TASK-1.4"
+      },
+      {
+        "from": "TASK-7.1",
+        "to": "TASK-1.6"
+      },
+      {
+        "from": "TASK-7.1",
+        "to": "TASK-1.8"
+      }
+    ]
+  },
+  "readiness": {
+    "isReady": true,
+    "isBlocked": false,
+    "blockingDependencies": [],
+    "missingDependencies": []
+  },
+  "documentation": [
+    "doc-1",
+    "doc-2"
+  ],
+  "subtasks": [],
+  "acceptanceCriteria": [
+    {
+      "index": 1,
+      "text": "Given lesson 1 completed, When the learner opens it again from the Learn screen, Then it starts at page 1 and its pages and practice can be gone through again [REQ-012.5]",
+      "checked": false
+    },
+    {
+      "index": 2,
+      "text": "Given lesson 1 completed, When the learner replays it and finishes its 5 practice cards, Then 5 new answer records with lesson 1's id are stored and lesson 1 keeps one tick [REQ-012.5, REQ-014.2]",
+      "checked": false
+    },
+    {
+      "index": 3,
+      "text": "Given lesson 1 completed, When the learner replays it and leaves after page 2, Then lesson 1 still shows its tick [REQ-012.5, REQ-012.4]",
+      "checked": false
+    },
+    {
+      "index": 4,
+      "text": "Given lesson 1 not completed and left on page 3, When the learner opens it again, Then it opens at page 1 [REQ-012.5]",
+      "checked": false
+    },
+    {
+      "index": 5,
+      "text": "Given lesson 1 replayed twice, When each replay's practice cards are dealt, Then each replay takes a new seed from the seeded random source (the second replay's seed differs from the first's) and its 5 hand classes are exactly those the practice deal returns for that seed [REQ-012.5]",
+      "checked": false
+    }
+  ],
+  "definitionOfDone": [
+    {
+      "index": 1,
+      "text": "All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI",
+      "checked": false
+    },
+    {
+      "index": 2,
+      "text": "Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]",
+      "checked": false
+    },
+    {
+      "index": 3,
+      "text": "Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]",
+      "checked": false
+    },
+    {
+      "index": 4,
+      "text": "Every new or changed screen passes the axe scan with zero violations [REQ-046.1]",
+      "checked": false
+    },
+    {
+      "index": 5,
+      "text": "Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 \u00d7 667; no story adds its own e2e for these checks [REQ-047.2]",
+      "checked": false
+    },
+    {
+      "index": 6,
+      "text": "No new request to another origin is added [REQ-049.1]",
+      "checked": false
+    },
+    {
+      "index": 7,
+      "text": "README or docs updated when a command, setting or behaviour visible to the user changes",
+      "checked": false
+    },
+    {
+      "index": 8,
+      "text": "Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 \u00d7 44 CSS px in the shared layout sweep [REQ-046.4]",
+      "checked": false
+    }
+  ],
+  "implementationPlan": null,
+  "implementationNotes": null,
+  "comments": [],
+  "finalSummary": null
+}

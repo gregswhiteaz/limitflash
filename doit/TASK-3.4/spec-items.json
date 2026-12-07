@@ -1,0 +1,56 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1",
+    "verification": "acceptance `src/ui/Learn.replay.test.tsx::a completed lesson 1 opens again at page 1 and its pages and practice can be gone through again`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#2",
+    "verification": "acceptance `src/ui/Learn.replay.test.tsx::finishing a replay of completed lesson 1 stores 5 new lesson-1 records and keeps its one tick`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#3",
+    "verification": "acceptance `src/ui/Learn.replay.test.tsx::leaving a replay of completed lesson 1 after page 2 keeps its tick`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#4",
+    "verification": "acceptance `src/ui/Learn.replay.test.tsx::lesson 1 left unfinished on page 3 opens again at page 1`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#5",
+    "verification": "acceptance `src/ui/Learn.replay.test.tsx::each replay of lesson 1 deals its 5 cards from a new seed from the app seed source`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "AC#5",
+    "verification": "unit `src/core/random/seed-source.test.ts::the seed source follows the clock and never repeats the previous seed`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-07",
+    "verifies": "DoD#1, DoD#2, DoD#3",
+    "verification": "command `npm test && npm run lint && npm run typecheck`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-08",
+    "verifies": "DoD#4, DoD#5, DoD#6, DoD#8",
+    "verification": "command `git diff --stat main -- e2e src/ui/app.css` prints nothing, `git diff main -- src | grep -E \"https?://|fetch\\(\"` prints nothing, and `npm run e2e -- layout-sweep.spec.ts` passes.",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-09",
+    "verifies": "DoD#7",
+    "verification": "manual `README.md` \"## Lessons\" section read by the Judge.",
+    "status": "pending"
+  }
+]
