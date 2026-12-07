@@ -1,10 +1,11 @@
 ---
 id: TASK-8.2
 title: See a chart cell's details
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T06:02:00Z'
+updated_date: '2026-12-07T14:14:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -58,3 +59,21 @@ Plan key: E08-S02 · Dream: limit-flash
 - [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. cellDetails (pure) in chart-grid.ts
+2. ChartGrid opt-in onSelect/selected: roving-tabindex grid (Q-2), selection ring (A-2); compact grid unchanged
+3. Details panel above the grid (Q-3/Q-4), selection kept across spot changes (Q-5)
+4. Touch-target exemption for chart cells + probe (Q-1), sweep state with tap 22, tests, README
+5. Gates; push branch so CI proves fit
+
+Full spec: doit/TASK-8.2/spec.md
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Autopilot: Q-1..Q-5 auto-accepted (recommended), see doit/TASK-8.2/qa.md. Q-1 (chart cells exempt from the 44 px touch-target check) is a requirement-level exception flagged for user review.
+<!-- SECTION:NOTES:END -->
