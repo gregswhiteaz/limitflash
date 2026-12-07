@@ -3,6 +3,7 @@ import { resumableDeck, type ResumableDeck } from '../core/deck/resume';
 import { appStorage, type AppStorage, type StorageState } from '../storage/app-storage';
 import { LessonTicksProvider } from './lesson-ticks';
 import { StoredProgressProvider } from './stored-progress';
+import { StoredSettingsProvider } from './stored-settings';
 
 export interface StorageGateProps {
   readonly storage?: AppStorage;
@@ -72,7 +73,11 @@ export function StorageGate({
           decks={view.progress.decks}
           highestRank={view.progress.highestRank}
         >
-          <LessonTicksProvider stored={view.progress.lessonTicks}>{children}</LessonTicksProvider>
+          <LessonTicksProvider stored={view.progress.lessonTicks}>
+            <StoredSettingsProvider store={storage.current()} loaded={view.progress.settings}>
+              {children}
+            </StoredSettingsProvider>
+          </LessonTicksProvider>
         </StoredProgressProvider>
       );
     case 'unavailable':
@@ -89,7 +94,11 @@ export function StorageGate({
             decks={view.progress.decks}
             highestRank={view.progress.highestRank}
           >
-            <LessonTicksProvider stored={view.progress.lessonTicks}>{children}</LessonTicksProvider>
+            <LessonTicksProvider stored={view.progress.lessonTicks}>
+              <StoredSettingsProvider store={storage.current()} loaded={view.progress.settings}>
+                {children}
+              </StoredSettingsProvider>
+            </LessonTicksProvider>
           </StoredProgressProvider>
         </>
       );

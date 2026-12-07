@@ -83,3 +83,30 @@ export async function seedProgressSlot(page: Page, key: string, value: unknown):
     [key, value] as const,
   );
 }
+
+/** TASK-10.2: the value under key `settings` in the `settings` store of the app's database, read through raw
+ *  IndexedDB in the page; undefined when none is stored. */
+export async function readStoredSettings(page: Page): Promise<unknown> {
+  return page.evaluate(
+    () =>
+      new Promise<unknown>((resolve, reject) => {
+        const open = indexedDB.open('limitflash');
+        open.onerror = () => reject(open.error);
+        open.onsuccess = () => {
+          const db = open.result;
+          const request = db
+            .transaction(['settings'], 'readonly')
+            .objectStore('settings')
+            .get('settings');
+          request.onsuccess = () => {
+            db.close();
+            resolve(request.result);
+          };
+          request.onerror = () => {
+            db.close();
+            reject(request.error);
+          };
+        };
+      }),
+  );
+}

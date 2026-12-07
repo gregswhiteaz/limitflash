@@ -292,6 +292,7 @@ it('Home lists Chart fifth in REQ-010.1 order, Chart opens the chart screen and 
     ['Advanced drill', '#/advanced'],
     ['Chart', '#/chart'],
     ['Progress', '#/progress'],
+    ['Settings', '#/settings'],
   ];
   expect(links()).toEqual(home);
 

@@ -195,6 +195,7 @@ it('after 5 answers and a relaunch Home shows Resume deck with Advanced and 15 c
     'Advanced drill',
     'Chart',
     'Progress',
+    'Settings',
   ]);
   expect(el.querySelector('nav[aria-label="Activities"] .resume-deck')).toBeNull();
 }, 30_000);

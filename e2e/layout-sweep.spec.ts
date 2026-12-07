@@ -2145,6 +2145,45 @@ const SWEEP_STATES: readonly SweepState[] = [
       await expect(top, name).toBeVisible();
     },
   },
+  {
+    // TASK-10.2 AC#1, AC#2: the Settings screen from Home on a fresh install.
+    name: 'Settings',
+    open: async (page) => {
+      await page.goto('/');
+      await page.getByRole('link', { name: 'Settings', exact: true }).press('Enter');
+      await expect(page.getByRole('heading', { level: 1, name: 'Settings' })).toBeVisible();
+    },
+    check: async (page, name) => {
+      const radios = page.locator('input[type="radio"][name="deck-size"]');
+      await expect(radios, name).toHaveCount(4);
+      expect(
+        await radios.evaluateAll((all) => all.map((r) => (r as HTMLInputElement).value)),
+      ).toEqual(['10', '20', '30', '50']);
+      await expect(page.getByRole('radio', { name: '20 cards' }), name).toBeChecked();
+    },
+  },
+  {
+    // TASK-10.2 AC#4: deck size 10 picked, then the app launched again (reload) at #/settings.
+    name: 'Settings, deck size 10 after relaunch',
+    open: async (page) => {
+      // Imported here so this entry stays additive to the locked file.
+      const { readStoredSettings } = await import('./support/seed-answers');
+      await page.goto('/');
+      await page.getByRole('link', { name: 'Settings', exact: true }).press('Enter');
+      await expect(page.getByRole('heading', { level: 1, name: 'Settings' })).toBeVisible();
+      await page.getByRole('radio', { name: '10 cards' }).check();
+      // The pick is saved without a Save step; wait for the write before closing.
+      await expect.poll(() => readStoredSettings(page)).toEqual({ deckSize: 10, timer: 'off' });
+      await page.reload();
+      await expect(page.getByRole('heading', { level: 1, name: 'Settings' })).toBeVisible();
+    },
+    check: async (page, name) => {
+      const { readStoredSettings } = await import('./support/seed-answers');
+      await expect(page.getByRole('radio', { name: '10 cards' }), name).toBeChecked();
+      await expect(page.locator('input[type="radio"]:checked'), name).toHaveCount(1);
+      expect(await readStoredSettings(page), name).toEqual({ deckSize: 10, timer: 'off' });
+    },
+  },
 ];
 
 for (const state of SWEEP_STATES) {

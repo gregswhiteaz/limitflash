@@ -921,7 +921,7 @@ it('resuming a deck', async () => {
   history.replaceState(null, '', '/#/resume');
   const home = mount(inProvider(createMemoryProgressStore(), <App routes={routes} />));
   expect(home.querySelector('h1')?.textContent).toBe('LimitFlash');
-  expect(home.querySelectorAll('nav[aria-label="Activities"] a')).toHaveLength(5);
+  expect(home.querySelectorAll('nav[aria-label="Activities"] a')).toHaveLength(6);
   expect(home.querySelector('.resume-deck')).toBeNull();
 }, 30_000);
 

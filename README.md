@@ -256,6 +256,11 @@ deck to see its accuracy here." The chart is hidden from screen readers, which g
 points ("Deck 1", "Deck 2", … with each percentage). Invalid stored deck records are skipped, and a deck finished in
 the session counts at once.
 
+Home's "Settings" entry, the last one, opens `#/settings` (`src/ui/Settings.tsx`). Its "Deck size" choice offers 10,
+20, 30 or 50 cards, 20 by default. A pick is saved at once on this device, with no Save step, and survives a relaunch.
+Drills read it through `useSettings()` (`src/ui/stored-settings.tsx`), and it applies from the next deck once
+TASK-7.13 lands; until then decks stay 20 cards.
+
 Each screen or state also adds one `SWEEP_STATES` entry in `e2e/layout-sweep.spec.ts`. For every entry
 the sweep runs axe, checks there is no horizontal scroll at 320, 375, 390, 768, 1024, 1280 and 1440 px,
 checks every visible control is at least 44 × 44 CSS px, checks every request goes to the app's own
