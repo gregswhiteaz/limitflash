@@ -806,7 +806,14 @@
       "skips": 0
     }
   },
-  "history": [],
+  "history": [
+    {
+      "t": "2026-12-07T02:08:33",
+      "event": "unlock",
+      "file": "e2e/deck-end.spec.ts",
+      "reason": "TASK-7.4: summary adds 'Another deck' button at the end; toHaveCount(0) -> toHaveText(['Another deck'])"
+    }
+  ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-7.3",
   "spec_sha256": "0f6151e54b6e5d0700e1678388eda1a0015ef9b74247672607da7114bc6e3c8f",
   "review_findings": {
@@ -815,5 +822,8 @@
   "judge_results": {
     "1": "PASS"
   },
-  "doc_id": "doc-59"
+  "doc_id": "doc-59",
+  "relock_pending": [
+    "e2e/deck-end.spec.ts"
+  ]
 }

@@ -1,10 +1,11 @@
 ---
 id: TASK-7.4
 title: See a summary of my deck when it ends
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T08:17:00Z'
+updated_date: '2026-12-07T09:08:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -47,7 +48,7 @@ Plan key: E07-S04 · Dream: limit-flash
 <!-- AC:BEGIN -->
 - [ ] #1 Given a 20-card Advanced deck answered with 15 Correct, 2 Acceptable and 3 Wrong of which 1 is Major, When the summary shows, Then it reads accuracy "85.0%" with "2 Acceptable", Correct 15, Acceptable 2, Wrong 3 and Major 1 [REQ-027.1]
 - [ ] #2 Given a 10-card deck with answer times 1.0, 1.2, 1.4, 1.5, 1.6, 2.0, 2.2, 2.9, 3.1 and 4.0 s, When the summary shows, Then the median answer time reads "1.8 s" [REQ-027.1]
-- [ ] #3 Given an Advanced deck where KQo in LJ unopened was answered Call (chart Fold), When the summary shows, Then its Wrong list holds KQo, "LJ (Middle)" unopened, answer Call and chart answer Fold [REQ-027.2]
+- [ ] #3 Given an Advanced deck where KQo in LJ unopened was answered Call (chart Raise), When the summary shows, Then its Wrong list holds KQo, "LJ (Middle)" unopened, answer Call and chart answer Raise [REQ-027.2]
 - [ ] #4 Given a Basic deck where AA was answered Playable (chart Premium), When the summary shows, Then its Wrong list holds AA, answer Playable and chart answer Premium, with no spot [REQ-027.2]
 - [ ] #5 Given a deck with no Wrong answers, When the summary shows, Then no Wrong card is listed and Wrong and Major read 0 [REQ-027.1, REQ-027.2]
 - [ ] #6 Given the summary of an Advanced deck, When the learner picks "Another deck", Then a new Advanced deck starts at "0 / 20"; and When the learner picks "Home" instead, Then Home is shown [REQ-027.4]
@@ -67,8 +68,22 @@ Plan key: E07-S04 · Dream: limit-flash
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
 
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Pure summary computation (counts, accuracy, median, Wrong rows) from the deck's records
+2. DeckSummary UI wrapping DeckComplete; Another deck (key bump, shared write chain) and Home; tap guard
+3. Deck record finished + endedAt on the last Continue
+4. Tests (acceptance AC#1-8, unit), one e2e (deck-summary), 2 sweep states, deck-end re-pin, README
+5. Gates
+
+Full spec: doit/TASK-7.4/spec.md
+<!-- SECTION:PLAN:END -->
+
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
 From TASK-7.3: replaces the minimal 'Deck complete' screen (src/ui/deck-view.tsx DeckComplete). Must re-pin e2e/deck-end.spec.ts, src/ui/deck-progress.acceptance.test.tsx and the basic-drill-seed deck-end steps. The deck record stays in-progress and the slot at position 20 until AC#7. Optional: at 320x667 the tallest Advanced card scrolls 24 px when the storage-failure notice shows (consider an AC).
+
+AC#3 reworded under Q-3 (autopilot, auto-accepted): the bundled chart answers Raise for KQo in LJ unopened (full-ring.expected.tsv), so the AC now says chart answer Raise. AC order unchanged.
 <!-- SECTION:NOTES:END -->

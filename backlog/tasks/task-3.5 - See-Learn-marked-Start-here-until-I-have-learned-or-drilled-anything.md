@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T08:37:00Z'
+updated_date: '2026-12-07T09:08:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -79,6 +79,8 @@ Full spec: doit/TASK-3.5/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Build: Home derives the Start here marker from session answers + lesson ticks; span + aria-describedby; CSS; tests (Home.start-here), App.test markup, one e2e (start-here), one sweep state, README; gate PASS; full e2e 49 s.
+
+TASK-7.4 (auto-accepted): layout-sweep gained 2 deck-summary states; nothing removed.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

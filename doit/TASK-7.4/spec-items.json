@@ -1,0 +1,104 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1",
+    "verification": "acceptance `src/ui/deck-summary.acceptance.test.tsx::an Advanced deck with 15 Correct 2 Acceptable and 3 Wrong of which 1 Major reads 85.0% with 2 Acceptable and those counts`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#2",
+    "verification": "acceptance `src/ui/deck-summary.acceptance.test.tsx::a 10-card deck with those answer times reads a median of 1.8 s`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#3",
+    "verification": "acceptance `src/ui/deck-summary.acceptance.test.tsx::an Advanced deck lists KQo in LJ unopened answered Call with its spot and chart answer`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#4",
+    "verification": "acceptance `src/ui/deck-summary.acceptance.test.tsx::a Basic deck lists AA answered Playable with chart answer Premium and no spot`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#5",
+    "verification": "acceptance `src/ui/deck-summary.acceptance.test.tsx::a deck with no Wrong answers lists no Wrong card and reads Wrong 0 and Major 0`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "AC#6",
+    "verification": "acceptance `src/ui/deck-summary.acceptance.test.tsx::from an Advanced summary Another deck starts a new Advanced deck at 0 / 20 and Home shows Home`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-07",
+    "verifies": "AC#7",
+    "verification": "acceptance `src/ui/deck-summary.acceptance.test.tsx::continuing the last card sets the deck record to finished with its end time`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-08",
+    "verifies": "AC#8",
+    "verification": "acceptance `src/ui/deck-summary.acceptance.test.tsx::40 finished deck records are kept unchanged across a relaunch and 3 more decks`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-09",
+    "verifies": "AC#1, AC#3, AC#6, AC#7, DoD#6",
+    "verification": "acceptance `e2e/deck-summary.spec.ts::an Advanced deck ends with its summary and Another deck starts the next deck`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-10",
+    "verifies": "AC#1, AC#2, AC#3, AC#4, AC#5",
+    "verification": "unit `src/core/deck/deck-summary.test.ts`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-11",
+    "verifies": "AC#5, AC#6, AC#7",
+    "verification": "unit `src/ui/deck-drill.test.tsx::the summary counts every answer of the deck and the deck end is written once in order`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-12",
+    "verifies": "DoD#1, AC#6, AC#7",
+    "verification": "command `npx playwright test e2e/deck-end.spec.ts e2e/basic-drill-seed.spec.ts && npx vitest run src/ui/deck-progress.acceptance.test.tsx src/ui/deck-drill.test.tsx`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-13",
+    "verifies": "DoD#1",
+    "verification": "command `npm test && npm run e2e`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-14",
+    "verifies": "DoD#2",
+    "verification": "command `npm run lint && npm run typecheck`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-15",
+    "verifies": "DoD#3",
+    "verification": "command `npm test`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-16",
+    "verifies": "DoD#4, DoD#5, DoD#8",
+    "verification": "command `npx playwright test e2e/layout-sweep.spec.ts`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-17",
+    "verifies": "DoD#7",
+    "verification": "command `grep -n \"Another deck\" README.md && grep -n \"finished\" README.md && npx vitest run tests/readme.test.ts`",
+    "status": "pending"
+  }
+]

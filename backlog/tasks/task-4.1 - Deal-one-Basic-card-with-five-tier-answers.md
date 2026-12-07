@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T08:28:00Z'
+updated_date: '2026-12-07T09:08:00Z'
 labels:
   - dream-limit-flash
 milestone: m-0
@@ -128,6 +128,8 @@ TASK-3.8 Q-2 (auto-accepted): locked test(s) re-pinned for lessons 6-7 (7-lesson
 TASK-7.3 (auto-accepted): layout-sweep gained 3 appended states (deck progress / deck complete); nothing removed.
 
 TASK-3.5 (auto-accepted): layout-sweep gained the 'Home, Start here' state; nothing removed.
+
+TASK-7.4 (auto-accepted): layout-sweep gained 2 deck-summary states; nothing removed.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
