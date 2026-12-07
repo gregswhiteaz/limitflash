@@ -1,0 +1,62 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1, DoD#1",
+    "verification": "acceptance `src/ui/palette.acceptance.test.tsx::the token file holds TLH Trainer's palette and every colour in app.css`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#2, AC#4, DoD#6",
+    "verification": "acceptance `e2e/smoke.spec.ts::Home uses TLH Trainer's background, text colour and font with no font request`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#3",
+    "verification": "acceptance `src/ui/palette.acceptance.test.tsx::Home matches the approved snapshot`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#5",
+    "verification": "acceptance `src/ui/palette.acceptance.test.tsx::grade badges take token colours and keep AA contrast with white text`;",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#6",
+    "verification": "acceptance `src/ui/palette.acceptance.test.tsx::chart action letters keep 4.5:1 and the action colours stay distinct from each other and the page`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "DoD#4",
+    "verification": "acceptance `src/ui/palette.acceptance.test.tsx::text, muted text, links and table labels keep AA contrast on the palette`;",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-07",
+    "verifies": "DoD#1",
+    "verification": "unit `src/ui/palette.acceptance.test.tsx::the deck chart draws with palette tokens`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-08",
+    "verifies": "AC#4, DoD#6",
+    "verification": "acceptance `tests/privacy/privacy-build.acceptance.test.ts::the build loads no web font file and no font from another origin`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-09",
+    "verifies": "DoD#2, DoD#3, DoD#5, DoD#8",
+    "verification": "command `npm run lint && npm run typecheck && npm test && npm run e2e`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-10",
+    "verifies": "DoD#7",
+    "verification": "command `npx vitest run tests/readme.test.ts && grep -n \"Look and feel\" README.md`",
+    "status": "pending"
+  }
+]

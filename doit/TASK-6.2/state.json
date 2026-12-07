@@ -739,6 +739,12 @@
       "event": "unlock",
       "file": "e2e/layout-sweep.spec.ts",
       "reason": "TASK-7.13: one additive sweep state (deck size 10 from Settings)"
+    },
+    {
+      "t": "2026-12-07T14:14:15",
+      "event": "unlock",
+      "file": "src/ui/Feedback.grades.test.tsx",
+      "reason": "TASK-2.15 (auto-accepted): palette tokens; re-pin hex to token + add token-value assertion / append test; nothing dropped"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-6.2",
@@ -782,6 +788,7 @@
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
-    "e2e/layout-sweep.spec.ts"
+    "e2e/layout-sweep.spec.ts",
+    "src/ui/Feedback.grades.test.tsx"
   ]
 }

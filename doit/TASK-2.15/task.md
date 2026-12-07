@@ -1,0 +1,69 @@
+File: /Users/gregwhite/Documents/claudeworkspaces/limitflash/backlog/tasks/task-2.15 - See-LimitFlash-in-TLH-Trainers-colours-and-type.md
+
+Task TASK-2.15 - See LimitFlash in TLH Trainer's colours and type
+==================================================
+
+Status: ○ To Do
+Priority: Medium
+Type: feature
+Ordinal: 40000
+Created: 2026-12-06 05:30 (UTC)
+Updated: 2026-12-07 12:49 (UTC)
+Labels: dream-limit-flash
+Milestone: m-1
+Parent: TASK-2 - Launch and choose
+References: dreams/limit-flash/requirements.md
+Documentation: doc-1, doc-2, doc-3
+
+Dependency Graph:
+--------------------------------------------------
+Depends on (1 direct, 2 total):
+└─ TASK-2.1 - Open Home and start a Basic drill [completed]
+   └─ TASK-1.1 - Bootstrap a self-checking project with CI [completed]
+
+Dependents (1 direct, 1 total):
+└─ TASK-2 - Launch and choose [To Do]
+
+Description:
+--------------------------------------------------
+As a learner, I want LimitFlash to look like its sibling TLH Trainer, so that the two trainers feel like one family and I read them the same way.
+
+REQ-050.1: colours and type follow TLH Trainer's palette and font stack. TLH values (limitholdem/src/ui/styles.css :root and src/ui/theme.ts): background #0e0f12, text #f2f3f5, muted text #a7aeb8, surface #1a1d22, border #343a43, felt #2F6B4F, rail #24543E, font-family system-ui, sans-serif. Palette tokens live in one CSS file.
+
+## Requirements covered
+- REQ-049 (Should): Privacy — The app shall make no network request other than loading and updating its own files from its own origin.
+- REQ-050 (Should): Look and feel — The app shall use TLH Trainer's visual style and a sibling logo.
+
+Covers: REQ-049, REQ-050
+
+## Notes
+Palette source: limitholdem/src/ui/styles.css (:root) and src/ui/theme.ts BRAND.
+
+Plan key: E02-S15 · Dream: limit-flash
+
+Acceptance Criteria:
+--------------------------------------------------
+- [ ] #1 Given the palette token file, When a unit test compares it with TLH Trainer's values, Then background is #0e0f12, text #f2f3f5, muted text #a7aeb8, surface #1a1d22, border #343a43, felt #2F6B4F and rail #24543E [REQ-050.1]
+- [ ] #2 Given Home, When its computed styles are read, Then the page background is #0e0f12, the text colour is #f2f3f5 and the font family is system-ui, sans-serif [REQ-050.1]
+- [ ] #3 Given Home, When a visual snapshot is taken at 375 x 667 and 1280 x 800, Then it matches the approved baseline snapshot [REQ-050.1]
+- [ ] #4 Given the production build, When it is scanned, Then it loads no web font file and no font from another origin [REQ-050.1, REQ-049.1]
+- [ ] #5 Given the grade badge colours added by TASK-6.2 (Correct #2f6fe0, Acceptable #9a5b00, Wrong #a3151c in src/ui/app.css), When the palette tokens are introduced, Then the badges take their colours from the token file and still pass WCAG AA contrast with white text
+- [ ] #6 Given the chart action tokens added by TASK-8.1 (--action-raise #b42318, --action-call #1d6b3a, --action-fold #dfe2e6 in src/ui/app.css, with their cell text colours), When the TLH palette is applied, Then each cell's letter keeps at least 4.5:1 contrast on its action colour and the three action colours stay distinct from each other and from the page background [REQ-046.1]
+
+Definition of Done:
+--------------------------------------------------
+- [ ] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [ ] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [ ] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [ ] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [ ] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [ ] #6 No new request to another origin is added [REQ-049.1]
+- [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
+- [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+
+Implementation Notes:
+--------------------------------------------------
+AC added from TASK-6.2 follow-up (grade colours live in app.css until tokens exist).
+
+AC#6 added from TASK-8.1 follow-up (chart action tokens under the dark palette).
+

@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T09:47:00Z'
+updated_date: '2026-12-07T21:14:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -110,6 +110,8 @@ TASK-3.5 (auto-accepted): layout-sweep gained the 'Home, Start here' state; noth
 TASK-7.4 (auto-accepted): layout-sweep gained 2 deck-summary states; nothing removed.
 
 TASK-7.5 (auto-accepted): locked test(s) re-pinned for the retry flag (record v2 / DB v2) and retry play order, or a sweep state appended; no assertion dropped (see doit/TASK-7.5/qa.md).
+
+Locked test touched by TASK-2.15 (auto-accepted): palette tokens; colour checks re-pinned to tokens with token-value assertions, or a test appended; nothing dropped.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

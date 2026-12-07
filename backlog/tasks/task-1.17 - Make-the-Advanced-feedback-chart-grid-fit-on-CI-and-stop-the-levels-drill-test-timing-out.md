@@ -7,7 +7,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-07T13:45:00Z'
-updated_date: '2026-12-07T14:09:00Z'
+updated_date: '2026-12-07T21:14:00Z'
 labels:
   - follow-up
   - dream-limit-flash
@@ -60,6 +60,8 @@ Build: compact grid 13 px rows / 4 px / 2 px (Q-1), sweep spare check ≤659, le
 Judge r1 PASS 6/6 SPEC; branch CI run 47835575963 green. AC#4 (main green after merge) to be ticked after main's run.
 
 AC#4 proven: main CI run 47837314905 green (all jobs incl. deploy and deployed smoke).
+
+Locked test touched by TASK-2.15 (auto-accepted): palette tokens; colour checks re-pinned to tokens with token-value assertions, or a test appended; nothing dropped.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

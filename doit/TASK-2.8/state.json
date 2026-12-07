@@ -1104,7 +1104,14 @@
       "skips": 0
     }
   },
-  "history": [],
+  "history": [
+    {
+      "t": "2026-12-07T14:14:15",
+      "event": "unlock",
+      "file": "tests/privacy/privacy-build.acceptance.test.ts",
+      "reason": "TASK-2.15 (auto-accepted): palette tokens; re-pin hex to token + add token-value assertion / append test; nothing dropped"
+    }
+  ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-2.8",
   "spec_sha256": "56ba0b94ba35c1d8ef0b6641b3717159cb10562d706e595a9f65f838a912a74d",
   "review_findings": {
@@ -1113,5 +1120,8 @@
   "judge_results": {
     "1": "PASS"
   },
-  "doc_id": "doc-88"
+  "doc_id": "doc-88",
+  "relock_pending": [
+    "tests/privacy/privacy-build.acceptance.test.ts"
+  ]
 }

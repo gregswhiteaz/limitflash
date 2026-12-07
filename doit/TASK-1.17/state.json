@@ -934,7 +934,14 @@
       "skips": 0
     }
   },
-  "history": [],
+  "history": [
+    {
+      "t": "2026-12-07T14:14:15",
+      "event": "unlock",
+      "file": "src/ui/AdvancedDrill.chart.acceptance.test.tsx",
+      "reason": "TASK-2.15 (auto-accepted): palette tokens; re-pin hex to token + add token-value assertion / append test; nothing dropped"
+    }
+  ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-1.17",
   "spec_sha256": "28fcf22ce61cb147d0a26082c674e48d0961bdeb06c0305c5dcd1413b4c25757",
   "review_findings": {
@@ -943,5 +950,8 @@
   "judge_results": {
     "1": "PASS"
   },
-  "doc_id": "doc-72"
+  "doc_id": "doc-72",
+  "relock_pending": [
+    "src/ui/AdvancedDrill.chart.acceptance.test.tsx"
+  ]
 }

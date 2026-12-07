@@ -213,6 +213,12 @@
       "event": "unlock",
       "file": "e2e/deployed.spec.ts",
       "reason": "TASK-2.8 Q-3 (auto-accepted): add one describe block checking CSP on the deployed site; additive"
+    },
+    {
+      "t": "2026-12-07T14:14:15",
+      "event": "unlock",
+      "file": "e2e/smoke.spec.ts",
+      "reason": "TASK-2.15 (auto-accepted): palette tokens; re-pin hex to token + add token-value assertion / append test; nothing dropped"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-2.2",
@@ -235,6 +241,7 @@
     "e2e/pages-base-path.spec.ts",
     "e2e/smoke.spec.ts",
     "e2e/smoke.spec.ts",
-    "e2e/deployed.spec.ts"
+    "e2e/deployed.spec.ts",
+    "e2e/smoke.spec.ts"
   ]
 }

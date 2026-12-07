@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T13:45:00Z'
+updated_date: '2026-12-07T21:14:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -91,6 +91,8 @@ Build: ChartGrid highlight/compact props, Advanced feedback hides hole cards and
 Follow-up: layout headroom note added to TASK-6.8.
 
 Main CI red after merge (run 47833144747): new sweep state 673/667 on Linux fonts, plus a TASK-5.6 levels test timeout. Fix story TASK-1.17.
+
+Locked test touched by TASK-2.15 (auto-accepted): palette tokens; colour checks re-pinned to tokens with token-value assertions, or a test appended; nothing dropped.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

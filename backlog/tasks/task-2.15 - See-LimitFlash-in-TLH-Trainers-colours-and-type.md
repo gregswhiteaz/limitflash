@@ -1,10 +1,11 @@
 ---
 id: TASK-2.15
 title: See LimitFlash in TLH Trainer's colours and type
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-06T05:30:00Z'
-updated_date: '2026-12-07T12:49:00Z'
+updated_date: '2026-12-07T21:14:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -63,10 +64,22 @@ Plan key: E02-S15 · Dream: limit-flash
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
 
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. One :root token block at top of app.css (TLH palette + existing grade/action/tier tokens); every colour via var()
+2. Dark restyle per Q-2 (controls, links, boxes, chart gaps, table diagram felt/rail, seats) and DeckChart per Q-3
+3. Token unit test, smoke computed-style test, font scan, Home file snapshot (Q-1), locked re-pins; gates
+
+Full spec: doit/TASK-2.15/spec.md
+<!-- SECTION:PLAN:END -->
+
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
 AC added from TASK-6.2 follow-up (grade colours live in app.css until tokens exist).
 
 AC#6 added from TASK-8.1 follow-up (chart action tokens under the dark palette).
+
+Autopilot: Q-1..Q-3 auto-accepted (recommended), see doit/TASK-2.15/qa.md. AC#3 snapshot visual approval pending the user.
 <!-- SECTION:NOTES:END -->
