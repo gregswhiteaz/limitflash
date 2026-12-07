@@ -1,11 +1,11 @@
 ---
 id: TASK-8.2
 title: See a chart cell's details
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T14:31:00Z'
+updated_date: '2026-12-07T14:32:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -17,6 +17,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-73
 parent_task_id: TASK-8
 priority: high
 type: feature
@@ -78,4 +79,12 @@ Full spec: doit/TASK-8.2/spec.md
 Autopilot: Q-1..Q-5 auto-accepted (recommended), see doit/TASK-8.2/qa.md. Q-1 (chart cells exempt from the 44 px touch-target check) is a requirement-level exception flagged for user review.
 
 Build: cellDetails, selectable ChartGrid (roving tabindex, opt-in), Cell details panel above the grid, chart-cell touch-target exemption + probe, sweep state, README; gate PASS.
+
+Follow-up: TASK-8.4 AC added (ChartGrid ignores Alt/Meta keys).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Chart cells are now selectable by tap, Enter or Space, and a details panel shows the hand, the action, the alternative and the Basic tier. The panel uses chartAnswer and tierOf, so it always matches the grid and the drills. Verified: npm test 653 pass; Playwright 416 pass in Chromium and WebKit, including all 47x169 cells against the TSVs; axe 0 violations; judge r1 PASS 10/10; branch CI 47840975179 green. Review: Q-1 is a requirement-level exception that exempts chart cells from the 44x44 touch-target check (REQ-046.4, DoD#8), because cells are at most about 43 px wide. Also review A-1..A-4 in doc-73. Follow-up: Alt/Meta+Arrow is swallowed by the grid key handler, which blocks browser back/forward on a focused cell.
+<!-- SECTION:FINAL_SUMMARY:END -->

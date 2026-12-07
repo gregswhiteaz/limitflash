@@ -4,7 +4,7 @@ title: View all 169 hands coloured by tier
 status: To Do
 assignee: []
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T06:02:00Z'
+updated_date: '2026-12-07T14:32:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -49,6 +49,7 @@ Plan key: E08-S04 · Dream: limit-flash
 - [ ] #3 Given the Tiers view, When the legend is read, Then it lists 1 Premium, 2 Strong, 3 Playable, 4 Speculative and 5 Trash with their colours and the definitions "re-raises even an early raise", "opens from under the gun", "opens from the middle seats", "plays only from late seats or behind limpers" and "folds everywhere" [REQ-029.5, REQ-004.8]
 - [ ] #4 Given the Tiers view, When a cell is inspected, Then it shows a visible tier number beside the hand class (1 Premium, 2 Strong, 3 Playable, 4 Speculative, 5 Trash, matching the Basic shortcuts; for example AA 1, 22 4, 72o 5) and its accessible name includes the tier name, so the tier is not conveyed by colour alone [REQ-046.2, REQ-029.5]
 - [ ] #5 Given the Tiers view is shown, When the learner picks a seat and situation, Then the spot grid replaces it, and the Tiers view can be reopened [REQ-029.5]
+- [ ] #6 Given a focused cell in the Chart screen's selectable grid (ChartGrid from TASK-8.2), When the learner presses Alt+ArrowLeft, Cmd+ArrowRight or Ctrl+Enter, Then the key is not default-prevented (browser back/forward still work), the active cell does not move and nothing is selected [REQ-046.3]
 <!-- AC:END -->
 
 ## Definition of Done
@@ -62,3 +63,9 @@ Plan key: E08-S04 · Dream: limit-flash
 - [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+AC added from TASK-8.2 follow-up (doc-73): ChartGrid onKeyDown must ignore keys with Alt/Meta (code review MINOR ChartGrid.tsx:62, judge J-1-01).
+<!-- SECTION:NOTES:END -->
