@@ -1,0 +1,1 @@
+{"skipped": true, "reason": "pure rank logic over existing session records plus static summary text; no storage writes, network, URL parsing or HTML-string rendering", "findings": []}
