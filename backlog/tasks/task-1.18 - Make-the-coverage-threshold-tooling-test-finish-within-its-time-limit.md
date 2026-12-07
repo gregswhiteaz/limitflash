@@ -1,17 +1,19 @@
 ---
 id: TASK-1.18
 title: Make the coverage-threshold tooling test finish within its time limit
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-07T21:35:00Z'
-updated_date: '2026-12-07T22:23:00Z'
+updated_date: '2026-12-07T22:24:00Z'
 labels:
   - follow-up
   - dream-limit-flash
   - infra
 milestone: m-1
 dependencies: []
+documentation:
+  - doc-90
 parent_task_id: TASK-1
 priority: high
 ordinal: 115000
@@ -50,3 +52,9 @@ Build: sandbox CONFIG_DIRS + dirs param; coverage.test and commands.test npm-tes
 
 Branch Tooling run 47931407506: timings fixed on CI (coverage 2.3 s, npm-test-fails 1.4 s, excludes 1.7 s) but the added probe-count assertion failed on ANSI-coloured CI output; fixed with stripVTControlCharacters (assertion kept). Gate PASS.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Coverage and npm-test cases in tests/tooling now run in a config-only sandbox (CONFIG_DIRS) with fixed probe sizes, so run time no longer scales with the app suite. Locked tests re-pinned under TASK-1.1 with no assertion dropped; one added (Test Files 2 passed). Verified: CI Tooling run 47932555615 green (coverage 1.7 s, npm-test-fails 1.0 s, excludes 1.2 s, was 272-285 s / 164-177 s); judge r1 PASS 5/5; threshold, script and exclude mutations fail; growth test flat. Review assumptions A-1 (5th positional dirs param), A-2 (added assertion), D-1 (app suite not run inside sandbox; ci.yml unit job still does). No follow-ups.
+<!-- SECTION:FINAL_SUMMARY:END -->
