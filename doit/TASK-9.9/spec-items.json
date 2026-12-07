@@ -1,0 +1,62 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1, DoD#1",
+    "verification": "acceptance `src/ui/next-rank.acceptance.test.tsx::a fresh install shows the Apprentice conditions`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#2, DoD#1",
+    "verification": "acceptance `src/ui/next-rank.acceptance.test.tsx::an Apprentice with levels 1 and 2 at 80.0% sees the Regular conditions`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#3, DoD#1",
+    "verification": "acceptance `src/ui/next-rank.acceptance.test.tsx::a Regular with 5 levels at 88.0% sees the Solid conditions`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#4, DoD#1",
+    "verification": "acceptance `src/ui/next-rank.acceptance.test.tsx::a Solid at 93.5% with 7 situations and 1 Major sees the Casino-ready conditions`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#5, DoD#1",
+    "verification": "acceptance `src/ui/next-rank.acceptance.test.tsx::an Apprentice with best Solid sees the Regular conditions`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "AC#6, DoD#1",
+    "verification": "acceptance `src/ui/next-rank.acceptance.test.tsx::Casino-ready shows Top rank reached instead of conditions`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-07",
+    "verifies": "AC#1, AC#2, AC#3, AC#4, DoD#3",
+    "verification": "unit `src/core/rank/next-rank.test.ts::conditionText`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-08",
+    "verifies": "AC#5, AC#6, DoD#3",
+    "verification": "unit `src/core/rank/next-rank.test.ts::nextRankRule`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-09",
+    "verifies": "DoD#4, DoD#5, DoD#6, DoD#8",
+    "verification": "integration `e2e/layout-sweep.spec.ts::Progress next-rank block with the Casino-ready conditions and Top rank reached passes the layout sweep`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-10",
+    "verifies": "DoD#2, DoD#3, DoD#7",
+    "verification": "command `npm test && npm run lint && npm run typecheck`",
+    "status": "pending"
+  }
+]
