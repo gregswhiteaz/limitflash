@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T17:04:00Z'
+updated_date: '2026-12-07T17:12:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -82,4 +82,6 @@ Full spec: doit/TASK-9.5/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Autopilot: Q-1..Q-3 auto-accepted (recommended), see doit/TASK-9.5/qa.md. Deck records now kept in the session (storage read path) — security review will run.
+
+Build: deck records in session (validated, invalid skipped; finish mirrors finished record), deck-history.ts, DeckChart (inline SVG + hidden table), Progress Decks section, seedDecks + sweep state, README; gate PASS. Deviation: hidden points table wrapped in div.deck-points (relative, overflow hidden) — it caused horizontal scroll at 320 px.
 <!-- SECTION:NOTES:END -->

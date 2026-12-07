@@ -1,0 +1,13 @@
+{"reviewer":"code","round":1,
+"rubric":[
+{"item":"SPEC-01..06 correctness (deck-history)","result":"pass"},
+{"item":"SPEC-07/09 correctness (session decks, DeckChart, Progress)","result":"pass"},
+{"item":"SPEC-10 sweep correctness (additive)","result":"pass"},
+{"item":"test strength","result":"pass"},
+{"item":"scope","result":"pass"},
+{"item":"concision","result":"pass"},
+{"item":"clarity","result":"pass"}],
+"findings":[
+{"fingerprint":"e2e/layout-sweep.spec.ts:needless-dynamic-import","severity":"MINOR","file":"e2e/layout-sweep.spec.ts","line":1564,"issue":"seedDecks is loaded with a dynamic import inside open(), although seedAnswers is already statically imported from the same module at line 34.","evidence":"The spec says one import line for seedDecks. The comment 'stays additive' doesn't hold, because a static import is also additive.","fix":"Change line 34 to import { seedAnswers, seedDecks } and delete the dynamic import."},
+{"fingerprint":"src/ui/Progress.decks.test.tsx:no-failed-write-case","severity":"NIT","file":"src/ui/Progress.decks.test.tsx","line":132,"issue":"No test shows that a failed putDeck does not add the deck to the session (A-3).","evidence":"The code is correct: recordDeck sits after putDeck in the chain, and the catch logs the error.","fix":"Optional: add a store whose putDeck rejects, and expect decks-finished to stay 0."}],
+"summary":"No blockers. Checked against the spec: the window, tie-break by id, per-deck accuracy through countedAnswers, empty decks keeping a slot with no point, totals, SVG geometry (A-5), aria-hidden paired with the hidden table, Q-1..Q-3 text, the session recordDeck (replace by id, after the stored write), the StorageGate wiring, and the additive sweep state. All match. The recorded deviation, the div.deck-points wrapper (relative, overflow hidden) around the hidden table, is justified: a table keeps its content width even with .visually-hidden, and the wrapper clips it so 320 px doesn't scroll. It adds one div and 4 CSS lines, and it is documented in the CSS. The scope warnings (943 lines against 850, 15 files against 14, README outside the scope list) are mostly tests plus the spec's own README item, so no creep."}
