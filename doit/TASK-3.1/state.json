@@ -599,6 +599,24 @@
       "event": "unlock",
       "file": "e2e/layout-sweep.spec.ts",
       "reason": "TASK-9.9: additive next-rank checks in two Progress states + one fixture state"
+    },
+    {
+      "t": "2026-12-07T12:44:36",
+      "event": "unlock",
+      "file": "e2e/smoke.spec.ts",
+      "reason": "TASK-10.2 Q-1/Q-2: Settings becomes Home entry 7; re-pin home list (append Settings, drop duplicate settings stub); no assertion dropped"
+    },
+    {
+      "t": "2026-12-07T12:44:36",
+      "event": "unlock",
+      "file": "src/ui/Learn.test.tsx",
+      "reason": "TASK-10.2 Q-1/Q-2: Settings becomes Home entry 7; re-pin home list (append Settings, drop duplicate settings stub); no assertion dropped"
+    },
+    {
+      "t": "2026-12-07T12:44:37",
+      "event": "unlock",
+      "file": "e2e/layout-sweep.spec.ts",
+      "reason": "TASK-10.2: two additive Settings sweep states"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-3.1",
@@ -660,6 +678,9 @@
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
+    "e2e/layout-sweep.spec.ts",
+    "e2e/smoke.spec.ts",
+    "src/ui/Learn.test.tsx",
     "e2e/layout-sweep.spec.ts"
   ]
 }

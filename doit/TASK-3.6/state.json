@@ -865,6 +865,12 @@
       "event": "unlock",
       "file": "e2e/layout-sweep.spec.ts",
       "reason": "TASK-9.9: additive next-rank checks in two Progress states + one fixture state"
+    },
+    {
+      "t": "2026-12-07T12:44:38",
+      "event": "unlock",
+      "file": "e2e/layout-sweep.spec.ts",
+      "reason": "TASK-10.2: two additive Settings sweep states"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-3.6",
@@ -882,6 +888,7 @@
     "e2e/layout-sweep.spec.ts",
     "src/ui/Learn.advanced-practice.test.tsx",
     "src/core/lesson/advanced-practice.test.ts",
+    "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",

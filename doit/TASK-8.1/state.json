@@ -927,6 +927,12 @@
       "event": "unlock",
       "file": "src/ui/Chart.acceptance.test.tsx",
       "reason": "TASK-9.1: Progress route added; activity list expectations gain the Progress entry; no assertion dropped"
+    },
+    {
+      "t": "2026-12-07T12:44:36",
+      "event": "unlock",
+      "file": "src/ui/Chart.acceptance.test.tsx",
+      "reason": "TASK-10.2 Q-1/Q-2: Settings becomes Home entry 7; re-pin home list (append Settings, drop duplicate settings stub); no assertion dropped"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-8.1",
@@ -939,6 +945,7 @@
   },
   "doc_id": "doc-69",
   "relock_pending": [
+    "src/ui/Chart.acceptance.test.tsx",
     "src/ui/Chart.acceptance.test.tsx"
   ]
 }

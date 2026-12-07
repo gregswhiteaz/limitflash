@@ -555,6 +555,12 @@
       "event": "unlock",
       "file": "e2e/layout-sweep.spec.ts",
       "reason": "TASK-9.9: additive next-rank checks in two Progress states + one fixture state"
+    },
+    {
+      "t": "2026-12-07T12:44:37",
+      "event": "unlock",
+      "file": "e2e/layout-sweep.spec.ts",
+      "reason": "TASK-10.2: two additive Settings sweep states"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-2.7",
@@ -584,6 +590,7 @@
     "e2e/layout-sweep.spec.ts",
     "src/storage/app-storage.acceptance.test.ts",
     "src/ui/StorageGate.test.tsx",
+    "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",

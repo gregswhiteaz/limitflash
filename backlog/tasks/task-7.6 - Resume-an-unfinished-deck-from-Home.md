@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T13:00:00Z'
+updated_date: '2026-12-07T19:44:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -92,6 +92,8 @@ Build: resume.ts validation (DEV-1 structural prior check), launch load reads de
 TASK-8.1 (autopilot): locked test re-pinned to include the new Chart activity entry; no assertion dropped.
 
 TASK-9.1 (autopilot): locked test re-pinned to include the new Progress activity entry; no assertion dropped.
+
+Locked test re-pinned by TASK-10.2 (auto-accepted): Settings added as Home entry 7; home-list assertions extended, none dropped.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

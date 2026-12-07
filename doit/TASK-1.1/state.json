@@ -139,6 +139,12 @@
       "event": "unlock",
       "file": "e2e/smoke.spec.ts",
       "reason": "TASK-9.1: Progress route added; activity list expectations gain the Progress entry; no assertion dropped"
+    },
+    {
+      "t": "2026-12-07T12:44:36",
+      "event": "unlock",
+      "file": "e2e/smoke.spec.ts",
+      "reason": "TASK-10.2 Q-1/Q-2: Settings becomes Home entry 7; re-pin home list (append Settings, drop duplicate settings stub); no assertion dropped"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-1.1",
@@ -156,6 +162,7 @@
     "e2e/smoke.spec.ts",
     "tests/tooling/coverage.test.ts",
     "tests/tooling/workflows.test.ts",
+    "e2e/smoke.spec.ts",
     "e2e/smoke.spec.ts",
     "e2e/smoke.spec.ts",
     "e2e/smoke.spec.ts"
