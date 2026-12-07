@@ -1,10 +1,11 @@
 ---
 id: TASK-3.5
 title: See Learn marked "Start here" until I have learned or answered any card
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T06:02:00Z'
+updated_date: '2026-12-07T08:28:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -62,3 +63,13 @@ Plan key: E03-S05 · Dream: limit-flash
 - [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Home derives startHere from StoredAnswersContext + LessonTicksContext; span + aria-describedby on Learn entry; CSS
+2. Acceptance/unit tests (Home.start-here), App.test markup update, one e2e (start-here), one sweep state, README
+3. Gates
+
+Full spec: doit/TASK-3.5/spec.md
+<!-- SECTION:PLAN:END -->

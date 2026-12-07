@@ -1,0 +1,62 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1, AC#2, AC#5",
+    "verification": "acceptance `e2e/start-here.spec.ts::fresh install marks Learn Start here until one Basic card is answered, also after relaunch`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#1, DoD#1",
+    "verification": "acceptance `src/ui/Home.start-here.test.tsx::a fresh install marks Learn Start here, described by the link`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#2",
+    "verification": "acceptance `src/ui/Home.start-here.test.tsx::one Basic deck answer removes Start here on return to Home`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#3",
+    "verification": "acceptance `src/ui/Home.start-here.test.tsx::one lesson practice answer removes Start here before the lesson is completed`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#4",
+    "verification": "acceptance `src/ui/Home.start-here.test.tsx::a stored lesson tick without answers hides Start here; an invalid tick does not`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "AC#5, DoD#1",
+    "verification": "acceptance `src/ui/Home.start-here.test.tsx::one stored answer record of any mode hides Start here at launch`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-07",
+    "verifies": "DoD#1",
+    "verification": "acceptance `src/ui/Home.start-here.test.tsx::with storage unavailable Start here follows the session and returns on relaunch`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-08",
+    "verifies": "DoD#1",
+    "verification": "acceptance `src/ui/Home.start-here.test.tsx::resetting unreadable progress brings Start here back`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-09",
+    "verifies": "DoD#4, DoD#5, DoD#6, DoD#8",
+    "verification": "acceptance `e2e/layout-sweep.spec.ts::Home, Start here passes the layout sweep`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-10",
+    "verifies": "DoD#2, DoD#3, DoD#7",
+    "verification": "command `npm run lint && npm run typecheck && npm test && grep -q 'Start here' README.md`",
+    "status": "pending"
+  }
+]

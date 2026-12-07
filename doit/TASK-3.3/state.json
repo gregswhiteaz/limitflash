@@ -661,6 +661,12 @@
       "event": "unlock",
       "file": "e2e/layout-sweep.spec.ts",
       "reason": "TASK-7.3: 3 sweep states appended; nothing removed"
+    },
+    {
+      "t": "2026-12-07T01:28:34",
+      "event": "unlock",
+      "file": "e2e/layout-sweep.spec.ts",
+      "reason": "TASK-3.5: one sweep state (Home, Start here) added; nothing removed"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-3.3",
@@ -674,6 +680,7 @@
   "doc_id": "doc-49",
   "relock_pending": [
     "e2e/lesson-tick.spec.ts",
+    "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",

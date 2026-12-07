@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T08:06:00Z'
+updated_date: '2026-12-07T08:28:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -84,6 +84,8 @@ Build: lessons 6-7 data + scopes, property/acceptance tests, locked re-pins (Q-2
 Judge r1: SPEC-01..10 PASS, no findings; SPEC-11 (DoD#1 user sign-off on lesson 6/7 text) NOT PROVEN by design (post-merge user item). Verdict 'FAIL' is solely that item; no send-back. DoD#1 left unticked for the user.
 
 TASK-7.3 (auto-accepted): layout-sweep gained 3 appended states (deck progress / deck complete); nothing removed.
+
+TASK-3.5 (auto-accepted): layout-sweep gained the 'Home, Start here' state; nothing removed.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
