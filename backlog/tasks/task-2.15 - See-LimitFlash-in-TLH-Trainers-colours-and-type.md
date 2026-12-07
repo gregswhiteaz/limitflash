@@ -4,7 +4,7 @@ title: See LimitFlash in TLH Trainer's colours and type
 status: To Do
 assignee: []
 created_date: '2026-12-06T05:30:00Z'
-updated_date: '2026-12-06T06:02:00Z'
+updated_date: '2026-12-07T01:39:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -47,6 +47,7 @@ Plan key: E02-S15 · Dream: limit-flash
 - [ ] #2 Given Home, When its computed styles are read, Then the page background is #0e0f12, the text colour is #f2f3f5 and the font family is system-ui, sans-serif [REQ-050.1]
 - [ ] #3 Given Home, When a visual snapshot is taken at 375 x 667 and 1280 x 800, Then it matches the approved baseline snapshot [REQ-050.1]
 - [ ] #4 Given the production build, When it is scanned, Then it loads no web font file and no font from another origin [REQ-050.1, REQ-049.1]
+- [ ] #5 Given the grade badge colours added by TASK-6.2 (Correct #2f6fe0, Acceptable #9a5b00, Wrong #a3151c in src/ui/app.css), When the palette tokens are introduced, Then the badges take their colours from the token file and still pass WCAG AA contrast with white text
 <!-- AC:END -->
 
 ## Definition of Done
@@ -60,3 +61,9 @@ Plan key: E02-S15 · Dream: limit-flash
 - [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+AC added from TASK-6.2 follow-up (grade colours live in app.css until tokens exist).
+<!-- SECTION:NOTES:END -->

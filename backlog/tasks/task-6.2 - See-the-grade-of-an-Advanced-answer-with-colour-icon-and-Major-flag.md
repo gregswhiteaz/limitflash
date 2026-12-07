@@ -1,11 +1,11 @@
 ---
 id: TASK-6.2
 title: See the grade of an Advanced answer with colour, icon and Major flag
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T01:38:00Z'
+updated_date: '2026-12-07T01:39:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -17,6 +17,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-42
 parent_task_id: TASK-6
 priority: high
 type: feature
@@ -81,4 +82,12 @@ Full spec: doit/TASK-6.2/spec.md
 Build: grade badge (colour, SVG icon with text alternative, Major) in shared Feedback; Advanced one-row feedback with Continue dealing the next level-aware card; additive layout-sweep state with axe + greyscale; README; gate PASS
 
 Notes added to TASK-6.3/6.4/6.5 about the 375x667 fit budget for more Advanced feedback.
+
+Follow-up: TASK-2.15 AC added (grade colours to palette tokens).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Advanced answers now show feedback and every grade (Basic and Advanced) is a badge with colour and icon: #2f6fe0 tick Correct, #9a5b00 tilde Acceptable, #a3151c cross Wrong, with the grade word and Major kept as text. Continue, a tap on the feedback, Enter or Space deals the next seeded card, and nothing advances on a timer. Verified: 311 unit tests, 158 e2e passed, layout sweep (axe, fit 647/667, greyscale), judge PASS round 1, code review clean. Assumptions to review: one-row feedback under the card (Q-1) and the colours and icons (Q-2). Risk: the 375x667 fit budget is tight, and notes are on TASK-6.3, 6.4 and 6.5.
+<!-- SECTION:FINAL_SUMMARY:END -->
