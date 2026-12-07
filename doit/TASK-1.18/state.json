@@ -5,13 +5,19 @@
   "base_commit": "e6a82c917b10a1bd73d07ac54876d2c7dc221477",
   "started": "2026-12-07T14:54:50",
   "review_round": 2,
-  "judge_round": 0,
+  "judge_round": 1,
   "sendbacks": 0,
   "gate_runs": 5,
   "questions": 0,
   "assumptions": 0,
   "escalations": 0,
-  "item_failures": {},
+  "item_failures": {
+    "SPEC-01": 0,
+    "SPEC-02": 0,
+    "SPEC-03": 0,
+    "SPEC-04": 0,
+    "SPEC-05": 0
+  },
   "locked_tests": {
     "tests/tooling/commands.test.ts": "5eeb0f9beac15dd9ebb83f60fd641d154966b8648b6e415ec926669c174f4345",
     "tests/tooling/coverage.test.ts": "50948829cd7f13aeb9efbfce2de36609a340dfcf10f9087957f7ef48d1d09305"
@@ -1129,5 +1135,8 @@
   "review_findings": {
     "1": 0,
     "2": 0
+  },
+  "judge_results": {
+    "1": "PASS"
   }
 }

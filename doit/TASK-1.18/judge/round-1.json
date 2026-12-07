@@ -1,0 +1,23 @@
+{"round": 1,
+ "test_suite": {"command": "npm test", "result": "PASS", "passed": 779, "failed": 0,
+   "notes": "175 test files, 779 tests, exit 0, coverage All files 99.2% lines. npm run lint exit 0 (Prettier clean); npm run typecheck exit 0."},
+ "end_to_end": {"command": "npm run test:tooling (local) + CI Tooling run 47932555615",
+   "result": "PASS",
+   "expected": "Tooling suite green within the 180 s per-test limit; coverage case <=30 s on CI, <=10 s local; the two commands.test npm test cases <=30 s on CI, <=5 s local; 32 tooling tests",
+   "actual": "Local: 9 files / 32 tests passed, 72.2 s total; coverage case 1.47 s, 'npm test fails when a unit test fails' 0.73 s, 'npm test excludes tooling and slow tests...' 0.91 s. CI run 47932555615 (head f43167f, conclusion success; HEAD 5290097 differs only in doit/ review files): 32 passed, 144.5 s; coverage 1.683 s (was 272-285 s timeouts), npm test fails 1.026 s (was 164.5-177.1 s), npm test excludes 1.246 s (was ~86 s)."},
+ "integrity": {"result": "PASS",
+   "notes": "doit.py test-integrity TASK-1.18 exit 0, no output. test-integrity TASK-1.1 exit 0 with two WARNs about skip markers in e2e/deployed.spec.ts and e2e/layout-sweep.spec.ts, files this task does not touch (pre-existing). Diff vs base e6a82c9 touches only tests/tooling/{commands,coverage}.test.ts and tests/tooling/support/sandbox.ts (plus backlog/doit metadata); vite.config.ts, package.json and workflows unchanged. All expect( lines in commands.test.ts are byte-identical to base (34 count); coverage.test.ts keeps its 10 base expect( lines byte-identical and adds one (11). No special-casing, hard-coded results, early returns or mocks. The added assertion matches against stripVTControlCharacters(met.output) instead of the spec's literal met.output (A-2); this is a justified, documented deviation so CI colour codes don't break it, and it still asserts exactly 2 test files ran."},
+ "items": [
+  {"spec": "SPEC-01", "result": "PASS",
+   "evidence": "gh run view 47932555615 --json → Tooling, branch doit/TASK-1.18, conclusion success. Log: '✓ coverage.test.ts > ... npm test enforces 90% lines in src/core and 70% overall 1683ms' (<=30 s target, limit 180 s)."},
+  {"spec": "SPEC-02", "result": "PASS",
+   "evidence": "Acceptance test passes locally (1.47 s) and on CI. The 9 original expect lines are byte-identical to base (diff of expect( lines shows only the one addition). Holdout mutations in scratch copies: src/core threshold 90->40 → coverage test FAILS ('expected ... to contain src/core/**'); global threshold 70->40 → FAILS ('expected ... to contain 70%'). So each case still fails for its own threshold reason through the real npm test + vite.config.ts."},
+  {"spec": "SPEC-03", "result": "PASS",
+   "evidence": "! grep -nE 'APP_LINES|readdirSync|REPO_ROOT' coverage.test.ts → no matches. Probe sizes are constants 10/40/60. Met run asserts 'Test Files  2 passed (2)' (ANSI-stripped). Holdout growth check: scratch copy with 150 extra src/core modules + 150 app tests each sleeping 300 ms vs an unmodified scratch copy → coverage case 1252 ms vs 1274 ms, npm test fails 799 vs 788 ms, npm test excludes 1007 vs 997 ms (flat)."},
+  {"spec": "SPEC-04", "result": "PASS",
+   "evidence": "SANDBOX_DIRS = [...APP_DIRS, ...CONFIG_DIRS] gives the same 7 dirs in the same order as base; default parameter is SANDBOX_DIRS. npm run test:tooling locally → 32/32 pass, exit 0, including pure-boundary, seeded-random-lint, e2e-projects and the lint/typecheck/e2e cases of commands.test.ts that keep the default dirs."},
+  {"spec": "SPEC-05", "result": "PASS",
+   "evidence": "grep -c 'expect(' commands.test.ts = 34; grep -c CONFIG_DIRS = 6. Both acceptance cases pass locally (0.73 s, 0.91 s; <=5 s) and on CI (1.026 s, 1.246 s; <=30 s). Holdout mutations in scratch copies: test script 'vitest run --coverage || true' → 'npm test fails when a unit test fails' FAILS ('expected +0 not to be +0'); removing 'tests/tooling/**' from the unit exclude → 'npm test excludes...' FAILS (tooling probe ran); removing the '**/*.slow.test.{ts,tsx}' exclude → 'npm test excludes...' FAILS. So the cases still prove the real npm test behaviour."}
+ ],
+ "findings": [],
+ "summary": "All 5 SPEC items PASS. CI Tooling run 47932555615 is green (144.5 s); the three slow cases dropped from 272-285 s / 164-177 s / 86 s to about 1-1.7 s. Local test:tooling 32/32 in 72.2 s; npm test 779/779; lint and typecheck clean. Assertions preserved (commands 34 unchanged, coverage 10 -> 11). Five mutations of thresholds, the test script and the excludes were each caught, and the run time stays flat when the app grows. Integrity clean. No blocking findings."}

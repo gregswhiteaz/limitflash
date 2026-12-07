@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-07T21:35:00Z'
-updated_date: '2026-12-07T22:18:00Z'
+updated_date: '2026-12-07T22:23:00Z'
 labels:
   - follow-up
   - dream-limit-flash
@@ -25,10 +25,10 @@ Main's Tooling workflow has been red since the scheduled run 47888184843 (2026-1
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given the Tooling workflow runs on main, When tests/tooling/coverage.test.ts runs, Then it passes within its timeout on the CI runner with margin (run time recorded)
-- [ ] #2 Given the three threshold cases (src/core below 90%, overall below 70%, both met), When the test runs, Then each still asserts the same exit code and output as before; no assertion is dropped or loosened
-- [ ] #3 Given the app keeps growing, When stories add source files and tests, Then the test's run time no longer scales with the size of the app's own test suite
-- [ ] #4 Given tests/tooling/commands.test.ts runs npm test in the sandbox (164-177 s of 180 s on CI in the same runs), When the Tooling workflow runs, Then those npm test cases also use a sandbox whose run time does not scale with the app's own suite and pass with margin, with every assertion kept
+- [x] #1 Given the Tooling workflow runs on main, When tests/tooling/coverage.test.ts runs, Then it passes within its timeout on the CI runner with margin (run time recorded)
+- [x] #2 Given the three threshold cases (src/core below 90%, overall below 70%, both met), When the test runs, Then each still asserts the same exit code and output as before; no assertion is dropped or loosened
+- [x] #3 Given the app keeps growing, When stories add source files and tests, Then the test's run time no longer scales with the size of the app's own test suite
+- [x] #4 Given tests/tooling/commands.test.ts runs npm test in the sandbox (164-177 s of 180 s on CI in the same runs), When the Tooling workflow runs, Then those npm test cases also use a sandbox whose run time does not scale with the app's own suite and pass with margin, with every assertion kept
 <!-- AC:END -->
 
 ## Implementation Plan
