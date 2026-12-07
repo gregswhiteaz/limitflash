@@ -138,9 +138,9 @@ file and render with `react-dom/client` and `act`.
 
 ## Lessons
 
-Home's first entry, Learn (`#/learn`), lists the lessons in number order ("1 Hand tiers"). Picking one
-opens it at page 1 with its position ("1 / 4"); Previous and Next move between pages, and All lessons
-returns to the list.
+Home's first entry, Learn (`#/learn`), lists the lessons in number order: "1 Hand tiers",
+"2 Position and seat groups" and "3 Folded to you". Picking one opens it at page 1 with its position
+("1 / 4"); Previous and Next move between pages, and All lessons returns to the list.
 
 Lesson 1's last page has "Start practice". It deals 5 Basic cards with no hand class repeated
 (`src/core/lesson/practice.ts`) and shows the count ("1 / 5"). Each card uses the Basic drill's card view, tier
@@ -148,6 +148,13 @@ answers and feedback. Every answer is saved in the background as an answer recor
 lesson id (no deck id), and its `basic:<hand>` schedule is updated like a drill card's
 (`src/storage/store-answer.ts`); a failed save is logged and the practice goes on. The 5th card's Continue
 returns to the lesson list.
+
+Lessons 2 and 3 end in 5 Advanced practice cards instead, whatever levels are unlocked. Each card is in a
+drillable unopened spot with every seat before the learner folding, and no card (`adv:<seat>:unopened:<class>`)
+repeats within the 5 (`dealAdvancedPractice`; the situations per lesson are `LESSON_PRACTICE_SITUATIONS`). The
+cards use the Advanced drill's card view without its heading, its legal answers and its feedback. Each answer is
+saved with mode `lesson`, the lesson id and the spot, and its `adv:<seat>:unopened:<class>` schedule is updated
+like an Advanced drill card's. Lesson practice answers never count towards level unlocks.
 
 Answering the 5th practice card completes the lesson, whatever the grades; leaving before then does not.
 Learn then shows a tick with the text "Completed" next to the lesson, and right after the 5th Continue a
@@ -162,11 +169,12 @@ the previous seed). A replay's answers are recorded and scheduled like any pract
 
 Lessons are data in `src/core/lesson/lessons.ts`, typed by `src/core/lesson/lesson.ts`. Each page is
 paragraphs of text and structured references: a tier example (hand class and tier), an action example
-(seat, situation, hand class and action) or a tier definition. The text shows each reference, so tier
-names, chart actions and hand classes are never typed as free text. The content test
-`src/core/lesson/lessons.content.test.ts` fails when an example disagrees with the bundled chart or tiers,
-when a lesson has fewer than 3 or more than 6 pages, when a page has more than 120 words, or when a
-lesson has no chart example.
+(seat, situation, hand class and action), a tier definition, or a seat reference, which names a seat with its
+group ("UTG+1 (Early)") and is not a chart example. The text shows each reference, so tier
+names, chart actions and hand classes are never typed as free text. The content tests
+`src/core/lesson/lessons.content.test.ts` and `lessons-2-3.content.test.ts` fail when an example disagrees
+with the bundled chart or tiers, when a lesson has fewer than 3 or more than 6 pages, when a page has more
+than 120 words, or when a lesson has no chart example.
 
 ## Pure modules
 

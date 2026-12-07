@@ -3,6 +3,8 @@ import { createElement, Fragment } from 'react';
 import { chartAnswerText } from '../src/core/answer/answer';
 import { readCell } from '../src/core/chart/full-ring';
 import { HAND_CLASSES } from '../src/core/chart/hand-class';
+import type { HandClass } from '../src/core/chart/hand-class';
+import type { SpotId } from '../src/core/chart/chart';
 import type { DealtAdvancedCard } from '../src/core/deal/advanced-card';
 import { DRILLABLE_SPOTS } from '../src/core/deal/advanced-deal';
 import { dealBasicCard } from '../src/core/deal/basic-deal';
@@ -16,6 +18,7 @@ import { BasicCardView } from '../src/ui/BasicDrill';
 import { PlayingCard } from '../src/ui/cards/PlayingCard';
 import { Feedback } from '../src/ui/Feedback';
 import { SEVEN_STUB_ROUTES } from '../src/ui/stub-routes';
+import { ADVANCED_FIXTURES } from '../src/ui/advanced-fixtures';
 import { expectNoAxeViolations } from './support/axe';
 import { homeFixtureHtml, screenFixtureHtml } from './support/home-fixture';
 import { seedUnreadableProgress, withoutIndexedDB } from './support/storage-faults';
@@ -310,6 +313,83 @@ async function openPracticeReasonFixture(page: Page): Promise<void> {
   await expect(page.locator('dl.feedback-lines')).toBeVisible();
   await expect(page.locator('[data-part="reason"]')).toHaveText(basicReason(hand));
   await expect(page.locator('[data-part="reason"]')).toBeVisible();
+}
+
+/** TASK-3.6: opens the lesson `button` on Learn and steps to its last page, which offers Start practice. */
+async function openLessonLastPage(page: Page, button: string, title: string): Promise<void> {
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Learn' }).click();
+  await page.getByRole('button', { name: button }).click();
+  await expect(page.getByRole('heading', { level: 1, name: title })).toBeVisible();
+  const next = page.getByRole('button', { name: 'Next' });
+  const position = page.getByText(/^\d+ \/ \d+$/);
+  for (let clicks = 0; clicks < 5 && (await next.count()) > 0; clicks++) {
+    const before = await position.textContent();
+    await next.click();
+    await expect(position).not.toHaveText(before ?? '');
+  }
+  await expect(next).toHaveCount(0);
+  await expect(page.getByText('4 / 4')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Previous' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'All lessons' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Start practice' })).toBeVisible();
+}
+
+/** TASK-3.6: the first longest text over every unopened drillable spot and hand. */
+function longestUnopened(text: (spot: SpotId, hand: HandClass) => string): string {
+  let longest = '';
+  for (const spot of DRILLABLE_SPOTS.filter((s) => s.situation === 'unopened')) {
+    for (const hand of HAND_CLASSES) {
+      const t = text(spot, hand);
+      if (t.length > longest.length) longest = t;
+    }
+  }
+  return longest;
+}
+
+/** TASK-3.6: lesson 3's 5th practice card (SB fixture) answered Fold, with the longest unopened reason and
+ *  Chart line through the Advanced feedback's props. */
+async function openLessonAdvancedFeedbackFixture(page: Page): Promise<void> {
+  const reason = longestUnopened((spot, hand) =>
+    advancedReason(spot, hand, readCell(spot.seat, spot.situation, hand)),
+  );
+  const chart = longestUnopened((spot, hand) =>
+    chartAnswerText(spot, readCell(spot.seat, spot.situation, hand)),
+  );
+  await page.setContent(
+    screenFixtureHtml(
+      createElement(
+        Fragment,
+        null,
+        createElement('a', { className: 'back-link', href: '#/' }, 'Back to Home'),
+        createElement('h1', null, 'Folded to you practice'),
+        createElement('p', { className: 'lesson-position' }, '5 / 5'),
+        createElement(AdvancedCardView, {
+          card: ADVANCED_FIXTURES.SB,
+          heading: null,
+          pick: 'fold',
+        }),
+        createElement(Feedback, {
+          grade: { grade: 'wrong', major: true },
+          lines: [
+            { label: 'Your answer', value: 'Fold' },
+            { label: 'Chart', value: chart },
+          ],
+          layout: 'row',
+          reason,
+          // Server-rendered: the handler never runs.
+          onContinue: (): void => undefined,
+        }),
+      ),
+    ),
+  );
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(['Folded to you practice']);
+  await expect(page.getByText('5 / 5')).toBeVisible();
+  await expect(page.getByRole('status')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Continue' })).toBeVisible();
+  await expect(page.locator('[data-part="reason"]')).toHaveText(reason);
+  await expect(page.locator('[data-part="reason"]')).toBeVisible();
+  await expect(page.locator('dl.feedback-lines')).toBeVisible();
 }
 
 const SWEEP_STATES: readonly SweepState[] = [
@@ -613,6 +693,42 @@ const SWEEP_STATES: readonly SweepState[] = [
     name: 'Basic drill feedback with reason, longest',
     drillCard: true,
     open: openBasicReasonFixture,
+  },
+  {
+    name: 'Position and seat groups last page',
+    open: (page) =>
+      openLessonLastPage(page, '2 Position and seat groups', 'Position and seat groups'),
+  },
+  {
+    name: 'Folded to you last page',
+    open: (page) => openLessonLastPage(page, '3 Folded to you', 'Folded to you'),
+  },
+  {
+    // TASK-3.6: lesson 2's live first practice card, an Advanced card without the "Advanced drill" heading.
+    name: 'Position and seat groups practice card',
+    drillCard: true,
+    open: async (page) => {
+      await openLessonLastPage(page, '2 Position and seat groups', 'Position and seat groups');
+      await page.getByRole('button', { name: 'Start practice' }).click();
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText([
+        'Position and seat groups practice',
+      ]);
+      await expect(page.getByText('1 / 5')).toBeVisible();
+      await expect(page.locator('ul[aria-label="Table"] li')).toHaveCount(9);
+      const answers = page.getByRole('group', { name: 'Your action' }).getByRole('button');
+      await expect(answers).toHaveCount(3);
+      for (let i = 0; i < 3; i++) {
+        await expect(answers.nth(i)).toBeVisible();
+      }
+      await expect(page.getByRole('heading', { name: 'Advanced drill' })).toHaveCount(0);
+    },
+    check: (page, name) => expectInView(page, 'ul[aria-label="Table"] li', name),
+  },
+  {
+    // TASK-3.6: the answered lesson card with the longest unopened reason and Chart line.
+    name: 'Lesson practice feedback, longest unopened reason',
+    drillCard: true,
+    open: openLessonAdvancedFeedbackFixture,
   },
 ];
 

@@ -98,7 +98,11 @@ it('picking 1 Hand tiers shows page 1 with its position and Next and Previous mo
   const n = pages.length;
   const el = mount(<Learn />);
 
-  expect(lessonButtons(el)).toEqual(['1 Hand tiers']);
+  expect(lessonButtons(el)).toEqual([
+    '1 Hand tiers',
+    '2 Position and seat groups',
+    '3 Folded to you',
+  ]);
   await click(buttonByText(el, '1 Hand tiers'));
 
   expect(headings(el)).toEqual(['Hand tiers']);
@@ -121,7 +125,11 @@ it('picking 1 Hand tiers shows page 1 with its position and Next and Previous mo
 
   await click(buttonByText(el, 'All lessons'));
   expect(headings(el)).toEqual(['Learn']);
-  expect(lessonButtons(el)).toEqual(['1 Hand tiers']);
+  expect(lessonButtons(el)).toEqual([
+    '1 Hand tiers',
+    '2 Position and seat groups',
+    '3 Folded to you',
+  ]);
 
   await click(buttonByText(el, '1 Hand tiers'));
   expect(position(el)).toBe(`1 / ${n}`);

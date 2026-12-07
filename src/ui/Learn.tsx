@@ -1,7 +1,7 @@
 import { useContext, useState, type JSX } from 'react';
 import { lessonsInOrder, paragraphText, type Lesson } from '../core/lesson/lesson';
 import { LESSONS } from '../core/lesson/lessons';
-import { hasBasicPractice } from '../core/lesson/practice';
+import { hasPractice } from '../core/lesson/practice';
 import { nextAppSeed } from '../core/random/random';
 import type { ProgressStore } from '../storage/progress-store';
 import { GRADE_ICONS } from './Feedback';
@@ -127,7 +127,7 @@ export function Learn({
             Next
           </button>
         )}
-        {page === count - 1 && hasBasicPractice(lesson) && (
+        {page === count - 1 && hasPractice(lesson) && (
           <button
             type="button"
             onClick={(e) =>

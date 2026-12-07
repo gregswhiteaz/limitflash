@@ -30,6 +30,8 @@ export interface AdvancedCardViewProps {
   readonly onAnswer?: (answer: Answer) => void;
   /** Guard the answers for TAP_GUARD_MS whenever the card changes (set after a Continue). Default false. */
   readonly guardAnswers?: boolean;
+  /** The card's h1; null renders none. Default 'Advanced drill'. */
+  readonly heading?: string | null;
 }
 
 export function AdvancedCardView({
@@ -37,13 +39,14 @@ export function AdvancedCardView({
   pick,
   onAnswer,
   guardAnswers,
+  heading = 'Advanced drill',
 }: AdvancedCardViewProps): JSX.Element {
   const answered = pick !== undefined;
   const groupRef = useRef<HTMLDivElement>(null);
   useTapGuard(groupRef, guardAnswers === true, card);
   return (
     <>
-      <h1>Advanced drill</h1>
+      {heading !== null && <h1>{heading}</h1>}
       <ul className="hole-cards" aria-label="Hole cards">
         {card.cards.map((c) => (
           <li key={c}>
@@ -76,6 +79,36 @@ export function AdvancedCardView({
         ))}
       </div>
     </>
+  );
+}
+
+export interface AdvancedFeedbackProps {
+  readonly card: DealtAdvancedCard;
+  readonly pick: Answer;
+  readonly grade: Grade;
+  readonly onContinue: () => void;
+}
+
+/** The feedback of an answered Advanced card: the answer, the chart's answer and the reason. */
+export function AdvancedFeedback({
+  card,
+  pick,
+  grade,
+  onContinue,
+}: AdvancedFeedbackProps): JSX.Element {
+  const { spot, hand } = card;
+  const cell = readCell(spot.seat, spot.situation, hand);
+  return (
+    <Feedback
+      grade={grade}
+      lines={[
+        { label: 'Your answer', value: ANSWER_NAMES[pick] },
+        { label: 'Chart', value: chartAnswerText(spot, cell) },
+      ]}
+      layout="row"
+      reason={advancedReason(spot, hand, cell)}
+      onContinue={onContinue}
+    />
   );
 }
 
@@ -141,22 +174,11 @@ export function AdvancedDrill({ seed, card, onAnswered }: AdvancedDrillProps): J
     setContinued(true);
   };
 
-  const { spot, hand } = drill.card;
-  const cell = pick === undefined ? undefined : readCell(spot.seat, spot.situation, hand);
   return (
     <>
       <AdvancedCardView card={drill.card} pick={pick} onAnswer={answer} guardAnswers={continued} />
-      {grade !== undefined && pick !== undefined && cell !== undefined && (
-        <Feedback
-          grade={grade}
-          lines={[
-            { label: 'Your answer', value: ANSWER_NAMES[pick] },
-            { label: 'Chart', value: chartAnswerText(spot, cell) },
-          ]}
-          layout="row"
-          reason={advancedReason(spot, hand, cell)}
-          onContinue={onContinue}
-        />
+      {grade !== undefined && pick !== undefined && (
+        <AdvancedFeedback card={drill.card} pick={pick} grade={grade} onContinue={onContinue} />
       )}
     </>
   );

@@ -1,6 +1,7 @@
 import { chartCell, type Chart, type ChartAction, type Seat, type Situation } from '../chart/chart';
 import { FULL_RING_CHART } from '../chart/full-ring';
 import { HAND_CLASSES, type HandClass } from '../chart/hand-class';
+import { seatLabel } from '../seat/seat-group';
 import { computeTiers, TIER_DEFINITIONS, TIER_NAMES, type Tier } from '../tier/tier';
 
 export interface TierExample {
@@ -23,9 +24,15 @@ export interface TierDefinition {
   readonly tier: Tier;
 }
 
+/** Names a seat as "<seat> (<group>)" (REQ-003.2); not a chart example. */
+export interface SeatReference {
+  readonly kind: 'seat';
+  readonly seat: Seat;
+}
+
 export type ChartExample = TierExample | ActionExample;
 /** Text runs join verbatim, so authors write their own spaces and punctuation. */
-export type LessonPart = string | ChartExample | TierDefinition;
+export type LessonPart = string | ChartExample | TierDefinition | SeatReference;
 export type LessonParagraph = readonly LessonPart[];
 export type LessonPage = readonly LessonParagraph[];
 
@@ -74,6 +81,8 @@ export function partText(part: LessonPart): string {
       return `${part.hand} at ${part.seat}, ${part.situation}: ${ACTION_NAMES[part.action]}`;
     case 'definition':
       return `${TIER_NAMES[part.tier]}: ${TIER_DEFINITIONS[part.tier]}`;
+    case 'seat':
+      return seatLabel(part.seat);
   }
 }
 
@@ -92,7 +101,7 @@ export function pageWordCount(page: LessonPage): number {
 }
 
 function isChartExample(part: LessonPart): part is ChartExample {
-  return typeof part !== 'string' && part.kind !== 'definition';
+  return typeof part !== 'string' && (part.kind === 'tier' || part.kind === 'action');
 }
 
 /** Every chart example in reading order; page is 1-based. */
