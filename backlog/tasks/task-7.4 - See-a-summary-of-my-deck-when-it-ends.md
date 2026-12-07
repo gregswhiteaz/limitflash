@@ -1,11 +1,11 @@
 ---
 id: TASK-7.4
 title: See a summary of my deck when it ends
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T09:28:00Z'
+updated_date: '2026-12-07T09:29:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -19,6 +19,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-62
 parent_task_id: TASK-7
 priority: high
 type: feature
@@ -89,3 +90,9 @@ AC#3 reworded under Q-3 (autopilot, auto-accepted): the bundled chart answers Ra
 
 Build: summarizeDeck (core), DeckSummary UI (figures, Another deck/Home, Wrong list), finished record + endedAt, shared write chain across decks, tests, one e2e (deck-summary), 2 sweep states, deck-end re-pin, README; gate PASS; full e2e 51 s. Builder flagged a possible timing risk in locked deck-progress.acceptance (innerHTML snapshot vs 500 ms tap-guard attribute).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added the deck summary under 'Deck complete': accuracy with Acceptable count, Correct/Acceptable/Wrong/Major counts, median time, Wrong card list, Another deck and Home. The last Continue now stores the deck record as finished with endedAt. Verified: judge r1 PASS 17/17, all gates green, 2 review rounds (one MAJOR flake risk fixed), security clean. Review assumptions A-1..A-9 in doc-62 (esp. A-6 500 ms tap guard, A-8 scrolling summary); AC#3 reworded to chart Raise. Risks: SC-2 resume race noted on TASK-7.6; changed lines 1475 vs budget 1150.
+<!-- SECTION:FINAL_SUMMARY:END -->
