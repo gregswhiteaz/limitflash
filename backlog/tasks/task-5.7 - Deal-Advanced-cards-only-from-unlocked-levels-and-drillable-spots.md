@@ -1,11 +1,11 @@
 ---
 id: TASK-5.7
 title: Deal Advanced cards only from the levels I have unlocked
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T01:12:00Z'
+updated_date: '2026-12-07T01:13:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -20,6 +20,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-41
 parent_task_id: TASK-5
 priority: high
 type: feature
@@ -88,4 +89,12 @@ AC added from TASK-5.2 follow-up: raise cards (longer action lines) aren't reach
 AC#7 added from TASK-5.3 follow-up (BB re-raise card is the longest line / most markers).
 
 Build: pure level-deal module (dealableSpots/dealLevelCard, optional group/level filter); StoredAnswersContext from StorageGate; AdvancedDrill deals by unlocked levels; two layout-sweep states; README; gate PASS. Spec said the BB re-raise fixture line is 84 chars; it is 83 (test pins 83).
+
+Follow-up: TASK-7.15 AC#4 added (refresh unlocked levels after in-session answers).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+The Advanced drill now deals each card from a spot in a level the user has unlocked, through a new pure dealer dealLevelCard(random, unlocked, filter?) with an optional {group, level} filter for Focus. Levels are replayed from the answers loaded at launch via a read-only StoredAnswersContext in StorageGate (Q-1 option a, auto-accepted). A fresh install still deals unopened spots only. Two layout-sweep states cover the longest raise line and the BB re-raise with three limpers. Verified: npm test, e2e, lint and typecheck pass; judge round 1 PASS; code and security reviews clean. Assumptions to review: Q-1 and A-1 (sweep cards use the longest real lines, not the ACs' examples). Follow-up: levels do not refresh after in-session answers, tracked as TASK-7.15 AC#4.
+<!-- SECTION:FINAL_SUMMARY:END -->

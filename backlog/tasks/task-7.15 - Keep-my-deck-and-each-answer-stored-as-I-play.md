@@ -4,7 +4,7 @@ title: Keep my deck and each answer stored as I play
 status: To Do
 assignee: []
 created_date: '2026-12-06T05:30:00Z'
-updated_date: '2026-12-06T06:02:00Z'
+updated_date: '2026-12-07T01:12:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -53,6 +53,7 @@ Plan key: E07-S16 · Dream: limit-flash
 - [ ] #1 Given a deck has started, When the deck record is read from storage, Then it holds a deck id, mode Advanced (or Basic), deck size 20, the start time, no end time and status in progress [REQ-057.1]
 - [ ] #2 Given a deck in progress, When the learner answers a card, Then the answer record holding the deck's id is stored before the feedback is shown (storage write observed completing before the feedback renders) [REQ-028.1, REQ-042.4]
 - [ ] #3 Given a deck in progress with 3 cards answered, When the page is closed and the stored answers are read, Then all 3 answer records are present with the deck's id [REQ-028.1, REQ-042.4]
+- [ ] #4 Given level 1 has 44 Correct of its last 50 counted Advanced answers stored and a deck in progress, When the learner answers one more level-1 card Correct in the same session, Then the next Advanced card is dealt with level 2 unlocked (the answers that TASK-5.7's StoredAnswersContext snapshotted at launch are refreshed after each stored answer) [REQ-019.3]
 <!-- AC:END -->
 
 ## Definition of Done
@@ -66,3 +67,9 @@ Plan key: E07-S16 · Dream: limit-flash
 - [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+AC#4 added from TASK-5.7 follow-up: StoredAnswersContext is a launch snapshot; it needs refreshing once answers are stored during play.
+<!-- SECTION:NOTES:END -->
