@@ -627,6 +627,12 @@
       "event": "unlock",
       "file": "e2e/layout-sweep.spec.ts",
       "reason": "TASK-9.5: add one sweep state (Progress with 30 finished decks); additive only"
+    },
+    {
+      "t": "2026-12-07T10:33:42",
+      "event": "unlock",
+      "file": "e2e/layout-sweep.spec.ts",
+      "reason": "TASK-9.7: additive rank checks on existing Home states; no line changed"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-5.8",
@@ -663,6 +669,7 @@
     "e2e/layout-sweep.spec.ts",
     "e2e/smoke.spec.ts",
     "src/ui/AdvancedDrill.test.tsx",
+    "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",

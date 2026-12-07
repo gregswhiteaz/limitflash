@@ -1,10 +1,11 @@
 ---
 id: TASK-9.7
 title: See my current rank on Home
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T15:39:00Z'
+updated_date: '2026-12-07T17:33:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -58,8 +59,20 @@ Plan key: E09-S08 · Dream: limit-flash
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
 
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Home: <p class=home-rank>Current rank: <strong data-part=rank>…</strong></p> under the title (Q-1, Q-2), rankOf over session answers
+2. App.test.tsx expected markup; Home.rank acceptance tests (AC#1-3); additive sweep checks (AC#4 at 320); README
+3. Gates
+
+Full spec: doit/TASK-9.7/spec.md
+<!-- SECTION:PLAN:END -->
+
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
 From TASK-9.2 (judge J-1-02): Progress shows the rank as <strong data-part="rank">, but PlayingCard also uses data-part="rank" (src/ui/cards/PlayingCard.tsx:62). On Home, scope the selector (e.g. strong[data-part="rank"]) or rename the rank attribute (e.g. data-part="readiness-rank") and re-pin Progress.rank tests.
+
+Autopilot: Q-1..Q-2 auto-accepted (recommended), see doit/TASK-9.7/qa.md. TASK-9.2 J-1-02 resolved by scoping strong[data-part=rank] (no rename, no locked re-pins).
 <!-- SECTION:NOTES:END -->
