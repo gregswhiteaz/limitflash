@@ -1,6 +1,6 @@
 {
   "task": "TASK-9.7",
-  "stage": "build",
+  "stage": "done",
   "branch": "doit/TASK-9.7",
   "base_commit": "81fa5447d5e31f88b174bc5e25b9fe80a6cc29cf",
   "started": "2026-12-07T10:29:43",
@@ -8,8 +8,8 @@
   "judge_round": 1,
   "sendbacks": 0,
   "gate_runs": 2,
-  "questions": 0,
-  "assumptions": 0,
+  "questions": 2,
+  "assumptions": 3,
   "escalations": 0,
   "item_failures": {
     "SPEC-01": 0,
@@ -1032,5 +1032,6 @@
   },
   "judge_results": {
     "1": "PASS"
-  }
+  },
+  "doc_id": "doc-81"
 }

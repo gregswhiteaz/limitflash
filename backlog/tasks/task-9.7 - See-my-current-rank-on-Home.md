@@ -1,7 +1,7 @@
 ---
 id: TASK-9.7
 title: See my current rank on Home
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
@@ -18,6 +18,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-81
 parent_task_id: TASK-9
 priority: high
 type: feature
@@ -78,3 +79,9 @@ Autopilot: Q-1..Q-2 auto-accepted (recommended), see doit/TASK-9.7/qa.md. TASK-9
 
 Build: Home rank line (rankOf over session answers), Home.rank acceptance tests, App.test.tsx expected markup, additive sweep checks, README; gate PASS. Minor deviation: on 'Home with seven stub activities' the rank checks were appended to open (its check is a one-line arrow) so no existing line changed.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Home now shows "Current rank: X" under the title (Novice on fresh install), computed from session answers via rankOf. Verified: judge r1 PASS 6/6; acceptance tests; Playwright Chromium 375/320 and WebKit 320; axe 0 violations. Review: assumptions A-1..A-3 (memoised rankOf, no new CSS, shown in all storage states). No follow-ups.
+<!-- SECTION:FINAL_SUMMARY:END -->
