@@ -1,0 +1,336 @@
+{
+  "id": "TASK-8.4",
+  "title": "View all 169 hands coloured by tier",
+  "status": "To Do",
+  "archived": false,
+  "type": "feature",
+  "priority": "high",
+  "project": null,
+  "assignees": [],
+  "reporter": null,
+  "labels": [
+    "dream-limit-flash"
+  ],
+  "milestone": "m-1",
+  "parentTaskId": "TASK-8",
+  "acceptanceCriteriaCompleted": 0,
+  "acceptanceCriteriaCount": 6,
+  "references": [
+    "dreams/limit-flash/requirements.md"
+  ],
+  "modifiedFiles": [],
+  "ordinal": 69000,
+  "createdAt": "2026-12-06T05:19:00Z",
+  "updatedAt": "2026-12-07T14:32:00Z",
+  "dueDate": null,
+  "isReady": true,
+  "path": "backlog/tasks/task-8.4 - View-all-169-hands-coloured-by-tier.md",
+  "description": "As a learner, I want a Tiers view of the 169 hands coloured by their Basic tier, so that I can study the tiers my Basic drill grades me on.\n\nA 'Tiers' view in the chart viewer shows the 13x13 grid of 169 hands, each cell coloured by its tier (E01-S03), with a legend of the five tiers and their one-line definitions: Premium \"re-raises even an early raise\", Strong \"opens from under the gun\", Playable \"opens from the middle seats\", Speculative \"plays only from late seats or behind limpers\", Trash \"folds everywhere\". Tiers must also be conveyed by text, not colour alone: each cell shows a visible tier number 1-5 (1 = Premium ... 5 = Trash, the Basic keyboard shortcuts) beside the hand class, and its accessible name includes the tier name; the legend pairs each number with its tier.\n\n## Requirements covered\n- REQ-004 (Must): Tiers derived from the chart \u2014 The app shall assign each of the 169 hand classes exactly one tier computed from the chart by the rules in this requirement.\n- REQ-029 (Must): Chart viewer \u2014 When the user opens Chart, the app shall show the 13\u00d713 grid for a chosen seat and situation.\n- REQ-046 (Should): Accessibility \u2014 The app shall meet WCAG 2.1 AA on every screen.\n\nCovers: REQ-004, REQ-029, REQ-046\n\n## Notes\nE06's Basic feedback tier grid (REQ-021.5) can reuse this view's grid.\n\nPlan key: E08-S04 \u00b7 Dream: limit-flash",
+  "dependencies": [
+    "TASK-8.1",
+    "TASK-1.3"
+  ],
+  "dependencyGraph": {
+    "root": "TASK-8.4",
+    "nodes": [
+      {
+        "id": "TASK-8.4",
+        "title": "View all 169 hands coloured by tier",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": 0,
+        "dependentDepth": 0
+      },
+      {
+        "id": "TASK-1.1",
+        "title": "Bootstrap a self-checking project with CI",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 3,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.2",
+        "title": "Read any chart cell from the bundled full-ring chart",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 2,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.3",
+        "title": "Compute every hand's tier from the chart",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 1,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.5",
+        "title": "Provide one seeded random source for every random choice",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 3,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.6",
+        "title": "Deal Advanced spots only from the 47 drillable spots",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 2,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.7",
+        "title": "Offer only the legal answers in each Advanced spot",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 2,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-2.1",
+        "title": "Open Home and start a Basic drill",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 3,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-2.9",
+        "title": "Choose any shipped activity from Home",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 2,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-6",
+        "title": "Learn from each answer",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 2
+      },
+      {
+        "id": "TASK-6.7",
+        "title": "See the tier grid with my hand highlighted after a Basic answer",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 1
+      },
+      {
+        "id": "TASK-8",
+        "title": "Browse the chart",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 1
+      },
+      {
+        "id": "TASK-8.1",
+        "title": "View the chart grid for a chosen seat and situation",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 1,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-9",
+        "title": "Track mastery and rank",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 2
+      },
+      {
+        "id": "TASK-9.6",
+        "title": "Use a deck, a lesson, the chart and Progress with no network",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 1
+      }
+    ],
+    "edges": [
+      {
+        "from": "TASK-1.2",
+        "to": "TASK-1.1"
+      },
+      {
+        "from": "TASK-1.3",
+        "to": "TASK-1.2"
+      },
+      {
+        "from": "TASK-1.5",
+        "to": "TASK-1.1"
+      },
+      {
+        "from": "TASK-1.6",
+        "to": "TASK-1.2"
+      },
+      {
+        "from": "TASK-1.6",
+        "to": "TASK-1.5"
+      },
+      {
+        "from": "TASK-1.7",
+        "to": "TASK-1.6"
+      },
+      {
+        "from": "TASK-2.1",
+        "to": "TASK-1.1"
+      },
+      {
+        "from": "TASK-2.9",
+        "to": "TASK-2.1"
+      },
+      {
+        "from": "TASK-6",
+        "to": "TASK-6.7"
+      },
+      {
+        "from": "TASK-6.7",
+        "to": "TASK-8.4"
+      },
+      {
+        "from": "TASK-8",
+        "to": "TASK-8.4"
+      },
+      {
+        "from": "TASK-8.1",
+        "to": "TASK-1.6"
+      },
+      {
+        "from": "TASK-8.1",
+        "to": "TASK-1.7"
+      },
+      {
+        "from": "TASK-8.1",
+        "to": "TASK-2.9"
+      },
+      {
+        "from": "TASK-8.4",
+        "to": "TASK-1.3"
+      },
+      {
+        "from": "TASK-8.4",
+        "to": "TASK-8.1"
+      },
+      {
+        "from": "TASK-9",
+        "to": "TASK-9.6"
+      },
+      {
+        "from": "TASK-9.6",
+        "to": "TASK-8.4"
+      }
+    ]
+  },
+  "readiness": {
+    "isReady": true,
+    "isBlocked": false,
+    "blockingDependencies": [],
+    "missingDependencies": []
+  },
+  "documentation": [
+    "doc-1",
+    "doc-2"
+  ],
+  "subtasks": [],
+  "acceptanceCriteria": [
+    {
+      "index": 1,
+      "text": "Given the Chart screen, When the learner opens the Tiers view, Then a 13x13 grid of all 169 hands is shown with each cell coloured by its tier, for example AA Premium, 22 Speculative, 72o Trash [REQ-029.5]",
+      "checked": false
+    },
+    {
+      "index": 2,
+      "text": "Given the Tiers view, When the cells are counted by tier, Then there are 6 Premium, 14 Strong, 21 Playable, 32 Speculative and 96 Trash [REQ-029.5]",
+      "checked": false
+    },
+    {
+      "index": 3,
+      "text": "Given the Tiers view, When the legend is read, Then it lists 1 Premium, 2 Strong, 3 Playable, 4 Speculative and 5 Trash with their colours and the definitions \"re-raises even an early raise\", \"opens from under the gun\", \"opens from the middle seats\", \"plays only from late seats or behind limpers\" and \"folds everywhere\" [REQ-029.5, REQ-004.8]",
+      "checked": false
+    },
+    {
+      "index": 4,
+      "text": "Given the Tiers view, When a cell is inspected, Then it shows a visible tier number beside the hand class (1 Premium, 2 Strong, 3 Playable, 4 Speculative, 5 Trash, matching the Basic shortcuts; for example AA 1, 22 4, 72o 5) and its accessible name includes the tier name, so the tier is not conveyed by colour alone [REQ-046.2, REQ-029.5]",
+      "checked": false
+    },
+    {
+      "index": 5,
+      "text": "Given the Tiers view is shown, When the learner picks a seat and situation, Then the spot grid replaces it, and the Tiers view can be reopened [REQ-029.5]",
+      "checked": false
+    },
+    {
+      "index": 6,
+      "text": "Given a focused cell in the Chart screen's selectable grid (ChartGrid from TASK-8.2), When the learner presses Alt+ArrowLeft, Cmd+ArrowRight or Ctrl+Enter, Then the key is not default-prevented (browser back/forward still work), the active cell does not move and nothing is selected [REQ-046.3]",
+      "checked": false
+    }
+  ],
+  "definitionOfDone": [
+    {
+      "index": 1,
+      "text": "All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI",
+      "checked": false
+    },
+    {
+      "index": 2,
+      "text": "Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]",
+      "checked": false
+    },
+    {
+      "index": 3,
+      "text": "Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]",
+      "checked": false
+    },
+    {
+      "index": 4,
+      "text": "Every new or changed screen passes the axe scan with zero violations [REQ-046.1]",
+      "checked": false
+    },
+    {
+      "index": 5,
+      "text": "Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 \u00d7 667; no story adds its own e2e for these checks [REQ-047.2]",
+      "checked": false
+    },
+    {
+      "index": 6,
+      "text": "No new request to another origin is added [REQ-049.1]",
+      "checked": false
+    },
+    {
+      "index": 7,
+      "text": "README or docs updated when a command, setting or behaviour visible to the user changes",
+      "checked": false
+    },
+    {
+      "index": 8,
+      "text": "Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 \u00d7 44 CSS px in the shared layout sweep [REQ-046.4]",
+      "checked": false
+    }
+  ],
+  "implementationPlan": null,
+  "implementationNotes": "AC added from TASK-8.2 follow-up (doc-73): ChartGrid onKeyDown must ignore keys with Alt/Meta (code review MINOR ChartGrid.tsx:62, judge J-1-01).",
+  "comments": [],
+  "finalSummary": null
+}

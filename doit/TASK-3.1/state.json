@@ -551,6 +551,12 @@
       "event": "unlock",
       "file": "e2e/layout-sweep.spec.ts",
       "reason": "TASK-8.3: append one sweep state (Chart justification longest text); additive only"
+    },
+    {
+      "t": "2026-12-07T08:01:56",
+      "event": "unlock",
+      "file": "e2e/layout-sweep.spec.ts",
+      "reason": "TASK-8.4: append one sweep state (Chart Tiers view); additive only"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-3.1",
@@ -600,6 +606,7 @@
     "e2e/layout-sweep.spec.ts",
     "e2e/smoke.spec.ts",
     "src/ui/Learn.test.tsx",
+    "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",

@@ -1,10 +1,11 @@
 ---
 id: TASK-8.4
 title: View all 169 hands coloured by tier
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T14:32:00Z'
+updated_date: '2026-12-07T15:01:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -64,8 +65,22 @@ Plan key: E08-S04 · Dream: limit-flash
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
 
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. tierNumber/tierGrid in tier.ts
+2. TierGrid component (reuses chart-grid classes, optional highlight; reusable by TASK-6.7); ChartGrid exports GridHead
+3. Chart: Tiers toggle (Q-1), legend + tier tokens (Q-2, Q-3); seat/situation change returns to spot grid
+4. ChartGrid ignores Alt/Meta keys, Ctrl only for Home/End (AC#6, A-4)
+5. Tests, one sweep state, README; gates; push branch so CI (Linux fonts) proves 320 px cells unclipped
+
+Full spec: doit/TASK-8.4/spec.md
+<!-- SECTION:PLAN:END -->
+
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
 AC added from TASK-8.2 follow-up (doc-73): ChartGrid onKeyDown must ignore keys with Alt/Meta (code review MINOR ChartGrid.tsx:62, judge J-1-01).
+
+Autopilot: Q-1..Q-3 auto-accepted (recommended), see doit/TASK-8.4/qa.md. Q-2 adds five tier colour tokens (listed for user review). Data verified: tier counts 6/14/21/32/96 and TIER_DEFINITIONS match the ACs.
 <!-- SECTION:NOTES:END -->

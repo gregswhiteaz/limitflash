@@ -945,7 +945,14 @@
       "skips": 0
     }
   },
-  "history": [],
+  "history": [
+    {
+      "t": "2026-12-07T08:01:57",
+      "event": "unlock",
+      "file": "e2e/layout-sweep.spec.ts",
+      "reason": "TASK-8.4: append one sweep state (Chart Tiers view); additive only"
+    }
+  ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-8.3",
   "spec_sha256": "a049dad0bb8808376e2192ed6bae7b87970e8a747f470624261d959ebf939e0a",
   "review_findings": {
@@ -954,5 +961,8 @@
   "judge_results": {
     "1": "PASS"
   },
-  "doc_id": "doc-74"
+  "doc_id": "doc-74",
+  "relock_pending": [
+    "e2e/layout-sweep.spec.ts"
+  ]
 }
