@@ -881,6 +881,12 @@
       "event": "unlock",
       "file": "e2e/layout-sweep.spec.ts",
       "reason": "TASK-10.2: two additive Settings sweep states"
+    },
+    {
+      "t": "2026-12-07T13:07:05",
+      "event": "unlock",
+      "file": "e2e/layout-sweep.spec.ts",
+      "reason": "TASK-7.13: one additive sweep state (deck size 10 from Settings)"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-3.8",
@@ -893,6 +899,7 @@
   },
   "doc_id": "doc-56",
   "relock_pending": [
+    "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
