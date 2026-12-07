@@ -1,0 +1,12 @@
+{"reviewer":"code","round":1,
+"rubric":[
+{"item":"SPEC-01..06 correctness","result":"pass"},
+{"item":"SPEC-07 correctness","result":"pass"},
+{"item":"SPEC-01..08 test strength","result":"pass"},
+{"item":"re-pins additive","result":"pass"},
+{"item":"scope","result":"pass"},
+{"item":"concision","result":"pass"},
+{"item":"clarity","result":"pass"}],
+"findings":[
+{"fingerprint":"src/core/rank/rank-casino-ready.acceptance.test.ts:situations-window-200-not-pinned","severity":"MINOR","file":"src/core/rank/rank-casino-ready.acceptance.test.ts","line":99,"issue":"The situations window size (200) is not exercised at its edge. The swapped blind-defence-early card sits at index 150, inside the last 100, so a window of 100 would also pass.","evidence":"window[150] swap in 'seven of the eight situations stay Solid'; no test puts the only card of a situation just outside the last 200.","fix":"Optionally add a case where the only blind-defence-early card is the 201st most recent Advanced card and expect 'solid'. The spec lists no such boundary, so this is not required."}],
+"summary":"Both new condition kinds match the spec. situations slices the last 200 counted Advanced cards. no-major slices the last 100 and counts only major === true, so a time-out stored as major false is not Major. Retry records are excluded by countedAnswers, and rule data uses meetsPercent on the raw ratio. The rank.test.ts re-pins only append entries, so no existing assertion is lost. The tests assert exact boundaries (179/180, 189/190, Major at the 100th vs 101st, retry vs non-retry), so a broken implementation would fail them. No CI, script or UI change, and the five files stay in the spec's budget. Not re-run: I relied on gates/fix-2.json, which shows tests, lint and typecheck passing."}
