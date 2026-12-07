@@ -840,6 +840,101 @@ const SWEEP_STATES: readonly SweepState[] = [
       );
     },
   },
+  {
+    name: 'Re-raises last page',
+    open: (page) => openLessonLastPage(page, '6 Re-raises', 'Re-raises'),
+  },
+  {
+    name: 'Playing the blinds last page',
+    open: (page) => openLessonLastPage(page, '7 Playing the blinds', 'Playing the blinds'),
+  },
+  {
+    // TASK-3.8: the tallest unanswered lesson 6 card, BB re-raise with the longest action line.
+    name: 'Re-raises practice card, BB re-raise three limpers',
+    drillCard: true,
+    open: async (page) => {
+      await openLessonFeedbackFixture(
+        page,
+        'Re-raises practice',
+        LAYOUT_FIXTURES['BB re-raise, three limpers'],
+        '1 / 5',
+      );
+      await expect(page.locator('[data-part="action-line"]')).toHaveText(
+        "UTG limps, UTG+1 limps, SB completes, you raise, UTG+1 re-raises. You're on the BB.",
+      );
+    },
+    check: (page, name) => expectInView(page, 'ul[aria-label="Table"] li', name),
+  },
+  {
+    // TASK-3.8: the tallest answered lesson 6 card, with the same longest line.
+    name: 'Re-raises practice feedback, longest line',
+    drillCard: true,
+    open: async (page) => {
+      await openLessonFeedbackFixture(
+        page,
+        'Re-raises practice',
+        LESSON_FIXTURES['BB re-raise JJ, three limpers'],
+        '5 / 5',
+        'fold',
+      );
+      await expect(page.locator('[data-part="action-line"]')).toHaveText(
+        "UTG limps, UTG+1 limps, SB completes, you raise, UTG+1 re-raises. You're on the BB.",
+      );
+      await expect(page.locator('[data-part="reason"]')).toHaveText(
+        'Facing a re-raise of your raise in BB (Blinds), cap with a pair of jacks.',
+      );
+      await expect(page.locator('dl.feedback-lines dt, dl.feedback-lines dd')).toHaveText([
+        'Your answer',
+        'Fold',
+        'Chart',
+        'Raise (Call also OK)',
+      ]);
+    },
+  },
+  {
+    // TASK-3.8: an unanswered lesson 7 card; the h1 wraps to two lines at 320-375 px.
+    name: 'Playing the blinds practice card',
+    drillCard: true,
+    open: async (page) => {
+      await openLessonFeedbackFixture(
+        page,
+        'Playing the blinds practice',
+        LESSON_FIXTURES['SB blind-defence-early AKo'],
+        '1 / 5',
+      );
+      await expect(page.locator('[data-part="action-line"]')).toHaveText(
+        "UTG+1 raises. You're on the SB.",
+      );
+    },
+    check: (page, name) => expectInView(page, 'ul[aria-label="Table"] li', name),
+  },
+  {
+    // TASK-3.8: the answered lesson 7 card with the longest blind-defence reason.
+    name: 'Playing the blinds practice feedback, longest reason',
+    drillCard: true,
+    open: async (page) => {
+      await openLessonFeedbackFixture(
+        page,
+        'Playing the blinds practice',
+        LESSON_FIXTURES['SB blind-defence KQs'],
+        '5 / 5',
+        'fold',
+      );
+      await expect(page.locator('[data-part="action-line"]')).toHaveText(
+        "BTN raises. You're on the SB.",
+      );
+      const reason =
+        'Defending SB (Blinds) against a raise from HJ or later, re-raise with king-queen suited.';
+      expect(longestReasonIn(['blind-defence-early', 'blind-defence'])).toBe(reason);
+      await expect(page.locator('[data-part="reason"]')).toHaveText(reason);
+      await expect(page.locator('dl.feedback-lines dt, dl.feedback-lines dd')).toHaveText([
+        'Your answer',
+        'Fold',
+        'Chart',
+        'Raise',
+      ]);
+    },
+  },
 ];
 
 for (const state of SWEEP_STATES) {

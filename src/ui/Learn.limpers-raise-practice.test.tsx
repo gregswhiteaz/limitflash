@@ -95,6 +95,8 @@ it('the Learn screen lists lessons 1 to 5 in order and lessons 4 and 5 end in St
     '3 Folded to you',
     '4 Behind limpers',
     '5 Facing a raise',
+    '6 Re-raises',
+    '7 Playing the blinds',
   ]);
 
   for (const [number, title] of [

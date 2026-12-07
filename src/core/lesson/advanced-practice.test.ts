@@ -80,11 +80,11 @@ it('the same seed deals the same practice, the scope filters spots, and an empty
   expect(practiceSituations(lessonByNumber(3))).toEqual(['unopened']);
   expect(practiceSituations(lessonByNumber(1))).toBeUndefined();
   for (const n of [1, 2, 3]) expect(hasPractice(lessonByNumber(n))).toBe(true);
-  const lesson6: Lesson = {
+  const lesson99: Lesson = {
     ...lessonByNumber(1),
-    id: 'lesson-6',
-    number: 6,
-    title: 'Re-raises',
+    id: 'lesson-99',
+    number: 99,
+    title: 'No practice',
   };
-  expect(hasPractice(lesson6)).toBe(false);
+  expect(hasPractice(lesson99)).toBe(false);
 });

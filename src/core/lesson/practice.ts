@@ -21,6 +21,8 @@ export const LESSON_PRACTICE_SITUATIONS: Readonly<Partial<Record<number, readonl
   3: ['unopened'],
   4: ['limpers'],
   5: ['raise', 'raise-and-calls'],
+  6: ['re-raise', 're-raise-not-mine'],
+  7: ['blind-defence-early', 'blind-defence'],
 };
 
 /** The lesson's Advanced practice situations; undefined when it has none. */

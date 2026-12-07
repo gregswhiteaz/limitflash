@@ -391,10 +391,158 @@ const FACING_A_RAISE: Lesson = {
   ],
 };
 
+const RE_RAISES: Lesson = {
+  id: 'lesson-6',
+  number: 6,
+  title: 'Re-raises',
+  pages: [
+    [
+      [
+        'Sometimes you open for two bets and a player after you puts in a third. A player who does that against an opener is telling you their hand is very good, often better than yours.',
+      ],
+      [
+        'You now choose between letting the hand go, matching the third bet, or putting in a fourth bet. The fourth bet is the last one allowed, so it is known as the cap. Only the very best hands cap: ',
+        example('AKs', 'HJ', 're-raise', 'raise'),
+        '.',
+      ],
+    ],
+    [
+      [
+        'Your two bets are already in the pot, so one more bet buys the flop. That is a good price, so many hands you opened stay in: ',
+        example('JJ', 'HJ', 're-raise', 'call'),
+        ' and ',
+        example('A5s', 'HJ', 're-raise', 'call'),
+        '.',
+      ],
+      [
+        'Weaker offsuit hands you opened now run into a better hand and go: ',
+        example('KJo', 'HJ', 're-raise', 'fold'),
+        '.',
+      ],
+    ],
+    [
+      [
+        'From the ',
+        S('BTN'),
+        ' the third bet can only come from a blind. The blinds know the button opens many hands, so they come back with more hands, and you keep more: ',
+        example('76s', 'BTN', 're-raise', 'call'),
+        ' but ',
+        example('76s', 'HJ', 're-raise', 'fold'),
+        '.',
+      ],
+      [
+        'In the ',
+        S('BB'),
+        ' you put in a second bet over the limpers and one of them came back with a third. A limper who does that was often hiding a big hand, so good hands just match: ',
+        example('AQs', 'BB', 're-raise', 'call'),
+        '. Only the best cap: ',
+        example('QQ', 'BB', 're-raise', 'raise'),
+        '.',
+      ],
+    ],
+    [
+      [
+        'Sometimes one player opens and another puts in a third bet before your turn. You have nothing in yet and two players have shown good hands, so the list is tiny.',
+      ],
+      [
+        'The very best hands cap: ',
+        example('KK', 'CO', 're-raise-not-mine', 'raise'),
+        '. A few others just match: ',
+        example('JJ', 'CO', 're-raise-not-mine', 'call'),
+        '. Hands that match a third bet on your own open now go: ',
+        example('AJs', 'CO', 're-raise', 'call'),
+        ' but ',
+        example('AJs', 'CO', 're-raise-not-mine', 'fold'),
+        '.',
+      ],
+      [
+        'To sum up: cap only with the very best hands. Against a third bet on your own open, match with most hands you opened, more from late seats. When the third bet came before you acted, play only the best few.',
+      ],
+    ],
+  ],
+};
+
+const PLAYING_THE_BLINDS: Lesson = {
+  id: 'lesson-7',
+  number: 7,
+  title: 'Playing the blinds',
+  pages: [
+    [
+      [
+        'The blinds put chips in before the cards are dealt: the ',
+        S('SB'),
+        ' half a bet and the ',
+        S('BB'),
+        ' a full bet. When one player opens for two bets and everyone else lets their hand go, the blinds decide whether to defend those chips.',
+      ],
+      [
+        'Who opened matters. A player in an early seat, from UTG to LJ, opens only good hands. A player from HJ or later often opens just to win the blinds, so their hands are weaker and you defend more.',
+      ],
+    ],
+    [
+      [
+        'In the ',
+        S('BB'),
+        ' one more bet sees the flop and nobody can come in behind you. That good price lets you match even an early opener with many hands: ',
+        example('KTs', 'BB', 'blind-defence-early', 'call'),
+        ' and ',
+        example('76s', 'BB', 'blind-defence-early', 'call'),
+        '.',
+      ],
+      [
+        'The best hands put in a third bet: ',
+        example('AKo', 'BB', 'blind-defence-early', 'raise'),
+        '. Weak offsuit hands still go: ',
+        example('K9o', 'BB', 'blind-defence-early', 'fold'),
+        '.',
+      ],
+    ],
+    [
+      [
+        'In the ',
+        S('SB'),
+        ' you need one and a half more bets, the big blind still acts behind you, and you act first after the flop. So against an early opener you mostly put in a third bet or let the hand go: ',
+        example('TT', 'SB', 'blind-defence-early', 'raise'),
+        ' but ',
+        example('A9s', 'SB', 'blind-defence-early', 'fold'),
+        '.',
+      ],
+      [
+        'Hands the big blind happily plays are too weak here: ',
+        example('22', 'SB', 'blind-defence-early', 'fold'),
+        ' but ',
+        example('22', 'BB', 'blind-defence-early', 'call'),
+        '.',
+      ],
+    ],
+    [
+      [
+        'Against an opener from HJ or later, both blinds play more hands. In the small blind some hands now match instead of going: ',
+        example('JTs', 'SB', 'blind-defence', 'call'),
+        ', where against an early opener ',
+        example('JTs', 'SB', 'blind-defence-early', 'fold'),
+        '. The best hands still put in a third bet: ',
+        example('AQo', 'SB', 'blind-defence', 'raise'),
+        '.',
+      ],
+      [
+        'In the big blind you match even weak offsuit hands: ',
+        example('K9o', 'BB', 'blind-defence', 'call'),
+        '.',
+      ],
+      [
+        'To sum up: the big blind defends widely because it is cheap, the small blind mostly puts in a third bet or lets the hand go, and both play more against a late opener.',
+      ],
+    ],
+  ],
+};
+
 export const LESSONS: readonly Lesson[] = [
   HAND_TIERS,
   POSITION,
   FOLDED_TO_YOU,
   BEHIND_LIMPERS,
   FACING_A_RAISE,
+  RE_RAISES,
+  PLAYING_THE_BLINDS,
 ];

@@ -139,7 +139,8 @@ file and render with `react-dom/client` and `act`.
 ## Lessons
 
 Home's first entry, Learn (`#/learn`), lists the lessons in number order: "1 Hand tiers",
-"2 Position and seat groups", "3 Folded to you", "4 Behind limpers" and "5 Facing a raise". Picking one opens it at page 1 with its position
+"2 Position and seat groups", "3 Folded to you", "4 Behind limpers", "5 Facing a raise", "6 Re-raises" and
+"7 Playing the blinds". Picking one opens it at page 1 with its position
 ("1 / 4"); Previous and Next move between pages, and All lessons returns to the list.
 
 Lesson 1's last page has "Start practice". It deals 5 Basic cards with no hand class repeated
@@ -162,6 +163,12 @@ raise-and-calls spots, each with its prior action (an opener, with limpers befor
 the spot is picked uniformly from both situations' spots. Like lessons 2 and 3, these cards are dealt whatever
 levels are unlocked, recorded with mode `lesson`, and scheduled under `adv:<seat>:<situation>:<class>`.
 
+Lesson 6 ends in 5 Advanced cards in drillable re-raise and re-raise-not-mine spots (never UTG or UTG+1
+re-raise-not-mine), and lesson 7 in drillable blind-defence-early and blind-defence spots with the learner in the
+SB or BB. Both carry their prior action (your raise and a later re-raise; a raise and a re-raise before you; one
+raise into the blinds), are dealt whatever levels are unlocked, recorded with mode `lesson`, and scheduled under
+`adv:<seat>:<situation>:<class>`. In re-raise spots the Raise answer is the cap, the fourth bet.
+
 Answering the 5th practice card completes the lesson, whatever the grades; leaving before then does not.
 Learn then shows a tick with the text "Completed" next to the lesson, and right after the 5th Continue a
 "<title> completed" line ("Hand tiers completed") above the list. The tick is stored as
@@ -178,7 +185,7 @@ paragraphs of text and structured references: a tier example (hand class and tie
 (seat, situation, hand class and action), a tier definition, or a seat reference, which names a seat with its
 group ("UTG+1 (Early)") and is not a chart example. The text shows each reference, so tier
 names, chart actions and hand classes are never typed as free text. The content tests
-`src/core/lesson/lessons.content.test.ts`, `lessons-2-3.content.test.ts` and `lessons-4-5.content.test.ts` fail when an example disagrees
+`src/core/lesson/lessons.content.test.ts`, `lessons-2-3.content.test.ts`, `lessons-4-5.content.test.ts` and `lessons-6-7.content.test.ts` fail when an example disagrees
 with the bundled chart or tiers, when a lesson has fewer than 3 or more than 6 pages, when a page has more
 than 120 words, or when a lesson has no chart example.
 

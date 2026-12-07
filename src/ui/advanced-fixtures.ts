@@ -118,11 +118,17 @@ export const LAYOUT_FIXTURES: Readonly<Record<LayoutFixtureId, DealtAdvancedCard
 };
 
 export type LessonFixtureId =
-  'SB unopened Q8s' | 'BTN limpers, three limpers' | 'SB limpers KQo' | 'BTN raise-and-calls AQs';
+  | 'SB unopened Q8s'
+  | 'BTN limpers, three limpers'
+  | 'SB limpers KQo'
+  | 'BTN raise-and-calls AQs'
+  | 'BB re-raise JJ, three limpers'
+  | 'SB blind-defence-early AKo'
+  | 'SB blind-defence KQs';
 
 const SB_UNOPENED = { seat: 'SB', situation: 'unopened' } as const;
 
-/** Worst-case lesson practice cards for the layout sweep (TASK-3.7 A-5, A-9). */
+/** Worst-case lesson practice cards for the layout sweep (TASK-3.7 A-5, A-9; TASK-3.8 A-6). */
 export const LESSON_FIXTURES: Readonly<Record<LessonFixtureId, DealtAdvancedCard>> = {
   'SB unopened Q8s': {
     spot: SB_UNOPENED,
@@ -154,5 +160,21 @@ export const LESSON_FIXTURES: Readonly<Record<LessonFixtureId, DealtAdvancedCard
       act('HJ', 'call'),
       act('CO', 'fold'),
     ],
+  },
+  'BB re-raise JJ, three limpers': {
+    ...LAYOUT_FIXTURES['BB re-raise, three limpers'],
+    hand: 'JJ',
+    cards: [makeCard(9, 3), makeCard(9, 2)],
+  },
+  'SB blind-defence-early AKo': card('SB', 'blind-defence-early', [
+    act('UTG', 'fold'),
+    act('UTG+1', 'raise'),
+    ...folds('MP', 'SB'),
+  ]),
+  'SB blind-defence KQs': {
+    spot: { seat: 'SB', situation: 'blind-defence' },
+    hand: 'KQs',
+    cards: [makeCard(11, 3), makeCard(10, 3)],
+    prior: [...folds('UTG', 'BTN'), act('BTN', 'raise')],
   },
 };

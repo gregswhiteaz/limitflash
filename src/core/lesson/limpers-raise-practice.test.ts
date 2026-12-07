@@ -109,8 +109,13 @@ it('lessons 4 and 5 have their own practice scopes and deal deterministically pe
   expect(practiceSituations(lessonByNumber(3))).toEqual(['unopened']);
   expect(practiceSituations(lessonByNumber(1))).toBeUndefined();
   for (const n of [1, 2, 3, 4, 5]) expect(hasPractice(lessonByNumber(n)), `lesson ${n}`).toBe(true);
-  const lesson6: Lesson = { ...lessonByNumber(1), id: 'lesson-6', number: 6, title: 'Re-raises' };
-  expect(hasPractice(lesson6)).toBe(false);
+  const lesson99: Lesson = {
+    ...lessonByNumber(1),
+    id: 'lesson-99',
+    number: 99,
+    title: 'No practice',
+  };
+  expect(hasPractice(lesson99)).toBe(false);
 
   const before = [...DRILLABLE_SPOTS];
   for (const n of [4, 5]) {

@@ -108,6 +108,8 @@ it('the Learn screen lists 1 Hand tiers, 2 Position and seat groups and 3 Folded
     '3 Folded to you',
     '4 Behind limpers',
     '5 Facing a raise',
+    '6 Re-raises',
+    '7 Playing the blinds',
   ]);
 });
 
