@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-07T16:12:00Z'
-updated_date: '2026-12-07T23:46:00Z'
+updated_date: '2026-12-07T23:51:00Z'
 labels:
   - follow-up
   - dream-limit-flash
@@ -45,4 +45,6 @@ Full spec: doit/TASK-6.13/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Autopilot: Q-1 auto-accepted (recommended A), see doit/TASK-6.13/qa.md.
+
+Build: compact-grid dealt cell below 560px gets two 3px --ink-dark inset bars + padding 5px 0, no outline; TASK-6.7 sweep marker check re-pinned (nothing dropped); appended 169-cell non-overlap/greyscale/fit state; README. Gate PASS.
 <!-- SECTION:NOTES:END -->
