@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T08:45:00Z'
+updated_date: '2026-12-07T08:48:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -67,3 +67,9 @@ Plan key: E03-S09 · Dream: limit-flash
 
 Full spec: doit/TASK-3.9/spec.md
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Build: e2e/drills-without-lessons.spec.ts (fresh install → Basic and Advanced level-1 cards answered with no lesson gate); no src change; gate PASS; full e2e 49 s.
+<!-- SECTION:NOTES:END -->
