@@ -1,7 +1,7 @@
 ---
 id: TASK-9.4
 title: See how well I recall cards I once missed
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
@@ -17,6 +17,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-79
 parent_task_id: TASK-9
 priority: high
 type: feature
@@ -82,3 +83,9 @@ Autopilot: Q-1..Q-2 auto-accepted (recommended), see doit/TASK-9.4/qa.md. First 
 
 Build: recall.ts (missedCardRecall, target mark), Progress 'Missed-card recall' section, tests, 3 additive sweep expects, README; gate PASS.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added a Missed-card recall section to Progress (accuracy of the first review after each Wrong, review count, 80% target, Target met / Below target). It comes from a new pure module, src/core/recall/recall.ts, and stores nothing new. Verified: judge round 1 PASS 12/12, 3,000-history holdout matched an independent counter, Chromium end to end with axe at 0 violations. Review assumptions A-1 to A-5 (card key ignores mode; Focus counts; array order). Risk: no repo test for the raw-vs-rounded target edge, which the holdout covered. No follow-ups.
+<!-- SECTION:FINAL_SUMMARY:END -->
