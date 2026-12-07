@@ -3,15 +3,23 @@ import { formatAccuracy } from '../core/accuracy/accuracy';
 import { LEVEL_SITUATIONS, LEVELS, unlockedLevels } from '../core/level/level';
 import { basedOnText, MASTERY_WINDOW, masteryByCategory } from '../core/mastery/mastery';
 import { RANK_NAMES, rankOf } from '../core/rank/rank';
+import {
+  missedCardRecall,
+  RECALL_TARGET_PERCENT,
+  recallTargetMark,
+  reviewsText,
+} from '../core/recall/recall';
 import { StoredAnswersContext } from './stored-answers';
 
-/** Progress screen (REQ-030, REQ-031): the current rank, mastery per category, the unlocked levels and the storage
- *  notices. */
+/** Progress screen (REQ-030, REQ-031): the current rank, mastery per category, missed-card recall, the unlocked levels
+ *  and the storage notices. */
 export function Progress(): JSX.Element {
   const answers = useContext(StoredAnswersContext);
   const mastery = useMemo(() => masteryByCategory(answers), [answers]);
   const unlocked = useMemo(() => unlockedLevels(answers), [answers]);
   const rank = useMemo(() => rankOf(answers), [answers]);
+  const recall = useMemo(() => missedCardRecall(answers), [answers]);
+  const mark = recallTargetMark(recall);
   return (
     <>
       <h1>Progress</h1>
@@ -41,6 +49,20 @@ export function Progress(): JSX.Element {
           ))}
         </tbody>
       </table>
+      <h2>Missed-card recall</h2>
+      <p>Accuracy on the first review of each card after you answered it Wrong.</p>
+      <p>
+        <strong data-part="recall">{formatAccuracy(recall)}</strong> based on{' '}
+        <span data-part="recall-reviews">{reviewsText(recall.answered)}</span>
+      </p>
+      <p data-part="recall-target">
+        Target: {RECALL_TARGET_PERCENT}%
+        {mark !== null && (
+          <>
+            . <strong data-part="recall-mark">{mark}</strong>
+          </>
+        )}
+      </p>
       <h2>Levels</h2>
       <ul className="level-list">
         {LEVELS.map((level) => {

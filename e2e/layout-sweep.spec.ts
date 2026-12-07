@@ -1551,6 +1551,9 @@ const SWEEP_STATES: readonly SweepState[] = [
       await expect(page.locator('tr[data-category="early"] td').first(), name).toHaveText(
         'Not enough cards yet',
       );
+      await expect(page.locator('[data-part="recall"]'), name).toHaveText('0.0% (0 Acceptable)');
+      await expect(page.locator('[data-part="recall-reviews"]'), name).toHaveText('9 reviews');
+      await expect(page.locator('[data-part="recall-mark"]'), name).toHaveText('Below target');
     },
   },
   {
