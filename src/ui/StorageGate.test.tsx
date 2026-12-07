@@ -356,7 +356,7 @@ it("unavailable IndexedDB shows the won't-be-saved notice and Home", async () =>
   };
   const newer = new IDBFactory();
   await new Promise<void>((resolve, reject) => {
-    const open = newer.open(DB_NAME, 2);
+    const open = newer.open(DB_NAME, 3);
     open.onerror = () => reject(open.error);
     open.onsuccess = () => {
       open.result.close();

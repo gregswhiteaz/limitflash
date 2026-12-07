@@ -20,7 +20,8 @@ import {
   type BasicDeckCard,
 } from '../core/deck/deck';
 import { startDeckRecord, unfinishedDeckOf, type DeckRecord } from '../core/deck/deck-record';
-import { gradeAdvanced } from '../core/grade/grade';
+import { addRetry, isWrong, playedCards, type DeckRetry } from '../core/deck/retry';
+import { gradeAdvanced, gradeBasic } from '../core/grade/grade';
 import { unlockedLevels } from '../core/level/level';
 import { createRandom } from '../core/random/random';
 import { buildAnswerRecord, type AnswerRecord } from '../core/record/answer-record';
@@ -152,16 +153,26 @@ const levelOneDeck = (seed: number) =>
 const correctAnswer = (card: AdvancedDeckCard): Answer =>
   chartAnswer(card.spot, readCell(card.spot.seat, card.spot.situation, card.hand)).answer;
 
-/** Plays the shown Advanced deck card by card with `pick`, checking each card is `deck`'s, then continues each. */
+/** Plays the shown Advanced deck card by card in played order (TASK-7.5 retries included), checking each card is
+ *  `deck`'s or its retry's, then continues each. A base card is answered with `pick` (`i` = its base index), a retry
+ *  card with its chart answer. */
 async function playAdvanced(
   el: HTMLElement,
   deck: readonly AdvancedDeckCard[],
+  seed: number,
   pick: (card: AdvancedDeckCard, i: number) => Answer,
 ): Promise<void> {
-  for (const [i, card] of deck.entries()) {
-    expect(shownCodes(el), `card ${i}`).toEqual(codesOf(card));
-    click(answerButton(el, pick(card, i)));
+  let retries: readonly DeckRetry<AdvancedDeckCard>[] = [];
+  let base = 0;
+  for (let at = 0; at < deck.length + retries.length; at++) {
+    const card = playedCards(deck, retries)[at] as AdvancedDeckCard;
+    const isRetry = retries.some((r) => r.index === at);
+    expect(shownCodes(el), `card ${at}`).toEqual(codesOf(card));
+    const answer = isRetry ? correctAnswer(card) : pick(card, base++);
+    click(answerButton(el, answer));
     await settle();
+    const graded = gradeAdvanced(card.spot, card.hand, answer);
+    retries = addRetry(deck, retries, at, isWrong(graded), seed);
     click(buttonByText(el, 'Continue'));
     await settle();
   }
@@ -170,12 +181,18 @@ async function playAdvanced(
 async function playBasic(
   el: HTMLElement,
   deck: readonly BasicDeckCard[],
+  seed: number,
   pick: (card: BasicDeckCard) => Tier,
 ): Promise<void> {
-  for (const [i, card] of deck.entries()) {
-    expect(shownCodes(el), `card ${i}`).toEqual(codesOf(card));
-    click(buttonByText(el, TIER_NAMES[pick(card)]));
+  let retries: readonly DeckRetry<BasicDeckCard>[] = [];
+  for (let at = 0; at < deck.length + retries.length; at++) {
+    const card = playedCards(deck, retries)[at] as BasicDeckCard;
+    const isRetry = retries.some((r) => r.index === at);
+    expect(shownCodes(el), `card ${at}`).toEqual(codesOf(card));
+    const tier = isRetry ? tierOf(card.hand) : pick(card);
+    click(buttonByText(el, TIER_NAMES[tier]));
     await settle();
+    retries = addRetry(deck, retries, at, isWrong(gradeBasic(card.hand, tier)), seed);
     click(buttonByText(el, 'Continue'));
     await settle();
   }
@@ -222,7 +239,7 @@ it('an Advanced deck with 15 Correct 2 Acceptable and 3 Wrong of which 1 Major r
 
   const el = mount(inProvider(createMemoryProgressStore(), <AdvancedDrill seeds={seedsOf(S)} />));
   await settle();
-  await playAdvanced(el, levelOneDeck(S), (card, i) => picks.get(i) ?? correctAnswer(card));
+  await playAdvanced(el, levelOneDeck(S), S, (card, i) => picks.get(i) ?? correctAnswer(card));
 
   expect(el.querySelector('h1')?.textContent).toBe('Deck complete');
   expect(figure(el, 'Accuracy')).toBe('85.0% (2 Acceptable)');
@@ -263,7 +280,7 @@ it('an Advanced deck lists KQo in LJ unopened answered Call with its spot and ch
 
   const el = mount(inProvider(createMemoryProgressStore(), <AdvancedDrill seeds={seedsOf(S)} />));
   await settle();
-  await playAdvanced(el, levelOneDeck(S), (card) =>
+  await playAdvanced(el, levelOneDeck(S), S, (card) =>
     isTarget(card) ? 'call' : correctAnswer(card),
   );
 
@@ -285,7 +302,7 @@ it('a Basic deck lists AA answered Playable with chart answer Premium and no spo
 
   const el = mount(inProvider(createMemoryProgressStore(), <BasicDrill seeds={seedsOf(S)} />));
   await settle();
-  await playBasic(el, basicDeck(S), (card) =>
+  await playBasic(el, basicDeck(S), S, (card) =>
     card.hand === 'AA' ? 'playable' : tierOf(card.hand),
   );
 
@@ -302,6 +319,7 @@ it('a deck with no Wrong answers lists no Wrong card and reads Wrong 0 and Major
   await playBasic(
     el,
     buildBasicDeck({ size: 20, schedules: new Map(), now: T, seed: 31 }),
+    31,
     (card) => tierOf(card.hand),
   );
 
@@ -322,7 +340,7 @@ it('from an Advanced summary Another deck starts a new Advanced deck at 0 / 20 a
   const store = createMemoryProgressStore();
   let el = mount(inProvider(store, <AdvancedDrill seeds={seedsOf(41, 42)} />));
   await settle();
-  await playAdvanced(el, levelOneDeck(41), firstLegal);
+  await playAdvanced(el, levelOneDeck(41), 41, firstLegal);
   expect(el.querySelector('dl.deck-summary')).not.toBeNull();
   click(buttonByText(el, 'Another deck'));
   await settle();
@@ -358,7 +376,7 @@ it('from an Advanced summary Another deck starts a new Advanced deck at 0 / 20 a
   history.replaceState(null, '', '/#/advanced');
   el = mount(inProvider(createMemoryProgressStore(), <App routes={routes} />));
   await settle();
-  await playAdvanced(el, levelOneDeck(43), firstLegal);
+  await playAdvanced(el, levelOneDeck(43), 43, firstLegal);
   click([...el.querySelectorAll('a')].find((a) => a.textContent === 'Home'));
   await settle();
   expect(location.hash).toBe('#/');
@@ -443,7 +461,10 @@ it('40 finished deck records are kept unchanged across a relaunch and 3 more dec
       await settle();
     }
     for (let i = 0; i < 20; i++) {
-      click(buttonByText(el, 'Premium'));
+      const [a = '', b = ''] = shownCodes(el) as string[];
+      const suited = a.charAt(1) === b.charAt(1) ? 's' : 'o';
+      const hand = a.charAt(0) + b.charAt(0) + (a.charAt(0) === b.charAt(0) ? '' : suited);
+      click(buttonByText(el, TIER_NAMES[tierOf(hand)]));
       await settle();
       click(buttonByText(el, 'Continue'));
       await settle();

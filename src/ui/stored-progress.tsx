@@ -9,8 +9,9 @@ export interface StoredProgressValue {
   readonly store: ProgressStore | null;
   /** The valid schedules StorageGate loaded, plus each schedule recorded since. */
   readonly schedules: ReadonlyMap<string, CardSchedule>;
-  /** Adds a stored answer record and its card's new schedule to the session. */
-  readonly recordAnswer: (record: AnswerRecord, schedule: CardSchedule) => void;
+  /** Adds a stored answer record and its card's new schedule to the session; null keeps the card's schedule (a
+   *  retry, TASK-7.5 A-5). */
+  readonly recordAnswer: (record: AnswerRecord, schedule: CardSchedule | null) => void;
 }
 
 /** Default (no provider): no store, no schedules, and recordAnswer does nothing. */
@@ -39,10 +40,13 @@ export function StoredProgressProvider({
     answers,
     schedules: schedulesFrom(schedules) as ReadonlyMap<string, CardSchedule>,
   }));
-  const recordAnswer = useCallback((record: AnswerRecord, schedule: CardSchedule) => {
+  const recordAnswer = useCallback((record: AnswerRecord, schedule: CardSchedule | null) => {
     setSession((held) => ({
       answers: [...held.answers, record],
-      schedules: new Map(held.schedules).set(cardKey(record.hand, record.spot), schedule),
+      schedules:
+        schedule === null
+          ? held.schedules
+          : new Map(held.schedules).set(cardKey(record.hand, record.spot), schedule),
     }));
   }, []);
   const value = useMemo(

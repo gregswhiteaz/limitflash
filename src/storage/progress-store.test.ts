@@ -37,7 +37,7 @@ function request<T>(r: IDBRequest<T>): Promise<T> {
 const rawGet = (factory: IDBFactory, store: string, key: string): Promise<unknown> =>
   withDb(factory, (db) => request(db.transaction(store, 'readonly').objectStore(store).get(key)));
 
-it('creates the limitflash database at version 1 with the seven stores', async () => {
+it('creates the limitflash database at version 2 with the seven stores', async () => {
   const factory = new IDBFactory();
   expect(await openProgressStore(factory).readSlot('levels')).toBeUndefined();
 
@@ -59,7 +59,7 @@ it('creates the limitflash database at version 1 with the seven stores', async (
     };
   });
   expect(schema).toStrictEqual({
-    version: 1,
+    version: 2,
     names: ['answers', 'decks', 'lessonTicks', 'meta', 'progress', 'schedules', 'settings'],
     answers: { autoIncrement: true, keyPath: null },
     decksKeyPath: 'id',

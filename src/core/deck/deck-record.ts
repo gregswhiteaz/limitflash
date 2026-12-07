@@ -4,6 +4,7 @@ import { formatCard } from '../cards/cards';
 import type { Seat } from '../chart/chart';
 import type { ActionKind } from '../prior-action/seat-action';
 import type { AdvancedDeckCard, BasicDeckCard } from './deck';
+import type { DeckRetry } from './retry';
 
 export const DECK_RECORD_VERSION = 1;
 
@@ -30,15 +31,19 @@ export interface SlotCard {
   readonly prior: readonly { readonly seat: Seat; readonly kind: ActionKind }[];
 }
 
+/** One retry card as the slot keeps it, with its index in the played order (TASK-7.5 Q-3). */
+export type SlotRetry = SlotCard & { readonly index: number };
+
 export interface UnfinishedDeck {
   readonly schemaVersion: typeof DECK_RECORD_VERSION;
   readonly deckId: string;
   readonly mode: DeckMode;
+  /** The base deck, without retries. */
   readonly cards: readonly SlotCard[];
-  /** Cards answered. */
+  /** Cards answered, in played order (retries included). */
   readonly position: number;
-  /** Always [] until TASK-7.5 defines retry entries. */
-  readonly retries: readonly never[];
+  /** The retry cards so far, ascending by index. */
+  readonly retries: readonly SlotRetry[];
 }
 
 /** 'deck-<startedAt>-<seed>': unique on the device, since a seed alone repeats after ~49.7 days (D-9). */
@@ -64,26 +69,33 @@ export function startDeckRecord(
   };
 }
 
-/** The slot value for `record`'s `cards` with `position` answered. Throws RangeError('Invalid position <n>') unless
- *  position is an integer in 0..cards.length. */
-export function unfinishedDeckOf(
+type DeckCard = BasicDeckCard | AdvancedDeckCard;
+
+function slotCard(card: DeckCard): SlotCard {
+  return {
+    key: card.key,
+    cards: [formatCard(card.cards[0]), formatCard(card.cards[1])],
+    prior: 'prior' in card ? card.prior.map(({ seat, kind }) => ({ seat, kind })) : [],
+  };
+}
+
+/** The slot value for `record`'s `cards` and `retries` with `position` answered. Throws
+ *  RangeError('Invalid position <n>') unless position is an integer in 0..cards.length + retries.length. */
+export function unfinishedDeckOf<C extends DeckCard>(
   record: DeckRecord,
-  cards: readonly (BasicDeckCard | AdvancedDeckCard)[],
+  cards: readonly C[],
   position: number,
+  retries: readonly DeckRetry<C>[] = [],
 ): UnfinishedDeck {
-  if (!Number.isInteger(position) || position < 0 || position > cards.length) {
+  if (!Number.isInteger(position) || position < 0 || position > cards.length + retries.length) {
     throw new RangeError(`Invalid position ${String(position)}`);
   }
   return {
     schemaVersion: DECK_RECORD_VERSION,
     deckId: record.id,
     mode: record.mode,
-    cards: cards.map((card) => ({
-      key: card.key,
-      cards: [formatCard(card.cards[0]), formatCard(card.cards[1])],
-      prior: 'prior' in card ? card.prior.map(({ seat, kind }) => ({ seat, kind })) : [],
-    })),
+    cards: cards.map(slotCard),
     position,
-    retries: [],
+    retries: retries.map(({ index, card }) => ({ index, ...slotCard(card) })),
   };
 }

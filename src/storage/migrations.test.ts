@@ -7,6 +7,8 @@ import { APP_SCHEMA, DB_NAME, openProgressStore } from './progress-store';
 
 const step0 = APP_SCHEMA.steps[0] as MigrationStep;
 const pass = (from: number): MigrationStep => ({ from, run: (_, done) => done() });
+/** The schema at version 1: the production schema is version 2 since TASK-7.5. */
+const schema1: Schema = { version: 1, steps: [step0] };
 
 function request<T>(r: IDBRequest<T>): Promise<T> {
   return new Promise((resolve, reject) => {
@@ -61,7 +63,7 @@ const record = buildAnswerRecord({
 
 it('a failed request or an already-aborted transaction still rolls the upgrade back', async () => {
   const factory = new IDBFactory();
-  const v1 = openProgressStore(factory);
+  const v1 = openProgressStore(factory, DB_NAME, schema1);
   await v1.addAnswer(record);
   v1.close();
   const before = await dump(factory);
@@ -182,7 +184,7 @@ it('each step runs once and an upgrade whose steps did not all finish rejects', 
 
 it('an open connection closes on versionchange so a newer schema can upgrade', async () => {
   const factory = new IDBFactory();
-  const a = openProgressStore(factory);
+  const a = openProgressStore(factory, DB_NAME, schema1);
   await a.writeSlot('levels', [1]);
   const close = vi.spyOn(a, 'close');
 

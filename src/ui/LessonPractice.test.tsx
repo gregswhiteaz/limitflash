@@ -140,7 +140,7 @@ it('a lesson 1 practice answer given in 2,300 ms is stored with mode lesson, the
   await vi.waitFor(async () => expect(await store.readAnswers()).toHaveLength(1));
   const [record] = await store.readAnswers();
   expect(record).toEqual({
-    schemaVersion: 1,
+    schemaVersion: 2,
     answeredAt: T,
     mode: 'lesson',
     hand: 'AA',
@@ -154,6 +154,7 @@ it('a lesson 1 practice answer given in 2,300 ms is stored with mode lesson, the
     chartVersion: FULL_RING_CHART_VERSION,
     deckId: null,
     lessonId: 'lesson-1',
+    retry: false,
   });
   expect(isAnswerRecord(record)).toBe(true);
 });

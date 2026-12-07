@@ -311,7 +311,8 @@ body {
   font: inherit;
 }
 
-.wrong-cards {
+.wrong-cards,
+.retry-cards {
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -320,7 +321,8 @@ body {
   list-style: none;
 }
 
-.wrong-cards li {
+.wrong-cards li,
+.retry-cards li {
   display: flex;
   flex-direction: column;
 }

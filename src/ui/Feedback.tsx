@@ -1,5 +1,5 @@
 import { useEffect, useId, useLayoutEffect, useRef, type JSX, type MouseEvent } from 'react';
-import type { Grade } from '../core/grade/grade';
+import { gradeText, type Grade } from '../core/grade/grade';
 
 export interface FeedbackLine {
   readonly label: string;
@@ -34,12 +34,6 @@ export const GRADE_ICONS: Readonly<
 export const TAP_GUARD_MS = 500;
 
 const CONTROLS = 'a[href], button, input, select, textarea, summary';
-
-function gradeText({ grade, major }: Grade): string {
-  if (grade === 'correct') return 'Correct';
-  if (grade === 'acceptable') return 'Acceptable';
-  return major ? 'Wrong — Major' : 'Wrong';
-}
 
 function GradeIcon({ grade }: { readonly grade: Grade['grade'] }): JSX.Element {
   const { label, path } = GRADE_ICONS[grade];

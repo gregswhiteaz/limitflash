@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T09:47:00Z'
+updated_date: '2026-12-07T09:53:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -93,4 +93,6 @@ AC added from TASK-5.6 follow-up (judge J-1-01 / code review MINOR): TASK-5.6's 
 From TASK-7.3: progress total = deck.cards.length (useDeckRun total), so retries appended to the card list grow it. Must re-pin src/ui/deck-progress.acceptance.test.tsx and e2e/deck-end.spec.ts, which assume 20 / 20.
 
 AC#8 reworded under Q-4 (autopilot, auto-accepted): as written it could not happen (the Wrong answer that creates the retry is itself counted, so 49 Correct + 1 fills the window and unlocks level 2); precondition is now 45 counted Correct. AC order unchanged.
+
+Recorded deviation DEV-1 (autopilot): retry list uses class 'retry-cards' only (not 'wrong-cards retry-cards' as R3 said), so locked Wrong-row selectors (ul.wrong-cards li) keep matching only Wrong rows; CSS shared. See doit/TASK-7.5/fix-brief.md.
 <!-- SECTION:NOTES:END -->

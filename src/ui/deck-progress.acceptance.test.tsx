@@ -6,8 +6,15 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { formatCard } from '../core/cards/cards';
 import type { HandClass } from '../core/chart/hand-class';
 import { dealBasicCard } from '../core/deal/basic-deal';
-import { buildBasicDeck, type BasicDeckCard } from '../core/deck/deck';
-import { gradeBasic } from '../core/grade/grade';
+import { ANSWER_NAMES, chartAnswer, legalAnswers, type Answer } from '../core/answer/answer';
+import { readCell } from '../core/chart/full-ring';
+import {
+  buildAdvancedDeck,
+  buildBasicDeck,
+  type AdvancedDeckCard,
+  type BasicDeckCard,
+} from '../core/deck/deck';
+import { gradeAdvanced, gradeBasic } from '../core/grade/grade';
 import { LESSONS } from '../core/lesson/lessons';
 import { createRandom } from '../core/random/random';
 import type { AnswerRecord } from '../core/record/answer-record';
@@ -85,6 +92,14 @@ const shownCodes = (el: HTMLElement) =>
 const codesOf = (card: { cards: readonly number[] }) => card.cards.map(formatCard);
 const firstAdvancedAnswer = (el: HTMLElement) =>
   el.querySelector('[role="group"][aria-label="Your action"] button');
+const answerButton = (el: HTMLElement, answer: Answer) =>
+  [...el.querySelectorAll('[role="group"][aria-label="Your action"] button')].find(
+    (b) => b.textContent === ANSWER_NAMES[answer],
+  );
+const levelOneDeck = (seed: number) =>
+  buildAdvancedDeck({ size: 20, schedules: new Map(), unlocked: [1], now: T, seed });
+const correctAnswer = (card: AdvancedDeckCard): Answer =>
+  chartAnswer(card.spot, readCell(card.spot.seat, card.spot.situation, card.hand)).answer;
 /** The text of the element right after the h1. */
 const underHeading = (el: HTMLElement) => el.querySelector('h1')?.nextElementSibling?.textContent;
 const progressLines = (el: HTMLElement) =>
@@ -131,15 +146,16 @@ it('a fresh Basic drill deals a deck of 20 cards and its progress starts at 0 / 
   expect(el.querySelector('h1')?.textContent).toBe('Basic drill');
   expect(underHeading(el)).toBe('0 / 20');
 
+  const deck = buildBasicDeck({ size: 20, schedules: new Map(), now: T, seed: 21 });
   const shown: (string | null)[][] = [];
   while (shownCodes(el).length > 0) {
     shown.push(shownCodes(el));
-    click(buttonByText(el, 'Premium'));
+    const card = deck[shown.length - 1] as BasicDeckCard;
+    click(buttonByText(el, TIER_NAMES[tierOf(card.hand)]));
     await settle();
     click(buttonByText(el, 'Continue'));
     await settle();
   }
-  const deck = buildBasicDeck({ size: 20, schedules: new Map(), now: T, seed: 21 });
   expect(shown).toHaveLength(20);
   expect(shown).toEqual(deck.map(codesOf));
   expect(new Set(deck.map((c) => c.key)).size).toBe(20);
@@ -149,7 +165,12 @@ it('a fresh Basic drill deals a deck of 20 cards and its progress starts at 0 / 
 }, 30_000);
 
 it('an Advanced deck of 20 reads 7 / 20 once 7 cards are answered', async () => {
-  const el = mount(inProvider(createMemoryProgressStore(), <AdvancedDrill seeds={seedsOf(5)} />));
+  // Precondition: the first answer (Fold) of cards 0–6 is not Wrong, so no retry is added.
+  for (const card of levelOneDeck(18).slice(0, 7)) {
+    const first = legalAnswers(card.spot)[0] as Answer;
+    expect(gradeAdvanced(card.spot, card.hand, first).grade).not.toBe('wrong');
+  }
+  const el = mount(inProvider(createMemoryProgressStore(), <AdvancedDrill seeds={seedsOf(18)} />));
   await settle();
   expect(el.querySelector('h1')?.textContent).toBe('Advanced drill');
   expect(underHeading(el)).toBe('0 / 20');
@@ -264,7 +285,9 @@ it('a Basic card answered Wrong in a finished deck is dealt among the due cards 
   await settle();
   const deck1 = buildBasicDeck({ size: 20, schedules: new Map(), now: T, seed: 11 });
   const missed = (deck1[0] as BasicDeckCard).hand;
-  for (const [i, card] of deck1.entries()) {
+  // Card 0's retry comes back after 3 other cards, at index 4.
+  const played = [...deck1.slice(0, 4), deck1[0] as BasicDeckCard, ...deck1.slice(4)];
+  for (const [i, card] of played.entries()) {
     const tier = i === 0 ? wrongTier(card.hand) : tierOf(card.hand);
     click(buttonByText(el, TIER_NAMES[tier]));
     await settle();
@@ -294,8 +317,14 @@ it('continuing after the 20th card deals no further card and ends the deck', asy
       ),
     );
     await settle();
+    const basicDeck = buildBasicDeck({ size: 20, schedules: new Map(), now: T, seed: 17 });
+    const advancedDeck = levelOneDeck(18);
     for (let i = 0; i < 20; i++) {
-      click(mode === 'basic' ? buttonByText(el, 'Premium') : firstAdvancedAnswer(el));
+      click(
+        mode === 'basic'
+          ? buttonByText(el, TIER_NAMES[tierOf((basicDeck[i] as BasicDeckCard).hand)])
+          : answerButton(el, correctAnswer(advancedDeck[i] as AdvancedDeckCard)),
+      );
       await settle();
       expect(status(el), `${mode} card ${i}`).not.toBeNull();
       click(buttonByText(el, 'Continue'));

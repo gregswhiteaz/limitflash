@@ -7,15 +7,14 @@ import {
   type DeckRecord,
   type UnfinishedDeck,
 } from '../core/deck/deck-record';
+import { addRetry, isWrong, playedCards, type DeckRetry } from '../core/deck/retry';
 import type { AnswerRecord } from '../core/record/answer-record';
 import { cardKey, scheduleAnswer } from '../core/schedule/schedule';
-import { DEFAULT_SETTINGS } from '../core/settings/settings';
+import { DEFAULT_SETTINGS, type DeckSize } from '../core/settings/settings';
 import type { ProgressStore, StoredValue } from '../storage/progress-store';
 import { storeSchedule } from '../storage/store-answer';
 import { StoredAnswersContext } from './stored-answers';
 import { StoredProgressContext } from './stored-progress';
-
-const DECK_SIZE = DEFAULT_SETTINGS.deckSize; // Settings are read by TASK-7.13 (A-1).
 
 /** Replaces the unfinished-deck slot. The slot is plain JSON data (a StoredValue). */
 const writeSlot = (store: ProgressStore, slot: UnfinishedDeck): Promise<void> =>
@@ -26,7 +25,8 @@ const logDeckError = (error: unknown): void => {
 };
 
 /**
- * One drill screen's deck (TASK-7.15): deals `build`'s cards in order and ends after the last (TASK-7.3 D-4).
+ * One drill screen's deck (TASK-7.15): deals `build`'s cards in order, each Wrong card's retry among them
+ * (TASK-7.5), and ends after the last (TASK-7.3 D-4). A retry answer is stored but never moves its card's schedule.
  * Inside a StorageGate it stores the deck record and the unfinished-deck slot, and stores each answer record
  * before its feedback shows (REQ-028.1); the schedule and slot writes follow in the background, all on one serial
  * chain. Outside one it stores nothing (A-7). Continuing the last card stores the record as finished (TASK-7.4).
@@ -34,13 +34,17 @@ const logDeckError = (error: unknown): void => {
 export function useDeckRun<C extends BasicDeckCard | AdvancedDeckCard, P>(options: {
   readonly mode: DeckMode;
   /** Builds a deck from the current session state; called once per deck, never in a state updater. */
-  readonly build: (seed: number, now: number) => readonly C[];
+  readonly build: (seed: number, now: number, size: DeckSize) => readonly C[];
   readonly seeds: () => number;
+  /** Test hook (TASK-7.5 Q-2); default DEFAULT_SETTINGS.deckSize. Settings are read by TASK-7.13. */
+  readonly deckSize?: DeckSize;
   /** The write chain shared by consecutive decks of one drill screen (TASK-7.4 D-4); default: the deck's own. */
   readonly chain?: RefObject<Promise<void>>;
 }): {
   readonly record: DeckRecord;
   readonly card: C;
+  /** True when the shown card is a retry card. */
+  readonly retry: boolean;
   readonly pick: P | undefined;
   /** Milliseconds since the current card was shown. */
   readonly elapsed: () => number;
@@ -50,22 +54,27 @@ export function useDeckRun<C extends BasicDeckCard | AdvancedDeckCard, P>(option
   readonly next: () => void;
   /** Cards whose feedback has been shown (TASK-7.3 A-1). */
   readonly answered: number;
-  /** The deck's card count. */
+  /** The deck's card count, retries added so far included. */
   readonly total: number;
   /** True once the last card is continued; nothing more is dealt in this mount. */
   readonly ended: boolean;
   /** The deck's answer records: its earlier ones from the session, then each this mount accepted (TASK-7.4 A-1). */
   readonly answers: readonly AnswerRecord[];
 } {
-  const { mode, build, seeds } = options;
+  const { mode, build, seeds, deckSize = DEFAULT_SETTINGS.deckSize } = options;
   const { store, schedules, recordAnswer } = useContext(StoredProgressContext);
   const session = useContext(StoredAnswersContext);
   const start = () => {
     const seed = seeds();
     const now = Date.now();
-    return { record: startDeckRecord(mode, DECK_SIZE, now, seed), cards: build(seed, now) };
+    return {
+      record: startDeckRecord(mode, deckSize, now, seed),
+      cards: build(seed, now, deckSize),
+      seed,
+    };
   };
   const [deck] = useState(start);
+  const [retries, setRetries] = useState<readonly DeckRetry<C>[]>([]);
   const [index, setIndex] = useState(0);
   const [ended, setEnded] = useState(false);
   const [pick, setPick] = useState<P | undefined>();
@@ -90,10 +99,16 @@ export function useDeckRun<C extends BasicDeckCard | AdvancedDeckCard, P>(option
       .catch(logDeckError);
   }, [chain, deck, store]);
 
+  const played = playedCards(deck.cards, retries);
+  const retry = retries.some((r) => r.index === index);
+
   const answer = (picked: P, answered: AnswerRecord, onShown?: () => void): void => {
     if (ended || pick !== undefined || saving.current) return;
+    // Added when the feedback shows, even if the write failed (A-4, A-6).
+    const nextRetries = addRetry(deck.cards, retries, index, isWrong(answered), deck.seed);
     const show = (): void => {
       setOwn((list) => [...list, answered]);
+      setRetries(nextRetries);
       setPick(picked);
       onShown?.();
     };
@@ -110,10 +125,14 @@ export function useDeckRun<C extends BasicDeckCard | AdvancedDeckCard, P>(option
       .then(
         async () => {
           saving.current = false;
-          recordAnswer(answered, scheduleAnswer(previous, answered.grade, answered.answeredAt));
+          // A retry keeps its card's schedule (A-5).
+          recordAnswer(
+            answered,
+            retry ? null : scheduleAnswer(previous, answered.grade, answered.answeredAt),
+          );
           show();
-          await storeSchedule(store, answered);
-          await writeSlot(store, unfinishedDeckOf(record, cards, position));
+          if (!retry) await storeSchedule(store, answered);
+          await writeSlot(store, unfinishedDeckOf(record, cards, position, nextRetries));
         },
         (error: unknown) => {
           saving.current = false;
@@ -125,7 +144,7 @@ export function useDeckRun<C extends BasicDeckCard | AdvancedDeckCard, P>(option
   };
 
   const next = (): void => {
-    if (index + 1 < deck.cards.length) {
+    if (index + 1 < played.length) {
       setIndex(index + 1);
     } else {
       setEnded(true);
@@ -144,7 +163,7 @@ export function useDeckRun<C extends BasicDeckCard | AdvancedDeckCard, P>(option
 
   const elapsed = (): number => performance.now() - shownAt.current;
 
-  const total = deck.cards.length;
+  const total = played.length;
   const answered = ended ? total : index + (pick === undefined ? 0 : 1);
   const answers = [
     // By identity: a record this mount added to the session is the same object as in `own`.
@@ -154,7 +173,8 @@ export function useDeckRun<C extends BasicDeckCard | AdvancedDeckCard, P>(option
 
   return {
     record: deck.record,
-    card: deck.cards[index] as C,
+    card: played[index] as C,
+    retry,
     pick,
     elapsed,
     answer,

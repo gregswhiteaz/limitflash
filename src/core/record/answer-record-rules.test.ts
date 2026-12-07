@@ -71,7 +71,7 @@ const TIMED_OUT: AnsweredCard = {
 const CARD_TEXT = /^[2-9TJQKA][cdhs]$/;
 
 function expectInvariants(record: AnswerRecord): void {
-  expect(record.schemaVersion).toBe(1);
+  expect(record.schemaVersion).toBe(2);
   expect(record.cards).toHaveLength(2);
   for (const c of record.cards) expect(c).toMatch(CARD_TEXT);
   const id = record.mode === 'lesson' ? record.lessonId : record.deckId;
@@ -148,6 +148,7 @@ it('the record is a fixed, versioned, plain-data shape', () => {
       'chartVersion',
       'deckId',
       'lessonId',
+      'retry',
     ]);
     expect(JSON.parse(JSON.stringify(record))).toStrictEqual(record);
     expect(structuredClone(record)).toStrictEqual(record);
@@ -156,7 +157,7 @@ it('the record is a fixed, versioned, plain-data shape', () => {
     expect(typeof record.cards[0]).toBe('string');
     expect(typeof record.cards[1]).toBe('string');
   }
-  expect(ANSWER_RECORD_VERSION).toBe(1);
+  expect(ANSWER_RECORD_VERSION).toBe(2);
   expect(FULL_RING_CHART_VERSION).toBe(manifest.version);
   expect(FULL_RING_CHART_VERSION).toBe(1);
   expect(answered.spot).not.toBe(ADVANCED.spot);
@@ -200,4 +201,8 @@ it('rejects inconsistent or invalid cards with a RangeError', () => {
     { ...TIMED_OUT, spot: { seat: 'BB', situation: 'unopened' } },
     'Chart has no spot BB unopened',
   );
+  rejects({ ...LESSON, retry: true }, 'lesson record cannot be a retry');
+  expect(buildAnswerRecord({ ...LESSON, retry: false }).retry).toBe(false);
+  expect(buildAnswerRecord({ ...BASIC, retry: true }).retry).toBe(true);
+  expect(buildAnswerRecord(ADVANCED).retry).toBe(false);
 });

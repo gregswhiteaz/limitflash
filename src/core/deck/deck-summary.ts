@@ -1,11 +1,13 @@
-// REQ-027.1, REQ-027.2: the deck summary's figures and Wrong rows (TASK-7.4).
+// REQ-027.1, REQ-027.2, REQ-023.7: the deck summary's figures, Wrong rows (TASK-7.4) and Retry rows (TASK-7.5).
 
 import { accuracyOf, type Accuracy } from '../accuracy/accuracy';
 import { ANSWER_NAMES, ANSWERS, chartAnswerText, type Answer } from '../answer/answer';
 import type { SpotId } from '../chart/chart';
 import { readCell } from '../chart/full-ring';
 import type { HandClass } from '../chart/hand-class';
+import { gradeText } from '../grade/grade';
 import { TIME_OUT_ANSWER, type AnswerRecord } from '../record/answer-record';
+import { countedAnswers } from '../record/counted-answers';
 import { seatLabel } from '../seat/seat-group';
 import { TIER_NAMES, tierOf } from '../tier/tier';
 
@@ -20,13 +22,22 @@ export interface WrongRow {
   readonly chart: string;
 }
 
+/** One retry card as the summary lists it: its row and its grade text. */
+export type RetryRow = WrongRow & {
+  /** gradeText of the record; "Wrong" for a time-out. */
+  readonly grade: string;
+};
+
 export interface DeckSummaryData {
+  /** Figures over the counted (non-retry) records. */
   readonly accuracy: Accuracy;
   readonly major: number;
-  /** null when there are no records. */
+  /** null when there are no counted records. */
   readonly medianMs: number | null;
-  /** Wrong (or timed-out) records, in record order. */
+  /** Counted Wrong (or timed-out) records, in record order. */
   readonly wrong: readonly WrongRow[];
+  /** Retry records, in record order. */
+  readonly retries: readonly RetryRow[];
 }
 
 /** The median; of an even count, the mean of the two middle values. null when empty. */
@@ -72,12 +83,21 @@ export function wrongRow(record: AnswerRecord): WrongRow {
   };
 }
 
-/** The summary of a deck's answer records. Does not mutate `records`. */
+/** The Retry-list row of one record. */
+export function retryRow(record: AnswerRecord): RetryRow {
+  const grade = record.timedOut ? 'Wrong' : gradeText(record);
+  return { ...wrongRow(record), grade };
+}
+
+/** The summary of a deck's answer records: figures and Wrong rows over the counted ones, retries listed apart.
+ *  Does not mutate `records`. */
 export function summarizeDeck(records: readonly AnswerRecord[]): DeckSummaryData {
+  const counted = countedAnswers(records);
   return {
-    accuracy: accuracyOf(records),
-    major: records.filter((r) => r.major).length,
-    medianMs: medianOf(records.map((r) => r.answerMs)),
-    wrong: records.filter((r) => r.grade === 'wrong' || r.timedOut).map(wrongRow),
+    accuracy: accuracyOf(counted),
+    major: counted.filter((r) => r.major).length,
+    medianMs: medianOf(counted.map((r) => r.answerMs)),
+    wrong: counted.filter((r) => r.grade === 'wrong' || r.timedOut).map(wrongRow),
+    retries: records.filter((r) => r.retry).map(retryRow),
   };
 }

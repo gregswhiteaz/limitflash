@@ -6,7 +6,7 @@ import { gradeBasic } from '../core/grade/grade';
 import { clockSeed, createRandom, nextAppSeed } from '../core/random/random';
 import { basicReason } from '../core/reason/reason';
 import { buildAnswerRecord } from '../core/record/answer-record';
-import { DEFAULT_SETTINGS } from '../core/settings/settings';
+import type { DeckSize } from '../core/settings/settings';
 import { TIER_NAMES, TIERS, tierOf, type Tier } from '../core/tier/tier';
 import { PlayingCard } from './cards/PlayingCard';
 import { useDeckRun } from './deck-run';
@@ -22,41 +22,63 @@ export interface BasicDrillProps {
   readonly hands?: readonly HandClass[];
   /** Test hook for deck mode: called once per deck; default nextAppSeed. */
   readonly seeds?: () => number;
+  /** Test hook for deck mode (TASK-7.5 Q-2); the route deals DEFAULT_SETTINGS.deckSize cards. */
+  readonly deckSize?: DeckSize;
 }
 
 /** With `seed` or `hands` (test hooks): the seeded one-card stream, storing nothing. Otherwise (the route): a
  *  stored 20-card deck (TASK-7.15 D-5). */
-export function BasicDrill({ seed, hands, seeds = nextAppSeed }: BasicDrillProps): JSX.Element {
+export function BasicDrill({
+  seed,
+  hands,
+  seeds = nextAppSeed,
+  deckSize,
+}: BasicDrillProps): JSX.Element {
   return seed !== undefined || hands !== undefined ? (
     <BasicStream seed={seed} hands={hands} />
   ) : (
-    <BasicDecks seeds={seeds} />
+    <BasicDecks seeds={seeds} deckSize={deckSize} />
   );
 }
 
 /** Consecutive decks of one screen: "Another deck" remounts the deck on the shared write chain (TASK-7.4 D-3, D-4). */
-function BasicDecks({ seeds }: { readonly seeds: () => number }): JSX.Element {
+function BasicDecks({
+  seeds,
+  deckSize,
+}: {
+  readonly seeds: () => number;
+  readonly deckSize?: DeckSize;
+}): JSX.Element {
   const [deckNo, setDeckNo] = useState(0);
   const chain = useRef(Promise.resolve());
   return (
-    <BasicDeck key={deckNo} seeds={seeds} chain={chain} onAnother={() => setDeckNo((n) => n + 1)} />
+    <BasicDeck
+      key={deckNo}
+      seeds={seeds}
+      deckSize={deckSize}
+      chain={chain}
+      onAnother={() => setDeckNo((n) => n + 1)}
+    />
   );
 }
 
 function BasicDeck({
   seeds,
+  deckSize,
   chain,
   onAnother,
 }: {
   readonly seeds: () => number;
+  readonly deckSize?: DeckSize;
   readonly chain: RefObject<Promise<void>>;
   readonly onAnother: () => void;
 }): JSX.Element {
   const { schedules } = useContext(StoredProgressContext);
   const run = useDeckRun<BasicDeckCard, Tier>({
     mode: 'basic',
-    build: (seed, now) => buildBasicDeck({ size: DEFAULT_SETTINGS.deckSize, schedules, now, seed }),
+    build: (seed, now, size) => buildBasicDeck({ size, schedules, now, seed }),
     seeds,
+    deckSize,
     chain,
   });
   const { card } = run;
@@ -72,6 +94,7 @@ function BasicDeck({
       answeredAt: Date.now(),
       deckId: run.record.id,
       lessonId: null,
+      retry: run.retry,
     });
     run.answer(tier, record);
   };

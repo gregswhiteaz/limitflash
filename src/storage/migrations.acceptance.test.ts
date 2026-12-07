@@ -8,7 +8,7 @@ import type { MigrationStep, Schema } from './migrations';
 import { APP_SCHEMA, DB_NAME, DB_VERSION, openProgressStore } from './progress-store';
 
 // TASK-2.6 (REQ-043.3): stored data carries a schema version, and an app with a newer schema migrates it without
-// losing records. Versions 2 and 3 are test-only fixtures; the production schema stays at version 1.
+// losing records. Versions 2 and 3 are test-only fixtures; the production schema is now version 2 (TASK-7.5).
 
 const AT = 1_765_000_000_000;
 const RANKS = 'AKQJT98765432';
@@ -56,9 +56,9 @@ const TICKS = new Map([
 ]);
 const SETTINGS = { deckSize: 30, timer: '5s' };
 
-/** Writes the v1 fixture through the production store (APP_SCHEMA, version 1), then closes it. */
+/** Writes the v1 fixture through the production store at version 1 (step 0 only), then closes it. */
 async function seedV1(factory: IDBFactory): Promise<void> {
-  const store = openProgressStore(factory);
+  const store = openProgressStore(factory, DB_NAME, { version: 1, steps: [step0] });
   for (const record of RECORDS) await store.addAnswer(record);
   for (const [lesson, tick] of TICKS) await store.putEntry('lessonTicks', lesson, tick);
   await store.writeSlot('settings', SETTINGS);
@@ -156,7 +156,7 @@ it('a new store carries the current schema version number', async () => {
   const factory = new IDBFactory();
   expect(await openProgressStore(factory).readSlot('levels')).toBeUndefined();
   const created = await dump(factory);
-  expect(created.version).toBe(1);
+  expect(created.version).toBe(2);
   expect(created.version).toBe(DB_VERSION);
   expect(created.version).toBe(APP_SCHEMA.version);
 

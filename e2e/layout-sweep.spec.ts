@@ -1158,6 +1158,67 @@ const SWEEP_STATES: readonly SweepState[] = [
       ).toHaveText('0');
     },
   },
+  {
+    // TASK-7.5: the TASK-7.4 longest-row summary plus 5 retry cards in the same spot, 25 / 25.
+    name: 'Deck summary with 20 Wrong and 5 Retry Advanced cards, longest rows',
+    open: async (page) => {
+      const spot = dealableSpots([1, 2, 3, 4, 5, 6]).reduce((a, b) =>
+        spotText(b).length > spotText(a).length ? b : a,
+      );
+      let longest: { hand: HandClass; answer: Answer; text: string } | undefined;
+      for (const hand of HAND_CLASSES) {
+        const answer = legalAnswers(spot).find(
+          (a) => gradeAdvanced(spot, hand, a).grade === 'wrong',
+        );
+        const text = chartAnswerText(spot, readCell(spot.seat, spot.situation, hand));
+        if (answer !== undefined && (longest === undefined || text.length > longest.text.length)) {
+          longest = { hand, answer, text };
+        }
+      }
+      if (longest === undefined) throw new Error('No Wrong answer in the longest spot');
+      const { hand, answer } = longest;
+      const records = Array.from({ length: 25 }, (_, i) =>
+        buildAnswerRecord({
+          mode: 'advanced',
+          hand,
+          cards: dealBasicCard(createRandom(i), hand).cards,
+          spot,
+          answer,
+          answerMs: 1000 + i * 100,
+          answeredAt: 0,
+          deckId: 'deck-0-0',
+          lessonId: null,
+          retry: [4, 5, 6, 7, 12].includes(i),
+        }),
+      );
+      await page.setContent(
+        screenFixtureHtml(
+          createElement(
+            Fragment,
+            null,
+            createElement('a', { className: 'back-link', href: '#/' }, 'Back to Home'),
+            createElement(DeckSummary, {
+              answered: 25,
+              total: 25,
+              records,
+              onAnother: (): void => undefined,
+            }),
+          ),
+        ),
+      );
+      await expect(page.getByRole('heading', { level: 1, name: 'Deck complete' })).toBeVisible();
+      await expect(page.getByRole('heading', { level: 2, name: 'Retry cards' })).toBeVisible();
+    },
+    check: async (page, name) => {
+      await expect(page.getByText('25 / 25', { exact: true }), name).toBeVisible();
+      await expect(page.locator('ul.wrong-cards:not(.retry-cards) li'), name).toHaveCount(20);
+      const retries = page.locator('ul.retry-cards li');
+      await expect(retries, name).toHaveCount(5);
+      for (let i = 0; i < 5; i++) await expect(retries.nth(i), name).toContainText('Retry');
+      await expectActionsInFirstScreen(page, name);
+      await expectInView(page, 'ul.retry-cards li', name);
+    },
+  },
 ];
 
 for (const state of SWEEP_STATES) {

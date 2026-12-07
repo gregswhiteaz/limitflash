@@ -71,7 +71,16 @@ the median answer time ("1.8 s"), then "Another deck" (a new deck in the same mo
 cards in answer order, each with the hand, the learner's pick ("Your pick") and the hand's tier. A tap on the
 summary's actions in its first half second is ignored, so a double tap on the last Continue never skips it. The
 summary is built by `summarizeDeck` in `src/core/deck/deck-summary.ts` from the deck's answer records. Back to
-Home is another way out. Opening the drill again starts a new deck, built from the updated schedules. Under the cards are the five answers
+Home is another way out.
+
+A card answered Wrong (a time-out included; Acceptable is not Wrong) comes back once as a retry card after 3
+other cards, or at the end of the deck when fewer than 3 are left. A deck has at most 5 retry cards, and a retry
+card answered Wrong is never retried. Each retry adds one to the total, so a missed second card reads "2 / 21".
+A retry card is graded with its usual feedback and stored, but it is left out of every counted figure (the
+summary's accuracy, counts and median, and level unlocks, through `countedAnswers` in
+`src/core/record/counted-answers.ts`) and never moves the card's review box. The summary lists retries apart under
+"Retry cards", each marked "Retry" with its grade. The placement rules are in `src/core/deck/retry.ts`.
+`e2e/deck-retry.spec.ts` misses the second card of a Basic deck and checks that it comes back as card 6. Opening the drill again starts a new deck, built from the updated schedules. Under the cards are the five answers
 Premium, Strong, Playable, Speculative and Trash, and a pick is graded as Correct, Acceptable, Wrong or
 Wrong — Major.
 
@@ -102,7 +111,7 @@ with a tier. `src/core/deal/basic-card-set.test.ts` checks the suit rule over 10
 suit pair in every family, and that one seed always deals the same cards. `e2e/basic-drill-seed.spec.ts`
 fixes the page clock with `page.clock.setFixedTime`, so each deck gets a known seed, and checks 30 cards
 across two decks: it plays the first deck to its end ("Deck complete"), then goes Back to Home → Basic drill
-and checks the first 10 cards of the next deck, led by the cards due again. `e2e/deck-end.spec.ts` plays a
+and checks the remaining cards in the next deck, led by the cards due again (both decks include their retry cards). `e2e/deck-end.spec.ts` plays a
 whole deck with the keyboard and checks the progress after each answer and the deck end.
 `e2e/deck-summary.spec.ts` plays an Advanced deck with 3 Wrong answers, checks its summary and the finished deck
 record, then starts the next deck with "Another deck".
@@ -228,8 +237,10 @@ browser agrees.
 
 Each drill deck stores a deck record in the `decks` store when it starts (id `deck-<start ms>-<seed>`, mode,
 size 20, start time, no end time, status in-progress). Each answer record carries the deck id and is saved
-before its feedback is shown; the card's schedule and the unfinished-deck slot (the deck's card list and the
-count answered, in `progress/unfinishedDeck`) are then written in the background. If an answer can't be
+before its feedback is shown; the card's schedule and the unfinished-deck slot (the deck's card list, the
+count answered in played order and the deck's `retries` entries, each a retry card with its index in the
+played order, in `progress/unfinishedDeck`) are then written in the background. Each answer record carries
+`retry` (true for a retry card), and a retry answer writes no schedule. If an answer can't be
 saved the error is logged and the feedback still shows. When the last card is continued the deck record is
 set to `finished` with its end time; the unfinished-deck slot is left as written. Deck records are kept until a
 progress reset. `e2e/deck-storage.spec.ts` answers 3 cards, closes the page and reads the records back.
@@ -238,7 +249,8 @@ The code lives in `src/storage/` behind the `ProgressStore` interface (`src/stor
 which `src/core/` never imports. Unit tests run against fake-indexeddb, and
 `e2e/storage-restart.spec.ts` saves progress, restarts the browser on the same profile and reads it back.
 
-The database version is the schema version, now 1. Each new version appends one migration step to
+The database version is the schema version, now 2: its 1→2 step adds `retry: false` to every stored answer
+record (record schema version 2). Each new version appends one migration step to
 `APP_SCHEMA` in `src/storage/progress-store.ts`; earlier steps never change. When the app opens an older
 store, every due step runs in order inside one upgrade transaction, so a step that fails leaves the data
 and the version as they were. Each new step needs a fake-indexeddb fixture test like

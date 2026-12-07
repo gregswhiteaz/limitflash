@@ -30,7 +30,7 @@ it('an Advanced answer records time, mode, hand, cards, spot, answer, grade, Maj
     lessonId: null,
   });
   expect(record).toStrictEqual({
-    schemaVersion: 1,
+    schemaVersion: 2,
     answeredAt: AT,
     mode: 'advanced',
     hand: 'AKs',
@@ -44,6 +44,7 @@ it('an Advanced answer records time, mode, hand, cards, spot, answer, grade, Maj
     chartVersion: 1,
     deckId: 'D',
     lessonId: null,
+    retry: false,
   });
 });
 
@@ -101,7 +102,7 @@ it('a lesson practice answer records mode Lesson, its spot and the lesson id', (
     lessonId: 'L',
   });
   expect(record).toStrictEqual({
-    schemaVersion: 1,
+    schemaVersion: 2,
     answeredAt: AT,
     mode: 'lesson',
     hand: 'KQo',
@@ -115,6 +116,7 @@ it('a lesson practice answer records mode Lesson, its spot and the lesson id', (
     chartVersion: 1,
     deckId: null,
     lessonId: 'L',
+    retry: false,
   });
 
   const basicPractice = buildAnswerRecord({
@@ -141,7 +143,7 @@ it('a timed-out Advanced card is recorded Wrong, not Major, with answer Time-out
     lessonId: null,
   });
   expect(record).toStrictEqual({
-    schemaVersion: 1,
+    schemaVersion: 2,
     answeredAt: AT,
     mode: 'advanced',
     hand: 'AA',
@@ -155,6 +157,7 @@ it('a timed-out Advanced card is recorded Wrong, not Major, with answer Time-out
     chartVersion: 1,
     deckId: 'D',
     lessonId: null,
+    retry: false,
   });
 });
 

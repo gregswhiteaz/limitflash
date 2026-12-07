@@ -4,6 +4,7 @@ import { formatCard } from '../src/core/cards/cards';
 import { readCell } from '../src/core/chart/full-ring';
 import { buildAdvancedDeck, type AdvancedDeckCard } from '../src/core/deck/deck';
 import { wrongRow } from '../src/core/deck/deck-summary';
+import { retryCard } from '../src/core/deck/retry';
 import { gradeAdvanced } from '../src/core/grade/grade';
 import { clockSeed } from '../src/core/random/random';
 import { buildAnswerRecord } from '../src/core/record/answer-record';
@@ -64,28 +65,34 @@ test('an Advanced deck ends with its summary and Another deck starts the next de
     now: FIXED_TIME_MS,
     seed: clockSeed(FIXED_TIME_MS),
   });
+  const seed = clockSeed(FIXED_TIME_MS);
   const picks = deck.map((card, i) => (i < WRONG_CARDS ? wrongAnswer(card) : chartAnswerOf(card)));
+  // TASK-7.5: each Wrong card comes back after 3 other cards and is answered with its chart answer.
+  const retries = deck.slice(0, WRONG_CARDS).map((card, k) => retryCard(card, seed, k));
+  const played = [
+    ...deck.slice(0, 4).map((card, i) => ({ card, pick: picks[i] as Answer })),
+    ...retries.map((card) => ({ card, pick: chartAnswerOf(card) })),
+    ...deck.slice(4).map((card, i) => ({ card, pick: picks[i + 4] as Answer })),
+  ];
 
   await page.goto('/');
   await page.getByRole('link', { name: 'Advanced drill' }).click();
   const holeCards = page.locator('ul[aria-label="Hole cards"] [data-card]');
   const answers = page.getByRole('group', { name: 'Your action' });
-  for (const [i, card] of deck.entries()) {
+  for (const [i, { card, pick }] of played.entries()) {
     await expect(answers.getByRole('button').first()).toBeVisible();
     expect(
       await holeCards.evaluateAll((nodes) => nodes.map((n) => n.getAttribute('data-card'))),
       `card ${String(i)}`,
     ).toEqual(card.cards.map(formatCard));
-    await answers
-      .getByRole('button', { name: ANSWER_NAMES[picks[i] as Answer], exact: true })
-      .press('Enter');
+    await answers.getByRole('button', { name: ANSWER_NAMES[pick], exact: true }).press('Enter');
     await expect(page.getByRole('status')).toBeVisible();
     await page.getByRole('button', { name: 'Continue' }).press('Enter');
     await expect(page.getByRole('status')).toHaveCount(0);
   }
 
   await expect(page.getByRole('heading', { level: 1, name: 'Deck complete' })).toBeFocused();
-  await expect(page.locator('.deck-progress')).toHaveText('20 / 20');
+  await expect(page.locator('.deck-progress')).toHaveText('23 / 23');
   const figure = (term: string) =>
     page.locator('dl.deck-summary div').filter({ has: page.getByText(term, { exact: true }) });
   const major = deck

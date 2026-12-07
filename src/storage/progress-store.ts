@@ -85,7 +85,7 @@ function completed(transaction: IDBTransaction, request?: IDBRequest): Promise<v
 
 /** The app's schema. A new version appends one step; earlier steps never change. */
 export const APP_SCHEMA: Schema = {
-  version: 1,
+  version: 2,
   steps: [
     {
       from: 0,
@@ -102,6 +102,32 @@ export const APP_SCHEMA: Schema = {
           db.createObjectStore(store);
         }
         done();
+      },
+    },
+    {
+      // TASK-7.5: answer records gain `retry` (record schemaVersion 2). Anything that is not a v1 record is left as
+      // is, so loading still reports it unreadable (A-9).
+      from: 1,
+      run: ({ transaction }, done) => {
+        const request = transaction.objectStore(ANSWERS_STORE).openCursor();
+        request.onsuccess = () => {
+          const cursor = request.result;
+          if (cursor === null) {
+            done();
+            return;
+          }
+          const value: unknown = cursor.value;
+          if (
+            typeof value === 'object' &&
+            value !== null &&
+            !Array.isArray(value) &&
+            (value as { schemaVersion?: unknown }).schemaVersion === 1 &&
+            !Object.hasOwn(value, 'retry')
+          ) {
+            cursor.update({ ...value, schemaVersion: 2, retry: false });
+          }
+          cursor.continue();
+        };
       },
     },
   ],

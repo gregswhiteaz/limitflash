@@ -36,14 +36,15 @@ export interface DeckSummaryProps extends DeckCountProps {
   readonly onAnother: () => void;
 }
 
-/** The deck summary (TASK-7.4 Q-1): the figures, "Another deck" and "Home", then any Wrong cards. */
+/** The deck summary (TASK-7.4 Q-1): the figures, "Another deck" and "Home", then any Wrong cards, then any retry
+ *  cards marked "Retry" with their grade (TASK-7.5 Q-5). Retries are left out of the figures and Wrong cards. */
 export function DeckSummary({
   answered,
   total,
   records,
   onAnother,
 }: DeckSummaryProps): JSX.Element {
-  const { accuracy, major, medianMs, wrong } = summarizeDeck(records);
+  const { accuracy, major, medianMs, wrong, retries } = summarizeDeck(records);
   // A double tap on the last Continue must not land on the actions (A-6). A ref, not a DOM attribute, so the
   // summary's markup does not change when the guard lapses. Keyboard activation (detail 0) always passes.
   const guarded = useRef(true);
@@ -111,6 +112,35 @@ export function DeckSummary({
                 </span>
                 <span className="wrong-answers">
                   {row.spot === null ? 'Your pick: ' : 'Your answer: '}
+                  <span data-part="answer">{row.answer}</span>
+                  {row.spot === null ? " · Hand's tier: " : ' · Chart: '}
+                  <span data-part="chart">{row.chart}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+      {retries.length > 0 && (
+        <>
+          <h2 id="retry-cards">Retry cards</h2>
+          <ul className="retry-cards" aria-labelledby="retry-cards">
+            {retries.map((row, i) => (
+              <li key={i}>
+                <span className="wrong-card">
+                  <span data-part="tag">Retry</span>
+                  {' · '}
+                  <span data-part="hand">{row.hand}</span>
+                  {row.spot !== null && (
+                    <>
+                      {' · '}
+                      <span data-part="spot">{row.spot}</span>
+                    </>
+                  )}
+                </span>
+                <span className="wrong-answers">
+                  <span data-part="grade">{row.grade}</span>
+                  {row.spot === null ? ' · Your pick: ' : ' · Your answer: '}
                   <span data-part="answer">{row.answer}</span>
                   {row.spot === null ? " · Hand's tier: " : ' · Chart: '}
                   <span data-part="chart">{row.chart}</span>

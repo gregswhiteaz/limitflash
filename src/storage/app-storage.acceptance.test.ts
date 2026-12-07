@@ -213,7 +213,7 @@ it('a stored answer record that fails validation makes progress unreadable and n
   const variants: unknown[] = [
     { ...r, extra: 1 },
     withoutLessonId,
-    { ...r, schemaVersion: 2 },
+    { ...r, schemaVersion: 3 },
     { ...r, mode: 'speed' },
     { ...r, grade: 'great' },
     { ...r, answer: 'shove' },

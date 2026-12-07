@@ -1,6 +1,7 @@
 import { accuracyOf, type GradedAnswer } from '../accuracy/accuracy';
 import type { Situation, SpotId } from '../chart/chart';
 import type { RecordMode } from '../record/answer-record';
+import { countedAnswers } from '../record/counted-answers';
 
 export type Level = 1 | 2 | 3 | 4 | 5 | 6;
 export const LEVELS: readonly Level[] = [1, 2, 3, 4, 5, 6];
@@ -35,6 +36,8 @@ export function levelOf(situation: Situation): Level {
 export interface LevelAnswer extends GradedAnswer {
   readonly mode: RecordMode;
   readonly spot: SpotId | null;
+  /** Retry-flagged answers never count (REQ-023.5). */
+  readonly retry?: boolean;
 }
 
 /** True when the last UNLOCK_WINDOW cards are at least 90% Correct or Acceptable (exact: 10·credited ≥ 9·window). */
@@ -44,11 +47,11 @@ function windowPasses(cards: readonly GradedAnswer[]): boolean {
   return 10 * (acc.correct + acc.acceptable) >= 9 * UNLOCK_WINDOW;
 }
 
-/** The highest unlocked level after replaying `history` oldest first (REQ-019.2–.5). */
+/** The highest unlocked level after replaying `history`'s counted answers oldest first (REQ-019.2–.5). */
 export function newestUnlockedLevel(history: Iterable<LevelAnswer>): Level {
   let newest: Level = 1;
   const cards: Record<Level, LevelAnswer[]> = { 1: [], 2: [], 3: [], 4: [], 5: [], 6: [] };
-  for (const answer of history) {
+  for (const answer of countedAnswers(history)) {
     if ((answer.mode !== 'advanced' && answer.mode !== 'focus') || answer.spot === null) continue;
     cards[levelOf(answer.spot.situation)].push(answer);
     // An unlock can expose a higher level whose window is already full (A-4), so check again at once.

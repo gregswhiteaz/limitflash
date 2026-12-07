@@ -13,6 +13,19 @@ export type Grade =
 
 const ECHO_CHARS = 20;
 
+/** The grade word as shown: "Correct", "Acceptable", "Wrong" or "Wrong — Major". */
+export function gradeText({
+  grade,
+  major,
+}: {
+  readonly grade: GradeLevel;
+  readonly major: boolean;
+}): string {
+  if (grade === 'correct') return 'Correct';
+  if (grade === 'acceptable') return 'Acceptable';
+  return major ? 'Wrong — Major' : 'Wrong';
+}
+
 /** An untrusted value for an error message, cut to ECHO_CHARS characters. */
 function echo(text: string): string {
   return text.length <= ECHO_CHARS ? text : `${text.slice(0, ECHO_CHARS)}...`;

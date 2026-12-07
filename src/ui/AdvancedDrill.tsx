@@ -10,7 +10,7 @@ import { actionLine } from '../core/prior-action/action-line';
 import { clockSeed, createRandom, nextAppSeed } from '../core/random/random';
 import { advancedReason } from '../core/reason/reason';
 import { buildAnswerRecord, type AnswerRecord } from '../core/record/answer-record';
-import { DEFAULT_SETTINGS } from '../core/settings/settings';
+import type { DeckSize } from '../core/settings/settings';
 import { PlayingCard } from './cards/PlayingCard';
 import { useDeckRun } from './deck-run';
 import { DeckProgress, DeckSummary } from './deck-view';
@@ -126,6 +126,8 @@ export interface AdvancedDrillProps {
   readonly onAnswered?: (answered: AdvancedAnswered) => void;
   /** Test hook for deck mode: called once per deck; default nextAppSeed. */
   readonly seeds?: () => number;
+  /** Test hook for deck mode (TASK-7.5 Q-2); the route deals DEFAULT_SETTINGS.deckSize cards. */
+  readonly deckSize?: DeckSize;
 }
 
 /** With `seed` or `card` (test hooks): the seeded one-card stream, storing nothing. Otherwise (the route): a stored
@@ -135,11 +137,12 @@ export function AdvancedDrill({
   card,
   onAnswered,
   seeds = nextAppSeed,
+  deckSize,
 }: AdvancedDrillProps): JSX.Element {
   return seed !== undefined || card !== undefined ? (
     <AdvancedStream seed={seed} card={card} onAnswered={onAnswered} />
   ) : (
-    <AdvancedDecks seeds={seeds} onAnswered={onAnswered} />
+    <AdvancedDecks seeds={seeds} onAnswered={onAnswered} deckSize={deckSize} />
   );
 }
 
@@ -147,9 +150,11 @@ export function AdvancedDrill({
 function AdvancedDecks({
   seeds,
   onAnswered,
+  deckSize,
 }: {
   readonly seeds: () => number;
   readonly onAnswered?: (answered: AdvancedAnswered) => void;
+  readonly deckSize?: DeckSize;
 }): JSX.Element {
   const [deckNo, setDeckNo] = useState(0);
   const chain = useRef(Promise.resolve());
@@ -158,6 +163,7 @@ function AdvancedDecks({
       key={deckNo}
       seeds={seeds}
       onAnswered={onAnswered}
+      deckSize={deckSize}
       chain={chain}
       onAnother={() => setDeckNo((n) => n + 1)}
     />
@@ -167,11 +173,13 @@ function AdvancedDecks({
 function AdvancedDeck({
   seeds,
   onAnswered,
+  deckSize,
   chain,
   onAnother,
 }: {
   readonly seeds: () => number;
   readonly onAnswered?: (answered: AdvancedAnswered) => void;
+  readonly deckSize?: DeckSize;
   readonly chain: RefObject<Promise<void>>;
   readonly onAnother: () => void;
 }): JSX.Element {
@@ -179,15 +187,16 @@ function AdvancedDeck({
   const { schedules } = useContext(StoredProgressContext);
   const run = useDeckRun<AdvancedDeckCard, Answer>({
     mode: 'advanced',
-    build: (seed, now) =>
+    build: (seed, now, size) =>
       buildAdvancedDeck({
-        size: DEFAULT_SETTINGS.deckSize,
+        size,
         schedules,
         unlocked: unlockedLevels(answers),
         now,
         seed,
       }),
     seeds,
+    deckSize,
     chain,
   });
   // After the first Continue, each new card's answers start guarded (a double-click on Continue).
@@ -205,6 +214,7 @@ function AdvancedDeck({
       answeredAt: Date.now(),
       deckId: run.record.id,
       lessonId: null,
+      retry: run.retry,
     });
     const grade = gradeAdvanced(shown.spot, shown.hand, a);
     run.answer(a, record, () => onAnswered?.({ card: shown, grade, record }));

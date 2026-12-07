@@ -3,11 +3,19 @@ import { IDBFactory } from 'fake-indexeddb';
 import { act, useContext, useEffect, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { ANSWER_NAMES, chartAnswer } from '../core/answer/answer';
 import { formatCard } from '../core/cards/cards';
+import { readCell } from '../core/chart/full-ring';
 import { dealRandomBasicCard } from '../core/deal/basic-deal';
 import { dealLevelCard } from '../core/deal/level-deal';
-import { buildBasicDeck, type BasicDeckCard } from '../core/deck/deck';
-import { startDeckRecord, unfinishedDeckOf } from '../core/deck/deck-record';
+import {
+  buildAdvancedDeck,
+  buildBasicDeck,
+  type AdvancedDeckCard,
+  type BasicDeckCard,
+} from '../core/deck/deck';
+import { startDeckRecord, unfinishedDeckOf, type UnfinishedDeck } from '../core/deck/deck-record';
+import { addRetry, isWrong, playedCards, type DeckRetry } from '../core/deck/retry';
 import { gradeBasic } from '../core/grade/grade';
 import { createRandom } from '../core/random/random';
 import { buildAnswerRecord, type AnswerRecord } from '../core/record/answer-record';
@@ -135,7 +143,7 @@ it('the unfinished-deck slot holds the 20 cards and the count answered', async (
   expect(slot.cards).toHaveLength(20);
 
   for (let i = 0; i < 2; i++) {
-    click(buttonByText(el, 'Playable'));
+    click(buttonByText(el, TIER_NAMES[tierOf((deck[i] as BasicDeckCard).hand)]));
     await settle();
     click(buttonByText(el, 'Continue'));
     await settle();
@@ -148,17 +156,16 @@ it('after the deck ends the next deck opened is built from the refreshed schedul
   const el = mount(inProvider(store, <BasicDrill seeds={seedsOf(11)} />));
   await settle();
   const deck1 = buildBasicDeck({ size: 20, schedules: new Map(), now: T, seed: 11 });
-  const expected = new Map<string, CardSchedule>();
-  for (const [i, card] of deck1.entries()) {
-    expect(shownCodes(el), `card ${i}`).toEqual(codesOf(card));
-    const tier = i < 5 ? wrongTier(card.hand) : tierOf(card.hand);
-    click(buttonByText(el, TIER_NAMES[tier]));
-    await settle();
-    expect(status(el), `card ${i}`).not.toBeNull();
-    expected.set(card.key, scheduleAnswer(undefined, gradeBasic(card.hand, tier).grade, T));
-    click(buttonByText(el, 'Continue'));
-    await settle();
-  }
+  const pick = (card: BasicDeckCard, i: number) =>
+    i < 5 ? wrongTier(card.hand) : tierOf(card.hand);
+  // The retries (answered Correct) leave the schedules alone.
+  await playTiers(el, deck1, 11, pick);
+  const expected = new Map<string, CardSchedule>(
+    deck1.map((card, i) => [
+      card.key,
+      scheduleAnswer(undefined, gradeBasic(card.hand, pick(card, i)).grade, T),
+    ]),
+  );
   expect(el.querySelector('h1')?.textContent).toBe('Deck complete');
   expect(shownCodes(el)).toEqual([]);
   expect(session.schedules).toEqual(expected);
@@ -187,12 +194,10 @@ it('after the deck ends the next deck opened is built from the refreshed schedul
   expect(slot).toEqual(unfinishedDeckOf(startDeckRecord('basic', 20, T, 12), deck2, 0));
   expect(slot.deckId).toBe('deck-1767225600000-12');
   expect(slot.position).toBe(0);
-  expect(await store.readAnswers()).toHaveLength(20);
+  expect(await store.readAnswers()).toHaveLength(25);
 }, 30_000);
 
 const progressOf = (el: HTMLElement) => el.querySelector('.deck-progress');
-const firstAdvancedAnswer = (el: HTMLElement) =>
-  el.querySelector('[role="group"][aria-label="Your action"] button');
 
 it('the progress counts a card once its feedback shows and the deck ends after the last card', async () => {
   // A held save: the count waits for the feedback.
@@ -208,13 +213,15 @@ it('the progress counts a card once its feedback shows and the deck ends after t
       await memory.addAnswer(record);
     },
   };
+  const correctTier = (seed: number) =>
+    TIER_NAMES[tierOf((basicDeckOf(seed)[0] as BasicDeckCard).hand)];
   let el = mount(inProvider(holding, <BasicDrill seeds={seedsOf(81)} />));
   await settle();
   const progress = progressOf(el);
   expect(progress?.textContent).toBe('0 / 20');
   expect(progress?.hasAttribute('role')).toBe(false);
   expect(progress?.hasAttribute('aria-live')).toBe(false);
-  click(buttonByText(el, 'Premium'));
+  click(buttonByText(el, correctTier(81)));
   await settle();
   expect(status(el)).toBeNull();
   expect(progressOf(el)?.textContent).toBe('0 / 20');
@@ -232,7 +239,7 @@ it('the progress counts a card once its feedback shows and the deck ends after t
   };
   el = mount(inProvider(failing, <BasicDrill seeds={seedsOf(82)} />));
   await settle();
-  click(buttonByText(el, 'Premium'));
+  click(buttonByText(el, correctTier(82)));
   await settle();
   expect(status(el)).not.toBeNull();
   expect(progressOf(el)?.textContent).toBe('1 / 20');
@@ -242,9 +249,18 @@ it('the progress counts a card once its feedback shows and the deck ends after t
   const store = createMemoryProgressStore();
   el = mount(inProvider(store, <AdvancedDrill seeds={seeds} />));
   await settle();
+  const advancedDeck = buildAdvancedDeck({
+    size: 20,
+    schedules: new Map(),
+    unlocked: [1],
+    now: T,
+    seed: 83,
+  });
   for (let i = 0; i < 20; i++) {
     expect(progressOf(el)?.textContent, `card ${i}`).toBe(`${i} / 20`);
-    click(firstAdvancedAnswer(el));
+    const card = advancedDeck[i] as AdvancedDeckCard;
+    const answer = chartAnswer(card.spot, readCell(card.spot.seat, card.spot.situation, card.hand));
+    click(buttonByText(el, ANSWER_NAMES[answer.answer]));
     await settle();
     expect(progressOf(el)?.textContent, `card ${i}`).toBe(`${i + 1} / 20`);
     const next = buttonByText(el, 'Continue');
@@ -458,13 +474,14 @@ it('outside a StorageGate a deck drill stores nothing and shows the feedback at 
   const deck = buildBasicDeck({ size: 20, schedules: new Map(), now: T, seed: 71 });
   const el = mount(<BasicDrill seeds={seedsOf(71)} />);
   expect(shownCodes(el)).toEqual(codesOf(deck[0] as BasicDeckCard));
-  click(buttonByText(el, 'Premium'));
+  const tierAt = (i: number) => TIER_NAMES[tierOf((deck[i] as BasicDeckCard).hand)];
+  click(buttonByText(el, tierAt(0)));
   expect(status(el)).not.toBeNull();
   click(buttonByText(el, 'Continue'));
   expect(shownCodes(el)).toEqual(codesOf(deck[1] as BasicDeckCard));
   expect(progressOf(el)?.textContent).toBe('1 / 20');
   for (let i = 1; i < 20; i++) {
-    click(buttonByText(el, 'Premium'));
+    click(buttonByText(el, tierAt(i)));
     click(buttonByText(el, 'Continue'));
   }
   expect(el.querySelector('h1')?.textContent).toBe('Deck complete');
@@ -482,20 +499,29 @@ const wrongHands = (el: HTMLElement) =>
 const countedOf = (el: HTMLElement) =>
   ['Correct', 'Acceptable', 'Wrong'].reduce((sum, term) => sum + Number(figure(el, term)), 0);
 
-/** Answers each card of `deck` with `pick` and continues it (the last only when `last`); `wait` settles the store
- *  between steps. */
+/** Answers each card of the deck of `seed` in played order (TASK-7.5 retries included) and continues it (the last
+ *  only when `last`): a base card with `pick` (`i` = its base index), a retry card with its tier. `wait` settles
+ *  the store between steps. */
 async function playTiers(
   el: HTMLElement,
   deck: readonly BasicDeckCard[],
+  seed: number,
   pick: (card: BasicDeckCard, i: number) => Tier,
   options: { readonly wait?: boolean; readonly last?: boolean } = {},
 ): Promise<void> {
   const { wait = true, last = true } = options;
-  for (const [i, card] of deck.entries()) {
-    expect(shownCodes(el), `card ${i}`).toEqual(codesOf(card));
-    click(buttonByText(el, TIER_NAMES[pick(card, i)]));
+  let retries: readonly DeckRetry<BasicDeckCard>[] = [];
+  let base = 0;
+  for (let at = 0; at < deck.length + retries.length; at++) {
+    const card = playedCards(deck, retries)[at] as BasicDeckCard;
+    const isRetry = retries.some((r) => r.index === at);
+    expect(shownCodes(el), `card ${at}`).toEqual(codesOf(card));
+    const tier = isRetry ? tierOf(card.hand) : pick(card, base++);
+    click(buttonByText(el, TIER_NAMES[tier]));
     if (wait) await settle();
-    if (i < deck.length - 1 || last) {
+    expect(status(el), `card ${at}`).not.toBeNull();
+    retries = addRetry(deck, retries, at, isWrong(gradeBasic(card.hand, tier)), seed);
+    if (at < deck.length + retries.length - 1 || last) {
       click(buttonByText(el, 'Continue'));
       if (wait) await settle();
     }
@@ -526,19 +552,22 @@ it('the summary counts every answer of the deck and the deck end is written once
   };
   let el = mount(inProvider(failsFourth, <BasicDrill seeds={seedsOf(91)} />));
   await settle();
-  await playTiers(el, deck1, (card, i) =>
+  await playTiers(el, deck1, 91, (card, i) =>
     i >= 2 && i <= 4 ? wrongTier(card.hand) : tierOf(card.hand),
   );
   expect(error).toHaveBeenCalledWith('Answer could not be saved', diskFull);
   expect(countedOf(el)).toBe(20);
   expect(figure(el, 'Wrong')).toBe('3');
   expect(wrongHands(el)).toEqual(deck1.slice(2, 5).map((c) => c.hand));
-  expect(session.answers).toHaveLength(19);
-  expect(session.answers.map((r) => r.hand)).not.toContain((deck1[3] as BasicDeckCard).hand);
+  // 20 cards and 3 retries, one write failed; the failed card's retry is stored.
+  expect(session.answers).toHaveLength(22);
+  expect(session.answers.filter((r) => !r.retry).map((r) => r.hand)).not.toContain(
+    (deck1[3] as BasicDeckCard).hand,
+  );
 
   // Outside a provider: the run's own records, nothing written.
   el = mount(<BasicDrill seeds={seedsOf(92)} />);
-  await playTiers(el, basicDeckOf(92), (card) => tierOf(card.hand), { wait: false });
+  await playTiers(el, basicDeckOf(92), 92, (card) => tierOf(card.hand), { wait: false });
   expect(countedOf(el)).toBe(20);
   expect(figure(el, 'Correct')).toBe('20');
 
@@ -568,7 +597,7 @@ it('the summary counts every answer of the deck and the deck end is written once
   );
   await settle();
   const deck3 = basicDeckOf(93);
-  await playTiers(el, deck3, (card, i) => (i === 0 ? wrongTier(card.hand) : tierOf(card.hand)));
+  await playTiers(el, deck3, 93, (card, i) => (i === 0 ? wrongTier(card.hand) : tierOf(card.hand)));
   expect(countedOf(el)).toBe(22);
   expect(wrongHands(el)).toEqual(['72o', '83o', (deck3[0] as BasicDeckCard).hand]);
 
@@ -577,7 +606,7 @@ it('the summary counts every answer of the deck and the deck end is written once
   const putDeck = vi.fn(spied.putDeck);
   el = mount(inProvider({ ...spied, putDeck }, <BasicDrill seeds={seedsOf(94, 95)} />));
   await settle();
-  await playTiers(el, basicDeckOf(94), (card) => tierOf(card.hand), { last: false });
+  await playTiers(el, basicDeckOf(94), 94, (card) => tierOf(card.hand), { last: false });
   await act(() => new Promise<void>((resolve) => setTimeout(resolve, TAP_GUARD_MS)));
   const lastContinue = buttonByText(el, 'Continue');
   act(() => {
@@ -614,7 +643,7 @@ it('the summary counts every answer of the deck and the deck end is written once
     ),
   );
   await settle();
-  await playTiers(el, basicDeckOf(96), (card) => tierOf(card.hand));
+  await playTiers(el, basicDeckOf(96), 96, (card) => tierOf(card.hand));
   expect(error).toHaveBeenCalledExactlyOnceWith('Deck progress could not be saved', diskFull);
   expect(figure(el, 'Correct')).toBe('20');
 
@@ -644,7 +673,7 @@ it('the summary counts every answer of the deck and the deck end is written once
   );
   await settle();
   const deck7 = basicDeckOf(97);
-  await playTiers(el, deck7.slice(0, 19), (card) => tierOf(card.hand));
+  await playTiers(el, deck7.slice(0, 19), 97, (card) => tierOf(card.hand));
   // From the 20th answer on, every deck and slot write is held.
   hold = new Promise<void>((resolve) => {
     release = resolve;
@@ -667,4 +696,96 @@ it('the summary counts every answer of the deck and the deck end is written once
     `deck ${next} in-progress`,
     `slot ${next} 0`,
   ]);
+}, 30_000);
+
+// TASK-7.5 SPEC-14: retry cards in the deck run.
+
+it('retry cards in a deck run', async () => {
+  vi.spyOn(console, 'error').mockImplementation(() => undefined);
+  const deck = buildBasicDeck({ size: 10, schedules: new Map(), now: T, seed: 101 });
+  const first = deck[0] as BasicDeckCard;
+  const retries = addRetry(deck, [], 0, true, 101);
+  const tierAt = (i: number) => TIER_NAMES[tierOf((deck[i] as BasicDeckCard).hand)];
+  /** Card 0 Wrong, cards 1–3 Correct: the retry is shown next. */
+  async function playToRetry(el: HTMLElement): Promise<void> {
+    for (let i = 0; i < 4; i++) {
+      click(buttonByText(el, i === 0 ? TIER_NAMES[wrongTier(first.hand)] : tierAt(i)));
+      await settle();
+      click(buttonByText(el, 'Continue'));
+      await settle();
+    }
+    expect(shownCodes(el)).toEqual(codesOf((retries[0] as DeckRetry<BasicDeckCard>).card));
+  }
+
+  // A failed write of the Wrong answer still adds its retry (A-6).
+  const failing = createMemoryProgressStore();
+  let el = mount(
+    inProvider(
+      { ...failing, addAnswer: () => Promise.reject(new Error('disk full')) },
+      <BasicDrill seeds={seedsOf(101)} deckSize={10} />,
+    ),
+  );
+  await settle();
+  await playToRetry(el);
+  expect(progressOf(el)?.textContent).toBe('4 / 11');
+
+  // Outside a provider retries still happen.
+  el = mount(<BasicDrill seeds={seedsOf(101)} deckSize={10} />);
+  await playToRetry(el);
+  expect(progressOf(el)?.textContent).toBe('4 / 11');
+
+  // In a provider: the slot holds the retry; a retry answer writes no schedule; a double tap stores one record.
+  const memory = createMemoryProgressStore();
+  const putEntry = vi.fn(memory.putEntry);
+  el = mount(
+    inProvider({ ...memory, putEntry }, <BasicDrill seeds={seedsOf(101, 102)} deckSize={10} />),
+  );
+  await settle();
+  const record = startDeckRecord('basic', 10, T, 101);
+  click(buttonByText(el, TIER_NAMES[wrongTier(first.hand)]));
+  await settle();
+  const slot = (await memory.readSlot('unfinishedDeck')) as unknown as UnfinishedDeck;
+  expect(slot).toEqual(unfinishedDeckOf(record, deck, 1, retries));
+  expect(slot.retries.map((r) => r.index)).toEqual([4]);
+  click(buttonByText(el, 'Continue'));
+  await settle();
+  for (let i = 1; i < 4; i++) {
+    click(buttonByText(el, tierAt(i)));
+    await settle();
+    click(buttonByText(el, 'Continue'));
+    await settle();
+  }
+  const schedulesBefore = await memory.readEntries('schedules');
+  expect(putEntry).toHaveBeenCalledTimes(4);
+  click(buttonByText(el, TIER_NAMES[tierOf(first.hand)]));
+  click(buttonByText(el, TIER_NAMES[wrongTier(first.hand)]));
+  await settle();
+  expect(putEntry).toHaveBeenCalledTimes(4);
+  expect(await memory.readEntries('schedules')).toEqual(schedulesBefore);
+  const answers = await memory.readAnswers();
+  expect(answers).toHaveLength(5);
+  expect(answers[4]).toMatchObject({ hand: first.hand, grade: 'correct', retry: true });
+  expect(answers.slice(0, 4).map((a) => a.retry)).toEqual([false, false, false, false]);
+  expect(await memory.readSlot('unfinishedDeck')).toEqual(
+    unfinishedDeckOf(record, deck, 5, retries),
+  );
+
+  // "Another deck" starts with no retries.
+  click(buttonByText(el, 'Continue'));
+  await settle();
+  for (let i = 4; i < 10; i++) {
+    click(buttonByText(el, tierAt(i)));
+    await settle();
+    click(buttonByText(el, 'Continue'));
+    await settle();
+  }
+  expect(progressOf(el)?.textContent).toBe('11 / 11');
+  dispatchClick(buttonByText(el, 'Another deck'), 0);
+  await settle();
+  expect(progressOf(el)?.textContent).toBe('0 / 10');
+  expect(await memory.readSlot('unfinishedDeck')).toMatchObject({
+    deckId: 'deck-1767225600000-102',
+    position: 0,
+    retries: [],
+  });
 }, 30_000);

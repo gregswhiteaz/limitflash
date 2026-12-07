@@ -1,38 +1,63 @@
 import { expect, test } from '@playwright/test';
 import { formatCard } from '../src/core/cards/cards';
 import { HAND_CLASSES } from '../src/core/chart/hand-class';
-import { buildBasicDeck } from '../src/core/deck/deck';
+import { buildBasicDeck, type BasicDeckCard } from '../src/core/deck/deck';
+import { addRetry, isWrong, playedCards, type DeckRetry } from '../src/core/deck/retry';
 import { gradeBasic } from '../src/core/grade/grade';
 import { clockSeed } from '../src/core/random/random';
 import { scheduleAnswer, type CardSchedule } from '../src/core/schedule/schedule';
 import { TIER_NAMES, TIERS } from '../src/core/tier/tier';
 import { expectOnlyOrigin, recordRequestOrigins } from './support/layout';
 
-// The route plays 20-card decks (TASK-7.15): deck 1 has seed clockSeed(FIXED_TIME_MS) and ends after its 20th card
-// (TASK-7.3). Back to Home → Basic drill then opens deck 2 (seed clockSeed(FIXED_TIME_MS + 1)), built from the
-// schedules of deck 1's answers.
+// The route plays 20-card decks (TASK-7.15): deck 1 has seed clockSeed(FIXED_TIME_MS) and ends after its last card,
+// its Wrong cards' retries included (TASK-7.3, TASK-7.5). Back to Home → Basic drill then opens deck 2 (seed
+// clockSeed(FIXED_TIME_MS + 1)), built from the schedules of deck 1's non-retry answers; it gets retries too.
 const FIXED_TIME_MS = Date.UTC(2026, 0, 1); // 1767225600000; clockSeed → 1994041344
 const CARD_COUNT = 30;
 const DECK_SIZE = 20;
 
-function expectedCodes(): string[][] {
-  const deck1 = buildBasicDeck({
-    size: DECK_SIZE,
-    schedules: new Map(),
-    now: FIXED_TIME_MS,
-    seed: clockSeed(FIXED_TIME_MS),
-  });
-  const schedules = new Map<string, CardSchedule>();
-  for (const [i, card] of deck1.entries()) {
-    const { grade } = gradeBasic(card.hand, TIERS[i % TIERS.length] ?? 'premium');
-    schedules.set(card.key, scheduleAnswer(schedules.get(card.key), grade, FIXED_TIME_MS));
+/** `deck` in played order when its played card j is answered with TIERS[(first + j) % 5]; records the schedules
+ *  of its non-retry answers in `schedules`. */
+function playDeck(
+  deck: readonly BasicDeckCard[],
+  seed: number,
+  first: number,
+  schedules: Map<string, CardSchedule>,
+): BasicDeckCard[] {
+  let retries: readonly DeckRetry<BasicDeckCard>[] = [];
+  for (let i = 0; i < deck.length + retries.length; i++) {
+    const card = playedCards(deck, retries)[i] as BasicDeckCard;
+    const graded = gradeBasic(card.hand, TIERS[(first + i) % TIERS.length] ?? 'premium');
+    if (!retries.some((r) => r.index === i)) {
+      schedules.set(card.key, scheduleAnswer(schedules.get(card.key), graded.grade, FIXED_TIME_MS));
+    }
+    retries = addRetry(deck, retries, i, isWrong(graded), seed);
   }
-  const deck2 = buildBasicDeck({
-    size: DECK_SIZE,
+  return playedCards(deck, retries);
+}
+
+/** Both decks in played order. */
+function expectedDecks(): { deck1: BasicDeckCard[]; deck2: BasicDeckCard[] } {
+  const schedules = new Map<string, CardSchedule>();
+  const seed1 = clockSeed(FIXED_TIME_MS);
+  const deck1 = playDeck(
+    buildBasicDeck({ size: DECK_SIZE, schedules, now: FIXED_TIME_MS, seed: seed1 }),
+    seed1,
+    0,
     schedules,
-    now: FIXED_TIME_MS,
-    seed: clockSeed(FIXED_TIME_MS + 1),
-  });
+  );
+  const seed2 = clockSeed(FIXED_TIME_MS + 1);
+  const deck2 = playDeck(
+    buildBasicDeck({ size: DECK_SIZE, schedules, now: FIXED_TIME_MS, seed: seed2 }),
+    seed2,
+    deck1.length,
+    new Map(schedules),
+  );
+  return { deck1, deck2 };
+}
+
+function expectedCodes(): string[][] {
+  const { deck1, deck2 } = expectedDecks();
   return [...deck1, ...deck2].slice(0, CARD_COUNT).map((card) => card.cards.map(formatCard));
 }
 
@@ -51,6 +76,7 @@ test("with a fixed seed the Basic drill deals exactly that seed's 30 cards from 
   await page.goto('/');
   await page.getByRole('link', { name: 'Basic drill' }).click();
 
+  const deck1Played = expectedDecks().deck1.length;
   const observed: string[][] = [];
   for (let i = 0; i < CARD_COUNT; i++) {
     await expect(page.getByRole('button', { name: 'Trash' })).toBeVisible();
@@ -63,7 +89,7 @@ test("with a fixed seed the Basic drill deals exactly that seed's 30 cards from 
     await expect(page.getByRole('status')).toBeVisible();
     await page.getByRole('button', { name: 'Continue' }).press('Enter');
     await expect(page.getByRole('status')).toHaveCount(0);
-    if (i === DECK_SIZE - 1) {
+    if (i === deck1Played - 1) {
       await expect(page.getByRole('heading', { level: 1, name: 'Deck complete' })).toBeVisible();
       await page.getByRole('link', { name: 'Back to Home' }).click();
       await page.getByRole('link', { name: 'Basic drill' }).click();

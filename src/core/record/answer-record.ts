@@ -15,7 +15,7 @@ export const TIME_OUT_ANSWER = 'Time-out';
 export type RecordedAnswer = Tier | Answer | typeof TIME_OUT_ANSWER;
 
 /** Schema version written on every record (REQ-043.3). */
-export const ANSWER_RECORD_VERSION = 1;
+export const ANSWER_RECORD_VERSION = 2;
 
 /** One answered card as the caller knows it. The caller supplies the clock and the ids. */
 export interface AnsweredCard {
@@ -32,6 +32,8 @@ export interface AnsweredCard {
   readonly answeredAt: number;
   readonly deckId: string | null;
   readonly lessonId: string | null;
+  /** A deck's retry card (TASK-7.5); default false. Lesson records are never retries. */
+  readonly retry?: boolean;
 }
 
 /** The stored answer record (REQ-042). Plain JSON data: every key present, absent values null. */
@@ -50,6 +52,8 @@ export interface AnswerRecord extends GradedAnswer {
   readonly chartVersion: number;
   readonly deckId: string | null;
   readonly lessonId: string | null;
+  /** True for a deck's retry card: left out of every counted figure (countedAnswers). */
+  readonly retry: boolean;
 }
 
 export const GRADE_LEVELS: readonly GradeLevel[] = ['correct', 'acceptable', 'wrong'];
@@ -69,6 +73,7 @@ export const ANSWER_RECORD_KEYS: readonly (keyof AnswerRecord)[] = [
   'chartVersion',
   'deckId',
   'lessonId',
+  'retry',
 ];
 
 const ECHO_CHARS = 20;
@@ -94,15 +99,17 @@ function classOf(a: Card, b: Card): HandClass {
 /**
  * Builds the record for one answered card, graded against the bundled chart.
  * Throws RangeError for an inconsistent or invalid card: wrong deck/lesson id or spot for the mode, an invalid
- * answeredAt or answerMs, an unknown hand class, cards that are invalid or do not form the hand, or an answer
- * the graders reject.
+ * answeredAt or answerMs, an unknown hand class, cards that are invalid or do not form the hand, an answer the
+ * graders reject, or a lesson record marked retry.
  */
 export function buildAnswerRecord(card: AnsweredCard): AnswerRecord {
   const { mode, hand, cards, spot, answer, answerMs, answeredAt, deckId, lessonId } = card;
+  const retry = card.retry ?? false;
   if (mode === 'lesson') {
     if (!isId(lessonId) || deckId !== null) {
       throw new RangeError('lesson record needs a lesson id and no deck id');
     }
+    if (retry) throw new RangeError('lesson record cannot be a retry');
   } else if (!isId(deckId) || lessonId !== null) {
     throw new RangeError(`${echo(mode)} record needs a deck id and no lesson id`);
   }
@@ -147,6 +154,7 @@ export function buildAnswerRecord(card: AnsweredCard): AnswerRecord {
     chartVersion: FULL_RING_CHART_VERSION,
     deckId,
     lessonId,
+    retry,
   };
 }
 
@@ -191,6 +199,7 @@ export function isAnswerRecord(value: unknown): value is AnswerRecord {
     Number.isSafeInteger(v.chartVersion) &&
     (v.chartVersion as number) >= 1 &&
     isStringOrNull(v.deckId) &&
-    isStringOrNull(v.lessonId)
+    isStringOrNull(v.lessonId) &&
+    typeof v.retry === 'boolean'
   );
 }
