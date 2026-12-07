@@ -463,6 +463,12 @@
       "event": "unlock",
       "file": "e2e/layout-sweep.spec.ts",
       "reason": "TASK-2.17: one appended sweep state + helper (radio rings); additive"
+    },
+    {
+      "t": "2026-12-07T16:03:03",
+      "event": "unlock",
+      "file": "e2e/layout-sweep.spec.ts",
+      "reason": "TASK-4.4: one appended sweep state (Basic drill, keyboard only); additive"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-6.1",
@@ -519,6 +525,7 @@
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "src/ui/BasicDrill.test.tsx",
+    "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts"

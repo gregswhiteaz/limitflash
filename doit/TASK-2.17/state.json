@@ -1107,7 +1107,14 @@
       "skips": 0
     }
   },
-  "history": [],
+  "history": [
+    {
+      "t": "2026-12-07T16:03:04",
+      "event": "unlock",
+      "file": "e2e/layout-sweep.spec.ts",
+      "reason": "TASK-4.4: one appended sweep state (Basic drill, keyboard only); additive"
+    }
+  ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-2.17",
   "spec_sha256": "4cdc3d6bdc5897f6c19b513fcb5c51e5f222845bdac88de4468742c34da67781",
   "review_findings": {
@@ -1116,5 +1123,8 @@
   "judge_results": {
     "1": "PASS"
   },
-  "doc_id": "doc-91"
+  "doc_id": "doc-91",
+  "relock_pending": [
+    "e2e/layout-sweep.spec.ts"
+  ]
 }

@@ -1,0 +1,244 @@
+{
+  "id": "TASK-4.4",
+  "title": "Answer a Basic card with number keys",
+  "status": "To Do",
+  "archived": false,
+  "type": "feature",
+  "priority": "medium",
+  "project": null,
+  "assignees": [],
+  "reporter": null,
+  "labels": [
+    "dream-limit-flash"
+  ],
+  "milestone": "m-1",
+  "parentTaskId": "TASK-4",
+  "acceptanceCriteriaCompleted": 0,
+  "acceptanceCriteriaCount": 5,
+  "references": [
+    "dreams/limit-flash/requirements.md"
+  ],
+  "modifiedFiles": [],
+  "ordinal": 42000,
+  "createdAt": "2026-12-06T05:19:00Z",
+  "updatedAt": "2026-12-06T09:24:00Z",
+  "dueDate": null,
+  "isReady": true,
+  "path": "backlog/tasks/task-4.4 - Answer-a-Basic-card-with-number-keys.md",
+  "description": "As a learner on a Mac, I want to pick a tier with the keys 1 to 5, so that I answer at full speed without reaching for the mouse.\n\nKeyboard shortcuts for Basic answers: 1 Premium, 2 Strong, 3 Playable, 4 Speculative, 5 Trash; each shortcut is shown on its button. Every control on the Basic drill screen also works by keyboard alone (Tab focus, Enter/Space to activate). Advanced shortcuts (F, C or K, R) are E05's.\n\n## Requirements covered\n- REQ-046 (Should): Accessibility \u2014 The app shall meet WCAG 2.1 AA on every screen.\n\nCovers: REQ-046\n\n## Notes\nIgnore shortcuts while a modifier key (Cmd/Ctrl/Alt) is held so browser shortcuts keep working.\n\nPlan key: E04-S04 \u00b7 Dream: limit-flash",
+  "dependencies": [
+    "TASK-4.1"
+  ],
+  "dependencyGraph": {
+    "root": "TASK-4.4",
+    "nodes": [
+      {
+        "id": "TASK-4.4",
+        "title": "Answer a Basic card with number keys",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": 0,
+        "dependentDepth": 0
+      },
+      {
+        "id": "TASK-1.1",
+        "title": "Bootstrap a self-checking project with CI",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 3,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.2",
+        "title": "Read any chart cell from the bundled full-ring chart",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 4,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.3",
+        "title": "Compute every hand's tier from the chart",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 3,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.4",
+        "title": "Grade a Basic tier answer",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 2,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.5",
+        "title": "Provide one seeded random source for every random choice",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 2,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-2.1",
+        "title": "Open Home and start a Basic drill",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 2,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-4",
+        "title": "Drill Basic: name the tier",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 1
+      },
+      {
+        "id": "TASK-4.1",
+        "title": "Deal one Basic card with five tier answers",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 1,
+        "dependentDepth": null
+      }
+    ],
+    "edges": [
+      {
+        "from": "TASK-1.2",
+        "to": "TASK-1.1"
+      },
+      {
+        "from": "TASK-1.3",
+        "to": "TASK-1.2"
+      },
+      {
+        "from": "TASK-1.4",
+        "to": "TASK-1.3"
+      },
+      {
+        "from": "TASK-1.5",
+        "to": "TASK-1.1"
+      },
+      {
+        "from": "TASK-2.1",
+        "to": "TASK-1.1"
+      },
+      {
+        "from": "TASK-4",
+        "to": "TASK-4.4"
+      },
+      {
+        "from": "TASK-4.1",
+        "to": "TASK-1.4"
+      },
+      {
+        "from": "TASK-4.1",
+        "to": "TASK-1.5"
+      },
+      {
+        "from": "TASK-4.1",
+        "to": "TASK-2.1"
+      },
+      {
+        "from": "TASK-4.4",
+        "to": "TASK-4.1"
+      }
+    ]
+  },
+  "readiness": {
+    "isReady": true,
+    "isBlocked": false,
+    "blockingDependencies": [],
+    "missingDependencies": []
+  },
+  "documentation": [
+    "doc-1",
+    "doc-2"
+  ],
+  "subtasks": [],
+  "acceptanceCriteria": [
+    {
+      "index": 1,
+      "text": "Given a Basic card is waiting for an answer, When the learner presses 1, 2, 3, 4 or 5, Then Premium, Strong, Playable, Speculative or Trash respectively is picked and graded [REQ-046.3]",
+      "checked": false
+    },
+    {
+      "index": 2,
+      "text": "Given a Basic card is shown, When the learner reads the answer buttons, Then each shows its shortcut: 1 Premium, 2 Strong, 3 Playable, 4 Speculative, 5 Trash [REQ-046.3]",
+      "checked": false
+    },
+    {
+      "index": 3,
+      "text": "Given a Basic card is waiting for an answer, When the learner presses 0, 6 or F, Then no answer is picked and the card is unchanged [REQ-046.3]",
+      "checked": false
+    },
+    {
+      "index": 4,
+      "text": "Given a keyboard-only learner on the Basic drill screen, When they Tab to each answer and press Enter or Space, Then that tier is picked, and every control on the screen is reachable with a visible focus indicator [REQ-046.3]",
+      "checked": false
+    },
+    {
+      "index": 5,
+      "text": "Given the feedback is shown, When the learner presses Enter or Space while Ctrl, Cmd or Alt is held, Then no new card is dealt and the key's default browser action is not prevented",
+      "checked": false
+    }
+  ],
+  "definitionOfDone": [
+    {
+      "index": 1,
+      "text": "All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI",
+      "checked": false
+    },
+    {
+      "index": 2,
+      "text": "Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]",
+      "checked": false
+    },
+    {
+      "index": 3,
+      "text": "Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]",
+      "checked": false
+    },
+    {
+      "index": 4,
+      "text": "Every new or changed screen passes the axe scan with zero violations [REQ-046.1]",
+      "checked": false
+    },
+    {
+      "index": 5,
+      "text": "Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 \u00d7 667; no story adds its own e2e for these checks [REQ-047.2]",
+      "checked": false
+    },
+    {
+      "index": 6,
+      "text": "No new request to another origin is added [REQ-049.1]",
+      "checked": false
+    },
+    {
+      "index": 7,
+      "text": "README or docs updated when a command, setting or behaviour visible to the user changes",
+      "checked": false
+    },
+    {
+      "index": 8,
+      "text": "Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 \u00d7 44 CSS px in the shared layout sweep [REQ-046.4]",
+      "checked": false
+    }
+  ],
+  "implementationPlan": null,
+  "implementationNotes": "AC#13 added from TASK-6.1 follow-up (judge J-1-01: modifier+Enter/Space also continues and swallows browser shortcuts; fix at src/ui/Feedback.tsx; doc-14).",
+  "comments": [],
+  "finalSummary": null
+}

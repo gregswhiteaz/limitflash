@@ -1,10 +1,11 @@
 ---
 id: TASK-4.4
 title: Answer a Basic card with number keys
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T09:24:00Z'
+updated_date: '2026-12-07T23:03:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -60,8 +61,20 @@ Plan key: E04-S04 · Dream: limit-flash
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
 
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. src/ui/keys.ts hasCommandModifier; TierAnswers listens for 1-5 (no repeat/IME/modifiers), badges via CSS ::before, aria-label + aria-keyshortcuts
+2. Feedback Enter/Space modifier guard (AC#5); lesson practice gets the same (A-1)
+3. Acceptance tests, appended keyboard-only sweep state, README; gates
+
+Full spec: doit/TASK-4.4/spec.md
+<!-- SECTION:PLAN:END -->
+
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
 AC#13 added from TASK-6.1 follow-up (judge J-1-01: modifier+Enter/Space also continues and swallows browser shortcuts; fix at src/ui/Feedback.tsx; doc-14).
+
+Autopilot: Q-1..Q-2 auto-accepted (recommended), see doit/TASK-4.4/qa.md.
 <!-- SECTION:NOTES:END -->
