@@ -1,0 +1,69 @@
+{
+ "round": 2,
+ "test_suite": {
+  "command": "npm run lint && npm run typecheck && npm test; npx playwright test",
+  "result": "PASS",
+  "passed": 1286,
+  "failed": 0,
+  "notes": "Lint, typecheck and Prettier are clean. Vitest: 176 files and 786 tests pass (one more than round 1). Coverage is 99.2% statements and 96.92% branches. Playwright full suite: 500 passed, 28 skipped (slow opt-in), 0 failed. The acceptance file has 7 tests, all passing."
+ },
+ "end_to_end": {
+  "command": "npm run build && vite preview --port 4173; Basic drill (deck) and lesson 1 practice driven by real keystrokes and clicks in Chromium and WebKit",
+  "result": "PASS",
+  "expected": "On the Basic feedback, Ctrl, Alt and Cmd with Space or Enter deal nothing and the keydown is not prevented, both with Continue focused and with focus on the body. Plain Space and Enter, a mouse click and a modified pointer click on Continue still continue. Round-1 behaviour (1-5 including the numpad, badges, 0/6/F ignored, Tab and focus ring, lesson practice answering once, axe 0, fit at 320) is unchanged.",
+  "actual": "All of it matches in both engines. Real Control/Alt/Meta+Space and +Enter keystrokes with Continue focused and with the body focused leave the feedback and cards unchanged, and a window-level listener sees defaultPrevented=false for every one. Held (repeat) versions are not prevented either. Plain Space and Enter, on Continue and on the body, deal a new card. A mouse click continues. Ctrl+, Alt+ and Meta+pointer clicks (detail 1) continue, while keyboard clicks (detail 0) carrying a modifier do not. One note: in Chromium on macOS, a real Ctrl+click on Continue is a secondary click. It fires mousedown, contextmenu and mouseup but no click event, so it does not continue. That is the platform's Ctrl+click-as-right-click behaviour, which this change does not touch. WebKit's Ctrl+click and Chromium's Meta+click do continue. The round-1 regression run passes 61 checks in each engine, including the 3 Space cases that failed in round 1. The only remaining miss is a known artefact of my own check: when Tab wraps, focus lands on the document body, and the check matches the body by its text."
+ },
+ "integrity": {
+  "result": "PASS",
+  "notes": "doit.py test-integrity TASK-4.4 exits 0 with no output. The round-2 product diff is one line in Feedback.onSectionClick: return when detail === 0 and hasCommandModifier(event). It is generic and has no test-input recognition or hard-coded values. The full diff since ba0e3fd (keys.ts, the TierAnswers listener and the Feedback keydown guard) was reviewed again. There is no special-casing, no mocking of the unit under test and no overridden equality. Mutation check: with the new guard line removed in a scratch worktree, the new acceptance test fails ('Ctrl, Cmd or Alt with Space on the focused Continue\u2026') and the other 6 pass, so the new test can fail."
+ },
+ "items": [
+  {
+   "spec": "SPEC-01",
+   "result": "PASS",
+   "evidence": "The acceptance test passes. Stream-mode holdout (vitest, 3/3) passes. Browser regression in Chromium and WebKit: 10 alternating top-row and numpad presses in deck mode pick and grade the right tier and advance the progress."
+  },
+  {
+   "spec": "SPEC-02",
+   "result": "PASS",
+   "evidence": "The acceptance test passes. In both browsers, the ::before content is \"1\"..\"5\", aria-keyshortcuts is 1..5 and textContent is exactly the tier name."
+  },
+  {
+   "spec": "SPEC-03",
+   "result": "PASS",
+   "evidence": "The acceptance test passes. In both browsers, 0, 6, f, F and Shift+F do nothing. Ctrl/Alt/Meta+1 is neither answered nor prevented, and progress stays 0 / 20. The holdout edge cases still pass."
+  },
+  {
+   "spec": "SPEC-04",
+   "result": "PASS",
+   "evidence": "Both acceptance tests pass: the body-dispatch test and the new focused-Continue test. In Chromium and WebKit, with Continue focused and with the body focused, real Control+Space, Alt+Space, Meta+Space, Control+Enter, Alt+Enter and Meta+Enter each keep the feedback and the cards. A window bubble listener sees defaultPrevented=false for every one, and the repeat variants are not prevented (24/24 per engine). Plain Space and Enter on Continue and on the body continue, and so does a mouse click. A dispatched modifier click with detail 1 continues and one with detail 0 does not (6/6 per engine). Playwright Ctrl+click continues in WebKit. In Chromium/macOS a real Ctrl+click fires contextmenu and no click event (platform secondary click), so it does not continue. That is outside this change and the spec. Meta+click continues in Chromium. J-1-01 is resolved."
+  },
+  {
+   "spec": "SPEC-05",
+   "result": "PASS",
+   "evidence": "The acceptance test passes. Browser, with a fresh context: lesson 1, then Start practice, then '3' and '1' gives Your pick Playable, exactly one stored answer record ('playable') and a single feedback, in both engines."
+  },
+  {
+   "spec": "SPEC-06",
+   "result": "PASS",
+   "evidence": "The acceptance test passes. In both browsers, Enter on a focused Speculative and Space on a focused Strong pick those tiers."
+  },
+  {
+   "spec": "SPEC-07",
+   "result": "PASS",
+   "evidence": "In the full Playwright run (500 passed, 0 failed), the 'Basic drill, keyboard only' sweep state passes in all projects. Holdout: Tab reaches Back to Home, End deck and the 5 answers with an outline 'auto' ring. axe reports 0 violations on the card and the feedback at 320, the buttons fit with no horizontal scroll, and the badge does not overlap the label."
+  },
+  {
+   "spec": "SPEC-08",
+   "result": "PASS",
+   "evidence": "grep -c gives 2, not the literal 1, because the phrase already existed in the Tiers paragraph (same as round 1). The new sentence after 'never delayed.' describes the shortcuts and the Ctrl/Cmd/Alt exemption. The behaviour is met."
+  },
+  {
+   "spec": "SPEC-09",
+   "result": "PASS",
+   "evidence": "npm run lint, npm run typecheck and npm test all exit 0, with 786 tests and coverage at 99.2/96.92."
+  }
+ ],
+ "findings": [],
+ "summary": "J-1-01 is fixed. In real Chromium and WebKit keystrokes, Ctrl/Alt/Cmd with Space or Enter on the Basic feedback deal nothing and are not prevented, with Continue focused and with the body focused. Plain Space/Enter, a mouse click and modified pointer clicks still continue. The new acceptance test fails without the fix. The other items show no regression. Unit tests (786) and e2e (500) are green. Integrity is clean."
+}

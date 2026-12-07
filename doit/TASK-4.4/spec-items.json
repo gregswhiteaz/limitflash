@@ -21,7 +21,7 @@
     "id": "SPEC-04",
     "verifies": "AC#5",
     "verification": "acceptance `src/ui/BasicDrill.keys.acceptance.test.tsx::Ctrl, Cmd or Alt with Enter or Space on the feedback deals nothing and is not prevented`",
-    "status": "fail"
+    "status": "pass"
   },
   {
     "id": "SPEC-05",
