@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T20:07:00Z'
+updated_date: '2026-12-07T20:13:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -75,4 +75,6 @@ Full spec: doit/TASK-7.13/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Autopilot: no ask items.
+
+Build: useDeckRun size = options.deckSize ?? useSettings().deckSize at mount; acceptance AC#1-4, 2 unit tests, one additive sweep state, README; gate PASS.
 <!-- SECTION:NOTES:END -->

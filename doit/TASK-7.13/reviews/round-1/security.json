@@ -1,0 +1,1 @@
+{"skipped": true, "reason": "reads an already-validated in-memory settings snapshot at deck start; no new storage read/write paths, network, URL parsing or HTML rendering", "findings": []}

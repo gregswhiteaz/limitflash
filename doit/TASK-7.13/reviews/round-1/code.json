@@ -1,0 +1,13 @@
+{"reviewer":"code","round":1,
+"rubric":[
+{"item":"SPEC-01 correctness","result":"pass"},{"item":"SPEC-01 test strength","result":"pass"},
+{"item":"SPEC-02 correctness","result":"pass"},{"item":"SPEC-02 test strength","result":"pass"},
+{"item":"SPEC-03 correctness","result":"pass"},{"item":"SPEC-03 test strength","result":"pass"},
+{"item":"SPEC-04 correctness","result":"pass"},{"item":"SPEC-04 test strength","result":"pass"},
+{"item":"SPEC-05 correctness","result":"pass"},{"item":"SPEC-05 test strength","result":"pass"},
+{"item":"SPEC-06 correctness","result":"pass"},{"item":"SPEC-06 test strength","result":"pass"},
+{"item":"SPEC-07 sweep additive","result":"pass"},{"item":"SPEC-09 README","result":"pass"},
+{"item":"scope","result":"pass"},{"item":"concision","result":"pass"},{"item":"clarity","result":"pass"}],
+"findings":[
+{"fingerprint":"README.md:long-lines","severity":"NIT","file":"README.md","line":69,"issue":"Edited README lines are longer than the surrounding wrap width.","evidence":"Prettier passes (lint gate PASS), so only cosmetic.","fix":"Optionally rewrap."}],
+"summary":"deck-run.ts reads useSettings() and uses it only as the deckSize default. start() runs only in the useState initializer, so the size is fixed per mount and re-renders do not change it. SPEC-05 proves this by calling setDeckSize(30) while the deck stays mounted, then expecting 1 / 20 and record size 20. A resumed deck takes record and cards from resume, so it keeps its stored size. SPEC-03 confirms this with 3 / 20 after switching to 30. Another deck remounts and reads the new size (0 / 30, with two deck records of sizes 20 and 30). SPEC-02 checks the 50-card, 40-due case: the first 30 keys are the 30 oldest-due, and none of the last 20 is due. SPEC-04 checks 31 cards, the retry order from playedCards, and 31 stored answers. The layout sweep diff is +20/-0, and the deck-drill.test.tsx diff is +50/-0 beyond one import line (still additions only). Gates pass, with no new e2e file. The spec's 420-line budget holds at 400."}
