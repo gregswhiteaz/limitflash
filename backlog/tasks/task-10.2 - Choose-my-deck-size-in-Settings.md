@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T19:44:00Z'
+updated_date: '2026-12-07T19:51:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -77,4 +77,6 @@ Full spec: doit/TASK-10.2/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Autopilot: Q-1..Q-2 auto-accepted (recommended), see doit/TASK-10.2/qa.md. Home-list locked tests re-pinned under owners.
+
+Build: stored-settings.tsx (StoredSettingsProvider/useSettings over existing settings slot), Settings screen as Home entry 7 (Deck size radios), home-list re-pins (9 files, none dropped), two additive sweep states incl. relaunch, README; gate PASS.
 <!-- SECTION:NOTES:END -->

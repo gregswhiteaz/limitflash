@@ -1,0 +1,1 @@
+{"reviewer":"security","round":1,"findings":[],"summary":"No reachable issues. Stored settings are validated by parseSettings (strict keys, allow-listed values) before use; write path stores only allow-listed deckSize plus the existing timer; values render only as React text, with no raw-HTML sinks; write failures are logged without leaking data."}
