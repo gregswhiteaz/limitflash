@@ -1,6 +1,6 @@
 {
   "task": "TASK-8.3",
-  "stage": "build",
+  "stage": "done",
   "branch": "doit/TASK-8.3",
   "base_commit": "780c424ae75ac93967f047b03ec0d58044ddf3a7",
   "started": "2026-12-07T07:40:52",
@@ -8,8 +8,8 @@
   "judge_round": 1,
   "sendbacks": 0,
   "gate_runs": 2,
-  "questions": 0,
-  "assumptions": 0,
+  "questions": 1,
+  "assumptions": 3,
   "escalations": 0,
   "item_failures": {
     "SPEC-01": 0,
@@ -953,5 +953,6 @@
   },
   "judge_results": {
     "1": "PASS"
-  }
+  },
+  "doc_id": "doc-74"
 }

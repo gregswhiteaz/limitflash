@@ -1,7 +1,7 @@
 ---
 id: TASK-8.3
 title: Read the chart's justification for a spot
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
@@ -16,6 +16,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-74
 parent_task_id: TASK-8
 priority: high
 type: feature
@@ -74,3 +75,9 @@ Autopilot: Q-1 auto-accepted (recommended), see doit/TASK-8.3/qa.md. Data verifi
 
 Build: ChartSpot.justification + parse check + spotJustification, 'Why this range' section under the grid (Q-1), tests, one sweep state (pure additions incl. 2 imports and a constant), README; gate PASS.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Chart screen now shows the spot's justification from full-ring.json under the grid, headed "Why this range"; the parser keeps and validates `justification`, with a `spotJustification` lookup. Verified: judge r1 PASS 6/6, e2e in Chromium and WebKit, all 47 spots match the raw JSON, axe 0 violations. Review: 1 NIT. Assumptions to review: A-1 no aria-live, A-2 single paragraph, A-3 simple styling. No follow-ups.
+<!-- SECTION:FINAL_SUMMARY:END -->
