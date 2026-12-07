@@ -1,0 +1,84 @@
+{
+  "round": 1,
+  "test_suite": {
+    "command": "npm test",
+    "result": "PASS",
+    "passed": 707,
+    "failed": 0,
+    "notes": "160 test files; coverage thresholds met; lint and typecheck clean"
+  },
+  "end_to_end": {
+    "command": "npm run build && npm run preview (port 4173), Playwright holdout in Chromium and WebKit",
+    "result": "PASS",
+    "expected": "Fresh install empty state and zero totals; real Basic deck finished \u2192 one point at summary accuracy without reload; 35 seeded finished + discarded + in-progress \u2192 last 30 in order matching independent calc; malformed deck records ignored; axe 0 violations; no h-scroll at 320",
+    "actual": "All observed in both browsers: empty text + 'Cards answered: 0' + 'Decks finished: 0'; played deck (25 cards incl. retries) \u2192 'Deck 1' = summary percent, totals updated in-session and after reload; 35-deck seed rows equal independent calc, decks finished 35; malformed records skipped, no page errors; axe 0 violations; scrollWidth \u2264 320 at 320 px"
+  },
+  "integrity": {
+    "result": "PASS",
+    "notes": "test-integrity exit 0; diff reviewed: no special-casing of test inputs, no hard-coded expected values, no mocks of the unit under test; locked Progress acceptance files byte-identical; sweep change additive (dynamic import of seedDecks to avoid touching the import block, matches review MINOR, not a defect)"
+  },
+  "items": [
+    {
+      "spec": "SPEC-01",
+      "result": "PASS",
+      "evidence": "deck-history acceptance 'the chart holds the 30 most recently started finished decks, oldest first' passes; asserts slots 30, ordered deckIds of decks 6..35 from a shuffled input, first/last percents. Holdout in Chromium+WebKit: 35 finished decks seeded in shuffled order with startedAt ties broken by id, plus a discarded and an in-progress deck \u2192 Progress table rows equal an independent calculation from the seeded records exactly, 30 slots (first circle x=40, last x=312, x ascending)."
+    },
+    {
+      "spec": "SPEC-02",
+      "result": "PASS",
+      "evidence": "Acceptance test passes and asserts ['80.0%','90.0%','100.0%'] from out-of-order input. Holdout: per-deck percents in the 35-deck seed match independent per-deck correct/answered in start order."
+    },
+    {
+      "spec": "SPEC-03",
+      "result": "PASS",
+      "evidence": "Acceptance test passes, compares the point to formatPercent(summarizeDeck(records).accuracy) with a retry W present. Holdout: a real Basic deck played to the end in the browser; Progress row 'Deck 1' equals the summary's Accuracy percent (60.0% Chromium, 55.0% WebKit runs), retry answers in seeded data are left out of points."
+    },
+    {
+      "spec": "SPEC-04",
+      "result": "PASS",
+      "evidence": "Acceptance test passes. Holdout: seeded discarded and in-progress decks (with answers) plot nothing; decks-finished reads 35 (finished only)."
+    },
+    {
+      "spec": "SPEC-05",
+      "result": "PASS",
+      "evidence": "Acceptance test passes (128 answers \u2192 120). Holdout: cards-answered equals the independent count of non-retry, non-lesson answers, including answers of discarded/in-progress decks and of a deck id with no deck record; in the played deck it equals summary Correct+Acceptable+Wrong."
+    },
+    {
+      "spec": "SPEC-06",
+      "result": "PASS",
+      "evidence": "Acceptance test passes. Holdout on fresh install (Chromium+WebKit): 'Finish a deck to see its accuracy here.', 'Cards answered: 0', 'Decks finished: 0', no SVG; Decks h2 after Levels."
+    },
+    {
+      "spec": "SPEC-07",
+      "result": "PASS",
+      "evidence": "Progress.decks acceptance passes with substantive assertions for AC#1\u2013AC#6 and the h2 order. Holdout end-to-end through the built app matches all of these in both browsers."
+    },
+    {
+      "spec": "SPEC-08",
+      "result": "PASS",
+      "evidence": "deck-history.test 'deck history edges' passes (16 assertions). Holdout boundaries: isDeckRecord rejects null, array, empty id, size 0/1.5, endedAt -1, NaN startedAt; accepts in-progress/discarded; deckRecordsFrom keeps valid in order; exactly 30 \u2192 30 points; custom limit picks the newest; acceptable counts as answered; input not mutated. All pass."
+    },
+    {
+      "spec": "SPEC-09",
+      "result": "PASS",
+      "evidence": "Progress.decks.test passes: geometry (176,72) single point no polyline; (40,8),(176,136),(312,72) polyline; in-session BasicDrill End deck updates totals without remount; invalid record skipped. Holdout: in a real browser, a deck played to the end shows its point on Progress without reload, and survives reload; 7 kinds of malformed deck records seeded into IndexedDB are ignored (decks-finished 1, one row 50.0%), Progress renders, no page errors, axe clean. In the 35-deck seed the empty finished deck in the window keeps its slot with no point (29 circles, one polyline)."
+    },
+    {
+      "spec": "SPEC-10",
+      "result": "PASS",
+      "evidence": "CI run 47875974701 at 988a318 success; log shows 'Progress with 30 finished decks passes the layout sweep' passed in all 6 projects (chromium/webkit \u00d7 375x667, 390x844, 1280x800); sweep loop runs axe, touch targets, origin check and expectNoHorizontalScroll over SWEEP_WIDTHS incl. 320; 'Progress with seeded history' still passes. Sweep diff is additive only (no removed lines). Holdout: scrollWidth \u2264 viewport at 320 and 1440 with 29 points/hidden table in both browsers; axe 0 violations on empty, populated and malformed states; only the app origin requested during the played deck. The recorded div.deck-points wrapper deviation is sound: it only clips the visually hidden table's min-content width, the table stays in the accessibility tree and axe is clean."
+    },
+    {
+      "spec": "SPEC-11",
+      "result": "PASS",
+      "evidence": "npm test: 160 files, 707 tests passed, coverage all files 99.15% lines, core/deck 100% lines; lint (eslint+prettier) clean; typecheck clean. The four locked Progress acceptance files are unchanged vs base and pass; test-integrity exit 0."
+    },
+    {
+      "spec": "SPEC-12",
+      "result": "PASS",
+      "evidence": "grep finds 'Decks finished' at README.md:240; paragraph covers Cards answered (retry/lesson excluded, discarded decks count), Decks finished, last-30 chart oldest to newest computed like the summary, no point for 0 answers, empty text, screen-reader table."
+    }
+  ],
+  "findings": [],
+  "summary": "All 12 SPEC items PASS. Suite 707/707, lint/typecheck clean, CI sweep state green in all 6 projects including the 320 px width check, holdout end-to-end passes in Chromium and WebKit. No blocking findings."
+}
