@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T16:13:00Z'
+updated_date: '2026-12-07T23:46:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -84,6 +84,8 @@ Autopilot: Q-1 auto-accepted (recommended, option A), see doit/TASK-6.7/qa.md; 8
 Build: TierGrid compact prop, Basic feedback hides hole cards and shows compact tier grid with hand highlighted below Continue, re-pin in BasicDrill.feedback.test.tsx, sweep state (tallest 626.4/667 on macOS), README; gate PASS.
 
 Follow-up: created TASK-6.13 (compact highlight covers the 8 px hand text, J-1-01).
+
+Locked sweep check re-pinned by TASK-6.13 Q-1 (auto-accepted): below 560 px the dealt cell is marked by two 3px bars (no outline); ring kept at 1280; no assertion dropped.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

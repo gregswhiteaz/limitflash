@@ -1124,6 +1124,12 @@
       "event": "unlock",
       "file": "src/ui/BasicDrill.keys.acceptance.test.tsx",
       "reason": "Judge J-1-01: add a test pressing modifier+Space with Continue focused (strengthen only)"
+    },
+    {
+      "t": "2026-12-07T16:46:30",
+      "event": "unlock",
+      "file": "e2e/layout-sweep.spec.ts",
+      "reason": "TASK-6.13 Q-1 (auto-accepted): re-pin TASK-6.7 compact-grid marker check below 560px to bars/no outline (nothing dropped) + one appended state"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-4.4",
@@ -1141,6 +1147,8 @@
       "judge r1"
     ]
   },
-  "relock_pending": [],
+  "relock_pending": [
+    "e2e/layout-sweep.spec.ts"
+  ],
   "doc_id": "doc-92"
 }

@@ -1022,6 +1022,12 @@
       "event": "unlock",
       "file": "e2e/layout-sweep.spec.ts",
       "reason": "TASK-4.4: one appended sweep state (Basic drill, keyboard only); additive"
+    },
+    {
+      "t": "2026-12-07T16:46:29",
+      "event": "unlock",
+      "file": "e2e/layout-sweep.spec.ts",
+      "reason": "TASK-6.13 Q-1 (auto-accepted): re-pin TASK-6.7 compact-grid marker check below 560px to bars/no outline (nothing dropped) + one appended state"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-8.2",
@@ -1034,6 +1040,7 @@
   },
   "doc_id": "doc-73",
   "relock_pending": [
+    "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
