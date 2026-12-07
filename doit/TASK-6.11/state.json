@@ -654,7 +654,14 @@
       "skips": 0
     }
   },
-  "history": [],
+  "history": [
+    {
+      "t": "2026-12-07T00:34:35",
+      "event": "unlock",
+      "file": "e2e/continue-double-tap.spec.ts",
+      "reason": "TASK-7.15: deals re-pinned to deck cards 0-1"
+    }
+  ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-6.11",
   "spec_sha256": "ac0f98ecd544ea64b985cab5f3e54bcf46a98d4f6419d4dc7c7c5c57caf50bb9",
   "review_findings": {
@@ -663,5 +670,8 @@
   "judge_results": {
     "1": "PASS"
   },
-  "doc_id": "doc-51"
+  "doc_id": "doc-51",
+  "relock_pending": [
+    "e2e/continue-double-tap.spec.ts"
+  ]
 }

@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T04:36:00Z'
+updated_date: '2026-12-07T07:34:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -88,6 +88,8 @@ Follow-ups (Step 6a): none.
 TASK-6.10 Q-1 (auto-accepted): e2e/basic-drill-seed.spec.ts gains test.setTimeout(60_000) because the Feedback tap guard slows its 30 Continue clicks; no assertion changed.
 
 TASK-6.11 Q-1 (auto-accepted): locked e2e click(s) right after Continue switched to press('Enter') so the answer tap guard adds no CI time; no assertion changed.
+
+TASK-7.15 (auto-accepted): locked e2e re-pinned to deck-order expected values (drill routes now deal 20-card decks); no assertion removed.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

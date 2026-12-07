@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-07T03:56:00Z'
-updated_date: '2026-12-07T04:20:00Z'
+updated_date: '2026-12-07T07:34:00Z'
 labels:
   - follow-up
   - dream-limit-flash
@@ -55,6 +55,8 @@ Full spec: doit/TASK-6.10/spec.md
 Build: 500 ms tap guard in Feedback (data-tap-guard + pointer-events:none; pointer clicks ignored, keyboard/programmatic not); component tests for Basic/Advanced/lesson; one e2e dblclick check; basic-drill-seed timeout (Q-1); README; gate PASS. Recorded deviation: SPEC-03 checks deal 2 by its action line and legal answers (no separate seat/situation field). Cost: basic-drill-seed e2e now ~27 s per browser (was ~4 s).
 
 Follow-up created: TASK-6.11 (double-tap on Continue answers the next card).
+
+TASK-7.15 (auto-accepted): locked e2e re-pinned to deck-order expected values (drill routes now deal 20-card decks); no assertion removed.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

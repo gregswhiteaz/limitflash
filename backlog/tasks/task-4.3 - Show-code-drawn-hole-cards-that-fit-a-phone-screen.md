@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T21:00:00Z'
+updated_date: '2026-12-07T07:34:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -83,6 +83,8 @@ Builder BLOCKED (locked BasicDrill.test.tsx:125 forbids svg; spec draws SVG card
 Build: TLH card art + PlayingCard (SVG, 90x126), Basic drill uses it, SVG file snapshot of As Kh, one e2e journey, expectDrillCardFits at project viewport, README; BasicDrill.test.tsx:125 edited per Q-3; gate PASS
 
 Follow-ups (Step 6a): none. User visual approval of src/ui/cards/__snapshots__/hole-cards-As-Kh.svg pending (see doc-30).
+
+TASK-7.15 (auto-accepted): locked e2e re-pinned to deck-order expected values (drill routes now deal 20-card decks); no assertion removed.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

@@ -1,0 +1,128 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1",
+    "verification": "acceptance `src/ui/deck-drill.acceptance.test.tsx::starting an Advanced or a Basic drill stores a deck record with its id, mode, size 20, start time, no end time and status in-progress`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#2",
+    "verification": "acceptance `src/ui/deck-drill.acceptance.test.tsx::an answer record holding the deck id is stored before its feedback renders`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#3",
+    "verification": "acceptance `src/ui/deck-drill.acceptance.test.tsx::three answered cards are still stored with the deck id after the page closes`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#1, AC#2, AC#3, DoD#6",
+    "verification": "acceptance `e2e/deck-storage.spec.ts::a Basic deck stores its record and each answer before the feedback, and 3 answers survive closing the page`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#4",
+    "verification": "acceptance `src/ui/deck-drill.acceptance.test.tsx::one more Correct level-1 answer in the session unlocks level 2 for the next Advanced deck`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "AC#1, AC#3",
+    "verification": "unit `src/core/deck/deck-record.test.ts`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-07",
+    "verifies": "AC#3",
+    "verification": "unit `src/ui/deck-drill.test.tsx::the unfinished-deck slot holds the 20 cards and the count answered`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-08",
+    "verifies": "AC#1, AC#4",
+    "verification": "unit `src/ui/deck-drill.test.tsx::Continue after the 20th card starts a new deck built from the refreshed schedules`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-09",
+    "verifies": "AC#2",
+    "verification": "unit `src/ui/deck-drill.test.tsx::a rejected write is logged and the deck goes on`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-10",
+    "verifies": "AC#2",
+    "verification": "unit `src/ui/deck-drill.test.tsx::a second answer while the first is saving is ignored`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-11",
+    "verifies": "AC#4, DoD#1",
+    "verification": "unit `src/core/schedule/schedules-from.test.ts`; unit `src/ui/deck-drill.test.tsx::only valid stored schedules feed the deck`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-12",
+    "verifies": "AC#4",
+    "verification": "unit `src/ui/deck-drill.test.tsx::a card answered Wrong is due first in the next deck of the session`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-13",
+    "verifies": "AC#1",
+    "verification": "unit `src/storage/decks.test.ts`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-14",
+    "verifies": "AC#2",
+    "verification": "unit `src/storage/store-answer.test.ts::storeSchedule moves the card's schedule without adding a record`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-15",
+    "verifies": "DoD#1",
+    "verification": "unit `src/ui/deck-drill.test.tsx::test-hook drills deal the seeded stream and write nothing`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-16",
+    "verifies": "DoD#1",
+    "verification": "command `npx playwright test e2e/basic-drill-seed.spec.ts e2e/feedback-double-tap.spec.ts e2e/continue-double-tap.spec.ts e2e/hole-cards.spec.ts`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-17",
+    "verifies": "DoD#1",
+    "verification": "command `npm test && npm run e2e`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-18",
+    "verifies": "DoD#2",
+    "verification": "command `npm run lint && npm run typecheck`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-19",
+    "verifies": "DoD#3",
+    "verification": "command `npm test`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-20",
+    "verifies": "DoD#4, DoD#5, DoD#8",
+    "verification": "command `npx playwright test e2e/layout-sweep.spec.ts`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-21",
+    "verifies": "DoD#7",
+    "verification": "command `grep -n \"unfinished-deck slot\" README.md && npx vitest run tests/readme.test.ts`",
+    "status": "pending"
+  }
+]

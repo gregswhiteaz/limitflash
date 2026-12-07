@@ -370,6 +370,12 @@
       "event": "unlock",
       "file": "e2e/basic-drill-seed.spec.ts",
       "reason": "TASK-6.11 Q-1: answer and Continue via press('Enter') at :42/:44 so the continue guard adds no CI time; no assertion change"
+    },
+    {
+      "t": "2026-12-07T00:34:35",
+      "event": "unlock",
+      "file": "e2e/basic-drill-seed.spec.ts",
+      "reason": "TASK-7.15: drill routes deal decks; expected codes re-pinned to deck order, CARD_COUNT kept"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-4.2",
@@ -382,6 +388,7 @@
   },
   "doc_id": "doc-29",
   "relock_pending": [
+    "e2e/basic-drill-seed.spec.ts",
     "e2e/basic-drill-seed.spec.ts",
     "e2e/basic-drill-seed.spec.ts"
   ]

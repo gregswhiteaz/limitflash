@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-07T04:19:00Z'
-updated_date: '2026-12-07T04:47:00Z'
+updated_date: '2026-12-07T07:34:00Z'
 labels:
   - follow-up
   - dream-limit-flash
@@ -57,6 +57,8 @@ AC#3: confirmed in Chromium and WebKit (60 cards each at 375x667, 390x844, 1280x
 Build: useTapGuard hook; Basic/lesson answers guarded 500 ms after each Continue, Advanced guarded per card; unit tests + one e2e (Chromium/WebKit); locked e2e re-pinned to press('Enter') (Q-1); README; gate PASS. e2e cost: basic-drill-seed 26.9/28.3 s -> 0.85/1.7 s; new spec 2.1/2.8 s; full suite 38.9 -> 37.7 s.
 
 AC#3: Advanced drill is not affected today (Continue never overlaps next card's answers, gap >= 104 px, 65 px at 320x568); guarded anyway and pinned by a unit test. Follow-up for Learn -> Start practice double-click: TASK-6.12.
+
+TASK-7.15 (auto-accepted): locked e2e re-pinned to deck-order expected values (drill routes now deal 20-card decks); no assertion removed.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

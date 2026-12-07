@@ -378,6 +378,12 @@
       "event": "unlock",
       "file": "e2e/hole-cards.spec.ts",
       "reason": "review r1 MAJOR: strengthen-only, append a negative 1280x800 probe for expectDrillCardFits' project-viewport branch to the end of the existing journey"
+    },
+    {
+      "t": "2026-12-07T00:34:35",
+      "event": "unlock",
+      "file": "e2e/hole-cards.spec.ts",
+      "reason": "TASK-7.15: time offset re-pinned so deck card 0 is As Kh"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-4.3",
@@ -391,7 +397,9 @@
       "review r1"
     ]
   },
-  "relock_pending": [],
+  "relock_pending": [
+    "e2e/hole-cards.spec.ts"
+  ],
   "judge_results": {
     "1": "PASS"
   },
