@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T00:23:00Z'
+updated_date: '2026-12-07T00:26:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -76,4 +76,6 @@ Full spec: doit/TASK-5.5/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 From TASK-5.4 spec: blind-defence and blind-defence-early are the last unbuilt situations. The unbuilt-situation assertions (src/core/deal/advanced-card.test.ts:123-125, locked by TASK-5.8, plus the unbuilt lists in advanced-card-raise-rules, -reraise-rules and -limpers-rules tests) will have nothing left to point at; plan a re-pin to another error path (e.g. an excluded spot) without dropping any check.
+
+Build: blind-defence(-early) stories via blindDefenceStory; exhaustive switch retires 'No prior action yet'; TASK-5.8 assertion re-pinned (Q-2); unbuilt lists re-pinned to non-blind seats; README; gate PASS
 <!-- SECTION:NOTES:END -->
