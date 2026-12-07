@@ -726,6 +726,17 @@ button:disabled {
   }
 }
 
+/* The learner's hand below 560 px (TASK-6.13 Q-1): bars above and below the 8 px text, not a ring over it. */
+@media (max-width: 559px) {
+  .chart-grid.chart-grid-tiers-compact td[data-highlight] {
+    padding: 5px 0;
+    outline: none;
+    box-shadow:
+      inset 0 3px 0 var(--ink-dark),
+      inset 0 -3px 0 var(--ink-dark);
+  }
+}
+
 .chart-view-toggle {
   align-self: flex-end;
   min-width: 44px;

@@ -126,7 +126,8 @@ blue with a tick, Acceptable amber with a tilde, Wrong red with a cross. For a M
 never relies on colour alone.
 Once answered, the hole cards are hidden and the compact tier grid shows under the feedback (`TierGrid` with
 `compact` and `highlight`): each cell reads "<hand> <number>" on its tier colour (hand over number in 8 px text
-below 560 px wide, one line from 560 px), and the hand's cell is outlined and read as "<hand> <Tier>, your hand",
+below 560 px wide, one line from 560 px). Below 560 px the hand's cell is marked by dark bars above and below its
+text, and from 560 px it is outlined; it is read as "<hand> <Tier>, your hand",
 e.g. "AKo Premium, your hand". A tap on the grid does not continue. Lesson 1 practice shows the same grid.
 
 The Basic card set is `BASIC_CARD_SET` in `src/core/deal/basic-deal.ts`: the 169 hand classes, each

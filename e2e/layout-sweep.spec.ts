@@ -1972,14 +1972,23 @@ const SWEEP_STATES: readonly SweepState[] = [
             highlighted: td.hasAttribute('data-highlight'),
             style: style.outlineStyle,
             width: style.outlineWidth,
+            shadow: style.boxShadow,
           };
         }),
       );
-      for (const outline of outlines) {
-        if (outline.highlighted) {
+      // TASK-6.13 Q-1: below 560 px the marked cell has bars above and below its text, not the ring.
+      const narrow = (page.viewportSize()?.width ?? 0) < 560;
+      for (const { shadow, ...outline } of outlines) {
+        if (outline.highlighted && narrow) {
+          expect({ style: outline.style, shadow }, name).toEqual({
+            style: 'none',
+            shadow: 'rgb(20, 23, 28) 0px 3px 0px 0px inset, rgb(20, 23, 28) 0px -3px 0px 0px inset',
+          });
+        } else if (outline.highlighted) {
           expect(outline, name).toEqual({ highlighted: true, style: 'solid', width: '3px' });
         } else {
           expect(outline.style, name).toBe('none');
+          expect(shadow, name).toBe('none');
         }
       }
       const markers: readonly (readonly [string, string])[] = [
@@ -2327,6 +2336,126 @@ const SWEEP_STATES: readonly SweepState[] = [
 
       await page.keyboard.press('5');
       await expect(yourPick, name).toHaveText('Trash');
+    },
+  },
+  {
+    // TASK-6.13 AC#1, AC#2: the tallest Basic feedback (the TASK-6.7 fixture); the hand's text clears the marker.
+    name: 'Basic drill feedback tier grid, hand label clear of the marker',
+    drillCard: true,
+    open: async (page) => {
+      const tallest = SWEEP_STATES.find(
+        (s) =>
+          s.name ===
+          'Basic drill feedback with tier grid, storage notice, deck progress and End deck, longest reason',
+      );
+      if (!tallest) throw new Error('TASK-6.7 tier grid state not found');
+      await tallest.open(page);
+    },
+    check: async (page, name) => {
+      const hand = HAND_CLASSES.reduce((a, b) =>
+        basicReason(b).length > basicReason(a).length ? b : a,
+      );
+      await expect(page.locator('.chart-grid tbody td'), name).toHaveCount(169);
+
+      await page.addStyleTag({ content: 'html { filter: grayscale(1) }' });
+      const marked = await page.evaluate(() =>
+        [...document.querySelectorAll('.chart-grid tbody td')].flatMap((td) => {
+          const style = getComputedStyle(td);
+          return style.boxShadow === 'none' && style.outlineStyle === 'none'
+            ? []
+            : [
+                {
+                  hand: td.getAttribute('data-hand'),
+                  shadow: style.boxShadow,
+                  style: style.outlineStyle,
+                  width: style.outlineStyle === 'none' ? null : style.outlineWidth,
+                },
+              ];
+        }),
+      );
+      const width = page.viewportSize()?.width ?? 0;
+      expect(marked, `${name}: cells with a marker`).toEqual([
+        width < 560
+          ? {
+              hand,
+              shadow:
+                'rgb(20, 23, 28) 0px 3px 0px 0px inset, rgb(20, 23, 28) 0px -3px 0px 0px inset',
+              style: 'none',
+              width: null,
+            }
+          : { hand, shadow: 'none', style: 'solid', width: '3px' },
+      ]);
+
+      const original = page.viewportSize();
+      try {
+        for (const w of [320, 375]) {
+          await page.setViewportSize({ width: w, height: 667 });
+          const result = await page.evaluate(() => {
+            // §5: the marker's bands inside the cell, from the inset box-shadow bars and any outline ring.
+            const unclear = (td: Element, part: string): boolean => {
+              const text = td.querySelector(part)?.firstChild;
+              if (!text) return true;
+              const range = document.createRange();
+              range.selectNodeContents(text);
+              const t = range.getBoundingClientRect();
+              const c = td.getBoundingClientRect();
+              const style = getComputedStyle(td);
+              const bars = [
+                ...style.boxShadow.matchAll(/-?[\d.]+px (-?[\d.]+)px [\d.]+px [\d.]+px inset/g),
+              ].map((m) => Math.abs(parseFloat(m[1] ?? '0')));
+              const ring = style.outlineStyle === 'none' ? 0 : parseFloat(style.outlineWidth);
+              const vertical = Math.max(ring, ...bars);
+              const inside =
+                t.left >= c.left && t.right <= c.right && t.top >= c.top && t.bottom <= c.bottom;
+              const clear =
+                vertical > 0 &&
+                t.top >= c.top + vertical &&
+                t.bottom <= c.bottom - vertical &&
+                t.left >= c.left + ring &&
+                t.right <= c.right - ring;
+              return !(inside && clear);
+            };
+            const real = document.querySelector('.chart-grid td[data-highlight]');
+            if (!real) throw new Error('No marked cell');
+            const realUnclear = ['.chart-hand', '.chart-tier'].filter((part) =>
+              unclear(real, part),
+            );
+            const value = real.getAttribute('data-highlight') ?? '';
+            const cells = [...document.querySelectorAll('.chart-grid tbody td')];
+            const allUnclear: (string | null)[] = [];
+            real.removeAttribute('data-highlight');
+            try {
+              for (const td of cells) {
+                td.setAttribute('data-highlight', value);
+                if (unclear(td, '.chart-hand')) allUnclear.push(td.getAttribute('data-hand'));
+                td.removeAttribute('data-highlight');
+              }
+            } finally {
+              real.setAttribute('data-highlight', value);
+            }
+            return {
+              realUnclear,
+              allUnclear,
+              bottom:
+                document.getElementById('app-root')?.getBoundingClientRect().bottom ?? Infinity,
+            };
+          });
+          expect(
+            result.realUnclear,
+            `${name}: dealt cell text on the marker at ${String(w)} px`,
+          ).toEqual([]);
+          expect(result.allUnclear, `${name}: hands on the marker at ${String(w)} px`).toEqual([]);
+          if (w === 375) {
+            expect(result.bottom, `${name}: content bottom at 375 x 667`).toBeLessThanOrEqual(659);
+          }
+        }
+      } finally {
+        if (original) await page.setViewportSize(original);
+      }
+      await expect(page.locator('.chart-grid td[data-highlight]'), name).toHaveAttribute(
+        'data-hand',
+        hand,
+      );
     },
   },
 ];
