@@ -25,6 +25,7 @@ function classOf([a = '', b = '']: readonly string[]): string {
 test("with a fixed seed the Basic drill deals exactly that seed's 30 cards from the 169 classes", async ({
   page,
 }) => {
+  test.setTimeout(60_000);
   await page.clock.setFixedTime(FIXED_TIME_MS);
   const origins = recordRequestOrigins(page);
   await page.goto('/');

@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, type JSX } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, type JSX, type MouseEvent } from 'react';
 import type { Grade } from '../core/grade/grade';
 
 export interface FeedbackLine {
@@ -10,7 +10,10 @@ export interface FeedbackProps {
   readonly grade: Grade;
   /** May be empty: then no `<dl>` is rendered. */
   readonly lines: readonly FeedbackLine[];
-  /** Called exactly once per continue action: a click on the feedback, or Enter or Space. */
+  /**
+   * Called exactly once per continue action: a click on the feedback, or Enter or Space. Pointer taps in the
+   * first `TAP_GUARD_MS` after the feedback appears are ignored.
+   */
   readonly onContinue: () => void;
   /** 'stacked' (default): grade, lines, full-width Continue. 'row': grade badge and Continue in one row. */
   readonly layout?: 'stacked' | 'row';
@@ -26,6 +29,9 @@ export const GRADE_ICONS: Readonly<
   acceptable: { label: 'Tilde', path: 'M3 11c2.3-3 4.7-3 7 0s4.7 3 7 0' },
   wrong: { label: 'Cross', path: 'M5 5 15 15M15 5 5 15' },
 };
+
+/** Pointer taps on a new feedback are ignored for this long, so a double-tap on an answer never continues. */
+export const TAP_GUARD_MS = 500;
 
 const CONTROLS = 'a[href], button, input, select, textarea, summary';
 
@@ -71,6 +77,7 @@ export function Feedback({
   const reasonId = useId();
   const linesId = useId();
   const continueRef = useRef<HTMLButtonElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
   const hasLines = lines.length > 0;
   const describedBy = [gradeId, reason !== undefined && reasonId, hasLines && linesId]
     .filter(Boolean)
@@ -79,6 +86,21 @@ export function Feedback({
   useEffect(() => {
     continueRef.current?.focus();
   }, []);
+
+  // Set outside the JSX so React never owns the attribute; app.css makes real taps pass through while it is set.
+  useLayoutEffect(() => {
+    const section = sectionRef.current;
+    if (section === null) return;
+    section.setAttribute('data-tap-guard', '');
+    const timer = setTimeout(() => section.removeAttribute('data-tap-guard'), TAP_GUARD_MS);
+    return () => clearTimeout(timer);
+  }, []);
+
+  const onSectionClick = (event: MouseEvent<HTMLElement>): void => {
+    // A tap that lands in the first TAP_GUARD_MS (the second tap of a double-tap on an answer) is ignored.
+    if (event.detail > 0 && event.currentTarget.hasAttribute('data-tap-guard')) return;
+    onContinue();
+  };
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent): void => {
@@ -99,10 +121,12 @@ export function Feedback({
 
   return (
     // The whole block is the tap area; Continue has no handler of its own, so its click continues once.
+    // Pointer taps in the first TAP_GUARD_MS are ignored; keyboard activation (detail 0) never is.
     <section
+      ref={sectionRef}
       className={layout === 'row' ? 'feedback feedback-row' : 'feedback'}
       aria-label="Feedback"
-      onClick={onContinue}
+      onClick={onSectionClick}
     >
       <p className="feedback-grade" id={gradeId} role="status" data-grade={grade.grade}>
         <GradeIcon grade={grade.grade} />

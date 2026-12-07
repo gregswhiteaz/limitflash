@@ -99,6 +99,11 @@ body {
   cursor: pointer;
 }
 
+/* Tap guard (Feedback.tsx): a quick second tap after answering passes through instead of continuing. */
+.feedback[data-tap-guard] {
+  pointer-events: none;
+}
+
 .feedback-grade {
   display: inline-flex;
   align-items: center;
