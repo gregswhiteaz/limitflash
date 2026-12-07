@@ -56,8 +56,44 @@ it('rank rules evaluate each condition with its value at every threshold edge', 
         { kind: 'accuracy', pool: 'advanced', window: 100, percent: 85 },
       ],
     },
+    {
+      rank: 'solid',
+      conditions: [
+        { kind: 'rule', rank: 'regular' },
+        { kind: 'levels', through: 6 },
+        { kind: 'accuracy', pool: 'advanced', window: 200, percent: 90 },
+      ],
+    },
+    {
+      rank: 'casino-ready',
+      conditions: [
+        { kind: 'rule', rank: 'solid' },
+        { kind: 'accuracy', pool: 'advanced', window: 200, percent: 95 },
+        {
+          kind: 'situations',
+          window: 200,
+          situations: [
+            'unopened',
+            'limpers',
+            'raise',
+            'raise-and-calls',
+            're-raise',
+            're-raise-not-mine',
+            'blind-defence-early',
+            'blind-defence',
+          ],
+        },
+        { kind: 'no-major', pool: 'advanced', window: 100 },
+      ],
+    },
   ]);
-  expect(RANKS.map((r) => RANK_NAMES[r])).toEqual(['Novice', 'Apprentice', 'Regular']);
+  expect(RANKS.map((r) => RANK_NAMES[r])).toEqual([
+    'Novice',
+    'Apprentice',
+    'Regular',
+    'Solid',
+    'Casino-ready',
+  ]);
 
   expect(meetsPercent(acc(849, 1000), 85)).toBe(false);
   expect(meetsPercent(acc(850, 1000), 85)).toBe(true);
@@ -69,7 +105,7 @@ it('rank rules evaluate each condition with its value at every threshold edge', 
 
   const empty = evaluateRank([]);
   expect(empty.rank).toBe('novice');
-  expect(empty.rules.map((r) => r.met)).toEqual([false, false]);
+  expect(empty.rules.map((r) => r.met)).toEqual([false, false, false, false]);
   expect(empty.rules[0]?.conditions).toEqual([
     {
       condition: RANK_RULES[0]?.conditions[0],
@@ -90,6 +126,8 @@ it('rank rules evaluate each condition with its value at every threshold edge', 
   expect(evaluation.rules.map((r) => ({ rank: r.rank, met: r.met }))).toEqual([
     { rank: 'apprentice', met: true },
     { rank: 'regular', met: true },
+    { rank: 'solid', met: false },
+    { rank: 'casino-ready', met: false },
   ]);
   expect(evaluation.rules[1]?.conditions.map(({ met, value }) => ({ met, value }))).toEqual([
     { met: true, value: true },
@@ -133,6 +171,102 @@ it('rank rules evaluate each condition with its value at every threshold edge', 
   expect(rankOf(B100)).toBe('apprentice');
 
   for (const h of [[], B100, regular, l2Only, timedOut]) {
+    expect(rankOf(h)).toBe(evaluateRank(h).rank);
+  }
+}, 30_000);
+
+it('Solid and Casino-ready conditions report their values', () => {
+  const EIGHT: readonly Situation[] = [
+    'unopened',
+    'limpers',
+    'raise',
+    'raise-and-calls',
+    're-raise',
+    're-raise-not-mine',
+    'blind-defence-early',
+    'blind-defence',
+  ];
+  expect(RANK_RULES.slice(2)).toEqual([
+    {
+      rank: 'solid',
+      conditions: [
+        { kind: 'rule', rank: 'regular' },
+        { kind: 'levels', through: 6 },
+        { kind: 'accuracy', pool: 'advanced', window: 200, percent: 90 },
+      ],
+    },
+    {
+      rank: 'casino-ready',
+      conditions: [
+        { kind: 'rule', rank: 'solid' },
+        { kind: 'accuracy', pool: 'advanced', window: 200, percent: 95 },
+        { kind: 'situations', window: 200, situations: EIGHT },
+        { kind: 'no-major', pool: 'advanced', window: 100 },
+      ],
+    },
+  ]);
+  expect([RANK_NAMES.solid, RANK_NAMES['casino-ready']]).toEqual(['Solid', 'Casino-ready']);
+
+  const empty = evaluateRank([]);
+  expect(empty.rules[2]?.conditions[1]).toMatchObject({ met: false, value: 1 });
+  expect(empty.rules[3]?.conditions.slice(2)).toEqual([
+    { condition: RANK_RULES[3]?.conditions[2], met: false, value: [] },
+    { condition: RANK_RULES[3]?.conditions[3], met: true, value: 0 },
+  ]);
+
+  const L6 = [
+    ...L3,
+    ...times(50, () => adv('BTN', 'raise', 'correct')),
+    ...times(50, () => adv('BTN', 'raise-and-calls', 'correct')),
+    ...times(50, () => adv('BTN', 're-raise', 'correct')),
+  ];
+  const SEATS: readonly Seat[] = ['UTG', 'CO', 'BTN', 'BTN', 'BTN', 'BTN', 'BB', 'BB'];
+  const window = (isWrong: (i: number) => boolean): RankAnswer[] =>
+    Array.from({ length: 200 }, (_, i) => ({
+      ...adv(SEATS[i % 8] as Seat, EIGHT[i % 8] as Situation, isWrong(i) ? 'wrong' : 'correct'),
+      major: false,
+    }));
+  const levelOf = (h: RankAnswer[]) => evaluateRank(h).rules[2]?.conditions[1]?.value;
+
+  // no-major ignores Basic, Focus, null-spot and lesson Majors; a stored time-out is never Major.
+  const ready = [...B100, ...L6, ...window(() => false)];
+  const spot = { seat: 'BTN', situation: 'raise' } as const;
+  const noisy: RankAnswer[] = [
+    ...ready,
+    { mode: 'basic', spot: null, grade: 'wrong', major: true },
+    { mode: 'focus', spot, grade: 'wrong', major: true },
+    { mode: 'advanced', spot: null, grade: 'wrong', major: true },
+    { mode: 'lesson', spot, grade: 'wrong', major: true },
+    { ...adv('BTN', 'raise', 'wrong'), timedOut: true, major: false },
+  ];
+  const before = [...noisy];
+  expect(levelOf(noisy)).toBe(6);
+  const noisyEval = evaluateRank(noisy);
+  expect(noisyEval.rank).toBe('casino-ready');
+  expect(noisyEval.rules[3]?.conditions[1]?.value).toMatchObject({ correct: 199, wrong: 1 });
+  expect(noisyEval.rules[3]?.conditions[3]).toMatchObject({ met: true, value: 0 });
+  expect(noisy).toEqual(before);
+
+  // Situations are reported in SITUATIONS order, whatever order the cards came in.
+  const reversed = [
+    adv('BB', 'blind-defence', 'correct'),
+    adv('BTN', 'raise', 'correct'),
+    adv('UTG', 'unopened', 'correct'),
+  ];
+  expect(evaluateRank(reversed).rules[3]?.conditions[2]).toMatchObject({
+    met: false,
+    value: ['unopened', 'raise', 'blind-defence'],
+  });
+
+  // Solid's own numbers hold while Regular fails: 180/200, but 80/100 in the last 100.
+  const lateWrong = [...B100, ...L6, ...window((i) => i >= 180)];
+  expect(levelOf(lateWrong)).toBe(6);
+  const late = evaluateRank(lateWrong);
+  expect(late.rules[1]?.met).toBe(false);
+  expect(late.rules[2]?.conditions.slice(1).map((c) => c.met)).toEqual([true, true]);
+  expect(late.rank).toBe('apprentice');
+
+  for (const h of [[], ready, noisy, reversed, lateWrong]) {
     expect(rankOf(h)).toBe(evaluateRank(h).rank);
   }
 }, 30_000);

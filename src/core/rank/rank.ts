@@ -1,21 +1,33 @@
 import { accuracyOf, type Accuracy } from '../accuracy/accuracy';
+import type { Situation } from '../chart/chart';
 import { newestUnlockedLevel, type Level, type LevelAnswer } from '../level/level';
 import { isAdvancedCard } from '../mastery/mastery';
 import { countedAnswers } from '../record/counted-answers';
 
-// REQ-031.1–.3: the readiness rank, computed from the counted answer history. TASK-9.3 adds Solid and Casino-ready.
+// REQ-031.1–.5: the readiness rank, computed from the counted answer history.
 
-export type RankId = 'novice' | 'apprentice' | 'regular';
+export type RankId = 'novice' | 'apprentice' | 'regular' | 'solid' | 'casino-ready';
 /** Ascending. */
-export const RANKS: readonly RankId[] = ['novice', 'apprentice', 'regular'];
+export const RANKS: readonly RankId[] = [
+  'novice',
+  'apprentice',
+  'regular',
+  'solid',
+  'casino-ready',
+];
 export const RANK_NAMES: Readonly<Record<RankId, string>> = {
   novice: 'Novice',
   apprentice: 'Apprentice',
   regular: 'Regular',
+  solid: 'Solid',
+  'casino-ready': 'Casino-ready',
 };
 
 /** One answer as the rank reads it. An AnswerRecord fits. */
-export type RankAnswer = LevelAnswer;
+export interface RankAnswer extends LevelAnswer {
+  /** A Major error iff true; a time-out is stored false. */
+  readonly major?: boolean;
+}
 /** basic: mode 'basic'; advanced: isAdvancedCard. */
 export type RankPool = 'basic' | 'advanced';
 
@@ -32,7 +44,15 @@ export type RankCondition =
       readonly percent: number;
     }
   /** Levels 1..through are unlocked. */
-  | { readonly kind: 'levels'; readonly through: Level };
+  | { readonly kind: 'levels'; readonly through: Level }
+  /** Each listed situation appears among the Advanced pool's last ≤ `window` counted cards. */
+  | {
+      readonly kind: 'situations';
+      readonly window: number;
+      readonly situations: readonly Situation[];
+    }
+  /** No Major error among the pool's last ≤ `window` counted cards. */
+  | { readonly kind: 'no-major'; readonly pool: RankPool; readonly window: number };
 
 export interface RankRule {
   readonly rank: Exclude<RankId, 'novice'>;
@@ -56,9 +76,40 @@ export const RANK_RULES: readonly RankRule[] = [
       { kind: 'accuracy', pool: 'advanced', window: 100, percent: 85 },
     ],
   },
+  {
+    rank: 'solid',
+    conditions: [
+      { kind: 'rule', rank: 'regular' },
+      { kind: 'levels', through: 6 },
+      { kind: 'accuracy', pool: 'advanced', window: 200, percent: 90 },
+    ],
+  },
+  {
+    rank: 'casino-ready',
+    conditions: [
+      { kind: 'rule', rank: 'solid' },
+      { kind: 'accuracy', pool: 'advanced', window: 200, percent: 95 },
+      {
+        kind: 'situations',
+        window: 200,
+        situations: [
+          'unopened',
+          'limpers',
+          'raise',
+          'raise-and-calls',
+          're-raise',
+          're-raise-not-mine',
+          'blind-defence-early',
+          'blind-defence',
+        ],
+      },
+      { kind: 'no-major', pool: 'advanced', window: 100 },
+    ],
+  },
 ];
 
-/** value: rule → boolean; answered → card count; accuracy → Accuracy over the window; levels → newest unlocked level. */
+/** value: rule → boolean; answered → card count; accuracy → Accuracy over the window; levels → newest unlocked level;
+ *  situations → the listed situations present in the window, in list order; no-major → Major count in the window. */
 export type ConditionResult =
   | {
       readonly condition: Extract<RankCondition, { kind: 'rule' }>;
@@ -79,6 +130,16 @@ export type ConditionResult =
       readonly condition: Extract<RankCondition, { kind: 'levels' }>;
       readonly met: boolean;
       readonly value: Level;
+    }
+  | {
+      readonly condition: Extract<RankCondition, { kind: 'situations' }>;
+      readonly met: boolean;
+      readonly value: readonly Situation[];
+    }
+  | {
+      readonly condition: Extract<RankCondition, { kind: 'no-major' }>;
+      readonly met: boolean;
+      readonly value: number;
     };
 
 export interface RuleResult {
@@ -125,6 +186,17 @@ export function evaluateRank(history: Iterable<RankAnswer>): RankEvaluation {
       }
       case 'levels':
         return { condition, met: newest >= condition.through, value: newest };
+      case 'situations': {
+        const seen = new Set(pools.advanced.slice(-condition.window).map((a) => a.spot?.situation));
+        const value = condition.situations.filter((s) => seen.has(s));
+        return { condition, met: value.length === condition.situations.length, value };
+      }
+      case 'no-major': {
+        const value = pools[condition.pool]
+          .slice(-condition.window)
+          .filter((a) => a.major === true).length;
+        return { condition, met: value === 0, value };
+      }
     }
   };
 
