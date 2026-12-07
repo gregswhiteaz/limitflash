@@ -1,7 +1,7 @@
 ---
 id: TASK-7.13
 title: Get decks of the size I chose in Settings
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
@@ -18,6 +18,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-87
 parent_task_id: TASK-7
 priority: high
 type: feature
@@ -78,3 +79,9 @@ Autopilot: no ask items.
 
 Build: useDeckRun size = options.deckSize ?? useSettings().deckSize at mount; acceptance AC#1-4, 2 unit tests, one additive sweep state, README; gate PASS.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+A new deck now takes its size from Settings (10/20/30/50, default 20) via one change in useDeckRun; the deck is fixed at that size, so a change applies from the next deck and a resumed deck keeps its stored size. Verified: judge r1 PASS 9/9; Chromium and WebKit e2e 8/8; holdout due caps 6/12/18/30 and invalid settings fall back to 20; axe 0; npm test, lint, typecheck pass. Assumptions to review: A-1 deckSize prop stays a test hook and wins over Settings; A-2 size read once per deck mount; A-3 one additive layout-sweep state. Risks: none known; 1 README line-length NIT left unfixed. No follow-ups.
+<!-- SECTION:FINAL_SUMMARY:END -->
