@@ -3,54 +3,54 @@
     "id": "SPEC-01",
     "verifies": "AC#1, DoD#1",
     "verification": "acceptance `src/ui/BasicDrill.keys.acceptance.test.tsx::keys 1 to 5 pick and grade Premium, Strong, Playable, Speculative and Trash`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-02",
     "verifies": "AC#2",
     "verification": "acceptance `src/ui/BasicDrill.keys.acceptance.test.tsx::each answer button carries its shortcut 1 to 5 and keeps the tier name`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-03",
     "verifies": "AC#3",
     "verification": "acceptance `src/ui/BasicDrill.keys.acceptance.test.tsx::0, 6, F, a held key or a modifier with a digit picks nothing`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-04",
     "verifies": "AC#5",
     "verification": "acceptance `src/ui/BasicDrill.keys.acceptance.test.tsx::Ctrl, Cmd or Alt with Enter or Space on the feedback deals nothing and is not prevented`",
-    "status": "pending"
+    "status": "fail"
   },
   {
     "id": "SPEC-05",
     "verifies": "AC#1",
     "verification": "acceptance `src/ui/BasicDrill.keys.acceptance.test.tsx::lesson 1 practice answers with the number keys once per card`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-06",
     "verifies": "AC#4",
     "verification": "acceptance `src/ui/BasicDrill.keys.acceptance.test.tsx::every answer is a focusable native button that keyboard activation picks even while guarded`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-07",
     "verifies": "AC#2, AC#4, DoD#4, DoD#5, DoD#6, DoD#8",
     "verification": "acceptance `e2e/layout-sweep.spec.ts::Basic drill, keyboard only`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-08",
     "verifies": "DoD#7",
     "verification": "command `grep -c \"1 Premium, 2 Strong, 3 Playable, 4 Speculative, 5 Trash\" README.md` \u2192 1",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-09",
     "verifies": "DoD#2, DoD#3",
     "verification": "command `npm run lint && npm run typecheck && npm test`",
-    "status": "pending"
+    "status": "pass"
   }
 ]
