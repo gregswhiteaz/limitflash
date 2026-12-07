@@ -45,15 +45,12 @@ const SANDBOX_FILES = [
 // service-worker and storage code main.tsx imports, e2e helpers and the PWA plugins that vite.config.ts loads
 // (the precache plugin reads src/pwa/service-worker.js) reach the sandbox; probes add their own files
 // next to them. Other e2e specs stay out.
-const SANDBOX_DIRS = [
-  'src/ui',
-  'src/core',
-  'src/pwa',
-  'src/storage',
-  'e2e/support',
-  'tools/pwa',
-  'tools/privacy',
-];
+const APP_DIRS = ['src/ui', 'src/core', 'src/pwa', 'src/storage', 'e2e/support'];
+
+/** Dirs that vite.config.ts imports; enough for a sandbox that holds only probe sources. */
+export const CONFIG_DIRS = ['tools/pwa', 'tools/privacy'];
+
+const SANDBOX_DIRS = [...APP_DIRS, ...CONFIG_DIRS];
 
 // Variables that would make the nested run act as a Vitest worker, a test group or CI.
 const SCRUBBED_ENV_PREFIXES = ['VITEST', 'NODE_V8_COVERAGE', 'TEST', 'TOOLING_TESTS', 'SLOW_TESTS'];
@@ -73,13 +70,15 @@ export function sandboxEnv(env: Record<string, string>): NodeJS.ProcessEnv {
 
 /**
  * Runs `npm run <script>` in a throw-away copy of the project plus the given probe files, and
- * removes the copy afterwards.
+ * removes the copy afterwards. The copy holds the project files and `dirs` (by default the app and
+ * config dirs; pass `CONFIG_DIRS` for a config-only sandbox).
  */
 export function runInSandbox(
   files: Record<string, string>,
   script: SandboxScript,
   args?: string[],
   env: Record<string, string> = {},
+  dirs: readonly string[] = SANDBOX_DIRS,
 ): SandboxResult {
   const dir = mkdtempSync(join(tmpdir(), 'limitflash-sandbox-'));
   try {
@@ -87,7 +86,7 @@ export function runInSandbox(
       mkdirSync(dirname(join(dir, file)), { recursive: true });
       copyFileSync(join(REPO_ROOT, file), join(dir, file));
     }
-    for (const directory of SANDBOX_DIRS) {
+    for (const directory of dirs) {
       cpSync(join(REPO_ROOT, directory), join(dir, directory), { recursive: true });
     }
     symlinkSync(join(REPO_ROOT, 'node_modules'), join(dir, 'node_modules'), 'dir');

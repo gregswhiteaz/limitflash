@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { REPO_ROOT, runInSandbox, TOOLING_TIMEOUT_MS } from './support/sandbox';
+import { CONFIG_DIRS, REPO_ROOT, runInSandbox, TOOLING_TIMEOUT_MS } from './support/sandbox';
 
 const TYPE_ERROR = { 'src/ui/probe.ts': "export const n: number = 'x';\n" };
 const UNFORMATTED = { 'src/ui/probe.ts': 'export const x = {a:1}\n' };
@@ -68,11 +68,23 @@ describe('npm commands', () => {
   it(
     'npm test fails when a unit test fails',
     () => {
-      const failing = runInSandbox({ 'tests/probe.test.ts': unitTest('probe fails', 2) }, 'test');
+      const failing = runInSandbox(
+        { 'tests/probe.test.ts': unitTest('probe fails', 2) },
+        'test',
+        undefined,
+        {},
+        CONFIG_DIRS,
+      );
       expect(failing.output).toContain('probe fails');
       expect(failing.exitCode).not.toBe(0);
 
-      const passing = runInSandbox({ 'tests/probe.test.ts': unitTest('probe fails', 1) }, 'test');
+      const passing = runInSandbox(
+        { 'tests/probe.test.ts': unitTest('probe fails', 1) },
+        'test',
+        undefined,
+        {},
+        CONFIG_DIRS,
+      );
       expect(passing.exitCode, passing.output).toBe(0);
     },
     TOOLING_TIMEOUT_MS,
@@ -133,21 +145,22 @@ describe('npm commands', () => {
     'npm test excludes tooling and slow tests and test:slow runs only slow tests',
     () => {
       const probes = {
+        'tests/probe.test.ts': unitTest('unit probe', 1),
         'tests/tooling/probe.test.ts': unitTest('tooling probe', 2),
         'tests/probe.slow.test.ts': unitTest('slow probe', 2),
       };
 
-      const test = runInSandbox(probes, 'test');
+      const test = runInSandbox(probes, 'test', undefined, {}, CONFIG_DIRS);
       expect(test.exitCode, test.output).toBe(0);
       expect(test.output).not.toContain('tooling probe');
       expect(test.output).not.toContain('slow probe');
 
-      const slow = runInSandbox(probes, 'test:slow');
+      const slow = runInSandbox(probes, 'test:slow', undefined, {}, CONFIG_DIRS);
       expect(slow.output).toContain('slow probe');
       expect(slow.output).not.toContain('tooling probe');
       expect(slow.exitCode).not.toBe(0);
 
-      const noSlowTests = runInSandbox({}, 'test:slow');
+      const noSlowTests = runInSandbox({}, 'test:slow', undefined, {}, CONFIG_DIRS);
       expect(noSlowTests.exitCode, noSlowTests.output).toBe(0);
     },
     TOOLING_TIMEOUT_MS,
