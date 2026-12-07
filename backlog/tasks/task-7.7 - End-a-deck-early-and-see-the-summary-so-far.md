@@ -1,11 +1,11 @@
 ---
 id: TASK-7.7
 title: End a deck early and see the summary so far
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T11:33:00Z'
+updated_date: '2026-12-07T11:34:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -16,6 +16,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-66
 parent_task_id: TASK-7
 priority: high
 type: feature
@@ -77,3 +78,9 @@ Autopilot: Q-1..Q-3 auto-accepted (recommended), see doit/TASK-7.7/qa.md. Locked
 
 Build: End deck button (Q-1), useDeckRun end() with chained finished-record write and in-flight answer handling (A-3), summary count (Q-3), acceptance + unit tests, locked re-pins, two sweep states, README; gate PASS.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added an End deck button (top-right) to every Basic and Advanced deck card and feedback screen. It ends the deck at once, shows the TASK-7.4 summary over answered cards only (heading stays 'Deck complete', count answered / base + answered retries), and stores the record as finished with its end time. Unanswered and pending retry cards are dropped with no schedule writes. Verified: gates PASS, judge r1 PASS 11/11, Chromium and WebKit layout sweep and e2e pass, code and security review with no blockers. Review assumptions A-1..A-5 (0-answer figure, slot untouched, End pressed mid-save defers, endedAt, no gate). Four locked tests were re-pinned by value only (owners TASK-6.11, 6.10, 2.2, 4.1, 6.1). Risk: one MINOR duplicated handler in answer(), untracked.
+<!-- SECTION:FINAL_SUMMARY:END -->
