@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T12:14:00Z'
+updated_date: '2026-12-07T12:21:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -74,4 +74,6 @@ Full spec: doit/TASK-7.9/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Autopilot: Q-1 auto-accepted (recommended), see doit/TASK-7.9/qa.md. Re-pins unlocked under TASK-3.9, 7.15, 7.5 and sweep owners.
+
+Build: DiscardGate + DiscardQuestion (Q-1), discardDeck on the shared chain, unfinishedDeckText, guardFirst tap guard, acceptance + unit tests, locked re-pins (one Yes step each), one sweep state, README; gate PASS.
 <!-- SECTION:NOTES:END -->

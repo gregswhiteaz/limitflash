@@ -1,0 +1,9 @@
+{"reviewer":"code","round":1,"rubric":[
+{"item":"SPEC correctness (gate, Yes/No, resume, Another deck, tap guards, write failure)","result":"pass"},
+{"item":"SPEC test strength","result":"pass"},
+{"item":"Home text refactor unchanged","result":"pass"},
+{"item":"scope (no new e2e; sweep additive; re-pins step-only)","result":"pass"},
+{"item":"concision","result":"pass"},
+{"item":"clarity","result":"pass"}],
+"findings":[],
+"summary":"DiscardGate reads unfinished once via lazy useState, deals nothing while pending, Yes queues discardDeck on the shared chain before the new deck mounts, No only sets the Home hash, resume route and later decks skip the gate, write failure is caught and logged on the chain. Tap guards use pointer-only isGuardedTap. Home output is identical via unfinishedDeckText. Re-pins add one Yes step; the sweep state is additive; no new e2e spec. Gates pass."}
