@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-07T04:19:00Z'
-updated_date: '2026-12-07T04:36:00Z'
+updated_date: '2026-12-07T04:40:00Z'
 labels:
   - follow-up
   - dream-limit-flash
@@ -51,4 +51,6 @@ Full spec: doit/TASK-6.11/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 AC#3: confirmed in Chromium and WebKit (60 cards each at 375x667, 390x844, 1280x800, 320x568) that Continue never overlaps the next Advanced card's answers (gap >= 104 px; 65 px at 320x568, table diagram returns under Continue), so Advanced is not affected today; guarded anyway and pinned by a unit test (A-3).
+
+Build: useTapGuard hook; Basic/lesson answers guarded 500 ms after each Continue, Advanced guarded per card; unit tests + one e2e (Chromium/WebKit); locked e2e re-pinned to press('Enter') (Q-1); README; gate PASS. e2e cost: basic-drill-seed 26.9/28.3 s -> 0.85/1.7 s; new spec 2.1/2.8 s; full suite 38.9 -> 37.7 s.
 <!-- SECTION:NOTES:END -->

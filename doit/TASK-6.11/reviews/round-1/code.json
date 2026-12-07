@@ -1,0 +1,7 @@
+{"reviewer":"code","round":1,
+"rubric":[{"item":"SPEC correctness (Basic, lesson practice, Advanced guard, first card unguarded, keyboard never guarded)","result":"pass"},
+{"item":"SPEC test strength (unit + e2e would fail if guard removed or window changed)","result":"pass"},
+{"item":"locked e2e re-pins limited to Q-1 lines, Feedback.tsx unchanged","result":"pass"},
+{"item":"scope","result":"pass"},{"item":"concision","result":"pass"},{"item":"clarity","result":"pass"}],
+"findings":[{"fingerprint":"doit/TASK-6.11:lines-over-budget","severity":"NIT","file":"src/ui/continue-tap-guard.test.tsx","line":1,"issue":"469 changed lines vs budget 420 (warn only).","evidence":"gate fix-2.json changed_lines 469; test file is 300 lines vs ~250 estimate.","fix":"None required."}],
+"summary":"No blockers. Locked e2e diffs are exactly the four Q-1 .click() to .press('Enter') lines; no assertion changed; Feedback.tsx has no diff."}
