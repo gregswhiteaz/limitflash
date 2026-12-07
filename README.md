@@ -435,5 +435,6 @@ bundled chart, styles, manifest and icons), so the app opens and runs with no ne
 is scoped to `/limitflash/`, so open the URL with the trailing slash. A new deploy is picked up on the
 next launch after the one that downloads it, once every LimitFlash window has closed; it then
 replaces the old cache. `npm run dev` registers no worker; try offline on `npm run preview` (visit,
-switch DevTools to Offline, reload). `npm run e2e:slow` checks that Home is interactive within 2 s
+switch DevTools to Offline, reload). `npm run e2e` plays a Basic deck, an Advanced deck, lesson 1,
+the Chart and Progress with the network off. `npm run e2e:slow` checks that Home is interactive within 2 s
 of an offline launch.
