@@ -1,10 +1,11 @@
 ---
 id: TASK-6.5
 title: Compare my answer with the chart answer and its also-OK alternative
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T01:25:00Z'
+updated_date: '2026-12-07T02:15:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -61,6 +62,17 @@ Plan key: E06-S03 · Dream: limit-flash
 - [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Pure chartAnswerText(spot, cell) in answer.ts (Check mapping, '(X also OK)' for borderline)
+2. AdvancedDrill passes 'Your answer' and 'Chart' lines to Feedback; lines render before the reason
+3. Acceptance + unit tests; one additive sweep state with greyscale words check; README
+4. Gates
+
+Full spec: doit/TASK-6.5/spec.md
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 

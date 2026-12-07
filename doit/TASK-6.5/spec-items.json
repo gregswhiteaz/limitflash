@@ -1,0 +1,56 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1",
+    "verification": "acceptance `src/ui/AdvancedDrill.compare.test.tsx::KQo in LJ unopened answered Call shows Your answer Call, Chart Raise and no also OK`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#2",
+    "verification": "acceptance `src/ui/AdvancedDrill.compare.test.tsx::JJ in UTG+1 facing a raise shows Chart Raise and Call also OK whatever was answered`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#3",
+    "verification": "acceptance `src/ui/AdvancedDrill.compare.test.tsx::AJo in UTG unopened answered Fold shows Your answer Fold, Chart Raise and Fold also OK`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#4",
+    "verification": "acceptance `src/ui/AdvancedDrill.compare.test.tsx::72o in BB limpers answered Raise shows Chart Check and the word Call nowhere`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#5",
+    "verification": "acceptance `src/ui/AdvancedDrill.compare.test.tsx::the answer lines are action words after the grade and before the reason and describe Continue`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "AC#1, AC#2, AC#3, AC#4, DoD#3",
+    "verification": "unit `src/core/answer/chart-answer-text.test.ts::chartAnswerText names the chart answer and its also-OK alternative for every drillable cell`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-07",
+    "verifies": "AC#5, DoD#4, DoD#5, DoD#6, DoD#8",
+    "verification": "acceptance `e2e/layout-sweep.spec.ts::Advanced drill feedback with answer lines, longest line passes the layout sweep`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-08",
+    "verifies": "DoD#1, DoD#2, DoD#3, DoD#6",
+    "verification": "command `npm run lint && npm run typecheck && npm test && npm run e2e`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-09",
+    "verifies": "DoD#7",
+    "verification": "command `grep -q \"chartAnswerText\" README.md && grep -q \"Raise (Call also OK)\" README.md`",
+    "status": "pending"
+  }
+]

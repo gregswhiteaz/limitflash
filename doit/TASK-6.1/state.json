@@ -229,6 +229,12 @@
       "event": "unlock",
       "file": "e2e/layout-sweep.spec.ts",
       "reason": "TASK-6.3 Q-1: additive only \u2014 one new 'Advanced feedback with reason' state; no check removed"
+    },
+    {
+      "t": "2026-12-06T19:14:15",
+      "event": "unlock",
+      "file": "e2e/layout-sweep.spec.ts",
+      "reason": "TASK-6.5: additive only \u2014 one new 'Advanced drill feedback with answer lines' state; no check removed"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-6.1",
@@ -247,6 +253,7 @@
     "src/ui/BasicDrill.test.tsx",
     "e2e/layout-sweep.spec.ts",
     "src/ui/BasicDrill.test.tsx",
+    "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts"
   ]

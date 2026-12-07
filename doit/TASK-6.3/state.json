@@ -562,7 +562,14 @@
       "skips": 0
     }
   },
-  "history": [],
+  "history": [
+    {
+      "t": "2026-12-06T19:14:15",
+      "event": "unlock",
+      "file": "e2e/layout-sweep.spec.ts",
+      "reason": "TASK-6.5: additive only \u2014 one new 'Advanced drill feedback with answer lines' state; no check removed"
+    }
+  ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-6.3",
   "spec_sha256": "10c9cf3685ee55c5f927b939045f0e61ab0951ec8f32eafb7c5eef12d93e9dd0",
   "review_findings": {
@@ -571,5 +578,8 @@
   "judge_results": {
     "1": "PASS"
   },
-  "doc_id": "doc-43"
+  "doc_id": "doc-43",
+  "relock_pending": [
+    "e2e/layout-sweep.spec.ts"
+  ]
 }
