@@ -1,11 +1,11 @@
 ---
 id: TASK-2.8
 title: Block every request to another origin
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T20:58:00Z'
+updated_date: '2026-12-07T20:59:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -16,6 +16,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-88
 parent_task_id: TASK-2
 priority: medium
 type: feature
@@ -81,3 +82,9 @@ Autopilot: Q-1..Q-3 auto-accepted (recommended), see doit/TASK-2.8/qa.md. deploy
 
 Build: tools/privacy/csp-plugin.ts (Q-1 CSP via transformIndexHtml before precache), Playwright global bypassCSP, e2e/privacy.spec.ts (route journey + blocking probe with negative control), build-scan acceptance test, deployed.spec CSP block, README; gate PASS (scope ~480 lines vs 380, warning).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added a build-only meta Content-Security-Policy (same origin only) to index.html through tools/privacy/csp-plugin.ts, injected before the precache hash. Proven by a build scan with no third-party URLs, a Chromium and WebKit probe that blocks and reports cross-origin fetch, script and image loads, and a journey over Home and every route with only same-origin requests and 0 violations. Also a deployed-site CSP check. Judge r1 PASS 9/9, CI green. Review assumptions A-1..A-6 (probe origin, allowed w3.org and react.dev strings, global bypassCSP for other specs). Scope was about 480 lines against 380. No follow-ups.
+<!-- SECTION:FINAL_SUMMARY:END -->
