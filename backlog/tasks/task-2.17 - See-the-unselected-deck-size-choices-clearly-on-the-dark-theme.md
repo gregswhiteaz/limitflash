@@ -1,7 +1,7 @@
 ---
 id: TASK-2.17
 title: See the unselected deck-size choices clearly on the dark theme
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-07T21:46:00Z'
@@ -12,6 +12,8 @@ labels:
 milestone: m-1
 dependencies:
   - TASK-2.15
+documentation:
+  - doc-91
 parent_task_id: TASK-2
 priority: medium
 ordinal: 116000
@@ -46,3 +48,9 @@ Autopilot: Q-1 auto-accepted (recommended), see doit/TASK-2.17/qa.md.
 
 Build: custom CSS radios (2px --text-muted ring, --chart-line selected ring+dot, forced-colors native fallback); appended sweep state with pixel-contrast helper (red before fix, green after in 6 projects); helper samples from a whole-px page clip (recorded deviation); gate PASS (128 lines vs 80, warning).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Deck-size radios on Settings are now drawn with CSS: 2 px ring (8.57:1 unselected), selected ring and 24 px dot (7.95:1), 44x44 targets kept, native radios in forced-colors. Verified by a new layout-sweep pixel state (base fails at 1.79 Chromium / 1.18 WebKit; HEAD 7.7-8.57), axe 0, judge r1 PASS 4/4, CI green. Review assumptions A-1..A-3 (reused tokens, forced-colors fallback, canvas pixel decode) and Q-1 (auto-accepted look). Risks: half-pixel anti-aliasing at 45 degrees on Chromium DPR 1; no follow-ups.
+<!-- SECTION:FINAL_SUMMARY:END -->
