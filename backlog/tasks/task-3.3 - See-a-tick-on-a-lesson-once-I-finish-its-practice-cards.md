@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T03:45:00Z'
+updated_date: '2026-12-07T03:49:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -73,3 +73,9 @@ Plan key: E03-S03 · Dream: limit-flash
 
 Full spec: doit/TASK-3.3/spec.md
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Build: lesson ticks {lessonId, completedAt} saved after the 5th answer (first completion kept), LessonTicksProvider under StorageGate, Learn tick + 'Completed' + status line, one e2e journey (complete + restart), additive sweep state, README; gate PASS
+<!-- SECTION:NOTES:END -->
