@@ -156,11 +156,13 @@ it('Home lists Basic drill, which opens a dealt card, and Back to Home returns',
     ['Learn', '#/learn'],
     ['Basic drill', '#/basic'],
     ['Advanced drill', '#/advanced'],
+    ['Chart', '#/chart'],
   ]);
   expect(ROUTES.map(({ id, path, order }) => ({ id, path, order }))).toEqual([
     { id: 'learn', path: '/learn', order: 1 },
     { id: 'basic', path: '/basic', order: 2 },
     { id: 'advanced', path: '/advanced', order: 3 },
+    { id: 'chart', path: '/chart', order: 5 },
   ]);
 
   await click(entries[1]);

@@ -77,6 +77,7 @@ it('Home lists Advanced drill after Basic drill and before Focus drill, and it o
     ['Learn', '#/learn'],
     ['Basic drill', '#/basic'],
     ['Advanced drill', '#/advanced'],
+    ['Chart', '#/chart'],
   ]);
   expect(ROUTES.map(({ id, path, order }) => ({ id, path, order }))).toContainEqual({
     id: 'advanced',
@@ -85,9 +86,7 @@ it('Home lists Advanced drill after Basic drill and before Focus drill, and it o
   });
   expect(routeTableErrors(ROUTES)).toEqual([]);
 
-  const stubs = SEVEN_STUB_ROUTES.filter((r) =>
-    ['focus', 'chart', 'progress', 'settings'].includes(r.id),
-  );
+  const stubs = SEVEN_STUB_ROUTES.filter((r) => ['focus', 'progress', 'settings'].includes(r.id));
   const seven = document.createElement('div');
   seven.innerHTML = renderToStaticMarkup(<Home routes={[...stubs, ...ROUTES]} />);
   expect(navEntries(seven).map(([label]) => label)).toEqual([

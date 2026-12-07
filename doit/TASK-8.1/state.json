@@ -7,13 +7,906 @@
   "review_round": 0,
   "judge_round": 0,
   "sendbacks": 0,
-  "gate_runs": 0,
+  "gate_runs": 2,
   "questions": 0,
   "assumptions": 0,
   "escalations": 0,
   "item_failures": {},
-  "locked_tests": {},
-  "test_snapshot": {},
+  "locked_tests": {
+    "src/ui/Chart.acceptance.test.tsx": "fa41303baef2f41f5b72682e3fe6ba1d7c487db3d38f8c2a5cc5afdbf853082a"
+  },
+  "test_snapshot": {
+    "src/core/chart/chart-grid.test.ts": {
+      "sha": "98e25eff022d0ef232fe134f26fe47c6e2b17794853fbd4c14e7f057560645cf",
+      "asserts": 15,
+      "skips": 0
+    },
+    "src/ui/Chart.acceptance.test.tsx": {
+      "sha": "fa41303baef2f41f5b72682e3fe6ba1d7c487db3d38f8c2a5cc5afdbf853082a",
+      "asserts": 71,
+      "skips": 0
+    },
+    "e2e/advanced-answers.spec.ts": {
+      "sha": "346ecb6ed32386ac3722b8f6c122951fce72f374b8b9e32008a39da3f3d4771d",
+      "asserts": 2,
+      "skips": 0
+    },
+    "e2e/advanced-card.spec.ts": {
+      "sha": "d328f0f457b20ca5f10ab21a0086d345795a2b3037a5d8cec968834050de8103",
+      "asserts": 4,
+      "skips": 0
+    },
+    "e2e/basic-drill-seed.spec.ts": {
+      "sha": "e5517bf59a88f54ec9c191aa5749579186bea2ebc5c2c60159290f145ceb5343",
+      "asserts": 9,
+      "skips": 0
+    },
+    "e2e/continue-double-tap.spec.ts": {
+      "sha": "1af8245f6820367c85b488cbdc8d458e46d0fd98287aeb95ff8d8d91690b13a9",
+      "asserts": 11,
+      "skips": 0
+    },
+    "e2e/deck-end.spec.ts": {
+      "sha": "5fad3fd8632fca2d91630b46ef1fd69eea533d05bc71b3281175afe77eb057fd",
+      "asserts": 17,
+      "skips": 0
+    },
+    "e2e/deck-resume.spec.ts": {
+      "sha": "cf3e292a7bbea38f54c36c9cbd6409db403b87d0e5f9304690620e0ace544d44",
+      "asserts": 20,
+      "skips": 0
+    },
+    "e2e/deck-retry.spec.ts": {
+      "sha": "1710fa251360dbe4a8f3187ecdd6dccfa5ed329dbb0a40a9198554f0a58489e5",
+      "asserts": 25,
+      "skips": 0
+    },
+    "e2e/deck-storage.spec.ts": {
+      "sha": "3d627663900b6e8f0380273e18d592090b31031f4f7e764d1281c3d56a2403c4",
+      "asserts": 7,
+      "skips": 0
+    },
+    "e2e/deck-summary.spec.ts": {
+      "sha": "a3573fe3dae1e193a45bf82339f804749fdede635384c5880c309ab75f639fed",
+      "asserts": 21,
+      "skips": 0
+    },
+    "e2e/deployed.spec.ts": {
+      "sha": "0b876bb37383ba3c6375f099d21c9129e96e2446f9a7b9e84414faaadf9e964b",
+      "asserts": 2,
+      "skips": 1
+    },
+    "e2e/drills-without-lessons.spec.ts": {
+      "sha": "b7884611c1225e4d464d77f37cc748ef09d2fbd093ef1b388014facbdcedbde1",
+      "asserts": 21,
+      "skips": 0
+    },
+    "e2e/feedback-double-tap.spec.ts": {
+      "sha": "48adff8dac4d33b037c5b8d5c6e43b8d3448890e0e9f41ade847d5bae9f8bcf0",
+      "asserts": 9,
+      "skips": 0
+    },
+    "e2e/hole-cards.spec.ts": {
+      "sha": "e8b9abf78df763687750ce90e70fd82db8331790dc5f89694a396dd13667faa4",
+      "asserts": 26,
+      "skips": 0
+    },
+    "e2e/layout-sweep.spec.ts": {
+      "sha": "5aada5d1f751b3edd83b6557d811161e51d67a2b5e11c519a78ebb5df0cc45a9",
+      "asserts": 207,
+      "skips": 1
+    },
+    "e2e/lesson-advanced-practice.spec.ts": {
+      "sha": "fac3078bd8a8fd18c6b09d15ac9a3f0dc246d62f06bf2844ee1d9701597101c9",
+      "asserts": 7,
+      "skips": 0
+    },
+    "e2e/lesson-blinds.spec.ts": {
+      "sha": "0677b18be9d34d0a316dfd485ef76e667c8d12d83cf471339e4b28dfcc890a07",
+      "asserts": 15,
+      "skips": 0
+    },
+    "e2e/lesson-facing-raise.spec.ts": {
+      "sha": "9b7ee0a7451e3a6f88de86c165b806506ee32987e4e72a4de260c14a119bea6e",
+      "asserts": 8,
+      "skips": 0
+    },
+    "e2e/lesson-tick.spec.ts": {
+      "sha": "945168e70f4607c0a9a6f0c041e215a9c10bd32a7d00efc334a196d4463aa413",
+      "asserts": 11,
+      "skips": 0
+    },
+    "e2e/offline-launch.slow.spec.ts": {
+      "sha": "b58a0684f7668d3c2a5ee749d5c1c5a67ac72c2623a1af68782c16ee191e1742",
+      "asserts": 3,
+      "skips": 0
+    },
+    "e2e/offline.spec.ts": {
+      "sha": "f8c18f4c41a75c384534634fa97f11d1577d7746e002b4793ea8b940e9ec4ab2",
+      "asserts": 18,
+      "skips": 0
+    },
+    "e2e/pages-base-path.spec.ts": {
+      "sha": "ec9a8843358b28f680c66cd8c5776d5e1ec450fb492090fda55eb23f166bb2cc",
+      "asserts": 24,
+      "skips": 0
+    },
+    "e2e/practice-double-click.spec.ts": {
+      "sha": "ae6538f446948de20551dd2c74ada2a72429b4080307db75df512e92e630c7fa",
+      "asserts": 5,
+      "skips": 0
+    },
+    "e2e/prior-action.spec.ts": {
+      "sha": "64e023e1f4f2152f5819e5fa4cf7e0a61e8f177796a2278898e98c29ed0072ba",
+      "asserts": 7,
+      "skips": 0
+    },
+    "e2e/raise-action.spec.ts": {
+      "sha": "e52ed4e5e62fb62392d28a5e68494f4fc55b71ce9398f1ce66f244fe91901e46",
+      "asserts": 14,
+      "skips": 0
+    },
+    "e2e/smoke.spec.ts": {
+      "sha": "6e1d6ea637cdf7e5166971e6eff81b1def6fd588a9927ca1a0d7dc754a1b61c9",
+      "asserts": 11,
+      "skips": 0
+    },
+    "e2e/start-here.spec.ts": {
+      "sha": "639239f33f278c240ac75fe7c4a27b4b9e3b70423f3ed448f4a53e7e7e313eee",
+      "asserts": 10,
+      "skips": 0
+    },
+    "e2e/storage-failure.spec.ts": {
+      "sha": "0a0f395a5d599319725b746138228230fe7880d50633421150a33435853c6fdb",
+      "asserts": 16,
+      "skips": 0
+    },
+    "e2e/storage-restart.spec.ts": {
+      "sha": "0d25ab6f6d642078a6ae2e84a3b5bbc4de3e783972ba8cea84e222cca1bc77ff",
+      "asserts": 13,
+      "skips": 0
+    },
+    "src/core/accuracy/accuracy-rules.test.ts": {
+      "sha": "f5bacd9063e3fe888aadbf8aa5baf8a5545bb959048e343f006e47c44b3c593e",
+      "asserts": 21,
+      "skips": 0
+    },
+    "src/core/accuracy/accuracy.test.ts": {
+      "sha": "85d110393cbde6282e8771bcc3b66b4a9c4c5a7ed893d10da37b54441fb15bad",
+      "asserts": 18,
+      "skips": 0
+    },
+    "src/core/answer/answer-rules.test.ts": {
+      "sha": "853da9574f98dbfe79b07ba5ab16a96f0900974bf9e1988e248f66e55fe24046",
+      "asserts": 8,
+      "skips": 0
+    },
+    "src/core/answer/answer.test.ts": {
+      "sha": "a0eb5ee1ebdb16d4419b67dda0cca483406382e86a32f87519fffdceaee0ce02",
+      "asserts": 19,
+      "skips": 0
+    },
+    "src/core/answer/chart-answer-text.test.ts": {
+      "sha": "967080964d884afba0531066137f54ac6b71f1a517700e7aeed835c8bfa5cb59",
+      "asserts": 6,
+      "skips": 0
+    },
+    "src/core/cards/cards.test.ts": {
+      "sha": "55939b7677d4ebef322d81578273313c6ee7ceaa8ea6e33a72b8ea4f0502165a",
+      "asserts": 10,
+      "skips": 0
+    },
+    "src/core/chart/chart.test.ts": {
+      "sha": "9473ff3b9f4fe573056efabd31619b70e374772192438ffcf78c995f5d71879a",
+      "asserts": 42,
+      "skips": 0
+    },
+    "src/core/chart/full-ring.manifest.test.ts": {
+      "sha": "fc72f4af1ce43190433fdc72858afb2c72f88c9076beff873c9cb3cf43f1b4e9",
+      "asserts": 8,
+      "skips": 0
+    },
+    "src/core/chart/full-ring.test.ts": {
+      "sha": "dd616a4c958f0d8b87d28730c543b0f476e2e8b53158c2e48f244aba5414174b",
+      "asserts": 18,
+      "skips": 0
+    },
+    "src/core/deal/advanced-card-blind-defence-rules.test.ts": {
+      "sha": "b6ff7721a785cd8f970a15a70014443b6a7fdb200588c1e8686b678668433b18",
+      "asserts": 11,
+      "skips": 0
+    },
+    "src/core/deal/advanced-card-limpers-rules.test.ts": {
+      "sha": "13302dfdc0877fae8dcf58986f9a9f368c3407f5c8ed5c0e27aa3d97f5e8e4d0",
+      "asserts": 12,
+      "skips": 0
+    },
+    "src/core/deal/advanced-card-raise-rules.test.ts": {
+      "sha": "9da03b407eb1fc579030ffa16a2b616cc687b4ba0769a375a708bf91bcee98f0",
+      "asserts": 19,
+      "skips": 0
+    },
+    "src/core/deal/advanced-card-reraise-rules.test.ts": {
+      "sha": "986c6429c8745f7a95e143e80afd101edcab360bc8e8e9837268c42a6f871f41",
+      "asserts": 14,
+      "skips": 0
+    },
+    "src/core/deal/advanced-card.blind-defence.test.ts": {
+      "sha": "03235dbe899cd3907c7b09185e00328d547b4fa4bd49d69c98b2c846bd6eb9a6",
+      "asserts": 14,
+      "skips": 0
+    },
+    "src/core/deal/advanced-card.limpers.test.ts": {
+      "sha": "611dd688ecb5ee91345a7a846fe25147b23ad1921962828a2fe4df3e6f59b84f",
+      "asserts": 15,
+      "skips": 0
+    },
+    "src/core/deal/advanced-card.raise.test.ts": {
+      "sha": "f49821712d57d829a80c22996e162120c810b4ee3d0b916c13296c29685fe526",
+      "asserts": 16,
+      "skips": 0
+    },
+    "src/core/deal/advanced-card.reraise.test.ts": {
+      "sha": "eab3a6fbb150f492c193ca18de7d0889ea1d0ecfebbdacbe58aceefb1aab9a48",
+      "asserts": 27,
+      "skips": 0
+    },
+    "src/core/deal/advanced-card.test.ts": {
+      "sha": "31a3f3044b3ac74af19d89d74cd02b7c766af5dcb1b942c99263a4ba8cfbb28e",
+      "asserts": 28,
+      "skips": 0
+    },
+    "src/core/deal/advanced-deal.test.ts": {
+      "sha": "2ea72a58e1b5b8e136228e5657d69c1e825d75a9d2969beab57727ec65aabb07",
+      "asserts": 19,
+      "skips": 0
+    },
+    "src/core/deal/basic-card-set.test.ts": {
+      "sha": "8d02a3a9b55bcc786fbe3b28ef54179b471180eb097ba7757254749a215f9dd3",
+      "asserts": 22,
+      "skips": 0
+    },
+    "src/core/deal/basic-deal.test.ts": {
+      "sha": "043b35f8bfe716cb6a97b3b08da39f04382fbf6a57381403b5522c407ade4391",
+      "asserts": 21,
+      "skips": 0
+    },
+    "src/core/deal/level-deal-rules.test.ts": {
+      "sha": "1931e778beddf6acc0c892175bd0d0ddab66683c0d64498e28ee9606140f59d5",
+      "asserts": 20,
+      "skips": 0
+    },
+    "src/core/deal/level-deal.test.ts": {
+      "sha": "cf94aadd3f46ea27e6ec4f3ec6f7134a4a39acd1cb094ee75d0f0df3accd2976",
+      "asserts": 14,
+      "skips": 0
+    },
+    "src/core/deck/deck-record.test.ts": {
+      "sha": "ff77d64980e79d01eb4fb30bf6abadae789e3654b2a52e4f19732fb9a0b709b1",
+      "asserts": 24,
+      "skips": 0
+    },
+    "src/core/deck/deck-rules.test.ts": {
+      "sha": "aa3ed34877b8072b7bc83f299cd375d2450cc324fb7f4c1af69699794259d6b6",
+      "asserts": 22,
+      "skips": 0
+    },
+    "src/core/deck/deck-summary.test.ts": {
+      "sha": "4177f3802682ebf2b7ee50802dff21d2118513288ba2898682cf84b4b2febf20",
+      "asserts": 40,
+      "skips": 0
+    },
+    "src/core/deck/deck.test.ts": {
+      "sha": "52d6295286e7b988cdfff2bbdce57d43c29689bca49be568f7d4006c21914634",
+      "asserts": 52,
+      "skips": 0
+    },
+    "src/core/deck/resume.test.ts": {
+      "sha": "9ce650cfbe7dc6c7f03d4451066951537411e5909854744b65e03a72e8c8a378",
+      "asserts": 50,
+      "skips": 0
+    },
+    "src/core/deck/retry.test.ts": {
+      "sha": "931fefe81b10f1babd8a3e8714771d8891abd9ac7bc6a4197a43ebec6d0d4518",
+      "asserts": 41,
+      "skips": 0
+    },
+    "src/core/grade/grade-advanced-rules.test.ts": {
+      "sha": "cb84b216730d981d3e1ab1df3ec9cc94f4cea2833c68840c4654075b52bec008",
+      "asserts": 20,
+      "skips": 0
+    },
+    "src/core/grade/grade-advanced.test.ts": {
+      "sha": "7086bc66ed1a2fb7751d253bbc646101d23051932b21655d915c6aae04c7038a",
+      "asserts": 29,
+      "skips": 0
+    },
+    "src/core/grade/grade-rules.test.ts": {
+      "sha": "0faeb0d95772bc79fa5e891978f20bf64529814b052f3569b674568aec63e813",
+      "asserts": 33,
+      "skips": 0
+    },
+    "src/core/grade/grade.test.ts": {
+      "sha": "4a25d6a1176a32ad18ad5bd3f2d9dbe20029992c791c5f15d4de9fcfdd4261f5",
+      "asserts": 26,
+      "skips": 0
+    },
+    "src/core/lesson/advanced-practice.test.ts": {
+      "sha": "21b8dc9cd53502989b3e0e67c6aa05a61f97e3101b6c57db84289b55d402b5bc",
+      "asserts": 20,
+      "skips": 0
+    },
+    "src/core/lesson/lesson-seat.test.ts": {
+      "sha": "dddc0d266063b55c8bb0f836a457ccd5edc4f6a1db8a7234e0f829191caa6b48",
+      "asserts": 6,
+      "skips": 0
+    },
+    "src/core/lesson/lesson.test.ts": {
+      "sha": "13b1b87f200e412a340a067d3572bbcfb6b5f558e55268ad7a50767401a4d546",
+      "asserts": 41,
+      "skips": 0
+    },
+    "src/core/lesson/lessons-2-3.content.test.ts": {
+      "sha": "6ea0a0d5103c64554c0f440a9abbea939847e01e71644003b3f8c94ecaa7885c",
+      "asserts": 16,
+      "skips": 0
+    },
+    "src/core/lesson/lessons-4-5.content.test.ts": {
+      "sha": "532f723f5f793d1901a4df0a03086fb5419a5c8e9569e65fbfebef004cc57cf5",
+      "asserts": 18,
+      "skips": 0
+    },
+    "src/core/lesson/lessons-6-7.content.test.ts": {
+      "sha": "0945f327fe1d69362c5036f5bb099fce5b3115dfedbd1e1fe0ff2de7e6991407",
+      "asserts": 18,
+      "skips": 0
+    },
+    "src/core/lesson/lessons.content.test.ts": {
+      "sha": "8097312526ffeb8cc42d3070d5797cc10494b90e559c434ea375e9fec182ec53",
+      "asserts": 24,
+      "skips": 0
+    },
+    "src/core/lesson/limpers-raise-practice.test.ts": {
+      "sha": "bece3946959e4ebd2b9064f3bbae0955356be423632ffe51eaf18a1f37b7fa8f",
+      "asserts": 43,
+      "skips": 0
+    },
+    "src/core/lesson/practice.test.ts": {
+      "sha": "e1c6b653aae49a6f4601488e7b31ef7ffffe78176dcf49d8c211d6685979f84d",
+      "asserts": 7,
+      "skips": 0
+    },
+    "src/core/lesson/reraise-blinds-practice.test.ts": {
+      "sha": "59f5d421032687e9374edee6597fd5d4cd33881fb81c614e9ec75d748dcc597a",
+      "asserts": 62,
+      "skips": 0
+    },
+    "src/core/lesson/tick.test.ts": {
+      "sha": "2e7e4d703eb55066847b9f7fa8cf3ae1afa3ee9a4785bdb9b56bd2511bd0800e",
+      "asserts": 6,
+      "skips": 0
+    },
+    "src/core/level/level-counted.test.ts": {
+      "sha": "5e2865d6b0e99f11822363c65b3fc42a28bba89f1d861274040b1e375bff9c7b",
+      "asserts": 10,
+      "skips": 0
+    },
+    "src/core/level/level-rules.test.ts": {
+      "sha": "5fe79918725e2cfc56b01f9398be574e4011ec6ff8dff12cdc3503490447efb0",
+      "asserts": 22,
+      "skips": 0
+    },
+    "src/core/level/level-unlocks.test.ts": {
+      "sha": "3d06528bcc37111728c903657645096dcfad30a92468cbd9bf17ba8e75589658",
+      "asserts": 22,
+      "skips": 0
+    },
+    "src/core/level/level.test.ts": {
+      "sha": "2312dac7771a8e5db5ee286ade2511b977107c36dc199a51789a69a0f4331f24",
+      "asserts": 18,
+      "skips": 0
+    },
+    "src/core/prior-action/action-line.test.ts": {
+      "sha": "58067db52b71c4e7d77852532b94535d9748fee244fc900023682f94363948bd",
+      "asserts": 13,
+      "skips": 0
+    },
+    "src/core/prior-action/prior-action-rules.test.ts": {
+      "sha": "fc6570f5dc0f0aa5c9778c09e234b361f0b5511ee05bbd1af30578ed506e68a7",
+      "asserts": 4,
+      "skips": 0
+    },
+    "src/core/prior-action/prior-action.test.ts": {
+      "sha": "843eed7be11e463debcd2b8ad08e4e142eea9a14a3a2bd3ee859b3e64e3a4f37",
+      "asserts": 10,
+      "skips": 0
+    },
+    "src/core/prior-action/seat-action.test.ts": {
+      "sha": "34646865656b240f4840b7db5e5de02f7a677a4c2861e49a5c570c41001732d3",
+      "asserts": 4,
+      "skips": 0
+    },
+    "src/core/random/random-rules.test.ts": {
+      "sha": "0e4a91e416e029b0fbbafcccd6608c45c016afb5debe000b5319596dd6cbf7d7",
+      "asserts": 25,
+      "skips": 0
+    },
+    "src/core/random/random.test.ts": {
+      "sha": "c8cc1891bbc4dd70abd5200d21ee897024e2c8ce0c47ec02484ff430002d02ca",
+      "asserts": 10,
+      "skips": 0
+    },
+    "src/core/random/seed-source.test.ts": {
+      "sha": "c9088531688bea1f8e66eb873fb68bade9ce374e06fb552d9a110d35a4918dc9",
+      "asserts": 11,
+      "skips": 0
+    },
+    "src/core/reason/basic-reason.test.ts": {
+      "sha": "6093bf6eec3278c7896927198089da07807bbd9de7a30151091229085e0e3fd2",
+      "asserts": 18,
+      "skips": 0
+    },
+    "src/core/reason/reason-rules.test.ts": {
+      "sha": "8b15b0803b95d723f6dd163b19e66a7b2ad4ba8b7d9b76bf999812995d3029c1",
+      "asserts": 19,
+      "skips": 0
+    },
+    "src/core/reason/reason.test.ts": {
+      "sha": "26255713a3cbda9b9785c7e1cc3ba2af5e588e5b7e011f3962f25428863881dc",
+      "asserts": 24,
+      "skips": 0
+    },
+    "src/core/record/answer-record-rules.test.ts": {
+      "sha": "6d4872f61279832001be8c2cb6769235419355e96c2c582b07f72d97e7e08cd6",
+      "asserts": 39,
+      "skips": 0
+    },
+    "src/core/record/answer-record.test.ts": {
+      "sha": "97b52ad8c425370e1a2c282fadeb48547049a431d703760308701f0905c97fd8",
+      "asserts": 30,
+      "skips": 0
+    },
+    "src/core/record/counted-answers.test.ts": {
+      "sha": "c7a730fc6bc4b7c88eae29d0a5327c827df84fe454032f1fdff894ee6b3d4f3e",
+      "asserts": 15,
+      "skips": 0
+    },
+    "src/core/record/is-answer-record.test.ts": {
+      "sha": "e5df9d24731b4dc346d62a39ada7d3aa71ecccbe442795cb7f932c4f155c865c",
+      "asserts": 5,
+      "skips": 0
+    },
+    "src/core/schedule/parse-card-key.test.ts": {
+      "sha": "93a552dbd4995443cfcc24edba2b036ee0a7d60231fc72dabab1ac11235d7f08",
+      "asserts": 4,
+      "skips": 0
+    },
+    "src/core/schedule/schedule-rules.test.ts": {
+      "sha": "decd049779c7130ce533fa967660b99b9f4520d8240bdc0323f06921be128d51",
+      "asserts": 24,
+      "skips": 0
+    },
+    "src/core/schedule/schedule.test.ts": {
+      "sha": "c4e61e62ad27fb66767afccc3a13ea387df9af131cc499ba123b59e1a46b6509",
+      "asserts": 27,
+      "skips": 0
+    },
+    "src/core/schedule/schedules-from.test.ts": {
+      "sha": "3e036658d676e816a8fbd4855204ed1c5b8c208520bb33dc3fc9b41a98f21c48",
+      "asserts": 6,
+      "skips": 0
+    },
+    "src/core/seat/seat-group-rules.test.ts": {
+      "sha": "b60e81348313f700a30869a83f18805f9126be8def14f690adddfdacaa72f2d9",
+      "asserts": 4,
+      "skips": 0
+    },
+    "src/core/seat/seat-group.test.ts": {
+      "sha": "58e32f13043882bd0d73715c35475c1e02956990563cd8422b5447118a000cc0",
+      "asserts": 7,
+      "skips": 0
+    },
+    "src/core/settings/settings.test.ts": {
+      "sha": "3a95d64d5d6022f7a7706c9cbe85803a1b5938bb834acf9e7032ea43100f4120",
+      "asserts": 6,
+      "skips": 0
+    },
+    "src/core/tier/tier-rules.test.ts": {
+      "sha": "c5424d8f46ee94f3723c8390a35d7f5e2c53fb4bece3411fa39153b13f821266",
+      "asserts": 39,
+      "skips": 0
+    },
+    "src/core/tier/tier.test.ts": {
+      "sha": "09cc3f7907211f616a5897ef9dc2233c5ff6005ded202a2866ee7f4214273e75",
+      "asserts": 27,
+      "skips": 0
+    },
+    "src/pwa/register-service-worker.test.ts": {
+      "sha": "8ddf0880ad8b87f9fc336945d61751d3028c20506f7cef221e17c72312bf1f68",
+      "asserts": 14,
+      "skips": 0
+    },
+    "src/pwa/service-worker.test.ts": {
+      "sha": "28406a1045ad2515b3cd2311cddf21cdff4aa97c27a7dfba8675ccf07bbffe36",
+      "asserts": 21,
+      "skips": 0
+    },
+    "src/storage/answer-migration.acceptance.test.ts": {
+      "sha": "6c94ab3f5874b161728dc75db9dc27769e57e37f08e6a2e32b5696fd36f22e85",
+      "asserts": 21,
+      "skips": 0
+    },
+    "src/storage/app-storage.acceptance.test.ts": {
+      "sha": "f161866a6d4805b078ce2b015c3218ed062cf403ffc9cb1f3f6ac1c0b0c0e55b",
+      "asserts": 24,
+      "skips": 0
+    },
+    "src/storage/app-storage.test.ts": {
+      "sha": "435fa758fb1c43fca0984bf48229df0cfcdf62300c67517f238cc171db9c3f14",
+      "asserts": 60,
+      "skips": 0
+    },
+    "src/storage/decks.test.ts": {
+      "sha": "69a42abd91fb8bde1071b4503a73a6bf159bc65c2f10e2a7ada2443dd2fbb7b6",
+      "asserts": 6,
+      "skips": 0
+    },
+    "src/storage/lesson-counted.acceptance.test.ts": {
+      "sha": "3ed867cb48685d80d3768044a11bf7aeeb92e709266aa9b5b472d27dde406c97",
+      "asserts": 25,
+      "skips": 0
+    },
+    "src/storage/migrations.acceptance.test.ts": {
+      "sha": "18639557b32cc69224a6c2217d1f8d2f0ad09495079b014d1181622787d5bc33",
+      "asserts": 29,
+      "skips": 0
+    },
+    "src/storage/migrations.test.ts": {
+      "sha": "1a341dc9e9156ab61228cb7adb7393f4e39629f66e7f06f68dbc7f87c496dbde",
+      "asserts": 23,
+      "skips": 0
+    },
+    "src/storage/persistent-storage.test.ts": {
+      "sha": "46e4382acf78f2ffa6e9e3d31dead667629453d2e53bcfe6c000d73d5c0380bd",
+      "asserts": 21,
+      "skips": 0
+    },
+    "src/storage/progress-store.acceptance.test.ts": {
+      "sha": "ec24cd477053fcfbd873a1c915e04335aeb2d8069e2624fe056e78e5fd794eda",
+      "asserts": 16,
+      "skips": 0
+    },
+    "src/storage/progress-store.test.ts": {
+      "sha": "7c2315212b49f8431423b9a7808c2802c0abc790b77340c3a2893e4d03372f93",
+      "asserts": 21,
+      "skips": 0
+    },
+    "src/storage/store-answer.test.ts": {
+      "sha": "0199af459ae175ee3be1d39f469d18d43ab85a3193f2361957edd57798a845bc",
+      "asserts": 20,
+      "skips": 0
+    },
+    "src/storage/store-lesson-tick.test.ts": {
+      "sha": "11a50e349655eaadef7982e587a317c817d70b3f58250ecfde6250fcfeca6373",
+      "asserts": 11,
+      "skips": 0
+    },
+    "src/ui/AdvancedDrill.actions.test.tsx": {
+      "sha": "37bea8b516077d049bdbc0047aa376ed693ea3853f03eb91af00ef03628e6237",
+      "asserts": 25,
+      "skips": 0
+    },
+    "src/ui/AdvancedDrill.answer-rules.test.tsx": {
+      "sha": "32650594d8d384edd0469047033796aecb8dfde004c369e2f5f3c847b5cc035d",
+      "asserts": 31,
+      "skips": 0
+    },
+    "src/ui/AdvancedDrill.answers.test.tsx": {
+      "sha": "37a429271a878860d761556bc5bf3d175ad398b50f5d78be38368088b17e80ae",
+      "asserts": 14,
+      "skips": 0
+    },
+    "src/ui/AdvancedDrill.blind-defence.test.tsx": {
+      "sha": "f9d722e71a9b868eb151dec47c945278059b3a26953e5bab86e900b9d2d7c26d",
+      "asserts": 8,
+      "skips": 0
+    },
+    "src/ui/AdvancedDrill.compare.test.tsx": {
+      "sha": "b8c15bf809ce10d72d4e3d04db1bbf9f640ee2eb488081c1cfca7f0fff583d86",
+      "asserts": 24,
+      "skips": 0
+    },
+    "src/ui/AdvancedDrill.feedback.test.tsx": {
+      "sha": "50b0ef090c9bebd2aef5bb84eea2b046c2aee963eff24e276d8b9fb035904d11",
+      "asserts": 29,
+      "skips": 0
+    },
+    "src/ui/AdvancedDrill.levels-rules.test.tsx": {
+      "sha": "0956d88058b3aac2d66dfd376bb9aef276fc82d084a298b47cabff11c9fe20f8",
+      "asserts": 10,
+      "skips": 0
+    },
+    "src/ui/AdvancedDrill.levels.test.tsx": {
+      "sha": "f4f038c06f35de7cce7b3fd72bab475485aa043c1b0576fe4883b03501f3dc0b",
+      "asserts": 11,
+      "skips": 0
+    },
+    "src/ui/AdvancedDrill.limpers.test.tsx": {
+      "sha": "f75e292189e4f4dfae5f71027c67d5c62f698f39e75b80341ff18d72026c7cd7",
+      "asserts": 8,
+      "skips": 0
+    },
+    "src/ui/AdvancedDrill.raise.test.tsx": {
+      "sha": "ab75789848cfd4dbfa18ffc12d951af847ba18a682aad45f869a26027f7f732c",
+      "asserts": 14,
+      "skips": 0
+    },
+    "src/ui/AdvancedDrill.reason.test.tsx": {
+      "sha": "3e45960cbb3dd9b0678441ff779574c5d7f2323ae721999b8a4b500561998d82",
+      "asserts": 21,
+      "skips": 0
+    },
+    "src/ui/AdvancedDrill.reraise.test.tsx": {
+      "sha": "dafc51e633ce38ff87dc55262622c2f93113c466aa7c3de7c8f1fd5b56e6e2f0",
+      "asserts": 11,
+      "skips": 0
+    },
+    "src/ui/AdvancedDrill.test.tsx": {
+      "sha": "f3f9843930593c82bd889f9bcbfbf669fe3899bfd2671b942c79b07b41c8d10e",
+      "asserts": 36,
+      "skips": 0
+    },
+    "src/ui/App.routing.test.tsx": {
+      "sha": "b0d0788b16b996ce4338c4b2302542f6eb0b1739d34ee3488558611e6b120447",
+      "asserts": 22,
+      "skips": 0
+    },
+    "src/ui/App.test.tsx": {
+      "sha": "fb8e0f52d88a6340a18acf0b4dcb777193cf3137f77cfd91ec803772f21c5e86",
+      "asserts": 1,
+      "skips": 0
+    },
+    "src/ui/BasicDrill.feedback.test.tsx": {
+      "sha": "7697d3f5c8e4ebc4ae14ef95f7fdb8adb452f7bcf54c2ec9ce74974c59ce8d4a",
+      "asserts": 41,
+      "skips": 0
+    },
+    "src/ui/BasicDrill.reason.test.tsx": {
+      "sha": "c843647d8dd3b9d8dfc09394213e01ba09b29c35d76c6689b81bfab9e50e690b",
+      "asserts": 22,
+      "skips": 0
+    },
+    "src/ui/BasicDrill.test.tsx": {
+      "sha": "f41ee2ea9ce6822a3f2e9b801e747e496c89accf14e80dbe1b253093eacf285a",
+      "asserts": 39,
+      "skips": 0
+    },
+    "src/ui/Feedback.double-tap.test.tsx": {
+      "sha": "12adcd79d1a7c992778fa92d4367577a07540a89c39dc816a6d9ea01e614f429",
+      "asserts": 38,
+      "skips": 0
+    },
+    "src/ui/Feedback.grades.test.tsx": {
+      "sha": "8fa2300cdbc0621bd87d9494336f6f526fdb9c75695efff3b8d12d8d307c08f6",
+      "asserts": 22,
+      "skips": 0
+    },
+    "src/ui/Feedback.tap-guard.test.tsx": {
+      "sha": "56a82b48500eeb8308471862f97dad691166e10f56050765f0d48d7712486569",
+      "asserts": 18,
+      "skips": 0
+    },
+    "src/ui/Feedback.test.tsx": {
+      "sha": "e8dc660880978eae88cb8a5221de4301c7b342ae1df22f7d10dfd1ad026fcb0e",
+      "asserts": 30,
+      "skips": 0
+    },
+    "src/ui/Home.activities.test.tsx": {
+      "sha": "0367d492bfa205e7132c4ea3267cace103e9ae001aaee644413201445072f5e1",
+      "asserts": 17,
+      "skips": 0
+    },
+    "src/ui/Home.start-here.test.tsx": {
+      "sha": "3f47d0e01c53dd99e5acd5b247198b1eab8c2163b601bf803e485742df76ddc1",
+      "asserts": 35,
+      "skips": 0
+    },
+    "src/ui/Learn.advanced-practice.test.tsx": {
+      "sha": "eecb07237db3cabd82ec495ec5d3162ed8d5b7a0a4c2de939b0b88fef852a64b",
+      "asserts": 44,
+      "skips": 0
+    },
+    "src/ui/Learn.limpers-raise-practice.test.tsx": {
+      "sha": "bb3d8daaf083009039813b87cbd41fa0e8a8c8dbb2455f9b0bedd3252c6f9bc8",
+      "asserts": 41,
+      "skips": 0
+    },
+    "src/ui/Learn.practice.test.tsx": {
+      "sha": "9bc75debc94030986b09deeb4849e8bceccc041ca469bd3f904c752f0b21f998",
+      "asserts": 19,
+      "skips": 0
+    },
+    "src/ui/Learn.replay.test.tsx": {
+      "sha": "0ecec62582c4354bb2587c861e50ad9b2a572f2a5de7c2f6aa284bfc29b8257c",
+      "asserts": 35,
+      "skips": 0
+    },
+    "src/ui/Learn.reraise-blinds-practice.test.tsx": {
+      "sha": "ec795aa29b691cefa9401d0829049469be857397c47a555d7e79d2fafc7b1155",
+      "asserts": 41,
+      "skips": 0
+    },
+    "src/ui/Learn.test.tsx": {
+      "sha": "ec30475d501a5765e50276a79193995b1e1e98a5a40686aeedbd12fe6a0143d7",
+      "asserts": 29,
+      "skips": 0
+    },
+    "src/ui/Learn.ticks.test.tsx": {
+      "sha": "e0a3e3c887f5b24fbd8394c70e1f0f59400263bb75691c4ebf8c8cd6ae1619b2",
+      "asserts": 46,
+      "skips": 0
+    },
+    "src/ui/LessonPractice.test.tsx": {
+      "sha": "26b38b21d6a42cd4c0d13eae3a410bbbac5352c2bca24ee69c7b08cd3e74bce4",
+      "asserts": 42,
+      "skips": 0
+    },
+    "src/ui/StorageGate.test.tsx": {
+      "sha": "985d705b5772ee1fb5a2fefcdd69f9dd0355d2b34592779f706967e3f0cba86a",
+      "asserts": 43,
+      "skips": 0
+    },
+    "src/ui/TableDiagram.test.ts": {
+      "sha": "313d72609cae0e8ff4dee0295adf744dc0241d18548c5b932061524ffa8911fd",
+      "asserts": 12,
+      "skips": 0
+    },
+    "src/ui/cards/PlayingCard.test.tsx": {
+      "sha": "33bb897f0f789dd3fbba94a687bd2640fd58fb4e68abad1660ba4b989d71c3c7",
+      "asserts": 34,
+      "skips": 0
+    },
+    "src/ui/cards/__snapshots__/hole-cards-As-Kh.svg": {
+      "sha": "ffaf164dec8e3052f7eb73c8b9e1916bd17abdadd77f4e031791315ac65801db",
+      "asserts": 0,
+      "skips": 0
+    },
+    "src/ui/continue-tap-guard.test.tsx": {
+      "sha": "545c422590aa9f046aaf2675e476630cd779a8088667245ee41734ec03c44600",
+      "asserts": 58,
+      "skips": 0
+    },
+    "src/ui/deck-discard.acceptance.test.tsx": {
+      "sha": "8d85c216dc8fa6a0da13972739ed949a6e243aceb256e3f569044bd0b9c9d3c2",
+      "asserts": 68,
+      "skips": 0
+    },
+    "src/ui/deck-discard.test.tsx": {
+      "sha": "cf39f8941dd752752605c58c79ecb14e938ddb91cb41b20d7b888c843e56ab1c",
+      "asserts": 45,
+      "skips": 0
+    },
+    "src/ui/deck-drill.acceptance.test.tsx": {
+      "sha": "62a028dbd39b42a8e669e8d11c0e81e4b2105c3873badeac7ae59674afc9fa06",
+      "asserts": 33,
+      "skips": 0
+    },
+    "src/ui/deck-drill.test.tsx": {
+      "sha": "863eeb6d8496f40f22c47b8e3fc7eaa5dd0ffddc7b8156226062c764abf19f07",
+      "asserts": 174,
+      "skips": 0
+    },
+    "src/ui/deck-end-early.acceptance.test.tsx": {
+      "sha": "e8d872ce35c5ce941d7a9244edaf3e16831b2a1442ae0b64b0c165f3359c195a",
+      "asserts": 61,
+      "skips": 0
+    },
+    "src/ui/deck-progress.acceptance.test.tsx": {
+      "sha": "fd7adf730011b32fa1fc7bae0563a84cd83ff330c34fb32f122480bb86b24210",
+      "asserts": 54,
+      "skips": 0
+    },
+    "src/ui/deck-resume.acceptance.test.tsx": {
+      "sha": "8b470892884f08ee42a67d73011643e1117d4ebf21654c155366c1c46a792c73",
+      "asserts": 57,
+      "skips": 0
+    },
+    "src/ui/deck-retry.acceptance.test.tsx": {
+      "sha": "726bf1016c4f69af991ed8eb85efdee4d25ef9c31cebd4d98594a9c100886622",
+      "asserts": 73,
+      "skips": 0
+    },
+    "src/ui/deck-summary.acceptance.test.tsx": {
+      "sha": "089099a3df122c403eea3468bf47a02223f7069899cd086244ab39c78219c52a",
+      "asserts": 46,
+      "skips": 0
+    },
+    "src/ui/lesson-session.test.tsx": {
+      "sha": "52a7aa29fa53c68db04211ab60f41d82e7076671f6a0ffd7549f790b5f4aec68",
+      "asserts": 9,
+      "skips": 0
+    },
+    "src/ui/level-unlocked.acceptance.test.tsx": {
+      "sha": "47c393163850560b374517e713944fd604834516fe0cea9de8b2545b6e7a5b5f",
+      "asserts": 52,
+      "skips": 0
+    },
+    "src/ui/level-unlocked.test.tsx": {
+      "sha": "147c8e4fd100ebe0e1b68d1f327d615deec21621316e62499a23ac9b8cb10cf5",
+      "asserts": 30,
+      "skips": 0
+    },
+    "src/ui/practice-start-guard.test.tsx": {
+      "sha": "2762424146a9f954b04b15841aa072a05095d9d632f9d774f56900ffdd3ea36b",
+      "asserts": 13,
+      "skips": 0
+    },
+    "src/ui/route-table.test.ts": {
+      "sha": "79df218b1ba6cec1db2738f0ceaf162de6ff7273743116545f0968211f184d25",
+      "asserts": 8,
+      "skips": 0
+    },
+    "src/ui/routes.test.ts": {
+      "sha": "2aa829ec0e82b5d5818d9cc718da8beab11f5fcc845a203c9d42cd89e2964d3a",
+      "asserts": 7,
+      "skips": 0
+    },
+    "tests/readme.test.ts": {
+      "sha": "aa8f3d48b2fd02eb98d61838ba5af0a4d05f91d2c0f49ee92b89c6be8da7d311",
+      "asserts": 5,
+      "skips": 0
+    },
+    "tests/tooling/commands.test.ts": {
+      "sha": "578d1b395e2abdf5f7ae4ebe0e4f9496c9ac63765009002876bfedb8d41e7e85",
+      "asserts": 34,
+      "skips": 0
+    },
+    "tests/tooling/coverage.test.ts": {
+      "sha": "ee9e493607b237667f9affa194371e38bf5a61599f5750e1cab5c2ed4fae6d31",
+      "asserts": 10,
+      "skips": 0
+    },
+    "tests/tooling/e2e-projects.test.ts": {
+      "sha": "28cc16cabdf1776c1a23670afb36e22fe2d49f8dda750229b7c34008087eb34d",
+      "asserts": 15,
+      "skips": 0
+    },
+    "tests/tooling/install-build.test.ts": {
+      "sha": "87c51b7eda887874545703b13a32003e3d0d8ac7268f48548ed200f12423fa8d",
+      "asserts": 28,
+      "skips": 0
+    },
+    "tests/tooling/install-plugin.test.ts": {
+      "sha": "96507a879a89ca2bef178d5db5d2528fddd6b2b388b6b6d3baa3d32c98c52205",
+      "asserts": 20,
+      "skips": 0
+    },
+    "tests/tooling/precache-plugin.test.ts": {
+      "sha": "451006fcd99e17a7e6096732f18f08087e4c6bf48c7cb28b59add23b79b1b0e4",
+      "asserts": 15,
+      "skips": 0
+    },
+    "tests/tooling/pure-boundary.test.ts": {
+      "sha": "cd48008ef02c99edca74cd64e05a7c1a7b3224ec8a11b55ce6f341f9754d2457",
+      "asserts": 7,
+      "skips": 0
+    },
+    "tests/tooling/seeded-random-lint.test.ts": {
+      "sha": "cb299aa97390074e48695c846b76451fa50727c65fe94b7eafcf5ab5886c6958",
+      "asserts": 7,
+      "skips": 0
+    },
+    "tests/tooling/support/sandbox.ts": {
+      "sha": "6c9cc93230f96a65f2d672b6d4ef6ea6bf95b500306bec8d706a8242f02a9966",
+      "asserts": 0,
+      "skips": 0
+    },
+    "tests/tooling/workflows.test.ts": {
+      "sha": "de8c343812ddf760935392c9792a3e626c476e41659bfaf7eca86e97e15b9967",
+      "asserts": 63,
+      "skips": 0
+    }
+  },
   "history": [],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-8.1",
   "spec_sha256": "7e9d3778fc7cbb9612a663de1b1a8b1dfa24e8be58fdc9452446e0f72e5d4e62"

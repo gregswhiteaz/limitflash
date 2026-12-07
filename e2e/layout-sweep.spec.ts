@@ -1460,6 +1460,54 @@ const SWEEP_STATES: readonly SweepState[] = [
       await expectInView(page, '.discard-actions button', name);
     },
   },
+  {
+    // TASK-8.1: the Chart screen at CO limpers.
+    name: 'Chart CO limpers',
+    open: async (page) => {
+      await page.goto('/');
+      await page.getByRole('link', { name: 'Chart', exact: true }).press('Enter');
+      await expect(page.getByRole('heading', { level: 1, name: 'Chart' })).toBeVisible();
+      await page.getByLabel('Seat').selectOption('CO');
+      await page.getByLabel('Situation').selectOption('limpers');
+      await expect(page.locator('table.chart-grid caption')).toHaveText('CO (Late) limpers');
+    },
+    check: async (page, name) => {
+      const colours = await page.evaluate(() => {
+        const root = getComputedStyle(document.documentElement);
+        const probe = document.createElement('div');
+        document.body.append(probe);
+        const resolve = (token: string) => {
+          probe.style.background = root.getPropertyValue(token).trim();
+          return getComputedStyle(probe).backgroundColor;
+        };
+        const tokens = ['--action-raise', '--action-call', '--action-fold'].map(resolve);
+        probe.remove();
+        const cells = ['AA', '22', '72o'].map((hand) => {
+          const td = document.querySelector(`.chart-grid td[data-hand="${hand}"]`);
+          return td ? getComputedStyle(td).backgroundColor : null;
+        });
+        return { tokens, cells };
+      });
+      expect(colours.cells, name).toEqual(colours.tokens);
+      expect(new Set(colours.tokens).size, name).toBe(3);
+
+      const original = page.viewportSize();
+      expect(original, name).not.toBeNull();
+      try {
+        await page.setViewportSize({ width: 320, height: original?.height ?? 667 });
+        const clipped = await page.evaluate(() =>
+          [...document.querySelectorAll('.chart-grid td')]
+            .filter((td) => td.scrollWidth > td.clientWidth)
+            .map((td) => td.getAttribute('data-hand')),
+        );
+        expect(clipped, `${name} at 320 px`).toEqual([]);
+      } finally {
+        if (original) await page.setViewportSize(original);
+      }
+
+      await expectInView(page, '.chart-picker select', name);
+    },
+  },
 ];
 
 for (const state of SWEEP_STATES) {

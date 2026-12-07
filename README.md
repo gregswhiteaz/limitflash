@@ -169,6 +169,17 @@ action and the hand in words, built by `advancedReason` in `src/core/reason/reas
 same whatever was picked; the BB's call against limpers reads "check". Continue, a tap on the feedback, or Enter or Space shows the deck's next Advanced
 card; it never advances on a timer, and the answer time of each card counts from when that card was shown.
 
+Home's "Chart" entry opens `#/chart`, which shows the 13 × 13 chart grid for one spot (`src/ui/Chart.tsx`,
+`src/ui/ChartGrid.tsx`, model in `src/core/chart/chart-grid.ts`). A "Seat" picker lists the 9 seats and a
+"Situation" picker lists only that seat's drillable situations in level order, so only the 47 drillable spots
+can be picked. It opens at UTG unopened every visit. Switching seat keeps the situation when the new seat has it,
+otherwise it falls back to the new seat's first situation (unopened for UTG to SB, limpers for the BB). Rows and
+columns run A to 2: pairs on the diagonal, suited hands above it, offsuit below. Each cell shows its hand class
+and an action letter, R raise, C call, F fold, or K for the chart's call in the BB limpers spot, and a `*` after
+the letter when another action is also OK (the feedback's "also OK" rule). Screen readers hear the action in
+words, e.g. "K9s Fold (Call also OK)", so the action never relies on colour. Cells use the colour tokens
+`--action-raise`, `--action-call` (K too) and `--action-fold` in `:root` of `src/ui/app.css`.
+
 Each screen or state also adds one `SWEEP_STATES` entry in `e2e/layout-sweep.spec.ts`. For every entry
 the sweep runs axe, checks there is no horizontal scroll at 320, 375, 390, 768, 1024, 1280 and 1440 px,
 checks every visible control is at least 44 × 44 CSS px, checks every request goes to the app's own

@@ -1,8 +1,15 @@
-/* Layout only; the grade colours (TLH palette) are the only colours until the palette lands (TASK-2.15). */
+/* Layout only; the grade colours (TLH palette) and the chart action tokens are the only colours until the palette lands (TASK-2.15). */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
+}
+
+/* Chart action colours (TASK-8.1); K uses the call token. */
+:root {
+  --action-raise: #b42318;
+  --action-call: #1d6b3a;
+  --action-fold: #dfe2e6;
 }
 
 body {
@@ -498,4 +505,78 @@ body {
 /* Tap guard (DiscardDeck.tsx): the second tap of a double-tap on Home's drill link passes through the question. */
 .discard-actions[data-tap-guard] {
   pointer-events: none;
+}
+
+.chart-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.chart-picker label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 100%;
+}
+
+.chart-picker select {
+  min-height: 44px;
+  max-width: 100%;
+  font: inherit;
+}
+
+.chart-legend {
+  margin: 12px 0;
+}
+
+.chart-grid {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: clamp(0.5625rem, 2.6vw, 0.875rem);
+  text-align: center;
+}
+
+.chart-grid caption {
+  margin-bottom: 8px;
+  font-size: 1rem;
+  font-weight: bold;
+  text-align: left;
+}
+
+.chart-grid th,
+.chart-grid td {
+  padding: 2px 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.chart-grid td {
+  border: 1px solid #ffffff;
+}
+
+.chart-hand,
+.chart-letter {
+  display: block;
+}
+
+.chart-letter {
+  font-weight: bold;
+}
+
+.chart-grid td[data-action='raise'] {
+  background: var(--action-raise);
+  color: #ffffff;
+}
+
+.chart-grid td[data-action='call'],
+.chart-grid td[data-action='check'] {
+  background: var(--action-call);
+  color: #ffffff;
+}
+
+.chart-grid td[data-action='fold'] {
+  background: var(--action-fold);
+  color: #14171c;
 }
