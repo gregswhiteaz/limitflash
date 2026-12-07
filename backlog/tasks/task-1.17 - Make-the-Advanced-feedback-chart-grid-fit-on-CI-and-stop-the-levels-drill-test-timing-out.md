@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-07T13:45:00Z'
-updated_date: '2026-12-07T13:50:00Z'
+updated_date: '2026-12-07T13:53:00Z'
 labels:
   - follow-up
   - dream-limit-flash
@@ -52,4 +52,6 @@ Full spec: doit/TASK-1.17/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Autopilot: Q-1 auto-accepted (recommended). Lock owner of the levels test is TASK-5.7 (task text said 5.6); unlocked under TASK-5.7. CI-only items proven by the branch CI run.
+
+Build: compact grid 13 px rows / 4 px / 2 px (Q-1), sweep spare check ≤659, levels test 30_000 timeout, README; gate PASS (local bottom 623.4).
 <!-- SECTION:NOTES:END -->
