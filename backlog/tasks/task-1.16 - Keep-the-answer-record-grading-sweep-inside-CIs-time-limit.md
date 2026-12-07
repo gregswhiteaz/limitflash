@@ -5,12 +5,14 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-07T03:31:00Z'
-updated_date: '2026-12-07T03:34:00Z'
+updated_date: '2026-12-07T03:35:00Z'
 labels:
   - follow-up
   - dream-limit-flash
 milestone: m-1
 dependencies: []
+documentation:
+  - doc-48
 parent_task_id: TASK-1
 priority: high
 ordinal: 109000
@@ -43,3 +45,9 @@ Full spec: doit/TASK-1.16/spec.md
 <!-- SECTION:NOTES:BEGIN -->
 Build: bare 30_000 timeouts + run-id comments on the two heavy its; gate PASS
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added a bare 30_000 ms timeout and a comment citing CI run 47742207036 to the answer-record grading sweep and the AdvancedDrill 100-card raise test. No assertion, loop or input changed. Gates and judge r1 passed, and review was clean. Assumptions to review: A-1 (30 s), A-2 (comment wording). AC#3 (main CI green) is checked after merge. No follow-ups.
+<!-- SECTION:FINAL_SUMMARY:END -->
