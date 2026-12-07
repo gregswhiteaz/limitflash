@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-07T21:46:00Z'
-updated_date: '2026-12-07T22:41:00Z'
+updated_date: '2026-12-07T22:51:00Z'
 labels:
   - follow-up
   - dream-limit-flash
@@ -25,8 +25,8 @@ From TASK-2.15 judge finding J-1-01: in Chromium the unselected deck-size radios
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given the Settings screen on the dark theme in Chromium and WebKit, When the deck-size options are shown, Then each unselected radio's boundary has at least 3:1 contrast against the page background
-- [ ] #2 Given a deck-size option is selected, When the options are shown, Then the selected one is still distinguishable from the unselected ones by more than colour alone, and the 44 x 44 target size is kept
+- [x] #1 Given the Settings screen on the dark theme in Chromium and WebKit, When the deck-size options are shown, Then each unselected radio's boundary has at least 3:1 contrast against the page background
+- [x] #2 Given a deck-size option is selected, When the options are shown, Then the selected one is still distinguishable from the unselected ones by more than colour alone, and the 44 x 44 target size is kept
 <!-- AC:END -->
 
 ## Implementation Plan
