@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T01:02:00Z'
+updated_date: '2026-12-07T01:07:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -86,4 +86,6 @@ Full spec: doit/TASK-5.7/spec.md
 AC added from TASK-5.2 follow-up: raise cards (longer action lines) aren't reachable in the app or swept until this story deals them.
 
 AC#7 added from TASK-5.3 follow-up (BB re-raise card is the longest line / most markers).
+
+Build: pure level-deal module (dealableSpots/dealLevelCard, optional group/level filter); StoredAnswersContext from StorageGate; AdvancedDrill deals by unlocked levels; two layout-sweep states; README; gate PASS. Spec said the BB re-raise fixture line is 84 chars; it is 83 (test pins 83).
 <!-- SECTION:NOTES:END -->
