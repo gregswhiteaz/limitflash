@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T15:57:00Z'
+updated_date: '2026-12-07T16:02:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -79,4 +79,6 @@ Full spec: doit/TASK-6.7/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Autopilot: Q-1 auto-accepted (recommended, option A), see doit/TASK-6.7/qa.md; 8 px legibility flag extends to Basic feedback (user review). TASK-6.8 note added (33 px headroom).
+
+Build: TierGrid compact prop, Basic feedback hides hole cards and shows compact tier grid with hand highlighted below Continue, re-pin in BasicDrill.feedback.test.tsx, sweep state (tallest 626.4/667 on macOS), README; gate PASS.
 <!-- SECTION:NOTES:END -->

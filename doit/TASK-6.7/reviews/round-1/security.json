@@ -1,0 +1,1 @@
+{"skipped": true, "reason": "React UI and CSS over static tier data; no storage, network, URL parsing or HTML-string rendering", "findings": []}
