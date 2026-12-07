@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T02:50:00Z'
+updated_date: '2026-12-07T02:53:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -73,3 +73,9 @@ Plan key: E07-S01 · Dream: limit-flash
 
 Full spec: doit/TASK-7.1/spec.md
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Build: pure schedule module (cardKey, scheduleAnswer, isDue, dueCards, isCardSchedule) with fake-clock tests; gate PASS
+<!-- SECTION:NOTES:END -->

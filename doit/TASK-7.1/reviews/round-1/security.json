@@ -1,0 +1,1 @@
+{"skipped": true, "reason": "pure src/core module and tests; no storage, network, URL or HTML (isCardSchedule only validates values; wiring it to storage is TASK-7.15)", "findings": []}

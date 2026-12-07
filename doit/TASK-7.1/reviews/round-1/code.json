@@ -1,0 +1,4 @@
+{"reviewer":"code","round":1,
+"rubric":[{"item":"SPEC-01..08 correctness","result":"pass"},{"item":"SPEC-09..14 correctness","result":"pass"},{"item":"test strength","result":"pass"},{"item":"scope","result":"pass"},{"item":"concision","result":"pass"},{"item":"clarity","result":"pass"}],
+"findings":[{"fingerprint":"src/core/schedule/schedule.test.ts:redundant-assertion","severity":"NIT","file":"src/core/schedule/schedule.test.ts","line":120,"issue":"toBeGreaterThanOrEqual is implied by the following toBe on the same value.","evidence":"lines 120-121","fix":"Keep only the toBe, or keep both as the spec states; optional."}],
+"summary":"Implementation matches spec rules (box transitions, max-anchor, inclusive due, ordering, guard). Tests would fail on broken anchor, boundary, ordering or guard. Only 3 files changed; gates pass (347 tests)."}
