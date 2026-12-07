@@ -1,11 +1,11 @@
 ---
 id: TASK-6.5
 title: Compare my answer with the chart answer and its also-OK alternative
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T02:21:00Z'
+updated_date: '2026-12-07T02:22:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -16,6 +16,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-44
 parent_task_id: TASK-6
 priority: high
 type: feature
@@ -81,3 +82,9 @@ From TASK-6.2 spec: Advanced feedback is one row (grade badge + Continue) under 
 
 Build: chartAnswerText; 'Your answer'/'Chart' lines in Advanced feedback before the reason; additive sweep state; README; gate PASS
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Advanced feedback now shows 'Your answer' and 'Chart' lines, with the also-OK alternative inside the Chart value (for example 'Raise (Call also OK)'; BB limpers show Check). The pure helper chartAnswerText uses the same chartAnswer as grading. Lines render before the reason; layout-sweep got one additive state. Verified: lint, typecheck, npm test (326 tests), e2e, judge r1 PASS, code review clean (one NIT). Assumptions to review: Q-1 wording 'Raise (Call also OK)', no-colon labels, lines before reason, no colour on lines. Risk: TASK-6.4 grid must fit in the 132 px left free. No new follow-ups.
+<!-- SECTION:FINAL_SUMMARY:END -->

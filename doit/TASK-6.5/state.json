@@ -1,6 +1,6 @@
 {
   "task": "TASK-6.5",
-  "stage": "build",
+  "stage": "done",
   "branch": "doit/TASK-6.5",
   "base_commit": "0b303a118ff4657797210aa54101c67037093f4f",
   "started": "2026-12-06T19:09:23",
@@ -8,8 +8,8 @@
   "judge_round": 1,
   "sendbacks": 0,
   "gate_runs": 2,
-  "questions": 0,
-  "assumptions": 0,
+  "questions": 1,
+  "assumptions": 4,
   "escalations": 0,
   "item_failures": {
     "SPEC-01": 0,
@@ -576,5 +576,6 @@
   },
   "judge_results": {
     "1": "PASS"
-  }
+  },
+  "doc_id": "doc-44"
 }
