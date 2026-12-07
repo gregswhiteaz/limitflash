@@ -1,7 +1,7 @@
 ---
 id: TASK-9.10
 title: See a rank change in the deck summary
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
@@ -19,6 +19,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-84
 parent_task_id: TASK-9
 priority: high
 type: feature
@@ -82,3 +83,9 @@ Autopilot: Q-1..Q-2 auto-accepted (recommended), see doit/TASK-9.10/qa.md. No lo
 
 Build: evaluateRules shared helper, rankChanges one pass, useDeckRun.rankChanges once ended, DeckSummary 'Rank: X → Y' lines, tests (incl. property test vs rankOf), one sweep state, README; gate PASS.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Deck summary now names every rank change caused by the deck's answers, in order, as 'Rank: X → Y' after level notices (REQ-027.3). Implemented via single-pass rankChanges sharing an evaluateRules helper with evaluateRank, computed in useDeckRun once ended. Verified: judge r1 PASS 10/10; Chromium and WebKit e2e (12 runs) with axe 0 violations and actions fitting; property test 200 histories (141 with changes) matching prefix-by-prefix rankOf. Assumptions A-1..A-4 to review (stored answers only, deck-id naming, no heading/live region, compute only when ended). Risks: one NIT (identity match); scope about 965 lines, mostly tests. No follow-ups.
+<!-- SECTION:FINAL_SUMMARY:END -->
