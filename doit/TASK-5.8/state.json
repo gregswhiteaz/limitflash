@@ -681,6 +681,12 @@
       "event": "unlock",
       "file": "e2e/smoke.spec.ts",
       "reason": "TASK-2.15 (auto-accepted): palette tokens; re-pin hex to token + add token-value assertion / append test; nothing dropped"
+    },
+    {
+      "t": "2026-12-07T15:37:03",
+      "event": "unlock",
+      "file": "e2e/layout-sweep.spec.ts",
+      "reason": "TASK-2.17: one appended sweep state + helper (radio rings); additive"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-5.8",
@@ -734,6 +740,7 @@
     "src/ui/AdvancedDrill.test.tsx",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
-    "e2e/smoke.spec.ts"
+    "e2e/smoke.spec.ts",
+    "e2e/layout-sweep.spec.ts"
   ]
 }

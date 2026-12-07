@@ -567,6 +567,12 @@
       "event": "unlock",
       "file": "e2e/layout-sweep.spec.ts",
       "reason": "TASK-7.13: one additive sweep state (deck size 10 from Settings)"
+    },
+    {
+      "t": "2026-12-07T15:37:03",
+      "event": "unlock",
+      "file": "e2e/layout-sweep.spec.ts",
+      "reason": "TASK-2.17: one appended sweep state + helper (radio rings); additive"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-2.7",
@@ -596,6 +602,7 @@
     "e2e/layout-sweep.spec.ts",
     "src/storage/app-storage.acceptance.test.ts",
     "src/ui/StorageGate.test.tsx",
+    "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",

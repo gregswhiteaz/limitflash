@@ -1,9 +1,11 @@
 ---
 id: TASK-2.17
 title: See the unselected deck-size choices clearly on the dark theme
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-07T21:46:00Z'
+updated_date: '2026-12-07T22:37:00Z'
 labels:
   - follow-up
   - dream-limit-flash
@@ -26,3 +28,19 @@ From TASK-2.15 judge finding J-1-01: in Chromium the unselected deck-size radios
 - [ ] #1 Given the Settings screen on the dark theme in Chromium and WebKit, When the deck-size options are shown, Then each unselected radio's boundary has at least 3:1 contrast against the page background
 - [ ] #2 Given a deck-size option is selected, When the options are shown, Then the selected one is still distinguishable from the unselected ones by more than colour alone, and the 44 x 44 target size is kept
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. app.css: custom radio (appearance none, 2px --text-muted ring; selected --chart-line ring + dot), forced-colors fallback to native
+2. Appended sweep state 'Settings, deck-size radio rings' with pixel-contrast helper (0.5/1.5 px in, >=3:1), selected-dot and 44x44 checks, forced-colors check
+3. Gates
+
+Full spec: doit/TASK-2.17/spec.md
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Autopilot: Q-1 auto-accepted (recommended), see doit/TASK-2.17/qa.md.
+<!-- SECTION:NOTES:END -->
