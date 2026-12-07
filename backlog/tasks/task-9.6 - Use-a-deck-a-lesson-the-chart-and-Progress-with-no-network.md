@@ -1,7 +1,7 @@
 ---
 id: TASK-9.6
 title: Use a deck, a lesson, the chart and Progress with no network
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
@@ -23,6 +23,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-82
 parent_task_id: TASK-9
 priority: high
 type: feature
@@ -83,3 +84,9 @@ Autopilot: no questions. Prototype passed offline in Chromium and WebKit with no
 
 Build: e2e/offline-journey.spec.ts (one offline journey: Basic deck, Advanced deck, lesson 1, Chart + Tiers, Progress; no failed request), README; no app change; gate PASS.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added one offline e2e journey (e2e/offline-journey.spec.ts) covering Basic deck, Advanced deck, lesson, Chart and Progress with no network, plus a README line. No app change was needed. Verified: judge r1 PASS 7/7; branch CI passed in Chromium and WebKit (about 3-4 s per browser); the judge's own journey passed and a service-worker-blocked mutant fails. Assumptions A-1 to A-4 (see doc) are reversible test-design choices. No follow-ups.
+<!-- SECTION:FINAL_SUMMARY:END -->
