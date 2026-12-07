@@ -1,11 +1,11 @@
 ---
 id: TASK-6.4
 title: See the spot's chart grid with my hand highlighted after an Advanced answer
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T13:39:00Z'
+updated_date: '2026-12-07T13:40:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -17,6 +17,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-71
 parent_task_id: TASK-6
 priority: high
 type: feature
@@ -86,4 +87,12 @@ From TASK-6.3 spec: after TASK-6.3 the Advanced feedback hides the table diagram
 Autopilot: Q-1..Q-2 auto-accepted (recommended), see doit/TASK-6.4/qa.md. Tallest feedback measured 643/667. Sweep append unlocked under its owners.
 
 Build: ChartGrid highlight/compact props, Advanced feedback hides hole cards and line and shows the compact highlighted grid outside the Feedback section (Q-1/Q-2), acceptance + unit tests, one sweep state, README; gate PASS.
+
+Follow-up: layout headroom note added to TASK-6.8.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Compact 13x13 chart grid with the learner's hand outlined now shows after every Advanced answer (drill, deck, lesson practice). Hole cards and action line are hidden once answered so the tallest state fits 643/667 px. Verified: npm test 645 passed, playwright 408 passed, judge PASS 9/9 in Chromium and WebKit, all 52 spots match the TSV. Assumptions A-1..A-4 (prop names, compact CSS, outline style, hidden attribute) are listed in the story doc. Risk: only 24 px headroom remains, so TASK-6.8 needs a layout decision. Test gap: no test that a grid tap does not continue (structurally enforced).
+<!-- SECTION:FINAL_SUMMARY:END -->

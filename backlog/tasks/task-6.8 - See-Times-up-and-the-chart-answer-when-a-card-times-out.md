@@ -4,7 +4,7 @@ title: See Time's up and the chart answer when a card times out
 status: To Do
 assignee: []
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T06:02:00Z'
+updated_date: '2026-12-07T13:40:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -57,3 +57,9 @@ Plan key: E06-S08 · Dream: limit-flash
 - [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+From TASK-6.4 (doc-71): Advanced feedback now shows a compact chart grid and its tallest state ends at 643/667 px at 375×667 — only 24 px headroom. The Time's up state must make its own layout decision and keep the drill-card fit (REQ-047.3) in the layout sweep.
+<!-- SECTION:NOTES:END -->
