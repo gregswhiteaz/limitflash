@@ -12,6 +12,17 @@ npm ci
 npx playwright install chromium webkit
 ```
 
+## Install the app
+
+Open https://gregswhiteaz.github.io/limitflash/ (keep the trailing slash), then:
+
+- **Mac, Chrome:** click Install in the address bar, or choose ⋮ > Cast, save and share > Install
+  page as app.
+- **Mac, Safari:** choose File > Add to Dock.
+- **iPhone, Safari:** tap Share > Add to Home Screen.
+
+The app then opens in its own window and works offline after the first visit.
+
 ## Commands
 
 Each check is one command that exits non-zero when it fails.
