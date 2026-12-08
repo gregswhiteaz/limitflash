@@ -1,0 +1,38 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1, DoD#1",
+    "verification": "acceptance `e2e/card-speed.slow.spec.ts::a 50-card deck shows each next card and each feedback within the p95 bound`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#2, DoD#1",
+    "verification": "acceptance `e2e/card-speed.slow.spec.ts::a 50-card deck shows each next card and each feedback within the p95 bound`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#1, AC#2, AC#3",
+    "verification": "manual \u2014 edit `BOUND_MS` to 1 in a scratch copy and run `npm run e2e:slow -- e2e/card-speed.slow.spec.ts`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#3, DoD#1",
+    "verification": "acceptance `tests/tooling/card-speed-ci.test.ts::ci.yml runs the card-speed measurement in the e2e job only on a push to main`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "DoD#4, DoD#5, DoD#6, DoD#8",
+    "verification": "command `git diff --stat $(git merge-base HEAD main) -- src/` prints nothing, and `npm run e2e` passes",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "DoD#2, DoD#3, DoD#7",
+    "verification": "command `npm run lint && npm run typecheck && npm test && npm run test:tooling && grep -n \"card-speed\" README.md`",
+    "status": "pending"
+  }
+]

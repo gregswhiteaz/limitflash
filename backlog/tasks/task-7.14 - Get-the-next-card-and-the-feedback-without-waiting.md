@@ -1,10 +1,11 @@
 ---
 id: TASK-7.14
 title: Get the next card and the feedback without waiting
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T06:02:00Z'
+updated_date: '2026-12-08T09:30:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -57,3 +58,20 @@ Plan key: E07-S14 · Dream: limit-flash
 - [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. e2e/card-speed.slow.spec.ts: 50-card Basic deck by keyboard, p95 answer-to-feedback and Continue-to-card to first paint; 100 ms local, 500 ms under CI; report line per browser
+2. ci.yml: one main-only step in the e2e job running that spec
+3. tests/tooling/card-speed-ci.test.ts guards the step
+4. README
+
+Full spec: doit/TASK-7.14/spec.md
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Autopilot: Q-1..Q-4 auto-accepted (recommended), see doit/TASK-7.14/qa.md. Probe: p95 14-35 ms today; no product change needed.
+<!-- SECTION:NOTES:END -->
