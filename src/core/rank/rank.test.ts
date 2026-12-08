@@ -139,11 +139,17 @@ it('rank rules evaluate each condition with its value at every threshold edge', 
   expect(regular).toEqual(before);
   expect(evaluation.rules[0]?.conditions[1]?.value).toBe(100);
 
-  // Pools: Basic ignores Advanced records; Advanced ignores Basic, Focus and null-spot advanced records.
+  // Pools: Basic ignores Advanced records; Advanced ignores Basic, retry Focus and null-spot advanced records.
   const noise: RankAnswer[] = [
     ...times(
       100,
-      () => ({ mode: 'focus', spot: { seat: 'BTN', situation: 'raise' }, grade: 'wrong' }) as const,
+      () =>
+        ({
+          mode: 'focus',
+          spot: { seat: 'BTN', situation: 'raise' },
+          grade: 'wrong',
+          retry: true,
+        }) as const,
     ),
     ...times(100, () => ({ mode: 'advanced', spot: null, grade: 'wrong' }) as const),
   ];
@@ -230,13 +236,13 @@ it('Solid and Casino-ready conditions report their values', () => {
     }));
   const levelOf = (h: RankAnswer[]) => evaluateRank(h).rules[2]?.conditions[1]?.value;
 
-  // no-major ignores Basic, Focus, null-spot and lesson Majors; a stored time-out is never Major.
+  // no-major ignores Basic, retry Focus, null-spot and lesson Majors; a stored time-out is never Major.
   const ready = [...B100, ...L6, ...window(() => false)];
   const spot = { seat: 'BTN', situation: 'raise' } as const;
   const noisy: RankAnswer[] = [
     ...ready,
     { mode: 'basic', spot: null, grade: 'wrong', major: true },
-    { mode: 'focus', spot, grade: 'wrong', major: true },
+    { mode: 'focus', spot, grade: 'wrong', major: true, retry: true },
     { mode: 'advanced', spot: null, grade: 'wrong', major: true },
     { mode: 'lesson', spot, grade: 'wrong', major: true },
     { ...adv('BTN', 'raise', 'wrong'), timedOut: true, major: false },
@@ -277,7 +283,8 @@ it('isAdvancedCard selects counted Advanced cards with a spot', () => {
   const spot = { seat: 'BTN', situation: 'raise' } as const;
   expect(isAdvancedCard({ mode: 'advanced', spot, grade: 'correct' })).toBe(true);
   expect(isAdvancedCard({ mode: 'basic', spot: null, grade: 'correct' })).toBe(false);
-  expect(isAdvancedCard({ mode: 'focus', spot, grade: 'correct' })).toBe(false);
+  expect(isAdvancedCard({ mode: 'focus', spot, grade: 'correct' })).toBe(true);
+  expect(isAdvancedCard({ mode: 'focus', spot: null, grade: 'correct' })).toBe(false);
   expect(isAdvancedCard({ mode: 'lesson', spot, grade: 'correct' })).toBe(false);
   expect(isAdvancedCard({ mode: 'advanced', spot: null, grade: 'correct' })).toBe(false);
 });

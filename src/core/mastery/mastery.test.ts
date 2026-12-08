@@ -134,19 +134,31 @@ it('a time-out counts as Wrong, whatever its grade', () => {
   expect(m?.accuracy).toMatchObject({ answered: 10, acceptable: 9, wrong: 1, correct: 0 });
 });
 
-it('retry, lesson, focus and null-spot advanced records count in no category', () => {
+it('retry (Focus included), lesson and null-spot advanced records count in no category', () => {
   const history: MasteryAnswer[] = [
     ...Array.from({ length: 10 }, () => basic('correct')),
     basic('wrong', { retry: true }),
     { mode: 'lesson', spot: null, grade: 'wrong' },
     { mode: 'lesson', spot: { seat: 'UTG', situation: 'unopened' }, grade: 'wrong' },
-    { mode: 'focus', spot: { seat: 'UTG', situation: 'unopened' }, grade: 'wrong' },
+    { mode: 'focus', spot: { seat: 'UTG', situation: 'unopened' }, grade: 'wrong', retry: true },
     { mode: 'advanced', spot: null, grade: 'wrong' },
     { ...advanced('UTG', 'unopened', 'wrong'), retry: true },
   ];
   const result = byId(history);
   expect(result.get('basic')?.accuracy).toMatchObject({ answered: 10, correct: 10 });
   for (const id of IDS.filter((i) => i !== 'basic')) {
+    expect(result.get(id)?.accuracy.answered).toBe(0);
+  }
+});
+
+it('a Focus answer counts in Advanced overall, its seat group and its level', () => {
+  const result = byId([
+    { mode: 'focus', spot: { seat: 'UTG', situation: 'unopened' }, grade: 'wrong' },
+  ]);
+  for (const id of ['advanced', 'early', 'level-1'] as const) {
+    expect(result.get(id)?.accuracy).toMatchObject({ answered: 1, correct: 0, wrong: 1 });
+  }
+  for (const id of IDS.filter((i) => !['advanced', 'early', 'level-1'].includes(i))) {
     expect(result.get(id)?.accuracy.answered).toBe(0);
   }
 });

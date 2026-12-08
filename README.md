@@ -284,8 +284,8 @@ mark read out as "Met:" or "Not met:", e.g. "Basic cards answered: 0 (needs 100)
 mastery for 12 categories: Basic, Advanced overall, Early, Middle, Late, Blinds and Level 1 to
 Level 6. Seat-group and level rows hold Advanced cards only. Mastery is the accuracy, with its Acceptable count,
 over the category's last 50 counted answers, beside the number of cards it is based on; below 10 cards it reads
-"Not enough cards yet". Retry-flagged answers and lesson practice answers are left out, and Focus answers count in
-no category until TASK-9.11. A "Missed-card recall" section (`src/core/recall/recall.ts`) follows: the accuracy,
+"Not enough cards yet". Focus answers count as Advanced cards in Advanced overall, seat-group and level mastery and
+in the rank; retry-flagged answers and lesson practice answers are left out everywhere. A "Missed-card recall" section (`src/core/recall/recall.ts`) follows: the accuracy,
 with its Acceptable count, on the first review of each card after a Wrong answer (a card is a Basic hand, or a hand
 in one Advanced spot). The review is the card's next answer outside a lesson; retry answers are left out, lesson
 Wrongs count as misses, and each answer reviews at most one miss. Beside it is the number of reviews it is based on,

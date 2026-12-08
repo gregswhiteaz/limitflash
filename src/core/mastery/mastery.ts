@@ -28,11 +28,11 @@ interface Category {
   readonly member: (answer: MasteryAnswer) => boolean;
 }
 
-// Focus records count in no category until TASK-9.11 (D-2); a null-spot advanced record is skipped (A-3).
-const advancedSpot = (a: MasteryAnswer): SpotId | null => (a.mode === 'advanced' ? a.spot : null);
+// Focus records count as Advanced (REQ-020.4); a null-spot record is skipped (A-3).
+const advancedSpot = (a: MasteryAnswer): SpotId | null =>
+  a.mode === 'advanced' || a.mode === 'focus' ? a.spot : null;
 
-/** The shared "Advanced answers" selector for mastery and rank: an advanced record with a spot. TASK-9.11 widens it
- *  to Focus records. */
+/** The shared "Advanced answers" selector for mastery and rank: an advanced or focus record with a spot. */
 export const isAdvancedCard = (a: MasteryAnswer): boolean => advancedSpot(a) !== null;
 
 const CATEGORIES: readonly Category[] = [
