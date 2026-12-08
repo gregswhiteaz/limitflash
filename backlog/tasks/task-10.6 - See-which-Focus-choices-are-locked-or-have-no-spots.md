@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T12:40:00Z'
+updated_date: '2026-12-08T12:51:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -41,25 +41,25 @@ Plan key: E10-S06 · Dream: limit-flash
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given levels 1 and 2 are unlocked, When the learner opens the Focus drill chooser, Then levels 1 and 2 can be chosen and levels 3, 4, 5 and 6 are shown disabled and cannot be chosen [REQ-020.2]
-- [ ] #2 Given all six levels are unlocked, When the learner chooses each seat group in turn, Then exactly Early + level 4, Early + level 6, Middle + level 6, Late + level 6, Blinds + level 3 and Blinds + level 4 are disabled with the note "No spots", and the other 24 group and level combinations can be chosen [REQ-020.3]
-- [ ] #3 Given all six levels are unlocked, When the seat group is Any, Then every level 1 to 6 and Any unlocked level can be chosen and no "No spots" note is shown [REQ-020.3]
-- [ ] #4 Given all six levels are unlocked and level 6 is chosen with Blinds, When the learner changes the seat group to Early, Then level 6 shows "No spots" and no Focus drill can be started with Early and level 6 [REQ-020.3]
-- [ ] #5 Given levels 1 to 5 are unlocked, When the learner chooses Early, Then level 6 (locked and with no Early spot) is disabled with the note "No spots" [REQ-020.5, REQ-020.3, REQ-020.2]
-- [ ] #6 Given only level 1 is unlocked, When any seat group is chosen with Any unlocked level, Then the combination can be started [REQ-020.2, REQ-020.3]
-- [ ] #7 Given the drillable-spot list, When the chooser's empty combinations are computed, Then they equal the group and level pairs with zero drillable spots in that list [REQ-020.3]
+- [x] #1 Given levels 1 and 2 are unlocked, When the learner opens the Focus drill chooser, Then levels 1 and 2 can be chosen and levels 3, 4, 5 and 6 are shown disabled and cannot be chosen [REQ-020.2]
+- [x] #2 Given all six levels are unlocked, When the learner chooses each seat group in turn, Then exactly Early + level 4, Early + level 6, Middle + level 6, Late + level 6, Blinds + level 3 and Blinds + level 4 are disabled with the note "No spots", and the other 24 group and level combinations can be chosen [REQ-020.3]
+- [x] #3 Given all six levels are unlocked, When the seat group is Any, Then every level 1 to 6 and Any unlocked level can be chosen and no "No spots" note is shown [REQ-020.3]
+- [x] #4 Given all six levels are unlocked and level 6 is chosen with Blinds, When the learner changes the seat group to Early, Then level 6 shows "No spots" and no Focus drill can be started with Early and level 6 [REQ-020.3]
+- [x] #5 Given levels 1 to 5 are unlocked, When the learner chooses Early, Then level 6 (locked and with no Early spot) is disabled with the note "No spots" [REQ-020.5, REQ-020.3, REQ-020.2]
+- [x] #6 Given only level 1 is unlocked, When any seat group is chosen with Any unlocked level, Then the combination can be started [REQ-020.2, REQ-020.3]
+- [x] #7 Given the drillable-spot list, When the chooser's empty combinations are computed, Then they equal the group and level pairs with zero drillable spots in that list [REQ-020.3]
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
-- [ ] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
-- [ ] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
-- [ ] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
-- [ ] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
-- [ ] #6 No new request to another origin is added [REQ-049.1]
-- [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
-- [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+- [x] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [x] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [x] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [x] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [x] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [x] #6 No new request to another origin is added [REQ-049.1]
+- [x] #7 README or docs updated when a command, setting or behaviour visible to the user changes
+- [x] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
 
 ## Implementation Plan
