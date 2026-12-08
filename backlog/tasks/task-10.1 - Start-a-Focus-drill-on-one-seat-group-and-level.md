@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T02:02:00Z'
+updated_date: '2026-12-08T02:17:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -85,6 +85,8 @@ Autopilot: Q-1..Q-5 auto-accepted (recommended), see doit/TASK-10.1/qa.md.
 Build: Start button (disabled when no dealable spot), Focus card/feedback stream on the existing dealer filter, focus records (deckId focus-<startedAt>-<seed>), 10k-deal acceptance tests, three sweep states incl. AC#1 journey. Fit 375x667: chooser 550.9, card <=594.9, feedback 559.4. Gate PASS.
 
 Follow-ups: none created (owned by TASK-9.11, TASK-10.6, TASK-7.12; failed-save unit test below the value bar, behaviour verified by the judge).
+
+Locked test FocusDrill.drill.acceptance.test.tsx re-pinned by TASK-7.12 Q-8 (auto-accepted): deckId regex now deck-<startedAt>-<seed>, plus equality with the stored deck record id; nothing dropped.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

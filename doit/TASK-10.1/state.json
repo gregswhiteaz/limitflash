@@ -1140,7 +1140,14 @@
       "skips": 0
     }
   },
-  "history": [],
+  "history": [
+    {
+      "t": "2026-12-07T19:17:47",
+      "event": "unlock",
+      "file": "src/ui/FocusDrill.drill.acceptance.test.tsx",
+      "reason": "TASK-7.12 Q-8 (auto-accepted): Focus answers now use real deck ids deck-<startedAt>-<seed>; regex re-pinned and a deck-record id equality check added; nothing dropped"
+    }
+  ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-10.1",
   "spec_sha256": "6bd43131d01093049662a7574d205bb4eb69e1b5523acd7d314d81d5378b8c30",
   "review_findings": {
@@ -1149,5 +1156,8 @@
   "judge_results": {
     "1": "PASS"
   },
-  "doc_id": "doc-96"
+  "doc_id": "doc-96",
+  "relock_pending": [
+    "src/ui/FocusDrill.drill.acceptance.test.tsx"
+  ]
 }

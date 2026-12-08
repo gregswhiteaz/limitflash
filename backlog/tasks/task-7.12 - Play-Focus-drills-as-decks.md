@@ -1,10 +1,11 @@
 ---
 id: TASK-7.12
 title: Play Focus drills as decks
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T01:38:00Z'
+updated_date: '2026-12-08T02:17:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -67,10 +68,24 @@ Plan key: E07-S12 · Dream: limit-flash
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
 
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. DeckMode adds focus; Focus deck records carry filter; isDeckRecord/resumableDeck/focusFilterFrom validate (AC#6)
+2. buildAdvancedDeck takes optional filter for due and new cards
+3. AdvancedDecks/AdvancedDeck parameterised for Focus (mode, heading, filter); Start plays a deck; FocusRun removed; discard prompt after Start; Resume deck for Focus; Another deck keeps filter
+4. Progress launch reader counts Focus decks; re-pin Q-8
+5. Tests: 1,000-deck statistical test, happy-dom AC#3/5/7, one sweep entry; README
+
+Full spec: doit/TASK-7.12/spec.md
+<!-- SECTION:PLAN:END -->
+
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
 AC#14 added from TASK-1.10 follow-up (seatGroupOf uses a plain object lookup; validate stored groups; doc-18).
 
 From TASK-10.1 Q-3: Focus answer records currently store deckId focus-<startedAt>-<seed> (one per Start, no deck record). Decide how real Focus decks replace it.
+
+Autopilot: Q-1..Q-8 auto-accepted (recommended), see doit/TASK-7.12/qa.md.
 <!-- SECTION:NOTES:END -->
