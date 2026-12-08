@@ -1,6 +1,6 @@
 {
   "task": "TASK-10.4",
-  "stage": "build",
+  "stage": "done",
   "branch": "doit/TASK-10.4",
   "base_commit": "693d81022e95669e22d749bef97ce88cb41a775c",
   "started": "2026-12-08T03:57:10",
@@ -8,8 +8,8 @@
   "judge_round": 1,
   "sendbacks": 0,
   "gate_runs": 3,
-  "questions": 0,
-  "assumptions": 0,
+  "questions": 2,
+  "assumptions": 6,
   "escalations": 0,
   "item_failures": {
     "SPEC-01": 0,
@@ -1257,5 +1257,6 @@
   },
   "judge_results": {
     "1": "PASS"
-  }
+  },
+  "doc_id": "doc-115"
 }

@@ -1,7 +1,7 @@
 ---
 id: TASK-10.4
 title: Answer against a countdown that times the card out at zero
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
@@ -19,6 +19,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-115
 parent_task_id: TASK-10
 priority: medium
 type: feature
@@ -92,3 +93,9 @@ Autopilot: Q-1, Q-2 auto-accepted (recommended), see doit/TASK-10.4/qa.md.
 
 Build: deadline-based countdown ('N s left' on the progress line, role=timer, 0 px); timer read at deck start; per-card taken ref (first of click/key/time-out wins); time-out answers TIME_OUT_ANSWER with TIME_OUT_GRADE (fixes AdvancedDeck gradeAdvanced RangeError); one e2e (Playwright clock, Chromium+WebKit); 3 sweep states. Gate PASS. Recorded deviation: SPEC-10 expected progress '1 / 10' after a time-out, but a time-out is Wrong and the existing retry rule adds a retry card, so it reads '1 / 11' (spec §7 agrees); app behaviour unchanged.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added a deadline-based countdown ('N s left', role=timer, 0 px height, no animation) to Basic, Advanced and Focus deck cards. The timer setting is read at deck start. At zero the card records Time-out, Wrong, not Major, timedOut true. First of click, key or time-out wins. Fixed a RangeError: AdvancedDeck graded a time-out with gradeAdvanced. Verified: judge r1 PASS 15/15 with real-browser holdout, review r1 had 2 NITs, branch CI green, e2e with Playwright clock in Chromium and WebKit, 3 sweep states (tallest about 605 px). Review: assumptions A-1..A-6 (A-1: resumed deck uses the current timer setting). Deviation: after a time-out progress reads 1 / 11, not 1 / 10, because Wrong adds a retry card. Risks: about 1,276 lines vs the 1,000 budget, mostly tests. TASK-7.16 owns the timer snapshot on resume and the retry-on-time-out check.
+<!-- SECTION:FINAL_SUMMARY:END -->
