@@ -98,7 +98,7 @@ it('a fresh install offers answer timer Off, 3 s, 5 s and 10 s with Off selected
   expect(timers.map((r) => r.value)).toEqual(['off', '3s', '5s', '10s']);
   expect(timers.map((r) => r.closest('label')?.textContent)).toEqual(['Off', '3 s', '5 s', '10 s']);
   expect(checkedValues(el, 'answer-timer')).toEqual(['off']);
-  expect(el.querySelectorAll('button')).toHaveLength(0);
+  expect([...el.querySelectorAll('button')].map((b) => b.textContent)).toEqual(['Reset progress']);
 });
 
 it('picking 5 s selects it and stores timer 5 s at once without a Save step', async () => {
@@ -108,7 +108,7 @@ it('picking 5 s selects it and stores timer 5 s at once without a Save step', as
   await click(radioFor(el, 'answer-timer', '5s'));
   expect(checkedValues(el, 'answer-timer')).toEqual(['5s']);
   expect(await storedSettings(factory)).toEqual({ deckSize: 20, timer: '5s' });
-  expect(el.querySelectorAll('button')).toHaveLength(0);
+  expect([...el.querySelectorAll('button')].map((b) => b.textContent)).toEqual(['Reset progress']);
 });
 
 it('deck size 30 and timer 3 s are still selected after a relaunch', async () => {

@@ -321,6 +321,13 @@ it); a change applies from the next deck. Lesson practice is never timed.
 The countdown (`src/ui/countdown.ts`, arithmetic in `src/core/timer/countdown.ts`) reads an injectable clock, so
 tests drive it with a fake one; the clock also reports page visibility (`visibilitychange`).
 
+At the bottom of Settings, "Reset progress" asks for confirmation first ("Reset progress?"), naming what is deleted.
+Cancel deletes nothing. Reset deletes your answers, schedules, levels, ranks (the best rank included), lesson ticks,
+deck history and any unfinished deck on this device in one transaction (`AppStorage.resetProgress()`), keeps the deck
+size and answer timer, and returns to Home at rank Novice with Learn marked "Start here". If the delete fails, nothing
+is deleted and the confirmation says "Progress couldn't be reset. Nothing was deleted." Another open window of the app
+is not told about the reset.
+
 Each screen or state also adds one `SWEEP_STATES` entry in `e2e/layout-sweep.spec.ts`. For every entry
 the sweep runs axe, checks there is no horizontal scroll at 320, 375, 390, 768, 1024, 1280 and 1440 px,
 checks every visible control is at least 44 × 44 CSS px, checks every request goes to the app's own

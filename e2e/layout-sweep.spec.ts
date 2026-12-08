@@ -3203,6 +3203,55 @@ const SWEEP_STATES: readonly SweepState[] = [
       await expectInView(page, '.feedback-continue', name);
     },
   },
+  {
+    // TASK-9.12 AC#1: the Reset progress confirmation opened from Settings on a fresh install.
+    name: 'Settings, Reset progress confirmation',
+    open: async (page) => {
+      await page.goto('/');
+      await page.getByRole('link', { name: 'Settings', exact: true }).press('Enter');
+      await expect(page.getByRole('heading', { level: 1, name: 'Settings' })).toBeVisible();
+      await page.getByRole('button', { name: 'Reset progress' }).click();
+      await expect(page.getByRole('heading', { level: 1, name: 'Reset progress?' })).toBeVisible();
+    },
+    check: async (page, name) => {
+      await expect(page.locator('#app-root button'), name).toHaveText(['Cancel', 'Reset']);
+    },
+  },
+  {
+    // TASK-9.12 SPEC-09: the clear's one readwrite transaction throws, so the confirmation shows the failure alert.
+    name: 'Settings, reset failed',
+    open: async (page) => {
+      await page.addInitScript(() => {
+        const original = IDBDatabase.prototype.transaction;
+        const progressStores = 'answers,decks,schedules,lessonTicks,progress';
+        IDBDatabase.prototype.transaction = function (
+          this: IDBDatabase,
+          ...args: Parameters<IDBDatabase['transaction']>
+        ): IDBTransaction {
+          const [stores, mode] = args;
+          if (mode === 'readwrite' && [stores].flat().join(',') === progressStores) {
+            throw new DOMException('Injected', 'UnknownError');
+          }
+          return original.apply(this, args);
+        };
+      });
+      await page.goto('/');
+      await page.getByRole('link', { name: 'Settings', exact: true }).press('Enter');
+      await expect(page.getByRole('heading', { level: 1, name: 'Settings' })).toBeVisible();
+      await page.getByRole('button', { name: 'Reset progress' }).click();
+      await page.getByRole('button', { name: 'Reset', exact: true }).click();
+      await expect(page.getByRole('alert')).toHaveText(
+        "Progress couldn't be reset. Nothing was deleted.",
+      );
+    },
+    check: async (page, name) => {
+      await expect(
+        page.getByRole('heading', { level: 1, name: 'Reset progress?' }),
+        name,
+      ).toBeVisible();
+      await expect(page.getByRole('button', { name: 'Reset', exact: true }), name).toBeEnabled();
+    },
+  },
 ];
 
 for (const state of SWEEP_STATES) {

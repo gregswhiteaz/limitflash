@@ -128,6 +128,10 @@ export interface AppStorage {
    *  Error('Reset needs an unreadable load first') unless the last load was 'unreadable' (D-3). Never rejects
    *  otherwise: a failed clear switches to the in-memory store and resolves 'unavailable' (A-7). */
   confirmReset(): Promise<StorageState>;
+  /** TASK-9.12: clears every progress store of current() in one transaction, keeping the settings, then loads. Rejects
+   *  (deleting nothing, staying on the same store) when the clear fails (D-5). Resolves null without loading when
+   *  the store was superseded meanwhile (TASK-7.17). */
+  resetProgress(): Promise<StorageState | null>;
 }
 
 export function createAppStorage(
@@ -169,6 +173,17 @@ export function createAppStorage(
         last = await loadFallback();
         return last;
       }
+      return load();
+    },
+    resetProgress: async () => {
+      const store = fallback ?? primary;
+      try {
+        await store.clearProgress(true);
+      } catch (error) {
+        console.error('Progress could not be reset', error);
+        throw error;
+      }
+      if (store.superseded()) return null;
       return load();
     },
   };

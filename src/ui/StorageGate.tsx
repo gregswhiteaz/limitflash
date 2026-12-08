@@ -1,4 +1,5 @@
 import {
+  createContext,
   useCallback,
   useContext,
   useEffect,
@@ -7,6 +8,7 @@ import {
   useSyncExternalStore,
   type JSX,
   type ReactNode,
+  type Ref,
 } from 'react';
 import { resumableDeck, type ResumableDeck } from '../core/deck/resume';
 import { appStorage, type AppStorage, type StorageState } from '../storage/app-storage';
@@ -26,6 +28,58 @@ const unfinishedOf = (state: StorageState): ResumableDeck | null =>
     ? null
     : resumableDeck(state.progress.unfinishedDeck, state.progress.decks);
 
+/** TASK-9.12: resets the stored progress (keeping settings) and remounts the session providers on the reloaded
+ *  state; rejects when the clear fails. null outside a gate's loaded or unavailable view. */
+export const ResetProgressContext = createContext<(() => Promise<void>) | null>(null);
+
+export interface ResetConfirmationProps {
+  readonly settingsReadable: boolean;
+  readonly busy: boolean;
+  readonly onCancel: () => void;
+  readonly onReset: () => void;
+  readonly headingRef: Ref<HTMLHeadingElement>;
+  readonly resetRef?: Ref<HTMLButtonElement>;
+  /** Shown above the buttons (the Settings failure line). */
+  readonly children?: ReactNode;
+}
+
+/** The Reset progress confirmation, naming what is deleted (TASK-2.7, shared with Settings in TASK-9.12). */
+export function ResetConfirmation({
+  settingsReadable,
+  busy,
+  onCancel,
+  onReset,
+  headingRef,
+  resetRef,
+  children,
+}: ResetConfirmationProps): JSX.Element {
+  return (
+    <>
+      <h1 ref={headingRef} tabIndex={-1}>
+        Reset progress?
+      </h1>
+      <p>
+        This deletes your answers, schedules, levels, ranks, lesson ticks, deck history and any
+        unfinished deck on this device.
+      </p>
+      <p>
+        {settingsReadable
+          ? 'Your settings are kept.'
+          : "Your settings can't be read and will return to their defaults."}
+      </p>
+      {children}
+      <div className="storage-actions">
+        <button type="button" disabled={busy} onClick={onCancel}>
+          Cancel
+        </button>
+        <button ref={resetRef} type="button" disabled={busy} onClick={onReset}>
+          Reset
+        </button>
+      </div>
+    </>
+  );
+}
+
 type View = StorageState | { readonly kind: 'confirm'; readonly settingsReadable: boolean };
 
 /** Loads stored progress before showing `children` (TASK-2.7): the "couldn't be loaded" message with Retry and a
@@ -37,6 +91,8 @@ export function StorageGate({
   const [view, setView] = useState<View | null>(null);
   const [unfinished, setUnfinished] = useState<ResumableDeck | null>(null);
   const [busy, setBusy] = useState(false);
+  // Keys the session providers, so a reset remounts them and drops every session cache (A-1).
+  const [generation, setGeneration] = useState(0);
   const heading = useRef<HTMLHeadingElement>(null);
   const { reload } = useContext(UpdateNoticeContext);
 
@@ -80,6 +136,14 @@ export function StorageGate({
     });
   };
 
+  const resetProgress = async () => {
+    const state = await storage.resetProgress();
+    if (state === null) return;
+    setUnfinished(unfinishedOf(state));
+    setView(state);
+    setGeneration((g) => g + 1);
+  };
+
   if (view === null) return null;
   if (superseded) {
     return (
@@ -99,28 +163,9 @@ export function StorageGate({
   switch (view.kind) {
     case 'loaded':
       return (
-        <StoredProgressProvider
-          store={storage.current()}
-          answers={view.progress.answers}
-          schedules={view.progress.schedules}
-          unfinished={unfinished}
-          decks={view.progress.decks}
-          highestRank={view.progress.highestRank}
-        >
-          <LessonTicksProvider stored={view.progress.lessonTicks}>
-            <StoredSettingsProvider store={storage.current()} loaded={view.progress.settings}>
-              {children}
-            </StoredSettingsProvider>
-          </LessonTicksProvider>
-        </StoredProgressProvider>
-      );
-    case 'unavailable':
-      return (
-        <>
-          <header className="storage-notice">
-            <p role="status">Progress won't be saved on this device</p>
-          </header>
+        <ResetProgressContext.Provider value={resetProgress}>
           <StoredProgressProvider
+            key={generation}
             store={storage.current()}
             answers={view.progress.answers}
             schedules={view.progress.schedules}
@@ -134,6 +179,31 @@ export function StorageGate({
               </StoredSettingsProvider>
             </LessonTicksProvider>
           </StoredProgressProvider>
+        </ResetProgressContext.Provider>
+      );
+    case 'unavailable':
+      return (
+        <>
+          <header className="storage-notice">
+            <p role="status">Progress won't be saved on this device</p>
+          </header>
+          <ResetProgressContext.Provider value={resetProgress}>
+            <StoredProgressProvider
+              key={generation}
+              store={storage.current()}
+              answers={view.progress.answers}
+              schedules={view.progress.schedules}
+              unfinished={unfinished}
+              decks={view.progress.decks}
+              highestRank={view.progress.highestRank}
+            >
+              <LessonTicksProvider stored={view.progress.lessonTicks}>
+                <StoredSettingsProvider store={storage.current()} loaded={view.progress.settings}>
+                  {children}
+                </StoredSettingsProvider>
+              </LessonTicksProvider>
+            </StoredProgressProvider>
+          </ResetProgressContext.Provider>
         </>
       );
     case 'unreadable':
@@ -159,32 +229,15 @@ export function StorageGate({
     case 'confirm':
       return (
         <main id="app-root">
-          <h1 ref={heading} tabIndex={-1}>
-            Reset progress?
-          </h1>
-          <p>
-            This deletes your answers, schedules, levels, ranks, lesson ticks, deck history and any
-            unfinished deck on this device.
-          </p>
-          <p>
-            {view.settingsReadable
-              ? 'Your settings are kept.'
-              : "Your settings can't be read and will return to their defaults."}
-          </p>
-          <div className="storage-actions">
-            <button
-              type="button"
-              disabled={busy}
-              onClick={() =>
-                setView({ kind: 'unreadable', settingsReadable: view.settingsReadable })
-              }
-            >
-              Cancel
-            </button>
-            <button type="button" disabled={busy} onClick={() => run(() => storage.confirmReset())}>
-              Reset
-            </button>
-          </div>
+          <ResetConfirmation
+            settingsReadable={view.settingsReadable}
+            busy={busy}
+            onCancel={() =>
+              setView({ kind: 'unreadable', settingsReadable: view.settingsReadable })
+            }
+            onReset={() => run(() => storage.confirmReset())}
+            headingRef={heading}
+          />
         </main>
       );
   }

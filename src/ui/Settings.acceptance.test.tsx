@@ -152,7 +152,7 @@ it('a fresh install offers deck sizes 10, 20, 30 and 50 with 20 selected', async
   expect(el.querySelector('#app-root')?.textContent).toContain(
     'Changes apply from your next deck.',
   );
-  expect(el.querySelectorAll('button')).toHaveLength(0);
+  expect([...el.querySelectorAll('button')].map((b) => b.textContent)).toEqual(['Reset progress']);
 });
 
 it('picking 50 selects it and stores deck size 50 at once without a Save step', async () => {
@@ -162,7 +162,7 @@ it('picking 50 selects it and stores deck size 50 at once without a Save step', 
   await click(radioFor(el, '50'));
   expect(checkedValues(el)).toEqual(['50']);
   expect(await storedSettings(factory)).toEqual({ deckSize: 50, timer: 'off' });
-  expect(el.querySelectorAll('button')).toHaveLength(0);
+  expect([...el.querySelectorAll('button')].map((b) => b.textContent)).toEqual(['Reset progress']);
 });
 
 it('deck size 10 is still selected and stored after a relaunch', async () => {
