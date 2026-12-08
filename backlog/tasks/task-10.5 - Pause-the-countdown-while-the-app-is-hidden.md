@@ -1,7 +1,7 @@
 ---
 id: TASK-10.5
 title: Pause the countdown while the app is hidden
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
@@ -16,6 +16,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-118
 parent_task_id: TASK-10
 priority: medium
 type: feature
@@ -79,3 +80,9 @@ Build: Clock optional hidden()/onVisibilityChange (BROWSER_CLOCK over document);
 
 Review r1: 2 MINOR, 1 NIT. MINOR 1 fixed: added a test that hidden time on card 1 doesn't shorten card 2 (fails if the per-card pausedMs reset is removed). Gate PASS.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Countdown now pauses while the app is hidden (timer on only): Clock visibility hooks, pausable useCountdown, deck-run shifts start and excludes hidden time from answerMs (Q-1: summary median now omits hidden time when timer is on). Verified: judge r1 PASS 10/10 with real-browser holdout, jsdom tests, e2e in Chromium and WebKit, CI green. Review: 2 MINOR (carry-over fixed; test-helper budget accepted), 1 NIT. Review assumptions A-1..A-5 in the doc. Out of scope: pausing on blur/pagehide/freeze.
+<!-- SECTION:FINAL_SUMMARY:END -->
