@@ -1,10 +1,11 @@
 ---
 id: TASK-7.10
 title: Keep my deck running when an app update arrives
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T03:55:00Z'
+updated_date: '2026-12-08T08:18:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -59,8 +60,20 @@ Plan key: E07-S10 · Dream: limit-flash
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
 
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Append mid-deck update journey to e2e/update.spec.ts (window A mid-deck, B reloads into N+1, A finishes deck on N with no reload, Home shows Update available, every route loads)
+2. Single-bundle guard (exactly one JS asset in build N)
+3. README sentence; no src change
+
+Full spec: doit/TASK-7.10/spec.md
+<!-- SECTION:PLAN:END -->
+
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
 AC#3 added from TASK-2.10 follow-up (security review MINOR: activate deletes the old precache and claim() hands old-build windows to the new worker; lazy chunks may fail). Also from TASK-2.10 judge J-1-01: e2e/support/update-builds.ts serves one dist-update/<browser> folder per browser, so a second update journey in the same project must run serially or get its own folder and port.
+
+Autopilot: Q-1..Q-3 auto-accepted (recommended), see doit/TASK-7.10/qa.md. Follow-up: TASK-7.17 (DB version bump mid-deck drops answers).
 <!-- SECTION:NOTES:END -->

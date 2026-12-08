@@ -1197,6 +1197,12 @@
       "event": "unlock",
       "file": "e2e/layout-sweep.spec.ts",
       "reason": "TASK-6.9 Q-2: add motion check to shared sweep loop + one drill motion test + probe (additive)"
+    },
+    {
+      "t": "2026-12-08T01:18:05",
+      "event": "unlock",
+      "file": "e2e/update.spec.ts",
+      "reason": "TASK-7.10 Q-3: append the mid-deck update journey; existing test unchanged"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-2.10",
@@ -1213,6 +1219,7 @@
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
-    "e2e/layout-sweep.spec.ts"
+    "e2e/layout-sweep.spec.ts",
+    "e2e/update.spec.ts"
   ]
 }
