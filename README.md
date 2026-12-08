@@ -525,6 +525,8 @@ is scoped to `/limitflash/`, so open the URL with the trailing slash. When a new
 downloaded, Home shows "Update available" with a Reload button. Reload switches only that window to
 the new version; other windows, and a deck in progress, are never reloaded. Otherwise the new version
 starts at the next launch once every LimitFlash window has closed, and it then replaces the old cache.
+A deck in progress keeps running on its version to the last card, even when another window reloads
+into the new one, and Home offers the update after the deck; `e2e/update.spec.ts` checks this.
 Stored progress is kept, and migrated when the new version's data format is newer. `npm run dev` registers no worker; try offline on `npm run preview` (visit,
 switch DevTools to Offline, reload). `npm run e2e` plays a Basic deck, an Advanced deck, lesson 1,
 the Chart and Progress with the network off, and `e2e/update.spec.ts` serves one build and then a
