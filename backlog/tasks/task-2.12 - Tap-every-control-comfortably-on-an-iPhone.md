@@ -1,11 +1,11 @@
 ---
 id: TASK-2.12
 title: Tap every control comfortably on an iPhone
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T05:06:00Z'
+updated_date: '2026-12-08T05:07:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -16,6 +16,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-100
 parent_task_id: TASK-2
 priority: medium
 type: feature
@@ -78,3 +79,9 @@ Autopilot: no ask items. A-1 keeps the TASK-8.2 chart-cell exemption (still pend
 
 Build: route-driven touch-target helpers in e2e/support/layout.ts; sweep gains route/stub tests, BB limpers Check/Raise state and AC#4 guard (additive); README. Used ACTION_FIXTURES['BB limpers'] (spec named LAYOUT_FIXTURES). Gate PASS.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added a route-driven touch-target check (e2e/support/layout.ts, e2e/layout-sweep.spec.ts, README sentence; no src change): Home plus all 7 ROUTES at 375x667 must be >=44x44, failures name the screen and element, new routes are picked up automatically, and the missing BB limpers Check/Raise state was added with a guard listing the 9 AC#4 states. Verified: judge round 1 PASS 7/7 (stub routes, 40x40/43.5 fail, 44 pass, injected 30px Basic buttons fail), CI run 47990376665 green. Review: 2 NITs. Assumptions A-1..A-5 to review; A-1 keeps the chart-cell exemption, so if the user rejects TASK-8.2 Q-1 this check fails on #/chart until the grid is redesigned. No follow-ups.
+<!-- SECTION:FINAL_SUMMARY:END -->
