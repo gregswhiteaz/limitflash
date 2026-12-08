@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T12:14:00Z'
+updated_date: '2026-12-08T06:40:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -75,6 +75,8 @@ Full spec: doit/TASK-3.9/spec.md
 Build: e2e/drills-without-lessons.spec.ts (fresh install → Basic and Advanced level-1 cards answered with no lesson gate); no src change; gate PASS; full e2e 49 s.
 
 TASK-7.9 Q-1 (autopilot): locked test re-pinned to answer the new discard question with 'Yes, discard it'; no assertion dropped.
+
+TASK-3.10 Q-1 (auto-accepted): e2e/drills-without-lessons.spec.ts gains an independent Focus test; this story's test unchanged.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

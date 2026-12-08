@@ -1,10 +1,11 @@
 ---
 id: TASK-3.10
 title: Open the Focus drill without doing any lesson
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T06:02:00Z'
+updated_date: '2026-12-08T06:40:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -54,3 +55,18 @@ Plan key: E03-S11 · Dream: limit-flash
 - [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Append a Focus REQ-014.1 test to e2e/drills-without-lessons.spec.ts: fresh install, chooser has no lesson gate, Late + Level 1 deals a Focus card that can be answered
+2. No production change
+
+Full spec: doit/TASK-3.10/spec.md
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Autopilot: Q-1 auto-accepted (recommended), see doit/TASK-3.10/qa.md.
+<!-- SECTION:NOTES:END -->
