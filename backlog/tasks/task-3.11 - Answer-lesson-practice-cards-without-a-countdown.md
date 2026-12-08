@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T11:56:00Z'
+updated_date: '2026-12-08T12:06:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -40,22 +40,22 @@ Plan key: E03-S10 · Dream: limit-flash
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given the answer timer is set to 3 s, When a lesson 1 practice card appears, Then no countdown is shown [REQ-034.4]
-- [ ] #2 Given the answer timer is set to 3 s, When a lesson 5 practice card is left unanswered for 5 s (e2e), Then it is not timed out and the learner can still answer it [REQ-034.4]
-- [ ] #3 Given the answer timer is set to 3 s and lesson 3's practice is finished, When the stored records are read, Then all 5 have timed-out false and none has answer "Time-out" [REQ-034.4]
-- [ ] #4 Given the answer timer is set to 3 s and a lesson was just practised, When the learner then starts a Basic drill, Then its cards show the countdown [REQ-034.4]
+- [x] #1 Given the answer timer is set to 3 s, When a lesson 1 practice card appears, Then no countdown is shown [REQ-034.4]
+- [x] #2 Given the answer timer is set to 3 s, When a lesson 5 practice card is left unanswered for 5 s (e2e), Then it is not timed out and the learner can still answer it [REQ-034.4]
+- [x] #3 Given the answer timer is set to 3 s and lesson 3's practice is finished, When the stored records are read, Then all 5 have timed-out false and none has answer "Time-out" [REQ-034.4]
+- [x] #4 Given the answer timer is set to 3 s and a lesson was just practised, When the learner then starts a Basic drill, Then its cards show the countdown [REQ-034.4]
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
-- [ ] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
-- [ ] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
-- [ ] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
-- [ ] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
-- [ ] #6 No new request to another origin is added [REQ-049.1]
-- [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
-- [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+- [x] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [x] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [x] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [x] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [x] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [x] #6 No new request to another origin is added [REQ-049.1]
+- [x] #7 README or docs updated when a command, setting or behaviour visible to the user changes
+- [x] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -74,4 +74,6 @@ Full spec: doit/TASK-3.11/spec.md
 Autopilot: no ask items (tests-only story).
 
 Build: tests only — jsdom acceptance (lesson 1 no countdown after 5 s; lesson 3 five records none timed out) and one e2e (lesson 5 left 5 s still answerable; next Basic drill counts down). Mutation check: wiring a countdown into useLessonRun fails both acceptance tests. Gate PASS.
+
+Review r1: 1 MINOR, 1 NIT. NIT fixed inline (pause page clock before the final '3 s left' assertion to remove a flake risk on slow CI; assertion unchanged); gate PASS.
 <!-- SECTION:NOTES:END -->

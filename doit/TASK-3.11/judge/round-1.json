@@ -1,0 +1,11 @@
+{"round":1,
+"test_suite":{"command":"npm test","result":"PASS","passed":880,"failed":0,"notes":"200 files; CI on latest commit (incl. E2E Chromium+WebKit) success"},
+"end_to_end":{"command":"playwright holdout + e2e/lesson-untimed.spec.ts on build+preview, chromium and webkit 375x667, timer 3 s","result":"PASS","expected":"no countdown in lessons, lesson cards answerable after 5 s, records timedOut false, Basic drill shows countdown","actual":"all 8 runs passed; CI E2E success"},
+"integrity":{"result":"PASS","notes":"test-integrity rc=0 no output; only src change vs main is the new test file; no product code changed"},
+"items":[
+{"spec":"SPEC-01","result":"PASS","evidence":"jsdom test passes in npm test; holdout e2e lesson 1 with 3 s timer: no timer role before/after 5 s, no status feedback"},
+{"spec":"SPEC-02","result":"PASS","evidence":"jsdom test passes; holdout e2e lesson 3 with 5 s waits per card: 5 stored records all timedOut false"},
+{"spec":"SPEC-03","result":"PASS","evidence":"e2e/lesson-untimed.spec.ts passes chromium+webkit; holdout Basic drill shows 's left' countdown; lesson 5 card answerable after 5 s"},
+{"spec":"SPEC-04","result":"PASS","evidence":"npm test 880 pass; branch CI all 3 jobs success; src/README diff vs main limited to the new test file"}],
+"findings":[],
+"summary":"Tests-only story verified in a real browser; all ACs hold; CI green."}

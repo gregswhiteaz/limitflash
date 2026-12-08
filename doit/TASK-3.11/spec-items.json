@@ -3,24 +3,24 @@
     "id": "SPEC-01",
     "verifies": "AC#1",
     "verification": "acceptance `src/ui/lesson-untimed.acceptance.test.tsx::with the timer at 3 s lesson 1 practice shows no countdown and is still answerable after 5 s`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-02",
     "verifies": "AC#3, AC#2",
     "verification": "acceptance `src/ui/lesson-untimed.acceptance.test.tsx::with the timer at 3 s lesson 3 practice stores five records none of them timed out`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-03",
     "verifies": "AC#2, AC#4",
     "verification": "acceptance `e2e/lesson-untimed.spec.ts::with a 3 s timer a lesson 5 card left 5 s is still answerable and the next Basic drill counts down`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-04",
     "verifies": "DoD#1, DoD#2, DoD#3, DoD#4, DoD#5, DoD#6, DoD#7, DoD#8",
     "verification": "command `npm test && npm run lint && npm run typecheck && npm run build && npx playwright test e2e/lesson-untimed.spec.ts e2e/layout-sweep.spec.ts e2e/privacy.spec.ts && test -z \"$(git diff --name-only main -- src README.md ':!src/ui/lesson-untimed.acceptance.test.tsx')\"`",
-    "status": "pending"
+    "status": "pass"
   }
 ]

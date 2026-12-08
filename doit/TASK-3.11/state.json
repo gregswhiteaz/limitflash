@@ -5,13 +5,18 @@
   "base_commit": "106bdce4df8c8b286fed3100007c95bc97746f08",
   "started": "2026-12-08T04:50:08",
   "review_round": 1,
-  "judge_round": 0,
+  "judge_round": 1,
   "sendbacks": 0,
   "gate_runs": 3,
   "questions": 0,
   "assumptions": 0,
   "escalations": 0,
-  "item_failures": {},
+  "item_failures": {
+    "SPEC-01": 0,
+    "SPEC-02": 0,
+    "SPEC-03": 0,
+    "SPEC-04": 0
+  },
   "locked_tests": {
     "e2e/lesson-untimed.spec.ts": "17374bd4f276a7d18ff34fb2eba8bb190f2b5478ceb20d09a575f0faca67c618",
     "src/ui/lesson-untimed.acceptance.test.tsx": "857d9101648abe7be89e30ae653df5f9b2e07e28a1149152faf96337bad2fa66"
@@ -1266,5 +1271,8 @@
   "relock_pending": [],
   "review_findings": {
     "1": 0
+  },
+  "judge_results": {
+    "1": "PASS"
   }
 }
