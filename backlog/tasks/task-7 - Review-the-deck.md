@@ -1,10 +1,10 @@
 ---
 id: TASK-7
 title: Review the deck
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T13:42:00Z'
+updated_date: '2026-12-08T15:55:00Z'
 labels:
   - epic
   - dream-limit-flash
@@ -52,4 +52,12 @@ Plan key: E07 · Dream: limit-flash
 
 <!-- SECTION:NOTES:BEGIN -->
 Epic closure (autopilot, 2026-12-08): epic ACs checked against done child stories and tests; full npm test 904/904 green on main; evidence in each child's story doc. AC#2: measured p95 to next card on main CI run 48034634597 was 16.0/28.0 ms (webkit) and 19.7/37.4 ms (chromium), well under 100 ms (CI enforces 500 ms, local e2e:slow enforces 100 ms; no real-iPhone measurement). Epic stays open only for the TASK-7.18 user decision.
+
+All children Done after TASK-7.18 (edge-rule decision) and TASK-7.19 (folding Trash hands never edge hands).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+All child stories Done; epic ACs proven by the deck, edge and summary tests, the full suite, and the TASK-7.14 card-speed check (p95 16–37 ms on CI). Edge rule narrowed per TASK-7.18/7.19.
+<!-- SECTION:FINAL_SUMMARY:END -->
