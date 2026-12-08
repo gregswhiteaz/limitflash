@@ -905,6 +905,12 @@
       "event": "unlock",
       "file": "e2e/layout-sweep.spec.ts",
       "reason": "TASK-6.13 Q-1 (auto-accepted): re-pin TASK-6.7 compact-grid marker check below 560px to bars/no outline (nothing dropped) + one appended state"
+    },
+    {
+      "t": "2026-12-07T16:59:11",
+      "event": "unlock",
+      "file": "e2e/layout-sweep.spec.ts",
+      "reason": "TASK-6.13 F-1 CI fit fix: sweep may be adjusted only to keep the same assertions under the no-net-height marker"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-3.8",
@@ -917,6 +923,7 @@
   },
   "doc_id": "doc-56",
   "relock_pending": [
+    "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",

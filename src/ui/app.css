@@ -726,8 +726,22 @@ button:disabled {
   }
 }
 
-/* The learner's hand below 560 px (TASK-6.13 Q-1): bars above and below the 8 px text, not a ring over it. */
+/* The learner's hand below 560 px (TASK-6.13 Q-1): bars above and below the 8 px text, not a ring over it. Its row
+   grows 10 px, so the gaps above the grid shrink by as much, and the tallest Basic feedback stays its old height. */
 @media (max-width: 559px) {
+  .feedback:has(+ .chart-grid-tiers-compact) {
+    gap: 6px;
+  }
+
+  .chart-grid.chart-grid-tiers-compact {
+    margin-top: 0;
+  }
+
+  .chart-grid.chart-grid-tiers-compact caption {
+    margin-bottom: 0;
+    line-height: 16px;
+  }
+
   .chart-grid.chart-grid-tiers-compact td[data-highlight] {
     padding: 5px 0;
     outline: none;
