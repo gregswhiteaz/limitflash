@@ -1211,6 +1211,12 @@
       "event": "unlock",
       "file": "e2e/layout-sweep.spec.ts",
       "reason": "TASK-10.3 Q-2: narrow the radio query to [name=\"deck-size\"]; no assertion dropped; plus one appended timer-restart state"
+    },
+    {
+      "t": "2026-12-08T04:04:16",
+      "event": "unlock",
+      "file": "e2e/layout-sweep.spec.ts",
+      "reason": "TASK-10.4 Q-2: append 3 countdown/timed-out sweep states; no existing entry changed"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-7.17",
@@ -1223,6 +1229,7 @@
   },
   "doc_id": "doc-112",
   "relock_pending": [
+    "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts"
   ]
 }

@@ -1,10 +1,11 @@
 ---
 id: TASK-10.4
 title: Answer against a countdown that times the card out at zero
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T07:42:00Z'
+updated_date: '2026-12-08T11:04:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -68,10 +69,24 @@ Plan key: E10-S03 · Dream: limit-flash
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
 
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. core countdown (deadline-based, whole seconds rounded up) + injectable Clock/useCountdown
+2. deck-run: read timer at deck start; per-card taken ref so first of click/key/time-out wins; time-out answers TIME_OUT_ANSWER with TIME_OUT_GRADE
+3. Countdown '3 s left' on the progress line (role=timer, 0 px)
+4. Tests: core, jsdom acceptance; one e2e (Playwright clock, Chromium+WebKit); 3 sweep states
+5. README
+
+Full spec: doit/TASK-10.4/spec.md
+<!-- SECTION:PLAN:END -->
+
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
 AC added from TASK-6.8 Q-2 follow-up: the timed-out feedback views exist; this story triggers them and sweeps them.
 
 From TASK-6.8 review NIT: pass TIME_OUT_GRADE (answer-record.ts) as AdvancedFeedback's grade when wiring the time-out.
+
+Autopilot: Q-1, Q-2 auto-accepted (recommended), see doit/TASK-10.4/qa.md.
 <!-- SECTION:NOTES:END -->

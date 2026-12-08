@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T10:57:00Z'
+updated_date: '2026-12-08T11:04:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -75,6 +75,8 @@ Full spec: doit/TASK-10.3/spec.md
 Autopilot: Q-1, Q-2 auto-accepted (recommended), see doit/TASK-10.3/qa.md.
 
 Build: ANSWER_TIMERS exported; stored-settings setTimer (shared save path); Settings 'Answer timer' fieldset Off/3 s/5 s/10 s; timer acceptance + unit tests; Q-2 radio-query re-pins; one sweep relaunch state; README. Gate PASS.
+
+TASK-10.4 Q-2: append 3 countdown/timed-out sweep states; no existing entry changed (auto-accepted).
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

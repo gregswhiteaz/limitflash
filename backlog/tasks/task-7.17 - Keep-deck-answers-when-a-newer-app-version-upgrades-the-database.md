@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-08T08:17:00Z'
-updated_date: '2026-12-08T10:39:00Z'
+updated_date: '2026-12-08T11:04:00Z'
 labels:
   - dream-limit-flash
   - follow-up
@@ -50,6 +50,8 @@ Autopilot: Q-1..Q-3 auto-accepted (recommended), see doit/TASK-7.17/qa.md.
 Build: ProgressStore superseded()/onSuperseded() set by versionchange only; deck-run shows no feedback for an answer whose save failed after takeover; StorageGate blocking 'LimitFlash was updated in another window' notice with Reload; acceptance tests; one sweep state (notice bottom 285/667). Gate PASS.
 
 TASK-10.3 Q-2 (auto-accepted): layout-sweep Settings checked-radio query narrowed to deck-size; one timer-restart state appended; no assertion dropped.
+
+TASK-10.4 Q-2: append 3 countdown/timed-out sweep states; no existing entry changed (auto-accepted).
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

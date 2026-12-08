@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T10:39:00Z'
+updated_date: '2026-12-08T11:04:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -103,6 +103,8 @@ TASK-7.17 Q-3 (auto-accepted): e2e/layout-sweep.spec.ts gains a 'Basic drill, up
 TASK-9.11 Q-2 (auto-accepted): Focus answers now count as Advanced; this story's unit tests re-pinned (Focus noise records marked retry, isAdvancedCard(focus) expects true); no assertion dropped.
 
 TASK-10.3 Q-2 (auto-accepted): layout-sweep Settings checked-radio query narrowed to deck-size; one timer-restart state appended; no assertion dropped.
+
+TASK-10.4 Q-2: append 3 countdown/timed-out sweep states; no existing entry changed (auto-accepted).
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
