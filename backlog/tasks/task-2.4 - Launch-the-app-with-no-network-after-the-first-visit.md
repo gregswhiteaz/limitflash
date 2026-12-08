@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T16:25:00Z'
+updated_date: '2026-12-08T03:27:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -81,6 +81,8 @@ Full spec: doit/TASK-2.4/spec.md
 From TASK-1.3: tier ids are lowercase strings ('premium'..'trash', src/core/tier/tier.ts); store them as-is or map explicitly.
 
 doit: done. Story doc doc-23. Follow-ups: none new (update notice = TASK-2.10, full offline e2e = TASK-9.6).
+
+TASK-2.10 Q-2 (auto-accepted): service-worker.test.ts no-skipWaiting source check replaced by 'exactly one skipWaiting( call, only for an exact {type:SKIP_WAITING} message'; install/activate checks kept. D-2 (wait until all windows close) now ends early only when the learner picks Reload.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

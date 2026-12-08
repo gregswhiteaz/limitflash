@@ -1,10 +1,11 @@
 ---
 id: TASK-2.10
 title: Update to a new version without losing progress
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T06:02:00Z'
+updated_date: '2026-12-08T03:27:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -60,3 +61,21 @@ Plan key: E02-S11 · Dream: limit-flash
 - [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Worker: skipWaiting only on exact {type:'SKIP_WAITING'} message; test update (Q-2)
+2. Registration: detect a waiting worker, expose update-available state via context; Reload posts SKIP_WAITING then reloads once on its own controllerchange
+3. Home notice under the heading: 'Update available' + Reload (role=status)
+4. e2e/update.spec.ts: builds N and N+1 via vite preview, notice, Reload, kept answers/ticks/settings, v1->v2 migration; helper e2e/support/update-builds.ts
+5. README offline paragraph
+
+Full spec: doit/TASK-2.10/spec.md
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Autopilot: Q-1..Q-3 auto-accepted (recommended), see doit/TASK-2.10/qa.md.
+<!-- SECTION:NOTES:END -->

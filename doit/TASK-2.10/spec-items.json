@@ -1,0 +1,68 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1, DoD#1",
+    "verification": "acceptance `src/ui/Home.update.acceptance.test.tsx::Home shows Update available with a Reload button when a new version is waiting`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#1",
+    "verification": "unit `src/pwa/app-update.test.ts::a waiting or newly installed worker under a controller makes the update available once`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#2",
+    "verification": "acceptance `src/ui/Home.update.acceptance.test.tsx::Home shows no update notice when no newer build is waiting` (also unit `src/pwa/app-update.test.ts::no update is available on a first install, a failed install or before watch`)",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#3",
+    "verification": "unit `src/pwa/app-update.test.ts::reload posts SKIP_WAITING once to the current waiting worker and reloads once on controllerchange` (also acceptance `src/ui/Home.update.acceptance.test.tsx::picking Reload calls the update's reload`)",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#3",
+    "verification": "unit `src/pwa/service-worker.test.ts::message SKIP_WAITING is the only thing that calls skipWaiting`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "AC#1, AC#2, AC#3, AC#4, AC#5, DoD#1, DoD#6",
+    "verification": "acceptance `e2e/update.spec.ts::Home offers build N+1, Reload loads it, and every stored value survives the update and its migration`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-07",
+    "verifies": "AC#1, AC#3",
+    "verification": "unit `src/pwa/app-update.test.ts::a controllerchange the learner did not ask for never reloads the page` (also acceptance `src/ui/Home.update.acceptance.test.tsx::the update notice shows on Home only, including after returning from another screen`)",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-08",
+    "verifies": "AC#1",
+    "verification": "unit `src/pwa/register-service-worker.test.ts::passes the resolved registration and the container to onRegistered`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-09",
+    "verifies": "DoD#4, DoD#5, DoD#8, DoD#6",
+    "verification": "acceptance `e2e/layout-sweep.spec.ts::Home, Update available passes the layout sweep`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-10",
+    "verifies": "DoD#7",
+    "verification": "command `grep -n \"Update available\" README.md && grep -n \"update.spec.ts\" README.md && grep -n \"precache-plugin\" README.md && grep -n \"trailing slash\" README.md && npx vitest run tests/readme.test.ts`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-11",
+    "verifies": "DoD#1, DoD#2, DoD#3",
+    "verification": "command `npm run lint && npm run typecheck && npm test && npm run e2e && git diff --exit-code 43bec9a -- src/ui/__snapshots__ src/ui/palette.acceptance.test.tsx src/ui/Home.activities.test.tsx src/ui/Home.start-here.test.tsx src/ui/Home.rank.acceptance.test.tsx e2e/smoke.spec.ts e2e/offline.spec.ts tools`",
+    "status": "pending"
+  }
+]
