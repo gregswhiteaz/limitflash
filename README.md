@@ -346,7 +346,9 @@ Lesson 6 ends in 5 Advanced cards in drillable re-raise and re-raise-not-mine sp
 re-raise-not-mine), and lesson 7 in drillable blind-defence-early and blind-defence spots with the learner in the
 SB or BB. Both carry their prior action (your raise and a later re-raise; a raise and a re-raise before you; one
 raise into the blinds), are dealt whatever levels are unlocked, recorded with mode `lesson`, and scheduled under
-`adv:<seat>:<situation>:<class>`. In re-raise spots the Raise answer is the cap, the fourth bet.
+`adv:<seat>:<situation>:<class>`. In re-raise spots the Raise answer is the cap, the fourth bet. A re-raise card holds
+only a hand the learner would have raised first (`reRaiseHands`: the seat's unopened raises; for the BB, its raises
+behind limpers).
 
 Answering the 5th practice card completes the lesson, whatever the grades; leaving before then does not.
 Learn then shows a tick with the text "Completed" next to the lesson, and right after the 5th Continue a

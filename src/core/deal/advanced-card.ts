@@ -1,6 +1,7 @@
 import type { Card } from '../cards/cards';
-import { SEATS, type Seat, type SpotId } from '../chart/chart';
-import { HAND_CLASSES } from '../chart/hand-class';
+import { chartCell, SEATS, type Chart, type Seat, type SpotId } from '../chart/chart';
+import { FULL_RING_CHART } from '../chart/full-ring';
+import { HAND_CLASSES, type HandClass } from '../chart/hand-class';
 import { EARLY_RAISERS } from '../prior-action/prior-action';
 import type { SeatAction } from '../prior-action/seat-action';
 import type { Random } from '../random/random';
@@ -139,13 +140,25 @@ export function priorActionFor({ seat, situation }: SpotId, random?: Random): Se
   }
 }
 
-/** spot = pick(spots), hand = pick(HAND_CLASSES), cards = dealBasicCard(random, hand).cards, prior = priorActionFor(spot, random). */
+/**
+ * The hand classes that may appear in `seat`'s re-raise spot, in HAND_CLASSES order: those whose action is raise
+ * in the spot of the learner's earlier raise — the seat's unopened spot, or BB limpers for the BB.
+ */
+export function reRaiseHands(seat: Seat, chart: Chart = FULL_RING_CHART): readonly HandClass[] {
+  const source = seat === 'BB' ? 'limpers' : 'unopened';
+  return HAND_CLASSES.filter((hand) => chartCell(chart, seat, source, hand).action === 'raise');
+}
+
+/**
+ * spot = pick(spots), hand = pick(reRaiseHands(spot.seat)) for re-raise spots else pick(HAND_CLASSES),
+ * cards = dealBasicCard(random, hand).cards, prior = priorActionFor(spot, random).
+ */
 export function dealAdvancedCard(
   random: Random,
   spots: readonly SpotId[] = UNOPENED_SPOTS,
 ): DealtAdvancedCard {
   const spot = random.pick(spots);
-  const hand = random.pick(HAND_CLASSES);
+  const hand = random.pick(spot.situation === 're-raise' ? reRaiseHands(spot.seat) : HAND_CLASSES);
   const { cards } = dealBasicCard(random, hand);
   return { spot, hand, cards, prior: priorActionFor(spot, random) };
 }

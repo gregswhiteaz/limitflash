@@ -1,8 +1,9 @@
 import { expect, it } from 'vitest';
-import { SEATS, type SpotId } from '../chart/chart';
+import { chartCell, SEATS, type SpotId } from '../chart/chart';
+import { FULL_RING_CHART } from '../chart/full-ring';
 import { HAND_CLASSES } from '../chart/hand-class';
 import { createRandom } from '../random/random';
-import { dealAdvancedCard, priorActionFor } from './advanced-card';
+import { dealAdvancedCard, priorActionFor, reRaiseHands } from './advanced-card';
 import { DRILLABLE_SPOTS } from './advanced-deal';
 import { dealBasicCard } from './basic-deal';
 
@@ -52,7 +53,7 @@ it('re-raise cards draw spot, hand, suits, then the prior action from one stream
   for (let i = 0; i < 200; i++) {
     const card = dealAdvancedCard(a, spots);
     const spot = b.pick(spots);
-    const hand = b.pick(HAND_CLASSES);
+    const hand = b.pick(spot.situation === 're-raise' ? reRaiseHands(spot.seat) : HAND_CLASSES);
     const { cards } = dealBasicCard(b, hand);
     const prior = priorActionFor(spot, b);
     expect(card, `card ${i}`).toEqual({ spot, hand, cards, prior });
@@ -156,5 +157,46 @@ it('UTG re-raise, BB re-raise and BB re-raise-not-mine tallies match the approve
   }
   for (const seat of SEATS.slice(1, 8)) {
     near(reRaisersAfterUtg.get(seat) ?? 0, utgRaises, 1 / 7, `re-raiser after UTG raise: ${seat}`);
+  }
+}, 30_000);
+
+it("reRaiseHands lists the raise cells of the seat's unopened spot, or BB limpers, borderline raises included", () => {
+  const lengths = { UTG: 20, 'UTG+1': 23, MP: 29, LJ: 34, HJ: 41, CO: 51, BTN: 73, SB: 51, BB: 18 };
+  for (const seat of SEATS) {
+    const source = seat === 'BB' ? 'limpers' : 'unopened';
+    const expected = HAND_CLASSES.filter(
+      (h) => chartCell(FULL_RING_CHART, seat, source, h).action === 'raise',
+    );
+    expect(reRaiseHands(seat), seat).toEqual(expected);
+    expect(reRaiseHands(seat), seat).toHaveLength(lengths[seat]);
+  }
+  expect(chartCell(FULL_RING_CHART, 'UTG', 'unopened', 'AJo').borderline).toBe(true);
+  expect(chartCell(FULL_RING_CHART, 'UTG', 'unopened', '66').borderline).toBe(true);
+  expect(chartCell(FULL_RING_CHART, 'UTG', 'unopened', 'KTs')).toEqual({
+    action: 'fold',
+    borderline: true,
+    alternative: 'raise',
+  });
+  expect(reRaiseHands('UTG')).toEqual(expect.arrayContaining(['AJo', '66']));
+  expect(reRaiseHands('UTG')).not.toContain('KTs');
+  expect(reRaiseHands('UTG')).not.toContain('72o');
+  expect(reRaiseHands('BB')).toEqual(expect.arrayContaining(['QJs', '88']));
+});
+
+it('BB re-raise hands are uniform over the reachable classes', () => {
+  const random = createRandom(1814);
+  const counts = new Map<string, number>();
+  for (let i = 0; i < 18_000; i++) {
+    const { hand } = dealAdvancedCard(random, [BB_RE_RAISE]);
+    counts.set(hand, (counts.get(hand) ?? 0) + 1);
+  }
+  const reachable = reRaiseHands('BB');
+  expect(reachable).toHaveLength(18);
+  expect([...counts.keys()].sort()).toEqual([...reachable].sort());
+  for (const hand of reachable) {
+    expect(
+      Math.abs((counts.get(hand) ?? 0) - 1000),
+      `${hand}: ${counts.get(hand)}`,
+    ).toBeLessThanOrEqual(200);
   }
 }, 30_000);
