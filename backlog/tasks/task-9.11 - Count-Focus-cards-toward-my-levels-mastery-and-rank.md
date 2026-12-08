@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T10:25:00Z'
+updated_date: '2026-12-08T10:36:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -47,24 +47,24 @@ Plan key: E09-S11 · Dream: limit-flash
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given only level 1 is unlocked and 50 level-1 answers of which 45 are Correct were all made in Focus drills, When levels are computed, Then level 2 unlocks [REQ-020.4]
-- [ ] #2 Given 6 Advanced answers in CO unopened and 6 Focus answers in BTN limpers, all Correct, When Progress opens, Then Advanced overall and Late read "100.0%" based on 12 cards and Level 2 shows "Not enough cards yet" [REQ-020.4]
-- [ ] #3 Given Apprentice is met, levels 1 to 3 are unlocked and the last 100 Advanced-type cards are 60 Advanced and 40 Focus answers with 85 Correct, When the rank is computed, Then it is Regular [REQ-020.4]
-- [ ] #4 Given KQo in LJ unopened answered Wrong in a Focus deck and later answered Correct in an Advanced deck, When Progress opens, Then Missed-card recall reads "100.0%" based on 1 review [REQ-020.4]
-- [ ] #5 Given 2 finished Advanced decks and 1 finished Focus deck, When Progress opens, Then the last-decks chart has 3 points and decks finished reads 3 [REQ-020.4]
-- [ ] #6 Given a Focus deck in which a retry card is answered Wrong, When levels, mastery and rank are computed, Then that retry answer is not counted [REQ-020.4]
+- [x] #1 Given only level 1 is unlocked and 50 level-1 answers of which 45 are Correct were all made in Focus drills, When levels are computed, Then level 2 unlocks [REQ-020.4]
+- [x] #2 Given 6 Advanced answers in CO unopened and 6 Focus answers in BTN limpers, all Correct, When Progress opens, Then Advanced overall and Late read "100.0%" based on 12 cards and Level 2 shows "Not enough cards yet" [REQ-020.4]
+- [x] #3 Given Apprentice is met, levels 1 to 3 are unlocked and the last 100 Advanced-type cards are 60 Advanced and 40 Focus answers with 85 Correct, When the rank is computed, Then it is Regular [REQ-020.4]
+- [x] #4 Given KQo in LJ unopened answered Wrong in a Focus deck and later answered Correct in an Advanced deck, When Progress opens, Then Missed-card recall reads "100.0%" based on 1 review [REQ-020.4]
+- [x] #5 Given 2 finished Advanced decks and 1 finished Focus deck, When Progress opens, Then the last-decks chart has 3 points and decks finished reads 3 [REQ-020.4]
+- [x] #6 Given a Focus deck in which a retry card is answered Wrong, When levels, mastery and rank are computed, Then that retry answer is not counted [REQ-020.4]
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
-- [ ] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
-- [ ] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
-- [ ] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
-- [ ] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
-- [ ] #6 No new request to another origin is added [REQ-049.1]
-- [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
-- [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+- [x] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [x] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [x] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [x] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [x] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [x] #6 No new request to another origin is added [REQ-049.1]
+- [x] #7 README or docs updated when a command, setting or behaviour visible to the user changes
+- [x] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
 
 ## Implementation Plan

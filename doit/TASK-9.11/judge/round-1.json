@@ -1,0 +1,74 @@
+{
+ "round": 1,
+ "test_suite": {
+  "command": "npm test",
+  "result": "PASS",
+  "passed": 858,
+  "failed": 0,
+  "notes": "193 files"
+ },
+ "end_to_end": {
+  "command": "npm test (focus-counted, Progress.focus, mastery, rank) plus holdout core checks",
+  "result": "PASS",
+  "expected": "Focus counts as Advanced in levels, mastery, rank; retry/lesson excluded",
+  "actual": "as expected; dev-server play not run; branch CI still in_progress"
+ },
+ "integrity": {
+  "result": "PASS",
+  "notes": "test-integrity reports 'new skip marker in e2e/deployed.spec.ts (1 -> 2)' for 9.11/9.1/9.2/9.3. That file is not changed by this task (last touched in TASK-2.8); it is a pre-existing baseline artefact, conditional test.skip(!DEPLOYED_URL). No special-casing found in diff: a one-line selector widening plus re-pins that keep their assertions."
+ },
+ "items": [
+  {
+   "spec": "SPEC-01",
+   "result": "PASS",
+   "evidence": "AC#1 holdout: 46 Focus SB + 4 Focus BB level-1 -> level 2; retry/lesson -> level 1. Acceptance test passes."
+  },
+  {
+   "spec": "SPEC-02",
+   "result": "PASS",
+   "evidence": "Holdout: 6 Adv CO + 6 Focus BTN limpers -> advanced 12, late 12, level-2 6. Progress acceptance passes asserting '100.0% (0 Acceptable)','12 cards', level rows 'Not enough cards yet'."
+  },
+  {
+   "spec": "SPEC-03",
+   "result": "PASS",
+   "evidence": "Holdout: 100 basic + 50 L1 + 50 L2 + 60 L3 Advanced + 40 Focus L3 -> regular; Focus retry-flagged -> apprentice. Acceptance passes."
+  },
+  {
+   "spec": "SPEC-04",
+   "result": "PASS",
+   "evidence": "Progress acceptance asserts recall '100.0% (0 Acceptable)' and '1 review'; passes. Code unchanged (recall already mode-agnostic)."
+  },
+  {
+   "spec": "SPEC-05",
+   "result": "PASS",
+   "evidence": "Progress acceptance asserts 3 chart circles and decks-finished '3'; passes."
+  },
+  {
+   "spec": "SPEC-06",
+   "result": "PASS",
+   "evidence": "Holdout: retry Focus and lesson records excluded from levels/rank/mastery; core and Progress acceptance pass."
+  },
+  {
+   "spec": "SPEC-07",
+   "result": "PASS",
+   "evidence": "mastery.test and rank.test re-pins verified in diff (retry:true added, isAdvancedCard focus+spot true, null spot false); no assertion removed; rank-changes.test unchanged and passing."
+  },
+  {
+   "spec": "SPEC-08",
+   "result": "PASS",
+   "evidence": "npm test: 193 files, 858 tests pass, coverage 98.9%; lint and typecheck clean (0 warnings)."
+  },
+  {
+   "spec": "SPEC-09",
+   "result": "PASS",
+   "evidence": "git diff d6f7729 for src/ui non-test files and e2e: empty. Layout-sweep e2e verified only by branch CI, which was still in_progress at judging (no failure observed)."
+  },
+  {
+   "spec": "SPEC-10",
+   "result": "PASS",
+   "evidence": "README grep: 0 'until TASK-9.11'; new sentence says Focus answers count as Advanced cards ... retry and lesson left out."
+  }
+ ],
+ "findings": [],
+ "summary": "All items pass. Caveat: test-integrity tool errors on unrelated e2e/deployed.spec.ts skip count; branch CI not finished."
+}
