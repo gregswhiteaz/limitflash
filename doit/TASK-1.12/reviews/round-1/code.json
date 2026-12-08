@@ -1,0 +1,14 @@
+{"reviewer":"code","round":1,
+"rubric":[
+{"item":"SPEC-01 correctness","result":"pass"},{"item":"SPEC-01 test strength","result":"pass"},
+{"item":"SPEC-02 correctness","result":"pass"},{"item":"SPEC-02 test strength","result":"pass"},
+{"item":"SPEC-03 correctness","result":"pass"},{"item":"SPEC-03 test strength","result":"pass"},
+{"item":"SPEC-04 correctness","result":"pass"},{"item":"SPEC-04 test strength","result":"pass"},
+{"item":"SPEC-05 correctness","result":"pass"},{"item":"SPEC-05 test strength","result":"pass"},
+{"item":"SPEC-06 correctness","result":"pass"},
+{"item":"scope","result":"pass"},{"item":"concision","result":"pass"},{"item":"clarity","result":"pass"}],
+"findings":[
+{"fingerprint":"tools/chart/refresh.ts:rollback-path-untested","severity":"MINOR","file":"tools/chart/refresh.ts","line":57,"issue":"The restore-old-chart branch after a failed manifest rename has no test.","evidence":"No test forces the manifest rename to fail. The spec accepts this (section 7, not portably testable).","fix":"Optional: make the manifest path a directory in the temp project so the rename fails, then assert the chart bytes are restored."},
+{"fingerprint":"tools/chart/refresh.ts:directory-source-untested","severity":"NIT","file":"tools/chart/refresh.ts","line":28,"issue":"The not-a-regular-file branch is not covered by SPEC-04 (b), which only tests a missing file.","evidence":"The spec's edge-case list names 'directory instead of file'.","fix":"Optionally create the source path as a directory in the SPEC-04 test."},
+{"fingerprint":"tools/chart/refresh.ts:source-path-computed-twice","severity":"NIT","file":"tools/chart/refresh.ts","line":98,"issue":"main calls sourcePath(tlhRoot) a second time just for the success message.","evidence":"refreshChart already resolved the path.","fix":"Optionally have refreshChart return the source path."}],
+"summary":"No blockers or majors. I ran tests/tooling/chart-refresh.test.ts and all 4 tests pass. The gate checks pass. The line-budget gate warns at 382 changed lines against a budget of 300, and the cause is mostly the README table re-padding and the tests. Atomicity holds. Everything is validated in memory before any write. Temp siblings are written first, then renamed chart first and manifest second. The old chart is restored if the manifest rename fails, and the temp files are removed in finally. Target paths come from import.meta.url only. The realpathSync entry check is sound, because Node's import.meta.url is already the real path. AC#2 and AC#3 messages come from parseChart and name the format and version 1. The tests use mkdtemp projects, never pass a repo path as the target, and assert the real chart and manifest are unchanged. The SPEC-05 test now holds invalid X tokens in the skipped rows, so removing either return would fail it."}

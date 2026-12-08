@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T13:19:00Z'
+updated_date: '2026-12-08T13:29:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -78,4 +78,6 @@ Full spec: doit/TASK-1.12/spec.md
 AC added from TASK-1.2 follow-up (review MINOR: SPEC-11 skip-rule test used all-valid F rows, so it could not fail for a broken skip).
 
 Autopilot: Q-1 auto-accepted (recommended), see doit/TASK-1.12/qa.md.
+
+Build: tools/chart/refresh.ts + resolve-ts.js; npm run chart:refresh (validates with parseChart in memory, temp-then-rename, restores chart if manifest rename fails, writes only its own chart folder); tooling test in temp dirs; chart.test.ts skip-rule test now has invalid X in skipped rows (fails if either skip return is removed); README. Real chart/manifest untouched. Gate PASS.
 <!-- SECTION:NOTES:END -->
