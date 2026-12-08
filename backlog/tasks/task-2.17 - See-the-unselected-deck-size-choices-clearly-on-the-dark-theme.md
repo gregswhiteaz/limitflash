@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-07T21:46:00Z'
-updated_date: '2026-12-08T07:16:00Z'
+updated_date: '2026-12-08T07:53:00Z'
 labels:
   - follow-up
   - dream-limit-flash
@@ -49,6 +49,8 @@ Autopilot: Q-1 auto-accepted (recommended), see doit/TASK-2.17/qa.md.
 Build: custom CSS radios (2px --text-muted ring, --chart-line selected ring+dot, forced-colors native fallback); appended sweep state with pixel-contrast helper (red before fix, green after in 6 projects); helper samples from a whole-px page clip (recorded deviation); gate PASS (128 lines vs 80, warning).
 
 TASK-5.12 Q-3 (auto-accepted): e2e/layout-sweep.spec.ts gains an 'Advanced drill, keyboard only' state; existing states unchanged.
+
+TASK-6.9 Q-2 (auto-accepted): e2e/layout-sweep.spec.ts gains a motion check in the shared loop, a drill motion test and a probe; existing assertions unchanged.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

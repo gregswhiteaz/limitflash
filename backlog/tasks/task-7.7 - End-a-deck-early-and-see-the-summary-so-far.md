@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T07:16:00Z'
+updated_date: '2026-12-08T07:53:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -79,6 +79,8 @@ Autopilot: Q-1..Q-3 auto-accepted (recommended), see doit/TASK-7.7/qa.md. Locked
 Build: End deck button (Q-1), useDeckRun end() with chained finished-record write and in-flight answer handling (A-3), summary count (Q-3), acceptance + unit tests, locked re-pins, two sweep states, README; gate PASS.
 
 TASK-5.12 Q-3 (auto-accepted): e2e/layout-sweep.spec.ts gains an 'Advanced drill, keyboard only' state; existing states unchanged.
+
+TASK-6.9 Q-2 (auto-accepted): e2e/layout-sweep.spec.ts gains a motion check in the shared loop, a drill motion test and a probe; existing assertions unchanged.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

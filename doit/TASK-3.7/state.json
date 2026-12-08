@@ -939,6 +939,12 @@
       "event": "unlock",
       "file": "e2e/layout-sweep.spec.ts",
       "reason": "TASK-5.12 review r1 MAJOR: strengthen own keyboard-only state with a 320px one-line/equal-height answer check (additive)"
+    },
+    {
+      "t": "2026-12-08T00:53:19",
+      "event": "unlock",
+      "file": "e2e/layout-sweep.spec.ts",
+      "reason": "TASK-6.9 Q-2: add motion check to shared sweep loop + one drill motion test + probe (additive)"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-3.7",
@@ -953,6 +959,7 @@
   "relock_pending": [
     "src/ui/Learn.limpers-raise-practice.test.tsx",
     "src/core/lesson/limpers-raise-practice.test.ts",
+    "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",

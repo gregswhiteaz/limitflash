@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-07T21:35:00Z'
-updated_date: '2026-12-08T07:16:00Z'
+updated_date: '2026-12-08T07:53:00Z'
 labels:
   - follow-up
   - dream-limit-flash
@@ -53,6 +53,8 @@ Build: sandbox CONFIG_DIRS + dirs param; coverage.test and commands.test npm-tes
 Branch Tooling run 47931407506: timings fixed on CI (coverage 2.3 s, npm-test-fails 1.4 s, excludes 1.7 s) but the added probe-count assertion failed on ANSI-coloured CI output; fixed with stripVTControlCharacters (assertion kept). Gate PASS.
 
 TASK-5.12 Q-3 (auto-accepted): e2e/layout-sweep.spec.ts gains an 'Advanced drill, keyboard only' state; existing states unchanged.
+
+TASK-6.9 Q-2 (auto-accepted): e2e/layout-sweep.spec.ts gains a motion check in the shared loop, a drill motion test and a probe; existing assertions unchanged.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

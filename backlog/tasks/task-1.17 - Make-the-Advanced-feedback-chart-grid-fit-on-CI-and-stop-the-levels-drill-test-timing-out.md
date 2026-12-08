@@ -7,7 +7,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-07T13:45:00Z'
-updated_date: '2026-12-08T07:16:00Z'
+updated_date: '2026-12-08T07:53:00Z'
 labels:
   - follow-up
   - dream-limit-flash
@@ -64,6 +64,8 @@ AC#4 proven: main CI run 47837314905 green (all jobs incl. deploy and deployed s
 Locked test touched by TASK-2.15 (auto-accepted): palette tokens; colour checks re-pinned to tokens with token-value assertions, or a test appended; nothing dropped.
 
 TASK-5.12 Q-3 (auto-accepted): e2e/layout-sweep.spec.ts gains an 'Advanced drill, keyboard only' state; existing states unchanged.
+
+TASK-6.9 Q-2 (auto-accepted): e2e/layout-sweep.spec.ts gains a motion check in the shared loop, a drill motion test and a probe; existing assertions unchanged.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

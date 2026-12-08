@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T07:16:00Z'
+updated_date: '2026-12-08T07:53:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -85,6 +85,8 @@ doit: done. Story doc doc-23. Follow-ups: none new (update notice = TASK-2.10, f
 TASK-2.10 Q-2 (auto-accepted): service-worker.test.ts no-skipWaiting source check replaced by 'exactly one skipWaiting( call, only for an exact {type:SKIP_WAITING} message'; install/activate checks kept. D-2 (wait until all windows close) now ends early only when the learner picks Reload.
 
 TASK-5.12 Q-3 (auto-accepted): e2e/layout-sweep.spec.ts gains an 'Advanced drill, keyboard only' state; existing states unchanged.
+
+TASK-6.9 Q-2 (auto-accepted): e2e/layout-sweep.spec.ts gains a motion check in the shared loop, a drill motion test and a probe; existing assertions unchanged.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

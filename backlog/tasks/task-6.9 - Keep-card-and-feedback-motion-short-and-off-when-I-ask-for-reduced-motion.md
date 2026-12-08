@@ -1,10 +1,11 @@
 ---
 id: TASK-6.9
 title: Keep card and feedback motion short and off when I ask for reduced motion
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T06:02:00Z'
+updated_date: '2026-12-08T07:53:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -57,3 +58,20 @@ Plan key: E06-S09 · Dream: limit-flash
 - [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. app.css: 150ms opacity fade on .hole-cards > li and .feedback inside prefers-reduced-motion: no-preference
+2. e2e/support: expectOnlyDrillMotion; axe waits for running animations
+3. Layout sweep: motion check per screen, drill motion test (default + reduced), probe
+4. README Look and feel
+
+Full spec: doit/TASK-6.9/spec.md
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Autopilot: Q-1, Q-2 auto-accepted (recommended), see doit/TASK-6.9/qa.md.
+<!-- SECTION:NOTES:END -->

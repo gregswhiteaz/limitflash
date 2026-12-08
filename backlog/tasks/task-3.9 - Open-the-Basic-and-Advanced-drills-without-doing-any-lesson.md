@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T07:16:00Z'
+updated_date: '2026-12-08T07:53:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -79,6 +79,8 @@ TASK-7.9 Q-1 (autopilot): locked test re-pinned to answer the new discard questi
 TASK-3.10 Q-1 (auto-accepted): e2e/drills-without-lessons.spec.ts gains an independent Focus test; this story's test unchanged.
 
 TASK-5.12 Q-3 (auto-accepted): e2e/layout-sweep.spec.ts gains an 'Advanced drill, keyboard only' state; existing states unchanged.
+
+TASK-6.9 Q-2 (auto-accepted): e2e/layout-sweep.spec.ts gains a motion check in the shared loop, a drill motion test and a probe; existing assertions unchanged.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

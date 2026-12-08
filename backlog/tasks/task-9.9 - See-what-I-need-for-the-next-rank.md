@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T07:16:00Z'
+updated_date: '2026-12-08T07:53:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -82,6 +82,8 @@ Autopilot: Q-1..Q-3 auto-accepted (recommended), see doit/TASK-9.9/qa.md. Q-3 re
 Build: next-rank.ts (nextRankRule, conditionText, TOP_RANK_TEXT), NextRank in Progress Rank section, Progress uses evaluateRank once, tests, additive sweep checks + fixture state, README; gate PASS.
 
 TASK-5.12 Q-3 (auto-accepted): e2e/layout-sweep.spec.ts gains an 'Advanced drill, keyboard only' state; existing states unchanged.
+
+TASK-6.9 Q-2 (auto-accepted): e2e/layout-sweep.spec.ts gains a motion check in the shared loop, a drill motion test and a probe; existing assertions unchanged.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

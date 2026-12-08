@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T07:35:00Z'
+updated_date: '2026-12-08T07:53:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -78,6 +78,8 @@ Full spec: doit/TASK-5.12/spec.md
 Autopilot: Q-1..Q-3 auto-accepted (recommended), see doit/TASK-5.12/qa.md.
 
 Build: F/C/K/R shortcuts on Advanced answers (legal answers only, ignored in form controls/with modifiers), inline letter badges, keyboard-only sweep state, README sentence. Card heights unchanged. Risk noted: pressed Raise at 320px has ~2px horizontal spare locally. Gate PASS.
+
+TASK-6.9 Q-2 (auto-accepted): e2e/layout-sweep.spec.ts gains a motion check in the shared loop, a drill motion test and a probe; existing assertions unchanged.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

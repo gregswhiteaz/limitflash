@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T07:16:00Z'
+updated_date: '2026-12-08T07:53:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -80,6 +80,8 @@ Autopilot: Q-1..Q-2 auto-accepted (recommended), see doit/TASK-9.7/qa.md. TASK-9
 Build: Home rank line (rankOf over session answers), Home.rank acceptance tests, App.test.tsx expected markup, additive sweep checks, README; gate PASS. Minor deviation: on 'Home with seven stub activities' the rank checks were appended to open (its check is a one-line arrow) so no existing line changed.
 
 TASK-5.12 Q-3 (auto-accepted): e2e/layout-sweep.spec.ts gains an 'Advanced drill, keyboard only' state; existing states unchanged.
+
+TASK-6.9 Q-2 (auto-accepted): e2e/layout-sweep.spec.ts gains a motion check in the shared loop, a drill motion test and a probe; existing assertions unchanged.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

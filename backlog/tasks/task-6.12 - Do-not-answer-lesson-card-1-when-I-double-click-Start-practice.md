@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-07T04:46:00Z'
-updated_date: '2026-12-08T07:16:00Z'
+updated_date: '2026-12-08T07:53:00Z'
 labels:
   - follow-up
   - dream-limit-flash
@@ -56,6 +56,8 @@ AC#4: scratch Playwright run (Chromium + WebKit, 375x667) — Start practice dou
 Build: guardFirstCard threaded Learn -> LessonPractice -> BasicCardView when Start practice is a pointer click; 4 unit tests + one e2e (Chromium 0.96 s, WebKit 1.5 s); no locked test changed; full e2e 37.9 s; gate PASS
 
 TASK-5.12 Q-3 (auto-accepted): e2e/layout-sweep.spec.ts gains an 'Advanced drill, keyboard only' state; existing states unchanged.
+
+TASK-6.9 Q-2 (auto-accepted): e2e/layout-sweep.spec.ts gains a motion check in the shared loop, a drill motion test and a probe; existing assertions unchanged.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
