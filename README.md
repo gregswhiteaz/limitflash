@@ -473,8 +473,10 @@ Vite's `base` is `/limitflash/`, so `npm run dev` serves at `http://localhost:51
 `e2e/pages-base-path.spec.ts` checks that every asset loads under `/limitflash/` and walks the
 Home → Basic drill → Continue → Home journey there.
 
-Install as an app: `npm run build` emits `manifest.webmanifest` and placeholder "LF" icons (180,
-192 and 512 px) from `tools/pwa/install-plugin.ts`, and links them from `index.html`. On macOS,
+Install as an app: `npm run build` emits `manifest.webmanifest` and the 180, 192, 512 and maskable
+512 px icons, all made from the logo `src/assets/limitflash-logo.jpg` by `tools/pwa/install-plugin.ts`,
+and links them from `index.html`. The logo is a variant of TLH Trainer's; `node tools/pwa/make-logo.ts`
+remakes it from `../limitholdem/src/assets/tlh-logo.jpg` and is run by hand, not by the build. On macOS,
 install the deployed site with Chrome's Install (address bar, or ⋮ > Cast, save and share > Install
 page as app) or with Safari's File > Add to Dock; on iOS, use Safari's Share > Add to Home Screen.
 The app then opens in its own window without browser controls. `npm run dev` has no manifest; try

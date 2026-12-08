@@ -1,0 +1,66 @@
+{
+  "task": "TASK-2.11",
+  "phase": "fix",
+  "run": 2,
+  "result": "PASS",
+  "changed_lines": 528,
+  "changed_files": [
+    "README.md",
+    "package-lock.json",
+    "package.json",
+    "src/assets/limitflash-logo.jpg",
+    "tests/tooling/install-build.test.ts",
+    "tests/tooling/install-plugin.test.ts",
+    "tests/tooling/support/sandbox.ts",
+    "tools/pwa/app-icons.ts",
+    "tools/pwa/install-plugin.ts",
+    "tools/pwa/make-logo.ts"
+  ],
+  "checks": [
+    {
+      "name": "test command",
+      "status": "pass",
+      "detail": "$ npm test && npm run test:tooling\nexit 0\npadSquare and generateIcons make each icon size from one image 19ms\n \u2713 tests/tooling/install-plugin.test.ts > install plugin > encodePng writes a valid deterministic PNG 0ms\n \u2713 tests/tooling/precache-plugin.test.ts > precache plugin > lists every output file except the root sw.js, sorted, as POSIX paths 3ms\n \u2713 tests/tooling/precache-plugin.test.ts > precache plugin > versions the output by its paths and bytes 2ms\n \u2713 tests/tooling/precache-plugin.test.ts > precache plugin > renders the list and version into the template and reads the list back 1ms\n \u2713 tests/tooling/precache-plugin.test.ts > precache plugin > throws naming a missing marker 2ms\n \u2713 tests/tooling/precache-plugin.test.ts > precache plugin > names every file missing from the list and every listed file not in the output 1ms\n \u2713 tests/tooling/precache-plugin.test.ts > precache plugin > runs after the bundle in builds only and writes sw.js listing the output 2ms\n \u2713 tests/tooling/workflows.test.ts > GitHub Actions workflows > ci.yml runs lint+typecheck, unit with coverage and e2e as parallel 30-minute jobs 2ms\n \u2713 tests/tooling/workflows.test.ts > GitHub Actions workflows > ci.yml deploys to GitHub Pages only after all checks pass on a push to main 1ms\n \u2713 tests/tooling/workflows.test.ts > GitHub Actions workflows > ci.yml builds and uploads the Pages artifact once, in a job with no Pages or OIDC permission 0ms\n \u2713 tests/tooling/workflows.test.ts > GitHub Actions workflows > tooling.yml runs tooling tests on tooling path changes and on a daily schedule 1ms\n\n Test Files  9 passed (9)\n      Tests  36 passed (36)\n   Start at  21:22:21\n   Duration  81.17s (tests 99%, import 1%)\n\n(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:\n  - import \"./tools/pwa/install-plugin\" without a file extension (vite.config.ts:3:31). Add the file extension\n  - import \"./tools/pwa/precache-plugin\" without a file extension (vite.config.ts:4:32). Add the file extension\n  - import \"./tools/privacy/csp-plugin\" without a file extension (vite.config.ts:5:27). Add the file extension\n  - import \"./app-icons\" without a file extension (tools/pwa/install-plugin.ts:4:50). Add the file extension\nSet `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.\n(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:\n  - import \"./tools/pwa/install-plugin\" without a file extension (vite.config.ts:3:31). Add the file extension\n  - import \"./tools/pwa/precache-plugin\" without a file extension (vite.config.ts:4:32). Add the file extension\n  - import \"./tools/privacy/csp-plugin\" without a file extension (vite.config.ts:5:27). Add the file extension\n  - import \"./app-icons\" without a file extension (tools/pwa/install-plugin.ts:4:50). Add the file extension\nSet `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.\n"
+    },
+    {
+      "name": "lint command",
+      "status": "pass",
+      "detail": "$ npm run lint\nexit 0\n\n> limitflash@0.1.0 lint\n> eslint . --max-warnings 0 && prettier --check .\n\nChecking formatting...\nAll matched files use Prettier code style!\n"
+    },
+    {
+      "name": "typecheck command",
+      "status": "pass",
+      "detail": "$ npm run typecheck\nexit 0\n\n> limitflash@0.1.0 typecheck\n> tsc -p tsconfig.json\n\n"
+    },
+    {
+      "name": "spec unchanged",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "scope budget (lines)",
+      "status": "warn",
+      "detail": "528 changed lines vs budget 520 (fail above 1040)"
+    },
+    {
+      "name": "scope budget (files)",
+      "status": "pass",
+      "detail": "10 files vs budget 10"
+    },
+    {
+      "name": "files outside spec",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "all changes listed in changes.md",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test integrity",
+      "status": "pass",
+      "detail": ""
+    }
+  ]
+}

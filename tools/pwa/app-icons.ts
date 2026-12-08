@@ -1,4 +1,5 @@
 import { Buffer } from 'node:buffer';
+import { decode } from 'jpeg-js';
 import { crc32, deflateSync } from 'node:zlib';
 
 /** An RGB image: 3 bytes per pixel, row-major, `data.length === width * height * 3`. */
@@ -12,47 +13,84 @@ export interface AppIcon {
   file: string;
   /** Width and height of the PNG. */
   size: number;
-  purpose: 'any' | 'apple';
+  /** Width and height of the logo inside it, centred on black (TASK-2.11 A-2). */
+  content: number;
+  purpose: 'any' | 'maskable' | 'apple';
 }
 
-/** The generated install icons (TASK-2.3 A-2, A-7). */
+/** The install icons generated from the logo (TASK-2.3 A-2, TASK-2.11 A-1, A-2). */
 export const ICONS: readonly AppIcon[] = [
-  { file: 'icons/icon-192.png', size: 192, purpose: 'any' },
-  { file: 'icons/icon-512.png', size: 512, purpose: 'any' },
-  { file: 'icons/apple-touch-icon-180.png', size: 180, purpose: 'apple' },
+  { file: 'icons/icon-192.png', size: 192, content: 192, purpose: 'any' },
+  { file: 'icons/icon-512.png', size: 512, content: 512, purpose: 'any' },
+  { file: 'icons/icon-maskable-512.png', size: 512, content: 410, purpose: 'maskable' },
+  { file: 'icons/apple-touch-icon-180.png', size: 180, content: 180, purpose: 'apple' },
 ];
 
-export const GLYPH_GRID = 20;
-
-/** [x, y, width, height] in grid units: L stem, L foot, F stem, F top bar, F middle bar. */
-export const GLYPH_RECTS: readonly (readonly [number, number, number, number])[] = [
-  [3, 5, 2, 10],
-  [3, 13, 6, 2],
-  [11, 5, 2, 10],
-  [11, 5, 6, 2],
-  [11, 9, 5, 2],
-];
-
-function parseColour(value: string): [number, number, number] {
-  if (!/^#[0-9a-f]{6}$/i.test(value)) throw new Error(`colour must be #rrggbb, got ${value}`);
-  const n = Number.parseInt(value.slice(1), 16);
-  return [(n >> 16) & 0xff, (n >> 8) & 0xff, n & 0xff];
+/** Decodes a square JPEG to RGB; errors name `path`. */
+export function decodeLogo(bytes: Uint8Array, path: string): Rgb {
+  let image: { width: number; height: number; data: Uint8Array };
+  try {
+    image = decode(bytes, { useTArray: true, formatAsRGBA: false });
+  } catch {
+    throw new Error(`${path} is not a readable JPEG`);
+  }
+  if (image.width !== image.height) {
+    throw new Error(`${path} must be square, got ${image.width}x${image.height}`);
+  }
+  return { width: image.width, height: image.height, data: image.data };
 }
 
-/** A size × size image: every pixel `background`, then every GLYPH_RECTS cell `text`. Colours are '#rrggbb'. */
-export function renderPlaceholder(size: number, background: string, text: string): Rgb {
-  if (!Number.isInteger(size) || size <= 0) {
-    throw new Error(`size must be a positive integer, got ${size}`);
-  }
-  const bg = parseColour(background);
-  const fg = parseColour(text);
-  const data = new Uint8Array(size * size * 3);
-  for (let i = 0; i < size * size; i++) data.set(bg, i * 3);
-  const px = (u: number) => Math.round((u * size) / GLYPH_GRID);
-  for (const [x, y, w, h] of GLYPH_RECTS) {
-    for (let row = px(y); row < px(y + h); row++) {
-      for (let col = px(x); col < px(x + w); col++) data.set(fg, (row * size + col) * 3);
+/** For each output index, the source indices under its footprint and how much of each it covers. */
+function axisWeights(from: number, to: number): { index: number; weight: number }[][] {
+  const scale = from / to;
+  return Array.from({ length: to }, (_, out) => {
+    const start = out * scale;
+    const end = (out + 1) * scale;
+    const weights: { index: number; weight: number }[] = [];
+    for (let index = Math.floor(start); index < Math.min(from, Math.ceil(end)); index++) {
+      const weight = Math.min(end, index + 1) - Math.max(start, index);
+      if (weight > 0) weights.push({ index, weight });
     }
+    return weights;
+  });
+}
+
+/** Square area-average (box filter) resize of a square image, rounded half up (A-4). */
+export function resizeArea(src: Rgb, size: number): Rgb {
+  const weights = axisWeights(src.width, size);
+  const area = (src.width / size) ** 2;
+  const data = new Uint8Array(size * size * 3);
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      const sum = [0, 0, 0];
+      for (const row of weights[y] ?? []) {
+        for (const col of weights[x] ?? []) {
+          const w = row.weight * col.weight;
+          const at = (row.index * src.width + col.index) * 3;
+          for (let c = 0; c < 3; c++) sum[c] = (sum[c] ?? 0) + w * (src.data[at + c] ?? 0);
+        }
+      }
+      for (let c = 0; c < 3; c++) {
+        data[(y * size + x) * 3 + c] = Math.floor((sum[c] ?? 0) / area + 0.5);
+      }
+    }
+  }
+  return { width: size, height: size, data };
+}
+
+/** `content` centred on a `size` x `size` black square. */
+export function padSquare(content: Rgb, size: number): Rgb {
+  if (content.width > size) {
+    throw new Error(`cannot pad a ${content.width} px image into ${size} px`);
+  }
+  const offset = Math.floor((size - content.width) / 2);
+  const data = new Uint8Array(size * size * 3);
+  for (let y = 0; y < content.height; y++) {
+    const from = y * content.width * 3;
+    data.set(
+      content.data.subarray(from, from + content.width * 3),
+      ((y + offset) * size + offset) * 3,
+    );
   }
   return { width: size, height: size, data };
 }
@@ -87,4 +125,12 @@ export function encodePng(img: Rgb): Uint8Array {
       pngChunk('IEND', new Uint8Array(0)),
     ]),
   );
+}
+
+/** Every `ICONS` entry as PNG bytes, made from `logo` by resizing and padding only. */
+export function generateIcons(logo: Rgb): { file: string; bytes: Uint8Array }[] {
+  return ICONS.map(({ file, size, content }) => ({
+    file,
+    bytes: encodePng(padSquare(resizeArea(logo, content), size)),
+  }));
 }

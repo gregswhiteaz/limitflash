@@ -1,33 +1,29 @@
 import { Buffer } from 'node:buffer';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { crc32, inflateSync } from 'node:zlib';
+import { encode } from 'jpeg-js';
 import type { ResolvedConfig } from 'vite';
 import { describe, expect, it } from 'vitest';
-import { encodePng, ICONS, renderPlaceholder } from '../../tools/pwa/app-icons';
+import {
+  decodeLogo,
+  encodePng,
+  generateIcons,
+  ICONS,
+  padSquare,
+  resizeArea,
+  type Rgb,
+} from '../../tools/pwa/app-icons';
 import {
   appManifest,
-  ICON_BACKGROUND,
-  ICON_TEXT,
   installHeadTags,
   installPlugin,
+  LOGO_PATH,
 } from '../../tools/pwa/install-plugin';
+import { REPO_ROOT } from './support/sandbox';
 
 const PNG_SIGNATURE = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
-const BG = '#2f6b4f';
-const FG = '#f2f3f5';
-
-// Spec §5 worked example: rows 5-14 of the 20 px icon (`#` text, `.` background); other rows are background.
-const LF_ROWS = [
-  '...##......######...',
-  '...##......##.......',
-  '...##......#####....',
-  '...##......##.......',
-  '...######..##.......',
-].flatMap((row) => [row, row]);
-const LF_20 = [
-  ...Array<string>(5).fill('.'.repeat(20)),
-  ...LF_ROWS,
-  ...Array<string>(5).fill('.'.repeat(20)),
-];
 
 interface Chunk {
   type: string;
@@ -50,44 +46,39 @@ function pngChunks(png: Uint8Array): Chunk[] {
   return chunks;
 }
 
-/** One string per row, `#` where the pixel is FG and `.` where it is BG. */
-function pixelMap(img: { width: number; height: number; data: Uint8Array }): string[] {
-  const fg = Buffer.from(FG.slice(1), 'hex');
-  const bg = Buffer.from(BG.slice(1), 'hex');
-  const rows: string[] = [];
-  for (let y = 0; y < img.height; y++) {
-    let row = '';
-    for (let x = 0; x < img.width; x++) {
-      const pixel = Buffer.from(
-        img.data.subarray((y * img.width + x) * 3, (y * img.width + x + 1) * 3),
-      );
-      row += pixel.equals(fg) ? '#' : pixel.equals(bg) ? '.' : '?';
-    }
-    rows.push(row);
-  }
-  return rows;
+/** A width x height grey JPEG made with jpeg-js (which takes RGBA). */
+function jpeg(width: number, height: number): Uint8Array {
+  return encode({ width, height, data: new Uint8Array(width * height * 4).fill(128) }, 90).data;
 }
 
-const textPixels = (rows: string[]) => rows.join('').split('#').length - 1;
+const hex = (img: Rgb, x: number, y: number) =>
+  `#${Buffer.from(img.data.subarray((y * img.width + x) * 3, (y * img.width + x + 1) * 3)).toString('hex')}`;
+
+type Emitted = Map<string, string | Uint8Array>;
+
+/** Runs the plugin's build hooks with a fake emitFile and returns what it emitted. */
+function runPlugin(config: { base: string; root: string }): { emitted: Emitted; tags: unknown } {
+  const plugin = installPlugin();
+  const emitted: Emitted = new Map();
+  const context = {
+    emitFile: (file: { fileName: string; source: string | Uint8Array }) => {
+      emitted.set(file.fileName, file.source);
+      return file.fileName;
+    },
+  };
+  (plugin.configResolved as (config: ResolvedConfig) => void)(config as ResolvedConfig);
+  const tags = (plugin.transformIndexHtml as () => unknown)();
+  (plugin.generateBundle as unknown as (this: typeof context) => void).call(context);
+  return { emitted, tags };
+}
 
 describe('install plugin', () => {
-  it('installPlugin follows the configured base and emits the manifest and three icons', () => {
+  it('installPlugin follows the configured base and emits the manifest and four logo icons', () => {
     const plugin = installPlugin();
     expect(plugin.name).toBe('limitflash-install');
     expect(plugin.apply).toBe('build');
 
-    const emitted = new Map<string, string | Uint8Array>();
-    const context = {
-      emitFile: (file: { fileName: string; source: string | Uint8Array }) => {
-        emitted.set(file.fileName, file.source);
-        return file.fileName;
-      },
-    };
-    (plugin.configResolved as (config: ResolvedConfig) => void)({
-      base: '/other/',
-    } as ResolvedConfig);
-    const tags = (plugin.transformIndexHtml as () => unknown)();
-    (plugin.generateBundle as unknown as (this: typeof context) => void).call(context);
+    const { emitted, tags } = runPlugin({ base: '/other/', root: REPO_ROOT });
 
     expect(tags).toEqual(installHeadTags('/other/'));
     expect(installHeadTags('/other/').map((tag) => tag.attrs?.href)).toEqual([
@@ -98,6 +89,7 @@ describe('install plugin', () => {
       'icons/apple-touch-icon-180.png',
       'icons/icon-192.png',
       'icons/icon-512.png',
+      'icons/icon-maskable-512.png',
       'manifest.webmanifest',
     ]);
     const manifest = JSON.parse(String(emitted.get('manifest.webmanifest'))) as ReturnType<
@@ -109,24 +101,68 @@ describe('install plugin', () => {
       '/other/',
       '/other/',
     ]);
-    for (const icon of manifest.icons)
-      expect(icon.src.startsWith('/other/icons/'), icon.src).toBe(true);
-    for (const { file, size } of ICONS) {
-      expect(emitted.get(file), file).toEqual(
-        encodePng(renderPlaceholder(size, ICON_BACKGROUND, ICON_TEXT)),
-      );
+    expect(manifest.icons.map((icon) => icon.src)).toEqual([
+      '/other/icons/icon-192.png',
+      '/other/icons/icon-512.png',
+      '/other/icons/icon-maskable-512.png',
+    ]);
+    expect(manifest.icons.map((icon) => icon.purpose)).toEqual(['any', 'any', 'maskable']);
+    const logo = decodeLogo(readFileSync(join(REPO_ROOT, LOGO_PATH)), LOGO_PATH);
+    for (const { file, bytes } of generateIcons(logo)) {
+      expect(emitted.get(file), file).toEqual(bytes);
     }
   });
 
-  it('renderPlaceholder draws LF on the grid and encodePng writes a valid deterministic PNG', () => {
-    const small = pixelMap(renderPlaceholder(20, BG, FG));
-    expect(small).toEqual(LF_20);
-    expect(textPixels(small)).toBe(62);
-    expect(textPixels(pixelMap(renderPlaceholder(180, BG, FG)))).toBe(5022);
+  it('generateBundle fails naming the logo path when the logo is missing', () => {
+    const root = mkdtempSync(join(tmpdir(), 'limitflash-no-logo-'));
+    try {
+      expect(() => runPlugin({ base: '/', root })).toThrow('src/assets/limitflash-logo.jpg');
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
 
-    expect(() => renderPlaceholder(0, BG, FG)).toThrow('size must be a positive integer, got 0');
-    expect(() => renderPlaceholder(20, 'green', FG)).toThrow('colour must be #rrggbb, got green');
+  it('decodeLogo reads a square JPEG and names the file when it cannot', () => {
+    const img = decodeLogo(jpeg(4, 4), 'x.jpg');
+    expect([img.width, img.height, img.data.length]).toEqual([4, 4, 48]);
+    expect(() => decodeLogo(new Uint8Array([1, 2, 3]), 'x.jpg')).toThrow(
+      'x.jpg is not a readable JPEG',
+    );
+    expect(() => decodeLogo(jpeg(4, 2), 'x.jpg')).toThrow('x.jpg must be square, got 4x2');
+  });
 
+  it('resizeArea, padSquare and generateIcons make each icon size from one image', () => {
+    const square = {
+      width: 2,
+      height: 2,
+      data: new Uint8Array([0, 0, 0, 255, 255, 255, 255, 0, 0, 0, 0, 255]),
+    };
+    expect(hex(resizeArea(square, 1), 0, 0)).toBe('#804080');
+    expect(resizeArea(square, 2)).toEqual(square);
+
+    const red = { width: 1, height: 1, data: new Uint8Array([255, 0, 0]) };
+    const padded = padSquare(red, 3);
+    expect([padded.width, padded.height]).toEqual([3, 3]);
+    for (let y = 0; y < 3; y++) {
+      for (let x = 0; x < 3; x++) {
+        expect(hex(padded, x, y), `${x},${y}`).toBe(x === 1 && y === 1 ? '#ff0000' : '#000000');
+      }
+    }
+    const four = { width: 4, height: 4, data: new Uint8Array(48) };
+    expect(() => padSquare(four, 3)).toThrow('cannot pad a 4 px image into 3 px');
+
+    const logo = { width: 512, height: 512, data: new Uint8Array(512 * 512 * 3).fill(200) };
+    const icons = generateIcons(logo);
+    expect(icons.map((icon) => icon.file)).toEqual(ICONS.map((icon) => icon.file));
+    icons.forEach(({ file, bytes }, i) => {
+      const size = ICONS[i]?.size ?? 0;
+      expect([...bytes.subarray(0, 8)], file).toEqual(PNG_SIGNATURE);
+      const ihdr = Buffer.from(bytes.subarray(16, 24));
+      expect([ihdr.readUInt32BE(0), ihdr.readUInt32BE(4)], file).toEqual([size, size]);
+    });
+  });
+
+  it('encodePng writes a valid deterministic PNG', () => {
     const image = { width: 2, height: 1, data: new Uint8Array([255, 0, 0, 0, 255, 0]) };
     const png = encodePng(image);
     expect([...png.subarray(0, 8)]).toEqual(PNG_SIGNATURE);

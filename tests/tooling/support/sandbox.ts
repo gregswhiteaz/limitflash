@@ -47,8 +47,11 @@ const SANDBOX_FILES = [
 // next to them. Other e2e specs stay out.
 const APP_DIRS = ['src/ui', 'src/core', 'src/pwa', 'src/storage', 'e2e/support'];
 
-/** Dirs that vite.config.ts imports; enough for a sandbox that holds only probe sources. */
-export const CONFIG_DIRS = ['tools/pwa', 'tools/privacy'];
+/**
+ * Dirs that vite.config.ts imports, plus src/assets because the install plugin reads the logo from it;
+ * enough for a sandbox that holds only probe sources.
+ */
+export const CONFIG_DIRS = ['tools/pwa', 'tools/privacy', 'src/assets'];
 
 const SANDBOX_DIRS = [...APP_DIRS, ...CONFIG_DIRS];
 

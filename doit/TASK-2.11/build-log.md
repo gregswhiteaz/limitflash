@@ -1,0 +1,12 @@
+## BUILD (TASK-2.11)
+- Installed `jpeg-js` 0.4.4 (`npm install -D -E jpeg-js@0.4.4`). `npm audit` shows only a pre-existing low minimatch advisory.
+- Ported TLH's logo pipeline into `tools/pwa/app-icons.ts`; plugin reads `src/assets/limitflash-logo.jpg`.
+- Wrote `tools/pwa/make-logo.ts`; traced TLH's banner interior from the JPEG pixels to cover the "TLH"/"TRAINER" wordmark, drew "LIMIT" (chrome gradient, Arial Black, skewed) and "FLASH" (red gradient), kept the tagline, swapped the star for a gold bolt. Ran it 3 times while tuning; the committed JPEG is the last run. `file`: JPEG, baseline, 512x512, components 3. Missing input: `cannot read <path>`, exit 1.
+- Maskable content stays 410 (A-2); the safe-zone check passes without lowering it.
+- Icon sizes: apple-touch-icon-180 32,101 B; icon-192 35,754 B; icon-512 190,239 B; icon-maskable-512 141,474 B (total ~400 KB < 600 KB).
+- Previews: `doit/TASK-2.11/preview/` holds compare.png + the four built icons (copied from `dist/icons` after `npm run build`). AC#1 NOT ticked.
+- `npm run format`; `npm run lint` 0 warnings; `npm run typecheck` clean.
+- `npm test`: 184 files, 819 tests passed; coverage all files 98.97 % stmts.
+- `npm run test:tooling`: 9 files, 36 tests passed (install-build 5/5, install-plugin 5/5).
+- `npm run e2e`: 556 passed, 28 skipped.
+- Privacy acceptance: 4/4 passed. SPEC-12 grep and SPEC-13 README greps pass.
