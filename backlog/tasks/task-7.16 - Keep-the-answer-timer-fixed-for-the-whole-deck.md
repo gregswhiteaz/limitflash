@@ -1,10 +1,11 @@
 ---
 id: TASK-7.16
 title: Keep the answer timer fixed for the whole deck
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-06T05:30:00Z'
-updated_date: '2026-12-06T06:02:00Z'
+updated_date: '2026-12-08T11:31:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -57,3 +58,20 @@ Plan key: E07-S15 · Dream: limit-flash
 - [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. deck-record: optional UnfinishedDeck.timer, written for new slots
+2. resume.ts: parse/validate optional timer; resumableOf carries it
+3. deck-run: timer = resume?.timer ?? setting; pass on save
+4. jsdom acceptance (AC#1 resume, AC#2 retry card 6) + slot unit test; README
+
+Full spec: doit/TASK-7.16/spec.md
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Autopilot: Q-1 auto-accepted (recommended; persisted-format change, optional slot field, no version bump), see doit/TASK-7.16/qa.md.
+<!-- SECTION:NOTES:END -->
