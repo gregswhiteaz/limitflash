@@ -1,7 +1,7 @@
 ---
 id: TASK-9.11
 title: Count Focus cards toward my levels, mastery and rank
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
@@ -21,6 +21,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-113
 parent_task_id: TASK-9
 priority: medium
 type: feature
@@ -85,3 +86,9 @@ Autopilot: Q-1, Q-2 auto-accepted (recommended), see doit/TASK-9.11/qa.md.
 
 Build: isAdvancedCard/advancedSpot accepts focus; mastery and rank now count Focus answers; unit re-pins per Q-2; acceptance tests; README. Gate PASS.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Focus answers now count as Advanced cards in Advanced overall, seat-group and level mastery, and the rank pool (one-line widening of advancedSpot in mastery.ts; levels, recall and decks chart already counted them). Verified: judge r1 PASS 10/10 with holdout data; mutation check (revert fails 4 tests); branch CI green. Review r1: 1 NIT. Assumptions to review: A-1 to A-3, Q-1 (stored Focus answers count from next load, no notice, so mastery/rank/Best may change) and Q-2 (unit tests re-pinned, none dropped; owners TASK-9.1, 9.2, 9.3).
+<!-- SECTION:FINAL_SUMMARY:END -->
