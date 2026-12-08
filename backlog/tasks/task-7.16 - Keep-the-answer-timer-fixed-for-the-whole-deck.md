@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:30:00Z'
-updated_date: '2026-12-08T11:31:00Z'
+updated_date: '2026-12-08T11:36:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -74,4 +74,6 @@ Full spec: doit/TASK-7.16/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Autopilot: Q-1 auto-accepted (recommended; persisted-format change, optional slot field, no version bump), see doit/TASK-7.16/qa.md.
+
+Build: optional slot timer (written on new slots, validated on read, absent = current setting); deck-run uses resume?.timer ?? setting; jsdom acceptance for AC#1 (incl. resume/relaunch) and AC#2 (retry card 6); slot unit test; README. Gate PASS.
 <!-- SECTION:NOTES:END -->
