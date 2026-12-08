@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { createElement, Fragment } from 'react';
+import { createElement, Fragment, type ComponentType } from 'react';
 import {
   ANSWER_NAMES,
   chartAnswerText,
@@ -21,7 +21,7 @@ import { createRandom } from '../src/core/random/random';
 import { advancedReason, basicReason } from '../src/core/reason/reason';
 import { buildAnswerRecord, type AnswerRecord } from '../src/core/record/answer-record';
 import { TIER_NAMES, tierOf } from '../src/core/tier/tier';
-import { LAYOUT_FIXTURES } from '../src/ui/advanced-fixtures';
+import { ACTION_FIXTURES, LAYOUT_FIXTURES } from '../src/ui/advanced-fixtures';
 import { AdvancedCardView, AdvancedFeedback } from '../src/ui/AdvancedDrill';
 import { BasicCardView } from '../src/ui/BasicDrill';
 import { PlayingCard } from '../src/ui/cards/PlayingCard';
@@ -29,7 +29,7 @@ import { DeckComplete, DeckProgress, DeckSummary, EndDeck } from '../src/ui/deck
 import { Feedback } from '../src/ui/Feedback';
 import { SEVEN_STUB_ROUTES } from '../src/ui/stub-routes';
 import { Home } from '../src/ui/Home';
-import { ROUTES } from '../src/ui/routes';
+import { hrefFor, ROUTES, type RouteEntry } from '../src/ui/routes';
 import { UpdateNoticeContext } from '../src/ui/UpdateNotice';
 import { LESSON_FIXTURES } from '../src/ui/advanced-fixtures';
 import { expectNoAxeViolations } from './support/axe';
@@ -42,7 +42,10 @@ import {
   expectNoHorizontalScroll,
   expectOnlyOrigin,
   expectTouchTargets,
+  expectTouchTargetsOnScreens,
   recordRequestOrigins,
+  routeScreens,
+  type SweepScreen,
 } from './support/layout';
 import { spotJustification } from '../src/core/chart/chart';
 import { FULL_RING_CHART } from '../src/core/chart/full-ring';
@@ -59,6 +62,7 @@ const LONGEST_JUSTIFICATION_SPOT = DRILLABLE_SPOTS.reduce((a, b) =>
 // state, then waits until it is visible. Set `drillCard: true` for states that must fit 375 x 667 without
 // vertical scrolling.
 // `check` runs extra state-specific checks after the shared ones.
+// TASK-2.12: a touch-target test also opens Home and every ROUTES screen at 375 x 667, so a new ROUTES line is checked.
 
 /**
  * TASK-7.4: a deck summary page of 20 records. 'wrong': each record is Advanced, in the drillable spot with the
@@ -896,6 +900,29 @@ const SWEEP_STATES: readonly SweepState[] = [
         "UTG limps, UTG+1 limps, MP limps, CO raises. You're on the BTN.",
       ),
     check: (page, name) => expectInView(page, 'ul[aria-label="Table"] li', name),
+  },
+  {
+    // TASK-2.12 AC#4: the BB limpers card (SB completes) answers Check or Raise.
+    name: 'Advanced drill BB limpers card, Check and Raise',
+    drillCard: true,
+    open: async (page) => {
+      await page.setContent(
+        screenFixtureHtml(
+          createElement(
+            Fragment,
+            null,
+            createElement('a', { className: 'back-link', href: '#/' }, 'Back to Home'),
+            createElement(AdvancedCardView, { card: ACTION_FIXTURES['BB limpers'] }),
+          ),
+        ),
+      );
+      await expect(page.getByRole('heading', { level: 1, name: 'Advanced drill' })).toBeVisible();
+      const answers = page.getByRole('group', { name: 'Your action' }).getByRole('button');
+      await expect(answers).toHaveText(['Check', 'Raise']);
+      for (let i = 0; i < 2; i++) {
+        await expect(answers.nth(i)).toBeVisible();
+      }
+    },
   },
   {
     // TASK-5.7 AC#7: three seats with two markers each and the longest line of all.
@@ -2948,6 +2975,132 @@ test('touch-target check exempts chart-grid body cells and nothing else', async 
     '<table class="chart-grid"><tbody><tr><td><button style="width:20px;height:20px;padding:0">Go</button></td></tr></tbody></table>',
   );
   await expect(expectTouchTargets(page, 'probe')).rejects.toThrow('button "Go"');
+});
+
+test('touch targets: Home and every route-table screen measure at least 44 x 44 at 375 x 667', async ({
+  page,
+}) => {
+  skipOutsideProbeProjects();
+  expect(page.viewportSize()).toEqual({ width: 375, height: 667 });
+
+  await page.goto('/');
+  const appUrl = page.url();
+  const visited: string[] = [];
+  const screens = routeScreens(ROUTES);
+  // A full load per screen, so the previous screen's h1 is never what the wait sees (TASK-2.12 A-3).
+  const results = await expectTouchTargetsOnScreens(page, screens, async (p, screen) => {
+    visited.push(screen.href);
+    await p.goto('about:blank');
+    await p.goto(new URL(screen.href, appUrl).href);
+    await expect(p.locator('#app-root h1').first()).toBeVisible();
+  });
+
+  expect(visited).toEqual(screens.map((s) => s.href));
+  expect(results.map((r) => r.href)).toEqual(visited);
+  for (const result of results) {
+    expect(result.targets, result.label).toBeGreaterThanOrEqual(1);
+  }
+});
+
+/** A test route table entry whose screen is static HTML (TASK-2.12). */
+function stubRoute(label: string, path: `/${string}`, order: number, html: string): RouteEntry {
+  const Screen: ComponentType = () =>
+    createElement('div', { dangerouslySetInnerHTML: { __html: html } });
+  return { id: path.slice(1), label, path, order, Screen };
+}
+
+/** Opens a stub table's screens with setContent: the real Home for '#/', the entry's Screen otherwise. */
+function stubVisit(
+  table: readonly RouteEntry[],
+  visited: string[],
+): (page: Page, screen: SweepScreen) => Promise<void> {
+  return async (page, screen) => {
+    visited.push(screen.href);
+    const entry = table.find((e) => hrefFor(e) === screen.href);
+    await page.setContent(
+      entry === undefined ? homeFixtureHtml(table) : screenFixtureHtml(createElement(entry.Screen)),
+    );
+  };
+}
+
+test('touch-target route check fails on a 40 x 40 stub control and names the screen and the element', async ({
+  page,
+}) => {
+  skipOutsideProbeProjects();
+  const table = [
+    stubRoute(
+      'Tiny stub',
+      '/tiny',
+      1,
+      '<button style="width:40px;height:40px;padding:0">Tap</button>',
+    ),
+  ];
+  const visited: string[] = [];
+
+  const error = await expectTouchTargetsOnScreens(
+    page,
+    routeScreens(table),
+    stubVisit(table, visited),
+  ).then(
+    () => null,
+    (e: unknown) => e as Error,
+  );
+
+  expect(error?.message).toContain('Touch targets under 44 x 44 CSS px on Tiny stub (#/tiny):');
+  expect(error?.message).toContain('- button "Tap" (40 x 40)');
+  expect(error?.message).not.toContain('on Home');
+  expect(visited).toEqual(['#/', '#/tiny']);
+});
+
+test('touch-target route check visits and measures every screen in a stub route table', async ({
+  page,
+}) => {
+  skipOutsideProbeProjects();
+  const table = [
+    stubRoute(
+      'Stub A',
+      '/stub-a',
+      2,
+      '<button style="width:44px;height:44px;padding:0">A</button>',
+    ),
+    stubRoute(
+      'Stub B',
+      '/stub-b',
+      1,
+      '<a href="#/" style="display:block;width:48px;height:48px">B</a>',
+    ),
+  ];
+  const visited: string[] = [];
+
+  const results = await expectTouchTargetsOnScreens(
+    page,
+    routeScreens(table),
+    stubVisit(table, visited),
+  );
+
+  expect(results.map((r) => r.href)).toEqual(['#/', '#/stub-a', '#/stub-b']);
+  expect(results.map((r) => r.label)).toEqual(['Home', 'Stub A', 'Stub B']);
+  expect(results[0]?.targets).toBeGreaterThanOrEqual(2);
+  expect(results[1]?.targets).toBe(1);
+  expect(results[2]?.targets).toBe(1);
+  expect(visited).toEqual(['#/', '#/stub-a', '#/stub-b']);
+});
+
+test('the drill card, feedback, deck summary and resume states are registered in the sweep', () => {
+  skipOutsideProbeProjects();
+  const names = new Set(SWEEP_STATES.map((s) => s.name));
+  const missing = [
+    'Basic drill card',
+    'Advanced drill card',
+    'Advanced drill raise card, longest line',
+    'Advanced drill BB limpers card, Check and Raise',
+    'Basic drill graded',
+    'Advanced drill answered',
+    'Deck summary, 20 Wrong Advanced cards, longest rows',
+    'Home, Resume deck',
+    'Discard the unfinished deck? question',
+  ].filter((name) => !names.has(name));
+  expect(missing, `Missing from SWEEP_STATES: ${missing.join(', ')}`).toEqual([]);
 });
 
 /**

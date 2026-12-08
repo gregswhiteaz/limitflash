@@ -1,4 +1,5 @@
 import type { Page } from '@playwright/test';
+import { HOME_HREF, hrefFor, type RouteEntry } from '../../src/ui/routes';
 
 export const SWEEP_WIDTHS = [320, 375, 390, 768, 1024, 1280, 1440] as const;
 export const MIN_TARGET_PX = 44;
@@ -66,10 +67,10 @@ export async function expectNoHorizontalScroll(
 
 /**
  * Fails when a visible interactive element is under 44 x 44 CSS px (43.99 float tolerance). Chart grid body cells
- * are exempt (CHART_CELL_EXEMPTION).
+ * are exempt (CHART_CELL_EXEMPTION). Returns how many visible, non-exempt elements it measured.
  */
-export async function expectTouchTargets(page: Page, label: string): Promise<void> {
-  const small = await page.evaluate(
+export async function expectTouchTargets(page: Page, label: string): Promise<number> {
+  const measured = await page.evaluate(
     ({ selector, exempt, min }) =>
       [...document.querySelectorAll(selector)].flatMap((el) => {
         if (el.matches(exempt)) {
@@ -78,12 +79,13 @@ export async function expectTouchTargets(page: Page, label: string): Promise<voi
         const rect = el.getBoundingClientRect();
         const visible =
           rect.width > 0 && rect.height > 0 && getComputedStyle(el).visibility !== 'hidden';
-        if (!visible || (rect.width >= min && rect.height >= min)) {
+        if (!visible) {
           return [];
         }
         const name = (el.getAttribute('aria-label') ?? el.textContent ?? '').trim();
         return [
           {
+            small: rect.width < min || rect.height < min,
             tag: el.tagName.toLowerCase().slice(0, 40),
             name: name.slice(0, 40),
             width: Math.round(rect.width * 10) / 10,
@@ -93,10 +95,60 @@ export async function expectTouchTargets(page: Page, label: string): Promise<voi
       }),
     { selector: INTERACTIVE_SELECTOR, exempt: CHART_CELL_EXEMPTION, min: MIN_TARGET_PX - 0.01 },
   );
+  const small = measured.filter((t) => t.small);
   if (small.length > 0) {
     const lines = small.map((t) => `- ${t.tag} "${t.name}" (${t.width} x ${t.height})`);
     throw new Error([`Touch targets under 44 x 44 CSS px on ${label}:`, ...lines].join('\n'));
   }
+  return measured.length;
+}
+
+export interface SweepScreen {
+  readonly label: string;
+  readonly href: string;
+}
+
+export interface MeasuredScreen extends SweepScreen {
+  readonly targets: number;
+}
+
+/** Home first, then one screen per route-table entry in table order (not `order`). */
+export function routeScreens(routes: readonly Pick<RouteEntry, 'label' | 'path'>[]): SweepScreen[] {
+  return [
+    { label: 'Home', href: HOME_HREF },
+    ...routes.map((entry) => ({ label: entry.label, href: hrefFor(entry) })),
+  ];
+}
+
+/**
+ * Opens each screen with `visit` and runs expectTouchTargets on it, continuing past failures. Throws one error
+ * listing every failing screen; otherwise returns each screen with its measured target count, in order.
+ */
+export async function expectTouchTargetsOnScreens(
+  page: Page,
+  screens: readonly SweepScreen[],
+  visit: (page: Page, screen: SweepScreen) => Promise<void>,
+): Promise<MeasuredScreen[]> {
+  const measured: MeasuredScreen[] = [];
+  const failures: string[] = [];
+  for (const screen of screens) {
+    const label = `${screen.label} (${screen.href})`;
+    try {
+      await visit(page, screen);
+    } catch (error) {
+      failures.push(`Could not open ${label}: ${(error as Error).message}`);
+      continue;
+    }
+    try {
+      measured.push({ ...screen, targets: await expectTouchTargets(page, label) });
+    } catch (error) {
+      failures.push((error as Error).message);
+    }
+  }
+  if (failures.length > 0) {
+    throw new Error(failures.join('\n'));
+  }
+  return measured;
 }
 
 /**
