@@ -307,7 +307,9 @@ resumed keeps its size. Under it, "Answer timer" offers Off, 3 s, 5 s or 10 s, O
 kept across a relaunch. With a 3, 5 or 10 s timer, each Basic, Advanced and Focus deck card shows a countdown ("3 s
 left", whole seconds rounded up) at the right end of its progress line (`role="timer"`, never announced each second,
 no animation). The countdown starts when the card is shown and stops once it is answered. At zero the card times out
-with the "Time's up" feedback. The timer is read when a deck starts. Lesson practice is never timed.
+with the "Time's up" feedback and counts as Wrong, so it gets a retry card like any Wrong answer. The timer is read
+when a deck starts, and a deck keeps its timer to the end, also when it is resumed (the unfinished-deck slot stores
+it); a change applies from the next deck. Lesson practice is never timed.
 The countdown (`src/ui/countdown.ts`, arithmetic in `src/core/timer/countdown.ts`) reads an injectable clock, so
 tests drive it with a fake one.
 

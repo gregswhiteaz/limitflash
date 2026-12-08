@@ -7,6 +7,7 @@ import { focusFilterFrom } from '../focus/focus-filter';
 import { ACTION_KINDS, type SeatAction } from '../prior-action/seat-action';
 import { MAX_SEED } from '../random/random';
 import { parseCardKey } from '../schedule/schedule';
+import { ANSWER_TIMERS, type AnswerTimer } from '../settings/settings';
 import type { AdvancedDeckCard, BasicDeckCard } from './deck';
 import { deckId, DECK_RECORD_VERSION, type DeckMode, type DeckRecord } from './deck-record';
 import { MAX_RETRIES, type DeckRetry } from './retry';
@@ -19,6 +20,8 @@ interface Resumable<M extends DeckMode, C extends BasicDeckCard | AdvancedDeckCa
   readonly retries: readonly DeckRetry<C>[];
   /** Cards answered, in played order (retries included). */
   readonly position: number;
+  /** The deck's answer timer; absent for a slot stored before TASK-7.16 (the current setting applies, Q-1). */
+  readonly timer?: AnswerTimer;
 }
 
 /** A Focus deck's record carries its filter, read through focusFilterFrom (TASK-7.12 A-1). */
@@ -97,6 +100,7 @@ function parseCard(value: unknown, keys: readonly string[], mode: DeckMode): Dec
 const RECORD_KEYS = ['schemaVersion', 'id', 'mode', 'size', 'startedAt', 'endedAt', 'status'];
 const FOCUS_RECORD_KEYS = [...RECORD_KEYS, 'filter'];
 const SLOT_KEYS = ['schemaVersion', 'deckId', 'mode', 'cards', 'position', 'retries'];
+const TIMED_SLOT_KEYS = [...SLOT_KEYS, 'timer'];
 const CARD_KEYS = ['key', 'cards', 'prior'];
 const RETRY_KEYS = ['index', ...CARD_KEYS];
 
@@ -104,10 +108,15 @@ const RETRY_KEYS = ['index', ...CARD_KEYS];
  *  'invalid'. */
 function parse(slot: unknown, decks: readonly unknown[]): ResumableDeck | null | 'invalid' {
   if (slot === undefined) return null;
-  if (!hasExactKeys(slot, SLOT_KEYS) || slot.schemaVersion !== DECK_RECORD_VERSION) {
+  if (
+    !(hasExactKeys(slot, SLOT_KEYS) || hasExactKeys(slot, TIMED_SLOT_KEYS)) ||
+    slot.schemaVersion !== DECK_RECORD_VERSION
+  ) {
     return 'invalid';
   }
   const { mode, cards, retries, position } = slot;
+  const timer = ANSWER_TIMERS.find((t) => t === slot.timer);
+  if (Object.hasOwn(slot, 'timer') && timer === undefined) return 'invalid';
   if (mode !== 'basic' && mode !== 'advanced' && mode !== 'focus') return 'invalid';
   const id = typeof slot.deckId === 'string' ? DECK_ID.exec(slot.deckId) : null;
   const seed = Number(id?.[2]);
@@ -168,6 +177,7 @@ function parse(slot: unknown, decks: readonly unknown[]): ResumableDeck | null |
     cards: base,
     retries: rebuilt,
     position,
+    ...(timer === undefined ? {} : { timer }),
   } as ResumableDeck;
 }
 
@@ -180,16 +190,25 @@ export function resumableDeck(slot: unknown, decks: readonly unknown[]): Resumab
   return null;
 }
 
-/** In-session: the same value built from a run's state; null unless 1 <= position < cards + retries (Q-2). */
+/** In-session: the same value built from a run's state and the deck's timer; null unless 1 <= position < cards + retries (Q-2). */
 export function resumableOf<C extends DeckCard>(
   record: DeckRecord,
   seed: number,
   cards: readonly C[],
   retries: readonly DeckRetry<C>[],
   position: number,
+  timer?: AnswerTimer,
 ): ResumableDeck | null {
   if (position < 1 || position >= cards.length + retries.length) return null;
-  return { mode: record.mode, record, seed, cards, retries, position } as ResumableDeck;
+  return {
+    mode: record.mode,
+    record,
+    seed,
+    cards,
+    retries,
+    position,
+    ...(timer === undefined ? {} : { timer }),
+  } as ResumableDeck;
 }
 
 /** Cards not yet answered, retries added so far included. */

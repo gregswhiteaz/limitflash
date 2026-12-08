@@ -4,6 +4,7 @@ import { formatCard } from '../cards/cards';
 import type { Seat } from '../chart/chart';
 import type { FocusFilter } from '../focus/focus-filter';
 import type { ActionKind } from '../prior-action/seat-action';
+import type { AnswerTimer } from '../settings/settings';
 import type { AdvancedDeckCard, BasicDeckCard } from './deck';
 import type { DeckRetry } from './retry';
 
@@ -46,6 +47,8 @@ export interface UnfinishedDeck {
   readonly position: number;
   /** The retry cards so far, ascending by index. */
   readonly retries: readonly SlotRetry[];
+  /** The deck's answer timer, kept for the whole deck (TASK-7.16 Q-1); absent in a slot stored before it. */
+  readonly timer?: AnswerTimer;
 }
 
 /** 'deck-<startedAt>-<seed>': unique on the device, since a seed alone repeats after ~49.7 days (D-9). */
@@ -88,13 +91,14 @@ function slotCard(card: DeckCard): SlotCard {
   };
 }
 
-/** The slot value for `record`'s `cards` and `retries` with `position` answered. Throws
+/** The slot value for `record`'s `cards` and `retries` with `position` answered and the deck's `timer`. Throws
  *  RangeError('Invalid position <n>') unless position is an integer in 0..cards.length + retries.length. */
 export function unfinishedDeckOf<C extends DeckCard>(
   record: DeckRecord,
   cards: readonly C[],
   position: number,
   retries: readonly DeckRetry<C>[] = [],
+  timer: AnswerTimer = 'off',
 ): UnfinishedDeck {
   if (!Number.isInteger(position) || position < 0 || position > cards.length + retries.length) {
     throw new RangeError(`Invalid position ${String(position)}`);
@@ -106,5 +110,6 @@ export function unfinishedDeckOf<C extends DeckCard>(
     cards: cards.map(slotCard),
     position,
     retries: retries.map(({ index, card }) => ({ index, ...slotCard(card) })),
+    timer,
   };
 }

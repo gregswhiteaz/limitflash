@@ -52,7 +52,8 @@ export function discardDeck(
  * chain. Outside one it stores nothing (A-7). Continuing the last card stores the record as finished (TASK-7.4).
  * With `resume` it continues that stored deck at its position and writes nothing at mount (TASK-7.6 A-5).
  * `end` ends it early over the cards answered so far (TASK-7.7). While the Settings answer timer (read when the deck
- * starts) is on, each card counts down from when it is shown and calls `onTimeOut` at zero (TASK-10.4).
+ * starts; a resumed deck keeps its stored one, TASK-7.16) is on, each card counts down from when it is shown and
+ * calls `onTimeOut` at zero (TASK-10.4).
  */
 export function useDeckRun<C extends BasicDeckCard | AdvancedDeckCard, P>(options: {
   readonly mode: DeckMode;
@@ -99,7 +100,7 @@ export function useDeckRun<C extends BasicDeckCard | AdvancedDeckCard, P>(option
   /** Whole seconds left on the shown card; null when the timer is off, the card is answered or the deck ended. */
   readonly secondsLeft: number | null;
 } {
-  const { deckSize: chosen, timer } = useSettings();
+  const { deckSize: chosen, timer: settingsTimer } = useSettings();
   const {
     mode,
     filter,
@@ -150,8 +151,9 @@ export function useDeckRun<C extends BasicDeckCard | AdvancedDeckCard, P>(option
   const ownChain = useRef<Promise<void>>(Promise.resolve());
   const chain = options.chain ?? ownChain;
   const shownAt = useRef(0);
-  // Read once when the deck starts, like its size (A-1).
-  const [totalMs] = useState(() => timerMs(timer));
+  // Read once when the deck starts, like its size (A-1); a resumed deck keeps its own (TASK-7.16).
+  const [timer] = useState(() => resume?.timer ?? settingsTimer);
+  const totalMs = timerMs(timer);
   // Set synchronously by the first accepted answer of the shown card (D-5); `locked` stops its countdown.
   const taken = useRef(false);
   const [locked, setLocked] = useState(false);
@@ -177,9 +179,9 @@ export function useDeckRun<C extends BasicDeckCard | AdvancedDeckCard, P>(option
     noteDeck(null);
     chain.current = chain.current
       .then(() => store.putDeck(record))
-      .then(() => writeSlot(store, unfinishedDeckOf(record, cards, 0)))
+      .then(() => writeSlot(store, unfinishedDeckOf(record, cards, 0, [], timer)))
       .catch(logDeckError);
-  }, [chain, deck, store, noteDeck]);
+  }, [chain, deck, store, noteDeck, timer]);
 
   const played = playedCards(deck.cards, retries);
   const retry = retries.some((r) => r.index === index);
@@ -246,10 +248,10 @@ export function useDeckRun<C extends BasicDeckCard | AdvancedDeckCard, P>(option
             endAfter(position, nextRetries);
           } else {
             show();
-            noteDeck(resumableOf(record, seed, cards, nextRetries, position));
+            noteDeck(resumableOf(record, seed, cards, nextRetries, position, timer));
           }
           if (!retry) await storeSchedule(store, answered);
-          await writeSlot(store, unfinishedDeckOf(record, cards, position, nextRetries));
+          await writeSlot(store, unfinishedDeckOf(record, cards, position, nextRetries, timer));
         },
         (error: unknown) => {
           saving.current = false;
