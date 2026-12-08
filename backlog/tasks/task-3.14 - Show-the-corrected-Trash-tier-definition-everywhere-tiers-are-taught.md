@@ -1,11 +1,11 @@
 ---
 id: TASK-3.14
 title: Show the corrected Trash tier definition everywhere tiers are taught
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-08T14:52:00Z'
-updated_date: '2026-12-08T15:14:00Z'
+updated_date: '2026-12-08T15:15:00Z'
 labels:
   - follow-up
   - feature
@@ -13,6 +13,8 @@ labels:
 milestone: m-2
 dependencies:
   - TASK-3.13
+documentation:
+  - doc-122
 parent_task_id: TASK-3
 priority: medium
 ordinal: 121000
@@ -50,3 +52,9 @@ Cross-story locked-test re-pins (user decision TASK-3.13): tier.test.ts (TASK-1.
 
 Build: Trash definition in tier.ts and README now 'folds outside the big blind'; five owner tests re-pinned (string swap only); layout sweep tier/legend states pass; gate PASS
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Trash now reads 'folds outside the big blind' (user decision in TASK-3.13) in lesson 1, the Chart Tiers legend, Basic and lesson 1 practice reasons, and the README. One constant changed in src/core/tier/tier.ts; five locked tests (TASK-1.3, 6.6, 3.1, 8.4) were re-pinned by string swaps only. Verified: npm test 904 passed, lint and typecheck clean, grep shows no 'folds everywhere' in src, index.html or README, layout sweep 60 passed. Judge round 1 PASS, review found nothing. Assumptions to review: A-1 to A-4 in the story doc (no new UI test, no sweep edit, history files untouched). Not changed: lesson 3's 'stay out everywhere' line (unopened pots) and historical backlog/dream files. No follow-ups.
+<!-- SECTION:FINAL_SUMMARY:END -->
