@@ -1,0 +1,54 @@
+{
+ "round": 1,
+ "test_suite": {
+  "command": "npm test; npx playwright test e2e/layout-sweep.spec.ts (chromium-375, webkit-375, chromium-1280)",
+  "result": "PASS",
+  "passed": 838,
+  "failed": 0,
+  "notes": "vitest 188 files; sweep 266 passed, 16 skipped"
+ },
+ "end_to_end": {
+  "command": "own Playwright script on vite preview, chromium+webkit, 375x667, no-preference vs reduce",
+  "result": "PASS",
+  "expected": "150ms fades by default, none under reduce, none on Home/Learn/Progress/Settings",
+  "actual": "default: hole-card li and .feedback animation lf-fade-in 0.15s, transition 0; reduce: no animated elements and getAnimations()=0 after deal, answer, Continue; Home/Learn/Progress/Settings 0 animations in both modes"
+ },
+ "integrity": {
+  "result": "PASS",
+  "notes": "test-integrity rc 0; diff is CSS, e2e helpers, README only"
+ },
+ "items": [
+  {
+   "spec": "SPEC-01",
+   "result": "PASS",
+   "evidence": "own check: 150ms total, transition 0, chromium+webkit; sweep motion test passes"
+  },
+  {
+   "spec": "SPEC-02",
+   "result": "PASS",
+   "evidence": "reduce: no animated elements, getAnimations 0 at deal/answer/continue, both browsers"
+  },
+  {
+   "spec": "SPEC-03",
+   "result": "PASS",
+   "evidence": "sweep 266 passed incl. Focus chooser and chart states; own check Home/Learn/Progress/Settings clean"
+  },
+  {
+   "spec": "SPEC-04",
+   "result": "PASS",
+   "evidence": "probe test passes in sweep run"
+  },
+  {
+   "spec": "SPEC-05",
+   "result": "PASS",
+   "evidence": "npm test 838 passed, coverage 98.99% stmts"
+  },
+  {
+   "spec": "SPEC-06",
+   "result": "PASS",
+   "evidence": "README line 319 states the motion rule"
+  }
+ ],
+ "findings": [],
+ "summary": "All items pass. Branch CI was still in progress at judge time (runs 48016445005 and 48016539442), so Linux result not yet known."
+}

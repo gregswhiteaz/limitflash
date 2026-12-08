@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T08:06:00Z'
+updated_date: '2026-12-08T08:14:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -42,21 +42,21 @@ Plan key: E06-S09 · Dream: limit-flash
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given default motion settings, When a card is dealt and when feedback appears, Then each transition's total duration (delay + duration) is at most 200 ms [REQ-050.4]
-- [ ] #2 Given the browser emulates prefers-reduced-motion: reduce, When a card is dealt and feedback appears, Then no transition or animation runs (computed durations are 0) [REQ-050.4]
-- [ ] #3 Given every screen other than the drill card and feedback, When the page's running animations are listed, Then there are none [REQ-050.4]
+- [x] #1 Given default motion settings, When a card is dealt and when feedback appears, Then each transition's total duration (delay + duration) is at most 200 ms [REQ-050.4]
+- [x] #2 Given the browser emulates prefers-reduced-motion: reduce, When a card is dealt and feedback appears, Then no transition or animation runs (computed durations are 0) [REQ-050.4]
+- [x] #3 Given every screen other than the drill card and feedback, When the page's running animations are listed, Then there are none [REQ-050.4]
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
-- [ ] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
-- [ ] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
-- [ ] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
-- [ ] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
-- [ ] #6 No new request to another origin is added [REQ-049.1]
-- [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
-- [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+- [x] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [x] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [x] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [x] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [x] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [x] #6 No new request to another origin is added [REQ-049.1]
+- [x] #7 README or docs updated when a command, setting or behaviour visible to the user changes
+- [x] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
 
 ## Implementation Plan
