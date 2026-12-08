@@ -1,11 +1,11 @@
 ---
 id: TASK-7.12
 title: Play Focus drills as decks
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T03:05:00Z'
+updated_date: '2026-12-08T03:06:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -18,6 +18,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-97
 parent_task_id: TASK-7
 priority: high
 type: feature
@@ -93,3 +94,9 @@ Build: Focus decks on the Advanced deck screen (mode focus + filter, resume, dis
 
 Branch CI 47971166771 failed the locked TASK-10.1 card fit (<= 625) at 626.4 on Linux fonts in 2 projects (two-line action line). Fix brief F-1: reclaim >= 12 px more on the deck card below 560 px (recorded deviation).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Focus Start now plays a real deck (Settings size, progress, retries, End deck, summary, resume, discard prompt) with due and new cards limited to the filter. Records use mode focus with the filter, Another deck keeps it, and a tampered filter reads as Any with no crash. No schema change. Verified: judge r1 PASS 11/11 in Chromium and WebKit, CI run 47972730831 green, Focus card fit 595.4 (limit 625). Review: 2 NITs, security clean. Assumptions A-1..A-5 to review (doc). Risks: two app.css tweaks outside the file list tighten every deck card (J-1-01 LOW); about 915 lines vs 800 budget. Mastery/rank for Focus answers stay with TASK-9.11.
+<!-- SECTION:FINAL_SUMMARY:END -->
