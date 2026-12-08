@@ -5,13 +5,16 @@
   "base_commit": "fd29124af1d47dc684caf863c17f250a32e5be8a",
   "started": "2026-12-07T23:38:20",
   "review_round": 1,
-  "judge_round": 0,
+  "judge_round": 1,
   "sendbacks": 0,
   "gate_runs": 2,
   "questions": 0,
   "assumptions": 0,
   "escalations": 0,
-  "item_failures": {},
+  "item_failures": {
+    "SPEC-01": 0,
+    "SPEC-02": 0
+  },
   "locked_tests": {
     "e2e/drills-without-lessons.spec.ts": "eb73352f1f0f7d498311dc7440dca3939d6419d1c9e28190d88b94a527b81931"
   },
@@ -1162,5 +1165,8 @@
   "spec_sha256": "901e62fae5aa517f756954f69b91e5e24d75fc1e3c173853c6387f46223768cf",
   "review_findings": {
     "1": 0
+  },
+  "judge_results": {
+    "1": "PASS"
   }
 }

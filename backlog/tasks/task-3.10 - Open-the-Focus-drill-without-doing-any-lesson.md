@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T06:43:00Z'
+updated_date: '2026-12-08T06:46:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -40,20 +40,20 @@ Plan key: E03-S11 · Dream: limit-flash
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given a fresh install with no lesson completed (e2e in Chromium and WebKit), When the learner opens Focus drill from Home and chooses seat group Late with level 1, Then a Focus card is dealt and can be answered [REQ-014.1]
-- [ ] #2 Given a fresh install with no lesson completed, When the Focus drill chooser opens, Then no choice is disabled or prompted because of lessons [REQ-014.1]
+- [x] #1 Given a fresh install with no lesson completed (e2e in Chromium and WebKit), When the learner opens Focus drill from Home and chooses seat group Late with level 1, Then a Focus card is dealt and can be answered [REQ-014.1]
+- [x] #2 Given a fresh install with no lesson completed, When the Focus drill chooser opens, Then no choice is disabled or prompted because of lessons [REQ-014.1]
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
-- [ ] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
-- [ ] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
-- [ ] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
-- [ ] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
-- [ ] #6 No new request to another origin is added [REQ-049.1]
-- [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
-- [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+- [x] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [x] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [x] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [x] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [x] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [x] #6 No new request to another origin is added [REQ-049.1]
+- [x] #7 README or docs updated when a command, setting or behaviour visible to the user changes
+- [x] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -71,4 +71,6 @@ Full spec: doit/TASK-3.10/spec.md
 Autopilot: Q-1 auto-accepted (recommended), see doit/TASK-3.10/qa.md.
 
 Build: independent Focus REQ-014.1 test appended to e2e/drills-without-lessons.spec.ts (fresh install, Late + Level 1 card answered, no lesson gate); can-fail shown; gate PASS.
+
+Judge noted test-integrity TASK-3.9 flags a 2nd env-gated skip in e2e/deployed.spec.ts; that came from TASK-2.8's build (73aabc9, test.skip(!DEPLOYED_URL)), not this story.
 <!-- SECTION:NOTES:END -->

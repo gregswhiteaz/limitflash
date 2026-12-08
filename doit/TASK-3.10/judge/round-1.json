@@ -1,0 +1,10 @@
+{"round":1,
+"test_suite":{"command":"npm run build; npx playwright test e2e/drills-without-lessons.spec.ts --project=chromium-375x667 --project=webkit-375x667","result":"PASS","passed":4,"failed":0,"notes":"Full npm test / npm run e2e not rerun by judge; branch CI still in progress at check time."},
+"end_to_end":{"command":"npx playwright test e2e/drills-without-lessons.spec.ts (chromium+webkit 375x667)","result":"PASS","expected":"Focus drill opens from Home with no lesson gate; Late+Level 1 card answerable","actual":"4/4 passed, new Focus test green in both browsers"},
+"integrity":{"result":"PASS","notes":"test-integrity TASK-3.10 clean. TASK-3.9 reports a skip marker in e2e/deployed.spec.ts, a file not touched on this branch (git diff base empty for it), so pre-existing/unrelated. Diff is a pure 53-line append (0 removed lines); TASK-3.9 test unchanged; no diff under src."},
+"items":[
+{"spec":"SPEC-01","result":"PASS","evidence":"Both browsers pass. Mutation 1: Start made always disabled in FocusDrill.tsx -> new test fails in chromium and webkit (toBeEnabled). Mutation 2: added a 'Complete a lesson first' paragraph to chooser -> fails in both (not.toHaveText /lesson/i). Both mutations reverted; src file identical to backup and git status clean."},
+{"spec":"SPEC-02","result":"PASS","evidence":"git diff base -- src README.md e2e/layout-sweep.spec.ts e2e/support empty; only e2e/drills-without-lessons.spec.ts changed (+53, -0). Lint/typecheck/full npm test/e2e not rerun by judge; CI pending."}
+],
+"findings":[],
+"summary":"Test-only append is correct, non-vacuous (fails under two lesson-gate mutations in both browsers), existing test untouched, no src change."}
