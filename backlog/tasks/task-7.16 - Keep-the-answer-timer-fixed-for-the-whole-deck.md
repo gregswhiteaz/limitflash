@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:30:00Z'
-updated_date: '2026-12-08T11:46:00Z'
+updated_date: '2026-12-08T12:33:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -77,6 +77,8 @@ Full spec: doit/TASK-7.16/spec.md
 Autopilot: Q-1 auto-accepted (recommended; persisted-format change, optional slot field, no version bump), see doit/TASK-7.16/qa.md.
 
 Build: optional slot timer (written on new slots, validated on read, absent = current setting); deck-run uses resume?.timer ?? setting; jsdom acceptance for AC#1 (incl. resume/relaunch) and AC#2 (retry card 6); slot unit test; README. Gate PASS.
+
+TASK-10.6 Q-3: append one Focus chooser sweep entry (Blinds, levels 1-2 unlocked); no existing entry changed (auto-accepted).
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

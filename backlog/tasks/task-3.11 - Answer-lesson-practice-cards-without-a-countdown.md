@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T12:07:00Z'
+updated_date: '2026-12-08T12:33:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -77,6 +77,8 @@ Autopilot: no ask items (tests-only story).
 Build: tests only — jsdom acceptance (lesson 1 no countdown after 5 s; lesson 3 five records none timed out) and one e2e (lesson 5 left 5 s still answerable; next Basic drill counts down). Mutation check: wiring a countdown into useLessonRun fails both acceptance tests. Gate PASS.
 
 Review r1: 1 MINOR, 1 NIT. NIT fixed inline (pause page clock before the final '3 s left' assertion to remove a flake risk on slow CI; assertion unchanged); gate PASS.
+
+TASK-10.6 Q-3: append one Focus chooser sweep entry (Blinds, levels 1-2 unlocked); no existing entry changed (auto-accepted).
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

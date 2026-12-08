@@ -1,0 +1,68 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1",
+    "verification": "acceptance `src/ui/FocusDrill.disabled.acceptance.test.tsx::with levels 1 and 2 unlocked levels 3 to 6 are disabled and cannot be chosen`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#2, DoD#1",
+    "verification": "acceptance `src/ui/FocusDrill.disabled.acceptance.test.tsx::with all levels unlocked exactly the six empty group and level pairs show No spots`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#3",
+    "verification": "acceptance `src/ui/FocusDrill.disabled.acceptance.test.tsx::with all levels unlocked the Any group offers every level and no No spots note`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#4",
+    "verification": "acceptance `src/ui/FocusDrill.disabled.acceptance.test.tsx::changing Blinds level 6 to Early shows No spots and no drill can start`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#5",
+    "verification": "acceptance `src/ui/FocusDrill.disabled.acceptance.test.tsx::with levels 1 to 5 unlocked Early level 6 shows No spots`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "AC#6",
+    "verification": "acceptance `src/ui/FocusDrill.disabled.acceptance.test.tsx::with only level 1 unlocked every group with Any unlocked level can start`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-07",
+    "verifies": "AC#7",
+    "verification": "acceptance `src/core/focus/focus-empty.acceptance.test.ts::empty Focus combinations are the group and level pairs with no drillable spot`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-08",
+    "verifies": "AC#5, AC#7, DoD#3",
+    "verification": "unit `src/core/focus/focus-filter.test.ts::focusLevelState marks locked and no-spots levels and is open exactly when dealable`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-09",
+    "verifies": "DoD#4, DoD#5, DoD#6, DoD#8",
+    "verification": "command `npm run build && npx playwright test e2e/layout-sweep.spec.ts -g \"Focus drill chooser\"`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-10",
+    "verifies": "DoD#1, DoD#2, DoD#3",
+    "verification": "command `npm test && npm run lint && npm run typecheck`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-11",
+    "verifies": "DoD#7",
+    "verification": "manual Read `README.md` Focus drill paragraph.",
+    "status": "pending"
+  }
+]

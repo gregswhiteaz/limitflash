@@ -1,10 +1,11 @@
 ---
 id: TASK-10.6
 title: See which Focus choices are locked or have no spots
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T06:02:00Z'
+updated_date: '2026-12-08T12:33:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -60,3 +61,19 @@ Plan key: E10-S06 · Dream: limit-flash
 - [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. focus-filter: focusLevelState(unlocked, group, level) and emptyFocusCombinations() from the drillable-spot list
+2. FocusDrill: disabled radios; 'No spots' notes; shared locked note; aria-describedby
+3. Re-pin TASK-10.7/10.1 locked lines (Q-3); jsdom acceptance; core acceptance; one sweep entry; README
+
+Full spec: doit/TASK-10.6/spec.md
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Autopilot: Q-1..Q-3 auto-accepted (recommended), see doit/TASK-10.6/qa.md.
+<!-- SECTION:NOTES:END -->

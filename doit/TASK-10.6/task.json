@@ -1,0 +1,625 @@
+{
+  "id": "TASK-10.6",
+  "title": "See which Focus choices are locked or have no spots",
+  "status": "To Do",
+  "archived": false,
+  "type": "feature",
+  "priority": "medium",
+  "project": null,
+  "assignees": [],
+  "reporter": null,
+  "labels": [
+    "dream-limit-flash"
+  ],
+  "milestone": "m-2",
+  "parentTaskId": "TASK-10",
+  "acceptanceCriteriaCompleted": 0,
+  "acceptanceCriteriaCount": 7,
+  "references": [
+    "dreams/limit-flash/requirements.md"
+  ],
+  "modifiedFiles": [],
+  "ordinal": 102000,
+  "createdAt": "2026-12-06T05:19:00Z",
+  "updatedAt": "2026-12-06T06:02:00Z",
+  "dueDate": null,
+  "isReady": true,
+  "path": "backlog/tasks/task-10.6 - See-which-Focus-choices-are-locked-or-have-no-spots.md",
+  "description": "As a learner, I want Focus choices I cannot drill shown disabled with the reason, so that I never start a Focus drill that cannot deal a card.\n\nREQ-020.2: locked levels (E05-S06) are shown disabled. REQ-020.3: a seat group and level combination with no drillable spot is disabled with the note \"No spots\". With chart v1's 47 drillable spots the empty combinations are Early + level 4, Early + level 6, Middle + level 6, Late + level 6, Blinds + level 3 and Blinds + level 4; every other combination (including Any group, and Any unlocked level) has spots. Compute emptiness from the drillable-spot list (E01-S05), never a hard-coded table. REQ-020.5: a combination that is both locked and has no drillable spot shows \"No spots\", disabled.\n\n## Requirements covered\n- REQ-020 (Should): Focus drill \u2014 When the user starts a Focus drill, the app shall deal Advanced cards only from the chosen seat group and situation level.\n\nCovers: REQ-020\n\nPlan key: E10-S06 \u00b7 Dream: limit-flash",
+  "dependencies": [
+    "TASK-10.1",
+    "TASK-10.7",
+    "TASK-1.6"
+  ],
+  "dependencyGraph": {
+    "root": "TASK-10.6",
+    "nodes": [
+      {
+        "id": "TASK-10.6",
+        "title": "See which Focus choices are locked or have no spots",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": 0,
+        "dependentDepth": 0
+      },
+      {
+        "id": "TASK-1.1",
+        "title": "Bootstrap a self-checking project with CI",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 3,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.2",
+        "title": "Read any chart cell from the bundled full-ring chart",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 2,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.3",
+        "title": "Compute every hand's tier from the chart",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 5,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.4",
+        "title": "Grade a Basic tier answer",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 4,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.5",
+        "title": "Provide one seeded random source for every random choice",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 2,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.6",
+        "title": "Deal Advanced spots only from the 47 drillable spots",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 1,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.7",
+        "title": "Offer only the legal answers in each Advanced spot",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 3,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.8",
+        "title": "Grade an Advanced answer with Major mistakes flagged",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 3,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.9",
+        "title": "Build the answer record for every answered card",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 3,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.10",
+        "title": "Name every seat with its seat group",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 4,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.11",
+        "title": "Compute accuracy with its Acceptable count",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 3,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-2.1",
+        "title": "Open Home and start a Basic drill",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 3,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-2.5",
+        "title": "Keep my progress on this device across restarts",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 2,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-2.9",
+        "title": "Choose any shipped activity from Home",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 2,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-5.1",
+        "title": "Classify a prior action into its situation with TLH Trainer's rules",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 4,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-5.2",
+        "title": "Drill raise and raise-and-calls spots with a realistic story before my seat",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 3,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-5.3",
+        "title": "Drill re-raise and re-raise-not-mine spots with a realistic story",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 3,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-5.4",
+        "title": "Drill limpers spots with a realistic limp story before my seat",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 3,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-5.5",
+        "title": "Drill blind-defence spots with a realistic raise into my blind",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 3,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-5.6",
+        "title": "Unlock the next situation level at 90% accuracy on the newest level",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 2,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-5.7",
+        "title": "Deal Advanced cards only from the levels I have unlocked",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 2,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-5.8",
+        "title": "Drill an Advanced card in an unopened spot and see my hand, the table and my seat",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 3,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-5.9",
+        "title": "Show the action before me on the table and as one line of text",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 4,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-5.10",
+        "title": "Answer an Advanced card with only the legal actions",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 2,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-9",
+        "title": "Track mastery and rank",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 2
+      },
+      {
+        "id": "TASK-9.12",
+        "title": "Reset my progress to a fresh start",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 1
+      },
+      {
+        "id": "TASK-10",
+        "title": "Tune the drills",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 1
+      },
+      {
+        "id": "TASK-10.1",
+        "title": "Start a Focus drill dealt only from my chosen seat group and level",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 1,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-10.7",
+        "title": "Open the Focus drill chooser from Home",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 1,
+        "dependentDepth": null
+      }
+    ],
+    "edges": [
+      {
+        "from": "TASK-1.2",
+        "to": "TASK-1.1"
+      },
+      {
+        "from": "TASK-1.3",
+        "to": "TASK-1.2"
+      },
+      {
+        "from": "TASK-1.4",
+        "to": "TASK-1.3"
+      },
+      {
+        "from": "TASK-1.5",
+        "to": "TASK-1.1"
+      },
+      {
+        "from": "TASK-1.6",
+        "to": "TASK-1.2"
+      },
+      {
+        "from": "TASK-1.6",
+        "to": "TASK-1.5"
+      },
+      {
+        "from": "TASK-1.7",
+        "to": "TASK-1.6"
+      },
+      {
+        "from": "TASK-1.8",
+        "to": "TASK-1.4"
+      },
+      {
+        "from": "TASK-1.8",
+        "to": "TASK-1.7"
+      },
+      {
+        "from": "TASK-1.9",
+        "to": "TASK-1.8"
+      },
+      {
+        "from": "TASK-1.10",
+        "to": "TASK-1.6"
+      },
+      {
+        "from": "TASK-1.11",
+        "to": "TASK-1.4"
+      },
+      {
+        "from": "TASK-2.1",
+        "to": "TASK-1.1"
+      },
+      {
+        "from": "TASK-2.5",
+        "to": "TASK-1.9"
+      },
+      {
+        "from": "TASK-2.9",
+        "to": "TASK-2.1"
+      },
+      {
+        "from": "TASK-5.2",
+        "to": "TASK-1.6"
+      },
+      {
+        "from": "TASK-5.2",
+        "to": "TASK-5.1"
+      },
+      {
+        "from": "TASK-5.2",
+        "to": "TASK-5.9"
+      },
+      {
+        "from": "TASK-5.3",
+        "to": "TASK-1.6"
+      },
+      {
+        "from": "TASK-5.3",
+        "to": "TASK-5.1"
+      },
+      {
+        "from": "TASK-5.3",
+        "to": "TASK-5.9"
+      },
+      {
+        "from": "TASK-5.4",
+        "to": "TASK-1.6"
+      },
+      {
+        "from": "TASK-5.4",
+        "to": "TASK-5.1"
+      },
+      {
+        "from": "TASK-5.4",
+        "to": "TASK-5.9"
+      },
+      {
+        "from": "TASK-5.5",
+        "to": "TASK-1.6"
+      },
+      {
+        "from": "TASK-5.5",
+        "to": "TASK-5.1"
+      },
+      {
+        "from": "TASK-5.5",
+        "to": "TASK-5.9"
+      },
+      {
+        "from": "TASK-5.6",
+        "to": "TASK-1.9"
+      },
+      {
+        "from": "TASK-5.6",
+        "to": "TASK-1.11"
+      },
+      {
+        "from": "TASK-5.7",
+        "to": "TASK-5.2"
+      },
+      {
+        "from": "TASK-5.7",
+        "to": "TASK-5.3"
+      },
+      {
+        "from": "TASK-5.7",
+        "to": "TASK-5.4"
+      },
+      {
+        "from": "TASK-5.7",
+        "to": "TASK-5.5"
+      },
+      {
+        "from": "TASK-5.7",
+        "to": "TASK-5.6"
+      },
+      {
+        "from": "TASK-5.8",
+        "to": "TASK-1.6"
+      },
+      {
+        "from": "TASK-5.8",
+        "to": "TASK-1.10"
+      },
+      {
+        "from": "TASK-5.8",
+        "to": "TASK-2.9"
+      },
+      {
+        "from": "TASK-5.8",
+        "to": "TASK-5.1"
+      },
+      {
+        "from": "TASK-5.9",
+        "to": "TASK-5.8"
+      },
+      {
+        "from": "TASK-5.10",
+        "to": "TASK-1.7"
+      },
+      {
+        "from": "TASK-5.10",
+        "to": "TASK-1.8"
+      },
+      {
+        "from": "TASK-5.10",
+        "to": "TASK-1.9"
+      },
+      {
+        "from": "TASK-5.10",
+        "to": "TASK-5.8"
+      },
+      {
+        "from": "TASK-9",
+        "to": "TASK-9.12"
+      },
+      {
+        "from": "TASK-9.12",
+        "to": "TASK-10.6"
+      },
+      {
+        "from": "TASK-10",
+        "to": "TASK-10.6"
+      },
+      {
+        "from": "TASK-10.1",
+        "to": "TASK-2.5"
+      },
+      {
+        "from": "TASK-10.1",
+        "to": "TASK-5.7"
+      },
+      {
+        "from": "TASK-10.1",
+        "to": "TASK-5.10"
+      },
+      {
+        "from": "TASK-10.1",
+        "to": "TASK-10.7"
+      },
+      {
+        "from": "TASK-10.6",
+        "to": "TASK-1.6"
+      },
+      {
+        "from": "TASK-10.6",
+        "to": "TASK-10.1"
+      },
+      {
+        "from": "TASK-10.6",
+        "to": "TASK-10.7"
+      },
+      {
+        "from": "TASK-10.7",
+        "to": "TASK-2.9"
+      },
+      {
+        "from": "TASK-10.7",
+        "to": "TASK-5.6"
+      }
+    ]
+  },
+  "readiness": {
+    "isReady": true,
+    "isBlocked": false,
+    "blockingDependencies": [],
+    "missingDependencies": []
+  },
+  "documentation": [
+    "doc-1",
+    "doc-2"
+  ],
+  "subtasks": [],
+  "acceptanceCriteria": [
+    {
+      "index": 1,
+      "text": "Given levels 1 and 2 are unlocked, When the learner opens the Focus drill chooser, Then levels 1 and 2 can be chosen and levels 3, 4, 5 and 6 are shown disabled and cannot be chosen [REQ-020.2]",
+      "checked": false
+    },
+    {
+      "index": 2,
+      "text": "Given all six levels are unlocked, When the learner chooses each seat group in turn, Then exactly Early + level 4, Early + level 6, Middle + level 6, Late + level 6, Blinds + level 3 and Blinds + level 4 are disabled with the note \"No spots\", and the other 24 group and level combinations can be chosen [REQ-020.3]",
+      "checked": false
+    },
+    {
+      "index": 3,
+      "text": "Given all six levels are unlocked, When the seat group is Any, Then every level 1 to 6 and Any unlocked level can be chosen and no \"No spots\" note is shown [REQ-020.3]",
+      "checked": false
+    },
+    {
+      "index": 4,
+      "text": "Given all six levels are unlocked and level 6 is chosen with Blinds, When the learner changes the seat group to Early, Then level 6 shows \"No spots\" and no Focus drill can be started with Early and level 6 [REQ-020.3]",
+      "checked": false
+    },
+    {
+      "index": 5,
+      "text": "Given levels 1 to 5 are unlocked, When the learner chooses Early, Then level 6 (locked and with no Early spot) is disabled with the note \"No spots\" [REQ-020.5, REQ-020.3, REQ-020.2]",
+      "checked": false
+    },
+    {
+      "index": 6,
+      "text": "Given only level 1 is unlocked, When any seat group is chosen with Any unlocked level, Then the combination can be started [REQ-020.2, REQ-020.3]",
+      "checked": false
+    },
+    {
+      "index": 7,
+      "text": "Given the drillable-spot list, When the chooser's empty combinations are computed, Then they equal the group and level pairs with zero drillable spots in that list [REQ-020.3]",
+      "checked": false
+    }
+  ],
+  "definitionOfDone": [
+    {
+      "index": 1,
+      "text": "All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI",
+      "checked": false
+    },
+    {
+      "index": 2,
+      "text": "Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]",
+      "checked": false
+    },
+    {
+      "index": 3,
+      "text": "Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]",
+      "checked": false
+    },
+    {
+      "index": 4,
+      "text": "Every new or changed screen passes the axe scan with zero violations [REQ-046.1]",
+      "checked": false
+    },
+    {
+      "index": 5,
+      "text": "Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 \u00d7 667; no story adds its own e2e for these checks [REQ-047.2]",
+      "checked": false
+    },
+    {
+      "index": 6,
+      "text": "No new request to another origin is added [REQ-049.1]",
+      "checked": false
+    },
+    {
+      "index": 7,
+      "text": "README or docs updated when a command, setting or behaviour visible to the user changes",
+      "checked": false
+    },
+    {
+      "index": 8,
+      "text": "Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 \u00d7 44 CSS px in the shared layout sweep [REQ-046.4]",
+      "checked": false
+    }
+  ],
+  "implementationPlan": null,
+  "implementationNotes": null,
+  "comments": [],
+  "finalSummary": null
+}

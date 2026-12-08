@@ -1194,6 +1194,18 @@
       "event": "unlock",
       "file": "e2e/layout-sweep.spec.ts",
       "reason": "TASK-10.4 Q-2: append 3 countdown/timed-out sweep states; no existing entry changed"
+    },
+    {
+      "t": "2026-12-08T05:33:23",
+      "event": "unlock",
+      "file": "src/ui/FocusDrill.drill.acceptance.test.tsx",
+      "reason": "TASK-10.6 Q-3: lines 105-109 Level 2 now disabled; click ignored, Any stays checked, Start enabled; no assertion dropped"
+    },
+    {
+      "t": "2026-12-08T05:33:25",
+      "event": "unlock",
+      "file": "e2e/layout-sweep.spec.ts",
+      "reason": "TASK-10.6 Q-3: append one Focus chooser sweep entry (Blinds, levels 1-2 unlocked); no existing entry changed"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-10.1",
@@ -1214,6 +1226,8 @@
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
+    "e2e/layout-sweep.spec.ts",
+    "src/ui/FocusDrill.drill.acceptance.test.tsx",
     "e2e/layout-sweep.spec.ts"
   ]
 }
