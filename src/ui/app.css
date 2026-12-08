@@ -944,3 +944,11 @@ button:disabled {
 .focus-options legend {
   width: 100%;
 }
+
+/* Focus drill Start (TASK-10.1). */
+.focus-start {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 16px;
+  font: inherit;
+}

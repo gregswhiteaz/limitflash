@@ -191,8 +191,13 @@ hand", e.g. "AKs Raise, your hand". A tap on the grid does not continue. Lesson 
 Home's "Focus drill" entry, after Advanced drill, opens `#/focus` (`src/ui/FocusDrill.tsx`, choices in
 `src/core/focus/focus-filter.ts`). It offers a "Seat group" choice (Any, Early, Middle, Late, Blinds) and a
 "Level" choice (Any unlocked level, then Level 1 to Level 6) as radios that sit side by side and wrap. Every time
-the chooser opens, Any and Any unlocked level are selected; the choice is not saved. Starting the drill with the
-chosen filter comes with TASK-10.1, and disabling locked levels and empty choices with TASK-10.6.
+the chooser opens, Any and Any unlocked level are selected; the choice is not saved. "Start" replaces the chooser
+with an endless stream of Advanced cards dealt only from the chosen seat group and level among the unlocked levels
+(`dealFocusCard`, the level dealer narrowed by `spotFilterOf`). Each answer shows the usual Advanced feedback and
+is stored in the background, with its card schedule, as an answer record with mode `focus` and deck id
+`focus-<startedAt>-<seed>`. Start is disabled, without a reason, for a choice with no dealable spot (a locked
+level, or e.g. Early with Level 6). Focus decks (size, progress, summary, resume) come with TASK-7.12, and
+disabled locked levels with reason text with TASK-10.6.
 
 Home's "Chart" entry opens `#/chart`, which shows the 13 × 13 chart grid for one spot (`src/ui/Chart.tsx`,
 `src/ui/ChartGrid.tsx`, model in `src/core/chart/chart-grid.ts`). A "Seat" picker lists the 9 seats and a

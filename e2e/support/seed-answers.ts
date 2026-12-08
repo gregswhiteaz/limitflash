@@ -110,3 +110,27 @@ export async function readStoredSettings(page: Page): Promise<unknown> {
       }),
   );
 }
+
+/** TASK-10.1: every record in the `answers` store of the app's database, oldest first, read through raw IndexedDB
+ *  in the page. */
+export async function readStoredAnswers(page: Page): Promise<AnswerRecord[]> {
+  return page.evaluate(
+    () =>
+      new Promise<AnswerRecord[]>((resolve, reject) => {
+        const open = indexedDB.open('limitflash');
+        open.onerror = () => reject(open.error);
+        open.onsuccess = () => {
+          const db = open.result;
+          const request = db.transaction(['answers'], 'readonly').objectStore('answers').getAll();
+          request.onsuccess = () => {
+            db.close();
+            resolve(request.result as AnswerRecord[]);
+          };
+          request.onerror = () => {
+            db.close();
+            reject(request.error);
+          };
+        };
+      }),
+  );
+}

@@ -139,7 +139,7 @@ it('the chooser offers seat groups Any to Blinds and levels Any unlocked level t
   const all = [...el.querySelectorAll<HTMLInputElement>('input[type="radio"]')];
   expect(all).toHaveLength(12);
   expect(all.filter((r) => r.disabled)).toEqual([]);
-  expect(el.querySelectorAll('button')).toHaveLength(0);
+  expect([...el.querySelectorAll('button')].map((b) => b.textContent)).toEqual(['Start']);
 });
 
 it('opening the chooser selects seat group Any and Any unlocked level every time', async () => {

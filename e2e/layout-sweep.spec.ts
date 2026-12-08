@@ -2588,6 +2588,127 @@ const SWEEP_STATES: readonly SweepState[] = [
       }
     },
   },
+  {
+    // TASK-10.1 SPEC-08: the Focus drill chooser with its Start button, in view at 375 x 667.
+    name: 'Focus drill chooser with Start',
+    open: async (page) => {
+      await page.goto('/');
+      await page.getByRole('link', { name: 'Focus drill', exact: true }).press('Enter');
+      await expect(page.getByRole('heading', { level: 1, name: 'Focus drill' })).toBeVisible();
+      await expect(page.getByRole('button', { name: 'Start' })).toBeVisible();
+    },
+    check: async (page, name) => {
+      const start = page.getByRole('button', { name: 'Start' });
+      await expect(start, name).toBeVisible();
+      await expect(start, name).toBeEnabled();
+      const original = page.viewportSize();
+      try {
+        await page.setViewportSize({ width: 375, height: 667 });
+        const bottom = await start.evaluate((el) => el.getBoundingClientRect().bottom);
+        expect(bottom, `${name}: Start bottom at 375 x 667`).toBeLessThanOrEqual(625);
+      } finally {
+        if (original) await page.setViewportSize(original);
+      }
+    },
+  },
+  {
+    // TASK-10.1 SPEC-01 (AC#1): with levels 1 and 2 unlocked, Late + Level 2 deals only CO or BTN limpers, and each
+    // answer is stored with mode focus.
+    name: 'Focus drill card, Late + Level 2',
+    drillCard: true,
+    open: async (page) => {
+      await page.goto('/');
+      await expect(page.getByRole('heading', { level: 1, name: 'LimitFlash' })).toBeVisible();
+      await seedAnswers(
+        page,
+        Array.from({ length: 50 }, (_, i) =>
+          buildAnswerRecord({
+            mode: 'advanced',
+            hand: 'AA',
+            cards: dealBasicCard(createRandom(i), 'AA').cards,
+            spot: { seat: 'MP', situation: 'unopened' },
+            answer: 'raise',
+            answerMs: 1000,
+            answeredAt: 1000 + i,
+            deckId: 'deck-0-0',
+            lessonId: null,
+          }),
+        ),
+      );
+      await page.reload();
+      await page.getByRole('link', { name: 'Focus drill', exact: true }).press('Enter');
+      await expect(page.getByRole('heading', { level: 1, name: 'Focus drill' })).toBeVisible();
+      await page.getByRole('radio', { name: 'Late', exact: true }).check();
+      await page.getByRole('radio', { name: 'Level 2', exact: true }).check();
+      await page.getByRole('button', { name: 'Start' }).press('Enter');
+      await expect(page.getByRole('group', { name: 'Your action' })).toBeVisible();
+      await expect(page.locator('fieldset')).toHaveCount(0);
+    },
+    check: async (page, name) => {
+      // Imported here so this entry stays additive to the locked file.
+      const { readStoredAnswers } = await import('./support/seed-answers');
+      const original = page.viewportSize();
+      try {
+        await page.setViewportSize({ width: 375, height: 667 });
+        const bottom = await page
+          .locator('#app-root')
+          .evaluate((el) => el.getBoundingClientRect().bottom);
+        expect(bottom, `${name}: content bottom at 375 x 667`).toBeLessThanOrEqual(625);
+      } finally {
+        if (original) await page.setViewportSize(original);
+      }
+
+      const actions = page.getByRole('group', { name: 'Your action' }).getByRole('button');
+      for (let i = 0; i < 8; i++) {
+        const at = `${name}: card ${String(i + 1)}`;
+        expect(['CO (Late)', 'BTN (Late)'], at).toContain(
+          await page.locator('[data-part="your-seat"]').textContent(),
+        );
+        await expect(page.locator('.action-line'), at).toContainText('limps');
+        await actions.first().press('Enter');
+        const next = page.getByRole('button', { name: 'Continue' });
+        await expect(next, at).toBeVisible();
+        await next.press('Enter');
+        await expect(next, at).toBeHidden();
+      }
+
+      await expect.poll(async () => (await readStoredAnswers(page)).length, name).toBe(58);
+      const focus = (await readStoredAnswers(page)).slice(-8);
+      for (const record of focus) {
+        expect(record.mode, name).toBe('focus');
+        expect(record.spot?.situation, name).toBe('limpers');
+        expect(['CO', 'BTN'], name).toContain(record.spot?.seat);
+      }
+    },
+  },
+  {
+    // TASK-10.1 SPEC-08: the feedback of a Late + Level 2 Focus card, all of it in view at 375 x 667.
+    name: 'Focus drill feedback, Late + Level 2',
+    drillCard: true,
+    open: async (page) => {
+      const card = SWEEP_STATES.find((s) => s.name === 'Focus drill card, Late + Level 2');
+      if (!card) throw new Error('TASK-10.1 Focus drill card state not found');
+      await card.open(page);
+      await page
+        .getByRole('group', { name: 'Your action' })
+        .getByRole('button')
+        .first()
+        .press('Enter');
+      await expect(page.getByRole('button', { name: 'Continue' })).toBeVisible();
+    },
+    check: async (page, name) => {
+      const original = page.viewportSize();
+      try {
+        await page.setViewportSize({ width: 375, height: 667 });
+        const bottom = await page
+          .locator('#app-root')
+          .evaluate((el) => el.getBoundingClientRect().bottom);
+        expect(bottom, `${name}: content bottom at 375 x 667`).toBeLessThanOrEqual(625);
+      } finally {
+        if (original) await page.setViewportSize(original);
+      }
+    },
+  },
 ];
 
 for (const state of SWEEP_STATES) {

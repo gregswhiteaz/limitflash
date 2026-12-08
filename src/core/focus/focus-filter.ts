@@ -1,4 +1,7 @@
+import type { DealtAdvancedCard } from '../deal/advanced-card';
+import { dealableSpots, dealLevelCard, type SpotFilter } from '../deal/level-deal';
 import { LEVELS, type Level } from '../level/level';
+import type { Random } from '../random/random';
 import { SEAT_GROUP_NAMES, SEAT_GROUPS, type SeatGroup } from '../seat/seat-group';
 
 /** A Focus drill seat group choice (REQ-020.1): Any, or one seat group. */
@@ -24,4 +27,26 @@ export function focusGroupLabel(group: FocusGroup): string {
 
 export function focusLevelLabel(level: FocusLevel): string {
   return level === 'any' ? 'Any unlocked level' : `Level ${level}`;
+}
+
+/** The dealer's filter for a Focus choice: 'any' becomes an absent key. */
+export function spotFilterOf(filter: FocusFilter): SpotFilter {
+  return {
+    ...(filter.group === 'any' ? {} : { group: filter.group }),
+    ...(filter.level === 'any' ? {} : { level: filter.level }),
+  };
+}
+
+/** A Focus card from the level dealer (D-1). RangeError('No drillable spot to deal') when the choice is empty. */
+export function dealFocusCard(
+  random: Random,
+  unlocked: readonly Level[],
+  filter: FocusFilter,
+): DealtAdvancedCard {
+  return dealLevelCard(random, unlocked, spotFilterOf(filter));
+}
+
+/** True when the choice has at least one dealable spot among the unlocked levels. */
+export function hasFocusSpots(unlocked: readonly Level[], filter: FocusFilter): boolean {
+  return dealableSpots(unlocked, spotFilterOf(filter)).length > 0;
 }
