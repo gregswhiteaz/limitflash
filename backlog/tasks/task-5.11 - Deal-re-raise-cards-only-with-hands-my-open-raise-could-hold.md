@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T06:56:00Z'
+updated_date: '2026-12-08T07:03:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -75,4 +75,6 @@ Full spec: doit/TASK-5.11/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Autopilot: Q-1..Q-3 auto-accepted (recommended), see doit/TASK-5.11/qa.md. Deck builder filter stays with TASK-7.11 AC#6.
+
+Build: reRaiseHands(seat, chart) in advanced-card.ts; re-raise cards draw uniformly from it; 10k-deal acceptance tests; TASK-5.3 mirror line re-pinned; README sentence. Gate PASS.
 <!-- SECTION:NOTES:END -->
