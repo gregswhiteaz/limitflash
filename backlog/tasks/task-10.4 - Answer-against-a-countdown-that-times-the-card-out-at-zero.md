@@ -4,7 +4,7 @@ title: Answer against a countdown that times the card out at zero
 status: To Do
 assignee: []
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T07:38:00Z'
+updated_date: '2026-12-08T07:42:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -72,4 +72,6 @@ Plan key: E10-S03 · Dream: limit-flash
 
 <!-- SECTION:NOTES:BEGIN -->
 AC added from TASK-6.8 Q-2 follow-up: the timed-out feedback views exist; this story triggers them and sweeps them.
+
+From TASK-6.8 review NIT: pass TIME_OUT_GRADE (answer-record.ts) as AdvancedFeedback's grade when wiring the time-out.
 <!-- SECTION:NOTES:END -->

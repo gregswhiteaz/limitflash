@@ -1,0 +1,59 @@
+{
+ "round": 1,
+ "test_suite": {
+  "command": "npm test",
+  "result": "PASS",
+  "passed": 838,
+  "failed": 0,
+  "notes": "188 files"
+ },
+ "end_to_end": {
+  "command": "N/A (spec Run command N/A; no countdown)",
+  "result": "N/A",
+  "expected": "N/A",
+  "actual": "views rendered directly in holdout"
+ },
+ "integrity": {
+  "result": "PASS",
+  "notes": "test-integrity clean; diff has no special-casing; TIME_OUT_GRADE shared constant"
+ },
+ "items": [
+  {
+   "spec": "SPEC-01",
+   "result": "PASS",
+   "evidence": "acceptance test passes in full npm test; holdout sweep over all 235 drillable-spot x hand combos (Advanced) and all hand classes (Basic) rendering with TIME_OUT_ANSWER: status exactly 'Wrong', lines match expected -> PASS; AA UTG unopened reads Raise"
+  },
+  {
+   "spec": "SPEC-02",
+   "result": "PASS",
+   "evidence": "acceptance test passes in full npm test; holdout sweep over all 235 drillable-spot x hand combos (Advanced) and all hand classes (Basic) rendering with TIME_OUT_ANSWER: status exactly 'Wrong', lines match expected -> PASS; Strong tier shown, trash hand also correct"
+  },
+  {
+   "spec": "SPEC-03",
+   "result": "PASS",
+   "evidence": "builder test keeps Continue rules; holdout Enter after time-out calls onContinue once for every Basic hand"
+  },
+  {
+   "spec": "SPEC-04",
+   "result": "PASS",
+   "evidence": "holdout found 4 also-OK spot/hand combos all showing Chart text with 'also OK' and Wrong"
+  },
+  {
+   "spec": "SPEC-05",
+   "result": "PASS",
+   "evidence": "npm test: 188 files, 838 tests pass, coverage thresholds hold (lint/typecheck in gates)"
+  },
+  {
+   "spec": "SPEC-06",
+   "result": "PASS",
+   "evidence": "structure test passes"
+  },
+  {
+   "spec": "SPEC-07",
+   "result": "PASS",
+   "evidence": "grep -n \"Time's up\" README.md -> line 142"
+  }
+ ],
+ "findings": [],
+ "summary": "All items pass; non-time-out feedback unchanged (existing suite green). Branch CI was in_progress at check time."
+}
