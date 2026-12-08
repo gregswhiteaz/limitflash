@@ -1,11 +1,11 @@
 ---
 id: TASK-2.14
 title: Read how to set up and install LimitFlash
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T06:37:00Z'
+updated_date: '2026-12-08T06:38:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -16,6 +16,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-103
 parent_task_id: TASK-2
 priority: medium
 type: feature
@@ -74,3 +75,9 @@ Autopilot: Q-1, Q-2 auto-accepted (recommended), see doit/TASK-2.14/qa.md. LICEN
 
 Build: LICENSE, README Install the app section, tests/docs.acceptance.test.ts, license UNLICENSED in package.json/lock. Gate PASS.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added LICENSE (all rights reserved, GS White), an "Install the app" README section (Mac Chrome/Safari, iPhone Safari), UNLICENSED in package.json, and tests/docs.acceptance.test.ts which fails when a package.json script is missing from the README. Judge round 1 passed 6/6; one review MINOR (heading matched the Install needle) fixed. Assumptions A-1..A-3 and the LICENSE holder/wording need user review (public repo). No follow-ups.
+<!-- SECTION:FINAL_SUMMARY:END -->
