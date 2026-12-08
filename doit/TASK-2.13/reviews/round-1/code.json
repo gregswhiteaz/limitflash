@@ -1,0 +1,11 @@
+{"reviewer":"code","round":1,
+"rubric":[
+{"item":"SPEC-01 correctness","result":"pass"},{"item":"SPEC-01 test strength","result":"pass"},
+{"item":"SPEC-02 correctness","result":"pass"},{"item":"SPEC-02 test strength","result":"pass"},
+{"item":"SPEC-03 correctness","result":"pass"},{"item":"SPEC-03 test strength","result":"pass"},
+{"item":"SPEC-04 correctness","result":"pass"},{"item":"SPEC-04 test strength","result":"pass"},
+{"item":"SPEC-05 refactor keeps behaviour and messages","result":"pass"},
+{"item":"SPEC-07 README","result":"pass"},
+{"item":"scope","result":"pass"},{"item":"concision","result":"pass"},{"item":"clarity","result":"pass"}],
+"findings":[],
+"summary":"checkScreens is a faithful extraction; expectTouchTargetsOnScreens keeps its signature and messages. expectNoAxeViolations returns passes with the same error text. The per-screen wrapper prefixes 'axe on <label>:' and visit failures keep 'Could not open'. Sweep edits are additive (import, comment line, appVisit, 4 tests), gated by skipOutsideProbeProjects. Gate runs pass."}

@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T05:21:00Z'
+updated_date: '2026-12-08T05:28:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -76,4 +76,6 @@ Full spec: doit/TASK-2.13/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Autopilot: no ask items.
+
+Build: checkScreens + route-driven axe scan helpers; sweep gains route axe test, E02 state guard, Bad stub and stub-scan tests (additive); README. Gate PASS.
 <!-- SECTION:NOTES:END -->
