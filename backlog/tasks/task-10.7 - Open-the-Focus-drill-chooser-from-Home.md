@@ -1,10 +1,11 @@
 ---
 id: TASK-10.7
 title: Open the Focus drill chooser from Home
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-06T05:30:00Z'
-updated_date: '2026-12-06T06:02:00Z'
+updated_date: '2026-12-08T01:07:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -57,3 +58,20 @@ Plan key: E10-S07 · Dream: limit-flash
 - [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. src/core/focus/focus-filter.ts: FocusFilter, FOCUS_GROUPS, FOCUS_LEVELS, DEFAULT_FOCUS_FILTER, labels
+2. src/ui/FocusDrill.tsx chooser (two wrapping radio groups, defaults Any / Any unlocked level) + /focus route at order 4
+3. Re-pin home-list tests Q-2..Q-10 (no assertion dropped); App.test and deck-drill count
+4. CSS .focus-options; append sweep entry with 375x667 fit; README
+
+Full spec: doit/TASK-10.7/spec.md
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Autopilot: Q-1..Q-10 auto-accepted (recommended), see doit/TASK-10.7/qa.md; owners noted.
+<!-- SECTION:NOTES:END -->

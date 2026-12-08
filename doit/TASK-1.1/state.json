@@ -169,6 +169,12 @@
       "event": "unlock",
       "file": "tests/tooling/coverage.test.ts",
       "reason": "TASK-1.18 CI fix: strip ANSI codes before matching the added probe-count assertion"
+    },
+    {
+      "t": "2026-12-07T18:07:47",
+      "event": "unlock",
+      "file": "e2e/smoke.spec.ts",
+      "reason": "TASK-10.7 Q-2..Q-10 (auto-accepted): Home gains Focus drill entry after Advanced drill; re-pin, no assertion dropped"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-1.1",
@@ -193,6 +199,7 @@
     "e2e/smoke.spec.ts",
     "tests/tooling/coverage.test.ts",
     "tests/tooling/commands.test.ts",
-    "tests/tooling/coverage.test.ts"
+    "tests/tooling/coverage.test.ts",
+    "e2e/smoke.spec.ts"
   ]
 }

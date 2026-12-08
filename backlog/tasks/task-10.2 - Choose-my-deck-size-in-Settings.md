@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T19:55:00Z'
+updated_date: '2026-12-08T01:07:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -80,6 +80,8 @@ Full spec: doit/TASK-10.2/spec.md
 Autopilot: Q-1..Q-2 auto-accepted (recommended), see doit/TASK-10.2/qa.md. Home-list locked tests re-pinned under owners.
 
 Build: stored-settings.tsx (StoredSettingsProvider/useSettings over existing settings slot), Settings screen as Home entry 7 (Deck size radios), home-list re-pins (9 files, none dropped), two additive sweep states incl. relaunch, README; gate PASS.
+
+Locked home-list test(s) re-pinned by TASK-10.7 (auto-accepted): Focus drill entry inserted after Advanced drill; no assertion dropped.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

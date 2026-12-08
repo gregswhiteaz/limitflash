@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T21:14:00Z'
+updated_date: '2026-12-08T01:07:00Z'
 labels:
   - dream-limit-flash
 milestone: m-0
@@ -106,6 +106,8 @@ Locked test re-pinned by TASK-10.2 (auto-accepted): Settings added as Home entry
 Locked e2e/deployed.spec.ts extended by TASK-2.8 Q-3 (auto-accepted): one additive CSP describe block; nothing dropped.
 
 Locked test touched by TASK-2.15 (auto-accepted): palette tokens; colour checks re-pinned to tokens with token-value assertions, or a test appended; nothing dropped.
+
+Locked home-list test(s) re-pinned by TASK-10.7 (auto-accepted): Focus drill entry inserted after Advanced drill; no assertion dropped.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

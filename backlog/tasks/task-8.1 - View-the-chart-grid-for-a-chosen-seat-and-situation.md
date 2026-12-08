@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T19:44:00Z'
+updated_date: '2026-12-08T01:07:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -95,6 +95,8 @@ Follow-up: TASK-2.15 AC#6 added (chart action-token contrast under the TLH palet
 TASK-9.1 (autopilot): locked test re-pinned to include the new Progress activity entry; no assertion dropped.
 
 Locked test re-pinned by TASK-10.2 (auto-accepted): Settings added as Home entry 7; home-list assertions extended, none dropped.
+
+Locked home-list test(s) re-pinned by TASK-10.7 (auto-accepted): Focus drill entry inserted after Advanced drill; no assertion dropped.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

@@ -1084,7 +1084,14 @@
       "skips": 0
     }
   },
-  "history": [],
+  "history": [
+    {
+      "t": "2026-12-07T18:07:48",
+      "event": "unlock",
+      "file": "src/ui/Settings.acceptance.test.tsx",
+      "reason": "TASK-10.7 Q-2..Q-10 (auto-accepted): Home gains Focus drill entry after Advanced drill; re-pin, no assertion dropped"
+    }
+  ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-10.2",
   "spec_sha256": "457b5464022b946b870d23ad81e6d09e68b7feae605157503f58dbe5eb45bca3",
   "review_findings": {
@@ -1093,5 +1100,8 @@
   "judge_results": {
     "1": "PASS"
   },
-  "doc_id": "doc-86"
+  "doc_id": "doc-86",
+  "relock_pending": [
+    "src/ui/Settings.acceptance.test.tsx"
+  ]
 }

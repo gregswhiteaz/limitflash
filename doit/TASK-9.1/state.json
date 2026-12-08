@@ -936,6 +936,12 @@
       "event": "unlock",
       "file": "src/ui/Progress.acceptance.test.tsx",
       "reason": "TASK-10.2 Q-1/Q-2: Settings becomes Home entry 7; re-pin home list (append Settings, drop duplicate settings stub); no assertion dropped"
+    },
+    {
+      "t": "2026-12-07T18:07:48",
+      "event": "unlock",
+      "file": "src/ui/Progress.acceptance.test.tsx",
+      "reason": "TASK-10.7 Q-2..Q-10 (auto-accepted): Home gains Focus drill entry after Advanced drill; re-pin, no assertion dropped"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-9.1",
@@ -948,6 +954,7 @@
   },
   "doc_id": "doc-70",
   "relock_pending": [
+    "src/ui/Progress.acceptance.test.tsx",
     "src/ui/Progress.acceptance.test.tsx"
   ]
 }

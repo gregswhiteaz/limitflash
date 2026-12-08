@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T19:44:00Z'
+updated_date: '2026-12-08T01:07:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -91,6 +91,8 @@ Autopilot: Q-1..Q-3 auto-accepted (recommended), see doit/TASK-9.1/qa.md. Re-pin
 Build: pure mastery module, Progress screen (Q-1..Q-3) + route, acceptance + unit tests, locked re-pins (Progress entry), one sweep state with seedAnswers helper, README; gate PASS.
 
 Locked test re-pinned by TASK-10.2 (auto-accepted): Settings added as Home entry 7; home-list assertions extended, none dropped.
+
+Locked home-list test(s) re-pinned by TASK-10.7 (auto-accepted): Focus drill entry inserted after Advanced drill; no assertion dropped.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

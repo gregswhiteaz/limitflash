@@ -1,0 +1,44 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1",
+    "verification": "acceptance `src/ui/FocusDrill.acceptance.test.tsx::Home lists Focus drill after Advanced drill and before Chart, it opens the Focus drill chooser and Back to Home returns`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#2",
+    "verification": "acceptance `src/ui/FocusDrill.acceptance.test.tsx::the chooser offers seat groups Any to Blinds and levels Any unlocked level then 1 to 6`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#3",
+    "verification": "acceptance `src/ui/FocusDrill.acceptance.test.tsx::opening the chooser selects seat group Any and Any unlocked level every time`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#2, AC#3, DoD#3",
+    "verification": "unit `src/core/focus/focus-filter.test.ts::focus filter lists the groups and levels in order with Any first and Any defaults`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#1, AC#3, DoD#4, DoD#5, DoD#6, DoD#8",
+    "verification": "command `npm run build && npx playwright test e2e/layout-sweep.spec.ts -g \"Focus drill chooser\"`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "DoD#1, DoD#2, DoD#3",
+    "verification": "command `npm test && npm run lint && npm run typecheck && npm run build && npx playwright test e2e/smoke.spec.ts e2e/layout-sweep.spec.ts`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-07",
+    "verifies": "DoD#7",
+    "verification": "command `grep -n \"#/focus\" README.md`",
+    "status": "pending"
+  }
+]

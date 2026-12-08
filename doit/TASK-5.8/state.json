@@ -717,6 +717,18 @@
       "event": "unlock",
       "file": "e2e/layout-sweep.spec.ts",
       "reason": "TASK-6.14 review r1 MAJOR: TASK-6.13 entry reuses markerAt helper instead of duplicated inline evaluate; same assertions and messages kept"
+    },
+    {
+      "t": "2026-12-07T18:07:47",
+      "event": "unlock",
+      "file": "e2e/smoke.spec.ts",
+      "reason": "TASK-10.7 Q-2..Q-10 (auto-accepted): Home gains Focus drill entry after Advanced drill; re-pin, no assertion dropped"
+    },
+    {
+      "t": "2026-12-07T18:07:48",
+      "event": "unlock",
+      "file": "src/ui/AdvancedDrill.test.tsx",
+      "reason": "TASK-10.7 Q-2..Q-10 (auto-accepted): Home gains Focus drill entry after Advanced drill; re-pin, no assertion dropped"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-5.8",
@@ -776,6 +788,8 @@
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
-    "e2e/layout-sweep.spec.ts"
+    "e2e/layout-sweep.spec.ts",
+    "e2e/smoke.spec.ts",
+    "src/ui/AdvancedDrill.test.tsx"
   ]
 }

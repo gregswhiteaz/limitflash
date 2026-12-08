@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:30:00Z'
-updated_date: '2026-12-07T21:47:00Z'
+updated_date: '2026-12-08T01:07:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -87,6 +87,8 @@ Autopilot: Q-1..Q-3 auto-accepted (recommended), see doit/TASK-2.15/qa.md. AC#3 
 Build: one :root token block in app.css (TLH palette), every colour via var(), dark controls/links/boxes per Q-2, DeckChart per Q-3, palette acceptance test, Home file snapshot (approval pending), smoke computed-style test, font scan, README; gate PASS (~519 lines vs 420, warning). Deviation: .chart-picker select gets height:44px because WebKit ignores min-height on styled selects (sweep touch-target check).
 
 Follow-ups: TASK-2.17 (unselected radio contrast, from J-1-01). TASK-1.18 created for the pre-existing Tooling timeout (not caused by this story). AC#3 baseline user visual approval pending (previews in doit/TASK-2.15/judge/).
+
+Locked home-list test(s) re-pinned by TASK-10.7 (auto-accepted): Focus drill entry inserted after Advanced drill; no assertion dropped.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
