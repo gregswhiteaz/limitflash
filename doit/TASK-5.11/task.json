@@ -1,0 +1,520 @@
+{
+  "id": "TASK-5.11",
+  "title": "Deal re-raise cards only with hands my open-raise could hold",
+  "status": "To Do",
+  "archived": false,
+  "type": "feature",
+  "priority": "medium",
+  "project": null,
+  "assignees": [],
+  "reporter": null,
+  "labels": [
+    "dream-limit-flash"
+  ],
+  "milestone": "m-2",
+  "parentTaskId": "TASK-5",
+  "acceptanceCriteriaCompleted": 0,
+  "acceptanceCriteriaCount": 3,
+  "references": [
+    "dreams/limit-flash/requirements.md"
+  ],
+  "modifiedFiles": [],
+  "ordinal": 87000,
+  "createdAt": "2026-12-06T05:19:00Z",
+  "updatedAt": "2026-12-06T06:02:00Z",
+  "dueDate": null,
+  "isReady": true,
+  "path": "backlog/tasks/task-5.11 - Deal-re-raise-cards-only-with-hands-my-open-raise-could-hold.md",
+  "description": "As a learner, I want re-raise cards to hold only hands I would have raised with first, so that the spots stay realistic and I never defend a 72o I would not have opened.\n\nFor a re-raise card in UTG..BTN or SB, the hand class's chart action is raise in that seat's unopened spot. For BB re-raise, the hand's action is raise in the BB limpers spot. Applies only to the re-raise situation (not re-raise-not-mine). The reachable-hand rule is exposed as one function (seat -> hand classes that may appear in its re-raise spot) so E07's deck builder (E07-S13) picks new re-raise cards from the same set.\n\n## Requirements covered\n- REQ-018 (Should): Reachable hands in re-raise spots \u2014 When the app deals a re-raise card, the app shall deal only a hand that the user's earlier raise could have come from.\n\nCovers: REQ-018\n\n## Notes\nA borderline cell whose action is raise counts as a raise (the rule reads the cell's action).\n\nPlan key: E05-S11 \u00b7 Dream: limit-flash",
+  "dependencies": [
+    "TASK-5.7",
+    "TASK-5.3"
+  ],
+  "dependencyGraph": {
+    "root": "TASK-5.11",
+    "nodes": [
+      {
+        "id": "TASK-5.11",
+        "title": "Deal re-raise cards only with hands my open-raise could hold",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": 0,
+        "dependentDepth": 0
+      },
+      {
+        "id": "TASK-1.1",
+        "title": "Bootstrap a self-checking project with CI",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 4,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.2",
+        "title": "Read any chart cell from the bundled full-ring chart",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 3,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.3",
+        "title": "Compute every hand's tier from the chart",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 5,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.4",
+        "title": "Grade a Basic tier answer",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 4,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.5",
+        "title": "Provide one seeded random source for every random choice",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 3,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.6",
+        "title": "Deal Advanced spots only from the 47 drillable spots",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 2,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.7",
+        "title": "Offer only the legal answers in each Advanced spot",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 5,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.8",
+        "title": "Grade an Advanced answer with Major mistakes flagged",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 4,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.9",
+        "title": "Build the answer record for every answered card",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 3,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.10",
+        "title": "Name every seat with its seat group",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 4,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.11",
+        "title": "Compute accuracy with its Acceptable count",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 3,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-2.1",
+        "title": "Open Home and start a Basic drill",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 5,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-2.9",
+        "title": "Choose any shipped activity from Home",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 4,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-5",
+        "title": "Drill Advanced: make the play",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 1
+      },
+      {
+        "id": "TASK-5.1",
+        "title": "Classify a prior action into its situation with TLH Trainer's rules",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 2,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-5.2",
+        "title": "Drill raise and raise-and-calls spots with a realistic story before my seat",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 2,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-5.3",
+        "title": "Drill re-raise and re-raise-not-mine spots with a realistic story",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 1,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-5.4",
+        "title": "Drill limpers spots with a realistic limp story before my seat",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 2,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-5.5",
+        "title": "Drill blind-defence spots with a realistic raise into my blind",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 2,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-5.6",
+        "title": "Unlock the next situation level at 90% accuracy on the newest level",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 2,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-5.7",
+        "title": "Deal Advanced cards only from the levels I have unlocked",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 1,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-5.8",
+        "title": "Drill an Advanced card in an unopened spot and see my hand, the table and my seat",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 3,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-5.9",
+        "title": "Show the action before me on the table and as one line of text",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 2,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-7",
+        "title": "Review the deck",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 2
+      },
+      {
+        "id": "TASK-7.11",
+        "title": "Favour hands near the decision edge in new Advanced cards",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 1
+      }
+    ],
+    "edges": [
+      {
+        "from": "TASK-1.2",
+        "to": "TASK-1.1"
+      },
+      {
+        "from": "TASK-1.3",
+        "to": "TASK-1.2"
+      },
+      {
+        "from": "TASK-1.4",
+        "to": "TASK-1.3"
+      },
+      {
+        "from": "TASK-1.5",
+        "to": "TASK-1.1"
+      },
+      {
+        "from": "TASK-1.6",
+        "to": "TASK-1.2"
+      },
+      {
+        "from": "TASK-1.6",
+        "to": "TASK-1.5"
+      },
+      {
+        "from": "TASK-1.7",
+        "to": "TASK-1.6"
+      },
+      {
+        "from": "TASK-1.8",
+        "to": "TASK-1.4"
+      },
+      {
+        "from": "TASK-1.8",
+        "to": "TASK-1.7"
+      },
+      {
+        "from": "TASK-1.9",
+        "to": "TASK-1.8"
+      },
+      {
+        "from": "TASK-1.10",
+        "to": "TASK-1.6"
+      },
+      {
+        "from": "TASK-1.11",
+        "to": "TASK-1.4"
+      },
+      {
+        "from": "TASK-2.1",
+        "to": "TASK-1.1"
+      },
+      {
+        "from": "TASK-2.9",
+        "to": "TASK-2.1"
+      },
+      {
+        "from": "TASK-5",
+        "to": "TASK-5.11"
+      },
+      {
+        "from": "TASK-5.2",
+        "to": "TASK-1.6"
+      },
+      {
+        "from": "TASK-5.2",
+        "to": "TASK-5.1"
+      },
+      {
+        "from": "TASK-5.2",
+        "to": "TASK-5.9"
+      },
+      {
+        "from": "TASK-5.3",
+        "to": "TASK-1.6"
+      },
+      {
+        "from": "TASK-5.3",
+        "to": "TASK-5.1"
+      },
+      {
+        "from": "TASK-5.3",
+        "to": "TASK-5.9"
+      },
+      {
+        "from": "TASK-5.4",
+        "to": "TASK-1.6"
+      },
+      {
+        "from": "TASK-5.4",
+        "to": "TASK-5.1"
+      },
+      {
+        "from": "TASK-5.4",
+        "to": "TASK-5.9"
+      },
+      {
+        "from": "TASK-5.5",
+        "to": "TASK-1.6"
+      },
+      {
+        "from": "TASK-5.5",
+        "to": "TASK-5.1"
+      },
+      {
+        "from": "TASK-5.5",
+        "to": "TASK-5.9"
+      },
+      {
+        "from": "TASK-5.6",
+        "to": "TASK-1.9"
+      },
+      {
+        "from": "TASK-5.6",
+        "to": "TASK-1.11"
+      },
+      {
+        "from": "TASK-5.7",
+        "to": "TASK-5.2"
+      },
+      {
+        "from": "TASK-5.7",
+        "to": "TASK-5.3"
+      },
+      {
+        "from": "TASK-5.7",
+        "to": "TASK-5.4"
+      },
+      {
+        "from": "TASK-5.7",
+        "to": "TASK-5.5"
+      },
+      {
+        "from": "TASK-5.7",
+        "to": "TASK-5.6"
+      },
+      {
+        "from": "TASK-5.8",
+        "to": "TASK-1.6"
+      },
+      {
+        "from": "TASK-5.8",
+        "to": "TASK-1.10"
+      },
+      {
+        "from": "TASK-5.8",
+        "to": "TASK-2.9"
+      },
+      {
+        "from": "TASK-5.8",
+        "to": "TASK-5.1"
+      },
+      {
+        "from": "TASK-5.9",
+        "to": "TASK-5.8"
+      },
+      {
+        "from": "TASK-5.11",
+        "to": "TASK-5.3"
+      },
+      {
+        "from": "TASK-5.11",
+        "to": "TASK-5.7"
+      },
+      {
+        "from": "TASK-7",
+        "to": "TASK-7.11"
+      },
+      {
+        "from": "TASK-7.11",
+        "to": "TASK-5.11"
+      }
+    ]
+  },
+  "readiness": {
+    "isReady": true,
+    "isBlocked": false,
+    "blockingDependencies": [],
+    "missingDependencies": []
+  },
+  "documentation": [
+    "doc-1",
+    "doc-2"
+  ],
+  "subtasks": [],
+  "acceptanceCriteria": [
+    {
+      "index": 1,
+      "text": "Given each re-raise spot from UTG to BTN and SB and a fixed seed, When 10,000 re-raise cards are dealt, Then every hand class's action is raise in that seat's unopened spot [REQ-018.1]",
+      "checked": false
+    },
+    {
+      "index": 2,
+      "text": "Given the BB re-raise spot and a fixed seed, When 10,000 cards are dealt, Then every hand class's action is raise in the BB limpers spot [REQ-018.2]",
+      "checked": false
+    },
+    {
+      "index": 3,
+      "text": "Given the UTG re-raise spot, When 10,000 cards are dealt, Then 72o never appears and every hand class that raises in UTG unopened appears at least once [REQ-018.1]",
+      "checked": false
+    }
+  ],
+  "definitionOfDone": [
+    {
+      "index": 1,
+      "text": "All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI",
+      "checked": false
+    },
+    {
+      "index": 2,
+      "text": "Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]",
+      "checked": false
+    },
+    {
+      "index": 3,
+      "text": "Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]",
+      "checked": false
+    },
+    {
+      "index": 4,
+      "text": "Every new or changed screen passes the axe scan with zero violations [REQ-046.1]",
+      "checked": false
+    },
+    {
+      "index": 5,
+      "text": "Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 \u00d7 667; no story adds its own e2e for these checks [REQ-047.2]",
+      "checked": false
+    },
+    {
+      "index": 6,
+      "text": "No new request to another origin is added [REQ-049.1]",
+      "checked": false
+    },
+    {
+      "index": 7,
+      "text": "README or docs updated when a command, setting or behaviour visible to the user changes",
+      "checked": false
+    },
+    {
+      "index": 8,
+      "text": "Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 \u00d7 44 CSS px in the shared layout sweep [REQ-046.4]",
+      "checked": false
+    }
+  ],
+  "implementationPlan": null,
+  "implementationNotes": null,
+  "comments": [],
+  "finalSummary": null
+}

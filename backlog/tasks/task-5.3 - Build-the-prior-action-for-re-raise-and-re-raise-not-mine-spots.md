@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T23:39:00Z'
+updated_date: '2026-12-08T06:56:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -84,6 +84,8 @@ AC#5 reworded (doit Q-2, auto-accepted): BB re-raise line keeps the limps before
 Build: re-raise (UTG–SB, BB with limpers) and re-raise-not-mine stories in priorActionFor; acceptance + rules + DOM tests; README; gate PASS
 
 Follow-up: TASK-5.7 AC#7 added (layout fit for a 3-limper BB re-raise card).
+
+TASK-5.11 Q-2 (auto-accepted): advanced-card-reraise-rules.test.ts:55 mirror draw now uses reRaiseHands(seat) for re-raise spots; all assertions kept.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

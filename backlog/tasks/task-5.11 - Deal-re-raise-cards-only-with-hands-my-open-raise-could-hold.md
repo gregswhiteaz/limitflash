@@ -1,10 +1,11 @@
 ---
 id: TASK-5.11
 title: Deal re-raise cards only with hands my open-raise could hold
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T06:02:00Z'
+updated_date: '2026-12-08T06:56:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -58,3 +59,20 @@ Plan key: E05-S11 · Dream: limit-flash
 - [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. reRaiseHands(seat, chart) in advanced-card.ts: raise cells of the seat's unopened spot (BB: BB limpers)
+2. dealAdvancedCard picks re-raise hands from it (uniform over classes)
+3. advanced-card.reachable.test.ts: 10k-deal checks per seat, BB, UTG 72o/coverage
+4. Re-pin TASK-5.3 mirror test line; README sentence
+
+Full spec: doit/TASK-5.11/spec.md
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Autopilot: Q-1..Q-3 auto-accepted (recommended), see doit/TASK-5.11/qa.md. Deck builder filter stays with TASK-7.11 AC#6.
+<!-- SECTION:NOTES:END -->
