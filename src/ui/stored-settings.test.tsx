@@ -110,3 +110,45 @@ it('two quick picks write in order and the last one is the session value', async
   ]);
   expect(read?.deckSize).toBe(30);
 });
+
+it('setTimer writes the timer with the session deck size in order, skips no-ops and logs a failed write', async () => {
+  const writeSlot = vi.fn<ProgressStore['writeSlot']>(() => Promise.resolve());
+  render(
+    <StoredSettingsProvider store={storeWith(writeSlot)} loaded={{ deckSize: 50, timer: 'off' }}>
+      <Probe />
+    </StoredSettingsProvider>,
+  );
+  act(() => {
+    context?.setTimer('3s');
+    context?.setTimer('3s');
+    context?.setDeckSize(10);
+  });
+  await settle();
+  expect(writeSlot.mock.calls).toEqual([
+    ['settings', { deckSize: 50, timer: '3s' }],
+    ['settings', { deckSize: 10, timer: '3s' }],
+  ]);
+  expect(read).toEqual({ deckSize: 10, timer: '3s' });
+  act(() => root?.unmount());
+
+  const error = new Error('boom');
+  const logged = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+  render(
+    <StoredSettingsProvider
+      store={storeWith(() => Promise.reject(error))}
+      loaded={DEFAULT_SETTINGS}
+    >
+      <Probe />
+    </StoredSettingsProvider>,
+  );
+  act(() => context?.setTimer('5s'));
+  await settle();
+  expect(read?.timer).toBe('5s');
+  expect(logged).toHaveBeenCalledTimes(1);
+  expect(logged).toHaveBeenCalledWith('Settings could not be saved', error);
+  act(() => root?.unmount());
+
+  render(<Probe />);
+  act(() => context?.setTimer('10s'));
+  expect(read).toBe(DEFAULT_SETTINGS);
+});

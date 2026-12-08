@@ -2327,7 +2327,9 @@ const SWEEP_STATES: readonly SweepState[] = [
     check: async (page, name) => {
       const { readStoredSettings } = await import('./support/seed-answers');
       await expect(page.getByRole('radio', { name: '10 cards' }), name).toBeChecked();
-      await expect(page.locator('input[type="radio"]:checked'), name).toHaveCount(1);
+      await expect(page.locator('input[type="radio"][name="deck-size"]:checked'), name).toHaveCount(
+        1,
+      );
       expect(await readStoredSettings(page), name).toEqual({ deckSize: 10, timer: 'off' });
     },
   },
@@ -2966,6 +2968,30 @@ const SWEEP_STATES: readonly SweepState[] = [
         page.getByRole('heading', { level: 1, name: 'LimitFlash was updated in another window' }),
       ).toBeVisible();
       await expect(page.getByRole('button', { name: 'Reload' })).toBeVisible();
+    },
+  },
+  {
+    // TASK-10.3 AC#1, AC#3: deck size 30 and timer 3 s picked, then the app launched again (reload).
+    name: 'Settings, deck size 30 and timer 3 s after relaunch',
+    open: async (page) => {
+      // Imported here so this entry stays additive to the locked file.
+      const { readStoredSettings } = await import('./support/seed-answers');
+      await page.goto('/');
+      await page.getByRole('link', { name: 'Settings', exact: true }).press('Enter');
+      await expect(page.getByRole('heading', { level: 1, name: 'Settings' })).toBeVisible();
+      await page.getByRole('radio', { name: '30 cards', exact: true }).check();
+      await page.getByRole('radio', { name: '3 s', exact: true }).check();
+      // The picks are saved without a Save step; wait for the write before closing (A-3).
+      await expect.poll(() => readStoredSettings(page)).toEqual({ deckSize: 30, timer: '3s' });
+      await page.reload();
+      await expect(page.getByRole('heading', { level: 1, name: 'Settings' })).toBeVisible();
+    },
+    check: async (page, name) => {
+      const { readStoredSettings } = await import('./support/seed-answers');
+      await expect(page.getByRole('radio', { name: '30 cards', exact: true }), name).toBeChecked();
+      await expect(page.getByRole('radio', { name: '3 s', exact: true }), name).toBeChecked();
+      await expect(page.locator('input[type="radio"]:checked'), name).toHaveCount(2);
+      expect(await readStoredSettings(page), name).toEqual({ deckSize: 30, timer: '3s' });
     },
   },
 ];

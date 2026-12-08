@@ -303,7 +303,8 @@ the session counts at once.
 Home's "Settings" entry, the last one, opens `#/settings` (`src/ui/Settings.tsx`). Its "Deck size" choice offers 10,
 20, 30 or 50 cards, 20 by default. A pick is saved at once on this device, with no Save step, and survives a relaunch.
 Drills read it through `useSettings()` (`src/ui/stored-settings.tsx`), and it applies from the next deck; a deck in progress or
-resumed keeps its size.
+resumed keeps its size. Under it, "Answer timer" offers Off, 3 s, 5 s or 10 s, Off by default, also saved at once and
+kept across a relaunch; the countdown itself arrives with TASK-10.4.
 
 Each screen or state also adds one `SWEEP_STATES` entry in `e2e/layout-sweep.spec.ts`. For every entry
 the sweep runs axe, checks there is no horizontal scroll at 320, 375, 390, 768, 1024, 1280 and 1440 px,

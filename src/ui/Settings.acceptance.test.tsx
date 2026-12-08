@@ -87,7 +87,7 @@ async function storedSettings(factory: IDBFactory): Promise<StoredValue | undefi
 
 const headings = (el: HTMLElement) => [...el.querySelectorAll('h1')].map((h) => h.textContent);
 const radios = (el: HTMLElement) => [
-  ...el.querySelectorAll<HTMLInputElement>('input[type="radio"]'),
+  ...el.querySelectorAll<HTMLInputElement>('input[type="radio"][name="deck-size"]'),
 ];
 const checkedValues = (el: HTMLElement) =>
   radios(el)

@@ -12,7 +12,8 @@ export const DEFAULT_SETTINGS: Settings = { deckSize: 20, timer: 'off' };
 
 /** The deck sizes on offer, in Settings order (REQ-033.1). */
 export const DECK_SIZES: readonly DeckSize[] = [10, 20, 30, 50];
-const TIMERS: readonly unknown[] = ['off', '3s', '5s', '10s'] satisfies AnswerTimer[];
+/** The answer timers on offer, in Settings order (REQ-033.2). */
+export const ANSWER_TIMERS: readonly AnswerTimer[] = ['off', '3s', '5s', '10s'];
 
 /** The stored settings value → Settings: defaults for undefined (none stored), a new object for a valid value,
  *  null for anything else (unreadable). */
@@ -24,7 +25,10 @@ export function parseSettings(value: unknown): Settings | null {
     return null;
   }
   const { deckSize, timer } = value as { deckSize: unknown; timer: unknown };
-  if (!(DECK_SIZES as readonly unknown[]).includes(deckSize) || !TIMERS.includes(timer))
+  if (
+    !(DECK_SIZES as readonly unknown[]).includes(deckSize) ||
+    !(ANSWER_TIMERS as readonly unknown[]).includes(timer)
+  )
     return null;
   return { deckSize: deckSize as DeckSize, timer: timer as AnswerTimer };
 }
