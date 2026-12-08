@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T23:46:00Z'
+updated_date: '2026-12-08T00:34:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -86,6 +86,8 @@ Build: TierGrid compact prop, Basic feedback hides hole cards and shows compact 
 Follow-up: created TASK-6.13 (compact highlight covers the 8 px hand text, J-1-01).
 
 Locked sweep check re-pinned by TASK-6.13 Q-1 (auto-accepted): below 560 px the dealt cell is marked by two 3px bars (no outline); ring kept at 1280; no assertion dropped.
+
+Locked sweep check re-pinned by TASK-6.14 Q-1 (auto-accepted): Basic compact-grid marker from 560px is now the two 3px bars (was the ring); no assertion dropped.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

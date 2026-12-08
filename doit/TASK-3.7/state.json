@@ -903,6 +903,12 @@
       "event": "unlock",
       "file": "e2e/layout-sweep.spec.ts",
       "reason": "TASK-6.13 F-1 CI fit fix: sweep may be adjusted only to keep the same assertions under the no-net-height marker"
+    },
+    {
+      "t": "2026-12-07T17:34:07",
+      "event": "unlock",
+      "file": "e2e/layout-sweep.spec.ts",
+      "reason": "TASK-6.14 Q-1 (auto-accepted): Basic marker from 560px becomes bars (re-pin TASK-6.7 and TASK-6.13 entries; nothing dropped) + two appended entries"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-3.7",
@@ -917,6 +923,7 @@
   "relock_pending": [
     "src/ui/Learn.limpers-raise-practice.test.tsx",
     "src/core/lesson/limpers-raise-practice.test.ts",
+    "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",

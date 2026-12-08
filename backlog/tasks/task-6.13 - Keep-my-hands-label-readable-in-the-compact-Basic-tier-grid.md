@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-07T16:12:00Z'
-updated_date: '2026-12-08T00:18:00Z'
+updated_date: '2026-12-08T00:34:00Z'
 labels:
   - follow-up
   - dream-limit-flash
@@ -53,6 +53,8 @@ Build: compact-grid dealt cell below 560px gets two 3px --ink-dark inset bars + 
 Branch CI 47948428359 failed the 375x667 fit (667.4 > 659) on Linux fonts: the 5px padding adds ~10px and CI headroom was ~2px. Recorded deviation: marker must add no net height (local tallest <= 625); fix brief F-1.
 
 Follow-up: TASK-6.14 (same overlap at >=560px, Basic and possibly Advanced).
+
+Locked sweep check re-pinned by TASK-6.14 Q-1 (auto-accepted): Basic compact-grid marker from 560px is now the two 3px bars (was the ring); no assertion dropped.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

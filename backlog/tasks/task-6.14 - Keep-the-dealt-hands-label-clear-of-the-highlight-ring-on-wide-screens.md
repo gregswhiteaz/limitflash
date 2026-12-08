@@ -1,9 +1,11 @@
 ---
 id: TASK-6.14
 title: Keep the dealt hand's label clear of the highlight ring on wide screens
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-08T00:17:00Z'
+updated_date: '2026-12-08T00:34:00Z'
 labels:
   - follow-up
   - dream-limit-flash
@@ -27,3 +29,19 @@ Found while specifying TASK-6.13 (measured): from 560 px wide (e.g. 1280) the co
 - [ ] #2 Given Advanced feedback with the compact chart grid at 375, 560 and 1280 px, When the dealt hand's cell is inspected, Then its label does not intersect the highlight marker, or the story records with a measurement that it never did
 - [ ] #3 Given both feedback screens at 375x667, When the marker change is applied, Then each still fits (#app-root bottom <= 659) and only the dealt cell carries a visible non-colour marker
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. app.css: Basic compact marker = bars + padding at every width; Advanced compact marked cell padding 5px 0 + F-1 space savings at every width
+2. Re-pin TASK-6.7/6.13 sweep marker checks from 560px; append markerAt helper + Basic (560/1280) and Advanced (375/560/1280) 169-cell entries with fit and greyscale checks
+3. README; gates; push branch for Linux-font fit
+
+Full spec: doit/TASK-6.14/spec.md
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Autopilot: Q-1 auto-accepted (recommended B), see doit/TASK-6.14/qa.md.
+<!-- SECTION:NOTES:END -->
