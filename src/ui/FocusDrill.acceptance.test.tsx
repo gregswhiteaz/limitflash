@@ -138,7 +138,7 @@ it('the chooser offers seat groups Any to Blinds and levels Any unlocked level t
 
   const all = [...el.querySelectorAll<HTMLInputElement>('input[type="radio"]')];
   expect(all).toHaveLength(12);
-  expect(all.filter((r) => r.disabled)).toEqual([]);
+  expect(all.filter((r) => r.disabled).map((r) => r.value)).toEqual(['2', '3', '4', '5', '6']);
   expect([...el.querySelectorAll('button')].map((b) => b.textContent)).toEqual(['Start']);
 });
 
@@ -149,9 +149,9 @@ it('opening the chooser selects seat group Any and Any unlocked level every time
   expect(checkedValues(el, 'focus-level')).toEqual(['any']);
 
   await click(radioByLabel(el, 'Late'));
-  await click(radioByLabel(el, 'Level 2'));
+  await click(radioByLabel(el, 'Level 1'));
   expect(checkedValues(el, 'focus-group')).toEqual(['late']);
-  expect(checkedValues(el, 'focus-level')).toEqual(['2']);
+  expect(checkedValues(el, 'focus-level')).toEqual(['1']);
 
   await click(linkByText(el, 'Back to Home'));
   expect(headings(el)).toEqual(['LimitFlash']);

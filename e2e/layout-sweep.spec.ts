@@ -2682,6 +2682,51 @@ const SWEEP_STATES: readonly SweepState[] = [
     },
   },
   {
+    // TASK-10.6 SPEC-09: Blinds with levels 1 and 2 unlocked shows both notes: Levels 3 and 4 "No spots", 5 and 6 locked.
+    name: 'Focus drill chooser, Blinds with levels 1 and 2 unlocked',
+    open: async (page) => {
+      await page.goto('/');
+      await expect(page.getByRole('heading', { level: 1, name: 'LimitFlash' })).toBeVisible();
+      await seedAnswers(
+        page,
+        Array.from({ length: 50 }, (_, i) =>
+          buildAnswerRecord({
+            mode: 'advanced',
+            hand: 'AA',
+            cards: dealBasicCard(createRandom(i), 'AA').cards,
+            spot: { seat: 'MP', situation: 'unopened' },
+            answer: 'raise',
+            answerMs: 1000,
+            answeredAt: 1000 + i,
+            deckId: 'deck-0-0',
+            lessonId: null,
+          }),
+        ),
+      );
+      await page.reload();
+      await page.getByRole('link', { name: 'Focus drill', exact: true }).press('Enter');
+      await expect(page.getByRole('heading', { level: 1, name: 'Focus drill' })).toBeVisible();
+      await page.getByRole('radio', { name: 'Blinds', exact: true }).check();
+    },
+    check: async (page, name) => {
+      const disabled = await page
+        .locator('input[type="radio"][name="focus-level"]:disabled')
+        .evaluateAll((all) => all.map((r) => (r as HTMLInputElement).value));
+      expect(disabled, name).toEqual(['3', '4', '5', '6']);
+      const locked = 'Locked levels unlock in order at 90% accuracy.';
+      const notes = { 3: 'No spots', 4: 'No spots', 5: locked, 6: locked };
+      for (const [level, text] of Object.entries(notes)) {
+        const radio = page.getByRole('radio', { name: `Level ${level}`, exact: true });
+        const id = await radio.getAttribute('aria-describedby');
+        expect(id, `${name}: Level ${level}`).not.toBeNull();
+        const note = page.locator(`[id="${String(id)}"]`);
+        await expect(note, `${name}: Level ${level}`).toBeVisible();
+        await expect(note, `${name}: Level ${level}`).toHaveText(text);
+      }
+      await expect(page.getByRole('button', { name: 'Start' }), name).toBeEnabled();
+    },
+  },
+  {
     // TASK-10.1 SPEC-01 (AC#1): with levels 1 and 2 unlocked, Late + Level 2 deals only CO or BTN limpers, and each
     // answer is stored with mode focus.
     name: 'Focus drill card, Late + Level 2',

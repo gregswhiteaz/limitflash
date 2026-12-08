@@ -8,3 +8,6 @@ Recommended: keep it checked, shown disabled with "No spots", Start disabled; sw
 
 ## Q-3 — Re-pins of locked tests
 TASK-10.7 src/ui/FocusDrill.acceptance.test.tsx:141 (no radio disabled → levels 2–6 disabled); TASK-10.1 src/ui/FocusDrill.drill.acceptance.test.tsx:105-109 (Level 2 click → disabled, ignored, Any stays checked, Start enabled; disabled-Start case moves to SPEC-04). Layout sweep: one appended entry only. No assertion dropped. **Answer: auto-accepted (recommended)**
+
+## Q-4 — (from builder blocked.json) TASK-10.7 locked test FocusDrill.acceptance.test.tsx:152-154 clicks locked Level 2 on a fresh install
+Recommended: re-pin to Late + Level 1, expecting ['late'] and ['1']; the test still checks a non-default choice resets to Any on reopen; no assertion dropped. **Answer: auto-accepted (recommended)**

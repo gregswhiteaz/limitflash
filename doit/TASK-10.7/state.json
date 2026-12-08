@@ -1137,6 +1137,12 @@
       "event": "unlock",
       "file": "src/ui/FocusDrill.acceptance.test.tsx",
       "reason": "TASK-10.6 Q-3: line 141 now expects levels 2-6 disabled (AC#1); no assertion dropped"
+    },
+    {
+      "t": "2026-12-08T05:34:23",
+      "event": "unlock",
+      "file": "src/ui/FocusDrill.acceptance.test.tsx",
+      "reason": "TASK-10.6 Q-4: lines 152-154 re-pinned to Late + Level 1 (Level 2 is locked and disabled on a fresh install); no assertion dropped"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-10.7",
@@ -1149,6 +1155,7 @@
   },
   "doc_id": "doc-95",
   "relock_pending": [
+    "src/ui/FocusDrill.acceptance.test.tsx",
     "src/ui/FocusDrill.acceptance.test.tsx",
     "src/ui/FocusDrill.acceptance.test.tsx"
   ]

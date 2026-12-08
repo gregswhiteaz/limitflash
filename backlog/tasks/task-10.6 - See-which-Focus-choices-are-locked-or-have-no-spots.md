@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T12:33:00Z'
+updated_date: '2026-12-08T12:34:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -76,4 +76,6 @@ Full spec: doit/TASK-10.6/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Autopilot: Q-1..Q-3 auto-accepted (recommended), see doit/TASK-10.6/qa.md.
+
+Q-4 auto-accepted (builder blocked.json): re-pin TASK-10.7 lines 152-154 to Late + Level 1.
 <!-- SECTION:NOTES:END -->

@@ -51,6 +51,30 @@ export function hasFocusSpots(unlocked: readonly Level[], filter: FocusFilter): 
   return dealableSpots(unlocked, spotFilterOf(filter)).length > 0;
 }
 
+/** How the chooser shows a level choice: open, locked, or disabled with "No spots" (REQ-020.2, .3, .5). */
+export type FocusLevelState = 'open' | 'locked' | 'no-spots';
+
+/** How the chooser shows `level` for `group`. "No spots" counts every level as unlocked, so it wins over locked. */
+export function focusLevelState(
+  unlocked: readonly Level[],
+  group: FocusGroup,
+  level: FocusLevel,
+): FocusLevelState {
+  if (level === 'any') return hasFocusSpots(unlocked, { group, level }) ? 'open' : 'no-spots';
+  if (!hasFocusSpots(LEVELS, { group, level })) return 'no-spots';
+  return unlocked.includes(level) ? 'open' : 'locked';
+}
+
+/** Seat group × level pairs (SEAT_GROUPS × LEVELS, in that order) with zero DRILLABLE_SPOTS (REQ-020.3). */
+export function emptyFocusCombinations(): { readonly group: SeatGroup; readonly level: Level }[] {
+  return SEAT_GROUPS.flatMap((group) =>
+    LEVELS.filter((level) => !hasFocusSpots(LEVELS, { group, level })).map((level) => ({
+      group,
+      level,
+    })),
+  );
+}
+
 const ownValue = (value: object, key: string): unknown =>
   Object.hasOwn(value, key) ? (value as Record<string, unknown>)[key] : undefined;
 

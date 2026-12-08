@@ -102,9 +102,11 @@ it('Start opens the Focus drill, is disabled for a choice with no spot, and Home
   const start = () => buttons().find((b) => b.textContent === 'Start');
   expect(start()?.hasAttribute('disabled')).toBe(false);
 
+  // TASK-10.6 Q-3: locked Level 2 is disabled, so the click is ignored; the disabled-Start case is TASK-10.6 SPEC-04.
+  expect(radioByLabel(el, 'Level 2')?.hasAttribute('disabled')).toBe(true);
   await click(radioByLabel(el, 'Level 2'));
-  expect(start()?.hasAttribute('disabled')).toBe(true);
-  await click(start());
+  expect(checkedValues(el, 'focus-level')).toEqual(['any']);
+  expect(start()?.hasAttribute('disabled')).toBe(false);
   expect(headings(el)).toEqual(['Focus drill']);
   expect(el.querySelectorAll('fieldset')).toHaveLength(2);
 

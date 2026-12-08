@@ -7,6 +7,7 @@ import {
   focusDeckFilter,
   focusGroupLabel,
   focusLevelLabel,
+  focusLevelState,
   hasFocusSpots,
   type FocusFilter,
 } from '../core/focus/focus-filter';
@@ -15,6 +16,8 @@ import { nextAppSeed } from '../core/random/random';
 import type { DeckSize } from '../core/settings/settings';
 import { AdvancedDecks } from './AdvancedDrill';
 import { StoredAnswersContext } from './stored-answers';
+
+const LOCKED_NOTE_ID = 'focus-locked-note';
 
 export interface FocusDrillProps {
   /** Test hook: called once per deck; default nextAppSeed (A-5). */
@@ -44,6 +47,11 @@ export function FocusDrill({
     return <AdvancedDecks filter={next} resume={resume} seeds={seeds} deckSize={deckSize} />;
   }
   if (chosen !== null) return <AdvancedDecks filter={chosen} seeds={seeds} deckSize={deckSize} />;
+  const unlocked = unlockedLevels(answers);
+  const levels = FOCUS_LEVELS.map((level) => ({
+    level,
+    state: focusLevelState(unlocked, filter.group, level),
+  }));
   return (
     <>
       <h1>Focus drill</h1>
@@ -64,24 +72,47 @@ export function FocusDrill({
       </fieldset>
       <fieldset className="settings-options focus-options">
         <legend>Level</legend>
-        {FOCUS_LEVELS.map((level) => (
-          <label key={level}>
-            <input
-              type="radio"
-              name="focus-level"
-              value={level}
-              checked={filter.level === level}
-              onChange={() => setFilter((f) => ({ ...f, level }))}
-            />
-            {focusLevelLabel(level)}
-          </label>
-        ))}
+        {levels.map(({ level, state }) => {
+          const noSpotsId = `focus-no-spots-${level}`;
+          return (
+            <span key={level} className="focus-option">
+              <label>
+                <input
+                  type="radio"
+                  name="focus-level"
+                  value={level}
+                  checked={filter.level === level}
+                  disabled={state !== 'open'}
+                  aria-describedby={
+                    state === 'no-spots'
+                      ? noSpotsId
+                      : state === 'locked'
+                        ? LOCKED_NOTE_ID
+                        : undefined
+                  }
+                  onChange={() => setFilter((f) => ({ ...f, level }))}
+                />
+                {focusLevelLabel(level)}
+              </label>
+              {state === 'no-spots' && (
+                <span id={noSpotsId} className="focus-note">
+                  No spots
+                </span>
+              )}
+            </span>
+          );
+        })}
+        {levels.some(({ state }) => state === 'locked') && (
+          <p id={LOCKED_NOTE_ID} className="focus-note focus-locked-note">
+            Locked levels unlock in order at 90% accuracy.
+          </p>
+        )}
       </fieldset>
       <button
         type="button"
         className="focus-start"
-        disabled={!hasFocusSpots(unlockedLevels(answers), filter)}
-        onClick={() => setChosen(focusDeckFilter(unlockedLevels(answers), filter))}
+        disabled={!hasFocusSpots(unlocked, filter)}
+        onClick={() => setChosen(focusDeckFilter(unlocked, filter))}
       >
         Start
       </button>

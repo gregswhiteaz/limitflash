@@ -13,6 +13,7 @@ import {
   focusFilterFrom,
   focusGroupLabel,
   focusLevelLabel,
+  focusLevelState,
   hasFocusSpots,
   spotFilterOf,
 } from './focus-filter';
@@ -115,5 +116,27 @@ it('inSpotFilter is the dealableSpots narrowing and buildFocusDeck with Any + An
     expect(buildFocusDeck(options, DEFAULT_FOCUS_FILTER), `seed ${seed}`).toEqual(
       buildAdvancedDeck(options),
     );
+  }
+});
+
+it('focusLevelState marks locked and no-spots levels and is open exactly when dealable', () => {
+  expect(focusLevelState([1, 2, 3, 4, 5], 'early', 6)).toBe('no-spots');
+  expect(focusLevelState([1, 2], 'any', 3)).toBe('locked');
+  expect(focusLevelState([1], 'blinds', 'any')).toBe('open');
+  expect(focusLevelState([1], 'early', 4)).toBe('no-spots');
+  expect(focusLevelState(LEVELS, 'late', 6)).toBe('no-spots');
+  expect(focusLevelState(LEVELS, 'blinds', 5)).toBe('open');
+  for (const n of LEVELS) {
+    const unlocked = LEVELS.filter((l) => l <= n);
+    for (const group of FOCUS_GROUPS) {
+      for (const level of FOCUS_LEVELS) {
+        const at = `[1..${String(n)}] ${group} ${String(level)}`;
+        const state = focusLevelState(unlocked, group, level);
+        expect(state === 'open', at).toBe(hasFocusSpots(unlocked, { group, level }));
+        if (level !== 'any' && state !== 'open') {
+          expect(state, at).toBe(hasFocusSpots(LEVELS, { group, level }) ? 'locked' : 'no-spots');
+        }
+      }
+    }
   }
 });

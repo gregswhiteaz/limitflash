@@ -1008,6 +1008,33 @@ h1:has(+ .deck-progress) {
   width: 100%;
 }
 
+/* TASK-10.6: a level and its "No spots" note stay together; a disabled level has a dashed ring and muted text. */
+.focus-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.focus-option label:has(input:disabled) {
+  color: var(--text-muted);
+}
+
+.focus-options input[type='radio']:disabled {
+  border-style: dashed;
+}
+
+.focus-note {
+  color: var(--text-muted);
+}
+
+/* A short line, so Start stays within the 625 px chooser bound at 375 × 667. */
+.focus-locked-note {
+  width: 100%;
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.25;
+}
+
 /* Focus drill Start (TASK-10.1). */
 .focus-start {
   min-width: 44px;

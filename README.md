@@ -226,8 +226,12 @@ unfinished deck?" question comes after Start, before any card is dealt. Each ans
 with mode `focus`, and the deck record (deck id `deck-<startedAt>-<seed>`, as for other decks) has mode `focus`
 and the filter, e.g. `filter: { group: 'late', level: 2 }`. "Another deck" on the summary starts a new Focus
 deck with the same filter. A stored filter is checked when read back (`focusFilterFrom`): an unknown seat group
-or level reads as Any. Start is disabled, without a reason, for a choice with no dealable spot (a locked level,
-or e.g. Early with Level 6). Disabled locked levels with reason text come with TASK-10.6.
+or level reads as Any. A locked level's radio is disabled, and the note "Locked levels unlock in order at 90%
+accuracy." is shown under the Level choices. A seat group and level with no drillable spot is disabled with the
+note "No spots", also when that level is locked (with chart v1: Early + 4 and 6, Middle + 6, Late + 6, Blinds + 3
+and 4). Which pairs are empty is computed from the drillable-spot list (`focusLevelState` and
+`emptyFocusCombinations` in `src/core/focus/focus-filter.ts`). If the chosen level becomes "No spots" after the
+seat group changes, it stays checked and Start is disabled until the choice can deal a card.
 
 Home's "Chart" entry opens `#/chart`, which shows the 13 × 13 chart grid for one spot (`src/ui/Chart.tsx`,
 `src/ui/ChartGrid.tsx`, model in `src/core/chart/chart-grid.ts`). A "Seat" picker lists the 9 seats and a
