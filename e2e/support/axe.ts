@@ -1,13 +1,15 @@
 import AxeBuilder from '@axe-core/playwright';
 import type { Page } from '@playwright/test';
-import { checkScreens, type SweepScreen } from './layout';
+import { checkScreens, finishAnimations, type SweepScreen } from './layout';
 
 /**
  * Runs axe with its default rule set and throws on any violation, whatever its impact (REQ-046.1).
  * The message lists one `- <id> (<impact>): <help> — <first target>` line per violation.
- * Returns the ids of the rules that passed, in axe's order.
+ * Returns the ids of the rules that passed, in axe's order. Running animations finish first, so contrast is never
+ * sampled mid-fade (TASK-6.9 A-3).
  */
 export async function expectNoAxeViolations(page: Page): Promise<string[]> {
+  await finishAnimations(page);
   const { violations, passes } = await new AxeBuilder({ page }).analyze();
   if (violations.length === 0) {
     return passes.map((rule) => rule.id);

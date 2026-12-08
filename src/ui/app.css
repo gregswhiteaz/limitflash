@@ -1009,3 +1009,19 @@ h1:has(+ .deck-progress) {
   padding: 8px 16px;
   font: inherit;
 }
+
+/* Drill motion (TASK-6.9, REQ-050.4): a dealt card's hole cards and the feedback fade in. Nothing else animates,
+   and the fade exists only when the system does not ask for reduced motion. */
+@keyframes lf-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hole-cards > li,
+  .feedback {
+    --motion-duration: 150ms;
+    animation: lf-fade-in var(--motion-duration) ease-out;
+  }
+}

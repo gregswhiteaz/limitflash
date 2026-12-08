@@ -257,3 +257,84 @@ export async function expectInView(
     throw new Error(failures.join('\n'));
   }
 }
+
+/** REQ-050.4: the only elements allowed to animate or transition, each for at most MAX_MOTION_MS in total. */
+export const MOTION_ALLOWED = '.hole-cards > li, .feedback';
+export const MAX_MOTION_MS = 200;
+
+/** Waits until every animation on the page has finished or been cancelled. */
+export async function finishAnimations(page: Page): Promise<void> {
+  await page.evaluate(() =>
+    Promise.all(document.getAnimations().map((a) => a.finished.catch(() => undefined))),
+  );
+}
+
+/**
+ * Fails when an element outside MOTION_ALLOWED has an animation or a transition (computed styles and
+ * `document.getAnimations()`), or when an allowed one runs longer than MAX_MOTION_MS (delay + duration, per
+ * iteration count). Then waits for running animations to finish and returns how many allowed elements have motion.
+ */
+export async function expectOnlyDrillMotion(page: Page, label: string): Promise<number> {
+  const { failures, moving } = await page.evaluate(
+    ({ allowed, max }) => {
+      const ms = (time: string) => parseFloat(time) * (time.trim().endsWith('ms') ? 1 : 1000);
+      const list = (value: string) => value.split(',');
+      // A shorter delay or iteration list repeats to match the duration list (CSS Animations).
+      const totals = (durations: string, delays: string, iterations?: string) => {
+        const d = list(durations);
+        const del = list(delays);
+        const it = iterations === undefined ? ['1'] : list(iterations);
+        return d.map((dur, i) => {
+          const count = it[i % it.length]?.trim() ?? '1';
+          const times = count === 'infinite' ? Infinity : parseFloat(count);
+          return ms(del[i % del.length] ?? '0s') + ms(dur) * times;
+        });
+      };
+      const describe = (el: Element) => {
+        const tag = el.tagName.toLowerCase();
+        const cls = typeof el.className === 'string' ? el.className.trim().split(/\s+/)[0] : '';
+        const text = (el.textContent ?? '').trim().replace(/\s+/g, ' ').slice(0, 30);
+        return `${cls ? `${tag}.${cls}` : tag} "${text}"`;
+      };
+      const failures: string[] = [];
+      let moving = 0;
+      for (const el of document.querySelectorAll('*')) {
+        const style = getComputedStyle(el);
+        const animated = style.animationName.split(',').some((n) => n.trim() !== 'none');
+        const animation = animated
+          ? totals(style.animationDuration, style.animationDelay, style.animationIterationCount)
+          : [];
+        const transitioned = list(style.transitionDuration).some((d) => ms(d) > 0);
+        const transition = transitioned
+          ? totals(style.transitionDuration, style.transitionDelay)
+          : [];
+        if (!animated && !transitioned) continue;
+        if (!el.matches(allowed)) {
+          if (animated) failures.push(`- ${describe(el)}: animation ${style.animationName}`);
+          if (transitioned) {
+            failures.push(`- ${describe(el)}: transition ${style.transitionProperty}`);
+          }
+          continue;
+        }
+        moving += 1;
+        const longest = Math.max(...animation, ...transition);
+        if (longest > max) {
+          failures.push(`- ${describe(el)}: ${longest} ms is over ${max} ms`);
+        }
+      }
+      for (const a of document.getAnimations()) {
+        const target = a.effect instanceof KeyframeEffect ? a.effect.target : null;
+        if (target && !target.matches(allowed)) {
+          failures.push(`- ${describe(target)}: running animation`);
+        }
+      }
+      return { failures, moving };
+    },
+    { allowed: MOTION_ALLOWED, max: MAX_MOTION_MS },
+  );
+  if (failures.length > 0) {
+    throw new Error([`Motion on ${label}:`, ...failures].join('\n'));
+  }
+  await finishAnimations(page);
+  return moving;
+}

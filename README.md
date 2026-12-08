@@ -315,6 +315,10 @@ stack. No web fonts are loaded or bundled. All colours are tokens in the single 
 `src/ui/app.css`; every other rule (and `src/ui/DeckChart.tsx`) uses them only through `var(--…)`, which
 `src/ui/palette.acceptance.test.tsx` enforces along with WCAG AA contrast for the text, badge and chart pairs.
 
+Motion is kept short: a dealt card's hole cards and the answer feedback fade in for 150 ms (at most 200 ms, the
+`--motion-duration` token in `src/ui/app.css`), and nothing else animates. With reduced motion turned on in the
+system settings, both appear instantly. The shared layout sweep fails on any other motion.
+
 `src/ui/__snapshots__/home.html` is the approved Home snapshot: first-run Home with the app.css rules that apply to
 it. After a deliberate change to Home or those rules, update it with `npx vitest run src/ui/palette -u`, then open
 the file at 375 × 667 and 1280 × 800 and re-approve it before merging. CI never writes snapshots, so a stale file

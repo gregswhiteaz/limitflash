@@ -40,6 +40,7 @@ import {
   expectDrillCardFits,
   expectInView,
   expectNoHorizontalScroll,
+  expectOnlyDrillMotion,
   expectOnlyOrigin,
   expectTouchTargets,
   expectTouchTargetsOnScreens,
@@ -2949,6 +2950,7 @@ for (const state of SWEEP_STATES) {
     const origins = recordRequestOrigins(page);
     await state.open(page);
     expectOnlyOrigin(origins, new URL(page.url()).origin, state.name);
+    await expectOnlyDrillMotion(page, state.name);
     try {
       await expectNoAxeViolations(page);
     } catch (error) {
@@ -3007,6 +3009,98 @@ test('touch-target check fails on a 40 x 40 button, names it and skips hidden co
     '<button style="width:44px;height:44px;padding:0">Go</button><button hidden>Hidden</button>',
   );
   await expectTouchTargets(page, 'probe');
+});
+
+// TASK-6.9 AC#1, AC#2 (REQ-050.4): a dealt card's hole cards and the feedback fade in for at most 200 ms by default,
+// and have no animation or transition at all under reduced motion.
+test('motion: dealt cards and feedback fade within 200 ms, and not at all under reduced motion', async ({
+  browser,
+}) => {
+  skipOutsideProbeProjects();
+  const drills = [
+    { link: 'Basic drill', answer: (page: Page) => page.getByRole('button', { name: 'Premium' }) },
+    {
+      link: 'Advanced drill',
+      answer: (page: Page) =>
+        page.getByRole('group', { name: 'Your action' }).getByRole('button').first(),
+    },
+  ];
+  const motionOf = (page: Page, selector: string) =>
+    page.locator(selector).evaluateAll((all) => {
+      const ms = (time: string) => parseFloat(time) * (time.trim().endsWith('ms') ? 1 : 1000);
+      const sum = (delays: string, durations: string) =>
+        durations.split(',').map((d, i) => ms(delays.split(',')[i] ?? '0s') + ms(d));
+      return {
+        animations: document.getAnimations().length,
+        elements: all.map((el) => {
+          const s = getComputedStyle(el);
+          return {
+            name: s.animationName,
+            animation: Math.max(...sum(s.animationDelay, s.animationDuration)),
+            transition: Math.max(...sum(s.transitionDelay, s.transitionDuration)),
+            times: [s.animationDelay, s.animationDuration, s.transitionDelay, s.transitionDuration],
+          };
+        }),
+      };
+    });
+
+  for (const reducedMotion of ['no-preference', 'reduce'] as const) {
+    for (const drill of drills) {
+      // A fresh context per drill: an unfinished deck would put the discard prompt in front of the next drill.
+      const context = await browser.newContext({ reducedMotion });
+      try {
+        const page = await context.newPage();
+        await page.goto('/');
+        await page.getByRole('link', { name: drill.link }).click();
+        for (const step of ['first card', 'after Continue']) {
+          await expect(drill.answer(page)).toBeVisible();
+          for (const moment of ['dealt', 'answered'] as const) {
+            if (moment === 'answered') {
+              await drill.answer(page).click();
+              await expect(page.getByRole('button', { name: 'Continue' })).toBeVisible();
+            }
+            const label = `${reducedMotion}: ${drill.link} ${step}, ${moment}`;
+            const { animations, elements } = await motionOf(
+              page,
+              moment === 'dealt' ? '.hole-cards > li' : '.feedback',
+            );
+            expect(elements.length, label).toBeGreaterThan(0);
+            for (const el of elements) {
+              if (reducedMotion === 'reduce') {
+                expect(el.name, label).toBe('none');
+                expect(el.times, label).toEqual(['0s', '0s', '0s', '0s']);
+              } else {
+                expect(el.name, label).not.toBe('none');
+                expect(el.animation, label).toBeGreaterThan(0);
+                expect(el.animation, label).toBeLessThanOrEqual(200);
+                expect(el.transition, label).toBe(0);
+              }
+            }
+            if (reducedMotion === 'reduce') expect(animations, label).toBe(0);
+          }
+          await page.getByRole('button', { name: 'Continue' }).click();
+        }
+      } finally {
+        await context.close();
+      }
+    }
+  }
+});
+
+test('motion check fails on motion outside the drill card and feedback and on motion over 200 ms', async ({
+  page,
+}) => {
+  skipOutsideProbeProjects();
+
+  await page.setContent('<button style="transition: opacity 1s">Go</button>');
+  await expect(expectOnlyDrillMotion(page, 'probe')).rejects.toThrow('Motion on probe:');
+  await expect(expectOnlyDrillMotion(page, 'probe')).rejects.toThrow('button "Go"');
+
+  await page.setContent('<section class="feedback" style="animation: x 300ms">Fb</section>');
+  await expect(expectOnlyDrillMotion(page, 'probe')).rejects.toThrow('300');
+
+  await page.setContent('<p>Ok</p>');
+  expect(await expectOnlyDrillMotion(page, 'probe')).toBe(0);
 });
 
 test('drill-card check fails on a page taller than 375 x 667 and passes when it fits', async ({
