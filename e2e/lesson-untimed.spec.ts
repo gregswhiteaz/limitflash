@@ -58,6 +58,8 @@ test('with a 3 s timer a lesson 5 card left 5 s is still answerable and the next
     expect(r).toMatchObject({ mode: 'lesson', lessonId: 'lesson-5', timedOut: false });
 
   await page.getByRole('link', { name: 'Back to Home' }).click();
+  // Freeze the page clock so the first whole-second tick can't race the countdown assertion on a slow runner.
+  await page.clock.pauseAt((await page.evaluate(() => Date.now())) + 1000);
   await page.getByRole('link', { name: 'Basic drill' }).click();
   await expect(page.getByRole('timer')).toHaveText('3 s left');
 });

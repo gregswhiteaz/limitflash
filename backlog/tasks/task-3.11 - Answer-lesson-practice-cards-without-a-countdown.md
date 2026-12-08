@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T11:52:00Z'
+updated_date: '2026-12-08T11:56:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -72,4 +72,6 @@ Full spec: doit/TASK-3.11/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Autopilot: no ask items (tests-only story).
+
+Build: tests only — jsdom acceptance (lesson 1 no countdown after 5 s; lesson 3 five records none timed out) and one e2e (lesson 5 left 5 s still answerable; next Basic drill counts down). Mutation check: wiring a countdown into useLessonRun fails both acceptance tests. Gate PASS.
 <!-- SECTION:NOTES:END -->

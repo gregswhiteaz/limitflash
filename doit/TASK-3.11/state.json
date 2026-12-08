@@ -4,22 +4,22 @@
   "branch": "doit/TASK-3.11",
   "base_commit": "106bdce4df8c8b286fed3100007c95bc97746f08",
   "started": "2026-12-08T04:50:08",
-  "review_round": 0,
+  "review_round": 1,
   "judge_round": 0,
   "sendbacks": 0,
-  "gate_runs": 2,
+  "gate_runs": 3,
   "questions": 0,
   "assumptions": 0,
   "escalations": 0,
   "item_failures": {},
   "locked_tests": {
-    "e2e/lesson-untimed.spec.ts": "dd2690de7c37c8eec17b7a9e81568fca800eccecce821a246e2daef54162054f",
+    "e2e/lesson-untimed.spec.ts": "17374bd4f276a7d18ff34fb2eba8bb190f2b5478ceb20d09a575f0faca67c618",
     "src/ui/lesson-untimed.acceptance.test.tsx": "857d9101648abe7be89e30ae653df5f9b2e07e28a1149152faf96337bad2fa66"
   },
   "test_snapshot": {
     "e2e/lesson-untimed.spec.ts": {
-      "sha": "dd2690de7c37c8eec17b7a9e81568fca800eccecce821a246e2daef54162054f",
-      "asserts": 17,
+      "sha": "17374bd4f276a7d18ff34fb2eba8bb190f2b5478ceb20d09a575f0faca67c618",
+      "asserts": 18,
       "skips": 0
     },
     "src/ui/lesson-untimed.acceptance.test.tsx": {
@@ -1253,7 +1253,18 @@
       "skips": 0
     }
   },
-  "history": [],
+  "history": [
+    {
+      "t": "2026-12-08T04:56:57",
+      "event": "unlock",
+      "file": "e2e/lesson-untimed.spec.ts",
+      "reason": "review r1 NIT: pause the page clock before the final countdown assertion so a 1 s tick can't race it on a slow runner; no assertion changed"
+    }
+  ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-3.11",
-  "spec_sha256": "017d2e14c7b3a0233922e5ddca2772bd45e21b29ba53b189e5bc5e5902930064"
+  "spec_sha256": "017d2e14c7b3a0233922e5ddca2772bd45e21b29ba53b189e5bc5e5902930064",
+  "relock_pending": [],
+  "review_findings": {
+    "1": 0
+  }
 }
