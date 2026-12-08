@@ -1,7 +1,7 @@
 ---
 id: TASK-10.1
 title: Start a Focus drill dealt only from my chosen seat group and level
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
@@ -19,6 +19,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-96
 parent_task_id: TASK-10
 priority: high
 type: feature
@@ -82,4 +83,12 @@ Full spec: doit/TASK-10.1/spec.md
 Autopilot: Q-1..Q-5 auto-accepted (recommended), see doit/TASK-10.1/qa.md.
 
 Build: Start button (disabled when no dealable spot), Focus card/feedback stream on the existing dealer filter, focus records (deckId focus-<startedAt>-<seed>), 10k-deal acceptance tests, three sweep states incl. AC#1 journey. Fit 375x667: chooser 550.9, card <=594.9, feedback 559.4. Gate PASS.
+
+Follow-ups: none created (owned by TASK-9.11, TASK-10.6, TASK-7.12; failed-save unit test below the value bar, behaviour verified by the judge).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Focus chooser now has a Start button that runs a drill dealt only from the chosen seat group and level, storing each answer with mode focus. Verified by 10,000-deal acceptance tests, happy-dom tests, e2e Late+Level 2 (12 cards all CO/BTN limpers), layout sweep at 375x667, green CI; judge PASS round 1, reviews 0 blocking. Review assumptions A-1..A-6 (no route, no unlock notice, background save, no storage outside gate). Risks: Focus answers do not yet count toward mastery or rank (TASK-9.11); disabled Start for no-spot combos is a stopgap until TASK-10.6; deckId format noted on TASK-7.12.
+<!-- SECTION:FINAL_SUMMARY:END -->
