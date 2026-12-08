@@ -1,0 +1,12 @@
+{"reviewer":"code","round":1,
+ "rubric":[
+  {"item":"SPEC-01..11 correctness","result":"pass"},
+  {"item":"SPEC-01..11,15 test strength","result":"pass"},
+  {"item":"SPEC-12 sweep (additive only: 164 added, 0 removed)","result":"pass"},
+  {"item":"scope","result":"pass"},
+  {"item":"concision","result":"pass"},
+  {"item":"clarity","result":"pass"}],
+ "findings":[
+  {"fingerprint":"src/ui/answer-timer.acceptance.test.tsx:spec-10-progress-1-of-11","severity":"NIT","file":"src/ui/answer-timer.acceptance.test.tsx","line":390,"issue":"SPEC-10 says '1 / 10' after a Basic time-out; the test asserts '1 / 11' because the existing retry rule adds a retry card for a Wrong answer. Deviation is sound: it follows existing behaviour and TASK-7.16 owns the retry check for time-outs.","evidence":"deck-run.ts answer() calls addRetry(..., isWrong(answered), ...) before show.","fix":"Fix the SPEC-10 wording in the spec (or leave it); no code change."},
+  {"fingerprint":"src/ui/countdown.ts:redundant-latest-ref-effect","severity":"NIT","file":"src/ui/countdown.ts","line":37,"issue":"The no-deps effect that refreshes the latest onZero/startedAt refs runs on every render; it is correct and needed, so this is only a readability note.","evidence":"Effect order puts it before the countdown effect, so startedAt is read after deck-run's shownAt effect.","fix":"None needed."}],
+ "summary":"No blockers or majors. Checked: the countdown effect clears its timer on stop (locked or ended), card change and unmount, and onZero is guarded per card by firedFor. Each tick recomputes from clock.now() and schedules to the next whole-second boundary, so it does not drift. timerMs(off) is null, so no timer is scheduled. Lesson practice does not use useDeckRun, so it is never timed. The taken ref is set synchronously in answer() and reset in next(), so click, key and time-out race to exactly one answer, including during the pending store write. The keys after a time-out are covered. Resume reads the current setting, as the spec intends (A-1). The deck-run effect that sets shownAt runs before the countdown effect that reads it. The 1 / 11 deviation is judged sound. The gate passed (fix-3). The tests assert specified values (record fields, timer text, record counts, pending clock timers) and would fail on a broken implementation. The line budget overrun is mostly tests."}

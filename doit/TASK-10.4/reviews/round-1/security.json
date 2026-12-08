@@ -1,0 +1,1 @@
+{"skipped": true, "reason": "UI timer logic; answer records go through the existing store write path with constant TIME_OUT_ANSWER; no new storage format, network, URL parsing or HTML strings", "findings": []}

@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T11:04:00Z'
+updated_date: '2026-12-08T11:17:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -89,4 +89,6 @@ AC added from TASK-6.8 Q-2 follow-up: the timed-out feedback views exist; this s
 From TASK-6.8 review NIT: pass TIME_OUT_GRADE (answer-record.ts) as AdvancedFeedback's grade when wiring the time-out.
 
 Autopilot: Q-1, Q-2 auto-accepted (recommended), see doit/TASK-10.4/qa.md.
+
+Build: deadline-based countdown ('N s left' on the progress line, role=timer, 0 px); timer read at deck start; per-card taken ref (first of click/key/time-out wins); time-out answers TIME_OUT_ANSWER with TIME_OUT_GRADE (fixes AdvancedDeck gradeAdvanced RangeError); one e2e (Playwright clock, Chromium+WebKit); 3 sweep states. Gate PASS. Recorded deviation: SPEC-10 expected progress '1 / 10' after a time-out, but a time-out is Wrong and the existing retry rule adds a retry card, so it reads '1 / 11' (spec §7 agrees); app behaviour unchanged.
 <!-- SECTION:NOTES:END -->
