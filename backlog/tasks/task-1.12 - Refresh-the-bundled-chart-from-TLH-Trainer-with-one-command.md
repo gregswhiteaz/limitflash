@@ -1,11 +1,11 @@
 ---
 id: TASK-1.12
 title: Refresh the bundled chart from TLH Trainer with one command
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T13:39:00Z'
+updated_date: '2026-12-08T13:40:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -16,6 +16,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-121
 parent_task_id: TASK-1
 priority: low
 type: feature
@@ -81,3 +82,9 @@ Autopilot: Q-1 auto-accepted (recommended), see doit/TASK-1.12/qa.md.
 
 Build: tools/chart/refresh.ts + resolve-ts.js; npm run chart:refresh (validates with parseChart in memory, temp-then-rename, restores chart if manifest rename fails, writes only its own chart folder); tooling test in temp dirs; chart.test.ts skip-rule test now has invalid X in skipped rows (fails if either skip return is removed); README. Real chart/manifest untouched. Gate PASS.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added npm run chart:refresh -- <path>, which validates TLH's full-ring.json (JSON.parse, then parseChart) and atomically rewrites the bundled chart and manifest, restoring on failure. Verified: judge r1 PASS (real command in a temp project copy, mutation check for AC#4), tooling test, branch CI green. Also hardened the chart.test.ts skip-rule test. Review assumptions A-1 to A-6. Risks: no test for restore after a failed manifest rename; symlinked sources are followed; a changed chart fails npm test until the SHA and expected.tsv are updated by hand (Q-1, deliberate); line budget 382 vs 300.
+<!-- SECTION:FINAL_SUMMARY:END -->
