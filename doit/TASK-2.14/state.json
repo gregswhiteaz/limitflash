@@ -4,20 +4,20 @@
   "branch": "doit/TASK-2.14",
   "base_commit": "1205ef13a23ad68f1cc1e52c1be6596d0037aebc",
   "started": "2026-12-07T23:23:15",
-  "review_round": 0,
+  "review_round": 1,
   "judge_round": 0,
   "sendbacks": 0,
-  "gate_runs": 2,
+  "gate_runs": 5,
   "questions": 0,
   "assumptions": 0,
   "escalations": 0,
   "item_failures": {},
   "locked_tests": {
-    "tests/docs.acceptance.test.ts": "8c3daddcd6b896e013613aaff606d9cda1bc3c6bb22fd44094b70dbcbf6dbabe"
+    "tests/docs.acceptance.test.ts": "a41e804a238a75c22b98a8e4a71927b5723debe5dcc07d854def3a6c09ab33b4"
   },
   "test_snapshot": {
     "tests/docs.acceptance.test.ts": {
-      "sha": "8c3daddcd6b896e013613aaff606d9cda1bc3c6bb22fd44094b70dbcbf6dbabe",
+      "sha": "a41e804a238a75c22b98a8e4a71927b5723debe5dcc07d854def3a6c09ab33b4",
       "asserts": 9,
       "skips": 0
     },
@@ -1157,7 +1157,18 @@
       "skips": 0
     }
   },
-  "history": [],
+  "history": [
+    {
+      "t": "2026-12-07T23:30:31",
+      "event": "unlock",
+      "file": "tests/docs.acceptance.test.ts",
+      "reason": "Review r1 MINOR: strengthen the Chrome install needle so it cannot match the section heading (strengthen only)"
+    }
+  ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-2.14",
-  "spec_sha256": "617591f6c14f6e44787cab83f4953e331089ffa0aaff1c663a0492648a347fda"
+  "spec_sha256": "617591f6c14f6e44787cab83f4953e331089ffa0aaff1c663a0492648a347fda",
+  "relock_pending": [],
+  "review_findings": {
+    "1": 0
+  }
 }

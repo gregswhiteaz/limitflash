@@ -1,0 +1,1 @@
+{"skipped": true, "reason": "docs, LICENSE and a docs test; package.json/package-lock.json change is one metadata line (license: UNLICENSED), no dependency change (orchestrator checked the lockfile diff)", "findings": []}

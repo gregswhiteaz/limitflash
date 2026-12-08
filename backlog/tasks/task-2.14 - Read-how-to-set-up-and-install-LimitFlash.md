@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T06:25:00Z'
+updated_date: '2026-12-08T06:27:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -71,4 +71,6 @@ Full spec: doit/TASK-2.14/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Autopilot: Q-1, Q-2 auto-accepted (recommended), see doit/TASK-2.14/qa.md. LICENSE holder 'GS White' flagged for user confirmation.
+
+Build: LICENSE, README Install the app section, tests/docs.acceptance.test.ts, license UNLICENSED in package.json/lock. Gate PASS.
 <!-- SECTION:NOTES:END -->

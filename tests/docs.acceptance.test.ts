@@ -35,7 +35,7 @@ it('README has setup and the Mac and iPhone install steps', () => {
   for (const text of [
     'https://gregswhiteaz.github.io/limitflash/',
     'Mac, Chrome',
-    'Install',
+    'click Install in the address bar',
     'Mac, Safari',
     'File > Add to Dock',
     'iPhone, Safari',
