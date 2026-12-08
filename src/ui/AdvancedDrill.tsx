@@ -3,8 +3,9 @@ import { ANSWER_NAMES, chartAnswerText, legalAnswers, type Answer } from '../cor
 import { readCell } from '../core/chart/full-ring';
 import type { DealtAdvancedCard } from '../core/deal/advanced-card';
 import { dealLevelCard } from '../core/deal/level-deal';
-import { buildAdvancedDeck, type AdvancedDeckCard } from '../core/deck/deck';
+import { buildAdvancedDeck, buildFocusDeck, type AdvancedDeckCard } from '../core/deck/deck';
 import type { ResumableDeck } from '../core/deck/resume';
+import type { FocusFilter } from '../core/focus/focus-filter';
 import { gradeAdvanced, type Grade } from '../core/grade/grade';
 import { levelUnlockedText, levelUnlocks, unlockedLevels, type Level } from '../core/level/level';
 import { actionLine } from '../core/prior-action/action-line';
@@ -145,6 +146,8 @@ export interface AdvancedDrillProps {
 }
 
 type AdvancedResume = Extract<ResumableDeck, { readonly mode: 'advanced' }>;
+/** A stored Advanced or Focus deck to continue. */
+type DeckResume = Extract<ResumableDeck, { readonly mode: 'advanced' | 'focus' }>;
 
 /** With `seed` or `card` (test hooks): the seeded one-card stream, storing nothing. Otherwise (the route): a stored
  *  deck of the Settings deck size from the unlocked levels (TASK-7.15 D-5, TASK-7.13). */
@@ -163,17 +166,20 @@ export function AdvancedDrill({
   );
 }
 
-/** Consecutive decks of one screen: "Another deck" remounts the deck on the shared write chain (TASK-7.4 D-3, D-4). */
-function AdvancedDecks({
+/** Consecutive decks of one screen: "Another deck" remounts the deck on the shared write chain (TASK-7.4 D-3, D-4).
+ *  With `filter`, every deck is a Focus deck of that filter (TASK-7.12 D-1). */
+export function AdvancedDecks({
   seeds,
   onAnswered,
   deckSize,
   resume,
+  filter,
 }: {
   readonly seeds: () => number;
   readonly onAnswered?: (answered: AdvancedAnswered) => void;
   readonly deckSize?: DeckSize;
-  readonly resume?: AdvancedResume;
+  readonly resume?: DeckResume;
+  readonly filter?: FocusFilter;
 }): JSX.Element {
   const [deckNo, setDeckNo] = useState(0);
   const chain = useRef(Promise.resolve());
@@ -185,6 +191,7 @@ function AdvancedDecks({
           seeds={seeds}
           onAnswered={onAnswered}
           deckSize={deckSize}
+          filter={filter}
           resume={deckNo === 0 ? resume : undefined}
           guardFirst={discarded && deckNo === 0}
           chain={chain}
@@ -199,6 +206,7 @@ function AdvancedDeck({
   seeds,
   onAnswered,
   deckSize,
+  filter,
   resume,
   guardFirst,
   chain,
@@ -207,7 +215,8 @@ function AdvancedDeck({
   readonly seeds: () => number;
   readonly onAnswered?: (answered: AdvancedAnswered) => void;
   readonly deckSize?: DeckSize;
-  readonly resume?: AdvancedResume;
+  readonly filter?: FocusFilter;
+  readonly resume?: DeckResume;
   /** Guard card 1's answers against the tap on "Yes, discard it" (TASK-7.9 A-4). */
   readonly guardFirst: boolean;
   readonly chain: RefObject<Promise<void>>;
@@ -215,16 +224,14 @@ function AdvancedDeck({
 }): JSX.Element {
   const answers = useContext(StoredAnswersContext);
   const { schedules } = useContext(StoredProgressContext);
+  const mode = filter === undefined ? 'advanced' : 'focus';
   const run = useDeckRun<AdvancedDeckCard, Answer>({
-    mode: 'advanced',
-    build: (seed, now, size) =>
-      buildAdvancedDeck({
-        size,
-        schedules,
-        unlocked: unlockedLevels(answers),
-        now,
-        seed,
-      }),
+    mode,
+    filter,
+    build: (seed, now, size) => {
+      const options = { size, schedules, unlocked: unlockedLevels(answers), now, seed };
+      return filter === undefined ? buildAdvancedDeck(options) : buildFocusDeck(options, filter);
+    },
     seeds,
     deckSize,
     chain,
@@ -239,7 +246,7 @@ function AdvancedDeck({
 
   const answer = (a: Answer): void => {
     const record = buildAnswerRecord({
-      mode: 'advanced',
+      mode,
       hand: shown.hand,
       cards: shown.cards,
       spot: shown.spot,
@@ -273,7 +280,7 @@ function AdvancedDeck({
   }
   return (
     <>
-      <h1>Advanced drill</h1>
+      <h1>{mode === 'advanced' ? 'Advanced drill' : 'Focus drill'}</h1>
       <DeckProgress answered={run.answered} total={run.total} />
       <EndDeck onEnd={run.end} />
       <AdvancedCardView

@@ -12,6 +12,7 @@ import { addRetry, isWrong, playedCards, type DeckRetry } from '../core/deck/ret
 import { rankChanges, type RankStep } from '../core/rank/rank';
 import type { AnswerRecord } from '../core/record/answer-record';
 import { cardKey, scheduleAnswer } from '../core/schedule/schedule';
+import type { FocusFilter } from '../core/focus/focus-filter';
 import type { DeckSize } from '../core/settings/settings';
 import type { ProgressStore, StoredValue } from '../storage/progress-store';
 import { storeSchedule } from '../storage/store-answer';
@@ -52,6 +53,8 @@ export function discardDeck(
  */
 export function useDeckRun<C extends BasicDeckCard | AdvancedDeckCard, P>(options: {
   readonly mode: DeckMode;
+  /** A Focus deck's filter, stored on its record (TASK-7.12); required for mode 'focus' only. */
+  readonly filter?: FocusFilter;
   /** Builds a deck from the current session state; called once per deck, never in a state updater. */
   readonly build: (seed: number, now: number, size: DeckSize) => readonly C[];
   readonly seeds: () => number;
@@ -88,7 +91,7 @@ export function useDeckRun<C extends BasicDeckCard | AdvancedDeckCard, P>(option
   readonly rankChanges: readonly RankStep[];
 } {
   const { deckSize: chosen } = useSettings();
-  const { mode, build, seeds, deckSize = chosen, resume } = options;
+  const { mode, filter, build, seeds, deckSize = chosen, resume } = options;
   const { store, schedules, recordAnswer, noteDeck, recordDeck, bestAfter } =
     useContext(StoredProgressContext);
   const session = useContext(StoredAnswersContext);
@@ -96,7 +99,7 @@ export function useDeckRun<C extends BasicDeckCard | AdvancedDeckCard, P>(option
     const seed = seeds();
     const now = Date.now();
     return {
-      record: startDeckRecord(mode, deckSize, now, seed),
+      record: startDeckRecord(mode, deckSize, now, seed, filter),
       cards: build(seed, now, deckSize),
       seed,
       resumed: false,

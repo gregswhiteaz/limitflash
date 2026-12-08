@@ -8,9 +8,12 @@ import { cardKey } from '../schedule/schedule';
 import {
   buildAdvancedDeck,
   buildBasicDeck,
+  buildFocusDeck,
   type AdvancedDeckCard,
   type BasicDeckCard,
 } from './deck';
+import { DEFAULT_FOCUS_FILTER } from '../focus/focus-filter';
+import { isDeckRecord } from './deck-history';
 import { startDeckRecord, unfinishedDeckOf, type DeckRecord } from './deck-record';
 import {
   cardsLeft,
@@ -140,7 +143,8 @@ const INVALID: readonly [string, (slot: Json, record: Json) => void][] = [
   ['extra slot key', (slot) => Object.assign(slot, { extra: 1 })],
   ['missing slot key', (slot) => delete slot.position],
   ['schemaVersion 2', (slot) => Object.assign(slot, { schemaVersion: 2 })],
-  ['unknown mode', (slot) => Object.assign(slot, { mode: 'focus' })],
+  ['mode of another record', (slot) => Object.assign(slot, { mode: 'focus' })],
+  ['unknown mode', (slot) => Object.assign(slot, { mode: 'lesson' })],
   ['malformed deck id', (slot) => Object.assign(slot, { deckId: 'deck-x-1' })],
   [
     'seed above MAX_SEED',
@@ -369,4 +373,44 @@ it('unfinishedDeckText names the mode and the cards left, retries included, sing
   const retries = addRetry(cards, [], 0, true, S);
   const advanced = resumableOf(record, S, cards, retries, 20) as ResumableDeck;
   expect(unfinishedDeckText(advanced)).toBe('Advanced · 1 card left');
+});
+
+// TASK-7.12 SPEC-08: Focus deck records and slots.
+it('a Focus slot round-trips through JSON with its filter, and only a Focus record has a filter', () => {
+  const filter = { group: 'late', level: 2 } as const;
+  const record = startDeckRecord('focus', 20, T, S, filter);
+  expect(record).toEqual({ ...startDeckRecord('advanced', 20, T, S), mode: 'focus', filter });
+  expect(() => startDeckRecord('focus', 20, T, 1)).toThrow(
+    new RangeError('focus deck needs a filter'),
+  );
+  expect(() => startDeckRecord('basic', 20, T, 1, DEFAULT_FOCUS_FILTER)).toThrow(
+    new RangeError('only a focus deck has a filter'),
+  );
+  expect(isDeckRecord(json(record))).toBe(true);
+  expect(isDeckRecord({ ...json(record), extra: 1 })).toBe(false);
+  const withoutFilter = json(record);
+  delete withoutFilter.filter;
+  expect(isDeckRecord(withoutFilter)).toBe(false);
+  expect(isDeckRecord({ ...json(startDeckRecord('basic', 20, T, S)), filter })).toBe(false);
+
+  const cards = buildFocusDeck(
+    { size: 20, schedules: new Map(), unlocked: [1, 2], now: T, seed: S },
+    filter,
+  );
+  const retries = addRetry(cards, [], 0, true, S);
+  const deck = resumableDeck(json(unfinishedDeckOf(record, cards, 20, retries)), [json(record)]);
+  expect(deck?.mode).toBe('focus');
+  const resumed = deck as Extract<ResumableDeck, { mode: 'focus' }>;
+  expect(resumed.record).toEqual(record);
+  expect(resumed.cards.map(withoutOrigin)).toEqual(cards.map(withoutOrigin));
+  expect(unfinishedDeckText(resumed)).toBe('Focus · 1 card left');
+
+  // A Focus slot needs a Focus record with a filter, and a Focus record needs a Focus slot.
+  const slot = json(unfinishedDeckOf(record, cards, 3));
+  expect(resumableDeck(slot, [withoutFilter])).toBeNull();
+  expect(resumableDeck({ ...slot, mode: 'advanced' }, [json(record)])).toBeNull();
+  expect(resumableDeck(slot, [{ ...json(record), filter: 'late' }])?.record.filter).toEqual(
+    DEFAULT_FOCUS_FILTER,
+  );
+  expect(error).toHaveBeenCalledTimes(2);
 });

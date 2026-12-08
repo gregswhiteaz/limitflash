@@ -191,13 +191,16 @@ hand", e.g. "AKs Raise, your hand". A tap on the grid does not continue. Lesson 
 Home's "Focus drill" entry, after Advanced drill, opens `#/focus` (`src/ui/FocusDrill.tsx`, choices in
 `src/core/focus/focus-filter.ts`). It offers a "Seat group" choice (Any, Early, Middle, Late, Blinds) and a
 "Level" choice (Any unlocked level, then Level 1 to Level 6) as radios that sit side by side and wrap. Every time
-the chooser opens, Any and Any unlocked level are selected; the choice is not saved. "Start" replaces the chooser
-with an endless stream of Advanced cards dealt only from the chosen seat group and level among the unlocked levels
-(`dealFocusCard`, the level dealer narrowed by `spotFilterOf`). Each answer shows the usual Advanced feedback and
-is stored in the background, with its card schedule, as an answer record with mode `focus` and deck id
-`focus-<startedAt>-<seed>`. Start is disabled, without a reason, for a choice with no dealable spot (a locked
-level, or e.g. Early with Level 6). Focus decks (size, progress, summary, resume) come with TASK-7.12, and
-disabled locked levels with reason text with TASK-10.6.
+the chooser opens, Any and Any unlocked level are selected; the choice is not saved. "Start" starts a Focus deck
+of the Settings deck size, played like an Advanced deck (progress, retries, End deck, the summary): due cards
+first, then new cards, then the soonest-due fill, all limited to the chosen seat group and level among the
+unlocked levels (`buildFocusDeck` in `src/core/deck/deck.ts`). If an unfinished deck is waiting, the "Discard the
+unfinished deck?" question comes after Start, before any card is dealt. Each answer is stored as an answer record
+with mode `focus`, and the deck record (deck id `deck-<startedAt>-<seed>`, as for other decks) has mode `focus`
+and the filter, e.g. `filter: { group: 'late', level: 2 }`. "Another deck" on the summary starts a new Focus
+deck with the same filter. A stored filter is checked when read back (`focusFilterFrom`): an unknown seat group
+or level reads as Any. Start is disabled, without a reason, for a choice with no dealable spot (a locked level,
+or e.g. Early with Level 6). Disabled locked levels with reason text come with TASK-10.6.
 
 Home's "Chart" entry opens `#/chart`, which shows the 13 × 13 chart grid for one spot (`src/ui/Chart.tsx`,
 `src/ui/ChartGrid.tsx`, model in `src/core/chart/chart-grid.ts`). A "Seat" picker lists the 9 seats and a
@@ -377,12 +380,14 @@ progress reset. `e2e/deck-storage.spec.ts` answers 3 cards, closes the page and 
 
 While the unfinished-deck slot holds a valid deck whose record is in-progress, with at least one answer and at
 least one card left, Home shows a "Resume deck" link above the activities, described by the deck's mode and the
-cards left ("Advanced · 15 cards left", retry cards added so far included). It opens `#/resume`, which continues
+cards left ("Advanced · 15 cards left" or "Focus · 17 cards left", retry cards added so far included). A Focus
+deck resumes with its filter. It opens `#/resume`, which continues
 the same deck from the stored card list, retries and position (nothing is re-dealt) with the next unanswered
 card; the progress count and the summary include the answers given before closing. Home updates as you play, so
 it is right after Back to Home without a relaunch. The slot and its deck record are checked field by field on
 launch (`resumableDeck` in `src/core/deck/resume.ts`); an invalid slot is ignored, logged once and left in place.
-Opening Basic or Advanced drill while Home offers "Resume deck" first asks "Discard the unfinished deck?" with
+Opening Basic or Advanced drill, or pressing Start on the Focus drill chooser, while Home offers "Resume deck"
+first asks "Discard the unfinished deck?" with
 the deck's mode and cards left, before any card is dealt. "Yes, discard it" stores that deck's record as
 `discarded` with its end time and no summary, keeps its answers (they still count toward levels and schedules) and
 starts the new deck, which replaces the slot. "No, keep it" returns to Home, which still offers "Resume deck". A

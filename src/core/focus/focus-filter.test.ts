@@ -1,5 +1,7 @@
 import { expect, it } from 'vitest';
-import { dealableSpots, dealLevelCard } from '../deal/level-deal';
+import { dealableSpots, dealLevelCard, inSpotFilter } from '../deal/level-deal';
+import { DRILLABLE_SPOTS } from '../deal/advanced-deal';
+import { buildAdvancedDeck, buildFocusDeck, type AdvancedDeckOptions } from '../deck/deck';
 import { LEVELS } from '../level/level';
 import { createRandom } from '../random/random';
 import {
@@ -7,6 +9,8 @@ import {
   dealFocusCard,
   FOCUS_GROUPS,
   FOCUS_LEVELS,
+  focusDeckFilter,
+  focusFilterFrom,
   focusGroupLabel,
   focusLevelLabel,
   hasFocusSpots,
@@ -61,5 +65,55 @@ it('spotFilterOf drops Any, hasFocusSpots matches dealableSpots and dealFocusCar
       dealFocusCard(createRandom(seed), [1, 2], { group: 'late', level: 2 }),
       `seed ${seed}`,
     ).toEqual(dealLevelCard(createRandom(seed), [1, 2], { group: 'late', level: 2 }));
+  }
+});
+
+it('focusFilterFrom keeps only known groups and levels and focusDeckFilter falls back to Any', () => {
+  const read = (json: string) => focusFilterFrom(JSON.parse(json));
+  expect(read('{"group":"__proto__","level":2}')).toEqual({ group: 'any', level: 2 });
+  expect(read('{"group":"Early","level":3}')).toEqual({ group: 'any', level: 3 });
+  expect(read('{"group":"late","level":"2"}')).toEqual({ group: 'late', level: 'any' });
+  expect(read('{"group":"constructor","level":"toString"}')).toEqual(DEFAULT_FOCUS_FILTER);
+  expect(read('{"group":"blinds","level":6}')).toEqual({ group: 'blinds', level: 6 });
+  expect(read('{"group":"any","level":"any"}')).toEqual(DEFAULT_FOCUS_FILTER);
+  expect(read('{}')).toEqual(DEFAULT_FOCUS_FILTER);
+  for (const value of [null, undefined, 'late', 2, ['late', 2], new Date(0)]) {
+    expect(focusFilterFrom(value), String(value)).toEqual(DEFAULT_FOCUS_FILTER);
+  }
+  // Only own properties are read.
+  expect(focusFilterFrom(Object.create({ group: 'late', level: 2 }) as unknown)).toEqual(
+    DEFAULT_FOCUS_FILTER,
+  );
+  for (const group of FOCUS_GROUPS) {
+    for (const level of FOCUS_LEVELS) {
+      expect(focusFilterFrom({ group, level })).toEqual({ group, level });
+    }
+  }
+
+  expect(focusDeckFilter([1], { group: 'any', level: 2 })).toEqual(DEFAULT_FOCUS_FILTER);
+  expect(focusDeckFilter([1], { group: 'late', level: 1 })).toEqual({ group: 'late', level: 1 });
+  expect(focusDeckFilter(LEVELS, { group: 'early', level: 6 })).toEqual(DEFAULT_FOCUS_FILTER);
+});
+
+it('inSpotFilter is the dealableSpots narrowing and buildFocusDeck with Any + Any is buildAdvancedDeck', () => {
+  for (const group of FOCUS_GROUPS) {
+    for (const level of FOCUS_LEVELS) {
+      const filter = spotFilterOf({ group, level });
+      expect(DRILLABLE_SPOTS.filter((spot) => inSpotFilter(spot, filter))).toEqual(
+        dealableSpots(LEVELS, filter),
+      );
+    }
+  }
+  for (let seed = 0; seed < 50; seed++) {
+    const options: AdvancedDeckOptions = {
+      size: 20,
+      schedules: new Map(),
+      unlocked: [1, 2, 3],
+      now: 0,
+      seed,
+    };
+    expect(buildFocusDeck(options, DEFAULT_FOCUS_FILTER), `seed ${seed}`).toEqual(
+      buildAdvancedDeck(options),
+    );
   }
 });

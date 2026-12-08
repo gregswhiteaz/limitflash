@@ -3,6 +3,7 @@
 
 import { makeCard, RANK_CHARS, SUIT_CHARS, type Card } from '../cards/cards';
 import { SEATS } from '../chart/chart';
+import { focusFilterFrom } from '../focus/focus-filter';
 import { ACTION_KINDS, type SeatAction } from '../prior-action/seat-action';
 import { MAX_SEED } from '../random/random';
 import { parseCardKey } from '../schedule/schedule';
@@ -20,8 +21,11 @@ interface Resumable<M extends DeckMode, C extends BasicDeckCard | AdvancedDeckCa
   readonly position: number;
 }
 
+/** A Focus deck's record carries its filter, read through focusFilterFrom (TASK-7.12 A-1). */
 export type ResumableDeck =
-  Resumable<'basic', BasicDeckCard> | Resumable<'advanced', AdvancedDeckCard>;
+  | Resumable<'basic', BasicDeckCard>
+  | Resumable<'advanced', AdvancedDeckCard>
+  | Resumable<'focus', AdvancedDeckCard>;
 
 const DECK_SIZES: readonly number[] = [10, 20, 30, 50];
 /** The longest stored prior action: the BB re-raise story (8 + 1 + up to 3 entries). */
@@ -91,6 +95,7 @@ function parseCard(value: unknown, keys: readonly string[], mode: DeckMode): Dec
 }
 
 const RECORD_KEYS = ['schemaVersion', 'id', 'mode', 'size', 'startedAt', 'endedAt', 'status'];
+const FOCUS_RECORD_KEYS = [...RECORD_KEYS, 'filter'];
 const SLOT_KEYS = ['schemaVersion', 'deckId', 'mode', 'cards', 'position', 'retries'];
 const CARD_KEYS = ['key', 'cards', 'prior'];
 const RETRY_KEYS = ['index', ...CARD_KEYS];
@@ -103,7 +108,7 @@ function parse(slot: unknown, decks: readonly unknown[]): ResumableDeck | null |
     return 'invalid';
   }
   const { mode, cards, retries, position } = slot;
-  if (mode !== 'basic' && mode !== 'advanced') return 'invalid';
+  if (mode !== 'basic' && mode !== 'advanced' && mode !== 'focus') return 'invalid';
   const id = typeof slot.deckId === 'string' ? DECK_ID.exec(slot.deckId) : null;
   const seed = Number(id?.[2]);
   if (id === null || seed > MAX_SEED) return 'invalid';
@@ -112,7 +117,7 @@ function parse(slot: unknown, decks: readonly unknown[]): ResumableDeck | null |
   const record = matching[0];
   if (
     matching.length !== 1 ||
-    !hasExactKeys(record, RECORD_KEYS) ||
+    !hasExactKeys(record, mode === 'focus' ? FOCUS_RECORD_KEYS : RECORD_KEYS) ||
     record.schemaVersion !== DECK_RECORD_VERSION ||
     record.mode !== mode ||
     typeof record.size !== 'number' ||
@@ -156,7 +161,9 @@ function parse(slot: unknown, decks: readonly unknown[]): ResumableDeck | null |
   if (position === 0 || position === total) return null;
   return {
     mode,
-    record: record as unknown as DeckRecord,
+    record: (mode === 'focus'
+      ? { ...record, filter: focusFilterFrom(record.filter) }
+      : record) as unknown as DeckRecord,
     seed,
     cards: base,
     retries: rebuilt,
@@ -190,7 +197,7 @@ export function cardsLeft(deck: ResumableDeck): number {
   return deck.cards.length + deck.retries.length - deck.position;
 }
 
-const MODE_WORDS = { basic: 'Basic', advanced: 'Advanced' } as const;
+const MODE_WORDS = { basic: 'Basic', advanced: 'Advanced', focus: 'Focus' } as const;
 
 /** The unfinished deck's mode and cards left, e.g. "Basic · 16 cards left" (Home's Resume deck and TASK-7.9). */
 export function unfinishedDeckText(deck: ResumableDeck): string {

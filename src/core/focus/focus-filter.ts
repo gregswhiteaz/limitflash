@@ -50,3 +50,22 @@ export function dealFocusCard(
 export function hasFocusSpots(unlocked: readonly Level[], filter: FocusFilter): boolean {
   return dealableSpots(unlocked, spotFilterOf(filter)).length > 0;
 }
+
+const ownValue = (value: object, key: string): unknown =>
+  Object.hasOwn(value, key) ? (value as Record<string, unknown>)[key] : undefined;
+
+/** A stored filter, validated (TASK-7.12 A-1): an unknown group or level reads as 'any', and a value that is not a
+ *  plain object as DEFAULT_FOCUS_FILTER. Only compares against the fixed lists; never throws. */
+export function focusFilterFrom(value: unknown): FocusFilter {
+  if (Object.prototype.toString.call(value) !== '[object Object]') return DEFAULT_FOCUS_FILTER;
+  const stored = value as object;
+  return {
+    group: FOCUS_GROUPS.find((g) => g === ownValue(stored, 'group')) ?? 'any',
+    level: FOCUS_LEVELS.find((l) => l === ownValue(stored, 'level')) ?? 'any',
+  };
+}
+
+/** The filter a new Focus deck uses: `filter`, or Any + Any unlocked level when it has no dealable spot (A-4). */
+export function focusDeckFilter(unlocked: readonly Level[], filter: FocusFilter): FocusFilter {
+  return hasFocusSpots(unlocked, filter) ? filter : DEFAULT_FOCUS_FILTER;
+}

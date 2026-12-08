@@ -2,14 +2,14 @@
 
 import { formatCard } from '../cards/cards';
 import type { Seat } from '../chart/chart';
+import type { FocusFilter } from '../focus/focus-filter';
 import type { ActionKind } from '../prior-action/seat-action';
 import type { AdvancedDeckCard, BasicDeckCard } from './deck';
 import type { DeckRetry } from './retry';
 
 export const DECK_RECORD_VERSION = 1;
 
-/** 'focus' is added by TASK-7.12. */
-export type DeckMode = 'basic' | 'advanced';
+export type DeckMode = 'basic' | 'advanced' | 'focus';
 export type DeckStatus = 'in-progress' | 'finished' | 'discarded';
 
 export interface DeckRecord {
@@ -22,6 +22,8 @@ export interface DeckRecord {
   /** Epoch ms; null until the deck ends (TASK-7.4). */
   readonly endedAt: number | null;
   readonly status: DeckStatus;
+  /** The Focus choice; present exactly when mode is 'focus' (TASK-7.12 Q-1). */
+  readonly filter?: FocusFilter;
 }
 
 /** One deck card as the slot keeps it: its card key, the two card codes and (Advanced) the prior action. */
@@ -51,13 +53,19 @@ export function deckId(startedAt: number, seed: number): string {
   return `deck-${String(startedAt)}-${String(seed)}`;
 }
 
-/** A new deck's record: in progress, no end time. */
+/** A new deck's record: in progress, no end time. A Focus deck needs `filter`; no other mode takes one
+ *  (RangeError). */
 export function startDeckRecord(
   mode: DeckMode,
   size: number,
   startedAt: number,
   seed: number,
+  filter?: FocusFilter,
 ): DeckRecord {
+  if (mode === 'focus' && filter === undefined) throw new RangeError('focus deck needs a filter');
+  if (mode !== 'focus' && filter !== undefined) {
+    throw new RangeError('only a focus deck has a filter');
+  }
   return {
     schemaVersion: DECK_RECORD_VERSION,
     id: deckId(startedAt, seed),
@@ -66,6 +74,7 @@ export function startDeckRecord(
     startedAt,
     endedAt: null,
     status: 'in-progress',
+    ...(filter === undefined ? {} : { filter: { group: filter.group, level: filter.level } }),
   };
 }
 

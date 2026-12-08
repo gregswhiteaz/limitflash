@@ -395,6 +395,11 @@ button:disabled {
   margin: 0;
 }
 
+/* The progress line sits close under its heading, so a Focus deck card fits 375 x 667 (TASK-7.12). */
+h1:has(+ .deck-progress) {
+  margin-bottom: 4px;
+}
+
 /* Deck summary (TASK-7.4): the figures, then the actions above the Wrong list so they need no scrolling. */
 .deck-summary {
   display: grid;

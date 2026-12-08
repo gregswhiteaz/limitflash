@@ -1,36 +1,49 @@
-import { useContext, useEffect, useRef, useState, type JSX } from 'react';
-import type { Answer } from '../core/answer/answer';
+import { useContext, useState, type JSX } from 'react';
+import type { ResumableDeck } from '../core/deck/resume';
 import {
-  dealFocusCard,
   DEFAULT_FOCUS_FILTER,
   FOCUS_GROUPS,
   FOCUS_LEVELS,
+  focusDeckFilter,
   focusGroupLabel,
   focusLevelLabel,
   hasFocusSpots,
   type FocusFilter,
 } from '../core/focus/focus-filter';
-import { gradeAdvanced, type Grade } from '../core/grade/grade';
 import { unlockedLevels } from '../core/level/level';
-import { clockSeed, createRandom } from '../core/random/random';
-import { buildAnswerRecord } from '../core/record/answer-record';
-import { storeAnswer } from '../storage/store-answer';
-import { AdvancedCardView, AdvancedFeedback } from './AdvancedDrill';
+import { nextAppSeed } from '../core/random/random';
+import type { DeckSize } from '../core/settings/settings';
+import { AdvancedDecks } from './AdvancedDrill';
 import { StoredAnswersContext } from './stored-answers';
-import { StoredProgressContext } from './stored-progress';
 
-interface FocusStart {
-  readonly filter: FocusFilter;
-  readonly seed: number;
-  readonly startedAt: number;
+export interface FocusDrillProps {
+  /** Test hook: called once per deck; default nextAppSeed (A-5). */
+  readonly seeds?: () => number;
+  /** Test hook (TASK-7.5 Q-2); wins over Settings. */
+  readonly deckSize?: DeckSize;
+  /** The stored Focus deck to continue (the Resume deck route); no chooser is shown. */
+  readonly resume?: Extract<ResumableDeck, { readonly mode: 'focus' }>;
 }
 
-/** Focus drill (REQ-020): a seat group and a level, reset to Any on every open; Start deals from that choice. */
-export function FocusDrill(): JSX.Element {
+/** Focus drill (REQ-020): a seat group and a level, reset to Any on every open; Start starts a Focus deck of that
+ *  choice behind the discard question (TASK-7.12). */
+export function FocusDrill({
+  seeds = nextAppSeed,
+  deckSize,
+  resume,
+}: FocusDrillProps = {}): JSX.Element {
   const answers = useContext(StoredAnswersContext);
   const [filter, setFilter] = useState<FocusFilter>(DEFAULT_FOCUS_FILTER);
-  const [started, setStarted] = useState<FocusStart | null>(null);
-  if (started !== null) return <FocusRun {...started} />;
+  const [chosen, setChosen] = useState<FocusFilter | null>(null);
+  if (resume !== undefined) {
+    // The resumed deck keeps its stored record; "Another deck" uses a dealable filter (A-4).
+    const next = focusDeckFilter(
+      unlockedLevels(answers),
+      resume.record.filter ?? DEFAULT_FOCUS_FILTER,
+    );
+    return <AdvancedDecks filter={next} resume={resume} seeds={seeds} deckSize={deckSize} />;
+  }
+  if (chosen !== null) return <AdvancedDecks filter={chosen} seeds={seeds} deckSize={deckSize} />;
   return (
     <>
       <h1>Focus drill</h1>
@@ -68,78 +81,10 @@ export function FocusDrill(): JSX.Element {
         type="button"
         className="focus-start"
         disabled={!hasFocusSpots(unlockedLevels(answers), filter)}
-        onClick={() => setStarted({ filter, seed: clockSeed(), startedAt: Date.now() })}
+        onClick={() => setChosen(focusDeckFilter(unlockedLevels(answers), filter))}
       >
         Start
       </button>
-    </>
-  );
-}
-
-/** An endless stream of Advanced cards from one Focus choice; each answer is stored in the background (A-3). */
-function FocusRun({ filter, seed, startedAt }: FocusStart): JSX.Element {
-  const answers = useContext(StoredAnswersContext);
-  const { store, recordAnswer, bestAfter } = useContext(StoredProgressContext);
-  // One stream per Start; each Continue deals the next card from it.
-  const [drill, setDrill] = useState(() => {
-    const random = createRandom(seed);
-    return { random, card: dealFocusCard(random, unlockedLevels(answers), filter) };
-  });
-  const [pick, setPick] = useState<Answer | undefined>(undefined);
-  const [grade, setGrade] = useState<Grade | undefined>(undefined);
-  // After the first Continue, each new card's answers start guarded (a double-click on Continue).
-  const [continued, setContinued] = useState(false);
-  const saves = useRef<Promise<void>>(Promise.resolve());
-  const shownAt = useRef(0);
-  useEffect(() => {
-    shownAt.current = performance.now();
-  }, [drill.card]);
-
-  const answer = (a: Answer): void => {
-    if (pick !== undefined) return;
-    const shown = drill.card;
-    const record = buildAnswerRecord({
-      mode: 'focus',
-      hand: shown.hand,
-      cards: shown.cards,
-      spot: shown.spot,
-      answer: a,
-      answerMs: performance.now() - shownAt.current,
-      answeredAt: Date.now(),
-      deckId: `focus-${String(startedAt)}-${String(seed)}`,
-      lessonId: null,
-    });
-    setPick(a);
-    setGrade(gradeAdvanced(shown.spot, shown.hand, a));
-    if (store === null) return;
-    saves.current = saves.current
-      .then(() => storeAnswer(store, record, bestAfter(record)))
-      .then(
-        (schedule) => recordAnswer(record, schedule),
-        (error: unknown) => console.error('Answer could not be saved', error),
-      );
-  };
-
-  // Deals in the event handler, never in a state updater (StrictMode calls updaters twice).
-  const onContinue = (): void => {
-    setDrill({ ...drill, card: dealFocusCard(drill.random, unlockedLevels(answers), filter) });
-    setPick(undefined);
-    setGrade(undefined);
-    setContinued(true);
-  };
-
-  return (
-    <>
-      <AdvancedCardView
-        heading="Focus drill"
-        card={drill.card}
-        pick={pick}
-        onAnswer={answer}
-        guardAnswers={continued}
-      />
-      {grade !== undefined && pick !== undefined && (
-        <AdvancedFeedback card={drill.card} pick={pick} grade={grade} onContinue={onContinue} />
-      )}
     </>
   );
 }

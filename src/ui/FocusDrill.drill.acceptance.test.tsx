@@ -86,7 +86,8 @@ it("a Middle and Level 1 Focus drill stores each answer with mode focus and the 
   expect(isAnswerRecord(R)).toBe(true);
   expect(R?.mode).toBe('focus');
   expect(R?.spot).toEqual({ seat: S, situation: 'unopened' });
-  expect(R?.deckId).toMatch(/^focus-\d+-\d+$/);
+  expect(R?.deckId).toMatch(/^deck-\d+-\d+$/);
+  expect((await store.readDecks()).map((d) => (d as { id: string }).id)).toEqual([R?.deckId]);
   expect(R?.lessonId).toBeNull();
   expect((await store.readEntries('schedules')).size).toBe(1);
 });

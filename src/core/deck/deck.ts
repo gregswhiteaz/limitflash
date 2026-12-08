@@ -2,7 +2,8 @@ import type { SpotId } from '../chart/chart';
 import { HAND_CLASSES, type HandClass } from '../chart/hand-class';
 import { priorActionFor, type DealtAdvancedCard } from '../deal/advanced-card';
 import { BASIC_CARD_SET, dealBasicCard, type BasicCard } from '../deal/basic-deal';
-import { dealableSpots } from '../deal/level-deal';
+import { dealableSpots, inSpotFilter, type SpotFilter } from '../deal/level-deal';
+import { spotFilterOf, type FocusFilter } from '../focus/focus-filter';
 import { levelOf, type Level } from '../level/level';
 import { createRandom, type Random } from '../random/random';
 import {
@@ -44,6 +45,8 @@ export interface BasicDeckOptions {
 export interface AdvancedDeckOptions extends BasicDeckOptions {
   /** The unlocked levels, e.g. unlockedLevels(history). */
   readonly unlocked: readonly Level[];
+  /** Focus narrowing (TASK-7.12 D-2): new-card pools, due cards and the soonest fill all pass it. */
+  readonly filter?: SpotFilter;
 }
 
 /** floor(size × 60%): 10→6, 20→12, 30→18, 50→30 (D-4). */
@@ -118,15 +121,17 @@ export function buildBasicDeck(options: BasicDeckOptions): BasicDeckCard[] {
 /** An Advanced deck over the unlocked levels' drillable spots, same rules. */
 export function buildAdvancedDeck(options: AdvancedDeckOptions): AdvancedDeckCard[] {
   const random = createRandom(options.seed);
-  const { schedules, unlocked } = options;
-  const pools = dealableSpots(unlocked).map((spot) => ({
+  const { schedules, unlocked, filter = {} } = options;
+  const pools = dealableSpots(unlocked, filter).map((spot) => ({
     spot,
     hands: HAND_CLASSES.filter((hand) => !schedules.has(cardKey(hand, spot))),
   }));
   const plan = planDeck(
     options,
     (parsed): parsed is AdvancedKey =>
-      parsed.spot !== null && unlocked.includes(levelOf(parsed.spot.situation)),
+      parsed.spot !== null &&
+      unlocked.includes(levelOf(parsed.spot.situation)) &&
+      inSpotFilter(parsed.spot, filter),
     (): AdvancedKey | null => {
       const open = pools.filter((pool) => pool.hands.length > 0);
       if (open.length === 0) return null;
@@ -138,4 +143,12 @@ export function buildAdvancedDeck(options: AdvancedDeckOptions): AdvancedDeckCar
     const { cards } = dealBasicCard(random, hand);
     return { spot, hand, cards, prior: priorActionFor(spot, random), key, origin };
   });
+}
+
+/** A Focus deck (TASK-7.12): an Advanced deck whose cards all pass `filter`. */
+export function buildFocusDeck(
+  options: AdvancedDeckOptions,
+  filter: FocusFilter,
+): AdvancedDeckCard[] {
+  return buildAdvancedDeck({ ...options, filter: spotFilterOf(filter) });
 }

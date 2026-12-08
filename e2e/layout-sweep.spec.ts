@@ -2709,6 +2709,58 @@ const SWEEP_STATES: readonly SweepState[] = [
       }
     },
   },
+  {
+    // TASK-7.12 SPEC-09 (AC#4): the Focus deck summary after one answer and End deck; Another deck keeps the filter.
+    name: 'Focus deck summary, Late + Level 2',
+    open: async (page) => {
+      const card = SWEEP_STATES.find((s) => s.name === 'Focus drill card, Late + Level 2');
+      if (!card) throw new Error('TASK-10.1 Focus drill card state not found');
+      await card.open(page);
+      await page
+        .getByRole('group', { name: 'Your action' })
+        .getByRole('button')
+        .first()
+        .press('Enter');
+      await expect(page.getByRole('button', { name: 'Continue' })).toBeVisible();
+      await page.getByRole('button', { name: 'End deck' }).press('Enter');
+      await expect(page.getByRole('heading', { level: 1, name: 'Deck complete' })).toBeVisible();
+    },
+    check: async (page, name) => {
+      // Imported here so this entry stays additive to the locked file.
+      const { readStoredDecks } = await import('./support/seed-answers');
+      const another = page.getByRole('button', { name: 'Another deck' });
+      const original = page.viewportSize();
+      try {
+        await page.setViewportSize({ width: 375, height: 667 });
+        const bottom = await another.evaluate((el) => el.getBoundingClientRect().bottom);
+        expect(bottom, `${name}: Another deck bottom at 375 x 667`).toBeLessThanOrEqual(625);
+      } finally {
+        if (original) await page.setViewportSize(original);
+      }
+
+      await another.press('Enter');
+      await expect(
+        page.getByRole('heading', { level: 1, name: 'Focus drill' }),
+        name,
+      ).toBeVisible();
+      await expect(page.locator('.deck-progress'), name).toHaveText('0 / 20');
+      expect(['CO (Late)', 'BTN (Late)'], name).toContain(
+        await page.locator('[data-part="your-seat"]').textContent(),
+      );
+
+      await expect.poll(async () => (await readStoredDecks(page)).length, name).toBe(2);
+      // In key order: deck-<startedAt>-<seed>, the finished deck first.
+      const decks = await readStoredDecks(page);
+      expect(
+        decks.map((d) => d.status),
+        name,
+      ).toEqual(['finished', 'in-progress']);
+      for (const deck of decks) {
+        expect(deck.mode, name).toBe('focus');
+        expect(deck.filter, name).toEqual({ group: 'late', level: 2 });
+      }
+    },
+  },
 ];
 
 for (const state of SWEEP_STATES) {

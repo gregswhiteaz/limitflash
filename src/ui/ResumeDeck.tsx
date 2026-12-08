@@ -1,6 +1,7 @@
 import { useContext, useState, type JSX } from 'react';
 import { AdvancedDrill } from './AdvancedDrill';
 import { BasicDrill } from './BasicDrill';
+import { FocusDrill } from './FocusDrill';
 import { Home } from './Home';
 import { HOME_HREF, type RouteEntry } from './routes';
 import { StoredProgressContext } from './stored-progress';
@@ -16,7 +17,13 @@ export function ResumeDeck({ routes }: { readonly routes: readonly RouteEntry[] 
       <a className="back-link" href={HOME_HREF}>
         Back to Home
       </a>
-      {deck.mode === 'basic' ? <BasicDrill resume={deck} /> : <AdvancedDrill resume={deck} />}
+      {deck.mode === 'basic' ? (
+        <BasicDrill resume={deck} />
+      ) : deck.mode === 'focus' ? (
+        <FocusDrill resume={deck} />
+      ) : (
+        <AdvancedDrill resume={deck} />
+      )}
     </>
   );
 }

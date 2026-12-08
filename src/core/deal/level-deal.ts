@@ -11,16 +11,19 @@ export interface SpotFilter {
   readonly level?: Level;
 }
 
+/** True when `spot` passes `filter`'s level and seat-group checks (TASK-7.12 D-3). */
+export function inSpotFilter(spot: SpotId, filter: SpotFilter): boolean {
+  return (
+    (filter.level === undefined || levelOf(spot.situation) === filter.level) &&
+    (filter.group === undefined || seatGroupOf(spot.seat) === filter.group)
+  );
+}
+
 /** DRILLABLE_SPOTS (chart order) whose situation's level is in `unlocked`, narrowed by `filter`. [] when none. */
 export function dealableSpots(unlocked: readonly Level[], filter: SpotFilter = {}): SpotId[] {
-  return DRILLABLE_SPOTS.filter((spot) => {
-    const level = levelOf(spot.situation);
-    return (
-      unlocked.includes(level) &&
-      (filter.level === undefined || level === filter.level) &&
-      (filter.group === undefined || seatGroupOf(spot.seat) === filter.group)
-    );
-  });
+  return DRILLABLE_SPOTS.filter(
+    (spot) => unlocked.includes(levelOf(spot.situation)) && inSpotFilter(spot, filter),
+  );
 }
 
 /** dealAdvancedCard(random, dealableSpots(unlocked, filter)). RangeError('No drillable spot to deal') when empty. */

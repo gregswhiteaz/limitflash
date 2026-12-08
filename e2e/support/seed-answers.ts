@@ -134,3 +134,26 @@ export async function readStoredAnswers(page: Page): Promise<AnswerRecord[]> {
       }),
   );
 }
+
+/** TASK-7.12: every record in the `decks` store of the app's database, read through raw IndexedDB in the page. */
+export async function readStoredDecks(page: Page): Promise<DeckRecord[]> {
+  return page.evaluate(
+    () =>
+      new Promise<DeckRecord[]>((resolve, reject) => {
+        const open = indexedDB.open('limitflash');
+        open.onerror = () => reject(open.error);
+        open.onsuccess = () => {
+          const db = open.result;
+          const request = db.transaction(['decks'], 'readonly').objectStore('decks').getAll();
+          request.onsuccess = () => {
+            db.close();
+            resolve(request.result as DeckRecord[]);
+          };
+          request.onerror = () => {
+            db.close();
+            reject(request.error);
+          };
+        };
+      }),
+  );
+}
