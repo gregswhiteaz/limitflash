@@ -1,0 +1,13 @@
+{"round":1,
+"test_suite":{"command":"npm test; npm run test:tooling; npm run e2e","result":"PASS","passed":1475,"failed":0,"notes":"npm test 846 passed (190 files); tooling 37 passed; e2e 592 passed, 68 skipped; branch CI r1 run succeeded incl. E2E job"},
+"end_to_end":{"command":"npm run build && npm run e2e:slow -- e2e/card-speed.slow.spec.ts","result":"PASS","expected":"both p95 per browser reported, <=100 ms pass","actual":"webkit Continue 14.0/answer 17.0; chromium Continue 14.4/answer 33.2; bound 100; 2 passed. CI=1: bound 500, 2 passed."},
+"integrity":{"result":"PASS","notes":"test-integrity clean; no src/ changes; slowdown holdout reverted exactly (git status clean)"},
+"items":[
+{"spec":"SPEC-01","result":"PASS","evidence":"run reports Continue-to-card p95 (n=49) per browser <=100; holdout 150ms busy-wait in deck-run answer path made run fail (2 failed)"},
+{"spec":"SPEC-02","result":"PASS","evidence":"answer-to-feedback p95 (n=50) reported; with injected 150 ms delay webkit reported 163.0 ms and failed against <=100; reverted"},
+{"spec":"SPEC-03","result":"PASS","evidence":"real slowdown fails both browsers naming metric and value; CI=1 shows bound 500 and passes"},
+{"spec":"SPEC-04","result":"PASS","evidence":"ci.yml last e2e step has if push && refs/heads/main; tooling test passes; branch CI shows step skipped. Live main run is post-merge."},
+{"spec":"SPEC-05","result":"PASS","evidence":"git diff 43a3f30 -- src/ empty; npm run e2e 592 passed; branch CI E2E success"},
+{"spec":"SPEC-06","result":"PASS","evidence":"npm test, test:tooling pass; README mentions card-speed (builder gate lint/typecheck)"}],
+"findings":[],
+"summary":"All items pass; real slowdown detected; CI step conditional and skipped on branch."}
