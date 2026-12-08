@@ -70,3 +70,56 @@ test('a fresh install opens Basic and Advanced drills from Home with no lesson p
 
   expectOnlyOrigin(origins, 'http://localhost:4173', 'drills without lessons journey');
 });
+
+// TASK-3.10 (REQ-014.1): Focus drill opens on a fresh install with no lesson gate, and Late + Level 1 deals a card.
+const LATE_LEVEL_1_LINE = /^(You're first to act|Folded to you)\. You're on the (CO|BTN)\.$/;
+
+test('a fresh install opens Focus drill from Home with no lesson prompt, and a Late + Level 1 card can be answered', async ({
+  page,
+}) => {
+  const origins = recordRequestOrigins(page);
+  await page.goto('/');
+  await expect(homeHeading(page)).toBeVisible();
+  const learnLink = activities(page).getByRole('link', { name: 'Learn', exact: true });
+  const learnItem = activities(page)
+    .getByRole('listitem')
+    .filter({ has: page.getByRole('link', { name: 'Learn', exact: true }) });
+  await expect(learnItem.getByText('Start here', { exact: true })).toBeVisible();
+  await expect(learnLink).toHaveAccessibleDescription('Start here');
+
+  await activities(page).getByRole('link', { name: 'Focus drill', exact: true }).click();
+  await expect(page).toHaveURL(/#\/focus$/);
+  await expect(page.getByRole('heading', { level: 1, name: 'Focus drill' })).toBeVisible();
+  await expectNoLessonGate(page, 'Focus drill chooser');
+
+  const radios = ['Any', 'Early', 'Middle', 'Late', 'Blinds', 'Any unlocked level', 'Level 1'];
+  for (const name of radios) {
+    await expect(page.getByRole('radio', { name, exact: true }), name).toBeEnabled();
+  }
+  const start = page.getByRole('button', { name: 'Start', exact: true });
+  await expect(start).toBeEnabled();
+
+  await page.getByRole('radio', { name: 'Late', exact: true }).check();
+  await page.getByRole('radio', { name: 'Level 1', exact: true }).check();
+  await expect(start).toBeEnabled();
+  await expectNoLessonGate(page, 'Focus drill chooser, Late + Level 1');
+
+  await start.press('Enter');
+  await expect(page.getByRole('heading', { level: 1, name: 'Focus drill' })).toBeVisible();
+  await expect(page.locator('fieldset')).toHaveCount(0);
+  await expect(page.locator('.deck-progress')).toHaveText('0 / 20');
+  await expect(holeCards(page)).toHaveCount(2);
+  await expect(page.locator('[data-part="your-seat"]')).toHaveText(/^(CO|BTN) \(Late\)$/);
+  await expect(page.locator('[data-part="action-line"]')).toHaveText(LATE_LEVEL_1_LINE);
+  await expect(page.locator('[data-action]:not([data-action="fold"])')).toHaveCount(0);
+  const actions = page.getByRole('group', { name: 'Your action' });
+  await expectAllEnabled(actions.getByRole('button'), 3);
+  await expectNoLessonGate(page, 'Focus drill first card');
+
+  const raise = actions.getByRole('button', { name: 'Raise' });
+  await raise.press('Enter');
+  await expect(raise).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('status')).toBeVisible();
+
+  expectOnlyOrigin(origins, 'http://localhost:4173', 'Focus drill without lessons journey');
+});
