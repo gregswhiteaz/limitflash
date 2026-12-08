@@ -1,11 +1,11 @@
 ---
 id: TASK-7.14
 title: Get the next card and the feedback without waiting
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T09:56:00Z'
+updated_date: '2026-12-08T09:57:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -16,6 +16,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-111
 parent_task_id: TASK-7
 priority: medium
 type: feature
@@ -77,3 +78,9 @@ Autopilot: Q-1..Q-4 auto-accepted (recommended), see doit/TASK-7.14/qa.md. Probe
 
 Build: e2e/card-speed.slow.spec.ts (50-card keyboard deck, p95 to first paint; local p95 14-34 ms); main-only step in the CI e2e job; tooling guard test; README. Gate PASS.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added the REQ-044 card-speed measurement; no product change, since the app already met the target. e2e/card-speed.slow.spec.ts plays a 50-card Basic deck by keyboard in Chromium and WebKit and measures p95 from input to first painted frame. Bound is 100 ms locally and 500 ms under CI. Local p95: Chromium 14/33 ms, WebKit 14/17 ms. CI runs it as the last e2e step on push to main only, guarded by tests/tooling/card-speed-ci.test.ts. Verified: judge r1 PASS 6/6 (150 ms holdout failed as expected at 163 ms), review r1 2 NITs, security clean. Assumptions A-1..A-6 and Q-1..Q-4 (auto-accepted) are in the story doc; the 150 ms fade is not counted. Follow-up: confirm the first push-to-main CI run executes the step (AC#3 is skipped on the branch).
+<!-- SECTION:FINAL_SUMMARY:END -->
