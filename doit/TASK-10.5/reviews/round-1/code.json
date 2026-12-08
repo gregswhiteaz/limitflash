@@ -1,0 +1,13 @@
+{"reviewer":"code","round":1,
+"rubric":[
+{"item":"SPEC-01..04 correctness","result":"pass"},
+{"item":"SPEC-05..08 correctness","result":"pass"},
+{"item":"test strength","result":"pass"},
+{"item":"scope","result":"pass"},
+{"item":"concision","result":"pass"},
+{"item":"clarity","result":"pass"}],
+"findings":[
+{"fingerprint":"src/ui/answer-timer-hidden.test.tsx:no-next-card-reset-test","severity":"MINOR","file":"src/ui/answer-timer-hidden.test.tsx","line":178,"issue":"No test hides/shows on card 1 and then checks card 2 gets its full time. Dropping the pausedMs reset in the per-card effect of deck-run.ts would not fail any test.","evidence":"deck-run.ts per-card effect sets pausedMs.current = 0; every hidden test stays on a single card.","fix":"Add a case: pause on card 1, answer, Continue, and check card 2 times out after its full totalMs."},
+{"fingerprint":"src/ui/answer-timer-hidden.test.tsx:duplicated-test-helpers","severity":"MINOR","file":"src/ui/answer-timer-hidden.test.tsx","line":25,"issue":"cleanup, mount, fakeClock, T and S are copied into both new test files, and again from answer-timer.acceptance.test.tsx. About 100 lines are duplicated within this task.","evidence":"Both new files define their own cleanup, mount and fakeClock.","fix":"Accepted for the line budget, since the repo's convention is self-contained test files and TASK-10.4's locked test cannot be edited. Optionally share one visibility fakeClock between the two new files."},
+{"fingerprint":"src/ui/deck-run.ts:hide-event-timer-race","severity":"NIT","file":"src/ui/deck-run.ts","line":180,"issue":"The countdown timer is cleared by an effect after the render that follows setHidden, not inside the event handler. A tick due in that window would still fire onZero while hidden.","evidence":"The handler only calls setHidden(isHidden). The pause takes effect on the next effect run.","fix":"None needed; the window is a few ms and the timeout is still correct."}],
+"summary":"The code matches the spec. The listener is subscribed only while the timer is on and is removed in the effect cleanup, so it goes on unmount and when the timer is Off. Hidden time is kept per card: pausedMs and hiddenSince reset in the per-card effect, which runs before the countdown effect. Repeated hide/show sums into pausedMs, and duplicate events are ignored. Exact zero fires on show after 0 ms. With the timer Off, elapsed() is unchanged because hiddenSince stays null and pausedMs stays 0. Locked TASK-10.4 tests pass (17 of 17 here). Tests assert the specified values, including pending timer counts and subscriber counts, so they can fail. The line overage is mostly copied test helpers; I judge that acceptable. No BLOCKER or MAJOR findings."}

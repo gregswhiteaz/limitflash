@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T12:10:00Z'
+updated_date: '2026-12-08T12:15:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -74,4 +74,6 @@ Full spec: doit/TASK-10.5/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Autopilot: Q-1, Q-2 auto-accepted (recommended), see doit/TASK-10.5/qa.md.
+
+Build: Clock optional hidden()/onVisibilityChange (BROWSER_CLOCK over document); useCountdown paused; deck-run (timer on only) shifts start by hidden time, starts paused if shown hidden, elapsed() excludes hidden time (Q-1); jsdom acceptance+unit; one e2e (emulated visibility + Playwright clock, Chromium+WebKit). Gate PASS.
 <!-- SECTION:NOTES:END -->

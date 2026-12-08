@@ -1,0 +1,1 @@
+{"skipped": true, "reason": "UI timer logic and a document visibilitychange listener; no storage format, network, URL parsing or HTML strings", "findings": []}
