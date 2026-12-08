@@ -1,0 +1,171 @@
+{
+  "id": "TASK-1.12",
+  "title": "Refresh the bundled chart from TLH Trainer with one command",
+  "status": "To Do",
+  "archived": false,
+  "type": "feature",
+  "priority": "low",
+  "project": null,
+  "assignees": [],
+  "reporter": null,
+  "labels": [
+    "dream-limit-flash"
+  ],
+  "milestone": "m-2",
+  "parentTaskId": "TASK-1",
+  "acceptanceCriteriaCompleted": 0,
+  "acceptanceCriteriaCount": 4,
+  "references": [
+    "dreams/limit-flash/requirements.md"
+  ],
+  "modifiedFiles": [],
+  "ordinal": 82000,
+  "createdAt": "2026-12-06T05:19:00Z",
+  "updatedAt": "2026-12-06T06:47:00Z",
+  "dueDate": null,
+  "isReady": true,
+  "path": "backlog/tasks/task-1.12 - Refresh-the-bundled-chart-from-TLH-Trainer-with-one-command.md",
+  "description": "As a developer, I want to copy TLH Trainer's latest full-ring chart into LimitFlash with one command, so that the bundled copy stays in step with TLH Trainer.\n\n`npm run chart:refresh -- <path to TLH Trainer>` copies src/advice/charts/full-ring.json and writes its version and SHA-256 to the manifest. It fails with a message when the file's format is not `tlh-preflop-chart` version 1, and then leaves the bundled chart and manifest unchanged.\n\n## Requirements covered\n- REQ-056 (Could): Chart refresh tool \u2014 When the developer runs the chart refresh command with a path to TLH Trainer, the tool shall copy the full-ring chart and update the manifest.\n\nCovers: REQ-056\n\n## Notes\nRun with node's TS loader like TLH's tools (node --import ./tools/.../resolve-ts.js). Tooling test in a temp directory.\n\nPlan key: E01-S11 \u00b7 Dream: limit-flash",
+  "dependencies": [
+    "TASK-1.2"
+  ],
+  "dependencyGraph": {
+    "root": "TASK-1.12",
+    "nodes": [
+      {
+        "id": "TASK-1.12",
+        "title": "Refresh the bundled chart from TLH Trainer with one command",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": 0,
+        "dependentDepth": 0
+      },
+      {
+        "id": "TASK-1",
+        "title": "Trust every answer to the chart",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 1
+      },
+      {
+        "id": "TASK-1.1",
+        "title": "Bootstrap a self-checking project with CI",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 2,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.2",
+        "title": "Read any chart cell from the bundled full-ring chart",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 1,
+        "dependentDepth": null
+      }
+    ],
+    "edges": [
+      {
+        "from": "TASK-1",
+        "to": "TASK-1.12"
+      },
+      {
+        "from": "TASK-1.2",
+        "to": "TASK-1.1"
+      },
+      {
+        "from": "TASK-1.12",
+        "to": "TASK-1.2"
+      }
+    ]
+  },
+  "readiness": {
+    "isReady": true,
+    "isBlocked": false,
+    "blockingDependencies": [],
+    "missingDependencies": []
+  },
+  "documentation": [
+    "doc-1",
+    "doc-2"
+  ],
+  "subtasks": [],
+  "acceptanceCriteria": [
+    {
+      "index": 1,
+      "text": "Given a temp copy of TLH Trainer whose full-ring chart is format `tlh-preflop-chart` version 1, When `npm run chart:refresh -- <path>` runs, Then the bundled chart becomes a byte-for-byte copy, the manifest records version 1 and the new SHA-256, and the checksum test passes [REQ-056.1]",
+      "checked": false
+    },
+    {
+      "index": 2,
+      "text": "Given a source chart whose format is not `tlh-preflop-chart`, When the command runs, Then it exits non-zero with a message naming the expected format and the bundled chart and manifest are unchanged [REQ-056.2]",
+      "checked": false
+    },
+    {
+      "index": 3,
+      "text": "Given a source chart of format `tlh-preflop-chart` version 2, When the command runs, Then it exits non-zero with a message naming the expected version 1 and the bundled chart and manifest are unchanged [REQ-056.2]",
+      "checked": false
+    },
+    {
+      "index": 4,
+      "text": "Given a chart whose 12-token MP raise row and one row of a 12-row HJ limpers grid each contain an invalid token X, When parseChart runs, Then it reports exactly the row-count problems for those rows and no token problem for their cells (the skip rule from TASK-1.2 SPEC-11 is pinned)",
+      "checked": false
+    }
+  ],
+  "definitionOfDone": [
+    {
+      "index": 1,
+      "text": "README documents `npm run chart:refresh -- <path>`",
+      "checked": false
+    },
+    {
+      "index": 2,
+      "text": "All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI",
+      "checked": false
+    },
+    {
+      "index": 3,
+      "text": "Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]",
+      "checked": false
+    },
+    {
+      "index": 4,
+      "text": "Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]",
+      "checked": false
+    },
+    {
+      "index": 5,
+      "text": "Every new or changed screen passes the axe scan with zero violations [REQ-046.1]",
+      "checked": false
+    },
+    {
+      "index": 6,
+      "text": "Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 \u00d7 667; no story adds its own e2e for these checks [REQ-047.2]",
+      "checked": false
+    },
+    {
+      "index": 7,
+      "text": "No new request to another origin is added [REQ-049.1]",
+      "checked": false
+    },
+    {
+      "index": 8,
+      "text": "README or docs updated when a command, setting or behaviour visible to the user changes",
+      "checked": false
+    },
+    {
+      "index": 9,
+      "text": "Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 \u00d7 44 CSS px in the shared layout sweep [REQ-046.4]",
+      "checked": false
+    }
+  ],
+  "implementationPlan": null,
+  "implementationNotes": "AC added from TASK-1.2 follow-up (review MINOR: SPEC-11 skip-rule test used all-valid F rows, so it could not fail for a broken skip).",
+  "comments": [],
+  "finalSummary": null
+}

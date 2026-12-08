@@ -1,10 +1,11 @@
 ---
 id: TASK-1.12
 title: Refresh the bundled chart from TLH Trainer with one command
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T06:47:00Z'
+updated_date: '2026-12-08T13:19:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -60,8 +61,21 @@ Plan key: E01-S11 · Dream: limit-flash
 - [ ] #9 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
 
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. tools/chart/refresh.ts + resolve-ts.js; npm run chart:refresh (validate in memory with parseChart, temp-then-rename, restore on failure)
+2. Tooling test in temp project/TLH dirs; real chart untouched
+3. chart.test.ts skip-rule test uses invalid X in the skipped rows (AC#4)
+4. README row and follow-up steps
+
+Full spec: doit/TASK-1.12/spec.md
+<!-- SECTION:PLAN:END -->
+
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
 AC added from TASK-1.2 follow-up (review MINOR: SPEC-11 skip-rule test used all-valid F rows, so it could not fail for a broken skip).
+
+Autopilot: Q-1 auto-accepted (recommended), see doit/TASK-1.12/qa.md.
 <!-- SECTION:NOTES:END -->
