@@ -4,7 +4,7 @@
   "branch": "doit/TASK-5.12",
   "base_commit": "8a434721d55f2601a4382d3da9e08044d9697db4",
   "started": "2026-12-08T00:13:13",
-  "review_round": 1,
+  "review_round": 2,
   "judge_round": 0,
   "sendbacks": 0,
   "gate_runs": 4,
@@ -1179,7 +1179,8 @@
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-5.12",
   "spec_sha256": "72a0123e28f516a8117ba24ab764a06bd39d9bf20297c915297915b8f5685599",
   "review_findings": {
-    "1": 1
+    "1": 1,
+    "2": 0
   },
   "brief_history": {
     "src/ui/app.css:advanced-badge-320-wrap-risk": [
