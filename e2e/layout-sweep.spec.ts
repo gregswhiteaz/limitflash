@@ -2828,6 +2828,100 @@ const SWEEP_STATES: readonly SweepState[] = [
       }
     },
   },
+  {
+    // TASK-5.12 AC#1, AC#4: each Advanced answer shows its key F, C, K or R, every control has a visible focus
+    // ring, and the drill runs on the keyboard alone (Tab, Space, Enter and the letter keys).
+    name: 'Advanced drill, keyboard only',
+    drillCard: true,
+    open: async (page) => {
+      await page.goto('/');
+      await page.getByRole('link', { name: 'Advanced drill' }).press('Enter');
+      await expect(page.getByRole('group', { name: 'Your action' })).toBeVisible();
+    },
+    check: async (page, name) => {
+      const keys: Record<Answer, string> = { fold: 'F', call: 'C', check: 'K', raise: 'R' };
+      const byName = new Map(
+        (Object.keys(keys) as Answer[]).map((a) => [ANSWER_NAMES[a], keys[a]] as const),
+      );
+      const answers = page.getByRole('group', { name: 'Your action' }).getByRole('button');
+      const names = await answers.allTextContents();
+      expect(names.length, `${name}, answers`).toBeGreaterThanOrEqual(2);
+      for (const [i, answerName] of names.entries()) {
+        const letter = byName.get(answerName);
+        expect(letter, `${name}, ${answerName} key`).toBeDefined();
+        const badge = await answers
+          .nth(i)
+          .evaluate((el) => getComputedStyle(el, '::before').content);
+        expect(badge, `${name}, ${answerName} badge`).toBe(`"${letter ?? ''}"`);
+        await expect(answers.nth(i), name).toHaveAttribute('aria-keyshortcuts', letter ?? '');
+      }
+
+      const expectRing = async (target: ReturnType<Page['locator']>, label: string) => {
+        const outline = await target.evaluate((el) => {
+          const style = getComputedStyle(el);
+          return { style: style.outlineStyle, width: parseFloat(style.outlineWidth) };
+        });
+        expect(outline.style, `${name}, ${label} outline`).not.toBe('none');
+        expect(outline.width, `${name}, ${label} outline width`).toBeGreaterThan(0);
+      };
+      const controls = [
+        page.getByRole('link', { name: 'Back to Home' }),
+        page.getByRole('button', { name: 'End deck' }),
+        ...names.map((_, i) => answers.nth(i)),
+      ];
+      for (const [i, control] of controls.entries()) {
+        // A key press first, so the browser treats the focus as keyboard focus (:focus-visible).
+        await page.keyboard.press('Shift');
+        await control.focus();
+        await expectRing(control, `control ${i}`);
+      }
+
+      if (test.info().project.name.startsWith('chromium')) {
+        // Every visible link and button, by its index among all of them; Tab from the page start reaches each.
+        const controlIndex = () =>
+          page.evaluate(() =>
+            [...document.querySelectorAll('a[href], button')].indexOf(
+              document.activeElement as Element,
+            ),
+          );
+        const visible = await page
+          .locator('a[href], button')
+          .evaluateAll((els) => els.flatMap((el, i) => (el.checkVisibility() ? [i] : [])));
+        expect(visible.length, `${name}, visible controls`).toBeGreaterThanOrEqual(controls.length);
+        await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+        const reached = new Set<number>();
+        for (let i = 0; i < visible.length + 5; i++) {
+          await page.keyboard.press('Tab');
+          reached.add(await controlIndex());
+        }
+        expect(
+          visible.filter((i) => !reached.has(i)),
+          `${name}, controls Tab never reaches`,
+        ).toEqual([]);
+      }
+
+      const yourAnswer = page
+        .locator('section[aria-label="Feedback"] dl > div')
+        .filter({ hasText: 'Your answer' })
+        .locator('dd');
+      await answers.first().focus();
+      await page.keyboard.press('Space');
+      await expect(yourAnswer, name).toHaveText(names[0] ?? '');
+
+      const continueButton = page.getByRole('button', { name: 'Continue' });
+      const isFocused = () => continueButton.evaluate((el) => el === document.activeElement);
+      for (let i = 0; i < 20 && !(await isFocused()); i++) await page.keyboard.press('Tab');
+      expect(await isFocused(), `${name}, Tab reaches Continue`).toBe(true);
+      await expectRing(continueButton, 'Continue');
+      await page.keyboard.press('Enter');
+      await expect(yourAnswer, name).toHaveCount(0);
+      await expect(answers.first(), name).toBeVisible();
+
+      const first = (await answers.first().textContent()) ?? '';
+      await page.keyboard.press(byName.get(first)?.toLowerCase() ?? '');
+      await expect(yourAnswer, name).toHaveText(first);
+    },
+  },
 ];
 
 for (const state of SWEEP_STATES) {

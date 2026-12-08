@@ -19,6 +19,7 @@ import { DeckProgress, DeckSummary, EndDeck } from './deck-view';
 import { DiscardGate } from './DiscardDeck';
 import { ChartGrid } from './ChartGrid';
 import { Feedback } from './Feedback';
+import { hasCommandModifier } from './keys';
 import { isGuardedTap, useTapGuard } from './tap-guard';
 import { StoredAnswersContext } from './stored-answers';
 import { StoredProgressContext } from './stored-progress';
@@ -43,6 +44,16 @@ export interface AdvancedCardViewProps {
   readonly heading?: string | null;
 }
 
+/** The key that picks each answer on an Advanced card (TASK-5.12 Q-1); only the spot's legal answers respond. */
+const ANSWER_KEYS: Readonly<Record<Answer, string>> = {
+  fold: 'F',
+  call: 'C',
+  check: 'K',
+  raise: 'R',
+};
+
+const FORM_CONTROLS = 'input, select, textarea';
+
 export function AdvancedCardView({
   card,
   pick,
@@ -53,6 +64,27 @@ export function AdvancedCardView({
   const answered = pick !== undefined;
   const groupRef = useRef<HTMLDivElement>(null);
   useTapGuard(groupRef, guardAnswers === true, card);
+  useEffect(() => {
+    // Attached only while the card waits for an answer, so a key never changes a pick (TASK-5.12 A-3).
+    if (answered || onAnswer === undefined) return;
+    const onKeyDown = (event: KeyboardEvent): void => {
+      if (event.repeat || event.isComposing || hasCommandModifier(event)) return;
+      const target = event.target;
+      if (
+        target instanceof HTMLElement &&
+        (target.closest(FORM_CONTROLS) !== null || target.isContentEditable)
+      ) {
+        return;
+      }
+      const key = event.key.toUpperCase();
+      const answer = legalAnswers(card.spot).find((a) => ANSWER_KEYS[a] === key);
+      if (answer === undefined) return;
+      event.preventDefault();
+      onAnswer(answer);
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [card, answered, onAnswer]);
   return (
     <>
       {heading !== null && <h1>{heading}</h1>}
@@ -71,9 +103,13 @@ export function AdvancedCardView({
       </p>
       <div ref={groupRef} className="advanced-answers" role="group" aria-label="Your action">
         {legalAnswers(card.spot).map((a) => (
+          // The key badge is drawn by CSS from data-shortcut, so the name and text stay the answer name.
           <button
             key={a}
             type="button"
+            aria-label={ANSWER_NAMES[a]}
+            aria-keyshortcuts={ANSWER_KEYS[a]}
+            data-shortcut={ANSWER_KEYS[a]}
             aria-pressed={answered ? a === pick : undefined}
             aria-disabled={answered || undefined}
             onClick={

@@ -133,6 +133,8 @@ double tap on Continue never answers the next card. It never advances on a timer
 On a Basic card the keys pick the answer: 1 Premium, 2 Strong, 3 Playable, 4 Speculative, 5 Trash, and each
 answer button shows its key. Keys held with Ctrl, Cmd or Alt are left to the browser, so its shortcuts (such as
 Cmd+Enter) never answer or continue.
+On an Advanced card the keys F Fold, C Call, K Check, R Raise pick the answer, and each answer button shows its
+key; only the card's answers respond (a BB limpers card takes K or R, never F or C).
 Each grade shows its word with a colour and an icon (TLH Trainer's grade colours, white on the badge): Correct
 blue with a tick, Acceptable amber with a tilde, Wrong red with a cross. For a Major mistake "Major" follows
 "Wrong" ("Wrong — Major"). The icons are named "Tick", "Tilde" and "Cross" for screen readers, so the grade
