@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-08T05:50:00Z'
-updated_date: '2026-12-08T06:06:00Z'
+updated_date: '2026-12-08T06:12:00Z'
 labels:
   - follow-up
   - infra
@@ -28,8 +28,8 @@ Branch CI run 47994602811 (TASK-2.13) failed once in webkit-375x667 at e2e/pages
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given the base-path Basic drill journey, When it presses Enter to continue, Then it first waits until Continue is focused (or otherwise waits for the handler to be ready) without weakening any assertion
-- [ ] #2 Given the journey runs with --repeat-each=50 in webkit-375x667 under parallel load, When it finishes, Then every run passes
+- [x] #1 Given the base-path Basic drill journey, When it presses Enter to continue, Then it first waits until Continue is focused (or otherwise waits for the handler to be ready) without weakening any assertion
+- [x] #2 Given the journey runs with --repeat-each=50 in webkit-375x667 under parallel load, When it finishes, Then every run passes
 <!-- AC:END -->
 
 ## Implementation Plan

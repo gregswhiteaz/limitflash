@@ -1,0 +1,9 @@
+{"round":1,
+"test_suite":{"command":"npm test; npx playwright test e2e/pages-base-path.spec.ts","result":"PASS","passed":4,"failed":0,"notes":"unit suite with coverage passes; file e2e 4/4 across chromium+webkit; branch CI e2e job still in progress at judge time, lint and unit jobs green"},
+"end_to_end":{"command":"npx playwright test e2e/pages-base-path.spec.ts --project=webkit-375x667 --repeat-each=50 (after npm run build)","result":"PASS","expected":"100 passed","actual":"100 passed (36.2s)"},
+"integrity":{"result":"PASS","notes":"test-integrity rc=0; diff adds only a continueButton const and a toBeFocused assertion; no assertion removed or weakened; src untouched (restored exactly after mutation, git status clean)"},
+"items":[
+{"spec":"SPEC-01","result":"PASS","evidence":"journey passes in chromium and webkit; diff keeps toBeVisible and adds toBeFocused before Enter; mutation (commenting Feedback.tsx:87) makes the test fail at toBeFocused, so the assertion can fail"},
+{"spec":"SPEC-02","result":"PASS","evidence":"webkit-375x667 --repeat-each=50 on rebuilt dist: 100 passed"}],
+"findings":[],
+"summary":"All items pass; no blocking findings."}
