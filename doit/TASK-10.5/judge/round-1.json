@@ -1,0 +1,74 @@
+{
+ "round": 1,
+ "test_suite": {
+  "command": "npm test",
+  "result": "PASS",
+  "passed": 888,
+  "failed": 0,
+  "notes": "202 files"
+ },
+ "end_to_end": {
+  "command": "own Playwright holdout on build+preview, Chromium and WebKit, 375x667, emulated visibility + page.clock",
+  "result": "PASS",
+  "expected": "AC1 4 s left after show, timeout ~3.8s later; AC2 no timeout while hidden, ~0.5s after show; AC3 graded; Off unchanged",
+  "actual": "all as expected, 8/8 holdout tests passed, stable over 3 runs; branch CI success"
+ },
+ "integrity": {
+  "result": "PASS",
+  "notes": "test-integrity for TASK-10.5 and TASK-10.4 silent rc=0; TASK-10.4 locked tests not changed in diff; no special-casing in src diff."
+ },
+ "items": [
+  {
+   "spec": "SPEC-01",
+   "result": "PASS",
+   "evidence": "npm test passes (888); holdout real-browser AC1 (Chromium+WebKit, emulated visibility + page clock): 1.2s, hidden 10s, no status; shown reads '4 s left'; none at +3.7s; Wrong at +3.9s."
+  },
+  {
+   "spec": "SPEC-02",
+   "result": "PASS",
+   "evidence": "unit test passes; holdout 3s card at 2.5s, hidden 5s: no status, 0 stored records; after show none at +400ms, timed out by +550ms, one record timedOut true, both engines."
+  },
+  {
+   "spec": "SPEC-03",
+   "result": "PASS",
+   "evidence": "unit test passes; holdout 5s card, hide 20s, answer 1s after show: graded 'premium', timedOut false, answerMs 2000 in both engines."
+  },
+  {
+   "spec": "SPEC-04",
+   "result": "PASS",
+   "evidence": "acceptance suite passes (full npm test)."
+  },
+  {
+   "spec": "SPEC-05",
+   "result": "PASS",
+   "evidence": "unit suite passes (full npm test)."
+  },
+  {
+   "spec": "SPEC-06",
+   "result": "PASS",
+   "evidence": "unit passes; holdout timer Off with 20s hidden: no timer shown, no pause, answerMs 22000 in both engines."
+  },
+  {
+   "spec": "SPEC-07",
+   "result": "PASS",
+   "evidence": "unit suite passes (full npm test)."
+  },
+  {
+   "spec": "SPEC-08",
+   "result": "PASS",
+   "evidence": "npx playwright test e2e/answer-timer-hidden.spec.ts passes Chromium+WebKit; branch CI E2E job success."
+  },
+  {
+   "spec": "SPEC-09",
+   "result": "PASS",
+   "evidence": "No markup changes in diff (only countdown.ts, deck-run.ts, README); branch CI E2E success (includes layout-sweep/privacy)."
+  },
+  {
+   "spec": "SPEC-10",
+   "result": "PASS",
+   "evidence": "npm test 202 files/888 tests pass with coverage; lint, prettier, typecheck clean; answer-timer e2e (10.4 and 10.5) pass; branch CI run 48058349219 success."
+  }
+ ],
+ "findings": [],
+ "summary": "All items pass; no blocking findings."
+}

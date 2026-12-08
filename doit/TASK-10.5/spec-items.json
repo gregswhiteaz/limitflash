@@ -3,60 +3,60 @@
     "id": "SPEC-01",
     "verifies": "AC#1",
     "verification": "acceptance `src/ui/answer-timer-hidden.acceptance.test.tsx::hidden for 10 s at 1.2 s of a 5 s card resumes with 3.8 s left`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-02",
     "verifies": "AC#2",
     "verification": "acceptance `src/ui/answer-timer-hidden.acceptance.test.tsx::hidden at 2.5 s of a 3 s card never times out while hidden and times out 0.5 s after show`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-03",
     "verifies": "AC#3",
     "verification": "acceptance `src/ui/answer-timer-hidden.acceptance.test.tsx::an answer after a pause and resume is graded against the chart with no time-out`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-04",
     "verifies": "AC#1, AC#2",
     "verification": "acceptance `src/ui/answer-timer-hidden.acceptance.test.tsx::a card first shown while hidden keeps its full time until shown`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-05",
     "verifies": "AC#2",
     "verification": "unit `src/ui/answer-timer-hidden.test.tsx::the countdown pauses at exact zero and across repeated hides`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-06",
     "verifies": "AC#3, DoD#3",
     "verification": "unit `src/ui/answer-timer-hidden.test.tsx::visibility is ignored when the timer is off, after an answer and after unmount`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-07",
     "verifies": "AC#1, DoD#3",
     "verification": "unit `src/ui/answer-timer-hidden.test.tsx::the browser clock reads and follows document visibility`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-08",
     "verifies": "AC#1, DoD#1",
     "verification": "acceptance `e2e/answer-timer-hidden.spec.ts::a card hidden for 10 s at 1.2 s of 5 s resumes with 3.8 s and times out 3.6 to 4.0 s after show`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-09",
     "verifies": "DoD#4, DoD#5, DoD#6, DoD#7, DoD#8",
     "verification": "command `npm run build && npx playwright test e2e/layout-sweep.spec.ts e2e/privacy.spec.ts -g \"countdown|origin\" && grep -n \"pauses while the app is hidden\" README.md`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-10",
     "verifies": "DoD#1, DoD#2, DoD#3",
     "verification": "command `npm test && npm run lint && npm run typecheck && npm run build && npx playwright test e2e/answer-timer.spec.ts e2e/answer-timer-hidden.spec.ts`",
-    "status": "pending"
+    "status": "pass"
   }
 ]
