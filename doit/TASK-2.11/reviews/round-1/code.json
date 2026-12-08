@@ -1,0 +1,12 @@
+{"reviewer":"code","round":1,
+"rubric":[
+{"item":"SPEC-02 correctness","result":"pass"},{"item":"SPEC-02 test strength","result":"pass"},
+{"item":"SPEC-03 correctness","result":"pass"},{"item":"SPEC-03 test strength","result":"pass"},
+{"item":"SPEC-04 correctness","result":"pass"},{"item":"SPEC-04 test strength","result":"pass"},
+{"item":"SPEC-05 correctness","result":"pass"},{"item":"SPEC-05 test strength","result":"pass"},
+{"item":"SPEC-06..09 correctness","result":"pass"},{"item":"SPEC-06..09 test strength","result":"pass"},
+{"item":"SPEC-12 make-logo lockdown","result":"pass"},
+{"item":"scope","result":"pass"},{"item":"concision","result":"pass"},{"item":"clarity","result":"pass"}],
+"findings":[
+{"fingerprint":"tests/tooling/install-build.test.ts:icon-512-mean-diff-redundant","severity":"NIT","file":"tests/tooling/install-build.test.ts","line":220,"issue":"icon-512 is checked by mean difference and then by exact equality; the first check is redundant for it.","evidence":"loop over three files includes icon-512.png, then an exact pixel loop follows","fix":"Optional: leave as is."}],
+"summary":"No blockers. Sizes 180/192/512/maskable 512 (content 410, offset 51) are correct; manifest has 192 any, 512 any and 512 maskable; the apple icon is 180. The LF renderer is gone (only test colour constants remain). make-logo aborts all routes, embeds data URLs and exits 1 with a message on a missing TLH input. The re-pinned locked test keeps its size, manifest and link assertions. The not-LF test can fail (not-equal on the colour set, more than 16 colours, not all 11 points). jpeg-js is pinned at 0.4.4 in package.json and the lockfile as a dev dependency. CONFIG_DIRS adds src/assets. No CI changes. Gates pass."}
