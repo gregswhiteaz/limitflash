@@ -1,0 +1,64 @@
+{
+ "round": 1,
+ "test_suite": {
+  "command": "npm test",
+  "result": "PASS",
+  "passed": 863,
+  "failed": 0,
+  "notes": "194 files"
+ },
+ "end_to_end": {
+  "command": "npm run build + vite preview + Playwright chromium holdout",
+  "result": "PASS",
+  "expected": "AC1-AC4 behaviours",
+  "actual": "all matched"
+ },
+ "integrity": {
+  "result": "PASS",
+  "notes": "test-integrity TASK-10.3 rc=0. TASK-10.2 flags a skip marker in e2e/deployed.spec.ts (1->2), a file neither task touched (last changed TASK-2.8); pre-existing. Diff shows no special-casing."
+ },
+ "items": [
+  {
+   "spec": "SPEC-01",
+   "result": "PASS",
+   "evidence": "Real Chromium holdout on built preview: legends [Deck size, Answer timer]; timer radios off,3s,5s,10s labelled Off,3 s,5 s,10 s; Off checked; 0 buttons. Acceptance test passes in npm test."
+  },
+  {
+   "spec": "SPEC-02",
+   "result": "PASS",
+   "evidence": "Holdout: checking 5 s stored {deckSize:20,timer:'5s'} with no Save step. Acceptance test passes."
+  },
+  {
+   "spec": "SPEC-03",
+   "result": "PASS",
+   "evidence": "Holdout: 30 cards + 3 s stored {30,'3s'}; new page in same context showed deck-size=30, answer-timer=3s. Acceptance test passes."
+  },
+  {
+   "spec": "SPEC-04",
+   "result": "PASS",
+   "evidence": "Holdout: 10 s then Off stored; reload showed answer-timer=off. Acceptance test passes."
+  },
+  {
+   "spec": "SPEC-05",
+   "result": "PASS",
+   "evidence": "Unit test setTimer passes in npm test (863/863)."
+  },
+  {
+   "spec": "SPEC-06",
+   "result": "PASS",
+   "evidence": "Branch CI E2E green on runs 48042558814 and 48042668260 (layout-sweep Settings states, chromium and webkit)."
+  },
+  {
+   "spec": "SPEC-07",
+   "result": "PASS",
+   "evidence": "npm test 863/863 PASS, coverage 99.6% lines; CI unit, lint+typecheck and E2E jobs green; local build OK."
+  },
+  {
+   "spec": "SPEC-08",
+   "result": "PASS",
+   "evidence": "README.md:306 contains the Answer timer sentence."
+  }
+ ],
+ "findings": [],
+ "summary": "All items pass; no blocking findings."
+}

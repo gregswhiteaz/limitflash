@@ -3,48 +3,48 @@
     "id": "SPEC-01",
     "verifies": "AC#1",
     "verification": "acceptance `src/ui/Settings.timer.acceptance.test.tsx::a fresh install offers answer timer Off, 3 s, 5 s and 10 s with Off selected`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-02",
     "verifies": "AC#2",
     "verification": "acceptance `src/ui/Settings.timer.acceptance.test.tsx::picking 5 s selects it and stores timer 5 s at once without a Save step`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-03",
     "verifies": "AC#3",
     "verification": "acceptance `src/ui/Settings.timer.acceptance.test.tsx::deck size 30 and timer 3 s are still selected after a relaunch`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-04",
     "verifies": "AC#4",
     "verification": "acceptance `src/ui/Settings.timer.acceptance.test.tsx::timer set back from 10 s to Off is still Off after a relaunch`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-05",
     "verifies": "AC#2",
     "verification": "unit `src/ui/stored-settings.test.tsx::setTimer writes the timer with the session deck size in order, skips no-ops and logs a failed write`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-06",
     "verifies": "AC#1, AC#3, DoD#4, DoD#5, DoD#6, DoD#8",
     "verification": "command `npx playwright test e2e/layout-sweep.spec.ts -g \"Settings\"`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-07",
     "verifies": "DoD#1, DoD#2, DoD#3",
     "verification": "command `npm test && npm run lint && npm run typecheck && npm run build && npx playwright test e2e/layout-sweep.spec.ts -g \"Settings\"`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-08",
     "verifies": "DoD#7",
     "verification": "command `grep -n \"Answer timer\" README.md`",
-    "status": "pending"
+    "status": "pass"
   }
 ]

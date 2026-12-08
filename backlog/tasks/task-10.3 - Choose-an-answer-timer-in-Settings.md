@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T10:43:00Z'
+updated_date: '2026-12-08T10:56:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -39,22 +39,22 @@ Plan key: E10-S02 · Dream: limit-flash
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given a fresh install, When the learner opens Settings, Then the answer timer offers exactly Off, 3 s, 5 s and 10 s, in that order, with Off selected [REQ-033.2]
-- [ ] #2 Given the answer timer is Off, When the learner picks 5 s, Then 5 s is selected and the stored timer is 5 s at once, without any Save step [REQ-033.2]
-- [ ] #3 Given the learner picked deck size 30 and timer 3 s, When the app is closed and launched again (e2e restart), Then Settings shows deck size 30 and timer 3 s [REQ-033.3]
-- [ ] #4 Given the timer was set to 10 s, When the learner sets it back to Off and reloads the app, Then Settings shows Off [REQ-033.2, REQ-033.3]
+- [x] #1 Given a fresh install, When the learner opens Settings, Then the answer timer offers exactly Off, 3 s, 5 s and 10 s, in that order, with Off selected [REQ-033.2]
+- [x] #2 Given the answer timer is Off, When the learner picks 5 s, Then 5 s is selected and the stored timer is 5 s at once, without any Save step [REQ-033.2]
+- [x] #3 Given the learner picked deck size 30 and timer 3 s, When the app is closed and launched again (e2e restart), Then Settings shows deck size 30 and timer 3 s [REQ-033.3]
+- [x] #4 Given the timer was set to 10 s, When the learner sets it back to Off and reloads the app, Then Settings shows Off [REQ-033.2, REQ-033.3]
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
-- [ ] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
-- [ ] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
-- [ ] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
-- [ ] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
-- [ ] #6 No new request to another origin is added [REQ-049.1]
-- [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
-- [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+- [x] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [x] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [x] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [x] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [x] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [x] #6 No new request to another origin is added [REQ-049.1]
+- [x] #7 README or docs updated when a command, setting or behaviour visible to the user changes
+- [x] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
 
 ## Implementation Plan
