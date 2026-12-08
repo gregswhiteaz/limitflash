@@ -1,11 +1,11 @@
 ---
 id: TASK-7.16
 title: Keep the answer timer fixed for the whole deck
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:30:00Z'
-updated_date: '2026-12-08T11:45:00Z'
+updated_date: '2026-12-08T11:46:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -19,6 +19,7 @@ documentation:
   - doc-1
   - doc-2
   - doc-3
+  - doc-116
 parent_task_id: TASK-7
 priority: high
 type: feature
@@ -77,3 +78,9 @@ Autopilot: Q-1 auto-accepted (recommended; persisted-format change, optional slo
 
 Build: optional slot timer (written on new slots, validated on read, absent = current setting); deck-run uses resume?.timer ?? setting; jsdom acceptance for AC#1 (incl. resume/relaunch) and AC#2 (retry card 6); slot unit test; README. Gate PASS.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+A deck now keeps the answer timer it started with, also when resumed. The unfinished-deck slot gets an optional `timer` field (written on every new slot, validated on read); an old slot without it resumes with the current setting. AC#2 (time-out retry as card 6) already worked and now has a test. Verified: judge r1 PASS incl. real-browser holdout; review 1 MINOR; security clean; branch CI green. Review: Q-1 persisted-format change (no version bump or migration; on rollback an older app skips resuming a new slot); A-1 only Basic tested end to end; A-2 timer is a new optional last parameter. No follow-ups.
+<!-- SECTION:FINAL_SUMMARY:END -->
