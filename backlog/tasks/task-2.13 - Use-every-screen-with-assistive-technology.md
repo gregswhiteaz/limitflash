@@ -1,10 +1,11 @@
 ---
 id: TASK-2.13
 title: Use every screen with assistive technology
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T06:02:00Z'
+updated_date: '2026-12-08T05:21:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -59,3 +60,20 @@ Plan key: E02-S13 · Dream: limit-flash
 - [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. e2e/support/layout.ts: generic checkScreens; expectTouchTargetsOnScreens rebuilt on it (same messages)
+2. e2e/support/axe.ts: expectNoAxeViolations returns passed rule ids; expectNoAxeViolationsOnScreens names screen and rule
+3. Sweep (additive): route-driven axe over Home + ROUTES (AC#1), E02 state guard, Bad stub violation test (AC#2), stub-scan test (AC#3)
+4. README sentence
+
+Full spec: doit/TASK-2.13/spec.md
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Autopilot: no ask items.
+<!-- SECTION:NOTES:END -->

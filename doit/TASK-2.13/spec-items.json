@@ -1,0 +1,44 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1, DoD#1, DoD#4, DoD#6",
+    "verification": "acceptance `e2e/layout-sweep.spec.ts::axe: Home and every route-table screen report zero violations`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#1",
+    "verification": "acceptance `e2e/layout-sweep.spec.ts::the storage error and update notice states are registered in the axe-scanned sweep`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#2",
+    "verification": "acceptance `e2e/layout-sweep.spec.ts::axe route scan fails on a stub screen with a violation and names the screen and the rule`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#3",
+    "verification": "acceptance `e2e/layout-sweep.spec.ts::axe route scan scans every screen in a stub route table`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "DoD#1, DoD#8",
+    "verification": "command `npx playwright test e2e/layout-sweep.spec.ts --project=chromium-375x667 --project=webkit-375x667 -g \"touch\"`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "DoD#1, DoD#2, DoD#3, DoD#5",
+    "verification": "command `npm run lint && npm run typecheck && npm test && npm run e2e`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-07",
+    "verifies": "DoD#7",
+    "verification": "command `grep -n \"every \\`ROUTES\\` screen\" README.md && grep -n \"axe reports zero violations\" README.md`",
+    "status": "pending"
+  }
+]
