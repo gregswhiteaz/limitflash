@@ -1,11 +1,11 @@
 ---
 id: TASK-10.3
 title: Choose an answer timer in Settings
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T10:56:00Z'
+updated_date: '2026-12-08T10:57:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -16,6 +16,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-114
 parent_task_id: TASK-10
 priority: medium
 type: feature
@@ -75,3 +76,9 @@ Autopilot: Q-1, Q-2 auto-accepted (recommended), see doit/TASK-10.3/qa.md.
 
 Build: ANSWER_TIMERS exported; stored-settings setTimer (shared save path); Settings 'Answer timer' fieldset Off/3 s/5 s/10 s; timer acceptance + unit tests; Q-2 radio-query re-pins; one sweep relaunch state; README. Gate PASS.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Settings now has an Answer timer choice (Off, 3 s, 5 s, 10 s; default Off), saved at once and kept across relaunch. setTimer shares one save path with deck size; ANSWER_TIMERS exported. Verified: judge r1 PASS 8/8 incl. real-Chromium holdout, review 1 NIT, security clean, CI green. Review assumptions A-1..A-3 (A-3: save-on-immediate-reload race is a test artefact). Q-2 narrowed two locked radio queries to deck-size (no assertion dropped). Nothing reads the timer yet; countdown is TASK-10.4.
+<!-- SECTION:FINAL_SUMMARY:END -->
