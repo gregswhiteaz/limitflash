@@ -3,36 +3,36 @@
     "id": "SPEC-01",
     "verifies": "AC#1",
     "verification": "acceptance `src/ui/deck-timer-fixed.acceptance.test.tsx::a deck started with the timer Off stays untimed after switching to 3 s and resuming, and the next deck counts down from 3`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-02",
     "verifies": "AC#1",
     "verification": "acceptance `src/ui/deck-timer-fixed.acceptance.test.tsx::a resumed deck keeps the timer stored with it and a slot without one uses the current setting`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-03",
     "verifies": "AC#2",
     "verification": "acceptance `src/ui/deck-timer-fixed.acceptance.test.tsx::a card that times out counts as Wrong and its retry appears as card 6`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-04",
     "verifies": "AC#1, DoD#3",
     "verification": "unit `src/core/deck/slot-timer.test.ts::the unfinished-deck slot writes, reads and validates the deck timer`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-05",
     "verifies": "DoD#1, DoD#2, DoD#3, DoD#4, DoD#5, DoD#6, DoD#8",
     "verification": "command `npm test && npm run lint && npm run typecheck && npm run build && npx playwright test e2e/layout-sweep.spec.ts e2e/privacy.spec.ts e2e/deck-resume.spec.ts`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-06",
     "verifies": "DoD#7",
     "verification": "command `grep -n \"keeps its timer\" README.md`",
-    "status": "pending"
+    "status": "pass"
   }
 ]
