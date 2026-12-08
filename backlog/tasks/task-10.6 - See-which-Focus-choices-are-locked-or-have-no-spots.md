@@ -1,7 +1,7 @@
 ---
 id: TASK-10.6
 title: See which Focus choices are locked or have no spots
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
@@ -18,6 +18,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-119
 parent_task_id: TASK-10
 priority: medium
 type: feature
@@ -81,3 +82,9 @@ Q-4 auto-accepted (builder blocked.json): re-pin TASK-10.7 lines 152-154 to Late
 
 Build: focusLevelState/emptyFocusCombinations from the drillable-spot list; Focus Level radios disabled when locked or empty; per-level 'No spots' notes and one shared locked note, linked via aria-describedby; re-pins per Q-3/Q-4; one sweep entry; README. Start bottom 568/625 at 375x667. Gate PASS.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Focus Level radios are now disabled when the level is locked or has no drillable spots. Empty levels get a 'No spots' note and locked levels share one note, both linked by aria-describedby. State is computed from DRILLABLE_SPOTS. Verified: judge r1 PASS 11/11 with a real-browser holdout over all 30 pairs, review r1 had 1 NIT, branch CI green, Start button bottom at 568 px of 625 px at 375x667. Review assumptions A-1..A-4 and decisions Q-1..Q-4 (two locked tests from TASK-10.7 and one from TASK-10.1 were re-pinned, no assertions dropped). No follow-ups.
+<!-- SECTION:FINAL_SUMMARY:END -->
