@@ -4,7 +4,7 @@ title: Launch and choose
 status: To Do
 assignee: []
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T06:02:00Z'
+updated_date: '2026-12-08T13:42:00Z'
 labels:
   - epic
   - dream-limit-flash
@@ -43,7 +43,13 @@ Plan key: E02 · Dream: limit-flash
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Home lists every activity and opens each one
+- [x] #1 Home lists every activity and opens each one
 - [ ] #2 After the first visit the app installs and launches with no network on Mac and iPhone [G-5]
-- [ ] #3 Progress survives restarts, migrates across updates and never leaves the device
+- [x] #3 Progress survives restarts, migrates across updates and never leaves the device
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Epic closure (autopilot, 2026-12-08): epic ACs checked against done child stories and tests; full npm test 904/904 green on main; evidence in each child's story doc. AC#2 (install and launch offline on Mac and iPhone) stays open until TASK-2.16 (manual installs) is recorded.
+<!-- SECTION:NOTES:END -->

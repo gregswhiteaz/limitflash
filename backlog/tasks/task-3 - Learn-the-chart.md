@@ -4,7 +4,7 @@ title: Learn the chart
 status: To Do
 assignee: []
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T06:02:00Z'
+updated_date: '2026-12-08T13:42:00Z'
 labels:
   - epic
   - dream-limit-flash
@@ -40,6 +40,12 @@ Plan key: E03 · Dream: limit-flash
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 All 7 lessons can be completed and replayed, and completion shows a tick
-- [ ] #2 Every lesson example matches the bundled chart [G-1]
+- [x] #1 All 7 lessons can be completed and replayed, and completion shows a tick
+- [x] #2 Every lesson example matches the bundled chart [G-1]
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Epic closure (autopilot, 2026-12-08): epic ACs checked against done child stories and tests; full npm test 904/904 green on main; evidence in each child's story doc. Epic stays open only for the TASK-3.13 user decision.
+<!-- SECTION:NOTES:END -->

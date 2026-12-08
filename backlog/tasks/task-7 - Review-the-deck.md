@@ -4,7 +4,7 @@ title: Review the deck
 status: To Do
 assignee: []
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T06:02:00Z'
+updated_date: '2026-12-08T13:42:00Z'
 labels:
   - epic
   - dream-limit-flash
@@ -44,6 +44,12 @@ Plan key: E07 · Dream: limit-flash
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Decks fill with due cards first and then edge-weighted new cards, and end with a summary [G-3]
-- [ ] #2 The next card appears within 100 ms p95 of Continue [G-4]
+- [x] #1 Decks fill with due cards first and then edge-weighted new cards, and end with a summary [G-3]
+- [x] #2 The next card appears within 100 ms p95 of Continue [G-4]
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Epic closure (autopilot, 2026-12-08): epic ACs checked against done child stories and tests; full npm test 904/904 green on main; evidence in each child's story doc. AC#2: measured p95 to next card on main CI run 48034634597 was 16.0/28.0 ms (webkit) and 19.7/37.4 ms (chromium), well under 100 ms (CI enforces 500 ms, local e2e:slow enforces 100 ms; no real-iPhone measurement). Epic stays open only for the TASK-7.18 user decision.
+<!-- SECTION:NOTES:END -->
