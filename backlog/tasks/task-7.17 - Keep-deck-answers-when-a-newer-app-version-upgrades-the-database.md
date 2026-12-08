@@ -1,17 +1,19 @@
 ---
 id: TASK-7.17
 title: Keep deck answers when a newer app version upgrades the database
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-08T08:17:00Z'
-updated_date: '2026-12-08T10:16:00Z'
+updated_date: '2026-12-08T10:17:00Z'
 labels:
   - dream-limit-flash
   - follow-up
 milestone: m-2
 dependencies:
   - TASK-7.10
+documentation:
+  - doc-112
 parent_task_id: TASK-7
 priority: medium
 ordinal: 119000
@@ -47,3 +49,9 @@ Autopilot: Q-1..Q-3 auto-accepted (recommended), see doit/TASK-7.17/qa.md.
 
 Build: ProgressStore superseded()/onSuperseded() set by versionchange only; deck-run shows no feedback for an answer whose save failed after takeover; StorageGate blocking 'LimitFlash was updated in another window' notice with Reload; acceptance tests; one sweep state (notice bottom 285/667). Gate PASS.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added ProgressStore superseded()/onSuperseded(), set only by versionchange. Deck-run now shows no feedback for an answer that could not be saved after a takeover (REQ-028.1 kept). StorageGate shows a blocking 'LimitFlash was updated in another window / Reload' notice with stored progress kept. Verified: judge r1 PASS 6/6 (real-Chromium holdout), guard removal fails AC#2 test, security clean, CI green. Assumptions A-1..A-5 to review (esp. A-3 reload path, A-4 race can lose schedule/slot writes for one card). Risks: Reload with no waiting worker lands on the existing 'won't be saved' notice; lesson/settings/tick writes covered only by the blocking notice. Deviation: useSyncExternalStore instead of an effect (lint rule).
+<!-- SECTION:FINAL_SUMMARY:END -->
