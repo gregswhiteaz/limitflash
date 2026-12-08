@@ -1,0 +1,19 @@
+{
+  "task": "TASK-3.13",
+  "stage": "done",
+  "branch": "doit/TASK-3.13",
+  "base_commit": "328aa1723409064d7c78ee54e2b679058208cac6",
+  "started": "2026-12-08T07:50:52",
+  "review_round": 0,
+  "judge_round": 0,
+  "sendbacks": 0,
+  "gate_runs": 0,
+  "questions": 2,
+  "assumptions": 0,
+  "escalations": 0,
+  "item_failures": {},
+  "locked_tests": {},
+  "test_snapshot": {},
+  "history": [],
+  "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-3.13"
+}

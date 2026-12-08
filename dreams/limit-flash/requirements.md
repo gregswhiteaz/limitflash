@@ -100,7 +100,7 @@ Dream slug: limit-flash   ·   Vision: dreams/limit-flash/vision.md
   - REQ-004.5: Trash = every other hand class.
   - REQ-004.6: For chart version 1 the tier counts are Premium 6, Strong 14, Playable 21, Speculative 32, Trash 96.
   - REQ-004.7: A boundary hand is a hand class whose cell is borderline in at least one tier-setting spot named in REQ-004.1–REQ-004.4.
-  - REQ-004.8: Every tier has a one-line definition shown wherever tiers are taught: Premium "re-raises even an early raise", Strong "opens from under the gun", Playable "opens from the middle seats", Speculative "plays only from late seats or behind limpers", Trash "folds everywhere".
+  - REQ-004.8: Every tier has a one-line definition shown wherever tiers are taught: Premium "re-raises even an early raise", Strong "opens from under the gun", Playable "opens from the middle seats", Speculative "plays only from late seats or behind limpers", Trash "folds outside the big blind" (changed from "folds everywhere" by TASK-3.13, 2026-12-08: every trash hand checks or calls in the big blind).
 - Fit criterion: A test computes all 169 tiers from the chart and matches a golden table, including counts 6/14/21/32/96.
 - Rationale: Basic and Advanced modes can never disagree (Q-3, A-2).
 - Source: Q-3, vision A-2 (proposed-by-Claude); confirmed Q-33
