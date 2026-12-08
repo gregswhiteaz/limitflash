@@ -1,0 +1,13 @@
+{"round":1,
+"test_suite":{"command":"npx vitest run","result":"PASS","passed":823,"failed":0,"notes":"185 files; lint and typecheck also pass"},
+"end_to_end":{"command":"read README top and LICENSE as a user","result":"PASS","expected":"Install section near top with Mac Chrome/Safari and iPhone Safari steps","actual":"## Install the app directly after Setup, before Commands, with all three paths and the URL"},
+"integrity":{"result":"PASS","notes":"test-integrity clean; no special-casing; diff of src/e2e/tools/index.html empty"},
+"items":[
+{"spec":"SPEC-01","result":"PASS","evidence":"LICENSE has copyright line for GS White, all rights reserved, 'No licence is granted'; test passes"},
+{"spec":"SPEC-02","result":"PASS","evidence":"README section lists URL, Mac Chrome, Mac Safari File > Add to Dock, iPhone Safari Share > Add to Home Screen; Setup has npm ci; test passes"},
+{"spec":"SPEC-03","result":"PASS","evidence":"Holdout: added a fake script to a temp-modified package.json, test failed naming the missing command; restored, passes"},
+{"spec":"SPEC-04","result":"PASS","evidence":"Self-check test passes and asserts the missing e2e is reported while e2e:slow does not mask it"},
+{"spec":"SPEC-05","result":"PASS","evidence":"lint, typecheck, vitest all pass"},
+{"spec":"SPEC-06","result":"PASS","evidence":"git diff of src e2e tools index.html is empty; package.json and lockfile only gain the license field"}],
+"findings":[],
+"summary":"All items pass. CI runs on head were still in progress at check time. LICENSE holder GS White is unconfirmed by the user."}

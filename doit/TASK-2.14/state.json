@@ -5,13 +5,20 @@
   "base_commit": "1205ef13a23ad68f1cc1e52c1be6596d0037aebc",
   "started": "2026-12-07T23:23:15",
   "review_round": 1,
-  "judge_round": 0,
+  "judge_round": 1,
   "sendbacks": 0,
   "gate_runs": 5,
   "questions": 0,
   "assumptions": 0,
   "escalations": 0,
-  "item_failures": {},
+  "item_failures": {
+    "SPEC-01": 0,
+    "SPEC-02": 0,
+    "SPEC-03": 0,
+    "SPEC-04": 0,
+    "SPEC-05": 0,
+    "SPEC-06": 0
+  },
   "locked_tests": {
     "tests/docs.acceptance.test.ts": "a41e804a238a75c22b98a8e4a71927b5723debe5dcc07d854def3a6c09ab33b4"
   },
@@ -1170,5 +1177,8 @@
   "relock_pending": [],
   "review_findings": {
     "1": 0
+  },
+  "judge_results": {
+    "1": "PASS"
   }
 }
