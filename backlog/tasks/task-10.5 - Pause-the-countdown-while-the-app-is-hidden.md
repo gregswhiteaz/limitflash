@@ -1,10 +1,11 @@
 ---
 id: TASK-10.5
 title: Pause the countdown while the app is hidden
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T06:02:00Z'
+updated_date: '2026-12-08T12:10:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -57,3 +58,20 @@ Plan key: E10-S04 · Dream: limit-flash
 - [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Clock gains optional hidden()/onVisibilityChange(); BROWSER_CLOCK uses document visibility
+2. deck-run/useCountdown: pause while hidden (startedAt = shownAt + pausedMs), listener only when timer on
+3. answerMs excludes hidden time while timer on (Q-1)
+4. Tests: jsdom acceptance + unit; one e2e (AC#1, Playwright clock + emulated visibility)
+
+Full spec: doit/TASK-10.5/spec.md
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Autopilot: Q-1, Q-2 auto-accepted (recommended), see doit/TASK-10.5/qa.md.
+<!-- SECTION:NOTES:END -->
