@@ -121,15 +121,16 @@ export function routeScreens(routes: readonly Pick<RouteEntry, 'label' | 'path'>
 }
 
 /**
- * Opens each screen with `visit` and runs expectTouchTargets on it, continuing past failures. Throws one error
- * listing every failing screen; otherwise returns each screen with its measured target count, in order.
+ * Opens each screen with `visit` and runs `check` on it as `<label> (<href>)`, continuing past failures. Throws one
+ * error listing every failing screen; otherwise returns each screen with its check result, in order.
  */
-export async function expectTouchTargetsOnScreens(
+export async function checkScreens<R>(
   page: Page,
   screens: readonly SweepScreen[],
   visit: (page: Page, screen: SweepScreen) => Promise<void>,
-): Promise<MeasuredScreen[]> {
-  const measured: MeasuredScreen[] = [];
+  check: (page: Page, label: string) => Promise<R>,
+): Promise<(SweepScreen & { readonly result: R })[]> {
+  const results: (SweepScreen & { readonly result: R })[] = [];
   const failures: string[] = [];
   for (const screen of screens) {
     const label = `${screen.label} (${screen.href})`;
@@ -140,7 +141,7 @@ export async function expectTouchTargetsOnScreens(
       continue;
     }
     try {
-      measured.push({ ...screen, targets: await expectTouchTargets(page, label) });
+      results.push({ ...screen, result: await check(page, label) });
     } catch (error) {
       failures.push((error as Error).message);
     }
@@ -148,7 +149,17 @@ export async function expectTouchTargetsOnScreens(
   if (failures.length > 0) {
     throw new Error(failures.join('\n'));
   }
-  return measured;
+  return results;
+}
+
+/** checkScreens with expectTouchTargets: each screen with its measured target count, in order. */
+export async function expectTouchTargetsOnScreens(
+  page: Page,
+  screens: readonly SweepScreen[],
+  visit: (page: Page, screen: SweepScreen) => Promise<void>,
+): Promise<MeasuredScreen[]> {
+  const results = await checkScreens(page, screens, visit, expectTouchTargets);
+  return results.map(({ label, href, result }) => ({ label, href, targets: result }));
 }
 
 /**

@@ -48,8 +48,9 @@ E2E projects: `e2e/smoke.spec.ts` and `e2e/layout-sweep.spec.ts` run in Chromium
 Home lists one entry per `ROUTES` entry in `src/ui/routes.ts` (fields `id`, `label`, `path`, `order`,
 `Screen`), sorted by `order`. A screen opens at `#<path>` (for example `#/basic`) and shows a
 "Back to Home" link above it; browser Back also returns to Home. Unknown hashes show Home. A new screen adds one
-`ROUTES` line. The layout sweep opens Home and every `ROUTES` screen at 375 × 667 and checks that every control is at
-least 44 × 44 CSS px, so a new `ROUTES` line is covered without editing the sweep.
+`ROUTES` line. The layout sweep opens Home and every `ROUTES` screen at 375 × 667 in Chromium and WebKit and checks
+that axe reports zero violations and that every control is at least 44 × 44 CSS px, so a new `ROUTES` line is
+covered without editing the sweep.
 
 Home marks Learn "Start here" (announced as the Learn link's description) until any card is answered or any
 lesson is completed. It is derived from the session's stored answers and lesson ticks, so nothing extra is

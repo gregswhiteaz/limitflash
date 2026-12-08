@@ -32,7 +32,7 @@ import { Home } from '../src/ui/Home';
 import { hrefFor, ROUTES, type RouteEntry } from '../src/ui/routes';
 import { UpdateNoticeContext } from '../src/ui/UpdateNotice';
 import { LESSON_FIXTURES } from '../src/ui/advanced-fixtures';
-import { expectNoAxeViolations } from './support/axe';
+import { expectNoAxeViolations, expectNoAxeViolationsOnScreens } from './support/axe';
 import { homeFixtureHtml, screenFixtureHtml } from './support/home-fixture';
 import { seedAnswers } from './support/seed-answers';
 import { seedUnreadableProgress, withoutIndexedDB } from './support/storage-faults';
@@ -63,6 +63,7 @@ const LONGEST_JUSTIFICATION_SPOT = DRILLABLE_SPOTS.reduce((a, b) =>
 // vertical scrolling.
 // `check` runs extra state-specific checks after the shared ones.
 // TASK-2.12: a touch-target test also opens Home and every ROUTES screen at 375 x 667, so a new ROUTES line is checked.
+// TASK-2.13: an axe test opens Home and every ROUTES screen in Chromium and WebKit, so a new ROUTES line is scanned.
 
 /**
  * TASK-7.4: a deck summary page of 20 records. 'wrong': each record is Advanced, in the drillable spot with the
@@ -3101,6 +3102,112 @@ test('the drill card, feedback, deck summary and resume states are registered in
     'Discard the unfinished deck? question',
   ].filter((name) => !names.has(name));
   expect(missing, `Missing from SWEEP_STATES: ${missing.join(', ')}`).toEqual([]);
+});
+
+/** Opens a real screen with a full load from about:blank, then waits for its h1 (TASK-2.13 A-3). */
+function appVisit(
+  appUrl: string,
+  visited: string[],
+): (page: Page, screen: SweepScreen) => Promise<void> {
+  return async (page, screen) => {
+    visited.push(screen.href);
+    await page.goto('about:blank');
+    await page.goto(new URL(screen.href, appUrl).href);
+    await expect(page.locator('#app-root h1').first()).toBeVisible();
+  };
+}
+
+test('axe: Home and every route-table screen report zero violations', async ({ page }) => {
+  skipOutsideProbeProjects();
+  const origins = recordRequestOrigins(page);
+
+  await page.goto('/');
+  const appUrl = page.url();
+  const visited: string[] = [];
+  const screens = routeScreens(ROUTES);
+  const results = await expectNoAxeViolationsOnScreens(page, screens, appVisit(appUrl, visited));
+
+  expect(visited).toEqual(screens.map((s) => s.href));
+  expect(results.map((r) => r.href)).toEqual(visited);
+  for (const result of results) {
+    expect(result.passedRules.length, result.label).toBeGreaterThanOrEqual(1);
+  }
+  expectOnlyOrigin(origins, new URL(appUrl).origin, 'the route-table axe scan');
+});
+
+test('the storage error and update notice states are registered in the axe-scanned sweep', () => {
+  skipOutsideProbeProjects();
+  const names = new Set(SWEEP_STATES.map((s) => s.name));
+  const missing = [
+    "Progress couldn't be loaded",
+    'Reset progress confirmation',
+    "Home, progress won't be saved",
+    "Basic drill graded, progress won't be saved",
+    'Home, Update available',
+  ].filter((name) => !names.has(name));
+  expect(missing, `Missing from SWEEP_STATES: ${missing.join(', ')}`).toEqual([]);
+});
+
+test('axe route scan fails on a stub screen with a violation and names the screen and the rule', async ({
+  page,
+}) => {
+  skipOutsideProbeProjects();
+  const table = [
+    stubRoute(
+      'Bad stub',
+      '/bad',
+      1,
+      '<h1>Bad stub</h1><button type="button" style="width:44px;height:44px;padding:0"></button>',
+    ),
+  ];
+  const visited: string[] = [];
+
+  const error = await expectNoAxeViolationsOnScreens(
+    page,
+    routeScreens(table),
+    stubVisit(table, visited),
+  ).then(
+    () => null,
+    (e: unknown) => e as Error,
+  );
+
+  expect(error?.message).toContain('axe on Bad stub (#/bad):');
+  expect(error?.message).toContain('axe: 1 violation(s)');
+  expect(error?.message).toContain('- button-name (');
+  expect(error?.message).not.toContain('axe on Home');
+  expect(visited).toEqual(['#/', '#/bad']);
+});
+
+test('axe route scan scans every screen in a stub route table', async ({ page }) => {
+  skipOutsideProbeProjects();
+  const table = [
+    stubRoute(
+      'Stub A',
+      '/stub-a',
+      2,
+      '<h1>Stub A</h1><button type="button" style="width:44px;height:44px;padding:0">A</button>',
+    ),
+    stubRoute(
+      'Stub B',
+      '/stub-b',
+      1,
+      '<h1>Stub B</h1><a href="#/" style="display:block;width:48px;height:48px">B</a>',
+    ),
+  ];
+  const visited: string[] = [];
+
+  const results = await expectNoAxeViolationsOnScreens(
+    page,
+    routeScreens(table),
+    stubVisit(table, visited),
+  );
+
+  expect(results.map((r) => r.href)).toEqual(['#/', '#/stub-a', '#/stub-b']);
+  expect(results.map((r) => r.label)).toEqual(['Home', 'Stub A', 'Stub B']);
+  expect(results[1]?.passedRules).toContain('button-name');
+  expect(results[1]?.passedRules).not.toContain('link-name');
+  expect(results[2]?.passedRules).toContain('link-name');
+  expect(visited).toEqual(['#/', '#/stub-a', '#/stub-b']);
 });
 
 /**
