@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-08T15:29:00Z'
-updated_date: '2026-12-08T15:46:00Z'
+updated_date: '2026-12-08T15:52:00Z'
 labels:
   - follow-up
   - feature
@@ -47,4 +47,6 @@ Full spec: doit/TASK-7.19/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Unlocked TASK-7.11 edge-hands.acceptance.test.ts and deck-edge.acceptance.test.ts for re-pins (Q-1).
+
+Build: spotHands treats a folding Trash hand as an obvious fold; TASK-7.11 edge tests re-pinned (CO unopened 73/96, BTN 73, BB blind-defence 82/87) plus an all-47-spots oracle check; 1,000-deck check now asserts CO-unopened Trash folds count against the 20% cap; deck-rules counts 8 and 10; README updated; npm test 905 passed; gate PASS
 <!-- SECTION:NOTES:END -->

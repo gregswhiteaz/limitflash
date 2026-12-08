@@ -1,0 +1,1 @@
+{"skipped": true, "reason": "pure src/core logic change (edge-hand predicate) plus tests and README; no input, storage, network or DOM-HTML", "findings": []}

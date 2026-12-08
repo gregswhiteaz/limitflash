@@ -1,0 +1,13 @@
+{"reviewer":"code","round":1,
+"rubric":[{"item":"SPEC-01 correctness","result":"pass"},{"item":"SPEC-01 test strength","result":"pass"},
+{"item":"SPEC-02 correctness","result":"pass"},{"item":"SPEC-02 test strength","result":"pass"},
+{"item":"SPEC-03 correctness","result":"pass"},{"item":"SPEC-03 test strength","result":"pass"},
+{"item":"SPEC-04 correctness","result":"pass"},{"item":"SPEC-04 test strength","result":"pass"},
+{"item":"SPEC-05 correctness","result":"pass"},{"item":"SPEC-05 test strength","result":"pass"},
+{"item":"SPEC-06 correctness","result":"pass"},{"item":"SPEC-06 test strength","result":"pass"},
+{"item":"scope","result":"pass"},{"item":"concision","result":"pass"},{"item":"clarity","result":"pass"}],
+"findings":[
+{"fingerprint":"README.md:long-edge-hand-line","severity":"NIT","file":"README.md","line":171,"issue":"The edited README line is now much longer than its neighbours (about 150 characters).","evidence":"Prettier passes because prose is not wrapped, but the paragraph is wrapped at about 120 characters elsewhere.","fix":"Re-wrap lines 170-172 at the existing width."},
+{"fingerprint":"src/core/deck/deck-edge.acceptance.test.ts:btn-uniformity-blind-to-predicate","severity":"NIT","file":"src/core/deck/deck-edge.acceptance.test.ts","line":96,"issue":"The BTN uniformity test (SPEC-05) would still pass with the old predicate. It skips picks that its own oracle calls obvious folds and counts only the 73 oracle edge hands.","evidence":"The oracle is built from chartCell and tierOf, and A-2 skips oracle folds. The old predicate would only deal extra Trash folds, which are skipped. The 73-hand length check uses the oracle, not spotHands.","fix":"None needed. SPEC-01 (all-spots oracle equality), SPEC-02 (73/96) and SPEC-04 (CO Trash folds count against the 20% budget, non-vacuity check) all fail under the old predicate, so the change is covered. The uniformity test stays correct for its own purpose (REQ-026.4)."}
+],
+"summary":"The predicate change is correct and one line. The doc comment and README are updated. No existing assertion was dropped or loosened in the unlocked TASK-7.11 tests: the CO folds=[] and edge=HAND_CLASSES lines were replaced by stricter 96-hand equality and [73,96] assertions, and the oracle gained a re-raise candidate filter and a Trash exclusion. All other assertions are kept, and new ones were added (all 47 spots, BB blind-defence [82,87], 22 Speculative folds, CO Trash-fold budget, non-vacuity). deck-rules pins moved 5 to 8 and 25 to 10 as specified. The builder's gate passed, with lint, typecheck, unit and e2e. Scope is within 5 files and 90 lines, and there is no new e2e (Lean CI). The SPEC-05 blind spot is acceptable because other tests cover the predicate."}
