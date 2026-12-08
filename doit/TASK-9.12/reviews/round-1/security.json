@@ -1,0 +1,8 @@
+{"reviewer":"security","round":1,
+"findings":[
+{"fingerprint":"src/storage/app-storage.ts:cross-window-stale-write-after-reset","severity":"MINOR","file":"src/storage/app-storage.ts","line":178,
+"issue":"A second open window of the same origin keeps its pre-reset in-memory progress (including best rank) and can write it back after a reset in the first window.",
+"evidence":"Window A resetProgress() clears the five stores; window B (no versionchange fired, no storage listener) later records a deck or rank from stale state and persists it. Only the user, on their own device, can cause this; no untrusted input is involved. Effect is a partly un-reset local record, fixed by resetting again. Same limitation exists for every other write today.",
+"fix":"No fix needed in this story. Optionally track as a follow-up (BroadcastChannel notice to reload other windows) only if user-visible reports appear."}
+],
+"summary":"No blocker or major. Reset is reachable only from the Settings button then the Reset button in the confirmation (two taps); no URL/hash/message/service-worker path calls resetProgress. location.hash is only written after success. clearProgress(true) clears the five progress stores in one readwrite transaction (strict durability) and keeps settings; the persistent-storage grant is untouched. A failure rejects/aborts the transaction, so nothing is deleted; the UI shows a failure message and stays on the same store. Double-tap is guarded by a ref. Cross-window stale write is MINOR and needs no fix here. The error log carries only the error object, no user data."}

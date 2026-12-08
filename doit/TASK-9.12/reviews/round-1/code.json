@@ -1,0 +1,12 @@
+{"reviewer":"code","round":1,
+"rubric":[
+{"item":"SPEC correctness (reset, remount, settings kept, superseded, failure, cancel, TASK-2.7 unchanged)","result":"pass"},
+{"item":"SPEC test strength","result":"pass"},
+{"item":"scope","result":"pass"},
+{"item":"concision","result":"pass"},
+{"item":"clarity","result":"pass"}],
+"findings":[
+{"fingerprint":"src/ui/StorageGate.tsx:duplicated-provider-tree","severity":"MINOR","file":"src/ui/StorageGate.tsx","line":163,"issue":"The loaded and unavailable cases now repeat the same keyed three-provider tree plus ResetProgressContext.Provider (about 20 duplicated lines). The duplication existed before, but this change added a key and a wrapper to both copies.","evidence":"Both cases differ only by the storage-notice header.","fix":"Optional: render the shared tree once and put the header in front when view.kind is 'unavailable'."},
+{"fingerprint":"src/ui/Settings.tsx:superseded-reset-not-ui-tested","severity":"MINOR","file":"src/ui/Settings.tsx","line":55,"issue":"The superseded path (resetProgress resolves null) is covered only at the unit level. No UI test shows that Settings then reaches the TASK-7.17 notice rather than 'won't be saved'. The code is correct: the gate returns early on null, and its superseded branch renders before the view switch.","evidence":"src/storage/reset-progress.test.ts case (d) only.","fix":"Optional: add a short acceptance case that supersedes mid-reset and asserts the update notice."},
+{"fingerprint":"doit/TASK-9.12:scope-budget-exceeded","severity":"MINOR","file":"src/ui/Settings.reset.acceptance.test.tsx","line":1,"issue":"The gate reports 902 changed lines against a budget of 750. The diff stat shows about 850 lines. About 520 of them are tests, and the production code is small.","evidence":"git diff --stat","fix":"None needed beyond noting the overrun."}],
+"summary":"No blockers. resetProgress clears once through clearProgress(true), re-throws on failure without switching store, and returns null without loading when superseded. The gate remounts all three providers through the generation key, so every in-memory cache is dropped. I found no module-level session state outside them. Settings survive, because the reload reads them back. Cancel writes nothing, focus handling is correct, and the ref guard stops a double tap. The TASK-2.7 markup is byte-identical through ResetConfirmation, and the sweep diff only adds lines. Only the three MINOR notes above."}

@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T12:57:00Z'
+updated_date: '2026-12-08T13:05:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -88,4 +88,6 @@ Full spec: doit/TASK-9.12/spec.md
 From TASK-3.5 (doc pending): the Home 'Start here' marker is derived from StoredAnswersContext + LessonTicksContext; a Settings reset must remount or empty those session providers after clearing the store, or the marker only returns on the next launch (AC#4).
 
 Autopilot: Q-1..Q-3 auto-accepted (recommended), see doit/TASK-9.12/qa.md.
+
+Build: AppStorage.resetProgress (one-transaction clear, reload; null if superseded; failure re-throws, no store switch); shared ResetConfirmation (TASK-2.7 DOM); Settings Reset progress + in-place confirmation, failure alert, Home on success; StorageGate remount key; Q-3 re-pins; jsdom + one e2e + two sweep states; README. Gate PASS.
 <!-- SECTION:NOTES:END -->
