@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-08T14:52:00Z'
-updated_date: '2026-12-08T15:11:00Z'
+updated_date: '2026-12-08T15:14:00Z'
 labels:
   - follow-up
   - feature
@@ -26,10 +26,10 @@ Why: TASK-3.13 (user decision, 2026-12-08) changed REQ-004.8's Trash definition 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given lesson 1, When it lists the five tier definitions, Then Trash reads "folds outside the big blind" and the other four are unchanged
-- [ ] #2 Given a Trash hand answered in a Basic drill, When the feedback reason shows, Then it reads "Trash: folds outside the big blind."
-- [ ] #3 Given the tier view of the chart, When the tier definitions are shown, Then Trash reads "folds outside the big blind"
-- [ ] #4 Given the README and the app source, When searched for "folds everywhere", Then no user-visible text still uses it
+- [x] #1 Given lesson 1, When it lists the five tier definitions, Then Trash reads "folds outside the big blind" and the other four are unchanged
+- [x] #2 Given a Trash hand answered in a Basic drill, When the feedback reason shows, Then it reads "Trash: folds outside the big blind."
+- [x] #3 Given the tier view of the chart, When the tier definitions are shown, Then Trash reads "folds outside the big blind"
+- [x] #4 Given the README and the app source, When searched for "folds everywhere", Then no user-visible text still uses it
 <!-- AC:END -->
 
 ## Implementation Plan

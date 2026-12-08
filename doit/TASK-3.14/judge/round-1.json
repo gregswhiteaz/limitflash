@@ -1,0 +1,59 @@
+{
+ "round": 1,
+ "test_suite": {
+  "command": "npm test (plus lint, typecheck)",
+  "result": "PASS",
+  "passed": 904,
+  "failed": 0,
+  "notes": "206 files; lint and typecheck exit 0"
+ },
+ "end_to_end": {
+  "command": "npm run build && npx playwright test e2e/layout-sweep.spec.ts -g 'Hand tiers|Chart Tiers view|longest reason'",
+  "result": "PASS",
+  "expected": "sweep passes",
+  "actual": "60 passed"
+ },
+ "integrity": {
+  "result": "PASS",
+  "notes": "test-integrity rc=0. Diff of 5 locked tests is one string literal per site (6 literals, +6/-6 lines), no assertion added/removed; product change is one constant; README one line."
+ },
+ "items": [
+  {
+   "spec": "SPEC-01",
+   "result": "PASS",
+   "evidence": "tier.test.ts passes; mutation to 'folds everywhere' fails it"
+  },
+  {
+   "spec": "SPEC-02",
+   "result": "PASS",
+   "evidence": "lessons.content and Learn tests pass; mutation fails both"
+  },
+  {
+   "spec": "SPEC-03",
+   "result": "PASS",
+   "evidence": "basic-reason and BasicDrill.reason tests pass; mutation fails basic-reason"
+  },
+  {
+   "spec": "SPEC-04",
+   "result": "PASS",
+   "evidence": "96-count test passes; mutation fails it"
+  },
+  {
+   "spec": "SPEC-05",
+   "result": "PASS",
+   "evidence": "Chart.tiers.acceptance passes; mutation fails it"
+  },
+  {
+   "spec": "SPEC-06",
+   "result": "PASS",
+   "evidence": "grep command exits 0 (no 'folds everywhere' in README/index.html/src; README has new example)"
+  },
+  {
+   "spec": "SPEC-07",
+   "result": "PASS",
+   "evidence": "npm run build ok; playwright sweep -g filter: 60 passed"
+  }
+ ],
+ "findings": [],
+ "summary": "All 7 items pass; mutation revert made 6 tests in SPEC-01..05 fail; assertion counts unchanged."
+}
