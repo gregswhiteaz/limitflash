@@ -1,0 +1,38 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#2",
+    "verification": "unit `src/storage/progress-store.test.ts::a newer version opening the database marks the store superseded once; close() does not`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#1, AC#2",
+    "verification": "acceptance `src/ui/deck-superseded.acceptance.test.tsx::an answer after a newer version takes over the database is not shown as graded`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#1",
+    "verification": "acceptance `src/ui/deck-superseded.acceptance.test.tsx::a newer version taking over the database replaces the app with a reload notice and keeps stored progress`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#1",
+    "verification": "unit `src/ui/deck-superseded.acceptance.test.tsx::an answer already being saved when a newer version arrives is stored`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#1",
+    "verification": "acceptance `e2e/layout-sweep.spec.ts::Basic drill, updated in another window passes the layout sweep`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "AC#1, AC#2",
+    "verification": "command `npm run lint && npm run typecheck && npm test && npm run e2e`",
+    "status": "pending"
+  }
+]

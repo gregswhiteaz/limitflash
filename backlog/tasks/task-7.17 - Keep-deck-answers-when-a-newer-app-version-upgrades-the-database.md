@@ -1,9 +1,11 @@
 ---
 id: TASK-7.17
 title: Keep deck answers when a newer app version upgrades the database
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-08T08:17:00Z'
+updated_date: '2026-12-08T10:01:00Z'
 labels:
   - dream-limit-flash
   - follow-up
@@ -26,3 +28,20 @@ Follow-up from TASK-7.10 Q-2 (spec codebase finding). If a new build raises the 
 - [ ] #1 Given a window mid-deck on build N and another window opens build N+1 with a higher IndexedDB version, When the old window answers its next card, Then the answer is not silently lost: it is saved, or the learner is told to reload before continuing
 - [ ] #2 Given the versionchange is simulated in a unit test, When deck-run records an answer after the close, Then the test fails if the write is only logged and dropped
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. ProgressStore: superseded() / onSuperseded() set only by versionchange; memory store stubs
+2. deck-run: no feedback when the answer save fails because the store is superseded
+3. StorageGate: blocking notice 'LimitFlash was updated in another window' with Reload via UpdateNoticeContext.reload
+4. Tests (fake-indexeddb version 3 takeover), one layout-sweep state, README
+
+Full spec: doit/TASK-7.17/spec.md
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Autopilot: Q-1..Q-3 auto-accepted (recommended), see doit/TASK-7.17/qa.md.
+<!-- SECTION:NOTES:END -->

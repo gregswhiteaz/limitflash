@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T09:07:00Z'
+updated_date: '2026-12-08T10:01:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -85,6 +85,8 @@ Autopilot: Q-1..Q-6 auto-accepted (recommended), see doit/TASK-7.11/qa.md. Q-5 f
 Build: edge-hands.ts spotHands; deck.ts plans N new cards with fold budget floor(N/5) spread through the deck, re-raise lists via reRaiseHands, few-edge fallback to soonest-due; acceptance tests; re-pins per Q-6 (deck-drill also got a bounded while guard so it fails instead of hanging). Gate PASS.
 
 Follow-up: TASK-7.18 (spike: user decides whether to narrow the edge rule, Q-5).
+
+TASK-7.17 Q-3 (auto-accepted): e2e/layout-sweep.spec.ts gains a 'Basic drill, updated in another window' state; existing entries unchanged.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

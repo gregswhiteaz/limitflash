@@ -1179,7 +1179,14 @@
       "skips": 0
     }
   },
-  "history": [],
+  "history": [
+    {
+      "t": "2026-12-08T03:01:10",
+      "event": "unlock",
+      "file": "e2e/layout-sweep.spec.ts",
+      "reason": "TASK-7.17 Q-3: append 'Basic drill, updated in another window' state (additive)"
+    }
+  ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-6.9",
   "spec_sha256": "368aac7e0bb64a47451e058a0181d8d45c2136d65f96d138def63bec9c7494d4",
   "review_findings": {
@@ -1188,5 +1195,8 @@
   "judge_results": {
     "1": "PASS"
   },
-  "doc_id": "doc-108"
+  "doc_id": "doc-108",
+  "relock_pending": [
+    "e2e/layout-sweep.spec.ts"
+  ]
 }

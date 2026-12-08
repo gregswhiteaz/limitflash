@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T08:29:00Z'
+updated_date: '2026-12-08T10:01:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -79,6 +79,8 @@ AC#3 added from TASK-2.10 follow-up (security review MINOR: activate deletes the
 Autopilot: Q-1..Q-3 auto-accepted (recommended), see doit/TASK-7.10/qa.md. Follow-up: TASK-7.17 (DB version bump mid-deck drops answers).
 
 Build: mid-deck update journey appended to e2e/update.spec.ts with single-bundle guard (proven to fail on a lazy chunk); README sentence; no src change. Gate PASS.
+
+TASK-7.17 Q-3 (auto-accepted): e2e/layout-sweep.spec.ts gains a 'Basic drill, updated in another window' state; existing entries unchanged.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

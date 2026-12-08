@@ -953,6 +953,12 @@
       "event": "unlock",
       "file": "e2e/layout-sweep.spec.ts",
       "reason": "TASK-6.9 Q-2: add motion check to shared sweep loop + one drill motion test + probe (additive)"
+    },
+    {
+      "t": "2026-12-08T03:01:06",
+      "event": "unlock",
+      "file": "e2e/layout-sweep.spec.ts",
+      "reason": "TASK-7.17 Q-3: append 'Basic drill, updated in another window' state (additive)"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-3.8",
@@ -965,6 +971,7 @@
   },
   "doc_id": "doc-56",
   "relock_pending": [
+    "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",

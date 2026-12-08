@@ -7,7 +7,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-08T05:50:00Z'
-updated_date: '2026-12-08T07:53:00Z'
+updated_date: '2026-12-08T10:01:00Z'
 labels:
   - follow-up
   - infra
@@ -53,6 +53,8 @@ Build: toBeFocused() wait before Enter on Continue in pages-base-path.spec.ts; 5
 TASK-5.12 Q-3 (auto-accepted): e2e/layout-sweep.spec.ts gains an 'Advanced drill, keyboard only' state; existing states unchanged.
 
 TASK-6.9 Q-2 (auto-accepted): e2e/layout-sweep.spec.ts gains a motion check in the shared loop, a drill motion test and a probe; existing assertions unchanged.
+
+TASK-7.17 Q-3 (auto-accepted): e2e/layout-sweep.spec.ts gains a 'Basic drill, updated in another window' state; existing entries unchanged.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
