@@ -1,0 +1,13 @@
+{"reviewer":"code","round":1,
+"rubric":[
+{"item":"SPEC-01 correctness","result":"pass"},{"item":"SPEC-01 test strength","result":"pass"},
+{"item":"SPEC-02 correctness","result":"pass"},{"item":"SPEC-02 test strength","result":"pass"},
+{"item":"SPEC-03 correctness","result":"pass"},{"item":"SPEC-03 test strength","result":"pass"},
+{"item":"SPEC-04 correctness","result":"pass"},{"item":"SPEC-04 test strength","result":"pass"},
+{"item":"SPEC-05 correctness","result":"pass"},{"item":"SPEC-05 test strength","result":"pass"},
+{"item":"SPEC-06 correctness","result":"pass"},{"item":"SPEC-06 test strength","result":"pass"},
+{"item":"SPEC-07 re-pins","result":"pass"},{"item":"SPEC-08 README","result":"pass"},
+{"item":"scope","result":"pass"},{"item":"concision","result":"pass"},{"item":"clarity","result":"pass"}],
+"findings":[
+{"fingerprint":"src/ui/stored-settings.test.tsx:setTimer-test-bundles-three-scenarios","severity":"NIT","file":"src/ui/stored-settings.test.tsx","line":114,"issue":"One test covers ordering, no-op skip, failure logging and the no-provider default.","evidence":"A failure in an early part hides the later parts; spec SPEC-05 names a single test, so it is allowed.","fix":"Optional: split into separate it() blocks."}],
+"summary":"No blockers. save() keeps the synchronous latest ref, and both setters compare and spread from latest.current, so mixed deck-size and timer picks cannot lose an update. The test (timer 3s, repeat 3s, deck size 10) expects exactly two writes, {50,3s} then {10,3s}, and fails with a stale ref or a missing no-op skip. The catch still logs 'Settings could not be saved'; the test asserts one call with the error. setDeckSize behaviour is unchanged. Re-pins only narrow the selector to [name=deck-size] and keep every assertion. The sweep diff is additive apart from that query, and the new state polls the stored value before reload. The relaunch tests would fail if the timer were not persisted. TASK-10.3 gates (test, lint, typecheck) pass. I did not run the Playwright sweep myself."}

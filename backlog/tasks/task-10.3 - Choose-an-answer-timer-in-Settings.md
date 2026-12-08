@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T10:39:00Z'
+updated_date: '2026-12-08T10:43:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -72,4 +72,6 @@ Full spec: doit/TASK-10.3/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Autopilot: Q-1, Q-2 auto-accepted (recommended), see doit/TASK-10.3/qa.md.
+
+Build: ANSWER_TIMERS exported; stored-settings setTimer (shared save path); Settings 'Answer timer' fieldset Off/3 s/5 s/10 s; timer acceptance + unit tests; Q-2 radio-query re-pins; one sweep relaunch state; README. Gate PASS.
 <!-- SECTION:NOTES:END -->
