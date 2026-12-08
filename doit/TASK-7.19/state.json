@@ -5,13 +5,20 @@
   "base_commit": "6eb01481510498e6f3b251550f9fb2df4d213aeb",
   "started": "2026-12-08T08:40:31",
   "review_round": 1,
-  "judge_round": 0,
+  "judge_round": 1,
   "sendbacks": 0,
   "gate_runs": 1,
   "questions": 0,
   "assumptions": 0,
   "escalations": 0,
-  "item_failures": {},
+  "item_failures": {
+    "SPEC-01": 0,
+    "SPEC-02": 0,
+    "SPEC-03": 0,
+    "SPEC-04": 0,
+    "SPEC-05": 0,
+    "SPEC-06": 0
+  },
   "locked_tests": {
     "src/core/deal/edge-hands.acceptance.test.ts": "62352c18291e39dddd40efcf49fdf77388a3a9ddbdc5fccfc73307e55c3f7bd6",
     "src/core/deck/deck-edge.acceptance.test.ts": "57b9576108873d2ddcf3020a79b62c3a060c4fce4648a452e6c2dee87216b523"
@@ -1303,5 +1310,8 @@
   "spec_sha256": "cc1fa5c1623f8aba16ecd9b5d18296d01a6b9cce10cce8f56623bea8bc5ec634",
   "review_findings": {
     "1": 0
+  },
+  "judge_results": {
+    "1": "PASS"
   }
 }

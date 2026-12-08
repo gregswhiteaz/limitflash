@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-08T15:29:00Z'
-updated_date: '2026-12-08T15:52:00Z'
+updated_date: '2026-12-08T15:54:00Z'
 labels:
   - follow-up
   - feature
@@ -26,9 +26,9 @@ Why: TASK-7.18 (user decision, 2026-12-08, doit/TASK-7.18/qa.md) narrowed REQ-02
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given any drillable spot, When its edge hands are computed, Then a hand is an edge hand exactly when its action is call or raise, or its tier is no weaker than one tier below the weakest tier the spot plays and it is not a folding Trash hand
-- [ ] #2 Given CO unopened, When edge hands are computed, Then there are 73 edge hands and the 96 folding Trash hands are obvious folds; and UTG unopened still has 41 edge hands
-- [ ] #3 Given the seeded 1,000-deck check, When Advanced decks are built, Then obvious folds stay at most 20% (rounded down) of new Advanced cards in every deck, and in CO unopened Trash folds now appear only within that share
+- [x] #1 Given any drillable spot, When its edge hands are computed, Then a hand is an edge hand exactly when its action is call or raise, or its tier is no weaker than one tier below the weakest tier the spot plays and it is not a folding Trash hand
+- [x] #2 Given CO unopened, When edge hands are computed, Then there are 73 edge hands and the 96 folding Trash hands are obvious folds; and UTG unopened still has 41 edge hands
+- [x] #3 Given the seeded 1,000-deck check, When Advanced decks are built, Then obvious folds stay at most 20% (rounded down) of new Advanced cards in every deck, and in CO unopened Trash folds now appear only within that share
 <!-- AC:END -->
 
 ## Implementation Plan

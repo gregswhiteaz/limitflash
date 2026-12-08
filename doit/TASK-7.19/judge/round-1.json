@@ -1,0 +1,14 @@
+{"round":1,
+"test_suite":{"command":"npx vitest run (full)","result":"PASS","passed":905,"failed":0,"notes":"206 files. Builder gate also ran npm test && npm run e2e: pass."},
+"end_to_end":{"command":"buildAdvancedDeck over 300 real decks (sizes 10/20/30/50, empty history, all levels), checked against spotHands","result":"PASS","expected":"decks full size, at most floor(new/5) obvious folds, CO unopened Trash folds dealt only as budgeted folds","actual":"all 300 decks met this; CO unopened Trash folds were dealt at least once and each was a fold-list hand"},
+"integrity":{"result":"PASS","notes":"test-integrity exited 0 with no findings. Diff read: one-line predicate change using tierOf, no special-casing. Two TASK-7.11 unlocks are logged with reasons. No assertion dropped. Changed assertions: folds=[] became the 96-hand equality, edge=HAND_CLASSES became [73,96], the Trash oracle line was split, the BTN length became 73, and the BTN loop gained a documented skip of obvious folds (A-2). Oracle and CO checks stay independent of spotHands. relock_pending is set for the two files."},
+"items":[
+{"spec":"SPEC-01","result":"PASS","evidence":"The named test passes. Holdout recomputed the edge rule from chartCell and tierOf across all 47 drillable spots, and edge and folds matched spotHands exactly. BB blind-defence is 82/87 and there are 10 spots with no folds."},
+{"spec":"SPEC-02","result":"PASS","evidence":"The named test passes. Holdout: CO unopened is [73,96]."},
+{"spec":"SPEC-03","result":"PASS","evidence":"The named test passes. Holdout: UTG unopened is [41,128]."},
+{"spec":"SPEC-04","result":"PASS","evidence":"The named test passes. It asserts the CO Trash fold count is non-zero and within budget. Holdout deck run agrees."},
+{"spec":"SPEC-05","result":"PASS","evidence":"The named test passes. The BTN edge set is 73 hands with the uniformity bound intact."},
+{"spec":"SPEC-06","result":"PASS","evidence":"The named test passes with the 8 level-1 spots with folds and the 10 spots without folds."}
+],
+"findings":[],
+"summary":"All six SPEC items pass. Full suite 905/905. Independent holdout over 47 spots matches, including CO 73/96, UTG 41/128, BB blind-defence 82/87 and 10 all-edge spots. No tampering."}
