@@ -53,7 +53,7 @@ export function discardDeck(
  * With `resume` it continues that stored deck at its position and writes nothing at mount (TASK-7.6 A-5).
  * `end` ends it early over the cards answered so far (TASK-7.7). While the Settings answer timer (read when the deck
  * starts; a resumed deck keeps its stored one, TASK-7.16) is on, each card counts down from when it is shown and
- * calls `onTimeOut` at zero (TASK-10.4).
+ * calls `onTimeOut` at zero (TASK-10.4); the countdown pauses while the page is hidden (TASK-10.5).
  */
 export function useDeckRun<C extends BasicDeckCard | AdvancedDeckCard, P>(options: {
   readonly mode: DeckMode;
@@ -78,7 +78,7 @@ export function useDeckRun<C extends BasicDeckCard | AdvancedDeckCard, P>(option
   /** True when the shown card is a retry card. */
   readonly retry: boolean;
   readonly pick: P | undefined;
-  /** Milliseconds since the current card was shown. */
+  /** Milliseconds since the current card was shown; while the timer is on, time the page was hidden is left out. */
   readonly elapsed: () => number;
   /** Shows `pick`'s feedback once `answer` (built with deckId = record.id) is stored, then calls `onShown`.
    *  Only the first call per card is accepted (A-6, TASK-10.4 D-5). */
@@ -157,16 +157,39 @@ export function useDeckRun<C extends BasicDeckCard | AdvancedDeckCard, P>(option
   // Set synchronously by the first accepted answer of the shown card (D-5); `locked` stops its countdown.
   const taken = useRef(false);
   const [locked, setLocked] = useState(false);
+  // TASK-10.5 (timer on only, A-5): the shown card's hidden time so far, and since when the page is hidden.
+  const pausedMs = useRef(0);
+  const hiddenSince = useRef<number | null>(null);
+  const [hidden, setHidden] = useState(() => totalMs !== null && clock.hidden?.() === true);
 
   useEffect(() => {
-    shownAt.current = clock.now();
-  }, [deck, index, clock]);
+    const now = clock.now();
+    shownAt.current = now;
+    pausedMs.current = 0;
+    hiddenSince.current = totalMs !== null && clock.hidden?.() === true ? now : null;
+  }, [deck, index, clock, totalMs]);
+
+  useEffect(() => {
+    if (totalMs === null || clock.onVisibilityChange === undefined) return;
+    return clock.onVisibilityChange(() => {
+      const now = clock.now();
+      const isHidden = clock.hidden?.() === true;
+      if (isHidden && hiddenSince.current === null) {
+        hiddenSince.current = now;
+      } else if (!isHidden && hiddenSince.current !== null) {
+        pausedMs.current += now - hiddenSince.current;
+        hiddenSince.current = null;
+      }
+      setHidden(isHidden);
+    });
+  }, [clock, totalMs]);
 
   const secondsLeft = useCountdown({
     totalMs,
     card: index,
-    startedAt: () => shownAt.current,
+    startedAt: () => shownAt.current + pausedMs.current,
     stopped: locked || ended,
+    paused: hidden,
     onZero: () => onTimeOut?.(),
     clock,
   });
@@ -291,7 +314,12 @@ export function useDeckRun<C extends BasicDeckCard | AdvancedDeckCard, P>(option
     endAfter(index + (pick === undefined ? 0 : 1), retries);
   };
 
-  const elapsed = (): number => clock.now() - shownAt.current;
+  // Hidden time does not count (TASK-10.5 Q-1); it is only tracked while the timer is on.
+  const elapsed = (): number => {
+    const now = clock.now();
+    const hiddenNow = hiddenSince.current === null ? 0 : now - hiddenSince.current;
+    return now - shownAt.current - pausedMs.current - hiddenNow;
+  };
 
   const total = cut?.total ?? played.length;
   const answered = cut?.answered ?? (ended ? total : index + (pick === undefined ? 0 : 1));

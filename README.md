@@ -209,7 +209,8 @@ reason sentence naming the situation, the seat with its group, the chart's
 action and the hand in words, built by `advancedReason` in `src/core/reason/reason.ts`, for example
 "Facing a raise in HJ (Middle), re-raise with ace-king suited.". The reason is about the chart, so it is the
 same whatever was picked; the BB's call against limpers reads "check". Continue, a tap on the feedback, or Enter or Space shows the deck's next Advanced
-card; it never advances on a timer, and the answer time of each card counts from when that card was shown.
+card; it never advances on a timer, and the answer time of each card counts from when that card was shown (with
+the answer timer on, time the app was hidden is left out).
 Under the feedback the spot's compact chart grid shows (`ChartGrid` with `compact` and `highlight`): letters
 only, 13 px rows, captioned with the spot, and the hand's cell outlined and read as "<hand> <action>, your
 hand", e.g. "AKs Raise, your hand". A tap on the grid does not continue. Lesson practice shows the same grid.
@@ -306,12 +307,15 @@ Drills read it through `useSettings()` (`src/ui/stored-settings.tsx`), and it ap
 resumed keeps its size. Under it, "Answer timer" offers Off, 3 s, 5 s or 10 s, Off by default, also saved at once and
 kept across a relaunch. With a 3, 5 or 10 s timer, each Basic, Advanced and Focus deck card shows a countdown ("3 s
 left", whole seconds rounded up) at the right end of its progress line (`role="timer"`, never announced each second,
-no animation). The countdown starts when the card is shown and stops once it is answered. At zero the card times out
+no animation). The countdown starts when the card is shown and stops once it is answered. The countdown
+pauses while the app is hidden (app switched away, tab in the background, phone locked) and resumes with the same
+time left when the app is shown again, so a card never times out while hidden; with the timer on, the stored answer
+time leaves out the hidden time (a time-out stores the timer length). At zero the card times out
 with the "Time's up" feedback and counts as Wrong, so it gets a retry card like any Wrong answer. The timer is read
 when a deck starts, and a deck keeps its timer to the end, also when it is resumed (the unfinished-deck slot stores
 it); a change applies from the next deck. Lesson practice is never timed.
 The countdown (`src/ui/countdown.ts`, arithmetic in `src/core/timer/countdown.ts`) reads an injectable clock, so
-tests drive it with a fake one.
+tests drive it with a fake one; the clock also reports page visibility (`visibilitychange`).
 
 Each screen or state also adds one `SWEEP_STATES` entry in `e2e/layout-sweep.spec.ts`. For every entry
 the sweep runs axe, checks there is no horizontal scroll at 320, 375, 390, 768, 1024, 1280 and 1440 px,
