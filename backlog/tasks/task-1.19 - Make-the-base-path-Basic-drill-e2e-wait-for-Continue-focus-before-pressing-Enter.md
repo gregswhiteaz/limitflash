@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-08T05:50:00Z'
-updated_date: '2026-12-08T06:01:00Z'
+updated_date: '2026-12-08T06:06:00Z'
 labels:
   - follow-up
   - infra
@@ -45,4 +45,6 @@ Full spec: doit/TASK-1.19/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Autopilot: no ask items; test-only.
+
+Build: toBeFocused() wait before Enter on Continue in pages-base-path.spec.ts; 50x repeat in webkit-375x667 = 100 passed. Gate PASS.
 <!-- SECTION:NOTES:END -->
