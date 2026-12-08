@@ -1,0 +1,38 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1, DoD#1",
+    "verification": "acceptance `tests/docs.acceptance.test.ts::LICENSE reserves all rights and grants no licence`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#2, DoD#1, DoD#7",
+    "verification": "acceptance `tests/docs.acceptance.test.ts::README has setup and the Mac and iPhone install steps`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#3, DoD#1",
+    "verification": "acceptance `tests/docs.acceptance.test.ts::every package.json script is listed in the README`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#3",
+    "verification": "acceptance `tests/docs.acceptance.test.ts::the script check names a script missing from the README`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "DoD#2, DoD#3",
+    "verification": "command `npm run lint && npm run typecheck && npm test`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "DoD#4, DoD#5, DoD#6, DoD#8",
+    "verification": "command `git diff --name-only 1205ef1 -- src e2e tools index.html` prints nothing",
+    "status": "pending"
+  }
+]

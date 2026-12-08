@@ -1,10 +1,11 @@
 ---
 id: TASK-2.14
 title: Read how to set up and install LimitFlash
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T06:02:00Z'
+updated_date: '2026-12-08T06:25:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -54,3 +55,20 @@ Plan key: E02-S14 · Dream: limit-flash
 - [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. LICENSE (all rights reserved, no licence granted)
+2. package.json + lock: license UNLICENSED
+3. README: '## Install the app' after Setup (Mac Chrome Install, Safari Add to Dock, iPhone Add to Home Screen)
+4. tests/docs.acceptance.test.ts: LICENSE text, install section, every package.json script listed in README
+
+Full spec: doit/TASK-2.14/spec.md
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Autopilot: Q-1, Q-2 auto-accepted (recommended), see doit/TASK-2.14/qa.md. LICENSE holder 'GS White' flagged for user confirmation.
+<!-- SECTION:NOTES:END -->
