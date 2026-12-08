@@ -1,10 +1,10 @@
 ---
 id: TASK-10
 title: Tune the drills
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T06:02:00Z'
+updated_date: '2026-12-08T13:42:00Z'
 labels:
   - epic
   - dream-limit-flash
@@ -35,6 +35,18 @@ Plan key: E10 · Dream: limit-flash
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Deck size and timer settings persist and apply from the next deck
-- [ ] #2 A Focus drill can be configured for any seat group and unlocked level
+- [x] #1 Deck size and timer settings persist and apply from the next deck
+- [x] #2 A Focus drill can be configured for any seat group and unlocked level
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Epic closure (autopilot, 2026-12-08): epic ACs checked against done child stories and tests; full npm test 904/904 green on main; evidence in each child's story doc.
+<!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+All child stories Done; epic ACs (2) proven by the child stories' acceptance tests and the full suite (904 tests green). See child story docs for evidence.
+<!-- SECTION:FINAL_SUMMARY:END -->
