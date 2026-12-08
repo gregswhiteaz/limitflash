@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T12:34:00Z'
+updated_date: '2026-12-08T12:40:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -78,4 +78,6 @@ Full spec: doit/TASK-10.6/spec.md
 Autopilot: Q-1..Q-3 auto-accepted (recommended), see doit/TASK-10.6/qa.md.
 
 Q-4 auto-accepted (builder blocked.json): re-pin TASK-10.7 lines 152-154 to Late + Level 1.
+
+Build: focusLevelState/emptyFocusCombinations from the drillable-spot list; Focus Level radios disabled when locked or empty; per-level 'No spots' notes and one shared locked note, linked via aria-describedby; re-pins per Q-3/Q-4; one sweep entry; README. Start bottom 568/625 at 375x667. Gate PASS.
 <!-- SECTION:NOTES:END -->
