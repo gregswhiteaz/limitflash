@@ -238,7 +238,14 @@
       "skips": 0
     }
   },
-  "history": [],
+  "history": [
+    {
+      "t": "2026-12-07T21:11:37",
+      "event": "unlock",
+      "file": "tests/tooling/install-build.test.ts",
+      "reason": "TASK-2.11 Q-3 (auto-accepted): logo icons replace LF placeholders; maskable icon added; LF test inverted, nothing dropped"
+    }
+  ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-2.3",
   "spec_sha256": "89d4ff8828a9a77f2bb57a0095212cd2ea057d2f1be3d8b3e13bb25ad6e90408",
   "review_findings": {
@@ -248,5 +255,8 @@
     "1": "FAIL",
     "2": "PASS"
   },
-  "doc_id": "doc-22"
+  "doc_id": "doc-22",
+  "relock_pending": [
+    "tests/tooling/install-build.test.ts"
+  ]
 }

@@ -1,0 +1,201 @@
+{
+  "id": "TASK-2.11",
+  "title": "Recognise LimitFlash by its own logo icon",
+  "status": "To Do",
+  "archived": false,
+  "type": "feature",
+  "priority": "medium",
+  "project": null,
+  "assignees": [],
+  "reporter": null,
+  "labels": [
+    "dream-limit-flash"
+  ],
+  "milestone": "m-2",
+  "parentTaskId": "TASK-2",
+  "acceptanceCriteriaCompleted": 0,
+  "acceptanceCriteriaCount": 4,
+  "references": [
+    "dreams/limit-flash/requirements.md"
+  ],
+  "modifiedFiles": [],
+  "ordinal": 83000,
+  "createdAt": "2026-12-06T05:19:00Z",
+  "updatedAt": "2026-12-06T06:02:00Z",
+  "dueDate": null,
+  "isReady": true,
+  "path": "backlog/tasks/task-2.11 - Recognise-LimitFlash-by-its-own-logo-icon.md",
+  "description": "As a learner, I want LimitFlash's installed icon to show its own logo in the TLH Trainer family style, so that I can tell it apart from TLH Trainer on my Dock and Home Screen.\n\nREQ-050.3: the logo is a LimitFlash variant of the TLH Trainer logo (limitholdem/src/assets/tlh-logo.jpg), used for the app icons; user sign-off on the logo. REQ-055.1: icons exist at 180, 192 and 512 px plus a maskable 512 px icon, generated from the logo; build test checks each file and size. These replace the REQ-011.4 placeholders.\n\n## Requirements covered\n- REQ-050 (Should): Look and feel \u2014 The app shall use TLH Trainer's visual style and a sibling logo.\n- REQ-055 (Should): App icons and manifest assets \u2014 The app shall ship icon files generated from the LimitFlash logo for every size the manifest and Apple touch icon name.\n\nCovers: REQ-050, REQ-055\n\n## Notes\nGenerate sizes from one source image at build time like limitholdem/tools/pwa/app-icons.ts; keep the maskable icon's artwork inside the safe zone.\n\nPlan key: E02-S10 \u00b7 Dream: limit-flash",
+  "dependencies": [
+    "TASK-2.3"
+  ],
+  "dependencyGraph": {
+    "root": "TASK-2.11",
+    "nodes": [
+      {
+        "id": "TASK-2.11",
+        "title": "Recognise LimitFlash by its own logo icon",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": 0,
+        "dependentDepth": 0
+      },
+      {
+        "id": "TASK-1.1",
+        "title": "Bootstrap a self-checking project with CI",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 3,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-2",
+        "title": "Launch and choose",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": null,
+        "dependentDepth": 1
+      },
+      {
+        "id": "TASK-2.1",
+        "title": "Open Home and start a Basic drill",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 3,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-2.2",
+        "title": "Reach the app on GitHub Pages after every green push to main",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 2,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-2.3",
+        "title": "Install LimitFlash as an app on my Mac and iPhone",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 1,
+        "dependentDepth": null
+      }
+    ],
+    "edges": [
+      {
+        "from": "TASK-2",
+        "to": "TASK-2.11"
+      },
+      {
+        "from": "TASK-2.1",
+        "to": "TASK-1.1"
+      },
+      {
+        "from": "TASK-2.2",
+        "to": "TASK-1.1"
+      },
+      {
+        "from": "TASK-2.2",
+        "to": "TASK-2.1"
+      },
+      {
+        "from": "TASK-2.3",
+        "to": "TASK-2.2"
+      },
+      {
+        "from": "TASK-2.11",
+        "to": "TASK-2.3"
+      }
+    ]
+  },
+  "readiness": {
+    "isReady": true,
+    "isBlocked": false,
+    "blockingDependencies": [],
+    "missingDependencies": []
+  },
+  "documentation": [
+    "doc-1",
+    "doc-2"
+  ],
+  "subtasks": [],
+  "acceptanceCriteria": [
+    {
+      "index": 1,
+      "text": "Given the LimitFlash logo, When the user reviews it beside the TLH Trainer logo, Then the user signs off that it is a LimitFlash variant of the TLH Trainer logo (sign-off recorded in this story) [REQ-050.3]",
+      "checked": false
+    },
+    {
+      "index": 2,
+      "text": "Given the production build, When the icon files are checked, Then icons generated from the LimitFlash logo exist at 180, 192 and 512 px plus a maskable 512 px icon, each at its exact size [REQ-055.1]",
+      "checked": false
+    },
+    {
+      "index": 3,
+      "text": "Given the production build, When the manifest is read, Then its icons are the logo icons at 192 and 512 px plus the 512 px icon with purpose \"maskable\", and index.html's Apple touch icon is the 180 px logo icon [REQ-055.1, REQ-050.3]",
+      "checked": false
+    },
+    {
+      "index": 4,
+      "text": "Given the production build, When the icon files are listed, Then none of the \"LF\" placeholder icons remains [REQ-050.3]",
+      "checked": false
+    }
+  ],
+  "definitionOfDone": [
+    {
+      "index": 1,
+      "text": "Logo source file is committed under src/assets with the generator that produces the icon sizes",
+      "checked": false
+    },
+    {
+      "index": 2,
+      "text": "All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI",
+      "checked": false
+    },
+    {
+      "index": 3,
+      "text": "Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]",
+      "checked": false
+    },
+    {
+      "index": 4,
+      "text": "Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]",
+      "checked": false
+    },
+    {
+      "index": 5,
+      "text": "Every new or changed screen passes the axe scan with zero violations [REQ-046.1]",
+      "checked": false
+    },
+    {
+      "index": 6,
+      "text": "Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 \u00d7 667; no story adds its own e2e for these checks [REQ-047.2]",
+      "checked": false
+    },
+    {
+      "index": 7,
+      "text": "No new request to another origin is added [REQ-049.1]",
+      "checked": false
+    },
+    {
+      "index": 8,
+      "text": "README or docs updated when a command, setting or behaviour visible to the user changes",
+      "checked": false
+    },
+    {
+      "index": 9,
+      "text": "Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 \u00d7 44 CSS px in the shared layout sweep [REQ-046.4]",
+      "checked": false
+    }
+  ],
+  "implementationPlan": null,
+  "implementationNotes": null,
+  "comments": [],
+  "finalSummary": null
+}

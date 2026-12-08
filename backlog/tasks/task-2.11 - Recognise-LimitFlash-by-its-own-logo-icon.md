@@ -1,10 +1,11 @@
 ---
 id: TASK-2.11
 title: Recognise LimitFlash by its own logo icon
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T06:02:00Z'
+updated_date: '2026-12-08T04:11:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -60,3 +61,21 @@ Plan key: E02-S10 · Dream: limit-flash
 - [ ] #8 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #9 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. tools/pwa/make-logo.ts (one-off, Playwright Chromium) -> src/assets/limitflash-logo.jpg + preview/compare.png
+2. Port TLH icon pipeline (decodeLogo, resizeArea, padSquare, generateIcons) with jpeg-js; 180/192/512 + maskable 512; drop LF renderer
+3. Manifest maskable entry; sandbox CONFIG_DIRS adds src/assets
+4. Re-pin install-build.test.ts (Q-3); icon/size/safe-zone tests; README
+5. AC#1 stays unticked pending user sign-off
+
+Full spec: doit/TASK-2.11/spec.md
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Autopilot: Q-1..Q-3 auto-accepted (recommended), see doit/TASK-2.11/qa.md. AC#1 needs the user's logo sign-off; reuse of TLH artwork flagged for confirmation.
+<!-- SECTION:NOTES:END -->
