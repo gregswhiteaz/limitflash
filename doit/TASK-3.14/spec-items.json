@@ -1,0 +1,44 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1, AC#2, AC#3",
+    "verification": "acceptance `src/core/tier/tier.test.ts::each tier has its one-line definition`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#1",
+    "verification": "acceptance `src/core/lesson/lessons.content.test.ts::lesson 1 pages show all five tier definitions word for word`; acceptance `src/ui/Learn.test.tsx::reading lesson 1 page by page shows all five tier definitions word for word`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#2",
+    "verification": "acceptance `src/core/reason/basic-reason.test.ts::one hand of each tier reads its tier definition sentence`; acceptance `src/ui/BasicDrill.reason.test.tsx::AA answered Trash shows the Premium reason and every next card shows its own hand's reason`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#2",
+    "verification": "acceptance `src/core/reason/basic-reason.test.ts::all 169 Basic reasons are one sentence of 1-200 characters with no empty or unfilled slot`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#3",
+    "verification": "acceptance `src/ui/Chart.tiers.acceptance.test.tsx::the legend lists 1 Premium to 5 Trash with their colours and definitions`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "AC#4",
+    "verification": "command `! grep -rn \"folds everywhere\" README.md index.html src && grep -q '\"5 Trash: folds outside the big blind\"' README.md`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-07",
+    "verifies": "AC#1, AC#2, AC#3",
+    "verification": "command `npm run build && npx playwright test e2e/layout-sweep.spec.ts -g \"Hand tiers|Chart Tiers view|longest reason\"`",
+    "status": "pending"
+  }
+]

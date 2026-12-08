@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T12:57:00Z'
+updated_date: '2026-12-08T15:09:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -102,6 +102,8 @@ TASK-10.4 Q-2: append 3 countdown/timed-out sweep states; no existing entry chan
 TASK-10.6 Q-3: append one Focus chooser sweep entry (Blinds, levels 1-2 unlocked); no existing entry changed (auto-accepted).
 
 TASK-9.12 Q-3: append two Settings reset sweep states; no existing entry changed (auto-accepted).
+
+TASK-3.14: re-pin the Trash definition to 'folds outside the big blind' (user decision TASK-3.13 Q-1); string swap only, assertion count unchanged (user-approved in TASK-3.13).
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

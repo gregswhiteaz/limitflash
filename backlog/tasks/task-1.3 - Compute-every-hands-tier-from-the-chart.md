@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T06:59:00Z'
+updated_date: '2026-12-08T15:09:00Z'
 labels:
   - dream-limit-flash
 milestone: m-0
@@ -80,6 +80,8 @@ Full spec: doit/TASK-1.3/spec.md
 Build: src/core/tier (tierOf, computeTiers, TIER_SETTING_SPOTS, definitions), golden 169-row table from TLH fixture, 16 tests; gate PASS. DoD#4/#5/#7/#8 met trivially: no UI, e2e, .github, package or README change.
 
 Step 6a: no new tasks; implementation hints noted on TASK-1.4 and TASK-2.4 (below the tracking bar). NITs not tracked.
+
+TASK-3.14: re-pin the Trash definition to 'folds outside the big blind' (user decision TASK-3.13 Q-1); string swap only, assertion count unchanged (user-approved in TASK-3.13).
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

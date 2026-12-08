@@ -1,9 +1,11 @@
 ---
 id: TASK-3.14
 title: Show the corrected Trash tier definition everywhere tiers are taught
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-08T14:52:00Z'
+updated_date: '2026-12-08T15:09:00Z'
 labels:
   - follow-up
   - feature
@@ -29,3 +31,20 @@ Why: TASK-3.13 (user decision, 2026-12-08) changed REQ-004.8's Trash definition 
 - [ ] #3 Given the tier view of the chart, When the tier definitions are shown, Then Trash reads "folds outside the big blind"
 - [ ] #4 Given the README and the app source, When searched for "folds everywhere", Then no user-visible text still uses it
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Change TIER_DEFINITIONS.trash in src/core/tier/tier.ts to 'folds outside the big blind'
+2. Update README.md tier definition line
+3. Re-pin five locked tests (owners TASK-1.3, 6.6, 3.1, 8.4) to the new wording, keeping every assertion
+4. Confirm the layout sweep's tier and Chart Tiers states still pass
+
+Full spec: doit/TASK-3.14/spec.md
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Cross-story locked-test re-pins (user decision TASK-3.13): tier.test.ts (TASK-1.3), basic-reason.test.ts (TASK-6.6), lessons.content.test.ts and Learn.test.tsx (TASK-3.1), Chart.tiers.acceptance.test.tsx (TASK-8.4).
+<!-- SECTION:NOTES:END -->
