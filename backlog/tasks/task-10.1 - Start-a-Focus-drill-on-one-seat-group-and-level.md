@@ -1,10 +1,11 @@
 ---
 id: TASK-10.1
 title: Start a Focus drill dealt only from my chosen seat group and level
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T06:02:00Z'
+updated_date: '2026-12-08T01:38:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -63,3 +64,20 @@ Plan key: E10-S05 · Dream: limit-flash
 - [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Map chooser filter onto the existing dealer SpotFilter; dealable check for Start
+2. FocusDrill: Start button (disabled when no dealable spot); swaps to Focus card/feedback stream reusing AdvancedCardView/AdvancedFeedback; records mode focus, deckId focus-<startedAt>-<seed>, saved in background
+3. 10,000-deal acceptance tests (ACs 2-4); happy-dom record test (AC#5); re-pin Q-5
+4. Three sweep states incl. AC#1 Late + Level 2 journey with stored-record readback; README
+
+Full spec: doit/TASK-10.1/spec.md
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Autopilot: Q-1..Q-5 auto-accepted (recommended), see doit/TASK-10.1/qa.md.
+<!-- SECTION:NOTES:END -->

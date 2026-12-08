@@ -4,7 +4,7 @@ title: Play Focus drills as decks
 status: To Do
 assignee: []
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T12:25:00Z'
+updated_date: '2026-12-08T01:38:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -71,4 +71,6 @@ Plan key: E07-S12 · Dream: limit-flash
 
 <!-- SECTION:NOTES:BEGIN -->
 AC#14 added from TASK-1.10 follow-up (seatGroupOf uses a plain object lookup; validate stored groups; doc-18).
+
+From TASK-10.1 Q-3: Focus answer records currently store deckId focus-<startedAt>-<seed> (one per Start, no deck record). Decide how real Focus decks replace it.
 <!-- SECTION:NOTES:END -->
