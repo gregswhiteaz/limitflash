@@ -14,10 +14,12 @@ import { advancedReason } from '../core/reason/reason';
 import {
   buildAnswerRecord,
   TIME_OUT_ANSWER,
+  TIME_OUT_GRADE,
   type AnswerRecord,
 } from '../core/record/answer-record';
 import type { DeckSize } from '../core/settings/settings';
 import { PlayingCard } from './cards/PlayingCard';
+import type { Clock } from './countdown';
 import { useDeckRun } from './deck-run';
 import { DeckProgress, DeckSummary, EndDeck } from './deck-view';
 import { DiscardGate } from './DiscardDeck';
@@ -187,11 +189,14 @@ export interface AdvancedDrillProps {
   readonly deckSize?: DeckSize;
   /** Deck mode: the stored deck the screen's first deck continues (TASK-7.6). */
   readonly resume?: AdvancedResume;
+  /** Test hook for deck mode (TASK-10.4 A-6): the answer countdown's clock. */
+  readonly clock?: Clock;
 }
 
 type AdvancedResume = Extract<ResumableDeck, { readonly mode: 'advanced' }>;
 /** A stored Advanced or Focus deck to continue. */
 type DeckResume = Extract<ResumableDeck, { readonly mode: 'advanced' | 'focus' }>;
+type AdvancedPick = Answer | typeof TIME_OUT_ANSWER;
 
 /** With `seed` or `card` (test hooks): the seeded one-card stream, storing nothing. Otherwise (the route): a stored
  *  deck of the Settings deck size from the unlocked levels (TASK-7.15 D-5, TASK-7.13). */
@@ -202,11 +207,18 @@ export function AdvancedDrill({
   seeds = nextAppSeed,
   deckSize,
   resume,
+  clock,
 }: AdvancedDrillProps): JSX.Element {
   return seed !== undefined || card !== undefined ? (
     <AdvancedStream seed={seed} card={card} onAnswered={onAnswered} />
   ) : (
-    <AdvancedDecks seeds={seeds} onAnswered={onAnswered} deckSize={deckSize} resume={resume} />
+    <AdvancedDecks
+      seeds={seeds}
+      onAnswered={onAnswered}
+      deckSize={deckSize}
+      resume={resume}
+      clock={clock}
+    />
   );
 }
 
@@ -218,12 +230,15 @@ export function AdvancedDecks({
   deckSize,
   resume,
   filter,
+  clock,
 }: {
   readonly seeds: () => number;
   readonly onAnswered?: (answered: AdvancedAnswered) => void;
   readonly deckSize?: DeckSize;
   readonly resume?: DeckResume;
   readonly filter?: FocusFilter;
+  /** Test hook (TASK-10.4 A-6): the answer countdown's clock. */
+  readonly clock?: Clock;
 }): JSX.Element {
   const [deckNo, setDeckNo] = useState(0);
   const chain = useRef(Promise.resolve());
@@ -239,6 +254,7 @@ export function AdvancedDecks({
           resume={deckNo === 0 ? resume : undefined}
           guardFirst={discarded && deckNo === 0}
           chain={chain}
+          clock={clock}
           onAnother={() => setDeckNo((n) => n + 1)}
         />
       )}
@@ -254,6 +270,7 @@ function AdvancedDeck({
   resume,
   guardFirst,
   chain,
+  clock,
   onAnother,
 }: {
   readonly seeds: () => number;
@@ -264,12 +281,13 @@ function AdvancedDeck({
   /** Guard card 1's answers against the tap on "Yes, discard it" (TASK-7.9 A-4). */
   readonly guardFirst: boolean;
   readonly chain: RefObject<Promise<void>>;
+  readonly clock?: Clock;
   readonly onAnother: () => void;
 }): JSX.Element {
   const answers = useContext(StoredAnswersContext);
   const { schedules } = useContext(StoredProgressContext);
   const mode = filter === undefined ? 'advanced' : 'focus';
-  const run = useDeckRun<AdvancedDeckCard, Answer>({
+  const run = useDeckRun<AdvancedDeckCard, AdvancedPick>({
     mode,
     filter,
     build: (seed, now, size) => {
@@ -280,6 +298,8 @@ function AdvancedDeck({
     deckSize,
     chain,
     resume,
+    onTimeOut: () => answer(TIME_OUT_ANSWER),
+    clock,
   });
   // After the first Continue, each new card's answers start guarded (a double-click on Continue), and card 1's after
   // "Yes, discard it" (TASK-7.9 A-4).
@@ -288,20 +308,22 @@ function AdvancedDeck({
   // Replayed from the stored session, so an answer that was not stored never shows a notice (A-1).
   const unlocks = useMemo(() => levelUnlocks(answers), [answers]);
 
-  const answer = (a: Answer): void => {
+  /** Answers the shown card with `a`, or as timed out (REQ-008.1); onAnswered is called either way (A-3). */
+  const answer = (a: AdvancedPick): void => {
+    const timedOut = a === TIME_OUT_ANSWER;
     const record = buildAnswerRecord({
       mode,
       hand: shown.hand,
       cards: shown.cards,
       spot: shown.spot,
-      answer: a,
+      answer: timedOut ? null : a,
       answerMs: run.elapsed(),
       answeredAt: Date.now(),
       deckId: run.record.id,
       lessonId: null,
       retry: run.retry,
     });
-    const grade = gradeAdvanced(shown.spot, shown.hand, a);
+    const grade = timedOut ? TIME_OUT_GRADE : gradeAdvanced(shown.spot, shown.hand, a);
     run.answer(a, record, () => onAnswered?.({ card: shown, grade, record }));
   };
 
@@ -325,7 +347,7 @@ function AdvancedDeck({
   return (
     <>
       <h1>{mode === 'advanced' ? 'Advanced drill' : 'Focus drill'}</h1>
-      <DeckProgress answered={run.answered} total={run.total} />
+      <DeckProgress answered={run.answered} total={run.total} secondsLeft={run.secondsLeft} />
       <EndDeck onEnd={run.end} />
       <AdvancedCardView
         heading={null}
@@ -338,7 +360,9 @@ function AdvancedDeck({
         <AdvancedFeedback
           card={shown}
           pick={pick}
-          grade={gradeAdvanced(shown.spot, shown.hand, pick)}
+          grade={
+            pick === TIME_OUT_ANSWER ? TIME_OUT_GRADE : gradeAdvanced(shown.spot, shown.hand, pick)
+          }
           unlocked={unlocks.find((u) => u.answer === run.answers.at(-1))?.levels}
           onContinue={onContinue}
         />

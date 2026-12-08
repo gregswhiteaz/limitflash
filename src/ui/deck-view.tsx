@@ -11,9 +11,21 @@ export interface DeckCountProps {
   readonly total: number;
 }
 
-/** The deck's progress line under the drill heading. Not a live region (TASK-7.3 D-6). */
-export function DeckProgress({ answered, total }: DeckCountProps): JSX.Element {
-  return <p className="deck-progress">{`${answered} / ${total}`}</p>;
+/** The deck's progress line under the drill heading. Not a live region (TASK-7.3 D-6). With `secondsLeft`, the
+ *  card's countdown sits at the line's right end (TASK-10.4 D-1, D-2); role timer is never announced per second. */
+export function DeckProgress({
+  answered,
+  total,
+  secondsLeft,
+}: DeckCountProps & { readonly secondsLeft?: number | null }): JSX.Element {
+  return (
+    <p className="deck-progress">
+      {`${answered} / ${total}`}
+      {typeof secondsLeft === 'number' && (
+        <span className="countdown" role="timer">{`${secondsLeft} s left`}</span>
+      )}
+    </p>
+  );
 }
 
 /** Ends the deck at once, with no confirmation (TASK-7.7 Q-1). Placed after DeckProgress, pinned on the Back to Home

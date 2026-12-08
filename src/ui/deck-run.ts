@@ -14,8 +14,10 @@ import type { AnswerRecord } from '../core/record/answer-record';
 import { cardKey, scheduleAnswer } from '../core/schedule/schedule';
 import type { FocusFilter } from '../core/focus/focus-filter';
 import type { DeckSize } from '../core/settings/settings';
+import { timerMs } from '../core/timer/countdown';
 import type { ProgressStore, StoredValue } from '../storage/progress-store';
 import { storeSchedule } from '../storage/store-answer';
+import { BROWSER_CLOCK, useCountdown, type Clock } from './countdown';
 import { StoredAnswersContext } from './stored-answers';
 import { StoredProgressContext } from './stored-progress';
 import { useSettings } from './stored-settings';
@@ -49,7 +51,8 @@ export function discardDeck(
  * before its feedback shows (REQ-028.1); the schedule and slot writes follow in the background, all on one serial
  * chain. Outside one it stores nothing (A-7). Continuing the last card stores the record as finished (TASK-7.4).
  * With `resume` it continues that stored deck at its position and writes nothing at mount (TASK-7.6 A-5).
- * `end` ends it early over the cards answered so far (TASK-7.7).
+ * `end` ends it early over the cards answered so far (TASK-7.7). While the Settings answer timer (read when the deck
+ * starts) is on, each card counts down from when it is shown and calls `onTimeOut` at zero (TASK-10.4).
  */
 export function useDeckRun<C extends BasicDeckCard | AdvancedDeckCard, P>(options: {
   readonly mode: DeckMode;
@@ -64,6 +67,10 @@ export function useDeckRun<C extends BasicDeckCard | AdvancedDeckCard, P>(option
   readonly chain?: RefObject<Promise<void>>;
   /** A stored deck of the same mode to continue instead of building one (TASK-7.6); read once. */
   readonly resume?: ResumableDeck;
+  /** Called once when the shown card's countdown reaches 0; the caller answers it as timed out (TASK-10.4). */
+  readonly onTimeOut?: () => void;
+  /** Test hook (TASK-10.4 A-6); default BROWSER_CLOCK. The countdown and `elapsed` read it. */
+  readonly clock?: Clock;
 }): {
   readonly record: DeckRecord;
   readonly card: C;
@@ -73,7 +80,7 @@ export function useDeckRun<C extends BasicDeckCard | AdvancedDeckCard, P>(option
   /** Milliseconds since the current card was shown. */
   readonly elapsed: () => number;
   /** Shows `pick`'s feedback once `answer` (built with deckId = record.id) is stored, then calls `onShown`.
-   *  Ignored while a pick is shown or being saved (A-6). */
+   *  Only the first call per card is accepted (A-6, TASK-10.4 D-5). */
   readonly answer: (pick: P, answer: AnswerRecord, onShown?: () => void) => void;
   readonly next: () => void;
   /** Ends the deck early (TASK-7.7): pending cards and retries are dropped. While an answer is being saved, the deck
@@ -89,9 +96,20 @@ export function useDeckRun<C extends BasicDeckCard | AdvancedDeckCard, P>(option
   readonly answers: readonly AnswerRecord[];
   /** The rank changes caused by the deck's stored answers (TASK-9.10); empty until `ended` (A-4). */
   readonly rankChanges: readonly RankStep[];
+  /** Whole seconds left on the shown card; null when the timer is off, the card is answered or the deck ended. */
+  readonly secondsLeft: number | null;
 } {
-  const { deckSize: chosen } = useSettings();
-  const { mode, filter, build, seeds, deckSize = chosen, resume } = options;
+  const { deckSize: chosen, timer } = useSettings();
+  const {
+    mode,
+    filter,
+    build,
+    seeds,
+    deckSize = chosen,
+    resume,
+    onTimeOut,
+    clock = BROWSER_CLOCK,
+  } = options;
   const { store, schedules, recordAnswer, noteDeck, recordDeck, bestAfter } =
     useContext(StoredProgressContext);
   const session = useContext(StoredAnswersContext);
@@ -132,10 +150,24 @@ export function useDeckRun<C extends BasicDeckCard | AdvancedDeckCard, P>(option
   const ownChain = useRef<Promise<void>>(Promise.resolve());
   const chain = options.chain ?? ownChain;
   const shownAt = useRef(0);
+  // Read once when the deck starts, like its size (A-1).
+  const [totalMs] = useState(() => timerMs(timer));
+  // Set synchronously by the first accepted answer of the shown card (D-5); `locked` stops its countdown.
+  const taken = useRef(false);
+  const [locked, setLocked] = useState(false);
 
   useEffect(() => {
-    shownAt.current = performance.now();
-  }, [deck, index]);
+    shownAt.current = clock.now();
+  }, [deck, index, clock]);
+
+  const secondsLeft = useCountdown({
+    totalMs,
+    card: index,
+    startedAt: () => shownAt.current,
+    stopped: locked || ended,
+    onZero: () => onTimeOut?.(),
+    clock,
+  });
 
   // Same values on a repeat run (StrictMode), so the writes are idempotent.
   useEffect(() => {
@@ -180,7 +212,9 @@ export function useDeckRun<C extends BasicDeckCard | AdvancedDeckCard, P>(option
   };
 
   const answer = (picked: P, answered: AnswerRecord, onShown?: () => void): void => {
-    if (ended || pick !== undefined || saving.current) return;
+    if (ended || pick !== undefined || saving.current || taken.current) return;
+    taken.current = true;
+    setLocked(true);
     // Added when the feedback shows, even if the write failed (A-4, A-6).
     const nextRetries = addRetry(deck.cards, retries, index, isWrong(answered), deck.seed);
     const show = (): void => {
@@ -242,6 +276,8 @@ export function useDeckRun<C extends BasicDeckCard | AdvancedDeckCard, P>(option
       finish();
     }
     setPick(undefined);
+    taken.current = false;
+    setLocked(false);
   };
 
   const end = (): void => {
@@ -253,7 +289,7 @@ export function useDeckRun<C extends BasicDeckCard | AdvancedDeckCard, P>(option
     endAfter(index + (pick === undefined ? 0 : 1), retries);
   };
 
-  const elapsed = (): number => performance.now() - shownAt.current;
+  const elapsed = (): number => clock.now() - shownAt.current;
 
   const total = cut?.total ?? played.length;
   const answered = cut?.answered ?? (ended ? total : index + (pick === undefined ? 0 : 1));
@@ -281,5 +317,6 @@ export function useDeckRun<C extends BasicDeckCard | AdvancedDeckCard, P>(option
     ended,
     answers,
     rankChanges: changes,
+    secondsLeft,
   };
 }

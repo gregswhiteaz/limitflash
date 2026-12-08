@@ -419,6 +419,12 @@ button:disabled {
   margin: 0;
 }
 
+/* The answer countdown (TASK-10.4 D-2, D-3): on the progress line's right end, so it adds no height; never animated. */
+.countdown {
+  float: right;
+  font-variant-numeric: tabular-nums;
+}
+
 /* The progress line sits close under its heading, so a Focus deck card fits 375 x 667 (TASK-7.12). */
 h1:has(+ .deck-progress) {
   margin-bottom: 4px;

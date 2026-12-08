@@ -2994,6 +2994,170 @@ const SWEEP_STATES: readonly SweepState[] = [
       expect(await readStoredSettings(page), name).toEqual({ deckSize: 30, timer: '3s' });
     },
   },
+  {
+    // TASK-10.4 D-2: the TASK-7.3 tallest unanswered card with the answer countdown on the progress line (0 px added).
+    name: 'Advanced drill BB re-raise card with deck progress and 10 s countdown, three limpers',
+    drillCard: true,
+    open: async (page) => {
+      await page.setContent(
+        screenFixtureHtml(
+          createElement(
+            Fragment,
+            null,
+            createElement('a', { className: 'back-link', href: '#/' }, 'Back to Home'),
+            createElement('h1', null, 'Advanced drill'),
+            createElement(DeckProgress, { answered: 19, total: 20, secondsLeft: 10 }),
+            // Server-rendered: the handlers never run.
+            createElement(EndDeck, { onEnd: () => undefined }),
+            createElement(AdvancedCardView, {
+              card: LAYOUT_FIXTURES['BB re-raise, three limpers'],
+              heading: null,
+            }),
+          ),
+        ),
+      );
+      await expect(page.getByRole('heading', { level: 1, name: 'Advanced drill' })).toBeVisible();
+      await expect(page.getByRole('timer')).toHaveText('10 s left');
+      await expect(page.locator('ul[aria-label="Table"] li')).toHaveCount(9);
+    },
+    check: async (page, name) => {
+      await expect(page.locator('.deck-progress [role="timer"]'), name).toHaveText('10 s left');
+      await expectInView(page, '.countdown', name);
+      const before = page.viewportSize();
+      try {
+        await page.setViewportSize({ width: 375, height: 667 });
+        const bottom = () =>
+          page.evaluate(
+            () => document.getElementById('app-root')?.getBoundingClientRect().bottom ?? Infinity,
+          );
+        const withCountdown = await bottom();
+        expect(withCountdown, `${name}: content bottom at 375 x 667`).toBeLessThanOrEqual(659);
+        await page.evaluate(() => document.querySelector('.countdown')?.remove());
+        expect(withCountdown, `${name}: the countdown adds no height`).toBe(await bottom());
+      } finally {
+        if (before) await page.setViewportSize(before);
+      }
+    },
+  },
+  {
+    // TASK-10.4 AC#8: the TASK-6.7 tallest Basic feedback, timed out ("Time's up", Wrong).
+    name: 'Basic drill timed out with tier grid, storage notice, deck progress and End deck, longest reason',
+    drillCard: true,
+    open: async (page) => {
+      // Imported here so this entry stays additive to the locked file.
+      const { TIME_OUT_ANSWER } = await import('../src/core/record/answer-record');
+      const hand = HAND_CLASSES.reduce((a, b) =>
+        basicReason(b).length > basicReason(a).length ? b : a,
+      );
+      const card = dealBasicCard(createRandom(1), hand);
+      await page.setContent(
+        screenFixtureHtml(
+          createElement(
+            Fragment,
+            null,
+            createElement('a', { className: 'back-link', href: '#/' }, 'Back to Home'),
+            createElement('h1', null, 'Basic drill'),
+            createElement(DeckProgress, { answered: 20, total: 20 }),
+            // Server-rendered: the handlers never run.
+            createElement(EndDeck, { onEnd: () => undefined }),
+            createElement(BasicCardView, {
+              card,
+              pick: TIME_OUT_ANSWER,
+              onAnswer: () => undefined,
+              onContinue: () => undefined,
+            }),
+          ),
+        ),
+      );
+      await page.evaluate(() =>
+        document
+          .getElementById('root')
+          ?.insertAdjacentHTML(
+            'afterbegin',
+            '<header class="storage-notice"><p role="status">Progress won\'t be saved on this device</p></header>',
+          ),
+      );
+      await expect(page.locator('#app-root').getByRole('status')).toBeVisible();
+      await expect(page.getByRole('button', { name: 'Continue' })).toBeVisible();
+    },
+    check: async (page, name) => {
+      const hand = HAND_CLASSES.reduce((a, b) =>
+        basicReason(b).length > basicReason(a).length ? b : a,
+      );
+      await expect(page.locator('[data-part="reason"]'), name).toHaveText(basicReason(hand));
+      await expect(page.locator('dl.feedback-lines dd').first(), name).toHaveText("Time's up");
+      await expect(page.locator('.feedback [role="status"]'), name).toHaveText('Wrong');
+      await expect(page.locator('table.chart-grid caption'), name).toHaveText('Tiers');
+      const before = page.viewportSize();
+      try {
+        await page.setViewportSize({ width: 375, height: 667 });
+        const bottom = await page.evaluate(
+          () => document.getElementById('app-root')?.getBoundingClientRect().bottom ?? Infinity,
+        );
+        expect(bottom, `${name}: content bottom at 375 x 667`).toBeLessThanOrEqual(659);
+      } finally {
+        if (before) await page.setViewportSize(before);
+      }
+      await expectInView(page, '.feedback-continue', name);
+    },
+  },
+  {
+    // TASK-10.4 AC#8: the TASK-6.4 Advanced feedback with chart grid, timed out ("Time's up", Wrong, not Major).
+    name: 'Advanced drill timed out with chart grid, deck progress, End deck and level 6 unlocked, longest line',
+    drillCard: true,
+    open: async (page) => {
+      // Imported here so this entry stays additive to the locked file.
+      const { TIME_OUT_ANSWER, TIME_OUT_GRADE } = await import('../src/core/record/answer-record');
+      const card = LAYOUT_FIXTURES['BB re-raise, three limpers'];
+      await page.setContent(
+        screenFixtureHtml(
+          createElement(
+            Fragment,
+            null,
+            createElement('a', { className: 'back-link', href: '#/' }, 'Back to Home'),
+            createElement('h1', null, 'Advanced drill'),
+            createElement(DeckProgress, { answered: 20, total: 20 }),
+            // Server-rendered: the handlers never run.
+            createElement(EndDeck, { onEnd: () => undefined }),
+            createElement(AdvancedCardView, { card, pick: TIME_OUT_ANSWER, heading: null }),
+            createElement(AdvancedFeedback, {
+              card,
+              pick: TIME_OUT_ANSWER,
+              grade: TIME_OUT_GRADE,
+              unlocked: [6],
+              onContinue: (): void => undefined,
+            }),
+          ),
+        ),
+      );
+      await expect(page.getByRole('status')).toBeVisible();
+      await expect(page.getByRole('button', { name: 'Continue' })).toBeVisible();
+      await expect(page.locator('table.chart-grid caption')).toBeVisible();
+    },
+    check: async (page, name) => {
+      const { spot, hand } = LAYOUT_FIXTURES['BB re-raise, three limpers'];
+      await expect(page.locator('dl.feedback-lines dt, dl.feedback-lines dd'), name).toHaveText([
+        'Your answer',
+        "Time's up",
+        'Chart',
+        chartAnswerText(spot, readCell(spot.seat, spot.situation, hand)),
+      ]);
+      await expect(page.getByRole('status'), name).toHaveText('Wrong');
+      await expect(page.locator('[aria-pressed="true"]'), name).toHaveCount(0);
+      await expect(page.locator('.feedback'), name).toContainText(levelUnlockedText(6));
+      const before = page.viewportSize();
+      try {
+        await page.setViewportSize({ width: 375, height: 667 });
+        const bottom = await page.evaluate(
+          () => document.getElementById('app-root')?.getBoundingClientRect().bottom ?? Infinity,
+        );
+        expect(bottom, `${name}: content bottom at 375 x 667`).toBeLessThanOrEqual(659);
+      } finally {
+        if (before) await page.setViewportSize(before);
+      }
+      await expectInView(page, '.feedback-continue', name);
+    },
+  },
 ];
 
 for (const state of SWEEP_STATES) {

@@ -145,8 +145,8 @@ never relies on colour alone.
 When a card's answer timer runs out, its feedback shows "Time's up" as the answer ("Your pick" on a Basic
 card, "Your answer" on an Advanced card) and the grade "Wrong", never "Major", then the hand's tier (Basic) or
 the chart answer with any "also OK" alternative (Advanced), the reason and the grid as for any answer; the
-Continue rules are unchanged. On an Advanced card no answer button is marked. The countdown that times a card
-out comes with the answer timer (TASK-10.4).
+Continue rules are unchanged. On an Advanced card no answer button is marked. A timed-out card is stored with the
+answer "Time-out", Wrong, not Major and timed-out true, and no key or click answers it after.
 Once answered, the hole cards are hidden and the compact tier grid shows under the feedback (`TierGrid` with
 `compact` and `highlight`): each cell reads "<hand> <number>" on its tier colour (hand over number in 8 px text
 below 560 px wide, one line from 560 px). The hand's cell is marked by dark bars above and below its text; it is
@@ -304,7 +304,12 @@ Home's "Settings" entry, the last one, opens `#/settings` (`src/ui/Settings.tsx`
 20, 30 or 50 cards, 20 by default. A pick is saved at once on this device, with no Save step, and survives a relaunch.
 Drills read it through `useSettings()` (`src/ui/stored-settings.tsx`), and it applies from the next deck; a deck in progress or
 resumed keeps its size. Under it, "Answer timer" offers Off, 3 s, 5 s or 10 s, Off by default, also saved at once and
-kept across a relaunch; the countdown itself arrives with TASK-10.4.
+kept across a relaunch. With a 3, 5 or 10 s timer, each Basic, Advanced and Focus deck card shows a countdown ("3 s
+left", whole seconds rounded up) at the right end of its progress line (`role="timer"`, never announced each second,
+no animation). The countdown starts when the card is shown and stops once it is answered. At zero the card times out
+with the "Time's up" feedback. The timer is read when a deck starts. Lesson practice is never timed.
+The countdown (`src/ui/countdown.ts`, arithmetic in `src/core/timer/countdown.ts`) reads an injectable clock, so
+tests drive it with a fake one.
 
 Each screen or state also adds one `SWEEP_STATES` entry in `e2e/layout-sweep.spec.ts`. For every entry
 the sweep runs axe, checks there is no horizontal scroll at 320, 375, 390, 768, 1024, 1280 and 1440 px,

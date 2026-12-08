@@ -10,6 +10,7 @@ import { buildAnswerRecord, TIME_OUT_ANSWER, TIME_OUT_GRADE } from '../core/reco
 import type { DeckSize } from '../core/settings/settings';
 import { TIER_NAMES, TIERS, tierNumber, tierOf, type Tier } from '../core/tier/tier';
 import { PlayingCard } from './cards/PlayingCard';
+import type { Clock } from './countdown';
 import { useDeckRun } from './deck-run';
 import { DeckProgress, DeckSummary, EndDeck } from './deck-view';
 import { DiscardGate } from './DiscardDeck';
@@ -30,9 +31,12 @@ export interface BasicDrillProps {
   readonly deckSize?: DeckSize;
   /** Deck mode: the stored deck the screen's first deck continues (TASK-7.6). */
   readonly resume?: BasicResume;
+  /** Test hook for deck mode (TASK-10.4 A-6): the answer countdown's clock. */
+  readonly clock?: Clock;
 }
 
 type BasicResume = Extract<ResumableDeck, { readonly mode: 'basic' }>;
+type BasicPick = Tier | typeof TIME_OUT_ANSWER;
 
 /** With `seed` or `hands` (test hooks): the seeded one-card stream, storing nothing. Otherwise (the route): a
  *  stored deck of the Settings deck size (TASK-7.15 D-5, TASK-7.13). */
@@ -42,11 +46,12 @@ export function BasicDrill({
   seeds = nextAppSeed,
   deckSize,
   resume,
+  clock,
 }: BasicDrillProps): JSX.Element {
   return seed !== undefined || hands !== undefined ? (
     <BasicStream seed={seed} hands={hands} />
   ) : (
-    <BasicDecks seeds={seeds} deckSize={deckSize} resume={resume} />
+    <BasicDecks seeds={seeds} deckSize={deckSize} resume={resume} clock={clock} />
   );
 }
 
@@ -55,10 +60,12 @@ function BasicDecks({
   seeds,
   deckSize,
   resume,
+  clock,
 }: {
   readonly seeds: () => number;
   readonly deckSize?: DeckSize;
   readonly resume?: BasicResume;
+  readonly clock?: Clock;
 }): JSX.Element {
   const [deckNo, setDeckNo] = useState(0);
   const chain = useRef(Promise.resolve());
@@ -72,6 +79,7 @@ function BasicDecks({
           resume={deckNo === 0 ? resume : undefined}
           guardFirst={discarded && deckNo === 0}
           chain={chain}
+          clock={clock}
           onAnother={() => setDeckNo((n) => n + 1)}
         />
       )}
@@ -85,6 +93,7 @@ function BasicDeck({
   resume,
   guardFirst,
   chain,
+  clock,
   onAnother,
 }: {
   readonly seeds: () => number;
@@ -93,33 +102,37 @@ function BasicDeck({
   /** Guard card 1's answers against the tap on "Yes, discard it" (TASK-7.9 A-4). */
   readonly guardFirst: boolean;
   readonly chain: RefObject<Promise<void>>;
+  readonly clock?: Clock;
   readonly onAnother: () => void;
 }): JSX.Element {
   const { schedules } = useContext(StoredProgressContext);
-  const run = useDeckRun<BasicDeckCard, Tier>({
+  const run = useDeckRun<BasicDeckCard, BasicPick>({
     mode: 'basic',
     build: (seed, now, size) => buildBasicDeck({ size, schedules, now, seed }),
     seeds,
     deckSize,
     chain,
     resume,
+    onTimeOut: () => onPick(TIME_OUT_ANSWER),
+    clock,
   });
   const { card } = run;
 
-  const onAnswer = (tier: Tier): void => {
+  /** Answers the shown card with `pick`, or as timed out (REQ-008.1). */
+  const onPick = (pick: BasicPick): void => {
     const record = buildAnswerRecord({
       mode: 'basic',
       hand: card.hand,
       cards: card.cards,
       spot: null,
-      answer: tier,
+      answer: pick === TIME_OUT_ANSWER ? null : pick,
       answerMs: run.elapsed(),
       answeredAt: Date.now(),
       deckId: run.record.id,
       lessonId: null,
       retry: run.retry,
     });
-    run.answer(tier, record);
+    run.answer(pick, record);
   };
 
   if (run.ended) {
@@ -136,13 +149,13 @@ function BasicDeck({
   return (
     <>
       <h1>Basic drill</h1>
-      <DeckProgress answered={run.answered} total={run.total} />
+      <DeckProgress answered={run.answered} total={run.total} secondsLeft={run.secondsLeft} />
       <EndDeck onEnd={run.end} />
       <BasicCardView
         card={card}
         pick={run.pick}
         guardFirstCard={guardFirst}
-        onAnswer={onAnswer}
+        onAnswer={onPick}
         onContinue={run.next}
       />
     </>
