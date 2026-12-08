@@ -1,11 +1,11 @@
 ---
 id: TASK-7.19
 title: Keep Trash folds out of the Advanced edge hands
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-08T15:29:00Z'
-updated_date: '2026-12-08T15:54:00Z'
+updated_date: '2026-12-08T15:55:00Z'
 labels:
   - follow-up
   - feature
@@ -13,6 +13,8 @@ labels:
 milestone: m-2
 dependencies:
   - TASK-7.18
+documentation:
+  - doc-123
 parent_task_id: TASK-7
 priority: medium
 ordinal: 122000
@@ -50,3 +52,9 @@ Unlocked TASK-7.11 edge-hands.acceptance.test.ts and deck-edge.acceptance.test.t
 
 Build: spotHands treats a folding Trash hand as an obvious fold; TASK-7.11 edge tests re-pinned (CO unopened 73/96, BTN 73, BB blind-defence 82/87) plus an all-47-spots oracle check; 1,000-deck check now asserts CO-unopened Trash folds count against the 20% cap; deck-rules counts 8 and 10; README updated; npm test 905 passed; gate PASS
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Applied TASK-7.18's decision: a folding Trash hand is never an Advanced edge hand. The change is one predicate line in spotHands, so these hands now fall under the 20% obvious-fold cap. CO unopened is 73 edge / 96 folds (was 169 / 0) and UTG unopened stays at 41. Q-1 (user): folding Trash hands are also obvious folds in BB blind-defence, giving 10 all-edge spots, which corrects the 11 in TASK-7.18. Two TASK-7.11 locked tests were unlocked and re-pinned, and deck-rules counts and the README were updated. Verified: npm test 905 passed, e2e 648 passed, lint and typecheck clean, judge round 1 PASS, and a mutation check shows the tests catch a revert. Assumptions A-1 to A-4 are in the story doc for review. Risks: none. Two NITs (SPEC-05 oracle cannot catch a revert; README line wrap) are not tracked. Doc: doc-123.
+<!-- SECTION:FINAL_SUMMARY:END -->
