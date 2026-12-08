@@ -1,0 +1,12 @@
+{"reviewer":"code","round":1,
+"rubric":[
+{"item":"SPEC-01 correctness","result":"pass"},{"item":"SPEC-01 test strength","result":"pass"},
+{"item":"SPEC-02 correctness","result":"pass"},{"item":"SPEC-02 test strength","result":"pass"},
+{"item":"SPEC-03..05,07 correctness","result":"pass"},{"item":"SPEC-03..05,07 test strength","result":"pass"},
+{"item":"SPEC-06 correctness","result":"pass"},{"item":"SPEC-06 test strength","result":"pass"},
+{"item":"SPEC-08 correctness and tests","result":"pass"},
+{"item":"scope","result":"pass"},{"item":"concision","result":"pass"},{"item":"clarity","result":"pass"}],
+"findings":[
+{"fingerprint":"src/core/deck/resume.ts:duplicated-focus-record-keys","severity":"NIT","file":"src/core/deck/resume.ts","line":98,"issue":"FOCUS_RECORD_KEYS is defined in both resume.ts and deck-history.ts.","evidence":"Same 'record keys plus filter' list in both files; resume.ts already keeps its own string list, so it follows the existing pattern.","fix":"Optional: leave as is."},
+{"fingerprint":"src/ui/app.css:h1-has-progress-global","severity":"NIT","file":"src/ui/app.css","line":398,"issue":"The deviation selector also tightens the heading gap on the Basic, Advanced and summary screens.","evidence":"It only reduces margin-bottom (to 4px) on h1 followed by .deck-progress, so it cannot push content out of view. I did not run the e2e sweep.","fix":"None needed, provided CI's layout sweep passes."}],
+"summary":"No BLOCKER or MAJOR. The deck record, slot and resume readers validate and normalise the filter without using stored strings as keys (focusFilterFrom compares against fixed lists via Object.hasOwn). buildAdvancedDeck applies the filter to the new-card pools, due cards and the soonest fill. The 1,000-deck test checks the exact spot set and a 4000-6000 share per spot, so it fails if the filter is ignored. The discard gate wraps AdvancedDecks, so it comes after Start. Resume and Another deck keep the filter. FocusRun is gone with no dead code, and dealFocusCard is still used by tests and its own module. The Q-8 re-pin is stricter: it adds a store.readDecks check and tightens the deck-id regex. The resume.test rename keeps the mode:'focus' invalid case as a record mismatch and adds a lesson case. Gate run fix-2 passed. 903 changed lines (incl. tests, e2e and README) against the 800 budget is a modest overrun and not a defect."}

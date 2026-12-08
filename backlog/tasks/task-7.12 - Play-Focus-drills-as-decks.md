@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T02:17:00Z'
+updated_date: '2026-12-08T02:28:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -88,4 +88,6 @@ AC#14 added from TASK-1.10 follow-up (seatGroupOf uses a plain object lookup; va
 From TASK-10.1 Q-3: Focus answer records currently store deckId focus-<startedAt>-<seed> (one per Start, no deck record). Decide how real Focus decks replace it.
 
 Autopilot: Q-1..Q-8 auto-accepted (recommended), see doit/TASK-7.12/qa.md.
+
+Build: Focus decks on the Advanced deck screen (mode focus + filter, resume, discard after Start, Another deck keeps filter, Progress counts them); FocusRun removed; Q-8 re-pin. Recorded deviation: app.css h1:has(+ .deck-progress){margin-bottom:4px} (outside spec file list) so the card with the progress line fits (WebKit 628.9 -> 611.4 worst case); also tightens the heading gap on Basic/Advanced deck screens and the summary. Gate PASS (warn: 19 files / ~900 lines).
 <!-- SECTION:NOTES:END -->
