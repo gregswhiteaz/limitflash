@@ -1,10 +1,11 @@
 ---
 id: TASK-9.11
 title: Count Focus cards toward my levels, mastery and rank
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T06:02:00Z'
+updated_date: '2026-12-08T10:21:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -65,3 +66,20 @@ Plan key: E09-S11 · Dream: limit-flash
 - [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. mastery.ts advancedSpot accepts mode advanced or focus (shared selector)
+2. Re-pin mastery/rank unit tests per Q-2
+3. Acceptance tests for AC#1-6 (core + Progress)
+4. README
+
+Full spec: doit/TASK-9.11/spec.md
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Autopilot: Q-1, Q-2 auto-accepted (recommended), see doit/TASK-9.11/qa.md.
+<!-- SECTION:NOTES:END -->

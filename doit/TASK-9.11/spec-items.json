@@ -1,0 +1,62 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1, DoD#1",
+    "verification": "acceptance `src/core/rank/focus-counted.acceptance.test.ts::Focus answers unlock the next level`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#2, DoD#1",
+    "verification": "acceptance `src/ui/Progress.focus.acceptance.test.tsx::Advanced overall and Late count Focus answers`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#3, DoD#1",
+    "verification": "acceptance `src/core/rank/focus-counted.acceptance.test.ts::60 Advanced and 40 Focus cards at 85% reach Regular`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#4, DoD#1",
+    "verification": "acceptance `src/ui/Progress.focus.acceptance.test.tsx::a Focus miss reviewed in an Advanced deck counts for recall`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#5, DoD#1",
+    "verification": "acceptance `src/ui/Progress.focus.acceptance.test.tsx::finished Focus decks join the chart and the total`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "AC#6, DoD#1",
+    "verification": "acceptance `src/core/rank/focus-counted.acceptance.test.ts::retry and lesson answers in Focus stay uncounted`; acceptance `src/ui/Progress.focus.acceptance.test.tsx::a retry Focus Wrong leaves Advanced overall unchanged`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-07",
+    "verifies": "DoD#1, DoD#3",
+    "verification": "unit `src/core/rank/rank.test.ts::isAdvancedCard selects counted Advanced cards with a spot`; unit `src/core/mastery/mastery.test.ts::a Focus answer counts in Advanced overall, its seat group and its level`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-08",
+    "verifies": "DoD#1, DoD#2, DoD#3",
+    "verification": "command `npm test && npm run lint && npm run typecheck`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-09",
+    "verifies": "DoD#4, DoD#5, DoD#6, DoD#8",
+    "verification": "command `npx playwright test e2e/layout-sweep.spec.ts -g \"Progress\"`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-10",
+    "verifies": "DoD#7",
+    "verification": "command `! grep -n \"until TASK-9.11\" README.md && grep -n \"Focus answers count as Advanced\" README.md`",
+    "status": "pending"
+  }
+]
