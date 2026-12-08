@@ -1,11 +1,11 @@
 ---
 id: TASK-3.11
 title: Answer lesson practice cards without a countdown
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T12:06:00Z'
+updated_date: '2026-12-08T12:07:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -17,6 +17,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-117
 parent_task_id: TASK-3
 priority: medium
 type: feature
@@ -77,3 +78,9 @@ Build: tests only — jsdom acceptance (lesson 1 no countdown after 5 s; lesson 
 
 Review r1: 1 MINOR, 1 NIT. NIT fixed inline (pause page clock before the final '3 s left' assertion to remove a flake risk on slow CI; assertion unchanged); gate PASS.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Tests only: jsdom acceptance test (lesson 1 no countdown after 5 s; lesson 3 stores 5 non-timed-out records) and one e2e (lesson 5 card left 5 s still answerable; next Basic drill shows 3 s left). No production change; LessonPractice was already untimed. Verified by mutation check (countdown in useLessonRun fails both tests), judge r1 PASS with real-browser holdout, CI green. Review r1: 1 MINOR (no jsdom positive control, covered by e2e), 1 NIT fixed. Assumptions to review: A-1 lessons 1/3/5 stand in for all seven; A-2 one journey covers AC#2 and AC#4. No follow-ups.
+<!-- SECTION:FINAL_SUMMARY:END -->
