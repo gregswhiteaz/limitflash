@@ -1,10 +1,10 @@
 ---
 id: TASK-3
 title: Learn the chart
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T13:42:00Z'
+updated_date: '2026-12-08T15:15:00Z'
 labels:
   - epic
   - dream-limit-flash
@@ -48,4 +48,12 @@ Plan key: E03 · Dream: limit-flash
 
 <!-- SECTION:NOTES:BEGIN -->
 Epic closure (autopilot, 2026-12-08): epic ACs checked against done child stories and tests; full npm test 904/904 green on main; evidence in each child's story doc. Epic stays open only for the TASK-3.13 user decision.
+
+All children Done after TASK-3.13 (decision) and TASK-3.14 (Trash wording in app).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+All child stories Done; epic ACs proven by the lesson acceptance tests and the full suite. Trash definition updated to 'folds outside the big blind' per TASK-3.13/3.14.
+<!-- SECTION:FINAL_SUMMARY:END -->
