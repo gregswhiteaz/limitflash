@@ -63,6 +63,9 @@ jobs:
         run: npm ci
       - name: E2E
         run: npm run e2e
+      - name: Card speed p95 (REQ-044, 500 ms bound)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: npm run e2e:slow -- e2e/card-speed.slow.spec.ts
 
   pages-build:
     name: Build the Pages artifact

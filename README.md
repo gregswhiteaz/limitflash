@@ -46,7 +46,10 @@ Each check is one command that exits non-zero when it fails.
 - **Normal** (`npm test`, `npm run e2e`): every `*.test.ts(x)` under `src/` and `tests/`, and every
   `e2e/*.spec.ts`, except the slow and tooling groups.
 - **Slow** (`npm run test:slow`, `npm run e2e:slow`): files named `*.slow.test.ts(x)` or
-  `*.slow.spec.ts`, such as speed checks. They are opt-in and do not run in CI.
+  `*.slow.spec.ts`, such as speed checks. They are opt-in and do not run in CI, except
+  `e2e/card-speed.slow.spec.ts`, which CI runs on a push to main with a 500 ms p95 bound.
+  `npm run e2e:slow` plays a 50-card Basic deck from the keyboard in Chromium and WebKit and reports the
+  Continue-to-card and answer-to-feedback p95 (input event to first painted frame); each must be ≤ 100 ms.
 - **Tooling** (`npm run test:tooling`): `tests/tooling/**`. They check the npm commands, configs and
   workflows. CI runs them only when a tooling file changes (`.github/`, `tools/`, `tests/tooling/`,
   the config files) and once a day.
