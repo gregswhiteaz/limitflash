@@ -58,6 +58,10 @@ export interface ProgressStore extends PersistentStorageReader, PersistentStorag
   clearProgress(keepSettings: boolean): Promise<void>;
   /** Closes the connection; the next call opens a new one (A-9). */
   close(): void;
+  /** True once a newer version's upgrade closed this store's connection; it stays true (TASK-7.17 A-1). */
+  superseded(): boolean;
+  /** Calls `listener` once, when the store first becomes superseded. Returns an unsubscribe. */
+  onSuperseded(listener: () => void): () => void;
 }
 
 /** The stores clearProgress always clears. */
@@ -205,12 +209,19 @@ export function openProgressStore(
 ): ProgressStore {
   checkSchema(schema);
   let opening: Promise<IDBDatabase> | null = null;
+  let superseded = false;
+  const supersededListeners = new Set<() => void>();
 
   const db = (): Promise<IDBDatabase> => {
     if (factory === undefined) return Promise.reject(new Error('IndexedDB is unavailable'));
     if (opening === null) {
       const attempt: Promise<IDBDatabase> = openDatabase(factory, name, schema, () => {
         if (opening === attempt) opening = null;
+        if (superseded) return;
+        superseded = true;
+        const listeners = [...supersededListeners];
+        supersededListeners.clear();
+        for (const listener of listeners) listener();
       });
       opening = attempt;
       attempt.catch(() => {
@@ -291,6 +302,15 @@ export function openProgressStore(
         (connection) => connection.close(),
         () => undefined,
       );
+    },
+    superseded: () => superseded,
+    onSuperseded: (listener) => {
+      // A wrapper, so the same function subscribed twice is called twice and unsubscribes separately.
+      const once = () => listener();
+      if (!superseded) supersededListeners.add(once);
+      return () => {
+        supersededListeners.delete(once);
+      };
     },
   };
 }

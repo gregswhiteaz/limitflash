@@ -2,6 +2,7 @@ import { IDBFactory } from 'fake-indexeddb';
 import { expect, it, vi } from 'vitest';
 import { makeCard } from '../core/cards/cards';
 import { buildAnswerRecord } from '../core/record/answer-record';
+import { createMemoryProgressStore } from './memory-store';
 import { requestPersistenceOnce } from './persistent-storage';
 import {
   ANSWERS_STORE,
@@ -14,10 +15,14 @@ import {
   sharedProgressStore,
 } from './progress-store';
 
-/** Opens `DB_NAME` at its current version, runs `body` and closes it. */
-function withDb<T>(factory: IDBFactory, body: (db: IDBDatabase) => Promise<T>): Promise<T> {
+/** Opens `DB_NAME` at `version` (its current one if omitted), runs `body` and closes it. */
+function withDb<T>(
+  factory: IDBFactory,
+  body: (db: IDBDatabase) => Promise<T>,
+  version?: number,
+): Promise<T> {
   return new Promise((resolve, reject) => {
-    const open = factory.open(DB_NAME);
+    const open = factory.open(DB_NAME, version);
     open.onerror = () => reject(open.error);
     open.onsuccess = () => {
       body(open.result)
@@ -142,4 +147,41 @@ it('slots and entries overwrite in place, read empty when unset, and survive clo
   store.close();
   expect(await store.readSlot('highestRank')).toBe('Solid');
   store.close();
+});
+
+it('a newer version opening the database marks the store superseded once; close() does not', async () => {
+  const factory = new IDBFactory();
+  const a = openProgressStore(factory);
+  await a.ready();
+  const listener = vi.fn();
+  const removed = vi.fn();
+  a.onSuperseded(listener);
+  a.onSuperseded(removed)();
+  expect(a.superseded()).toBe(false);
+
+  expect(await withDb(factory, async (db) => db.version, 3)).toBe(3);
+  expect(a.superseded()).toBe(true);
+  expect(listener).toHaveBeenCalledTimes(1);
+  expect(removed).not.toHaveBeenCalled();
+  await expect(a.readSlot('levels')).rejects.toMatchObject({ name: 'VersionError' });
+  expect(await withDb(factory, async (db) => db.version, 4)).toBe(4);
+  expect(listener).toHaveBeenCalledTimes(1);
+  expect(a.superseded()).toBe(true);
+
+  const b = openProgressStore(new IDBFactory());
+  const onB = vi.fn();
+  b.onSuperseded(onB);
+  await b.writeSlot('levels', 1);
+  b.close();
+  expect(await b.readSlot('levels')).toBe(1);
+  b.close();
+  expect(b.superseded()).toBe(false);
+  expect(onB).not.toHaveBeenCalled();
+
+  const memory = createMemoryProgressStore();
+  const onMemory = vi.fn();
+  memory.onSuperseded(onMemory)();
+  memory.close();
+  expect(memory.superseded()).toBe(false);
+  expect(onMemory).not.toHaveBeenCalled();
 });

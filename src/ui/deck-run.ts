@@ -220,6 +220,9 @@ export function useDeckRun<C extends BasicDeckCard | AdvancedDeckCard, P>(option
         (error: unknown) => {
           saving.current = false;
           console.error('Answer could not be saved', error);
+          // A newer version took over the database: nothing is shown as graded, the gate asks for a reload
+          // (TASK-7.17 D-1).
+          if (store.superseded()) return;
           if (endRequested.current) {
             setOwn((list) => [...list, answered]);
             endAfter(position, nextRetries);

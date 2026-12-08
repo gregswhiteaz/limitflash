@@ -64,5 +64,8 @@ export function createMemoryProgressStore(): ProgressStore {
       }
     },
     close: () => undefined,
+    // No connection to close, so never superseded (TASK-7.17 A-2).
+    superseded: () => false,
+    onSuperseded: () => () => undefined,
   };
 }

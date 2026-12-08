@@ -1,9 +1,19 @@
-import { useEffect, useRef, useState, type JSX, type ReactNode } from 'react';
+import {
+  useCallback,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type JSX,
+  type ReactNode,
+} from 'react';
 import { resumableDeck, type ResumableDeck } from '../core/deck/resume';
 import { appStorage, type AppStorage, type StorageState } from '../storage/app-storage';
 import { LessonTicksProvider } from './lesson-ticks';
 import { StoredProgressProvider } from './stored-progress';
 import { StoredSettingsProvider } from './stored-settings';
+import { UpdateNoticeContext } from './UpdateNotice';
 
 export interface StorageGateProps {
   readonly storage?: AppStorage;
@@ -28,6 +38,7 @@ export function StorageGate({
   const [unfinished, setUnfinished] = useState<ResumableDeck | null>(null);
   const [busy, setBusy] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
+  const { reload } = useContext(UpdateNoticeContext);
 
   useEffect(() => {
     let current = true;
@@ -43,9 +54,17 @@ export function StorageGate({
   }, [storage]);
 
   const viewKind = view?.kind;
+  // TASK-7.17: a newer version's upgrade closed the connection; nothing more can be saved by this build.
+  const live = viewKind === 'loaded' || viewKind === 'unavailable' ? storage.current() : null;
+  const subscribe = useCallback(
+    (notify: () => void) => live?.onSuperseded(notify) ?? (() => undefined),
+    [live],
+  );
+  const superseded = useSyncExternalStore(subscribe, () => live?.superseded() ?? false);
+
   useEffect(() => {
-    if (viewKind === 'unreadable' || viewKind === 'confirm') heading.current?.focus();
-  }, [viewKind]);
+    if (superseded || viewKind === 'unreadable' || viewKind === 'confirm') heading.current?.focus();
+  }, [superseded, viewKind]);
 
   const pending = useRef(false);
   const run = (action: () => Promise<StorageState>) => {
@@ -62,6 +81,21 @@ export function StorageGate({
   };
 
   if (view === null) return null;
+  if (superseded) {
+    return (
+      <main id="app-root">
+        <h1 ref={heading} tabIndex={-1}>
+          LimitFlash was updated in another window
+        </h1>
+        <p>Reload to keep going. Your saved progress is kept.</p>
+        <div className="storage-actions">
+          <button type="button" onClick={reload}>
+            Reload
+          </button>
+        </div>
+      </main>
+    );
+  }
   switch (view.kind) {
     case 'loaded':
       return (

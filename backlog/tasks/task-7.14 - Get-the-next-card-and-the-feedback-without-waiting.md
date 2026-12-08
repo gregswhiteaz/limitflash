@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T10:01:00Z'
+updated_date: '2026-12-08T10:06:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -79,6 +79,8 @@ Autopilot: Q-1..Q-4 auto-accepted (recommended), see doit/TASK-7.14/qa.md. Probe
 Build: e2e/card-speed.slow.spec.ts (50-card keyboard deck, p95 to first paint; local p95 14-34 ms); main-only step in the CI e2e job; tooling guard test; README. Gate PASS.
 
 TASK-7.17 Q-3 (auto-accepted): e2e/layout-sweep.spec.ts gains a 'Basic drill, updated in another window' state; existing entries unchanged.
+
+AC#3 live proof: main CI run 48034634597 (c0a3064) ran 'Card speed p95 (REQ-044, 500 ms bound)' on push to main — success.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

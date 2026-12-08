@@ -2943,6 +2943,31 @@ const SWEEP_STATES: readonly SweepState[] = [
       await expect(yourAnswer, name).toHaveText(first);
     },
   },
+  {
+    // TASK-7.17 (SPEC-05): a newer version opens the database at a higher version while a deck runs.
+    name: 'Basic drill, updated in another window',
+    drillCard: true,
+    open: async (page) => {
+      await page.goto('/');
+      await page.getByRole('link', { name: 'Basic drill' }).click();
+      await expect(page.getByRole('button', { name: 'Trash' })).toBeVisible();
+      await page.evaluate(
+        () =>
+          new Promise<void>((resolve, reject) => {
+            const request = indexedDB.open('limitflash', 3);
+            request.onsuccess = () => {
+              request.result.close();
+              resolve();
+            };
+            request.onerror = () => reject(request.error);
+          }),
+      );
+      await expect(
+        page.getByRole('heading', { level: 1, name: 'LimitFlash was updated in another window' }),
+      ).toBeVisible();
+      await expect(page.getByRole('button', { name: 'Reload' })).toBeVisible();
+    },
+  },
 ];
 
 for (const state of SWEEP_STATES) {
