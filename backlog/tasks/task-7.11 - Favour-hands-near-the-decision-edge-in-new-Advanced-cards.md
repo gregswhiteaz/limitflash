@@ -1,11 +1,11 @@
 ---
 id: TASK-7.11
 title: Favour hands near the decision edge in new Advanced cards
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T09:06:00Z'
+updated_date: '2026-12-08T09:07:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -18,6 +18,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-110
 parent_task_id: TASK-7
 priority: medium
 type: feature
@@ -82,4 +83,12 @@ Full spec: doit/TASK-7.11/spec.md
 Autopilot: Q-1..Q-6 auto-accepted (recommended), see doit/TASK-7.11/qa.md. Q-5 flagged for user review: literal edge rule leaves 21 spots (25 incl. re-raise) with no obvious folds.
 
 Build: edge-hands.ts spotHands; deck.ts plans N new cards with fold budget floor(N/5) spread through the deck, re-raise lists via reRaiseHands, few-edge fallback to soonest-due; acceptance tests; re-pins per Q-6 (deck-drill also got a bounded while guard so it fails instead of hanging). Gate PASS.
+
+Follow-up: TASK-7.18 (spike: user decides whether to narrow the edge rule, Q-5).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+New Advanced/Focus deck cards now favour edge hands: obvious folds capped at floor(N/5), re-raise cards only from reRaiseHands, fewer new cards plus soonest-due fill when edges run out. Added spotHands (src/core/deal/edge-hands.ts), acceptance tests, README line; re-pinned three other-story UI tests with all assertions kept. Verified: judge r1 10/10, review r1 1 MINOR, branch CI green. Review: assumptions A-1..A-5 and auto-accepted Q-1..Q-6; especially Q-5, where the literal rule leaves 21 spots (25 with re-raise, incl. CO/BTN unopened) with no folds, so the feature is a no-op there; narrowing is a requirement change. Risk: none known.
+<!-- SECTION:FINAL_SUMMARY:END -->
