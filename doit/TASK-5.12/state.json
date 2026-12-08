@@ -5,13 +5,22 @@
   "base_commit": "8a434721d55f2601a4382d3da9e08044d9697db4",
   "started": "2026-12-08T00:13:13",
   "review_round": 2,
-  "judge_round": 0,
+  "judge_round": 1,
   "sendbacks": 0,
   "gate_runs": 4,
   "questions": 0,
   "assumptions": 0,
   "escalations": 0,
-  "item_failures": {},
+  "item_failures": {
+    "SPEC-01": 0,
+    "SPEC-02": 0,
+    "SPEC-03": 0,
+    "SPEC-04": 0,
+    "SPEC-05": 0,
+    "SPEC-06": 0,
+    "SPEC-07": 0,
+    "SPEC-08": 0
+  },
   "locked_tests": {
     "e2e/layout-sweep.spec.ts": "dc814ebebbb5a1978736c94c1eb5a54e509773baa1747214aabb1c92146686fd",
     "src/ui/AdvancedDrill.keys.acceptance.test.tsx": "fe02a6cb1517032c8b288a05b7a30ed54893044b87e997808edbac3440797c0b"
@@ -1187,5 +1196,8 @@
       "review r1"
     ]
   },
-  "relock_pending": []
+  "relock_pending": [],
+  "judge_results": {
+    "1": "PASS"
+  }
 }

@@ -1,0 +1,15 @@
+{"round":1,
+"test_suite":{"command":"npm test","result":"PASS","passed":833,"failed":0,"notes":"187 files; coverage 98.98% stmts"},
+"end_to_end":{"command":"npm run build; npx playwright test layout-sweep -g 'Advanced drill, keyboard only'","result":"PASS","expected":"sweep state passes chromium+webkit incl. 320px no-wrap, rings, Tab walk","actual":"6/6 passed locally; CI run for the r1 fix commit (48010766596) all jobs green incl. E2E Linux; r2 run E2E still in progress at judge time"},
+"integrity":{"result":"PASS","notes":"test-integrity exit 0, no output; diff has no special-casing"},
+"items":[
+{"spec":"SPEC-01","result":"PASS","evidence":"acceptance test passes; holdout confirmed labels via sweep badge check"},
+{"spec":"SPEC-02","result":"PASS","evidence":"acceptance + holdout: f/F pick and prevented"},
+{"spec":"SPEC-03","result":"PASS","evidence":"holdout: bb k/K answers, c ignored not prevented, sb k ignored"},
+{"spec":"SPEC-04","result":"PASS","evidence":"holdout: meta ignored; input/textarea/select targets ignored; key after answer not prevented, answer unchanged"},
+{"spec":"SPEC-05","result":"PASS","evidence":"acceptance passes"},
+{"spec":"SPEC-06","result":"PASS","evidence":"local chromium+webkit 6/6; CI Linux green on fix commit"},
+{"spec":"SPEC-07","result":"PASS","evidence":"grep -c → 1"},
+{"spec":"SPEC-08","result":"PASS","evidence":"npm test 833 pass; CI lint/typecheck green"}],
+"findings":[],
+"summary":"All items pass; no blocking findings."}

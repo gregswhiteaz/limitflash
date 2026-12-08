@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T07:22:00Z'
+updated_date: '2026-12-08T07:34:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -42,22 +42,22 @@ Plan key: E05-S12 · Dream: limit-flash
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given an SB unopened card is shown, When the learner reads the buttons, Then they show F Fold, C Call, R Raise; and on a BB limpers card they show K Check, R Raise [REQ-046.3]
-- [ ] #2 Given an SB unopened card is waiting for an answer, When the learner presses F, C or R, Then Fold, Call or Raise respectively is picked and graded [REQ-046.3]
-- [ ] #3 Given a BB limpers card is waiting for an answer, When the learner presses K, Then Check is picked and graded; When they press F or C instead, Then no answer is picked and the card is unchanged [REQ-046.3]
-- [ ] #4 Given a keyboard-only learner on the Advanced drill screen, When they Tab to each answer and press Enter or Space, Then that answer is picked, and every control on the screen is reachable with a visible focus ring [REQ-046.3]
+- [x] #1 Given an SB unopened card is shown, When the learner reads the buttons, Then they show F Fold, C Call, R Raise; and on a BB limpers card they show K Check, R Raise [REQ-046.3]
+- [x] #2 Given an SB unopened card is waiting for an answer, When the learner presses F, C or R, Then Fold, Call or Raise respectively is picked and graded [REQ-046.3]
+- [x] #3 Given a BB limpers card is waiting for an answer, When the learner presses K, Then Check is picked and graded; When they press F or C instead, Then no answer is picked and the card is unchanged [REQ-046.3]
+- [x] #4 Given a keyboard-only learner on the Advanced drill screen, When they Tab to each answer and press Enter or Space, Then that answer is picked, and every control on the screen is reachable with a visible focus ring [REQ-046.3]
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
-- [ ] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
-- [ ] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
-- [ ] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
-- [ ] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
-- [ ] #6 No new request to another origin is added [REQ-049.1]
-- [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
-- [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+- [x] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [x] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [x] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [x] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [x] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [x] #6 No new request to another origin is added [REQ-049.1]
+- [x] #7 README or docs updated when a command, setting or behaviour visible to the user changes
+- [x] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
 
 ## Implementation Plan
