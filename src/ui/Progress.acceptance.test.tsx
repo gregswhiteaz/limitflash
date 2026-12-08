@@ -158,7 +158,7 @@ it('Home lists Progress after Chart and before Settings, Progress opens and Back
     [...el.querySelectorAll('nav[aria-label="Activities"] a')].map((a) => a.textContent);
 
   history.replaceState(null, '', '/');
-  const withStubs = [...ROUTES, ...SEVEN_STUB_ROUTES.filter((r) => r.id === 'focus')];
+  const withStubs = [...ROUTES, ...SEVEN_STUB_ROUTES.filter(() => false)];
   expect(labels(mount(<App routes={withStubs} />))).toEqual([
     'Learn',
     'Basic drill',
@@ -170,7 +170,15 @@ it('Home lists Progress after Chart and before Settings, Progress opens and Back
   ]);
 
   const el = mount(<App />);
-  const home = ['Learn', 'Basic drill', 'Advanced drill', 'Chart', 'Progress', 'Settings'];
+  const home = [
+    'Learn',
+    'Basic drill',
+    'Advanced drill',
+    'Focus drill',
+    'Chart',
+    'Progress',
+    'Settings',
+  ];
   expect(labels(el)).toEqual(home);
 
   await click([...el.querySelectorAll('a')].find((a) => a.textContent === 'Progress'));

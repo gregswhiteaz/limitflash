@@ -2552,6 +2552,42 @@ const SWEEP_STATES: readonly SweepState[] = [
       }
     },
   },
+  {
+    // TASK-10.7 AC#1–AC#3: the Focus drill chooser with its defaults, all of it in view at 375 x 667.
+    name: 'Focus drill chooser',
+    open: async (page) => {
+      await page.goto('/');
+      await page.getByRole('link', { name: 'Focus drill', exact: true }).press('Enter');
+      await expect(page.getByRole('heading', { level: 1, name: 'Focus drill' })).toBeVisible();
+    },
+    check: async (page, name) => {
+      const values = (radioName: string) =>
+        page
+          .locator(`input[type="radio"][name="${radioName}"]`)
+          .evaluateAll((all) => all.map((r) => (r as HTMLInputElement).value));
+      expect(await values('focus-group'), name).toEqual([
+        'any',
+        'early',
+        'middle',
+        'late',
+        'blinds',
+      ]);
+      expect(await values('focus-level'), name).toEqual(['any', '1', '2', '3', '4', '5', '6']);
+      await expect(page.getByRole('radio', { name: 'Any', exact: true }), name).toBeChecked();
+      await expect(page.getByRole('radio', { name: 'Any unlocked level' }), name).toBeChecked();
+      const original = page.viewportSize();
+      try {
+        await page.setViewportSize({ width: 375, height: 667 });
+        const bottom = await page
+          .locator('fieldset')
+          .last()
+          .evaluate((el) => el.getBoundingClientRect().bottom);
+        expect(bottom, `${name}: chooser bottom at 375 x 667`).toBeLessThanOrEqual(659);
+      } finally {
+        if (original) await page.setViewportSize(original);
+      }
+    },
+  },
 ];
 
 for (const state of SWEEP_STATES) {

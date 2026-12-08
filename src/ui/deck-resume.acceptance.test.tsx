@@ -193,6 +193,7 @@ it('after 5 answers and a relaunch Home shows Resume deck with Advanced and 15 c
     'Learn',
     'Basic drill',
     'Advanced drill',
+    'Focus drill',
     'Chart',
     'Progress',
     'Settings',

@@ -2,6 +2,7 @@ import type { ComponentType } from 'react';
 import { AdvancedDrill } from './AdvancedDrill';
 import { BasicDrill } from './BasicDrill';
 import { Chart } from './Chart';
+import { FocusDrill } from './FocusDrill';
 import { Learn } from './Learn';
 import { Progress } from './Progress';
 import { Settings } from './Settings';
@@ -21,6 +22,7 @@ export const ROUTES: readonly RouteEntry[] = [
   { id: 'learn', label: 'Learn', path: '/learn', order: 1, Screen: Learn },
   { id: 'basic', label: 'Basic drill', path: '/basic', order: 2, Screen: BasicDrill },
   { id: 'advanced', label: 'Advanced drill', path: '/advanced', order: 3, Screen: AdvancedDrill },
+  { id: 'focus', label: 'Focus drill', path: '/focus', order: 4, Screen: FocusDrill },
   { id: 'chart', label: 'Chart', path: '/chart', order: 5, Screen: Chart },
   { id: 'progress', label: 'Progress', path: '/progress', order: 6, Screen: Progress },
   { id: 'settings', label: 'Settings', path: '/settings', order: 7, Screen: Settings },

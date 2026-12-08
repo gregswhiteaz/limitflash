@@ -77,6 +77,7 @@ it('Home lists Advanced drill after Basic drill and before Focus drill, and it o
     ['Learn', '#/learn'],
     ['Basic drill', '#/basic'],
     ['Advanced drill', '#/advanced'],
+    ['Focus drill', '#/focus'],
     ['Chart', '#/chart'],
     ['Progress', '#/progress'],
     ['Settings', '#/settings'],
@@ -88,7 +89,7 @@ it('Home lists Advanced drill after Basic drill and before Focus drill, and it o
   });
   expect(routeTableErrors(ROUTES)).toEqual([]);
 
-  const stubs = SEVEN_STUB_ROUTES.filter((r) => ['focus'].includes(r.id));
+  const stubs = SEVEN_STUB_ROUTES.filter(() => false);
   const seven = document.createElement('div');
   seven.innerHTML = renderToStaticMarkup(<Home routes={[...stubs, ...ROUTES]} />);
   expect(navEntries(seven).map(([label]) => label)).toEqual([

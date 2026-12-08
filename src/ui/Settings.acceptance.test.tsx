@@ -123,6 +123,7 @@ it('Settings is the last Home entry, opens the Settings screen and Back to Home 
     ['Learn', '#/learn'],
     ['Basic drill', '#/basic'],
     ['Advanced drill', '#/advanced'],
+    ['Focus drill', '#/focus'],
     ['Chart', '#/chart'],
     ['Progress', '#/progress'],
     ['Settings', '#/settings'],

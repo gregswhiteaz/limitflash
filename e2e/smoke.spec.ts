@@ -41,13 +41,14 @@ test("Home's only interactive controls are the registered activity entries", asy
   await expect(page.locator('#app-root')).toBeVisible();
 
   const selector = ':is(button, a[href], input, select, textarea, [role=button], [tabindex])';
-  await expect(page.locator(`#root ${selector}`)).toHaveCount(6);
+  await expect(page.locator(`#root ${selector}`)).toHaveCount(7);
   const nav = page.locator('nav[aria-label="Activities"]');
-  await expect(nav.locator(selector)).toHaveCount(6);
+  await expect(nav.locator(selector)).toHaveCount(7);
   await expect(nav.getByRole('link')).toHaveText([
     'Learn',
     'Basic drill',
     'Advanced drill',
+    'Focus drill',
     'Chart',
     'Progress',
     'Settings',

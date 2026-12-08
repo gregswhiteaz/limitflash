@@ -188,6 +188,12 @@ Under the feedback the spot's compact chart grid shows (`ChartGrid` with `compac
 only, 13 px rows, captioned with the spot, and the hand's cell outlined and read as "<hand> <action>, your
 hand", e.g. "AKs Raise, your hand". A tap on the grid does not continue. Lesson practice shows the same grid.
 
+Home's "Focus drill" entry, after Advanced drill, opens `#/focus` (`src/ui/FocusDrill.tsx`, choices in
+`src/core/focus/focus-filter.ts`). It offers a "Seat group" choice (Any, Early, Middle, Late, Blinds) and a
+"Level" choice (Any unlocked level, then Level 1 to Level 6) as radios that sit side by side and wrap. Every time
+the chooser opens, Any and Any unlocked level are selected; the choice is not saved. Starting the drill with the
+chosen filter comes with TASK-10.1, and disabling locked levels and empty choices with TASK-10.6.
+
 Home's "Chart" entry opens `#/chart`, which shows the 13 × 13 chart grid for one spot (`src/ui/Chart.tsx`,
 `src/ui/ChartGrid.tsx`, model in `src/core/chart/chart-grid.ts`). A "Seat" picker lists the 9 seats and a
 "Situation" picker lists only that seat's drillable situations in level order, so only the 47 drillable spots

@@ -290,6 +290,7 @@ it('Home lists Chart fifth in REQ-010.1 order, Chart opens the chart screen and 
     ['Learn', '#/learn'],
     ['Basic drill', '#/basic'],
     ['Advanced drill', '#/advanced'],
+    ['Focus drill', '#/focus'],
     ['Chart', '#/chart'],
     ['Progress', '#/progress'],
     ['Settings', '#/settings'],

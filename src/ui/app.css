@@ -933,3 +933,14 @@ button:disabled {
     appearance: auto;
   }
 }
+
+/* Focus drill (TASK-10.7): the chooser's radios sit side by side and wrap, so both choices fit 375 × 667. */
+.focus-options {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 16px;
+}
+
+.focus-options legend {
+  width: 100%;
+}
