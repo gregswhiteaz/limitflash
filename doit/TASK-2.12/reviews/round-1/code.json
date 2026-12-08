@@ -1,0 +1,13 @@
+{"reviewer":"code","round":1,
+"rubric":[
+{"item":"SPEC-01 correctness","result":"pass"},{"item":"SPEC-01 test strength","result":"pass"},
+{"item":"SPEC-02 correctness","result":"pass"},{"item":"SPEC-02 test strength","result":"pass"},
+{"item":"SPEC-03 correctness","result":"pass"},{"item":"SPEC-03 test strength","result":"pass"},
+{"item":"SPEC-04 correctness","result":"pass"},{"item":"SPEC-04 test strength","result":"pass"},
+{"item":"SPEC-05 correctness","result":"pass"},{"item":"SPEC-05 test strength","result":"pass"},
+{"item":"SPEC-08 README","result":"pass"},
+{"item":"scope","result":"pass"},{"item":"concision","result":"pass"},{"item":"clarity","result":"pass"}],
+"findings":[
+{"fingerprint":"e2e/layout-sweep.spec.ts:stub-visit-unknown-href-falls-to-home","severity":"NIT","file":"e2e/layout-sweep.spec.ts","line":3018,"issue":"stubVisit renders Home for any href with no matching table entry, not only '#/'.","evidence":"entry === undefined ? homeFixtureHtml(table) : ...","fix":"Optional: compare screen.href to HOME_HREF explicitly."},
+{"fingerprint":"README.md:scope-budget-222-vs-220","severity":"NIT","file":"e2e/layout-sweep.spec.ts","line":1,"issue":"Gate warns 222 changed lines against a budget of 220 (fail only above 440).","evidence":"gates/fix-2.json","fix":"None needed."}],
+"summary":"All SPEC items are implemented and the tests can fail. The existing sweep is only added to: the removed lines are 3 widened imports plus the expectTouchTargets refactor, which behaves the same (same small-element filter, same message). SPEC-01 does a full load per route (about:blank, then the URL), waits for #app-root h1, asserts the 375x667 viewport, asserts visited hrefs equal routeScreens(ROUTES), and requires at least 1 target per screen, so it cannot pass vacuously. SPEC-02 asserts the screen label, the element line and 'not on Home'. SPEC-03 uses Stub A order 2 and Stub B order 1 and checks the href, label and visit order. SPEC-05 lists all 9 AC#4 states. The BB limpers state uses ACTION_FIXTURES, which fits the spec's intent. All 4 new tests call skipOutsideProbeProjects, so they run only in the two 375x667 projects. I did not rerun the tests; the gates pass."}

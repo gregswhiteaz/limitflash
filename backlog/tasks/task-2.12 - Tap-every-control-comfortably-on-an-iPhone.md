@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T04:48:00Z'
+updated_date: '2026-12-08T04:56:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -75,4 +75,6 @@ Full spec: doit/TASK-2.12/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Autopilot: no ask items. A-1 keeps the TASK-8.2 chart-cell exemption (still pending user decision).
+
+Build: route-driven touch-target helpers in e2e/support/layout.ts; sweep gains route/stub tests, BB limpers Check/Raise state and AC#4 guard (additive); README. Used ACTION_FIXTURES['BB limpers'] (spec named LAYOUT_FIXTURES). Gate PASS.
 <!-- SECTION:NOTES:END -->
