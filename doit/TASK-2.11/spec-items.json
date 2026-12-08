@@ -3,78 +3,78 @@
     "id": "SPEC-01",
     "verifies": "AC#1, DoD#1",
     "verification": "manual `ls doit/TASK-2.11/preview` lists `compare.png`, `apple-touch-icon-180.png`, `icon-192.png`,",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-02",
     "verifies": "AC#2, DoD#2",
     "verification": "acceptance `tests/tooling/install-build.test.ts::every icon the manifest or index.html names exists and the icons are exactly 180, 192, 512 and maskable 512 px`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-03",
     "verifies": "AC#2, DoD#1, DoD#2",
     "verification": "acceptance `tests/tooling/install-build.test.ts::each icon is the LimitFlash logo at its size and the maskable icon keeps the art inside the safe zone`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-04",
     "verifies": "AC#3, DoD#2",
     "verification": "acceptance `tests/tooling/install-build.test.ts::the built manifest names LimitFlash, is standalone and lists the 192, 512 and maskable 512 px logo icons, and index.html links the 180 px apple-touch-icon`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-05",
     "verifies": "AC#4, DoD#2",
     "verification": "acceptance `tests/tooling/install-build.test.ts::no icon is the LF placeholder`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-06",
     "verifies": "DoD#1, DoD#2",
     "verification": "unit `tests/tooling/install-plugin.test.ts::decodeLogo reads a square JPEG and names the file when it cannot`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-07",
     "verifies": "AC#2, DoD#2",
     "verification": "unit `tests/tooling/install-plugin.test.ts::resizeArea, padSquare and generateIcons make each icon size from one image`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-08",
     "verifies": "AC#2, AC#3, DoD#2",
     "verification": "unit `tests/tooling/install-plugin.test.ts::installPlugin follows the configured base and emits the manifest and four logo icons`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-09",
     "verifies": "DoD#2",
     "verification": "unit `tests/tooling/install-plugin.test.ts::generateBundle fails naming the logo path when the logo is missing`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-10",
     "verifies": "DoD#2, DoD#3, DoD#4",
     "verification": "command `npm run lint && npm run typecheck && npm test && npm run test:tooling`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-11",
     "verifies": "DoD#5, DoD#6, DoD#9",
     "verification": "command `npm run e2e`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-12",
     "verifies": "DoD#7",
     "verification": "command `npx vitest run tests/privacy/privacy-build.acceptance.test.ts && grep -n \"route('\\*\\*/\\*'\" tools/pwa/make-logo.ts`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-13",
     "verifies": "DoD#8",
     "verification": "command `! grep -n 'placeholder \"LF\"' README.md && grep -n \"limitflash-logo.jpg\" README.md && grep -n \"make-logo.ts\" README.md`",
-    "status": "pending"
+    "status": "pass"
   }
 ]
