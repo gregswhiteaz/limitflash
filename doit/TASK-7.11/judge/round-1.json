@@ -1,0 +1,74 @@
+{
+ "round": 1,
+ "test_suite": {
+  "command": "npm test",
+  "result": "PASS",
+  "passed": 846,
+  "failed": 0,
+  "notes": "190 files; coverage above 90%"
+ },
+ "end_to_end": {
+  "command": "npm test (acceptance tests via public deck builders) plus holdout",
+  "result": "PASS",
+  "expected": "edge-favoured new cards, folds <=20%",
+  "actual": "all holdout checks pass"
+ },
+ "integrity": {
+  "result": "PASS",
+  "notes": "test-integrity reports one ERROR: new skip marker in e2e/deployed.spec.ts (1 to 2) for TASK-7.11, 7.3 and 7.15 alike. git diff against base shows e2e/ untouched by this task, and the file's two test.skip(!DEPLOYED_URL) are pre-existing conditional skips, so this is a false positive. Diff reviewed: no special-casing; Q-6 UI test re-pins use chart-correct answers and seed changes, with a precondition assertion added. CI on the branch was still in_progress."
+ },
+ "items": [
+  {
+   "spec": "SPEC-01",
+   "result": "PASS",
+   "evidence": "Own classifier from chartCell/tierOf: CO unopened folds empty, edge 169; spotHands matched."
+  },
+  {
+   "spec": "SPEC-02",
+   "result": "PASS",
+   "evidence": "UTG unopened: edge 41, folds equal my oracle set (128)."
+  },
+  {
+   "spec": "SPEC-03",
+   "result": "PASS",
+   "evidence": "1000 decks, my seeds (555000+7i), sizes 10-50, all levels: folds <= floor(new/5) every deck; keys distinct."
+  },
+  {
+   "spec": "SPEC-04",
+   "result": "PASS",
+   "evidence": "16 due UTG cards, size 10, 300 seeds: exactly 4 new, 0 folds each."
+  },
+  {
+   "spec": "SPEC-05",
+   "result": "PASS",
+   "evidence": "100,000 new BTN unopened via Focus late/L1, seeds 900000+: all within 20% of uniform."
+  },
+  {
+   "spec": "SPEC-06",
+   "result": "PASS",
+   "evidence": "10,000 re-raise new cards: all raise in the earlier-raise spot per chart; all 9 seats seen."
+  },
+  {
+   "spec": "SPEC-07",
+   "result": "PASS",
+   "evidence": "Builder unit test in the npm test run passes; my mid-history holdout (half of edge hands answered, 500 decks) holds budget; narrow Focus filters (early L2, early L1, blinds L6, middle L3, late L2, early L5) never exceed 20%."
+  },
+  {
+   "spec": "SPEC-08",
+   "result": "PASS",
+   "evidence": "Builder unit test passes in npm test; holdout confirms partition/counts for CO and UTG."
+  },
+  {
+   "spec": "SPEC-09",
+   "result": "PASS",
+   "evidence": "npm test: 190 files, 846 tests pass, coverage 98.96% stmts/96.93% branches. Builder gate fix-2 reports lint/typecheck/e2e pass (not rerun by me)."
+  },
+  {
+   "spec": "SPEC-10",
+   "result": "PASS",
+   "evidence": "gh run view 48024739321 (head 315cdc9) concluded success; job 'E2E in Chromium and WebKit with axe' success, as did unit tests and lint/typecheck (Pages jobs skipped as expected on a branch). git diff ac35aa3 --stat -- e2e is empty; changed non-doit files are README, core deal/deck files, and three src/ui test files only, so no e2e file, screen, state or control changed. Builder gate fix-2 also reports npm run e2e pass."
+  }
+ ],
+ "findings": [],
+ "summary": "All items verified by independent holdout (7 checks pass) and full npm test. No blocking findings."
+}

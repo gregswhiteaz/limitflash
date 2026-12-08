@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T08:57:00Z'
+updated_date: '2026-12-08T09:06:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -45,24 +45,24 @@ Plan key: E07-S13 · Dream: limit-flash
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given the CO unopened spot, When its hands are classified, Then every hand whose action is call or raise is an edge hand, every folded hand whose tier is the weakest tier CO unopened plays or one tier weaker is an edge hand, and every other hand is an obvious fold [REQ-026.1, REQ-026.2]
-- [ ] #2 Given UTG unopened (raises only Premium and Strong), When its hands are classified, Then folded Playable hands are edge hands and folded Speculative and Trash hands are obvious folds [REQ-026.1, REQ-026.2]
-- [ ] #3 Given a fixed seed and all levels unlocked, When 1,000 Advanced decks are built from an empty history, Then in every deck obvious folds are at most 20% (rounded down) of its new Advanced cards [REQ-026.3]
-- [ ] #4 Given a deck with 4 new Advanced cards, When it is built, Then none of them is an obvious fold [REQ-026.3]
-- [ ] #5 Given a fixed seed, When 100,000 new edge-hand picks are made in BTN unopened, Then every edge hand of that spot is picked and each within 20% of the uniform share [REQ-026.4]
-- [ ] #6 Given a fixed seed and all levels unlocked, When deck building picks 10,000 new Advanced cards in re-raise spots, Then every hand class picked for UTG to BTN or SB is one whose action is raise in that seat's unopened spot, and every hand class picked for BB is one whose action is raise in the BB limpers spot [REQ-018.1, REQ-018.2]
+- [x] #1 Given the CO unopened spot, When its hands are classified, Then every hand whose action is call or raise is an edge hand, every folded hand whose tier is the weakest tier CO unopened plays or one tier weaker is an edge hand, and every other hand is an obvious fold [REQ-026.1, REQ-026.2]
+- [x] #2 Given UTG unopened (raises only Premium and Strong), When its hands are classified, Then folded Playable hands are edge hands and folded Speculative and Trash hands are obvious folds [REQ-026.1, REQ-026.2]
+- [x] #3 Given a fixed seed and all levels unlocked, When 1,000 Advanced decks are built from an empty history, Then in every deck obvious folds are at most 20% (rounded down) of its new Advanced cards [REQ-026.3]
+- [x] #4 Given a deck with 4 new Advanced cards, When it is built, Then none of them is an obvious fold [REQ-026.3]
+- [x] #5 Given a fixed seed, When 100,000 new edge-hand picks are made in BTN unopened, Then every edge hand of that spot is picked and each within 20% of the uniform share [REQ-026.4]
+- [x] #6 Given a fixed seed and all levels unlocked, When deck building picks 10,000 new Advanced cards in re-raise spots, Then every hand class picked for UTG to BTN or SB is one whose action is raise in that seat's unopened spot, and every hand class picked for BB is one whose action is raise in the BB limpers spot [REQ-018.1, REQ-018.2]
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
-- [ ] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
-- [ ] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
-- [ ] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
-- [ ] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
-- [ ] #6 No new request to another origin is added [REQ-049.1]
-- [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
-- [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+- [x] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [x] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [x] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [x] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [x] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [x] #6 No new request to another origin is added [REQ-049.1]
+- [x] #7 README or docs updated when a command, setting or behaviour visible to the user changes
+- [x] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
 
 ## Implementation Plan
