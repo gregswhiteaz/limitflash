@@ -27,19 +27,20 @@ The app then opens in its own window and works offline after the first visit.
 
 Each check is one command that exits non-zero when it fails.
 
-| Command                | What it does                                                                          |
-| ---------------------- | ------------------------------------------------------------------------------------- |
-| `npm run dev`          | Start the Vite dev server at `http://localhost:5173/limitflash/`.                     |
-| `npm run build`        | Build the app into `dist/`.                                                           |
-| `npm run preview`      | Serve the built app.                                                                  |
-| `npm run lint`         | ESLint with zero warnings allowed, then Prettier in check mode.                       |
-| `npm run typecheck`    | TypeScript in strict mode (`tsc`, no output files).                                   |
-| `npm run format`       | Format every file with Prettier.                                                      |
-| `npm test`             | Unit tests (Vitest) with line coverage thresholds.                                    |
-| `npm run e2e`          | Build, serve and run the Playwright specs in Chromium and WebKit with an axe scan.    |
-| `npm run test:slow`    | Only the slow unit tests (`*.slow.test.ts`).                                          |
-| `npm run e2e:slow`     | Only the slow e2e specs (`*.slow.spec.ts`), at 375×667.                               |
-| `npm run test:tooling` | Only the tooling tests in `tests/tooling/`, which run the real commands in a sandbox. |
+| Command                           | What it does                                                                          |
+| --------------------------------- | ------------------------------------------------------------------------------------- |
+| `npm run dev`                     | Start the Vite dev server at `http://localhost:5173/limitflash/`.                     |
+| `npm run build`                   | Build the app into `dist/`.                                                           |
+| `npm run preview`                 | Serve the built app.                                                                  |
+| `npm run lint`                    | ESLint with zero warnings allowed, then Prettier in check mode.                       |
+| `npm run typecheck`               | TypeScript in strict mode (`tsc`, no output files).                                   |
+| `npm run format`                  | Format every file with Prettier.                                                      |
+| `npm test`                        | Unit tests (Vitest) with line coverage thresholds.                                    |
+| `npm run e2e`                     | Build, serve and run the Playwright specs in Chromium and WebKit with an axe scan.    |
+| `npm run test:slow`               | Only the slow unit tests (`*.slow.test.ts`).                                          |
+| `npm run e2e:slow`                | Only the slow e2e specs (`*.slow.spec.ts`), at 375×667.                               |
+| `npm run test:tooling`            | Only the tooling tests in `tests/tooling/`, which run the real commands in a sandbox. |
+| `npm run chart:refresh -- <path>` | Copy TLH Trainer's chart into the app and update its manifest (Bundled chart).        |
 
 ## Test groups
 
@@ -492,6 +493,14 @@ Do not edit it by hand, and Prettier skips it. `src/core/chart/full-ring.manifes
 source path, format, version and SHA-256 checksum. `npm test` fails when the file's SHA-256 differs
 from the manifest. `src/core/chart/full-ring.expected.tsv` holds every cell as TLH Trainer reads it,
 and a test checks that the reader in `src/core/chart/` returns the same values.
+
+`npm run chart:refresh`, run as `npm run chart:refresh -- <path to TLH Trainer>` (a relative path is
+taken from your shell's directory), copies `<path>/src/advice/charts/full-ring.json` byte for byte into
+`src/core/chart/full-ring.json` and writes its version and SHA-256 to the manifest. It refuses any chart that is not format
+`tlh-preflop-chart` version 1, or that the app's chart reader rejects, and then leaves both files
+unchanged. When the copied chart differs from the old one, `npm test` fails on purpose until you
+review the change: update the pinned SHA-256 in `src/core/chart/full-ring.manifest.test.ts` and
+regenerate `src/core/chart/full-ring.expected.tsv` from TLH Trainer.
 
 `classifyPriorAction` in `src/core/prior-action/prior-action.ts` gives the situation of the actions
 before the learner by TLH Trainer's `situationOf` rules. `src/core/prior-action/situation-parity.tsv`

@@ -125,8 +125,12 @@ it('parseChart rejects a wrong format, version or reference size', () => {
 it('parseChart lists every malformed grid and cell problem', () => {
   const raw = syntheticChart();
   setRow(findSpot(raw, 'UTG', 'unopened'), 0, `R* F*/F X ${'F '.repeat(10)}`);
-  setRow(findSpot(raw, 'MP', 'raise'), 5, 'F '.repeat(12));
-  findSpot(raw, 'HJ', 'limpers').grid = Array.from({ length: 12 }, () => ALL_FOLD_ROW);
+  // Rows the row-count checks skip hold an invalid X, so a broken skip would add a cell problem.
+  setRow(findSpot(raw, 'MP', 'raise'), 5, `X ${'F '.repeat(11)}`);
+  findSpot(raw, 'HJ', 'limpers').grid = [
+    `X ${ALL_FOLD_ROW}`,
+    ...Array.from({ length: 11 }, () => ALL_FOLD_ROW),
+  ];
   let thrown: unknown;
   try {
     parseChart(raw);

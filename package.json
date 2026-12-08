@@ -18,7 +18,8 @@
     "test:slow": "SLOW_TESTS=1 vitest run --passWithNoTests",
     "test:tooling": "TOOLING_TESTS=1 vitest run",
     "e2e": "playwright test",
-    "e2e:slow": "SLOW_TESTS=1 playwright test --pass-with-no-tests"
+    "e2e:slow": "SLOW_TESTS=1 playwright test --pass-with-no-tests",
+    "chart:refresh": "node --import ./tools/chart/resolve-ts.js tools/chart/refresh.ts"
   },
   "dependencies": {
     "react": "19.3.1",
