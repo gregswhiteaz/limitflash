@@ -1,7 +1,7 @@
 ---
 id: TASK-6.9
 title: Keep card and feedback motion short and off when I ask for reduced motion
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
@@ -16,6 +16,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-108
 parent_task_id: TASK-6
 priority: medium
 type: feature
@@ -77,3 +78,9 @@ Autopilot: Q-1, Q-2 auto-accepted (recommended), see doit/TASK-6.9/qa.md.
 
 Build: 150ms opacity fade on hole cards and feedback under prefers-reduced-motion: no-preference; motion check in the shared sweep loop, drill motion test and probe; axe waits for animations; README. Gate PASS.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added a 150 ms opacity fade on hole cards and feedback, only under prefers-reduced-motion: no-preference. Added e2e helpers expectOnlyDrillMotion and finishAnimations, made axe wait for animations, and added a motion check on every swept screen plus a drill motion test and probe. Updated README. Verified: judge r1 passed 6/6 (Chromium and WebKit holdouts), CI green on Linux. Review r1 had 2 MINOR and 1 NIT (201 lines vs 170 budget), not fixed. Assumptions A-1 to A-3 to review. No follow-ups.
+<!-- SECTION:FINAL_SUMMARY:END -->
