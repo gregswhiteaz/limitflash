@@ -1,0 +1,72 @@
+{
+ "round": 1,
+ "test_suite": {
+  "command": "npm test",
+  "result": "PASS",
+  "passed": 828,
+  "failed": 0,
+  "notes": "186 files; coverage 99.58% lines"
+ },
+ "end_to_end": {
+  "command": "unit-level: dealAdvancedCard over all re-raise and re-raise-not-mine spots (UI lesson 6 not driven; it calls dealAdvancedCard per spec)",
+  "result": "PASS",
+  "expected": "re-raise hands only from source raise cells",
+  "actual": "holdout passed for all 9 seats"
+ },
+ "integrity": {
+  "result": "PASS",
+  "notes": "test-integrity TASK-5.11 clean (rc 0). TASK-5.3 reports 'new skip marker in e2e/deployed.spec.ts (1 -> 2)'; this task does not touch e2e/ (git diff empty), so it comes from earlier work, not this change. The product diff has no special-casing."
+ },
+ "items": [
+  {
+   "spec": "SPEC-01",
+   "result": "PASS",
+   "evidence": "Acceptance test passes in full npm test (828 pass); holdout (different seeds, 6000 deals per re-raise spot, all 9 seats incl. SB) every hand raises in the seat's unopened spot -> PASS"
+  },
+  {
+   "spec": "SPEC-02",
+   "result": "PASS",
+   "evidence": "Holdout BB re-raise 6000 deals, every hand raises in BB limpers; all 18 reachable classes appear -> PASS"
+  },
+  {
+   "spec": "SPEC-03",
+   "result": "PASS",
+   "evidence": "Holdout UTG: 72o never dealt, dealt set equals the 20 raising classes -> PASS"
+  },
+  {
+   "spec": "SPEC-04",
+   "result": "PASS",
+   "evidence": "reRaiseHands equals chart raise cells in HAND_CLASSES order for every seat (holdout); unit test passes"
+  },
+  {
+   "spec": "SPEC-05",
+   "result": "PASS",
+   "evidence": "Re-pinned TASK-5.3 draw-order test passes; holdout: re-raise-not-mine still deals >50 hands outside UTG's raising set"
+  },
+  {
+   "spec": "SPEC-06",
+   "result": "PASS",
+   "evidence": "Uniformity unit test passes in the full suite"
+  },
+  {
+   "spec": "SPEC-07",
+   "result": "PASS",
+   "evidence": "lint (prettier) clean, typecheck clean, npm test 186 files / 828 tests pass, coverage 99.58% lines; README sentence present; no network added in diff"
+  },
+  {
+   "spec": "SPEC-08",
+   "result": "PASS",
+   "evidence": "Diff touches no e2e/ or ui files; builder gate ran npm run e2e with exit 0. I did not re-run e2e myself."
+  }
+ ],
+ "findings": [
+  {
+   "id": "J-1-01",
+   "severity": "LOW",
+   "spec": "SPEC-08",
+   "expected_vs_actual": "TASK-5.3 test-integrity fails on e2e/deployed.spec.ts skip count 1->2, unrelated to this branch",
+   "fix": "None needed for this task; track separately if wanted."
+  }
+ ],
+ "summary": "All items pass; holdout confirms the specified behaviour. CI runs were still in progress when I checked."
+}

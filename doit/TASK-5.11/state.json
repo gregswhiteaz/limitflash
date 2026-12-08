@@ -5,13 +5,22 @@
   "base_commit": "054698b62c6bf9a4d6f97a977f9ded3224023c24",
   "started": "2026-12-07T23:52:39",
   "review_round": 1,
-  "judge_round": 0,
+  "judge_round": 1,
   "sendbacks": 0,
   "gate_runs": 2,
   "questions": 0,
   "assumptions": 0,
   "escalations": 0,
-  "item_failures": {},
+  "item_failures": {
+    "SPEC-01": 0,
+    "SPEC-02": 0,
+    "SPEC-03": 0,
+    "SPEC-04": 0,
+    "SPEC-05": 0,
+    "SPEC-06": 0,
+    "SPEC-07": 0,
+    "SPEC-08": 0
+  },
   "locked_tests": {
     "src/core/deal/advanced-card.reachable.test.ts": "a5794ccc346212d09694c2b99528ef7966d73f2ee5251dd921268d422160cd85"
   },
@@ -1167,5 +1176,8 @@
   "spec_sha256": "1f9daceddf45a5f30dd08dfe7920b5b0d11a01c658d110d2fa5f4d8e8b842b2f",
   "review_findings": {
     "1": 0
+  },
+  "judge_results": {
+    "1": "PASS"
   }
 }
