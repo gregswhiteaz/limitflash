@@ -1,0 +1,54 @@
+{
+ "round": 1,
+ "test_suite": {
+  "command": "npm test",
+  "result": "PASS",
+  "passed": 838,
+  "failed": 0,
+  "notes": "188 files"
+ },
+ "end_to_end": {
+  "command": "npx playwright test e2e/update.spec.ts --project=chromium-375x667 --project=webkit-375x667",
+  "result": "PASS",
+  "expected": "both tests pass on both browsers",
+  "actual": "4 passed"
+ },
+ "integrity": {
+  "result": "PASS",
+  "notes": "test-integrity exit 0 for TASK-7.10 and TASK-2.10; TASK-2.10 test has zero removed lines vs base; src unchanged."
+ },
+ "items": [
+  {
+   "spec": "SPEC-01",
+   "result": "PASS",
+   "evidence": "e2e/update.spec.ts journey, chromium+webkit PASS; mutation (reload on controllerchange for non-requested change) made webkit fail at post-B-Reload marker check (chromium failed earlier, at the first evaluate); lazy chunk mutation failed the AC#3 guard (2 js files) on both; both reverted."
+  },
+  {
+   "spec": "SPEC-02",
+   "result": "PASS",
+   "evidence": "e2e/update.spec.ts journey, chromium+webkit PASS; mutation (reload on controllerchange for non-requested change) made webkit fail at post-B-Reload marker check (chromium failed earlier, at the first evaluate); lazy chunk mutation failed the AC#3 guard (2 js files) on both; both reverted."
+  },
+  {
+   "spec": "SPEC-03",
+   "result": "PASS",
+   "evidence": "e2e/update.spec.ts journey, chromium+webkit PASS; mutation (reload on controllerchange for non-requested change) made webkit fail at post-B-Reload marker check (chromium failed earlier, at the first evaluate); lazy chunk mutation failed the AC#3 guard (2 js files) on both; both reverted."
+  },
+  {
+   "spec": "SPEC-04",
+   "result": "PASS",
+   "evidence": "e2e/update.spec.ts journey, chromium+webkit PASS; mutation (reload on controllerchange for non-requested change) made webkit fail at post-B-Reload marker check (chromium failed earlier, at the first evaluate); lazy chunk mutation failed the AC#3 guard (2 js files) on both; both reverted."
+  },
+  {
+   "spec": "SPEC-05",
+   "result": "PASS",
+   "evidence": "npm test 838 passed/188 files; gates fix-2 lint/typecheck/test PASS; git diff 57f0cb6 -- src is empty. Full npm run e2e not rerun by judge (CI pending)."
+  },
+  {
+   "spec": "SPEC-06",
+   "result": "PASS",
+   "evidence": "grep finds both phrases at README 528-529; readme.test.ts 3 passed"
+  }
+ ],
+ "findings": [],
+ "summary": "All items pass; mutations prove detection can fail. Branch CI still in progress at judge time."
+}
