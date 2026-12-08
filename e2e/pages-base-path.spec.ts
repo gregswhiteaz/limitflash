@@ -81,7 +81,10 @@ test('picking Basic drill under /limitflash/ deals a card, grades a pick and Bac
   await page.getByRole('button', { name: 'Premium' }).focus();
   await page.keyboard.press('Enter');
   await expect(page.getByRole('status')).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Continue' })).toBeVisible();
+  const continueButton = page.getByRole('button', { name: 'Continue' });
+  await expect(continueButton).toBeVisible();
+  // Wait until Feedback has focused Continue (its Enter handling is ready) before pressing Enter.
+  await expect(continueButton).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page.getByRole('status')).toHaveCount(0);
   await expect(page.getByRole('button')).toHaveText(['End deck', ...answers]);
