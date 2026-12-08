@@ -1,0 +1,7 @@
+{"reviewer":"code","round":2,
+ "rubric":[{"item":"round-1 MAJOR (duplicated markerAt evaluate) fixed","result":"pass"},
+ {"item":"TASK-6.13 entry still checks dealt cell text, hands, bottom <= 659 at 320 and 375","result":"pass"},
+ {"item":"no assertion or message lost (expect count 348)","result":"pass"},
+ {"item":"scope","result":"pass"},{"item":"concision","result":"pass"},{"item":"clarity","result":"pass"}],
+ "findings":[],
+ "summary":"The TASK-6.13 entry now calls markerAt(page, w, ['.chart-hand', '.chart-tier']). The inline evaluate is gone. markerAt does the same work as the removed code: it checks the dealt cell's parts and every hand's first part, and it returns the #app-root bottom. The 6.13 entry still asserts dealt, hands and bottom <= 659 (at 375 only) over [320, 375], with the same messages. Viewport restore is kept in try/finally. The expect( count is 348 on this branch and 338 on main, and the extra 10 are the new TASK-6.14 assertions."}
