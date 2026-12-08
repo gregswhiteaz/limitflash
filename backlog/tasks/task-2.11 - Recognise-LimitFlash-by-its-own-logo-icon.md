@@ -1,11 +1,11 @@
 ---
 id: TASK-2.11
 title: Recognise LimitFlash by its own logo icon
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T04:24:00Z'
+updated_date: '2026-12-08T04:35:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -16,6 +16,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-99
 parent_task_id: TASK-2
 priority: medium
 type: feature
@@ -44,22 +45,22 @@ Plan key: E02-S10 · Dream: limit-flash
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 Given the LimitFlash logo, When the user reviews it beside the TLH Trainer logo, Then the user signs off that it is a LimitFlash variant of the TLH Trainer logo (sign-off recorded in this story) [REQ-050.3]
-- [ ] #2 Given the production build, When the icon files are checked, Then icons generated from the LimitFlash logo exist at 180, 192 and 512 px plus a maskable 512 px icon, each at its exact size [REQ-055.1]
-- [ ] #3 Given the production build, When the manifest is read, Then its icons are the logo icons at 192 and 512 px plus the 512 px icon with purpose "maskable", and index.html's Apple touch icon is the 180 px logo icon [REQ-055.1, REQ-050.3]
-- [ ] #4 Given the production build, When the icon files are listed, Then none of the "LF" placeholder icons remains [REQ-050.3]
+- [x] #2 Given the production build, When the icon files are checked, Then icons generated from the LimitFlash logo exist at 180, 192 and 512 px plus a maskable 512 px icon, each at its exact size [REQ-055.1]
+- [x] #3 Given the production build, When the manifest is read, Then its icons are the logo icons at 192 and 512 px plus the 512 px icon with purpose "maskable", and index.html's Apple touch icon is the 180 px logo icon [REQ-055.1, REQ-050.3]
+- [x] #4 Given the production build, When the icon files are listed, Then none of the "LF" placeholder icons remains [REQ-050.3]
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Logo source file is committed under src/assets with the generator that produces the icon sizes
-- [ ] #2 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
-- [ ] #3 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
-- [ ] #4 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
-- [ ] #5 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
-- [ ] #6 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
-- [ ] #7 No new request to another origin is added [REQ-049.1]
-- [ ] #8 README or docs updated when a command, setting or behaviour visible to the user changes
-- [ ] #9 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+- [x] #1 Logo source file is committed under src/assets with the generator that produces the icon sizes
+- [x] #2 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [x] #3 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [x] #4 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [x] #5 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [x] #6 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [x] #7 No new request to another origin is added [REQ-049.1]
+- [x] #8 README or docs updated when a command, setting or behaviour visible to the user changes
+- [x] #9 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -83,3 +84,9 @@ Build: limitflash-logo.jpg (option A) from make-logo.ts; TLH icon pipeline porte
 
 AC#1: user signed off on the logo artwork 2026-12-07 ("Totally sign off on the artwork, great job") after viewing preview/compare.png; recorded in doit/TASK-2.11/qa.md.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Replaced the LF placeholder icons with icons generated from a new LimitFlash logo (TLH emblem, LIMIT/FLASH wordmark, gold bolt) committed at src/assets/limitflash-logo.jpg. Build now emits 180, 192, 512 and maskable 512 PNGs; manifest lists 192, 512 and maskable 512; apple-touch is the 180 px icon. Verified: pixel checks against the logo, maskable safe zone (r=194.7 of 204.8), fail-closed on bad logo, e2e offline/update/privacy; judge PASS 13/13; CI and Tooling green. User signed off the artwork 2026-12-07. Review assumptions A-1..A-6 (jpeg-js 0.4.4 devDependency; locked TASK-2.3 test re-pinned). make-logo.ts is a one-off with no automated test. No follow-ups.
+<!-- SECTION:FINAL_SUMMARY:END -->
