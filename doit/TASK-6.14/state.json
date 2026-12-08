@@ -4,7 +4,7 @@
   "branch": "doit/TASK-6.14",
   "base_commit": "b15e768be625c7fcdce990f1c4a09cb221b7aa75",
   "started": "2026-12-07T17:27:53",
-  "review_round": 0,
+  "review_round": 1,
   "judge_round": 0,
   "sendbacks": 0,
   "gate_runs": 2,
@@ -1107,7 +1107,25 @@
       "skips": 0
     }
   },
-  "history": [],
+  "history": [
+    {
+      "t": "2026-12-07T17:40:49",
+      "event": "unlock",
+      "file": "e2e/layout-sweep.spec.ts",
+      "reason": "TASK-6.14 review r1 MAJOR: TASK-6.13 entry reuses markerAt helper instead of duplicated inline evaluate; same assertions and messages kept"
+    }
+  ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-6.14",
-  "spec_sha256": "4082527c7aee39064e5fc10fa94eb6f08149051c538a507866e41e9562fe9180"
+  "spec_sha256": "4082527c7aee39064e5fc10fa94eb6f08149051c538a507866e41e9562fe9180",
+  "review_findings": {
+    "1": 1
+  },
+  "brief_history": {
+    "e2e/layout-sweep.spec.ts:duplicate-unclear-logic-in-6.13-entry": [
+      "review r1"
+    ]
+  },
+  "relock_pending": [
+    "e2e/layout-sweep.spec.ts"
+  ]
 }

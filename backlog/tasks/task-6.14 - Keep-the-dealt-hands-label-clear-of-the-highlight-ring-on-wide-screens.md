@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-08T00:17:00Z'
-updated_date: '2026-12-08T00:34:00Z'
+updated_date: '2026-12-08T00:40:00Z'
 labels:
   - follow-up
   - dream-limit-flash
@@ -44,4 +44,6 @@ Full spec: doit/TASK-6.14/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Autopilot: Q-1 auto-accepted (recommended B), see doit/TASK-6.14/qa.md.
+
+Build: Basic compact marker = bars at every width; Advanced marked cell padding 5px 0 + F-1 space savings; TASK-6.7/6.13 sweep entries re-pinned (nothing dropped); markerAt helper + two appended entries; README. Fit 375x667: Basic 622.4, Advanced 619.4. Gate PASS (218 lines vs 170, warning).
 <!-- SECTION:NOTES:END -->

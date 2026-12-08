@@ -792,6 +792,12 @@
       "event": "unlock",
       "file": "e2e/layout-sweep.spec.ts",
       "reason": "TASK-6.14 Q-1 (auto-accepted): Basic marker from 560px becomes bars (re-pin TASK-6.7 and TASK-6.13 entries; nothing dropped) + two appended entries"
+    },
+    {
+      "t": "2026-12-07T17:40:50",
+      "event": "unlock",
+      "file": "e2e/layout-sweep.spec.ts",
+      "reason": "TASK-6.14 review r1 MAJOR: TASK-6.13 entry reuses markerAt helper instead of duplicated inline evaluate; same assertions and messages kept"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-6.6",
@@ -825,6 +831,7 @@
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "src/ui/BasicDrill.feedback.test.tsx",
+    "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",

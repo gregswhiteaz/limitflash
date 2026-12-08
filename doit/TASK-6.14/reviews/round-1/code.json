@@ -1,0 +1,20 @@
+{"reviewer":"code","round":1,
+"rubric":[
+{"item":"CSS scoping (Basic bars all widths, Advanced padding + gap reclaim, base rule untouched, Chart screen unaffected)","result":"pass"},
+{"item":"Q-1 B re-pins keep every assertion","result":"pass"},
+{"item":"markerAt helper and two new entries correct (geometry, 169 cells, restore, <=659, greyscale)","result":"pass"},
+{"item":"test strength","result":"pass"},
+{"item":"Lean CI","result":"pass"},
+{"item":"scope","result":"pass"},
+{"item":"concision","result":"fail"},
+{"item":"clarity","result":"pass"}],
+"findings":[
+{"fingerprint":"e2e/layout-sweep.spec.ts:duplicate-unclear-logic-in-6.13-entry","severity":"MAJOR","file":"e2e/layout-sweep.spec.ts","line":2455,
+"issue":"The TASK-6.13 entry still carries an inline copy of the same page.evaluate (unclear(), real-cell check, all-169 loop, restore, bottom) that markerAt now provides, about 45 duplicated lines. This is also why the change is 218 lines against 170.",
+"evidence":"Lines 2455-2512 repeat markerAt (lines 537-607) with the same unclear body. The loop over [320, 375] there is markerAt(page, w, ['.chart-hand','.chart-tier']) with the dealt/hands/bottom fields renamed.",
+"fix":"Replace the inline evaluate in the 6.13 entry with markerAt(page, w, ['.chart-hand', '.chart-tier']), reading result.dealt, result.hands and result.bottom. Keep the existing assertion messages and the final data-hand check. That removes the duplicate and brings the diff back near budget."},
+{"fingerprint":"src/ui/app.css:basic-comment-split-across-rules","severity":"NIT","file":"src/ui/app.css","line":729,
+"issue":"The max-width:559px comment says 'bars rule below', but the bars rule now sits outside that media block and has its own comment, so the gap-shrink explanation is spread over two places.",
+"evidence":"Comment at 729-730 and 750-751.",
+"fix":"Optional: say 'the bars rule below applies at every width, but only below 560 px does the 8 px two-line row need its 10 px reclaimed' or leave as is."}],
+"summary":"The CSS is correct and scoped. The bars rule (specificity 0,3,1 or higher) overrides the unchanged base ring rule at every width, and Advanced padding and gap reclaim use .chart-grid-compact, which only ChartGrid compact (Advanced feedback) emits, so the Chart screen is untouched. The re-pins keep every assertion and match Q-1 B. The new entries check marker count, dealt-cell text, all 169 hands and the 659 fit, and the builder showed they fail on the old CSS. The one real issue is that the TASK-6.13 entry still inlines the logic that markerAt now holds. Reusing the helper removes about 45 lines. Lean CI holds: no new files or CI. Gates pass; the 218-line count is a warn only."}
