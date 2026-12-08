@@ -1,7 +1,7 @@
 ---
 id: TASK-6.8
 title: See Time's up and the chart answer when a card times out
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
@@ -17,6 +17,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-107
 parent_task_id: TASK-6
 priority: medium
 type: feature
@@ -81,3 +82,9 @@ Autopilot: Q-1, Q-2 auto-accepted (recommended), see doit/TASK-6.8/qa.md. TASK-1
 
 Build: Basic and Advanced feedback views accept TIME_OUT_ANSWER (answer line "Time's up", grade Wrong, chart answer/tier); TIME_OUT_GRADE, TIME_UP_TEXT; acceptance tests; README. Gate PASS.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Basic and Advanced feedback now accept TIME_OUT_ANSWER and show "Time's up", grade Wrong (never Major), and the chart answer/tier; reason and grid unchanged. New TIME_OUT_GRADE and TIME_UP_TEXT, acceptance tests, README paragraph. Verified: judge r1 PASS 7/7 (holdout: 235 Advanced combos, 169 Basic hands), review r1 2 NITs, branch CI green. Review assumptions A-1 (views accept the time-out, nothing calls it yet) and A-2 (buttons stay disabled). Limitation: no countdown exists, so the app cannot time out a card; TASK-10.4 owns the trigger, layout-sweep AC and passing TIME_OUT_GRADE.
+<!-- SECTION:FINAL_SUMMARY:END -->
