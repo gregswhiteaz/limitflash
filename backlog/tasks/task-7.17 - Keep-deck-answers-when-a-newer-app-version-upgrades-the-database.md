@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-08T08:17:00Z'
-updated_date: '2026-12-08T10:08:00Z'
+updated_date: '2026-12-08T10:16:00Z'
 labels:
   - dream-limit-flash
   - follow-up
@@ -25,8 +25,8 @@ Follow-up from TASK-7.10 Q-2 (spec codebase finding). If a new build raises the 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given a window mid-deck on build N and another window opens build N+1 with a higher IndexedDB version, When the old window answers its next card, Then the answer is not silently lost: it is saved, or the learner is told to reload before continuing
-- [ ] #2 Given the versionchange is simulated in a unit test, When deck-run records an answer after the close, Then the test fails if the write is only logged and dropped
+- [x] #1 Given a window mid-deck on build N and another window opens build N+1 with a higher IndexedDB version, When the old window answers its next card, Then the answer is not silently lost: it is saved, or the learner is told to reload before continuing
+- [x] #2 Given the versionchange is simulated in a unit test, When deck-run records an answer after the close, Then the test fails if the write is only logged and dropped
 <!-- AC:END -->
 
 ## Implementation Plan

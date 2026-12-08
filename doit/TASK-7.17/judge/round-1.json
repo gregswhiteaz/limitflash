@@ -1,0 +1,13 @@
+{"round":1,
+"test_suite":{"command":"npm test","result":"PASS","passed":850,"failed":0,"notes":"191 files; lint, prettier, typecheck clean"},
+"end_to_end":{"command":"own Playwright holdout against vite preview (chromium 375x667): answer 1 Basic card, second page opens limitflash at v3, observe first page","result":"PASS","expected":"notice 'LimitFlash was updated in another window', no feedback, answer count unchanged","actual":"notice shown with Reload, no status feedback, answers count 1 before and after; Reload then lands on 'Progress won't be saved on this device' because the DB is v3 and the build is v2 (the spec's documented edge case), so Resume deck re-deal could not be observed in a real browser; covered by unit/acceptance tests"},
+"integrity":{"result":"PASS","notes":"test-integrity rc=0; diff has no special-casing"},
+"items":[
+{"spec":"SPEC-01","result":"PASS","evidence":"npm test passes; superseded set only by versionchange, close() does not set it"},
+{"spec":"SPEC-02","result":"PASS","evidence":"test passes; with the deck-run guard removed it fails (mutation check), guard restored via git checkout"},
+{"spec":"SPEC-03","result":"PASS","evidence":"acceptance passes; holdout in a real browser shows the notice with Reload and unchanged storage"},
+{"spec":"SPEC-04","result":"PASS","evidence":"acceptance passes under npm test"},
+{"spec":"SPEC-05","result":"PASS","evidence":"sweep state run locally on chromium-375x667 and webkit-375x667: 2 passed"},
+{"spec":"SPEC-06","result":"PASS","evidence":"lint, typecheck, npm test pass locally; sweep state e2e passes locally; the full npm run e2e was not run by the judge and branch CI was still in progress when checked"}],
+"findings":[],
+"summary":"All items pass. Existing deck-drill 'rejected write is logged and deck goes on' test still passes, so non-takeover errors are unchanged. Full e2e depends on branch CI, which was in progress."}
