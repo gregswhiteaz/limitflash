@@ -1,10 +1,11 @@
 ---
 id: TASK-3.11
 title: Answer lesson practice cards without a countdown
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T06:02:00Z'
+updated_date: '2026-12-08T11:52:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -56,3 +57,19 @@ Plan key: E03-S10 · Dream: limit-flash
 - [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. jsdom acceptance: lesson 1 shows no timer; lesson 3 records all timedOut false (timer 3s, fake clock)
+2. One e2e: lesson 5 unanswered 5 s then answered; Basic drill then shows '3 s left'
+3. No product change
+
+Full spec: doit/TASK-3.11/spec.md
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Autopilot: no ask items (tests-only story).
+<!-- SECTION:NOTES:END -->
