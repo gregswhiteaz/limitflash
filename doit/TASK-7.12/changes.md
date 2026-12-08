@@ -10,7 +10,7 @@
 - `src/ui/AdvancedDrill.tsx` — `AdvancedDecks` exported; optional `filter` on `AdvancedDecks`/`AdvancedDeck` gives mode `focus`, `buildFocusDeck`, h1 "Focus drill" (D-1).
 - `src/ui/FocusDrill.tsx` — props `seeds`, `deckSize`, `resume`; Start mounts `AdvancedDecks` with the filter behind the discard gate; `FocusRun` removed.
 - `src/ui/ResumeDeck.tsx` — Focus decks resume in `FocusDrill`.
-- `src/ui/app.css` — `h1:has(+ .deck-progress)` bottom margin 4px, so the Focus deck card (progress line added) fits 375 x 667 within 625 px (worst case 611.4). Not in the spec's file list; needed for the fit requirement.
+- `src/ui/app.css` — `h1:has(+ .deck-progress)` bottom margin 4px; below 560 px a deck card's hole cards have margins 4px/12px and its table diagram a 12px top margin (fix F-1), so the Focus deck card with a two-line action line measures 595.4 px at 375 x 667 locally (was 611.4), headroom under the locked 625 px limit on CI's Linux fonts. Not in the spec's file list; needed for the fit requirement.
 - `src/core/deck/focus-deck.acceptance.test.ts` — new: SPEC-01, SPEC-02, SPEC-06.
 - `src/ui/focus-deck.acceptance.test.tsx` — new: SPEC-03, SPEC-04, SPEC-05, SPEC-07.
 - `src/core/focus/focus-filter.test.ts` — SPEC-08 units (`focusFilterFrom`, `focusDeckFilter`, `inSpotFilter`, Any/Any equals Advanced).

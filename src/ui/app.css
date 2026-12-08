@@ -400,6 +400,18 @@ h1:has(+ .deck-progress) {
   margin-bottom: 4px;
 }
 
+/* Below 560 px a deck card's hole cards sit closer to the progress line and the table, so the Focus deck card with
+   a two-line action line keeps headroom under its 625 px limit at 375 x 667 on Linux fonts too (TASK-7.12). */
+@media (max-width: 559px) {
+  .deck-progress ~ .hole-cards {
+    margin: 4px 0 12px;
+  }
+
+  .deck-progress ~ .table-diagram {
+    margin-top: 12px;
+  }
+}
+
 /* Deck summary (TASK-7.4): the figures, then the actions above the Wrong list so they need no scrolling. */
 .deck-summary {
   display: grid;
