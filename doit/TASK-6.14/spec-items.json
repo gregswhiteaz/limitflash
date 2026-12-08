@@ -3,30 +3,30 @@
     "id": "SPEC-01",
     "verifies": "AC#1",
     "verification": "acceptance `e2e/layout-sweep.spec.ts::Basic drill feedback tier grid at 560 px and wider, hand label clear of the marker passes the layout sweep`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-02",
     "verifies": "AC#2",
     "verification": "acceptance `e2e/layout-sweep.spec.ts::Advanced drill feedback chart grid, letter clear of the marker passes the layout sweep`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-03",
     "verifies": "AC#3",
     "verification": "acceptance `e2e/layout-sweep.spec.ts::Advanced drill feedback chart grid, letter clear of the marker passes the layout sweep`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-04",
     "verifies": "AC#1, AC#2, AC#3",
     "verification": "command `npx playwright test e2e/layout-sweep.spec.ts && npx vitest run src/ui/AdvancedDrill.chart.acceptance.test.tsx src/ui/palette.acceptance.test.tsx`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-05",
     "verifies": "AC#1, AC#2, AC#3",
     "verification": "command `npm test && npm run lint && npm run typecheck && npx playwright test`",
-    "status": "pending"
+    "status": "pass"
   }
 ]

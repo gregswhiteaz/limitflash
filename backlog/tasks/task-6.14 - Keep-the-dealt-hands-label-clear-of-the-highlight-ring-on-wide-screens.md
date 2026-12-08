@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-08T00:17:00Z'
-updated_date: '2026-12-08T00:40:00Z'
+updated_date: '2026-12-08T00:53:00Z'
 labels:
   - follow-up
   - dream-limit-flash
@@ -25,9 +25,9 @@ Found while specifying TASK-6.13 (measured): from 560 px wide (e.g. 1280) the co
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given Basic feedback at 560 and 1280 px wide, When the dealt hand's cell is inspected, Then the hand-class text box does not intersect the highlight marker and is fully inside the cell
-- [ ] #2 Given Advanced feedback with the compact chart grid at 375, 560 and 1280 px, When the dealt hand's cell is inspected, Then its label does not intersect the highlight marker, or the story records with a measurement that it never did
-- [ ] #3 Given both feedback screens at 375x667, When the marker change is applied, Then each still fits (#app-root bottom <= 659) and only the dealt cell carries a visible non-colour marker
+- [x] #1 Given Basic feedback at 560 and 1280 px wide, When the dealt hand's cell is inspected, Then the hand-class text box does not intersect the highlight marker and is fully inside the cell
+- [x] #2 Given Advanced feedback with the compact chart grid at 375, 560 and 1280 px, When the dealt hand's cell is inspected, Then its label does not intersect the highlight marker, or the story records with a measurement that it never did
+- [x] #3 Given both feedback screens at 375x667, When the marker change is applied, Then each still fits (#app-root bottom <= 659) and only the dealt cell carries a visible non-colour marker
 <!-- AC:END -->
 
 ## Implementation Plan
