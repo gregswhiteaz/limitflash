@@ -1167,7 +1167,14 @@
       "skips": 0
     }
   },
-  "history": [],
+  "history": [
+    {
+      "t": "2026-12-07T21:48:11",
+      "event": "unlock",
+      "file": "e2e/layout-sweep.spec.ts",
+      "reason": "TASK-2.12: additive only (route-driven touch-target tests, BB limpers Check/Raise state, guard test); no assertion changed"
+    }
+  ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-2.10",
   "spec_sha256": "6603e2643e35ad4c227fc1ead1f19c19cb0fa7948f68709da6be26c21ec9c108",
   "review_findings": {
@@ -1176,5 +1183,8 @@
   "judge_results": {
     "1": "PASS"
   },
-  "doc_id": "doc-98"
+  "doc_id": "doc-98",
+  "relock_pending": [
+    "e2e/layout-sweep.spec.ts"
+  ]
 }

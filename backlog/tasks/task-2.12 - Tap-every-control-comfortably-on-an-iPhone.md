@@ -1,10 +1,11 @@
 ---
 id: TASK-2.12
 title: Tap every control comfortably on an iPhone
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T06:02:00Z'
+updated_date: '2026-12-08T04:48:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -58,3 +59,20 @@ Plan key: E02-S12 · Dream: limit-flash
 - [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. e2e/support/layout.ts: routeScreens + expectTouchTargetsOnScreens (expectTouchTargets returns its count)
+2. Sweep: route-driven test over real ROUTES at 375x667 (AC#1); stub-table fail test 'Tiny stub' 40x40 (AC#2); stub-table visit test (AC#3)
+3. New state 'Advanced drill BB limpers card, Check and Raise' + guard test listing AC#4 states
+4. README sentence
+
+Full spec: doit/TASK-2.12/spec.md
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Autopilot: no ask items. A-1 keeps the TASK-8.2 chart-cell exemption (still pending user decision).
+<!-- SECTION:NOTES:END -->

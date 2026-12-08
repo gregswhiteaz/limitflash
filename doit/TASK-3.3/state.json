@@ -835,6 +835,12 @@
       "event": "unlock",
       "file": "e2e/layout-sweep.spec.ts",
       "reason": "TASK-6.14 review r1 MAJOR: TASK-6.13 entry reuses markerAt helper instead of duplicated inline evaluate; same assertions and messages kept"
+    },
+    {
+      "t": "2026-12-07T21:48:11",
+      "event": "unlock",
+      "file": "e2e/layout-sweep.spec.ts",
+      "reason": "TASK-2.12: additive only (route-driven touch-target tests, BB limpers Check/Raise state, guard test); no assertion changed"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-3.3",
@@ -848,6 +854,7 @@
   "doc_id": "doc-49",
   "relock_pending": [
     "e2e/lesson-tick.spec.ts",
+    "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",

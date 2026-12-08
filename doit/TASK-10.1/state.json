@@ -1146,6 +1146,12 @@
       "event": "unlock",
       "file": "src/ui/FocusDrill.drill.acceptance.test.tsx",
       "reason": "TASK-7.12 Q-8 (auto-accepted): Focus answers now use real deck ids deck-<startedAt>-<seed>; regex re-pinned and a deck-record id equality check added; nothing dropped"
+    },
+    {
+      "t": "2026-12-07T21:48:11",
+      "event": "unlock",
+      "file": "e2e/layout-sweep.spec.ts",
+      "reason": "TASK-2.12: additive only (route-driven touch-target tests, BB limpers Check/Raise state, guard test); no assertion changed"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-10.1",
@@ -1158,6 +1164,7 @@
   },
   "doc_id": "doc-96",
   "relock_pending": [
-    "src/ui/FocusDrill.drill.acceptance.test.tsx"
+    "src/ui/FocusDrill.drill.acceptance.test.tsx",
+    "e2e/layout-sweep.spec.ts"
   ]
 }

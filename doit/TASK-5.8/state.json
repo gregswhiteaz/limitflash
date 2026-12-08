@@ -729,6 +729,12 @@
       "event": "unlock",
       "file": "src/ui/AdvancedDrill.test.tsx",
       "reason": "TASK-10.7 Q-2..Q-10 (auto-accepted): Home gains Focus drill entry after Advanced drill; re-pin, no assertion dropped"
+    },
+    {
+      "t": "2026-12-07T21:48:12",
+      "event": "unlock",
+      "file": "e2e/layout-sweep.spec.ts",
+      "reason": "TASK-2.12: additive only (route-driven touch-target tests, BB limpers Check/Raise state, guard test); no assertion changed"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-5.8",
@@ -790,6 +796,7 @@
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/smoke.spec.ts",
-    "src/ui/AdvancedDrill.test.tsx"
+    "src/ui/AdvancedDrill.test.tsx",
+    "e2e/layout-sweep.spec.ts"
   ]
 }
