@@ -1,7 +1,7 @@
 ---
 id: TASK-9.12
 title: Reset my progress to a fresh start
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
@@ -24,6 +24,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-120
 parent_task_id: TASK-9
 priority: medium
 type: feature
@@ -91,3 +92,9 @@ Autopilot: Q-1..Q-3 auto-accepted (recommended), see doit/TASK-9.12/qa.md.
 
 Build: AppStorage.resetProgress (one-transaction clear, reload; null if superseded; failure re-throws, no store switch); shared ResetConfirmation (TASK-2.7 DOM); Settings Reset progress + in-place confirmation, failure alert, Home on success; StorageGate remount key; Q-3 re-pins; jsdom + one e2e + two sweep states; README. Gate PASS.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added Settings > Reset progress with an in-place confirmation. AppStorage.resetProgress() clears all progress stores in one strict-durability transaction, keeps settings, reloads, and StorageGate remounts the session providers; a failure deletes nothing and shows an alert. Shared ResetConfirmation with the TASK-2.7 flow. Verified: judge r1 PASS 12/12 (Chromium and WebKit holdout with seeded history), review r1 no blockers, CI green. Assumptions to review: A-1..A-5, notably A-4 single window (a second open window can write stale best rank back). Risk: change is 902 lines vs 750 budget, mostly tests.
+<!-- SECTION:FINAL_SUMMARY:END -->
