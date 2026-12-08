@@ -726,8 +726,8 @@ button:disabled {
   }
 }
 
-/* The learner's hand below 560 px (TASK-6.13 Q-1): bars above and below the 8 px text, not a ring over it. Its row
-   grows 10 px, so the gaps above the grid shrink by as much, and the tallest Basic feedback stays its old height. */
+/* The learner's hand below 560 px (TASK-6.13 Q-1): its row grows 10 px (bars rule below), so the gaps above the grid
+   shrink by as much, and the tallest Basic feedback stays its old height. */
 @media (max-width: 559px) {
   .feedback:has(+ .chart-grid-tiers-compact) {
     gap: 6px;
@@ -741,14 +741,16 @@ button:disabled {
     margin-bottom: 0;
     line-height: 16px;
   }
+}
 
-  .chart-grid.chart-grid-tiers-compact td[data-highlight] {
-    padding: 5px 0;
-    outline: none;
-    box-shadow:
-      inset 0 3px 0 var(--ink-dark),
-      inset 0 -3px 0 var(--ink-dark);
-  }
+/* The learner's hand at every width (TASK-6.13 Q-1, TASK-6.14): bars above and below its text, not a ring over it,
+   since a 3 px ring overlaps the one-line text from 560 px too. */
+.chart-grid.chart-grid-tiers-compact td[data-highlight] {
+  padding: 5px 0;
+  outline: none;
+  box-shadow:
+    inset 0 3px 0 var(--ink-dark),
+    inset 0 -3px 0 var(--ink-dark);
 }
 
 .chart-view-toggle {
@@ -827,20 +829,31 @@ button:disabled {
   outline-offset: -3px;
 }
 
-/* Advanced feedback grid (TASK-6.4 A-2): letters only, 13 px rows, so the feedback fits 375 × 667. */
+/* Advanced feedback grid (TASK-6.4 A-2): letters only, 13 px rows, so the feedback fits 375 × 667. The learner's
+   cell is padded so its letter clears the 3 px ring (TASK-6.14); that row grows 10 px, so the gaps above the grid
+   shrink by more than that. */
+.feedback:has(+ .chart-grid-compact) {
+  gap: 6px;
+}
+
 .chart-grid-compact {
-  margin-top: 4px;
+  margin-top: 0;
   font-size: 0.75rem;
 }
 
 .chart-grid-compact caption {
-  margin-bottom: 2px;
+  margin-bottom: 0;
+  line-height: 16px;
 }
 
 .chart-grid-compact th,
 .chart-grid-compact td {
   padding: 0;
   line-height: 13px;
+}
+
+.chart-grid.chart-grid-compact td[data-highlight] {
+  padding: 5px 0;
 }
 
 /* Progress (TASK-9.1): cells wrap, so the table fits 320 px. */
