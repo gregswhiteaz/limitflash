@@ -1,7 +1,7 @@
 ---
 id: TASK-7.10
 title: Keep my deck running when an app update arrives
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
@@ -17,6 +17,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-109
 parent_task_id: TASK-7
 priority: medium
 type: feature
@@ -79,3 +80,9 @@ Autopilot: Q-1..Q-3 auto-accepted (recommended), see doit/TASK-7.10/qa.md. Follo
 
 Build: mid-deck update journey appended to e2e/update.spec.ts with single-bundle guard (proven to fail on a lazy chunk); README sentence; no src change. Gate PASS.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+No src change: the app already met all three ACs. Appended one e2e journey to e2e/update.spec.ts (mid-deck window survives update and another window's Reload, finishes on build N, Home offers update, all routes load clean), a single-bundle guard (catches code splitting), and a README sentence. Verified: judge r1 6/6, mutation checks fail as expected, CI green. Review assumptions A-1..A-4. Follow-up: TASK-7.17 (DB version bump in N+1 would drop mid-deck answer writes).
+<!-- SECTION:FINAL_SUMMARY:END -->
