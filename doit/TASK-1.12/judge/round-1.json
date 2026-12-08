@@ -1,0 +1,14 @@
+{"round":1,
+"test_suite":{"command":"npm test && npm run test:tooling","result":"PASS","passed":945,"failed":0,"notes":"npm test 904 passed (206 files); tooling 41 passed (11 files)"},
+"end_to_end":{"command":"npm run chart:refresh -- <tlh> in a temp project copy with stale chart","result":"PASS","expected":"exit 0, byte copy, manifest v1 + new SHA, checksum test passes","actual":"exit 0, cmp equal, manifest sha 985159dc..., v1, no tmp files, manifest test 2 passed; real repo git status clean"},
+"integrity":{"result":"PASS","notes":"test-integrity rc=0; diff has no special-casing"},
+"items":[
+{"spec":"SPEC-01","result":"PASS","evidence":"temp copy refresh exit 0, byte-equal, manifest correct, checksum test passes"},
+{"spec":"SPEC-02","result":"PASS","evidence":"wrong format: exit 1, message names format, unchanged hash of chart dir"},
+{"spec":"SPEC-03","result":"PASS","evidence":"version 2: exit 1, names version 1, unchanged"},
+{"spec":"SPEC-04","result":"PASS","evidence":"no arg exit 2; tooling test covers missing file and bad JSON"},
+{"spec":"SPEC-05","result":"PASS","evidence":"test passes; removing either skip return in a temp copy makes it fail"},
+{"spec":"SPEC-06","result":"PASS","evidence":"docs acceptance test passes in full npm test"},
+{"spec":"SPEC-07","result":"PASS","evidence":"npm test and tooling pass; real chart untouched (git status clean)"}],
+"findings":[],
+"summary":"All items pass; real chart files untouched. Branch CI runs were still in progress at check time."}

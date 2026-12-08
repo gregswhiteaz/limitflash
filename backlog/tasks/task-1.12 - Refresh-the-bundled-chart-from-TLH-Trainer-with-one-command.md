@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T13:29:00Z'
+updated_date: '2026-12-08T13:39:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -42,23 +42,23 @@ Plan key: E01-S11 · Dream: limit-flash
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given a temp copy of TLH Trainer whose full-ring chart is format `tlh-preflop-chart` version 1, When `npm run chart:refresh -- <path>` runs, Then the bundled chart becomes a byte-for-byte copy, the manifest records version 1 and the new SHA-256, and the checksum test passes [REQ-056.1]
-- [ ] #2 Given a source chart whose format is not `tlh-preflop-chart`, When the command runs, Then it exits non-zero with a message naming the expected format and the bundled chart and manifest are unchanged [REQ-056.2]
-- [ ] #3 Given a source chart of format `tlh-preflop-chart` version 2, When the command runs, Then it exits non-zero with a message naming the expected version 1 and the bundled chart and manifest are unchanged [REQ-056.2]
-- [ ] #4 Given a chart whose 12-token MP raise row and one row of a 12-row HJ limpers grid each contain an invalid token X, When parseChart runs, Then it reports exactly the row-count problems for those rows and no token problem for their cells (the skip rule from TASK-1.2 SPEC-11 is pinned)
+- [x] #1 Given a temp copy of TLH Trainer whose full-ring chart is format `tlh-preflop-chart` version 1, When `npm run chart:refresh -- <path>` runs, Then the bundled chart becomes a byte-for-byte copy, the manifest records version 1 and the new SHA-256, and the checksum test passes [REQ-056.1]
+- [x] #2 Given a source chart whose format is not `tlh-preflop-chart`, When the command runs, Then it exits non-zero with a message naming the expected format and the bundled chart and manifest are unchanged [REQ-056.2]
+- [x] #3 Given a source chart of format `tlh-preflop-chart` version 2, When the command runs, Then it exits non-zero with a message naming the expected version 1 and the bundled chart and manifest are unchanged [REQ-056.2]
+- [x] #4 Given a chart whose 12-token MP raise row and one row of a 12-row HJ limpers grid each contain an invalid token X, When parseChart runs, Then it reports exactly the row-count problems for those rows and no token problem for their cells (the skip rule from TASK-1.2 SPEC-11 is pinned)
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 README documents `npm run chart:refresh -- <path>`
-- [ ] #2 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
-- [ ] #3 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
-- [ ] #4 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
-- [ ] #5 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
-- [ ] #6 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
-- [ ] #7 No new request to another origin is added [REQ-049.1]
-- [ ] #8 README or docs updated when a command, setting or behaviour visible to the user changes
-- [ ] #9 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+- [x] #1 README documents `npm run chart:refresh -- <path>`
+- [x] #2 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [x] #3 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [x] #4 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [x] #5 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [x] #6 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [x] #7 No new request to another origin is added [REQ-049.1]
+- [x] #8 README or docs updated when a command, setting or behaviour visible to the user changes
+- [x] #9 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
 
 ## Implementation Plan
