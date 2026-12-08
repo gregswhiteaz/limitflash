@@ -1,11 +1,11 @@
 ---
 id: TASK-3.10
 title: Open the Focus drill without doing any lesson
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T06:46:00Z'
+updated_date: '2026-12-08T06:51:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -17,6 +17,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-104
 parent_task_id: TASK-3
 priority: medium
 type: feature
@@ -74,3 +75,9 @@ Build: independent Focus REQ-014.1 test appended to e2e/drills-without-lessons.s
 
 Judge noted test-integrity TASK-3.9 flags a 2nd env-gated skip in e2e/deployed.spec.ts; that came from TASK-2.8's build (73aabc9, test.skip(!DEPLOYED_URL)), not this story.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added one independent e2e test (Chromium + WebKit) to e2e/drills-without-lessons.spec.ts pinning REQ-014.1 for Focus: on a fresh install Focus drill opens from Home with no lesson gate, all level-1/Any choices and Start are enabled, and a Late + Level 1 card can be dealt and answered. Test-only, no production change. Verified: lint, typecheck, npm test, npm run e2e pass; judge r1 PASS; holdout lesson gates make the test fail. Assumptions to review: A-1 (levels 2-6 not asserted, so it stays green after TASK-10.6), A-2, A-3. Risks: none; the file is locked by TASK-3.9 (Q-1 auto-accepted).
+<!-- SECTION:FINAL_SUMMARY:END -->
