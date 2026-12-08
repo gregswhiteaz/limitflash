@@ -493,9 +493,13 @@ styles or scripts; `e2e/privacy.spec.ts` and the CSP check in `e2e/deployed.spec
 Offline: the production build includes a service worker, `sw.js`, written by
 `tools/pwa/precache-plugin.ts`. On the first visit it caches every built file (HTML, scripts with the
 bundled chart, styles, manifest and icons), so the app opens and runs with no network afterwards. It
-is scoped to `/limitflash/`, so open the URL with the trailing slash. A new deploy is picked up on the
-next launch after the one that downloads it, once every LimitFlash window has closed; it then
-replaces the old cache. `npm run dev` registers no worker; try offline on `npm run preview` (visit,
+is scoped to `/limitflash/`, so open the URL with the trailing slash. When a new deploy has
+downloaded, Home shows "Update available" with a Reload button. Reload switches only that window to
+the new version; other windows, and a deck in progress, are never reloaded. Otherwise the new version
+starts at the next launch once every LimitFlash window has closed, and it then replaces the old cache.
+Stored progress is kept, and migrated when the new version's data format is newer. `npm run dev` registers no worker; try offline on `npm run preview` (visit,
 switch DevTools to Offline, reload). `npm run e2e` plays a Basic deck, an Advanced deck, lesson 1,
-the Chart and Progress with the network off. `npm run e2e:slow` checks that Home is interactive within 2 s
+the Chart and Progress with the network off, and `e2e/update.spec.ts` serves one build and then a
+newer one from test-only `vite preview` servers on ports 4175 (Chromium) and 4176 (WebKit), built into
+the git-ignored `dist-update/`. `npm run e2e:slow` checks that Home is interactive within 2 s
 of an offline launch.

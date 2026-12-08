@@ -34,7 +34,7 @@ function loadWorker({ addAllFails = false } = {}) {
     delete: vi.fn((name: string) => Promise.resolve(names.includes(name))),
   };
   const claim = vi.fn(() => Promise.resolve());
-  const skipWaiting = vi.fn();
+  const skipWaiting = vi.fn(() => Promise.resolve());
   const fetch = vi.fn(() => Promise.resolve('network'));
   const self = {
     registration: { scope: `${ORIGIN}/limitflash/` },
@@ -46,12 +46,16 @@ function loadWorker({ addAllFails = false } = {}) {
   runInNewContext(SOURCE, { self, caches, fetch, URL, Request });
 
   /** Dispatches `type` and returns the promise given to waitUntil or respondWith (undefined if none). */
-  const dispatch = (type: string, request?: object): Promise<unknown> | undefined => {
+  const dispatch = (
+    type: string,
+    request?: object,
+    data?: unknown,
+  ): Promise<unknown> | undefined => {
     let given: Promise<unknown> | undefined;
     const settle = (promise: Promise<unknown>) => {
       given = promise;
     };
-    listeners.get(type)?.({ request, waitUntil: settle, respondWith: settle });
+    listeners.get(type)?.({ request, data, waitUntil: settle, respondWith: settle });
     return given;
   };
   return { dispatch, cache, caches, claim, skipWaiting, fetch };
@@ -91,8 +95,19 @@ describe('service worker', () => {
     expect(worker.caches.delete.mock.calls).toEqual([['limitflash-precache-old']]);
     expect(worker.claim).toHaveBeenCalledTimes(1);
     expect(worker.skipWaiting).not.toHaveBeenCalled();
-    // A new build waits for the next launch, so an open page is never switched (D-2).
-    expect(SOURCE).not.toContain('skipWaiting');
+    // A new build waits until the learner's Reload asks it to take over (TASK-2.10 Q-2): one call only.
+    expect(SOURCE.split('skipWaiting(').length - 1).toBe(1);
+  });
+
+  it('message SKIP_WAITING is the only thing that calls skipWaiting', () => {
+    const worker = loadWorker();
+    for (const data of ['SKIP_WAITING', { type: 'skip' }, null, undefined, {}]) {
+      expect(worker.dispatch('message', undefined, data)).toBeUndefined();
+    }
+    expect(worker.skipWaiting).not.toHaveBeenCalled();
+    const given = worker.dispatch('message', undefined, { type: 'SKIP_WAITING' });
+    expect(worker.skipWaiting).toHaveBeenCalledTimes(1);
+    expect(given).toBe(worker.skipWaiting.mock.results[0]?.value);
   });
 
   it('answers a navigation with the cached index.html', async () => {

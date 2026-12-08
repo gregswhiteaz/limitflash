@@ -39,8 +39,8 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   retries: 0,
   reporter: [['list'], ['html', { open: 'never' }]],
-  // Service workers stay off so specs see the network; only e2e/offline.spec.ts and
-  // e2e/offline-launch.slow.spec.ts allow them (TASK-2.4 D-4).
+  // Service workers stay off so specs see the network; only e2e/offline.spec.ts,
+  // e2e/offline-launch.slow.spec.ts and e2e/update.spec.ts allow them (TASK-2.4 D-4).
   // bypassCSP: the build's meta CSP (TASK-2.8) blocks the inline <style>/<script> that hole-cards,
   // layout-sweep and storage-restart inject, so the browser skips it; only e2e/privacy.spec.ts and the
   // CSP block of e2e/deployed.spec.ts turn it off and enforce the CSP.
@@ -56,5 +56,19 @@ export default defineConfig({
           reuseExistingServer: false,
           timeout: 120_000,
         },
+        // e2e/update.spec.ts (TASK-2.10 D-2): build N kept in dist-update/<browser>-n and served from
+        // dist-update/<browser>, where the journey deploys N+1. One port per 375x667 project.
+        ...[
+          { browser: 'chromium', port: '4175' },
+          { browser: 'webkit', port: '4176' },
+        ].map(({ browser, port }) => ({
+          command:
+            `npm run build -- --outDir dist-update/${browser}-n --emptyOutDir && ` +
+            `rm -rf dist-update/${browser} && cp -R dist-update/${browser}-n dist-update/${browser} && ` +
+            `npm run preview -- --outDir dist-update/${browser} --port ${port} --strictPort`,
+          url: `http://localhost:${port}/limitflash/`,
+          reuseExistingServer: false,
+          timeout: 120_000,
+        })),
       ],
 });

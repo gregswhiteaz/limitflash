@@ -28,6 +28,9 @@ import { PlayingCard } from '../src/ui/cards/PlayingCard';
 import { DeckComplete, DeckProgress, DeckSummary, EndDeck } from '../src/ui/deck-view';
 import { Feedback } from '../src/ui/Feedback';
 import { SEVEN_STUB_ROUTES } from '../src/ui/stub-routes';
+import { Home } from '../src/ui/Home';
+import { ROUTES } from '../src/ui/routes';
+import { UpdateNoticeContext } from '../src/ui/UpdateNotice';
 import { LESSON_FIXTURES } from '../src/ui/advanced-fixtures';
 import { expectNoAxeViolations } from './support/axe';
 import { homeFixtureHtml, screenFixtureHtml } from './support/home-fixture';
@@ -1347,6 +1350,42 @@ const SWEEP_STATES: readonly SweepState[] = [
       await expectInView(page, '.resume-deck a', name);
       await expectInView(page, 'strong[data-part="rank"]', name);
       await expectInView(page, 'nav[aria-label="Activities"] a', name);
+    },
+  },
+  {
+    // TASK-2.10: Home while a newer build waits, with Update available and Reload under the heading.
+    name: 'Home, Update available',
+    open: async (page) => {
+      await page.setContent(
+        screenFixtureHtml(
+          createElement(
+            UpdateNoticeContext.Provider,
+            { value: { available: true, reload: () => undefined } },
+            createElement(Home, { routes: ROUTES }),
+          ),
+        ),
+      );
+      await expect(page.getByRole('heading', { level: 1, name: 'LimitFlash' })).toBeVisible();
+      await expect(page.getByRole('status')).toHaveText('Update available');
+      await expect(page.getByRole('button', { name: 'Reload' })).toBeVisible();
+    },
+    check: async (page, name) => {
+      await expectInView(page, '.update-notice button', name);
+      await expectInView(page, 'nav[aria-label="Activities"] a', name);
+      const original = page.viewportSize();
+      try {
+        await page.setViewportSize({ width: 375, height: 667 });
+        for (const selector of ['.update-notice', '.update-notice button']) {
+          const box = await page.locator(selector).boundingBox();
+          expect(box, `${name}: ${selector}`).not.toBeNull();
+          expect(
+            (box?.y ?? Infinity) + (box?.height ?? 0),
+            `${name}: ${selector}`,
+          ).toBeLessThanOrEqual(667);
+        }
+      } finally {
+        if (original !== null) await page.setViewportSize(original);
+      }
     },
   },
   {

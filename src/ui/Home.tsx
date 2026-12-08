@@ -5,6 +5,7 @@ import { LessonTicksContext } from './lesson-ticks';
 import { homeEntries, hrefFor, RESUME_HREF, type RouteEntry } from './routes';
 import { StoredAnswersContext } from './stored-answers';
 import { StoredProgressContext } from './stored-progress';
+import { UpdateNotice } from './UpdateNotice';
 
 const START_HERE_ID = 'home-start-here';
 const RESUME_DETAIL_ID = 'home-resume-detail';
@@ -20,6 +21,7 @@ export function Home({ routes }: { readonly routes: readonly RouteEntry[] }): JS
   return (
     <>
       <h1>LimitFlash</h1>
+      <UpdateNotice />
       <p className="home-rank">
         <span>
           Current rank: <strong data-part="rank">{RANK_NAMES[rank]}</strong>

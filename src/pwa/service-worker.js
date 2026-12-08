@@ -1,17 +1,21 @@
 // Service-worker template (TASK-2.4). tools/pwa/precache-plugin.ts fills in the two markers from the
 // build output and writes it to <outDir>/sw.js. Cache-first from a versioned precache. A new version
-// waits and only takes over at the next launch, so an open page never mixes two builds (TASK-2.4 D-2).
+// waits and only takes over at the next launch, so an open page never mixes two builds (TASK-2.4 D-2),
+// unless the learner picks Reload on Home: that tab posts { type: 'SKIP_WAITING' } and reloads (TASK-2.10 D-1).
 
 /**
  * Service-worker types written out here, because the project type-checks with the DOM lib only.
  * @typedef {Event & { waitUntil(promise: Promise<unknown>): void }} InstallOrActivateEvent
  * @typedef {InstallOrActivateEvent & { readonly request: Request, respondWith(response: Promise<Response>): void }} FetchRequestEvent
+ * @typedef {InstallOrActivateEvent & { readonly data: unknown }} WorkerMessageEvent
  * @typedef {object} WorkerScope
  * @property {{ readonly scope: string }} registration
  * @property {{ readonly origin: string }} location
  * @property {{ claim(): Promise<void> }} clients
+ * @property {() => Promise<void>} skipWaiting
  * @property {(type: 'install' | 'activate', listener: (event: InstallOrActivateEvent) => void) => void} onLifecycle
  * @property {(type: 'fetch', listener: (event: FetchRequestEvent) => void) => void} onFetch
+ * @property {(type: 'message', listener: (event: WorkerMessageEvent) => void) => void} onMessage
  */
 
 /** @type {readonly string[]} */
@@ -23,6 +27,7 @@ const CACHE = CACHE_PREFIX + PRECACHE_VERSION;
 const sw = /** @type {WorkerScope} */ (/** @type {unknown} */ (self));
 const onLifecycle = /** @type {WorkerScope['onLifecycle']} */ (self.addEventListener.bind(self));
 const onFetch = /** @type {WorkerScope['onFetch']} */ (self.addEventListener.bind(self));
+const onMessage = /** @type {WorkerScope['onMessage']} */ (self.addEventListener.bind(self));
 const urlOf = (/** @type {string} */ file) => new URL(file, sw.registration.scope).href;
 
 onLifecycle('install', (event) => {
@@ -49,6 +54,14 @@ onLifecycle('activate', (event) => {
       )
       .then(() => sw.clients.claim()),
   );
+});
+
+// Only the exact Reload message activates a waiting worker; any other message is ignored.
+onMessage('message', (event) => {
+  const data = /** @type {{ type?: unknown } | null | undefined} */ (event.data);
+  if (typeof data === 'object' && data !== null && data.type === 'SKIP_WAITING') {
+    event.waitUntil(sw.skipWaiting());
+  }
 });
 
 /**

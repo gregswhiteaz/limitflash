@@ -52,6 +52,7 @@ export default defineConfig(
   {
     ignores: [
       'dist',
+      'dist-update',
       'coverage',
       'playwright-report',
       'test-results',
