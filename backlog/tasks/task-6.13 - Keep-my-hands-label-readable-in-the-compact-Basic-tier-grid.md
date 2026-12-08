@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-07T16:12:00Z'
-updated_date: '2026-12-07T23:59:00Z'
+updated_date: '2026-12-08T00:17:00Z'
 labels:
   - follow-up
   - dream-limit-flash
@@ -27,8 +27,8 @@ Follow-up from TASK-6.7 (doc-77, judge J-1-01, MEDIUM). Below 560 px the Basic f
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given Basic feedback at 320 and 375 px wide, When the highlighted cell is inspected, Then the hand-class text box does not intersect the highlight marker (outline or border) and is fully inside the cell [REQ-046.2]
-- [ ] #2 Given the compact tier grid in greyscale, When it is viewed, Then only the dealt hand's cell carries a visible non-colour marker and the Basic feedback still fits at 375x667 (#app-root bottom <= 659) [REQ-046.2, REQ-047]
+- [x] #1 Given Basic feedback at 320 and 375 px wide, When the highlighted cell is inspected, Then the hand-class text box does not intersect the highlight marker (outline or border) and is fully inside the cell [REQ-046.2]
+- [x] #2 Given the compact tier grid in greyscale, When it is viewed, Then only the dealt hand's cell carries a visible non-colour marker and the Basic feedback still fits at 375x667 (#app-root bottom <= 659) [REQ-046.2, REQ-047]
 <!-- AC:END -->
 
 ## Implementation Plan
