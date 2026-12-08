@@ -1,11 +1,11 @@
 ---
 id: TASK-5.11
 title: Deal re-raise cards only with hands my open-raise could hold
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T07:12:00Z'
+updated_date: '2026-12-08T07:13:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -17,6 +17,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-105
 parent_task_id: TASK-5
 priority: medium
 type: feature
@@ -78,3 +79,9 @@ Autopilot: Q-1..Q-3 auto-accepted (recommended), see doit/TASK-5.11/qa.md. Deck 
 
 Build: reRaiseHands(seat, chart) in advanced-card.ts; re-raise cards draw uniformly from it; 10k-deal acceptance tests; TASK-5.3 mirror line re-pinned; README sentence. Gate PASS.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Re-raise cards now draw their hand uniformly from reRaiseHands(seat): the hands that raise in that seat's unopened spot (BB: BB limpers). Re-pinned the TASK-5.3 draw-order mirror; one README sentence. Verified: judge r1 PASS 8/8 incl. holdout seeds, review r1 no findings (security review skipped, pure logic), branch CI green. Review assumptions A-1..A-4 and Q-1..Q-3 (auto-accepted). Limitation: the deck builder still deals unfiltered re-raise hands until TASK-7.11 (AC#6), so routed Advanced/Focus decks change only then; lesson 6 practice changes now.
+<!-- SECTION:FINAL_SUMMARY:END -->
