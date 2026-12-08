@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:30:00Z'
-updated_date: '2026-12-08T01:07:00Z'
+updated_date: '2026-12-08T01:13:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -74,4 +74,6 @@ Full spec: doit/TASK-10.7/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Autopilot: Q-1..Q-10 auto-accepted (recommended), see doit/TASK-10.7/qa.md; owners noted.
+
+Build: focus-filter module, FocusDrill chooser at /focus (order 4), home-list re-pins Q-2..Q-10, .focus-options CSS, sweep entry, README. Fit 375x667: 490.9. Gate PASS (~358 lines vs 330, warning).
 <!-- SECTION:NOTES:END -->

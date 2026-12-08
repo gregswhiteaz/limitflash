@@ -1,0 +1,1 @@
+{"skipped": true, "reason": "Static chooser UI with constant labels, pure filter module, tests, CSS, README; no storage, network, URL parsing or HTML rendering of non-constant strings", "findings": []}
