@@ -1,6 +1,6 @@
 {
   "task": "TASK-2.13",
-  "stage": "build",
+  "stage": "done",
   "branch": "doit/TASK-2.13",
   "base_commit": "773c8f1f2eaf705052a5093cf351d22cbb76b136",
   "started": "2026-12-07T22:17:35",
@@ -9,7 +9,7 @@
   "sendbacks": 0,
   "gate_runs": 2,
   "questions": 0,
-  "assumptions": 0,
+  "assumptions": 4,
   "escalations": 0,
   "item_failures": {
     "SPEC-01": 0,
@@ -1168,5 +1168,6 @@
   },
   "judge_results": {
     "1": "PASS"
-  }
+  },
+  "doc_id": "doc-101"
 }

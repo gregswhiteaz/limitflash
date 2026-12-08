@@ -1,0 +1,31 @@
+---
+id: TASK-1.19
+title: >-
+  Make the base-path Basic drill e2e wait for Continue focus before pressing
+  Enter
+status: To Do
+assignee: []
+created_date: '2026-12-08T05:50:00Z'
+labels:
+  - follow-up
+  - infra
+  - dream-limit-flash
+milestone: m-2
+dependencies:
+  - TASK-2.13
+parent_task_id: TASK-1
+priority: medium
+ordinal: 118000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Branch CI run 47994602811 (TASK-2.13) failed once in webkit-375x667 at e2e/pages-base-path.spec.ts:86: after pressing Enter on Continue the feedback status was still shown (toHaveCount(0) got 1). Re-running passed and 300 local repeats on main did not reproduce it. Likely race under CI load: the test waits only for Continue to be visible, but Feedback.tsx focuses Continue and attaches its Enter handler in a useEffect, so an early Enter does nothing. Caused a real red CI run, so it is tracked.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Given the base-path Basic drill journey, When it presses Enter to continue, Then it first waits until Continue is focused (or otherwise waits for the handler to be ready) without weakening any assertion
+- [ ] #2 Given the journey runs with --repeat-each=50 in webkit-375x667 under parallel load, When it finishes, Then every run passes
+<!-- AC:END -->

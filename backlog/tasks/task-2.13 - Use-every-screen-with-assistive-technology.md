@@ -1,7 +1,7 @@
 ---
 id: TASK-2.13
 title: Use every screen with assistive technology
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
@@ -18,6 +18,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-101
 parent_task_id: TASK-2
 priority: medium
 type: feature
@@ -78,4 +79,12 @@ Full spec: doit/TASK-2.13/spec.md
 Autopilot: no ask items.
 
 Build: checkScreens + route-driven axe scan helpers; sweep gains route axe test, E02 state guard, Bad stub and stub-scan tests (additive); README. Gate PASS.
+
+Follow-up: TASK-1.19 (flaky base-path e2e, real red CI run on this branch).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added a route-driven axe scan of Home and all 7 routes in Chromium and WebKit (zero violations); failures name the screen and rule. Test-only: e2e/support/axe.ts, layout.ts, layout-sweep.spec.ts, README. E02 storage/update states guarded in SWEEP_STATES. Verified: judge r1 PASS 7/7, code review clean, injected violations fail as expected. Review assumptions A-1..A-4. Follow-up: TASK-1.19 (flaky base-path e2e). WebKit incomplete-contrast results are ignored (Chromium covers).
+<!-- SECTION:FINAL_SUMMARY:END -->
