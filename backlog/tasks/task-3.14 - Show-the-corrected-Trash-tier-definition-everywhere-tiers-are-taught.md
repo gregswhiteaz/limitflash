@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-08T14:52:00Z'
-updated_date: '2026-12-08T15:09:00Z'
+updated_date: '2026-12-08T15:11:00Z'
 labels:
   - follow-up
   - feature
@@ -47,4 +47,6 @@ Full spec: doit/TASK-3.14/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Cross-story locked-test re-pins (user decision TASK-3.13): tier.test.ts (TASK-1.3), basic-reason.test.ts (TASK-6.6), lessons.content.test.ts and Learn.test.tsx (TASK-3.1), Chart.tiers.acceptance.test.tsx (TASK-8.4).
+
+Build: Trash definition in tier.ts and README now 'folds outside the big blind'; five owner tests re-pinned (string swap only); layout sweep tier/legend states pass; gate PASS
 <!-- SECTION:NOTES:END -->
