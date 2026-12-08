@@ -1,10 +1,11 @@
 ---
 id: TASK-7.11
 title: Favour hands near the decision edge in new Advanced cards
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T06:02:00Z'
+updated_date: '2026-12-08T08:45:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -63,3 +64,20 @@ Plan key: E07-S13 · Dream: limit-flash
 - [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. src/core/deal/edge-hands.ts: spotHands(spot) -> {edge, folds} (cached)
+2. deck.ts: plan N new cards, fold budget floor(N/5), spread fold draws; re-raise lists filtered by reRaiseHands; few-edge fallback to soonest-due
+3. Acceptance tests (classification, 1,000 decks, 4-card deck, 100k BTN picks, 10k re-raise)
+4. Re-pins: TASK-7.3, TASK-7.15 seeds; TASK-7.9 case (e)
+
+Full spec: doit/TASK-7.11/spec.md
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Autopilot: Q-1..Q-6 auto-accepted (recommended), see doit/TASK-7.11/qa.md. Q-5 flagged for user review: literal edge rule leaves 21 spots (25 incl. re-raise) with no obvious folds.
+<!-- SECTION:NOTES:END -->
