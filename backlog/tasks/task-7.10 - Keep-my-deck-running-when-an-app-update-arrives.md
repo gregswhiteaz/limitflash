@@ -4,7 +4,7 @@ title: Keep my deck running when an app update arrives
 status: To Do
 assignee: []
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T06:02:00Z'
+updated_date: '2026-12-08T03:55:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -44,6 +44,7 @@ Plan key: E07-S10 · Dream: limit-flash
 <!-- AC:BEGIN -->
 - [ ] #1 Given build N is running a deck at card 5 and build N+1 is then served, When the service worker finds N+1, Then the page does not reload, the deck continues at card 5 with the same progress, and every later card is dealt by build N [REQ-053.2]
 - [ ] #2 Given a new build was found during a deck, When the deck ends and the learner returns to Home, Then Home shows "Update available" with Reload [REQ-053.2]
+- [ ] #3 Given two windows on build N, one mid-deck, When the other window picks Reload into build N+1 (which deletes N's precache and claims both windows), Then the mid-deck window keeps working (every screen it can still open loads with no failed chunk or page error) and finishes the deck
 <!-- AC:END -->
 
 ## Definition of Done
@@ -57,3 +58,9 @@ Plan key: E07-S10 · Dream: limit-flash
 - [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+AC#3 added from TASK-2.10 follow-up (security review MINOR: activate deletes the old precache and claim() hands old-build windows to the new worker; lazy chunks may fail). Also from TASK-2.10 judge J-1-01: e2e/support/update-builds.ts serves one dist-update/<browser> folder per browser, so a second update journey in the same project must run serially or get its own folder and port.
+<!-- SECTION:NOTES:END -->

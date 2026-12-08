@@ -1,11 +1,11 @@
 ---
 id: TASK-2.10
 title: Update to a new version without losing progress
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T03:55:00Z'
+updated_date: '2026-12-08T03:56:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -17,6 +17,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-98
 parent_task_id: TASK-2
 priority: medium
 type: feature
@@ -80,4 +81,12 @@ Full spec: doit/TASK-2.10/spec.md
 Autopilot: Q-1..Q-3 auto-accepted (recommended), see doit/TASK-2.10/qa.md.
 
 Build: SKIP_WAITING-only worker message, app-update state + UpdateNotice on Home, Reload once on own controllerchange, e2e/update.spec.ts with two stock vite preview servers (4175/4176), sweep entry, README. Extra fix: registration chain errors swallowed (register() resolves undefined when SWs are blocked). Home notice bottom 158.9. Gate PASS (warn 965 vs 850 lines).
+
+Follow-ups: TASK-7.10 AC#3 (mid-deck window survives another window's Reload) + note on shared dist-update folder.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Home now shows 'Update available' with Reload when a newer build is waiting. Reload sends SKIP_WAITING to the waiting worker, and only the tab that asked reloads, once. Stored answers, ticks and settings are kept, and schema 1 data migrates to 2. Verified by unit and acceptance tests, a two-build e2e in Chromium and WebKit, and the layout sweep. Judge r1 passed and CI is green. Review A-1..A-6 and Q-1..Q-3 (all auto-accepted). Risks: other old-build windows lose the old precache (TASK-7.10 AC#3). Scope was 965 lines against 850.
+<!-- SECTION:FINAL_SUMMARY:END -->
