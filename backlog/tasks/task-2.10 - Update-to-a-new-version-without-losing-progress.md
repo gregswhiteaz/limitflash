@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T03:27:00Z'
+updated_date: '2026-12-08T03:39:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -78,4 +78,6 @@ Full spec: doit/TASK-2.10/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Autopilot: Q-1..Q-3 auto-accepted (recommended), see doit/TASK-2.10/qa.md.
+
+Build: SKIP_WAITING-only worker message, app-update state + UpdateNotice on Home, Reload once on own controllerchange, e2e/update.spec.ts with two stock vite preview servers (4175/4176), sweep entry, README. Extra fix: registration chain errors swallowed (register() resolves undefined when SWs are blocked). Home notice bottom 158.9. Gate PASS (warn 965 vs 850 lines).
 <!-- SECTION:NOTES:END -->
