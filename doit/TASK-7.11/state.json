@@ -1194,7 +1194,20 @@
       "skips": 0
     }
   },
-  "history": [],
+  "history": [
+    {
+      "t": "2026-12-08T08:46:55",
+      "event": "unlock",
+      "file": "src/core/deal/edge-hands.acceptance.test.ts",
+      "reason": "TASK-7.19: re-pin edge/fold sets to REQ-026.1 as narrowed by TASK-7.18 (folding Trash never edge; user Q-1 2026-12-08); expected values only, no assertion dropped"
+    },
+    {
+      "t": "2026-12-08T08:46:55",
+      "event": "unlock",
+      "file": "src/core/deck/deck-edge.acceptance.test.ts",
+      "reason": "TASK-7.19: re-pin edge/fold sets to REQ-026.1 as narrowed by TASK-7.18 (folding Trash never edge; user Q-1 2026-12-08); expected values only, no assertion dropped"
+    }
+  ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-7.11",
   "spec_sha256": "18fea1232e673275887a793889d7d86499697694250dd0ff8b1f55ce49f8e6d4",
   "review_findings": {
@@ -1203,5 +1216,9 @@
   "judge_results": {
     "1": "PASS"
   },
-  "doc_id": "doc-110"
+  "doc_id": "doc-110",
+  "relock_pending": [
+    "src/core/deal/edge-hands.acceptance.test.ts",
+    "src/core/deck/deck-edge.acceptance.test.ts"
+  ]
 }

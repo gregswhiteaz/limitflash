@@ -1,9 +1,11 @@
 ---
 id: TASK-7.19
 title: Keep Trash folds out of the Advanced edge hands
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-08T15:29:00Z'
+updated_date: '2026-12-08T15:46:00Z'
 labels:
   - follow-up
   - feature
@@ -28,3 +30,21 @@ Why: TASK-7.18 (user decision, 2026-12-08, doit/TASK-7.18/qa.md) narrowed REQ-02
 - [ ] #2 Given CO unopened, When edge hands are computed, Then there are 73 edge hands and the 96 folding Trash hands are obvious folds; and UTG unopened still has 41 edge hands
 - [ ] #3 Given the seeded 1,000-deck check, When Advanced decks are built, Then obvious folds stay at most 20% (rounded down) of new Advanced cards in every deck, and in CO unopened Trash folds now appear only within that share
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. spotHands: a folding Trash hand is never an edge hand (edge-hands.ts)
+2. Re-pin TASK-7.11 edge tests (oracle, CO unopened 73/96, BTN 73) and add an all-47-spots oracle check
+3. 1,000-deck check asserts CO-unopened Trash folds count against the 20% cap
+4. Re-pin deck-rules.test.ts counts (8 unopened spots with folds; 10 all-edge spots)
+5. README edge-rule clause
+
+Full spec: doit/TASK-7.19/spec.md
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Unlocked TASK-7.11 edge-hands.acceptance.test.ts and deck-edge.acceptance.test.ts for re-pins (Q-1).
+<!-- SECTION:NOTES:END -->

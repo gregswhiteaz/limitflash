@@ -1,0 +1,567 @@
+{
+  "id": "TASK-7.19",
+  "title": "Keep Trash folds out of the Advanced edge hands",
+  "status": "To Do",
+  "archived": false,
+  "type": null,
+  "priority": "medium",
+  "project": null,
+  "assignees": [],
+  "reporter": null,
+  "labels": [
+    "follow-up",
+    "feature",
+    "dream-limit-flash"
+  ],
+  "milestone": "m-2",
+  "parentTaskId": "TASK-7",
+  "acceptanceCriteriaCompleted": 0,
+  "acceptanceCriteriaCount": 3,
+  "references": [],
+  "modifiedFiles": [],
+  "ordinal": 122000,
+  "createdAt": "2026-12-08T15:29:00Z",
+  "updatedAt": null,
+  "dueDate": null,
+  "isReady": true,
+  "path": "backlog/tasks/task-7.19 - Keep-Trash-folds-out-of-the-Advanced-edge-hands.md",
+  "description": "Why: TASK-7.18 (user decision, 2026-12-08, doit/TASK-7.18/qa.md) narrowed REQ-026.1: a Trash hand that folds is never an edge hand. As first written, every hand was an edge hand in 25 of 47 spots (e.g. CO/BTN unopened, all limper spots), so the 20% obvious-fold cap did nothing there and 72o came up as often as close decisions. Change spotHands in src/core/deal/edge-hands.ts; re-pin the locked edge tests (owner TASK-7.11: edge-hands.acceptance.test.ts, and deck-edge.acceptance.test.ts / deck tests if they pin counts) to the new expected sets without dropping any assertion.",
+  "dependencies": [
+    "TASK-7.18"
+  ],
+  "dependencyGraph": {
+    "root": "TASK-7.19",
+    "nodes": [
+      {
+        "id": "TASK-7.19",
+        "title": "Keep Trash folds out of the Advanced edge hands",
+        "status": "To Do",
+        "state": "resolved",
+        "completed": false,
+        "dependencyDepth": 0,
+        "dependentDepth": 0
+      },
+      {
+        "id": "TASK-1.1",
+        "title": "Bootstrap a self-checking project with CI",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 5,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.2",
+        "title": "Read any chart cell from the bundled full-ring chart",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 4,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.3",
+        "title": "Compute every hand's tier from the chart",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 3,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.4",
+        "title": "Grade a Basic tier answer",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 5,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.5",
+        "title": "Provide one seeded random source for every random choice",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 4,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.6",
+        "title": "Deal Advanced spots only from the 47 drillable spots",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 5,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.7",
+        "title": "Offer only the legal answers in each Advanced spot",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 6,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.8",
+        "title": "Grade an Advanced answer with Major mistakes flagged",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 5,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.9",
+        "title": "Build the answer record for every answered card",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 5,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.10",
+        "title": "Name every seat with its seat group",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 7,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-1.11",
+        "title": "Compute accuracy with its Acceptable count",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 5,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-2.1",
+        "title": "Open Home and start a Basic drill",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 6,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-2.9",
+        "title": "Choose any shipped activity from Home",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 7,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-4.1",
+        "title": "Deal one Basic card with five tier answers",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 5,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-4.2",
+        "title": "Practise every one of the 169 hand classes in the Basic drill",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 4,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-5.1",
+        "title": "Classify a prior action into its situation with TLH Trainer's rules",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 5,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-5.2",
+        "title": "Drill raise and raise-and-calls spots with a realistic story before my seat",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 5,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-5.3",
+        "title": "Drill re-raise and re-raise-not-mine spots with a realistic story",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 4,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-5.4",
+        "title": "Drill limpers spots with a realistic limp story before my seat",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 5,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-5.5",
+        "title": "Drill blind-defence spots with a realistic raise into my blind",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 5,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-5.6",
+        "title": "Unlock the next situation level at 90% accuracy on the newest level",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 4,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-5.7",
+        "title": "Deal Advanced cards only from the levels I have unlocked",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 4,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-5.8",
+        "title": "Drill an Advanced card in an unopened spot and see my hand, the table and my seat",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 6,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-5.9",
+        "title": "Show the action before me on the table and as one line of text",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 5,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-5.11",
+        "title": "Deal re-raise cards only with hands my open-raise could hold",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 3,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-7.1",
+        "title": "Schedule each card in five Leitner boxes",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 4,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-7.2",
+        "title": "Build a deck with due cards first, then new cards",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 3,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-7.11",
+        "title": "Favour hands near the decision edge in new Advanced cards",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 2,
+        "dependentDepth": null
+      },
+      {
+        "id": "TASK-7.18",
+        "title": "Decide whether to narrow the Advanced edge-hand rule",
+        "status": "Done",
+        "state": "resolved",
+        "completed": true,
+        "dependencyDepth": 1,
+        "dependentDepth": null
+      }
+    ],
+    "edges": [
+      {
+        "from": "TASK-1.2",
+        "to": "TASK-1.1"
+      },
+      {
+        "from": "TASK-1.3",
+        "to": "TASK-1.2"
+      },
+      {
+        "from": "TASK-1.4",
+        "to": "TASK-1.3"
+      },
+      {
+        "from": "TASK-1.5",
+        "to": "TASK-1.1"
+      },
+      {
+        "from": "TASK-1.6",
+        "to": "TASK-1.2"
+      },
+      {
+        "from": "TASK-1.6",
+        "to": "TASK-1.5"
+      },
+      {
+        "from": "TASK-1.7",
+        "to": "TASK-1.6"
+      },
+      {
+        "from": "TASK-1.8",
+        "to": "TASK-1.4"
+      },
+      {
+        "from": "TASK-1.8",
+        "to": "TASK-1.7"
+      },
+      {
+        "from": "TASK-1.9",
+        "to": "TASK-1.8"
+      },
+      {
+        "from": "TASK-1.10",
+        "to": "TASK-1.6"
+      },
+      {
+        "from": "TASK-1.11",
+        "to": "TASK-1.4"
+      },
+      {
+        "from": "TASK-2.1",
+        "to": "TASK-1.1"
+      },
+      {
+        "from": "TASK-2.9",
+        "to": "TASK-2.1"
+      },
+      {
+        "from": "TASK-4.1",
+        "to": "TASK-1.4"
+      },
+      {
+        "from": "TASK-4.1",
+        "to": "TASK-1.5"
+      },
+      {
+        "from": "TASK-4.1",
+        "to": "TASK-2.1"
+      },
+      {
+        "from": "TASK-4.2",
+        "to": "TASK-4.1"
+      },
+      {
+        "from": "TASK-5.2",
+        "to": "TASK-1.6"
+      },
+      {
+        "from": "TASK-5.2",
+        "to": "TASK-5.1"
+      },
+      {
+        "from": "TASK-5.2",
+        "to": "TASK-5.9"
+      },
+      {
+        "from": "TASK-5.3",
+        "to": "TASK-1.6"
+      },
+      {
+        "from": "TASK-5.3",
+        "to": "TASK-5.1"
+      },
+      {
+        "from": "TASK-5.3",
+        "to": "TASK-5.9"
+      },
+      {
+        "from": "TASK-5.4",
+        "to": "TASK-1.6"
+      },
+      {
+        "from": "TASK-5.4",
+        "to": "TASK-5.1"
+      },
+      {
+        "from": "TASK-5.4",
+        "to": "TASK-5.9"
+      },
+      {
+        "from": "TASK-5.5",
+        "to": "TASK-1.6"
+      },
+      {
+        "from": "TASK-5.5",
+        "to": "TASK-5.1"
+      },
+      {
+        "from": "TASK-5.5",
+        "to": "TASK-5.9"
+      },
+      {
+        "from": "TASK-5.6",
+        "to": "TASK-1.9"
+      },
+      {
+        "from": "TASK-5.6",
+        "to": "TASK-1.11"
+      },
+      {
+        "from": "TASK-5.7",
+        "to": "TASK-5.2"
+      },
+      {
+        "from": "TASK-5.7",
+        "to": "TASK-5.3"
+      },
+      {
+        "from": "TASK-5.7",
+        "to": "TASK-5.4"
+      },
+      {
+        "from": "TASK-5.7",
+        "to": "TASK-5.5"
+      },
+      {
+        "from": "TASK-5.7",
+        "to": "TASK-5.6"
+      },
+      {
+        "from": "TASK-5.8",
+        "to": "TASK-1.6"
+      },
+      {
+        "from": "TASK-5.8",
+        "to": "TASK-1.10"
+      },
+      {
+        "from": "TASK-5.8",
+        "to": "TASK-2.9"
+      },
+      {
+        "from": "TASK-5.8",
+        "to": "TASK-5.1"
+      },
+      {
+        "from": "TASK-5.9",
+        "to": "TASK-5.8"
+      },
+      {
+        "from": "TASK-5.11",
+        "to": "TASK-5.3"
+      },
+      {
+        "from": "TASK-5.11",
+        "to": "TASK-5.7"
+      },
+      {
+        "from": "TASK-7.1",
+        "to": "TASK-1.4"
+      },
+      {
+        "from": "TASK-7.1",
+        "to": "TASK-1.6"
+      },
+      {
+        "from": "TASK-7.1",
+        "to": "TASK-1.8"
+      },
+      {
+        "from": "TASK-7.2",
+        "to": "TASK-1.5"
+      },
+      {
+        "from": "TASK-7.2",
+        "to": "TASK-4.2"
+      },
+      {
+        "from": "TASK-7.2",
+        "to": "TASK-5.6"
+      },
+      {
+        "from": "TASK-7.2",
+        "to": "TASK-5.7"
+      },
+      {
+        "from": "TASK-7.2",
+        "to": "TASK-7.1"
+      },
+      {
+        "from": "TASK-7.11",
+        "to": "TASK-1.3"
+      },
+      {
+        "from": "TASK-7.11",
+        "to": "TASK-5.11"
+      },
+      {
+        "from": "TASK-7.11",
+        "to": "TASK-7.2"
+      },
+      {
+        "from": "TASK-7.18",
+        "to": "TASK-7.11"
+      },
+      {
+        "from": "TASK-7.19",
+        "to": "TASK-7.18"
+      }
+    ]
+  },
+  "readiness": {
+    "isReady": true,
+    "isBlocked": false,
+    "blockingDependencies": [],
+    "missingDependencies": []
+  },
+  "documentation": [],
+  "subtasks": [],
+  "acceptanceCriteria": [
+    {
+      "index": 1,
+      "text": "Given any drillable spot, When its edge hands are computed, Then a hand is an edge hand exactly when its action is call or raise, or its tier is no weaker than one tier below the weakest tier the spot plays and it is not a folding Trash hand",
+      "checked": false
+    },
+    {
+      "index": 2,
+      "text": "Given CO unopened, When edge hands are computed, Then there are 73 edge hands and the 96 folding Trash hands are obvious folds; and UTG unopened still has 41 edge hands",
+      "checked": false
+    },
+    {
+      "index": 3,
+      "text": "Given the seeded 1,000-deck check, When Advanced decks are built, Then obvious folds stay at most 20% (rounded down) of new Advanced cards in every deck, and in CO unopened Trash folds now appear only within that share",
+      "checked": false
+    }
+  ],
+  "definitionOfDone": [],
+  "implementationPlan": null,
+  "implementationNotes": null,
+  "comments": [],
+  "finalSummary": null
+}

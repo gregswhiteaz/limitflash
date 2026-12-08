@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-08T09:07:00Z'
-updated_date: '2026-12-08T15:29:00Z'
+updated_date: '2026-12-08T15:46:00Z'
 labels:
   - dream-limit-flash
   - follow-up
@@ -35,6 +35,8 @@ Spike from TASK-7.11 Q-5 (doc-110). REQ-026's literal edge rule (call/raise, or 
 
 <!-- SECTION:NOTES:BEGIN -->
 Decision (user, 2026-12-08; doit/TASK-7.18/qa.md): edge hands keep REQ-026.1's 'weakest tier or one tier weaker' rule, but a folding Trash hand is never an edge hand. Effect: all-edge spots 25 -> 11 of 47 (the rest are spots where nearly every hand plays); tight spots unchanged (UTG unopened 41). REQ-026.1 updated in requirements.md. Code change in follow-up TASK-7.19.
+
+Correction (TASK-7.19 Q-1, user 2026-12-08): applied literally the rule gives 10 all-edge spots, not 11 — BB blind-defence's 87 folding Trash hands are obvious folds (82 edge / 87 folds).
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

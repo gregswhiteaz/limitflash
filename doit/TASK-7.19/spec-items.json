@@ -1,0 +1,38 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1",
+    "verification": "acceptance `src/core/deal/edge-hands.acceptance.test.ts::every drillable spot: call or raise hands, and folded hands of its weakest tier or one weaker except folding Trash hands, are edge hands`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#1, AC#2",
+    "verification": "acceptance `src/core/deal/edge-hands.acceptance.test.ts::CO unopened: call or raise hands and folded Speculative hands are edge hands, the 96 folding Trash hands are obvious folds`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#2",
+    "verification": "acceptance `src/core/deal/edge-hands.acceptance.test.ts::UTG unopened: folded Playable hands are edge hands, folded Speculative and Trash hands are obvious folds`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#3",
+    "verification": "acceptance `src/core/deck/deck-edge.acceptance.test.ts::1,000 Advanced decks from an empty history hold at most 20 percent obvious folds among their new cards`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "AC#1, AC#3",
+    "verification": "acceptance `src/core/deck/deck-edge.acceptance.test.ts::100,000 new BTN unopened picks cover every edge hand, each within 20 percent of its uniform share`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "AC#1",
+    "verification": "unit `src/core/deck/deck-rules.test.ts::spotHands splits each spot's candidates into edge hands and obvious folds`",
+    "status": "pending"
+  }
+]
