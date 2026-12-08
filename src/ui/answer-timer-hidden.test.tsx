@@ -167,6 +167,9 @@ function RunHarness({
       <button type="button" onClick={() => run.answer('premium', record('premium'))}>
         Premium
       </button>
+      <button type="button" onClick={run.next}>
+        Continue
+      </button>
     </>
   );
 }
@@ -174,6 +177,8 @@ function RunHarness({
 const left = (el: HTMLElement) => el.querySelector('[data-testid="left"]')?.textContent;
 const premium = (el: HTMLElement) =>
   [...el.querySelectorAll('button')].find((b) => b.textContent === 'Premium');
+const continueButton = (el: HTMLElement) =>
+  [...el.querySelectorAll('button')].find((b) => b.textContent === 'Continue');
 
 it('the countdown pauses at exact zero and across repeated hides', async () => {
   // (a) The deadline passes without its tick running, then the page hides: no time-out while hidden (A-4).
@@ -237,6 +242,35 @@ it('the countdown pauses at exact zero and across repeated hides', async () => {
   clock.advance(1);
   expect(onTimeOut).toHaveBeenCalledTimes(1);
   await settle();
+}, 30_000);
+
+it('hidden time on one card does not carry over to the next card', async () => {
+  // Card 1 is hidden 1000–3000 and answered at 3500; card 2 appears at 3500 with its full 5 s.
+  const memory = createMemoryProgressStore();
+  const clock = fakeClock();
+  const onTimeOut = vi.fn();
+  const el = mount(inProviders(memory, '5s', <RunHarness clock={clock} onTimeOut={onTimeOut} />));
+  await settle();
+  clock.advance(1000);
+  clock.hide();
+  clock.advance(2000);
+  clock.show();
+  clock.advance(500);
+  act(() => premium(el)?.click());
+  await settle();
+  act(() => continueButton(el)?.click());
+  await settle();
+  expect(left(el)).toBe('5');
+  clock.advance(4999);
+  expect(onTimeOut).not.toHaveBeenCalled();
+  expect(left(el)).toBe('1');
+  clock.advance(1);
+  expect(onTimeOut).toHaveBeenCalledTimes(1);
+  await settle();
+  const answers = await memory.readAnswers();
+  expect(answers).toHaveLength(2);
+  expect(answers[0]).toMatchObject({ answer: 'premium', answerMs: 1500 });
+  expect(answers[1]).toMatchObject({ timedOut: true, answerMs: 5000 });
 }, 30_000);
 
 it('visibility is ignored when the timer is off, after an answer and after unmount', async () => {
