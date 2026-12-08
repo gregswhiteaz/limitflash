@@ -21,7 +21,7 @@ export const TIER_DEFINITIONS: Readonly<Record<Tier, string>> = {
   strong: 'opens from under the gun',
   playable: 'opens from the middle seats',
   speculative: 'plays only from late seats or behind limpers',
-  trash: 'folds everywhere',
+  trash: 'folds outside the big blind',
 };
 
 interface TierRule {

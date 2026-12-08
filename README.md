@@ -268,7 +268,7 @@ The "Tiers" button after the pickers opens the Tiers view (`src/ui/TierGrid.tsx`
 `src/core/tier/tier.ts`): the 13 × 13 grid of all 169 hands, each cell coloured by its Basic tier and showing the
 tier number under the hand, 1 Premium, 2 Strong, 3 Playable, 4 Speculative, 5 Trash (the Basic shortcuts).
 Screen readers hear the tier name, e.g. "72o Trash", so the tier never relies on colour. A legend above the grid
-pairs each number, name and colour swatch with the tier's one-line definition, e.g. "5 Trash: folds everywhere".
+pairs each number, name and colour swatch with the tier's one-line definition, e.g. "5 Trash: folds outside the big blind".
 The colours are the `--tier-*` tokens in `:root` of `src/ui/app.css`. The tier cells are not selectable, and the
 action legend, cell details and justification are hidden. Pressing "Tiers" again, or picking a seat or
 situation, returns to the spot grid with the same spot and selection. `TierGrid` is shared with the Basic

@@ -106,7 +106,14 @@
       "skips": 0
     }
   },
-  "history": [],
+  "history": [
+    {
+      "t": "2026-12-08T08:09:26",
+      "event": "unlock",
+      "file": "src/core/tier/tier.test.ts",
+      "reason": "TASK-3.14: re-pin the Trash definition to 'folds outside the big blind' (user decision TASK-3.13 Q-1); string swap only, assertion count unchanged"
+    }
+  ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-1.3",
   "spec_sha256": "3595a61d429d4b862e31b1968b593dda314b9ec0c1d5bc5df6c13a172df6e71c",
   "review_findings": {
@@ -115,5 +122,8 @@
   "judge_results": {
     "1": "PASS"
   },
-  "doc_id": "doc-7"
+  "doc_id": "doc-7",
+  "relock_pending": [
+    "src/core/tier/tier.test.ts"
+  ]
 }

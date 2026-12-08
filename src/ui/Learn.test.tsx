@@ -184,7 +184,7 @@ it('reading lesson 1 page by page shows all five tier definitions word for word'
     'Strong: opens from under the gun',
     'Playable: opens from the middle seats',
     'Speculative: plays only from late seats or behind limpers',
-    'Trash: folds everywhere',
+    'Trash: folds outside the big blind',
   ]) {
     expect(text).toContain(definition);
   }

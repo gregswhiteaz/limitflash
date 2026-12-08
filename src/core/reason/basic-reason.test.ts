@@ -41,7 +41,7 @@ it('one hand of each tier reads its tier definition sentence', () => {
     'Strong: opens from under the gun.',
     'Playable: opens from the middle seats.',
     'Speculative: plays only from late seats or behind limpers.',
-    'Trash: folds everywhere.',
+    'Trash: folds outside the big blind.',
   ]);
 });
 
@@ -67,6 +67,6 @@ it('all 169 Basic reasons are one sentence of 1-200 characters with no empty or 
     'Strong: opens from under the gun.': 14,
     'Playable: opens from the middle seats.': 21,
     'Speculative: plays only from late seats or behind limpers.': 32,
-    'Trash: folds everywhere.': 96,
+    'Trash: folds outside the big blind.': 96,
   });
 });

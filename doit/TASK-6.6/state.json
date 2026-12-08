@@ -858,6 +858,12 @@
       "event": "unlock",
       "file": "e2e/layout-sweep.spec.ts",
       "reason": "TASK-9.12 Q-3: append two Settings reset sweep states; no existing entry changed"
+    },
+    {
+      "t": "2026-12-08T08:09:26",
+      "event": "unlock",
+      "file": "src/core/reason/basic-reason.test.ts",
+      "reason": "TASK-3.14: re-pin the Trash definition to 'folds outside the big blind' (user decision TASK-3.13 Q-1); string swap only, assertion count unchanged"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-6.6",
@@ -915,6 +921,7 @@
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
-    "e2e/layout-sweep.spec.ts"
+    "e2e/layout-sweep.spec.ts",
+    "src/core/reason/basic-reason.test.ts"
   ]
 }

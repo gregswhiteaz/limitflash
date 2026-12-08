@@ -174,7 +174,7 @@ it('the legend lists 1 Premium to 5 Trash with their colours and definitions', (
     '2 Strong: opens from under the gun',
     '3 Playable: opens from the middle seats',
     '4 Speculative: plays only from late seats or behind limpers',
-    '5 Trash: folds everywhere',
+    '5 Trash: folds outside the big blind',
   ]);
   expect(items.map((li) => li.querySelector('.tier-swatch')?.getAttribute('data-tier'))).toEqual(
     TIER_ORDER,

@@ -77,7 +77,7 @@ it('each tier has its one-line definition', () => {
     strong: 'opens from under the gun',
     playable: 'opens from the middle seats',
     speculative: 'plays only from late seats or behind limpers',
-    trash: 'folds everywhere',
+    trash: 'folds outside the big blind',
   });
   expect(Object.keys(TIER_DEFINITIONS)).toHaveLength(5);
 });
