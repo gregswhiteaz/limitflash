@@ -3,7 +3,7 @@ id: TASK-1.19
 title: >-
   Make the base-path Basic drill e2e wait for Continue focus before pressing
   Enter
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-08T05:50:00Z'
@@ -15,6 +15,8 @@ labels:
 milestone: m-2
 dependencies:
   - TASK-2.13
+documentation:
+  - doc-102
 parent_task_id: TASK-1
 priority: medium
 ordinal: 118000
@@ -48,3 +50,9 @@ Autopilot: no ask items; test-only.
 
 Build: toBeFocused() wait before Enter on Continue in pages-base-path.spec.ts; 50x repeat in webkit-375x667 = 100 passed. Gate PASS.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added a toBeFocused() wait on Continue before pressing Enter in e2e/pages-base-path.spec.ts, to remove a WebKit flake seen in TASK-2.13's CI run 47994602811. Verified: judge r1 PASS, 50x WebKit repeat gave 100 passed (builder and judge), and a mutation check (focus call at Feedback.tsx:87 removed) fails at toBeFocused(). Review had 1 NIT. Caveat: React flushes the focus and listener effects together, so the race may not have caused the original failure. A repeat failure will now name the failing step. No follow-ups.
+<!-- SECTION:FINAL_SUMMARY:END -->
