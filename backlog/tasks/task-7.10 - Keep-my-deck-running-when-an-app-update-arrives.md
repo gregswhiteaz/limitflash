@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T08:18:00Z'
+updated_date: '2026-12-08T08:21:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -76,4 +76,6 @@ Full spec: doit/TASK-7.10/spec.md
 AC#3 added from TASK-2.10 follow-up (security review MINOR: activate deletes the old precache and claim() hands old-build windows to the new worker; lazy chunks may fail). Also from TASK-2.10 judge J-1-01: e2e/support/update-builds.ts serves one dist-update/<browser> folder per browser, so a second update journey in the same project must run serially or get its own folder and port.
 
 Autopilot: Q-1..Q-3 auto-accepted (recommended), see doit/TASK-7.10/qa.md. Follow-up: TASK-7.17 (DB version bump mid-deck drops answers).
+
+Build: mid-deck update journey appended to e2e/update.spec.ts with single-bundle guard (proven to fail on a lazy chunk); README sentence; no src change. Gate PASS.
 <!-- SECTION:NOTES:END -->

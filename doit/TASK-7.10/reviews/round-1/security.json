@@ -1,0 +1,1 @@
+{"skipped": true, "reason": "test-only (e2e journey) plus README; no service worker, storage or src change", "findings": []}

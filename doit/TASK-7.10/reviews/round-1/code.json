@@ -1,0 +1,10 @@
+{"reviewer":"code","round":1,
+"rubric":[
+{"item":"SPEC-01 correctness","result":"pass"},{"item":"SPEC-01 test strength","result":"pass"},
+{"item":"SPEC-02 correctness","result":"pass"},{"item":"SPEC-02 test strength","result":"pass"},
+{"item":"SPEC-03 correctness","result":"pass"},{"item":"SPEC-03 test strength","result":"pass"},
+{"item":"SPEC-04 correctness","result":"pass"},{"item":"SPEC-04 test strength","result":"pass"},
+{"item":"SPEC-06 README","result":"pass"},
+{"item":"scope","result":"pass"},{"item":"concision","result":"pass"},{"item":"clarity","result":"pass"}],
+"findings":[{"fingerprint":"e2e/update.spec.ts:classof-copied-again","severity":"MINOR","file":"e2e/update.spec.ts","line":176,"issue":"classOf is copied a fifth time (also in basic-drill-seed, deck-end, deck-retry and offline-journey specs).","evidence":"grep classOf e2e shows 5 identical local copies.","fix":"Optional: move to e2e/support in a separate cleanup task; the copy matches the repo convention."}],
+"summary":"Existing TASK-2.10 test is untouched (0 removed lines). Both new journeys pass on chromium and webkit (npx playwright test e2e/update.spec.ts, 4 passed). The window marker, the meta check and the card-5 identity check would catch a reload. The one-bundle guard asserts exactly one .js file, so a lazy chunk fails it. I did not run a mutation to prove that. There are no sleeps; expect.poll is used for waiting, and the serial file mode covers the shared dist-update folder. The extra CI time is about 2-3 s per browser. Gates are PASS."}
