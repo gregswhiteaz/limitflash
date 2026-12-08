@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T01:38:00Z'
+updated_date: '2026-12-08T01:45:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -80,4 +80,6 @@ Full spec: doit/TASK-10.1/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Autopilot: Q-1..Q-5 auto-accepted (recommended), see doit/TASK-10.1/qa.md.
+
+Build: Start button (disabled when no dealable spot), Focus card/feedback stream on the existing dealer filter, focus records (deckId focus-<startedAt>-<seed>), 10k-deal acceptance tests, three sweep states incl. AC#1 journey. Fit 375x667: chooser 550.9, card <=594.9, feedback 559.4. Gate PASS.
 <!-- SECTION:NOTES:END -->
