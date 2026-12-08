@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T04:11:00Z'
+updated_date: '2026-12-08T04:24:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -43,7 +43,7 @@ Plan key: E02-S10 · Dream: limit-flash
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given the LimitFlash logo, When the user reviews it beside the TLH Trainer logo, Then the user signs off that it is a LimitFlash variant of the TLH Trainer logo (sign-off recorded in this story) [REQ-050.3]
+- [x] #1 Given the LimitFlash logo, When the user reviews it beside the TLH Trainer logo, Then the user signs off that it is a LimitFlash variant of the TLH Trainer logo (sign-off recorded in this story) [REQ-050.3]
 - [ ] #2 Given the production build, When the icon files are checked, Then icons generated from the LimitFlash logo exist at 180, 192 and 512 px plus a maskable 512 px icon, each at its exact size [REQ-055.1]
 - [ ] #3 Given the production build, When the manifest is read, Then its icons are the logo icons at 192 and 512 px plus the 512 px icon with purpose "maskable", and index.html's Apple touch icon is the 180 px logo icon [REQ-055.1, REQ-050.3]
 - [ ] #4 Given the production build, When the icon files are listed, Then none of the "LF" placeholder icons remains [REQ-050.3]
@@ -78,4 +78,8 @@ Full spec: doit/TASK-2.11/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Autopilot: Q-1..Q-3 auto-accepted (recommended), see doit/TASK-2.11/qa.md. AC#1 needs the user's logo sign-off; reuse of TLH artwork flagged for confirmation.
+
+Build: limitflash-logo.jpg (option A) from make-logo.ts; TLH icon pipeline ported with jpeg-js 0.4.4; 180/192/512 + maskable 512; LF renderer removed; Q-3 re-pin; previews in doit/TASK-2.11/preview/. Gate PASS. AC#1 pending user sign-off.
+
+AC#1: user signed off on the logo artwork 2026-12-07 ("Totally sign off on the artwork, great job") after viewing preview/compare.png; recorded in doit/TASK-2.11/qa.md.
 <!-- SECTION:NOTES:END -->

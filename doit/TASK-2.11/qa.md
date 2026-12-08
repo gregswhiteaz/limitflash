@@ -9,3 +9,6 @@ Recommended: yes. **Answer: auto-accepted (recommended)**
 
 ## Q-3 — Re-pin TASK-2.3 locked tests/tooling/install-build.test.ts
 Recommended: yes — add the maskable manifest entry and file, URL count 4 -> 5, replace the LF-colour test with "matches the logo" plus an inverted "not the LF placeholder" test keeping the colour-set and 11 sample-point checks; no assertion dropped. **Answer: auto-accepted (recommended)**
+
+## AC#1 — User sign-off on the logo
+User, 2026-12-07, after seeing doit/TASK-2.11/preview/compare.png: "Totally sign off on the artwork, great job". **Signed off by the user.** Taken as also confirming the reuse of the TLH Trainer artwork.
