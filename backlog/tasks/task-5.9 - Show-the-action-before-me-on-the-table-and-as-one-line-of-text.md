@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T22:19:00Z'
+updated_date: '2026-12-08T07:16:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -80,6 +80,8 @@ Full spec: doit/TASK-5.9/spec.md
 Build: actionLine pure function, per-seat action-word markers in TableDiagram, action line under the table, ACTION_FIXTURES (8 situations), unit/acceptance tests, one e2e journey, README; locked TASK-5.8 tests unchanged; gate PASS (~491 lines vs 420 budget, warn)
 
 Follow-ups (Step 6a): none.
+
+TASK-5.12 Q-3 (auto-accepted): e2e/layout-sweep.spec.ts gains an 'Advanced drill, keyboard only' state; existing states unchanged.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

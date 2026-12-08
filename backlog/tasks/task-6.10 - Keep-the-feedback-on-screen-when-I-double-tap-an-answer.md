@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-07T03:56:00Z'
-updated_date: '2026-12-07T11:20:00Z'
+updated_date: '2026-12-08T07:16:00Z'
 labels:
   - follow-up
   - dream-limit-flash
@@ -59,6 +59,8 @@ Follow-up created: TASK-6.11 (double-tap on Continue answers the next card).
 TASK-7.15 (auto-accepted): locked e2e re-pinned to deck-order expected values (drill routes now deal 20-card decks); no assertion removed.
 
 TASK-7.7 Q-1 (autopilot): locked button-list test re-pinned by value only to include the new 'End deck' button; no assertion dropped.
+
+TASK-5.12 Q-3 (auto-accepted): e2e/layout-sweep.spec.ts gains an 'Advanced drill, keyboard only' state; existing states unchanged.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

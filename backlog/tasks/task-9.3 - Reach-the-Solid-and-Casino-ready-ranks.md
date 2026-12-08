@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T16:33:00Z'
+updated_date: '2026-12-08T07:16:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -81,6 +81,8 @@ Full spec: doit/TASK-9.3/spec.md
 Autopilot: no questions; A-1..A-4 in spec. Re-pin of TASK-9.2 rank.test.ts (additive).
 
 Build: Solid and Casino-ready rules (situations and no-major condition kinds, optional major on RankAnswer), rank.test.ts additive re-pins + SPEC-07 test, acceptance tests, README; gate PASS.
+
+TASK-5.12 Q-3 (auto-accepted): e2e/layout-sweep.spec.ts gains an 'Advanced drill, keyboard only' state; existing states unchanged.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

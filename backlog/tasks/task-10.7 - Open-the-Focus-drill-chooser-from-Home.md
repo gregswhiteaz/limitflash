@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:30:00Z'
-updated_date: '2026-12-08T01:38:00Z'
+updated_date: '2026-12-08T07:16:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -79,6 +79,8 @@ Autopilot: Q-1..Q-10 auto-accepted (recommended), see doit/TASK-10.7/qa.md; owne
 Build: focus-filter module, FocusDrill chooser at /focus (order 4), home-list re-pins Q-2..Q-10, .focus-options CSS, sweep entry, README. Fit 375x667: 490.9. Gate PASS (~358 lines vs 330, warning).
 
 Locked test FocusDrill.acceptance.test.tsx re-pinned by TASK-10.1 Q-5 (auto-accepted): no buttons -> exactly one Start button; stricter, nothing dropped.
+
+TASK-5.12 Q-3 (auto-accepted): e2e/layout-sweep.spec.ts gains an 'Advanced drill, keyboard only' state; existing states unchanged.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

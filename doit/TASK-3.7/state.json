@@ -927,6 +927,12 @@
       "event": "unlock",
       "file": "e2e/layout-sweep.spec.ts",
       "reason": "TASK-2.13: additive only (route-driven axe scan, stub tests, E02 state guard); no assertion changed"
+    },
+    {
+      "t": "2026-12-08T00:16:10",
+      "event": "unlock",
+      "file": "e2e/layout-sweep.spec.ts",
+      "reason": "TASK-5.12 Q-3: append Advanced keyboard-only sweep state (additive)"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-3.7",
@@ -941,6 +947,7 @@
   "relock_pending": [
     "src/ui/Learn.limpers-raise-practice.test.tsx",
     "src/core/lesson/limpers-raise-practice.test.ts",
+    "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",

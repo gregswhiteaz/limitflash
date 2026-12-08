@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T19:34:00Z'
+updated_date: '2026-12-08T07:16:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -80,6 +80,8 @@ Full spec: doit/TASK-9.9/spec.md
 Autopilot: Q-1..Q-3 auto-accepted (recommended), see doit/TASK-9.9/qa.md. Q-3 resolves AC#2 vs AC#3/#4: rule rows shown for every rank.
 
 Build: next-rank.ts (nextRankRule, conditionText, TOP_RANK_TEXT), NextRank in Progress Rank section, Progress uses evaluateRank once, tests, additive sweep checks + fixture state, README; gate PASS.
+
+TASK-5.12 Q-3 (auto-accepted): e2e/layout-sweep.spec.ts gains an 'Advanced drill, keyboard only' state; existing states unchanged.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

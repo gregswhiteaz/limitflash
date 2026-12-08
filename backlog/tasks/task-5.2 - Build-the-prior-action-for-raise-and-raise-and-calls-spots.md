@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T03:31:00Z'
+updated_date: '2026-12-08T07:16:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -86,6 +86,8 @@ Follow-ups (Step 6a): none new; raise-card layout fit already an AC on TASK-5.7.
 TASK-1.15 unlocked src/core/deal/advanced-card.raise.test.ts (added 30_000 ms timeout to the three 10,000-draw tests; no assertion changed). Relock is pending in doit/TASK-5.2/state.json, as with earlier cross-story edits.
 
 TASK-1.16: AdvancedDrill.raise.test.tsx unlocked to add a 30_000 timeout to the 100-card test; no assertion changed.
+
+TASK-5.12 Q-3 (auto-accepted): e2e/layout-sweep.spec.ts gains an 'Advanced drill, keyboard only' state; existing states unchanged.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

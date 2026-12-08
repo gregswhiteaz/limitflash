@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T14:50:00Z'
+updated_date: '2026-12-08T07:16:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -74,6 +74,8 @@ Full spec: doit/TASK-8.3/spec.md
 Autopilot: Q-1 auto-accepted (recommended), see doit/TASK-8.3/qa.md. Data verified: all 52 spots have a non-empty justification.
 
 Build: ChartSpot.justification + parse check + spotJustification, 'Why this range' section under the grid (Q-1), tests, one sweep state (pure additions incl. 2 imports and a constant), README; gate PASS.
+
+TASK-5.12 Q-3 (auto-accepted): e2e/layout-sweep.spec.ts gains an 'Advanced drill, keyboard only' state; existing states unchanged.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

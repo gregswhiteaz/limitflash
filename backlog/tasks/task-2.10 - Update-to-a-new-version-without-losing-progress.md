@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T03:56:00Z'
+updated_date: '2026-12-08T07:16:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -83,6 +83,8 @@ Autopilot: Q-1..Q-3 auto-accepted (recommended), see doit/TASK-2.10/qa.md.
 Build: SKIP_WAITING-only worker message, app-update state + UpdateNotice on Home, Reload once on own controllerchange, e2e/update.spec.ts with two stock vite preview servers (4175/4176), sweep entry, README. Extra fix: registration chain errors swallowed (register() resolves undefined when SWs are blocked). Home notice bottom 158.9. Gate PASS (warn 965 vs 850 lines).
 
 Follow-ups: TASK-7.10 AC#3 (mid-deck window survives another window's Reload) + note on shared dist-update folder.
+
+TASK-5.12 Q-3 (auto-accepted): e2e/layout-sweep.spec.ts gains an 'Advanced drill, keyboard only' state; existing states unchanged.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

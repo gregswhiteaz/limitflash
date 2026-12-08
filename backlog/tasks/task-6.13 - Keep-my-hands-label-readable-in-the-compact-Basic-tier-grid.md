@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-07T16:12:00Z'
-updated_date: '2026-12-08T00:34:00Z'
+updated_date: '2026-12-08T07:16:00Z'
 labels:
   - follow-up
   - dream-limit-flash
@@ -55,6 +55,8 @@ Branch CI 47948428359 failed the 375x667 fit (667.4 > 659) on Linux fonts: the 5
 Follow-up: TASK-6.14 (same overlap at >=560px, Basic and possibly Advanced).
 
 Locked sweep check re-pinned by TASK-6.14 Q-1 (auto-accepted): Basic compact-grid marker from 560px is now the two 3px bars (was the ring); no assertion dropped.
+
+TASK-5.12 Q-3 (auto-accepted): e2e/layout-sweep.spec.ts gains an 'Advanced drill, keyboard only' state; existing states unchanged.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

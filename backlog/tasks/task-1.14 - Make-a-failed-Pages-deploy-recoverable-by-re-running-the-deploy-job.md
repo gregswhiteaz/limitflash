@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T09:56:00Z'
-updated_date: '2026-12-06T10:16:00Z'
+updated_date: '2026-12-08T07:16:00Z'
 labels:
   - follow-up
   - dream-limit-flash
@@ -54,6 +54,8 @@ Build: pages-build job (build + upload, no write permissions, persist-credential
 SPEC-08 live proof: main CI 47636926341 all six jobs success on 9cb8a1b; one github-pages artifact; live URL 200. Main green again (was red since 47635466200). SPEC-05 optional re-run not exercised.
 
 Step 6a: no follow-ups (fix story; J-2-01 recorded only). Main green again.
+
+TASK-5.12 Q-3 (auto-accepted): e2e/layout-sweep.spec.ts gains an 'Advanced drill, keyboard only' state; existing states unchanged.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T21:14:00Z'
+updated_date: '2026-12-08T07:16:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -83,6 +83,8 @@ Autopilot: Q-1..Q-3 auto-accepted (recommended), see doit/TASK-2.8/qa.md. deploy
 Build: tools/privacy/csp-plugin.ts (Q-1 CSP via transformIndexHtml before precache), Playwright global bypassCSP, e2e/privacy.spec.ts (route journey + blocking probe with negative control), build-scan acceptance test, deployed.spec CSP block, README; gate PASS (scope ~480 lines vs 380, warning).
 
 Locked test touched by TASK-2.15 (auto-accepted): palette tokens; colour checks re-pinned to tokens with token-value assertions, or a test appended; nothing dropped.
+
+TASK-5.12 Q-3 (auto-accepted): e2e/layout-sweep.spec.ts gains an 'Advanced drill, keyboard only' state; existing states unchanged.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

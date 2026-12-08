@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T07:54:00Z'
-updated_date: '2026-12-06T08:06:00Z'
+updated_date: '2026-12-08T07:16:00Z'
 labels:
   - follow-up
   - dream-limit-flash
@@ -50,6 +50,8 @@ Full spec: doit/TASK-1.13/spec.md
 Build: coverage probe fixtures scale with APP_LINES (physical src/ui lines); 10 expects byte-identical; gate PASS; runs recorded in doit/TASK-1.13/changes.md.
 
 Step 6a: no follow-ups.
+
+TASK-5.12 Q-3 (auto-accepted): e2e/layout-sweep.spec.ts gains an 'Advanced drill, keyboard only' state; existing states unchanged.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

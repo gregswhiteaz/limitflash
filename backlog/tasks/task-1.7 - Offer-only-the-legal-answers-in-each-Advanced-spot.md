@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T09:53:00Z'
+updated_date: '2026-12-08T07:16:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -79,6 +79,8 @@ Full spec: doit/TASK-1.7/spec.md
 Build: src/core/answer (Answer, ANSWERS, ANSWER_NAMES, legalAnswers, answerFor, chartAnswer). Gate PASS (176 lines, 3 files). SPEC-09: branch CI 47634991148 green on e4e5852. SPEC-10: diff/network check vs b34fef7 exit 0.
 
 Step 6a: no follow-ups.
+
+TASK-5.12 Q-3 (auto-accepted): e2e/layout-sweep.spec.ts gains an 'Advanced drill, keyboard only' state; existing states unchanged.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

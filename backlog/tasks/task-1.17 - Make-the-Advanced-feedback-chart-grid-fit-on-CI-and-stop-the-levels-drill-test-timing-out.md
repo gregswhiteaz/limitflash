@@ -7,7 +7,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-07T13:45:00Z'
-updated_date: '2026-12-07T21:14:00Z'
+updated_date: '2026-12-08T07:16:00Z'
 labels:
   - follow-up
   - dream-limit-flash
@@ -62,6 +62,8 @@ Judge r1 PASS 6/6 SPEC; branch CI run 47835575963 green. AC#4 (main green after 
 AC#4 proven: main CI run 47837314905 green (all jobs incl. deploy and deployed smoke).
 
 Locked test touched by TASK-2.15 (auto-accepted): palette tokens; colour checks re-pinned to tokens with token-value assertions, or a test appended; nothing dropped.
+
+TASK-5.12 Q-3 (auto-accepted): e2e/layout-sweep.spec.ts gains an 'Advanced drill, keyboard only' state; existing states unchanged.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

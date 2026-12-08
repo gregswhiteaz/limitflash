@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:30:00Z'
-updated_date: '2026-12-07T12:14:00Z'
+updated_date: '2026-12-08T07:16:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -98,6 +98,8 @@ Build: drill routes deal 20-card decks (useDeckRun), deck record + unfinished sl
 Follow-up: AC added to TASK-7.3 (lesson practice answers refresh session schedules). SC-3 already covered by TASK-9.5 AC#1/#4.
 
 TASK-7.9 Q-1 (autopilot): locked test re-pinned to answer the new discard question with 'Yes, discard it'; no assertion dropped.
+
+TASK-5.12 Q-3 (auto-accepted): e2e/layout-sweep.spec.ts gains an 'Advanced drill, keyboard only' state; existing states unchanged.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

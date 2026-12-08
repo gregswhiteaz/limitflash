@@ -517,6 +517,12 @@
       "event": "unlock",
       "file": "e2e/pages-base-path.spec.ts",
       "reason": "TASK-1.19: add toBeFocused() wait before Enter on Continue (strengthen only)"
+    },
+    {
+      "t": "2026-12-08T00:16:11",
+      "event": "unlock",
+      "file": "e2e/layout-sweep.spec.ts",
+      "reason": "TASK-5.12 Q-3: append Advanced keyboard-only sweep state (additive)"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-6.1",
@@ -584,6 +590,7 @@
     "src/ui/BasicDrill.test.tsx",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
-    "e2e/pages-base-path.spec.ts"
+    "e2e/pages-base-path.spec.ts",
+    "e2e/layout-sweep.spec.ts"
   ]
 }

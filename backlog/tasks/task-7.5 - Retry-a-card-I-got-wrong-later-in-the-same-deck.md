@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T12:14:00Z'
+updated_date: '2026-12-08T07:16:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -100,6 +100,8 @@ Recorded deviation DEV-1 (autopilot): retry list uses class 'retry-cards' only (
 Build: retry flag (record v2, DB v2 migration), countedAnswers selector, retry placement/cap/seeded suits, slot retries, summary 'Retry cards', levels via selector, deckSize test hook, locked re-pins, one e2e (deck-retry), sweep state, README; DEV-1 applied; gate PASS; full e2e 52 s. basic-drill-seed re-pin also walks deck 2's retry (deck 2's first card is Wrong under the tier cycle) — expected values only.
 
 TASK-7.9 Q-1 (autopilot): locked test re-pinned to answer the new discard question with 'Yes, discard it'; no assertion dropped.
+
+TASK-5.12 Q-3 (auto-accepted): e2e/layout-sweep.spec.ts gains an 'Advanced drill, keyboard only' state; existing states unchanged.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

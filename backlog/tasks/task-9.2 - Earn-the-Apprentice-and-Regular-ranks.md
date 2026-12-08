@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T16:24:00Z'
+updated_date: '2026-12-08T07:16:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -90,6 +90,8 @@ Build: rank.ts (RANK_RULES data, evaluateRank, rankOf, meetsPercent on raw ratio
 Follow-up: note added on TASK-9.7 (rank selector clash with PlayingCard data-part).
 
 TASK-9.3 re-pinned rank.test.ts 'rank rules evaluate each condition…': expected RANK_RULES, RANKS and rule lists extended with Solid and Casino-ready. No assertion dropped.
+
+TASK-5.12 Q-3 (auto-accepted): e2e/layout-sweep.spec.ts gains an 'Advanced drill, keyboard only' state; existing states unchanged.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T09:40:00Z'
+updated_date: '2026-12-08T07:16:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -80,6 +80,8 @@ AC added from TASK-1.5 follow-up (judge J-1-01 / review MINOR: no test pinned in
 Build: src/core/deal/advanced-deal.ts (DRILLABLE_SPOTS 47, drawAdvancedCard spot-then-hand), 4 tests + 1 pinned int() test. Gate PASS (123 lines, 3 files). SPEC-06: branch CI 47633694608 green on 2f2ccbe. SPEC-07: diff check vs a0c2077 exit 0 — no UI/e2e/CI/config/tooling/other-core change, no network API in src/core/deal; DoD#4-8 met with nothing new to check, no README change (A-7).
 
 Step 6a: no follow-ups.
+
+TASK-5.12 Q-3 (auto-accepted): e2e/layout-sweep.spec.ts gains an 'Advanced drill, keyboard only' state; existing states unchanged.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

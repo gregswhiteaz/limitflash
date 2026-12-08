@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T03:06:00Z'
+updated_date: '2026-12-08T07:16:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -93,6 +93,8 @@ Autopilot: Q-1..Q-8 auto-accepted (recommended), see doit/TASK-7.12/qa.md.
 Build: Focus decks on the Advanced deck screen (mode focus + filter, resume, discard after Start, Another deck keeps filter, Progress counts them); FocusRun removed; Q-8 re-pin. Recorded deviation: app.css h1:has(+ .deck-progress){margin-bottom:4px} (outside spec file list) so the card with the progress line fits (WebKit 628.9 -> 611.4 worst case); also tightens the heading gap on Basic/Advanced deck screens and the summary. Gate PASS (warn: 19 files / ~900 lines).
 
 Branch CI 47971166771 failed the locked TASK-10.1 card fit (<= 625) at 626.4 on Linux fonts in 2 projects (two-line action line). Fix brief F-1: reclaim >= 12 px more on the deck card below 560 px (recorded deviation).
+
+TASK-5.12 Q-3 (auto-accepted): e2e/layout-sweep.spec.ts gains an 'Advanced drill, keyboard only' state; existing states unchanged.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

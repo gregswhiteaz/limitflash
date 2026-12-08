@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T05:17:00Z'
+updated_date: '2026-12-08T07:16:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -75,6 +75,8 @@ Full spec: doit/TASK-3.4/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Build: createSeedSource/nextAppSeed (strictly increasing clock seeds), Learn draws one seed per Start practice, replay acceptance tests, README; gate PASS. Recorded deviation: createSeedSource default clock is () => Date.now() (not Date.now) so a frozen Date is honoured.
+
+TASK-5.12 Q-3 (auto-accepted): e2e/layout-sweep.spec.ts gains an 'Advanced drill, keyboard only' state; existing states unchanged.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

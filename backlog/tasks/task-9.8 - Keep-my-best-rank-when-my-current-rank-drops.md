@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T18:41:00Z'
+updated_date: '2026-12-08T07:16:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -83,6 +83,8 @@ Full spec: doit/TASK-9.8/spec.md
 Autopilot: Q-1..Q-2 auto-accepted (recommended), see doit/TASK-9.8/qa.md. Q-1 is a persisted-format decision (reuses progress/highestRank slot, no DB bump) — flagged for user review. Security review will run (storage writes).
 
 Build: addAnswer(record, highestRank?) one transaction over answers+progress (IDB + memory), parseRankId/higherRank, session best + bestAfter, deck-run/LessonPractice pass best, Home/Progress 'Current rank: X · Best: Y', tests, App.test.tsx re-pin, sweep state with reload, README; gate PASS.
+
+TASK-5.12 Q-3 (auto-accepted): e2e/layout-sweep.spec.ts gains an 'Advanced drill, keyboard only' state; existing states unchanged.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T05:07:00Z'
+updated_date: '2026-12-08T07:16:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -78,6 +78,8 @@ Full spec: doit/TASK-2.12/spec.md
 Autopilot: no ask items. A-1 keeps the TASK-8.2 chart-cell exemption (still pending user decision).
 
 Build: route-driven touch-target helpers in e2e/support/layout.ts; sweep gains route/stub tests, BB limpers Check/Raise state and AC#4 guard (additive); README. Used ACTION_FIXTURES['BB limpers'] (spec named LAYOUT_FIXTURES). Gate PASS.
+
+TASK-5.12 Q-3 (auto-accepted): e2e/layout-sweep.spec.ts gains an 'Advanced drill, keyboard only' state; existing states unchanged.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

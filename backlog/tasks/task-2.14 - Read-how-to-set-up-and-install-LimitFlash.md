@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T06:38:00Z'
+updated_date: '2026-12-08T07:16:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -74,6 +74,8 @@ Full spec: doit/TASK-2.14/spec.md
 Autopilot: Q-1, Q-2 auto-accepted (recommended), see doit/TASK-2.14/qa.md. LICENSE holder 'GS White' flagged for user confirmation.
 
 Build: LICENSE, README Install the app section, tests/docs.acceptance.test.ts, license UNLICENSED in package.json/lock. Gate PASS.
+
+TASK-5.12 Q-3 (auto-accepted): e2e/layout-sweep.spec.ts gains an 'Advanced drill, keyboard only' state; existing states unchanged.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T15:19:00Z'
+updated_date: '2026-12-08T07:16:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -88,6 +88,8 @@ Autopilot: Q-1..Q-3 auto-accepted (recommended), see doit/TASK-8.4/qa.md. Q-2 ad
 Build: tierNumber/tierGrid, TierGrid (inert, optional highlight), Tiers toggle + legend + 5 tier tokens, ChartGrid ignores Alt/Meta and Ctrl except Home/End, sweep state, README; gate PASS. Deviation from A-2 (reversible): Tiers grid font is clamp(0.5rem, 2.4vw, 0.875rem) = 8 px at 320 so hand + tier number keep ~2.9 px spare (9 px left <1 px on macOS).
 
 Pending user review (not a task): legibility of the 8 px Tiers grid font at 320 px (J-1-01); Q-2 tier colours.
+
+TASK-5.12 Q-3 (auto-accepted): e2e/layout-sweep.spec.ts gains an 'Advanced drill, keyboard only' state; existing states unchanged.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

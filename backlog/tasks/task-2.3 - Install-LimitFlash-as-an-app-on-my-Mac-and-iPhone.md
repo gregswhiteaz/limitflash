@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T04:11:00Z'
+updated_date: '2026-12-08T07:16:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -84,6 +84,8 @@ DoD#1-3 (manual installs) stay unticked at Done; their proof moved to TASK-2.16 
 Step 6a: TASK-2.16 created (manual installs); TASK-2.8 CSP note added. J-1-01, J-1-02 and the sandboxEnv export are below the bar (doc-22). Done with DoD#1-3 unticked by design.
 
 Locked tests/tooling/install-build.test.ts re-pinned by TASK-2.11 Q-3 (auto-accepted): maskable icon added, URL count 4->5, LF-colour test replaced by logo-match + inverted not-LF test; nothing dropped.
+
+TASK-5.12 Q-3 (auto-accepted): e2e/layout-sweep.spec.ts gains an 'Advanced drill, keyboard only' state; existing states unchanged.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

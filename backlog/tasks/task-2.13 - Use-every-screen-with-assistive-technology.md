@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T05:50:00Z'
+updated_date: '2026-12-08T07:16:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -81,6 +81,8 @@ Autopilot: no ask items.
 Build: checkScreens + route-driven axe scan helpers; sweep gains route axe test, E02 state guard, Bad stub and stub-scan tests (additive); README. Gate PASS.
 
 Follow-up: TASK-1.19 (flaky base-path e2e, real red CI run on this branch).
+
+TASK-5.12 Q-3 (auto-accepted): e2e/layout-sweep.spec.ts gains an 'Advanced drill, keyboard only' state; existing states unchanged.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

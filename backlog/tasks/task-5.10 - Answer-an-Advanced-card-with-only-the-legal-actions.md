@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T00:50:00Z'
+updated_date: '2026-12-08T07:16:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -81,6 +81,8 @@ Full spec: doit/TASK-5.10/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Build: legal answer row on the Advanced card, pick marks+locks, grade + record handed to onAnswered; one e2e journey; layout sweep states; README; gate PASS
+
+TASK-5.12 Q-3 (auto-accepted): e2e/layout-sweep.spec.ts gains an 'Advanced drill, keyboard only' state; existing states unchanged.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

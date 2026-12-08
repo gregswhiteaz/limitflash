@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T21:19:00Z'
+updated_date: '2026-12-08T07:16:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -79,6 +79,8 @@ Full spec: doit/TASK-5.1/spec.md
 Build: classifyPriorAction pure module mirroring TLH situationOf, 66-row TLH-labelled parity fixture (byte-identical), acceptance + rule tests, README; gate PASS (260 lines)
 
 Follow-ups (Step 6a): none (clause-shape enforcement already in TASK-5.2..5.5 ACs).
+
+TASK-5.12 Q-3 (auto-accepted): e2e/layout-sweep.spec.ts gains an 'Advanced drill, keyboard only' state; existing states unchanged.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

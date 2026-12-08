@@ -1166,6 +1166,12 @@
       "event": "unlock",
       "file": "e2e/layout-sweep.spec.ts",
       "reason": "TASK-2.13: additive only (route-driven axe scan, stub tests, E02 state guard); no assertion changed"
+    },
+    {
+      "t": "2026-12-08T00:16:06",
+      "event": "unlock",
+      "file": "e2e/layout-sweep.spec.ts",
+      "reason": "TASK-5.12 Q-3: append Advanced keyboard-only sweep state (additive)"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-2.12",
@@ -1178,6 +1184,7 @@
   },
   "doc_id": "doc-100",
   "relock_pending": [
+    "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts"
   ]
 }

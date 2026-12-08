@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-07T03:31:00Z'
-updated_date: '2026-12-07T03:39:00Z'
+updated_date: '2026-12-08T07:16:00Z'
 labels:
   - follow-up
   - dream-limit-flash
@@ -46,6 +46,8 @@ Full spec: doit/TASK-1.16/spec.md
 Build: bare 30_000 timeouts + run-id comments on the two heavy its; gate PASS
 
 AC#3 proven: main CI run 47743452742 green on 6cf42c1.
+
+TASK-5.12 Q-3 (auto-accepted): e2e/layout-sweep.spec.ts gains an 'Advanced drill, keyboard only' state; existing states unchanged.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

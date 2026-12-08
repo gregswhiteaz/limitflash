@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T18:13:00Z'
+updated_date: '2026-12-08T07:16:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -83,6 +83,8 @@ Full spec: doit/TASK-9.6/spec.md
 Autopilot: no questions. Prototype passed offline in Chromium and WebKit with no fix needed. Orchestrator dropped the playwright.config.ts comment edit (would trigger the Tooling workflow).
 
 Build: e2e/offline-journey.spec.ts (one offline journey: Basic deck, Advanced deck, lesson 1, Chart + Tiers, Progress; no failed request), README; no app change; gate PASS.
+
+TASK-5.12 Q-3 (auto-accepted): e2e/layout-sweep.spec.ts gains an 'Advanced drill, keyboard only' state; existing states unchanged.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

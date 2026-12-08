@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-08T00:17:00Z'
-updated_date: '2026-12-08T00:53:00Z'
+updated_date: '2026-12-08T07:16:00Z'
 labels:
   - follow-up
   - dream-limit-flash
@@ -48,6 +48,8 @@ Full spec: doit/TASK-6.14/spec.md
 Autopilot: Q-1 auto-accepted (recommended B), see doit/TASK-6.14/qa.md.
 
 Build: Basic compact marker = bars at every width; Advanced marked cell padding 5px 0 + F-1 space savings; TASK-6.7/6.13 sweep entries re-pinned (nothing dropped); markerAt helper + two appended entries; README. Fit 375x667: Basic 622.4, Advanced 619.4. Gate PASS (218 lines vs 170, warning).
+
+TASK-5.12 Q-3 (auto-accepted): e2e/layout-sweep.spec.ts gains an 'Advanced drill, keyboard only' state; existing states unchanged.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

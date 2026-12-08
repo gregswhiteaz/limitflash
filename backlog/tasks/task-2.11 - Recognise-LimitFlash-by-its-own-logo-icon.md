@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T04:35:00Z'
+updated_date: '2026-12-08T07:16:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -83,6 +83,8 @@ Autopilot: Q-1..Q-3 auto-accepted (recommended), see doit/TASK-2.11/qa.md. AC#1 
 Build: limitflash-logo.jpg (option A) from make-logo.ts; TLH icon pipeline ported with jpeg-js 0.4.4; 180/192/512 + maskable 512; LF renderer removed; Q-3 re-pin; previews in doit/TASK-2.11/preview/. Gate PASS. AC#1 pending user sign-off.
 
 AC#1: user signed off on the logo artwork 2026-12-07 ("Totally sign off on the artwork, great job") after viewing preview/compare.png; recorded in doit/TASK-2.11/qa.md.
+
+TASK-5.12 Q-3 (auto-accepted): e2e/layout-sweep.spec.ts gains an 'Advanced drill, keyboard only' state; existing states unchanged.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

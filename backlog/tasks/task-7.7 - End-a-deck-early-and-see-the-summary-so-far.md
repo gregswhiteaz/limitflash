@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T11:34:00Z'
+updated_date: '2026-12-08T07:16:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -77,6 +77,8 @@ Full spec: doit/TASK-7.7/spec.md
 Autopilot: Q-1..Q-3 auto-accepted (recommended), see doit/TASK-7.7/qa.md. Locked re-pins unlocked under owners TASK-6.11, 6.10, 2.2, 4.1, 6.1 and sweep owners.
 
 Build: End deck button (Q-1), useDeckRun end() with chained finished-record write and in-flight answer handling (A-3), summary count (Q-3), acceptance + unit tests, locked re-pins, two sweep states, README; gate PASS.
+
+TASK-5.12 Q-3 (auto-accepted): e2e/layout-sweep.spec.ts gains an 'Advanced drill, keyboard only' state; existing states unchanged.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

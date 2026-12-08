@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T02:17:00Z'
+updated_date: '2026-12-08T07:16:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -87,6 +87,8 @@ Build: Start button (disabled when no dealable spot), Focus card/feedback stream
 Follow-ups: none created (owned by TASK-9.11, TASK-10.6, TASK-7.12; failed-save unit test below the value bar, behaviour verified by the judge).
 
 Locked test FocusDrill.drill.acceptance.test.tsx re-pinned by TASK-7.12 Q-8 (auto-accepted): deckId regex now deck-<startedAt>-<seed>, plus equality with the stored deck record id; nothing dropped.
+
+TASK-5.12 Q-3 (auto-accepted): e2e/layout-sweep.spec.ts gains an 'Advanced drill, keyboard only' state; existing states unchanged.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

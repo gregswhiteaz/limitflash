@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T06:51:00Z'
+updated_date: '2026-12-08T07:16:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -74,6 +74,8 @@ Autopilot: Q-1 auto-accepted (recommended), see doit/TASK-3.10/qa.md.
 Build: independent Focus REQ-014.1 test appended to e2e/drills-without-lessons.spec.ts (fresh install, Late + Level 1 card answered, no lesson gate); can-fail shown; gate PASS.
 
 Judge noted test-integrity TASK-3.9 flags a 2nd env-gated skip in e2e/deployed.spec.ts; that came from TASK-2.8's build (73aabc9, test.skip(!DEPLOYED_URL)), not this story.
+
+TASK-5.12 Q-3 (auto-accepted): e2e/layout-sweep.spec.ts gains an 'Advanced drill, keyboard only' state; existing states unchanged.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

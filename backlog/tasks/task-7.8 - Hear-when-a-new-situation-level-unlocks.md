@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T12:00:00Z'
+updated_date: '2026-12-08T07:16:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -81,6 +81,8 @@ Full spec: doit/TASK-7.8/spec.md
 Autopilot: Q-1 auto-accepted (recommended), see doit/TASK-7.8/qa.md. Sweep append unlocked under its owners. AC#1 arithmetic verified (45/50 ≥ 90%).
 
 Build: levelUnlocks + levelUnlockedText (level.ts), notice in Advanced feedback (Continue's description) and deck summary (Q-1), acceptance/unit tests, two sweep states, README; gate PASS.
+
+TASK-5.12 Q-3 (auto-accepted): e2e/layout-sweep.spec.ts gains an 'Advanced drill, keyboard only' state; existing states unchanged.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

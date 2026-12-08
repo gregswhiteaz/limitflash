@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T06:56:00Z'
+updated_date: '2026-12-08T07:16:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -86,6 +86,8 @@ Build: re-raise (UTG–SB, BB with limpers) and re-raise-not-mine stories in pri
 Follow-up: TASK-5.7 AC#7 added (layout fit for a 3-limper BB re-raise card).
 
 TASK-5.11 Q-2 (auto-accepted): advanced-card-reraise-rules.test.ts:55 mirror draw now uses reRaiseHands(seat) for re-raise spots; all assertions kept.
+
+TASK-5.12 Q-3 (auto-accepted): e2e/layout-sweep.spec.ts gains an 'Advanced drill, keyboard only' state; existing states unchanged.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
