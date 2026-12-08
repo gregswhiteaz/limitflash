@@ -1096,6 +1096,12 @@
       "event": "unlock",
       "file": "src/ui/Settings.acceptance.test.tsx",
       "reason": "TASK-10.3 Q-2: narrow the radio query to [name=\"deck-size\"]; no assertion dropped"
+    },
+    {
+      "t": "2026-12-08T05:57:05",
+      "event": "unlock",
+      "file": "src/ui/Settings.acceptance.test.tsx",
+      "reason": "TASK-9.12 Q-3: lines 155,165 'no buttons' -> exactly ['Reset progress']; no assertion dropped"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-10.2",
@@ -1108,6 +1114,7 @@
   },
   "doc_id": "doc-86",
   "relock_pending": [
+    "src/ui/Settings.acceptance.test.tsx",
     "src/ui/Settings.acceptance.test.tsx",
     "src/ui/Settings.acceptance.test.tsx"
   ]

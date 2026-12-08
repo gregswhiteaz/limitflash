@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T12:33:00Z'
+updated_date: '2026-12-08T12:57:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -94,6 +94,8 @@ Autopilot: Q-1, Q-2 auto-accepted (recommended), see doit/TASK-10.4/qa.md.
 Build: deadline-based countdown ('N s left' on the progress line, role=timer, 0 px); timer read at deck start; per-card taken ref (first of click/key/time-out wins); time-out answers TIME_OUT_ANSWER with TIME_OUT_GRADE (fixes AdvancedDeck gradeAdvanced RangeError); one e2e (Playwright clock, Chromium+WebKit); 3 sweep states. Gate PASS. Recorded deviation: SPEC-10 expected progress '1 / 10' after a time-out, but a time-out is Wrong and the existing retry rule adds a retry card, so it reads '1 / 11' (spec §7 agrees); app behaviour unchanged.
 
 TASK-10.6 Q-3: append one Focus chooser sweep entry (Blinds, levels 1-2 unlocked); no existing entry changed (auto-accepted).
+
+TASK-9.12 Q-3: append two Settings reset sweep states; no existing entry changed (auto-accepted).
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

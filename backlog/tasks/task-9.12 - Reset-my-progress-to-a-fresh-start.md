@@ -1,10 +1,11 @@
 ---
 id: TASK-9.12
 title: Reset my progress to a fresh start
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T08:28:00Z'
+updated_date: '2026-12-08T12:57:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -70,8 +71,21 @@ Plan key: E09-S12 · Dream: limit-flash
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
 
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. AppStorage.resetProgress(): clearProgress in one transaction, reload; null if superseded
+2. Shared ResetConfirmation (same DOM as TASK-2.7); Settings 'Reset progress' button + in-place confirmation; failure alert
+3. StorageGate remounts session providers via key after reset; navigate Home
+4. Re-pins per Q-3; jsdom acceptance; one e2e (restart); two sweep states; README
+
+Full spec: doit/TASK-9.12/spec.md
+<!-- SECTION:PLAN:END -->
+
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
 From TASK-3.5 (doc pending): the Home 'Start here' marker is derived from StoredAnswersContext + LessonTicksContext; a Settings reset must remount or empty those session providers after clearing the store, or the marker only returns on the next launch (AC#4).
+
+Autopilot: Q-1..Q-3 auto-accepted (recommended), see doit/TASK-9.12/qa.md.
 <!-- SECTION:NOTES:END -->

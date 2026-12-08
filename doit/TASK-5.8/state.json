@@ -783,6 +783,12 @@
       "event": "unlock",
       "file": "e2e/layout-sweep.spec.ts",
       "reason": "TASK-10.6 Q-3: append one Focus chooser sweep entry (Blinds, levels 1-2 unlocked); no existing entry changed"
+    },
+    {
+      "t": "2026-12-08T05:57:14",
+      "event": "unlock",
+      "file": "e2e/layout-sweep.spec.ts",
+      "reason": "TASK-9.12 Q-3: append two Settings reset sweep states; no existing entry changed"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-5.8",
@@ -845,6 +851,7 @@
     "e2e/layout-sweep.spec.ts",
     "e2e/smoke.spec.ts",
     "src/ui/AdvancedDrill.test.tsx",
+    "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",

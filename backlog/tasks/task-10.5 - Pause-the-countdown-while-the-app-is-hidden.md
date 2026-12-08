@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T12:33:00Z'
+updated_date: '2026-12-08T12:57:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -81,6 +81,8 @@ Build: Clock optional hidden()/onVisibilityChange (BROWSER_CLOCK over document);
 Review r1: 2 MINOR, 1 NIT. MINOR 1 fixed: added a test that hidden time on card 1 doesn't shorten card 2 (fails if the per-card pausedMs reset is removed). Gate PASS.
 
 TASK-10.6 Q-3: append one Focus chooser sweep entry (Blinds, levels 1-2 unlocked); no existing entry changed (auto-accepted).
+
+TASK-9.12 Q-3: append two Settings reset sweep states; no existing entry changed (auto-accepted).
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

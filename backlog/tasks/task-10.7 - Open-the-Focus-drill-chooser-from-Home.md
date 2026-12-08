@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:30:00Z'
-updated_date: '2026-12-08T12:34:00Z'
+updated_date: '2026-12-08T12:57:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -95,6 +95,8 @@ TASK-10.6 Q-3 (auto-accepted): FocusDrill.acceptance.test.tsx:141 re-pinned — 
 TASK-10.6 Q-3: append one Focus chooser sweep entry (Blinds, levels 1-2 unlocked); no existing entry changed (auto-accepted).
 
 TASK-10.6 Q-4 (auto-accepted): FocusDrill.acceptance.test.tsx:152-154 re-pinned to Late + Level 1 (Level 2 now disabled while locked); no assertion dropped.
+
+TASK-9.12 Q-3: append two Settings reset sweep states; no existing entry changed (auto-accepted).
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

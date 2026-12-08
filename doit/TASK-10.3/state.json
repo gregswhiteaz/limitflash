@@ -1221,7 +1221,14 @@
       "skips": 0
     }
   },
-  "history": [],
+  "history": [
+    {
+      "t": "2026-12-08T05:57:05",
+      "event": "unlock",
+      "file": "src/ui/Settings.timer.acceptance.test.tsx",
+      "reason": "TASK-9.12 Q-3: lines 101,111 'no buttons' -> exactly ['Reset progress']; no assertion dropped"
+    }
+  ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-10.3",
   "spec_sha256": "1617c127ce5e67ed790709065a93e248276226db5082bc59a26f2d196509441b",
   "review_findings": {
@@ -1230,5 +1237,8 @@
   "judge_results": {
     "1": "PASS"
   },
-  "doc_id": "doc-114"
+  "doc_id": "doc-114",
+  "relock_pending": [
+    "src/ui/Settings.timer.acceptance.test.tsx"
+  ]
 }
