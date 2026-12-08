@@ -1,6 +1,6 @@
 {
   "task": "TASK-6.14",
-  "stage": "build",
+  "stage": "done",
   "branch": "doit/TASK-6.14",
   "base_commit": "b15e768be625c7fcdce990f1c4a09cb221b7aa75",
   "started": "2026-12-07T17:27:53",
@@ -8,8 +8,8 @@
   "judge_round": 1,
   "sendbacks": 0,
   "gate_runs": 4,
-  "questions": 0,
-  "assumptions": 0,
+  "questions": 1,
+  "assumptions": 3,
   "escalations": 0,
   "item_failures": {
     "SPEC-01": 0,
@@ -1135,5 +1135,6 @@
   "relock_pending": [],
   "judge_results": {
     "1": "PASS"
-  }
+  },
+  "doc_id": "doc-94"
 }

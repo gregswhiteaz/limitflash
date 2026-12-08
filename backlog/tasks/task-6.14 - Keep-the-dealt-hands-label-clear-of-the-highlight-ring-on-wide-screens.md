@@ -1,7 +1,7 @@
 ---
 id: TASK-6.14
 title: Keep the dealt hand's label clear of the highlight ring on wide screens
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-08T00:17:00Z'
@@ -12,6 +12,8 @@ labels:
 milestone: m-1
 dependencies:
   - TASK-6.13
+documentation:
+  - doc-94
 parent_task_id: TASK-6
 priority: medium
 ordinal: 117000
@@ -47,3 +49,9 @@ Autopilot: Q-1 auto-accepted (recommended B), see doit/TASK-6.14/qa.md.
 
 Build: Basic compact marker = bars at every width; Advanced marked cell padding 5px 0 + F-1 space savings; TASK-6.7/6.13 sweep entries re-pinned (nothing dropped); markerAt helper + two appended entries; README. Fit 375x667: Basic 622.4, Advanced 619.4. Gate PASS (218 lines vs 170, warning).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Basic now uses the bar marker at every width and Advanced keeps the ring with 5px padding plus reclaimed gaps, so the dealt label clears the marker (1.5/1.93 px) at 375/560/1280. Verified by two new sweep entries over all 169 cells, judge r1 5/5, and green Linux CI. 375x667 fit: Basic 622.4 (unchanged), Advanced 619.4 (was 623.4). Review assumptions A-1..A-3 and the Q-1 B re-pin of the TASK-6.7/6.13 sweep checks. Risk: at 320 px in Chromium one Advanced letter is 0.11 px into the ring side band (pre-existing, out of scope).
+<!-- SECTION:FINAL_SUMMARY:END -->
