@@ -1,0 +1,10 @@
+{"reviewer":"code","round":1,
+"rubric":[{"item":"SPEC-01 correctness","result":"pass"},{"item":"SPEC-01 test strength","result":"pass"},
+{"item":"SPEC-02 correctness","result":"pass"},{"item":"SPEC-02 test strength","result":"pass"},
+{"item":"SPEC-03 correctness","result":"pass"},{"item":"SPEC-03 test strength","result":"pass"},
+{"item":"SPEC-04/05 correctness and test strength","result":"pass"},
+{"item":"SPEC-06 correctness and test strength","result":"pass"},
+{"item":"SPEC-07 correctness and test strength","result":"pass"},
+{"item":"scope","result":"pass"},{"item":"concision","result":"pass"},{"item":"clarity","result":"pass"}],
+"findings":[{"fingerprint":"README.md:long-line","severity":"NIT","file":"README.md","line":288,"issue":"Reflowed sentence leaves the 'Missed-card recall' sentence on an over-long line.","evidence":"line exceeds the wrapped width of neighbours","fix":"Re-wrap the paragraph (optional)."}],
+"summary":"Only advancedSpot widened; no other src consumer excludes Focus (level.ts already accepts it; rank.ts uses isAdvancedCard; remaining 'advanced' hits are UI/deck/record types). Retry and lesson stay excluded via countedAnswers. Re-pins keep every assertion (retry:true added, isAdvancedCard focus flipped, null-spot added). SPEC-03 history reorders level-3 (15 W before the last C) so Focus cards cannot unlock level 4 or a 90% window; legitimate and the retry variant still yields 80 -> apprentice. Mutation check: reverting the widen fails 4 tests (mastery unit, rank unit, focus-counted Regular, Progress Late). Full src/core + Progress suite passes (448)."}

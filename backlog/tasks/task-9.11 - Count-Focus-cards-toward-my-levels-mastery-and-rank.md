@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T10:21:00Z'
+updated_date: '2026-12-08T10:25:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -82,4 +82,6 @@ Full spec: doit/TASK-9.11/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Autopilot: Q-1, Q-2 auto-accepted (recommended), see doit/TASK-9.11/qa.md.
+
+Build: isAdvancedCard/advancedSpot accepts focus; mastery and rank now count Focus answers; unit re-pins per Q-2; acceptance tests; README. Gate PASS.
 <!-- SECTION:NOTES:END -->
