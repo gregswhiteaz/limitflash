@@ -1,11 +1,11 @@
 ---
 id: TASK-5.12
 title: Answer Advanced cards from the keyboard
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T07:34:00Z'
+updated_date: '2026-12-08T07:35:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -16,6 +16,7 @@ references:
 documentation:
   - doc-1
   - doc-2
+  - doc-106
 parent_task_id: TASK-5
 priority: medium
 type: feature
@@ -78,3 +79,9 @@ Autopilot: Q-1..Q-3 auto-accepted (recommended), see doit/TASK-5.12/qa.md.
 
 Build: F/C/K/R shortcuts on Advanced answers (legal answers only, ignored in form controls/with modifiers), inline letter badges, keyboard-only sweep state, README sentence. Card heights unchanged. Risk noted: pressed Raise at 320px has ~2px horizontal spare locally. Gate PASS.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Advanced cards now answer to F/C/K/R, legal answers only. Keys are ignored with modifiers, in form controls and after the answer. Buttons show inline letter badges, and the row uses tighter padding with nowrap so it fits at 320px. Verified by a new acceptance file (SPEC-01..05), one appended layout-sweep state, and a README sentence. Judge r1 passed 8/8 and branch CI is green, Linux E2E included. Review r1's MAJOR (the badge could wrap at 320px) was fixed. Review the assumptions A-1..A-6; Q-1..Q-3 were auto-accepted. Only NIT: the viewport restore is not in try/finally. The security review was skipped.
+<!-- SECTION:FINAL_SUMMARY:END -->
