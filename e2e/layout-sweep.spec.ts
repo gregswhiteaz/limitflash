@@ -2856,6 +2856,26 @@ const SWEEP_STATES: readonly SweepState[] = [
         await expect(answers.nth(i), name).toHaveAttribute('aria-keyshortcuts', letter ?? '');
       }
 
+      // At 320px every answer, even pressed (bold, thick border), keeps its badge and name on one line.
+      const viewport = page.viewportSize();
+      if (viewport !== null) {
+        await page.setViewportSize({ width: 320, height: viewport.height });
+        const fits = await answers.evaluateAll((els) => {
+          for (const el of els) el.setAttribute('aria-pressed', 'true');
+          const sizes = els.map((el) => ({
+            height: el.getBoundingClientRect().height,
+            overflow: el.scrollWidth - el.clientWidth,
+          }));
+          for (const el of els) el.removeAttribute('aria-pressed');
+          return sizes;
+        });
+        await page.setViewportSize(viewport);
+        for (const [i, size] of fits.entries()) {
+          expect(size.overflow, `${name}, ${names[i]} overflow at 320px`).toBeLessThanOrEqual(0);
+          expect(size.height, `${name}, ${names[i]} height at 320px`).toBe(fits[0]?.height);
+        }
+      }
+
       const expectRing = async (target: ReturnType<Page['locator']>, label: string) => {
         const outline = await target.evaluate((el) => {
           const style = getComputedStyle(el);

@@ -4,16 +4,16 @@
   "branch": "doit/TASK-5.12",
   "base_commit": "8a434721d55f2601a4382d3da9e08044d9697db4",
   "started": "2026-12-08T00:13:13",
-  "review_round": 0,
+  "review_round": 1,
   "judge_round": 0,
   "sendbacks": 0,
-  "gate_runs": 2,
+  "gate_runs": 4,
   "questions": 0,
   "assumptions": 0,
   "escalations": 0,
   "item_failures": {},
   "locked_tests": {
-    "e2e/layout-sweep.spec.ts": "09a76cbc218e2d4886b63d4a9ef2ff49a0268db7424204e9d86a9c043b778535",
+    "e2e/layout-sweep.spec.ts": "dc814ebebbb5a1978736c94c1eb5a54e509773baa1747214aabb1c92146686fd",
     "src/ui/AdvancedDrill.keys.acceptance.test.tsx": "fe02a6cb1517032c8b288a05b7a30ed54893044b87e997808edbac3440797c0b"
   },
   "test_snapshot": {
@@ -88,8 +88,8 @@
       "skips": 0
     },
     "e2e/layout-sweep.spec.ts": {
-      "sha": "09a76cbc218e2d4886b63d4a9ef2ff49a0268db7424204e9d86a9c043b778535",
-      "asserts": 440,
+      "sha": "dc814ebebbb5a1978736c94c1eb5a54e509773baa1747214aabb1c92146686fd",
+      "asserts": 442,
       "skips": 1
     },
     "e2e/lesson-advanced-practice.spec.ts": {
@@ -1168,7 +1168,23 @@
       "skips": 0
     }
   },
-  "history": [],
+  "history": [
+    {
+      "t": "2026-12-08T00:23:29",
+      "event": "unlock",
+      "file": "e2e/layout-sweep.spec.ts",
+      "reason": "TASK-5.12 review r1 MAJOR: strengthen own keyboard-only state with a 320px one-line/equal-height answer check (additive)"
+    }
+  ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-5.12",
-  "spec_sha256": "72a0123e28f516a8117ba24ab764a06bd39d9bf20297c915297915b8f5685599"
+  "spec_sha256": "72a0123e28f516a8117ba24ab764a06bd39d9bf20297c915297915b8f5685599",
+  "review_findings": {
+    "1": 1
+  },
+  "brief_history": {
+    "src/ui/app.css:advanced-badge-320-wrap-risk": [
+      "review r1"
+    ]
+  },
+  "relock_pending": []
 }

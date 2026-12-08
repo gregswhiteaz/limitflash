@@ -1,0 +1,1 @@
+{"skipped": true, "reason": "UI keyboard handler on constant answer keys, CSS, tests; no storage/network/URL parsing/HTML rendering of non-constant strings", "findings": []}

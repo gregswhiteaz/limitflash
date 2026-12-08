@@ -1,0 +1,61 @@
+{
+  "task": "TASK-5.12",
+  "phase": "fix",
+  "run": 4,
+  "result": "PASS",
+  "changed_lines": 333,
+  "changed_files": [
+    "README.md",
+    "e2e/layout-sweep.spec.ts",
+    "src/ui/AdvancedDrill.keys.acceptance.test.tsx",
+    "src/ui/AdvancedDrill.tsx",
+    "src/ui/app.css"
+  ],
+  "checks": [
+    {
+      "name": "test command",
+      "status": "pass",
+      "detail": "$ npm test\nexit 0\nnswer-record.ts |     100 |    98.93 |     100 |     100 | 84                \n core/schedule     |     100 |    96.36 |     100 |     100 |                   \n  schedule.ts      |     100 |    96.36 |     100 |     100 | 31,96             \n pwa               |   93.22 |     90.9 |   90.47 |   95.55 |                   \n  app-update.ts    |   91.48 |    91.66 |   85.71 |   94.28 | 87-88             \n  ...ice-worker.ts |     100 |    88.88 |     100 |     100 | 38                \n storage           |   97.84 |     93.7 |    97.7 |   98.78 |                   \n  app-storage.ts   |   95.83 |    97.22 |     100 |   95.45 | 117-118           \n  memory-store.ts  |     100 |     87.5 |     100 |     100 | 38-46             \n  ...ress-store.ts |   97.01 |    88.63 |   95.83 |   99.15 | 163               \n ui                |   98.33 |    95.13 |   98.57 |   99.56 |                   \n  ...ncedDrill.tsx |   98.91 |    98.24 |     100 |     100 | 369               \n  Chart.tsx        |     100 |     87.5 |     100 |     100 | 56-75             \n  DeckChart.tsx    |     100 |     87.5 |     100 |     100 | 27                \n  DiscardDeck.tsx  |     100 |     87.5 |     100 |     100 | 39                \n  Feedback.tsx     |   98.03 |    97.05 |     100 |     100 | 93                \n  FocusDrill.tsx   |     100 |     87.5 |     100 |     100 | 42                \n  ...nPractice.tsx |   94.73 |    76.66 |     100 |     100 | 48-80,88,118-173  \n  StorageGate.tsx  |   97.61 |    89.47 |     100 |     100 | 53,136            \n  TableDiagram.tsx |     100 |       90 |     100 |     100 | 7                 \n  UpdateNotice.tsx |   77.77 |      100 |      50 |   85.71 | 12                \n  deck-run.ts      |   98.27 |    94.44 |     100 |     100 | 133,235,245       \n  deck-view.tsx    |   92.59 |    95.83 |   93.75 |   95.83 | 72                \n  ...-progress.tsx |   96.55 |    92.85 |   93.33 |   96.29 | 47                \n-------------------|---------|----------|---------|---------|-------------------\n\n=============================== Coverage summary ===============================\nStatements   : 98.98% ( 2253/2276 )\nBranches     : 96.93% ( 1425/1470 )\nFunctions    : 98.87% ( 705/713 )\nLines        : 99.59% ( 1956/1964 )\n================================================================================\n(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:\n  - import \"./tools/pwa/install-plugin\" without a file extension (vite.config.ts:3:31). Add the file extension\n  - import \"./tools/pwa/precache-plugin\" without a file extension (vite.config.ts:4:32). Add the file extension\n  - import \"./tools/privacy/csp-plugin\" without a file extension (vite.config.ts:5:27). Add the file extension\n  - import \"./app-icons\" without a file extension (tools/pwa/install-plugin.ts:4:50). Add the file extension\nSet `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.\n"
+    },
+    {
+      "name": "lint command",
+      "status": "pass",
+      "detail": "$ npm run lint\nexit 0\n\n> limitflash@0.1.0 lint\n> eslint . --max-warnings 0 && prettier --check .\n\nChecking formatting...\nAll matched files use Prettier code style!\n"
+    },
+    {
+      "name": "typecheck command",
+      "status": "pass",
+      "detail": "$ npm run typecheck\nexit 0\n\n> limitflash@0.1.0 typecheck\n> tsc -p tsconfig.json\n\n"
+    },
+    {
+      "name": "spec unchanged",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "scope budget (lines)",
+      "status": "warn",
+      "detail": "333 changed lines vs budget 320 (fail above 640)"
+    },
+    {
+      "name": "scope budget (files)",
+      "status": "pass",
+      "detail": "5 files vs budget 5"
+    },
+    {
+      "name": "files outside spec",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "all changes listed in changes.md",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test integrity",
+      "status": "pass",
+      "detail": ""
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{"reviewer":"code","round":1,
+"rubric":[
+{"item":"SPEC-01..05 correctness (keys, legal-only, ignore rules, lifecycle, a11y names)","result":"pass"},
+{"item":"test strength","result":"pass"},
+{"item":"SPEC-06 sweep state additive","result":"pass"},
+{"item":"scope","result":"pass"},
+{"item":"concision","result":"pass"},
+{"item":"clarity","result":"pass"},
+{"item":"320px badge fit","result":"fail"}],
+"findings":[
+{"fingerprint":"src/ui/app.css:advanced-badge-320-wrap-risk","severity":"MAJOR","file":"src/ui/app.css","line":612,
+"issue":"At 320px a pressed Raise button (bold, 3px border) with its inline-block badge has about 2px spare locally. Wider fonts (CI Linux, Android) will wrap the badge and the name onto two lines, so the button grows and the sweep (or a real user) sees a ragged answer row.",
+"evidence":"Builder-reported 2px margin; the ::before is inline-block with min-width 1.5em plus a 4px right margin inside a flex 1 1 0 button with min-width 0 and no nowrap. Bold text is wider than regular and no state asserts the label stays on one line.",
+"fix":"Make the fit robust. Shrink the badge (min-width 1.25em, margin-right 2px, font-size 0.8em) and use padding 8px 4px. Add white-space: nowrap only together with this, since nowrap alone turns a wrap into overflow. Optionally have the sweep assert each answer button height equals the others."}],
+"summary":"All behaviour is correct. The listener attaches only while unanswered. It ignores repeat, IME, Ctrl/Cmd/Alt and form-control targets. It preventDefaults only legal letters. The keys cannot collide with Feedback's Enter/Space. aria-label equals the unchanged textContent, so no locked test changes. The tests assert defaultPrevented, grade text and pressed state, so they would fail on a broken implementation. The sweep state is purely appended and is the single new journey, which fits the Lean CI rule. The one issue is the thin 320px fit margin, which risks wrapping on wider fonts."}

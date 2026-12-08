@@ -605,22 +605,24 @@ h1:has(+ .deck-progress) {
   flex: 1 1 0;
   min-width: 0;
   min-height: 44px;
-  padding: 8px;
+  padding: 8px 4px;
   font: inherit;
+  /* Safe only with the compact badge and side padding below: a pressed bold Raise keeps spare room at 320px. */
+  white-space: nowrap;
 }
 
 /* The key badge sits inline before the answer name, so it never overlaps a narrow button's name (TASK-5.12 Q-2). */
 .advanced-answers button::before {
   content: attr(data-shortcut);
   display: inline-block;
-  min-width: 1.5em;
+  min-width: 1.25em;
   /* Negative block margins keep the badge from growing the line, so the button keeps its height. */
-  margin: -2px 4px -2px 0;
+  margin: -2px 2px -2px 0;
   line-height: 1.5em;
   border: 1px solid var(--text-muted);
   border-radius: 4px;
   color: var(--text-muted);
-  font-size: 0.875em;
+  font-size: 0.8em;
 }
 
 .advanced-answers button[aria-pressed='true'] {
