@@ -5,13 +5,24 @@
   "base_commit": "14b2e28a4fb24c974f56c7245e7ac409bd7d6410",
   "started": "2026-12-07T18:33:34",
   "review_round": 1,
-  "judge_round": 0,
+  "judge_round": 1,
   "sendbacks": 0,
   "gate_runs": 2,
   "questions": 0,
   "assumptions": 0,
   "escalations": 0,
-  "item_failures": {},
+  "item_failures": {
+    "SPEC-01": 0,
+    "SPEC-02": 0,
+    "SPEC-03": 0,
+    "SPEC-04": 0,
+    "SPEC-05": 0,
+    "SPEC-06": 0,
+    "SPEC-07": 0,
+    "SPEC-08": 0,
+    "SPEC-09": 0,
+    "SPEC-10": 0
+  },
   "locked_tests": {
     "e2e/layout-sweep.spec.ts": "1c8289c3bab440caa32b83a43d50f8140cc3abc2260a1aaed521004a0b0424ba",
     "src/core/focus/focus-deal.acceptance.test.ts": "5a26744c82706c6b48542f918994ff9de48bf0960f1c79b71268e6e31bd18cb7",
@@ -1134,5 +1145,8 @@
   "spec_sha256": "6bd43131d01093049662a7574d205bb4eb69e1b5523acd7d314d81d5378b8c30",
   "review_findings": {
     "1": 0
+  },
+  "judge_results": {
+    "1": "PASS"
   }
 }
