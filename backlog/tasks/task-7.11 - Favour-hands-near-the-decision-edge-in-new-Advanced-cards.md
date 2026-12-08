@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T08:45:00Z'
+updated_date: '2026-12-08T08:57:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -80,4 +80,6 @@ Full spec: doit/TASK-7.11/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Autopilot: Q-1..Q-6 auto-accepted (recommended), see doit/TASK-7.11/qa.md. Q-5 flagged for user review: literal edge rule leaves 21 spots (25 incl. re-raise) with no obvious folds.
+
+Build: edge-hands.ts spotHands; deck.ts plans N new cards with fold budget floor(N/5) spread through the deck, re-raise lists via reRaiseHands, few-edge fallback to soonest-due; acceptance tests; re-pins per Q-6 (deck-drill also got a bounded while guard so it fails instead of hanging). Gate PASS.
 <!-- SECTION:NOTES:END -->
