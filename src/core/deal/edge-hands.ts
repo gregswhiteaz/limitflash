@@ -13,8 +13,9 @@ export interface SpotHands {
 const MEMO = new WeakMap<Chart, Map<string, SpotHands>>();
 
 /**
- * Edge hands: call or raise in `spot`, or a tier no more than one weaker than the weakest tier the spot plays.
- * Every other hand is an obvious fold. Re-raise spots keep only reRaiseHands(spot.seat) in both lists (REQ-018).
+ * Edge hands: call or raise in `spot`, or a tier no more than one weaker than the weakest tier the spot plays,
+ * except a folding Trash hand. Every other hand is an obvious fold. Re-raise spots keep only reRaiseHands(spot.seat)
+ * in both lists (REQ-018).
  * Memoised per chart and spot. Throws what chartCell throws for a spot absent from `chart`.
  */
 export function spotHands(spot: SpotId, chart: Chart = FULL_RING_CHART): SpotHands {
@@ -35,7 +36,8 @@ export function spotHands(spot: SpotId, chart: Chart = FULL_RING_CHART): SpotHan
   const edge: HandClass[] = [];
   const folds: HandClass[] = [];
   for (const hand of candidates) {
-    (plays(hand) || tier(hand) <= weakest + 1 ? edge : folds).push(hand);
+    const near = tier(hand) <= weakest + 1 && tierOf(hand, chart) !== 'trash';
+    (plays(hand) || near ? edge : folds).push(hand);
   }
   const result = { edge, folds };
   bySpot.set(key, result);

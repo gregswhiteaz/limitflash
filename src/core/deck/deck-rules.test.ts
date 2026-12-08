@@ -133,7 +133,7 @@ it('the deck is the same whatever order the schedules were stored in', () => {
 
 it('the fold budget is floor of 20 percent of the new cards and folds never fill for missing edge hands', () => {
   const spots = dealableSpots([1]);
-  expect(spots.filter((spot) => spotHands(spot).folds.length > 0)).toHaveLength(5);
+  expect(spots.filter((spot) => spotHands(spot).folds.length > 0)).toHaveLength(8);
   let full = 0;
   for (let seed = 9000; seed < 10_000; seed++) {
     const deck = buildAdvancedDeck({ size: 20, unlocked: [1], schedules: new Map(), now: T, seed });
@@ -179,5 +179,5 @@ it("spotHands splits each spot's candidates into edge hands and obvious folds", 
     expect(spotHands(spot), name).toBe(spotHands(spot));
     expect(spotHands({ ...spot }).edge, name).toBe(edge);
   }
-  expect(noFolds).toBe(25);
+  expect(noFolds).toBe(10);
 });

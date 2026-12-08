@@ -9,7 +9,8 @@ import { tierOf, TIERS } from '../tier/tier';
 import { buildAdvancedDeck, buildFocusDeck, type AdvancedDeckCard } from './deck';
 
 // TASK-7.11 AC#3–AC#6: new Advanced deck cards favour edge hands, hold at most 20% obvious folds, pick edge hands
-// uniformly and deal re-raise spots only reachable hands. The oracle reads chartCell and tierOf directly.
+// uniformly and deal re-raise spots only reachable hands. TASK-7.19: folding Trash hands are always obvious folds.
+// The oracle reads chartCell and tierOf directly.
 
 const T = Date.parse('2026-03-01T12:00:00Z');
 const H = 3_600_000;
@@ -29,7 +30,9 @@ function obviousFolds(spot: SpotId): ReadonlySet<HandClass> {
       ...HAND_CLASSES.filter((hand) => playsIn(spot, hand)).map((hand) => rank(hand)),
     );
     folds = new Set(
-      HAND_CLASSES.filter((hand) => !playsIn(spot, hand) && rank(hand) > weakest + 1),
+      HAND_CLASSES.filter(
+        (hand) => !playsIn(spot, hand) && (rank(hand) > weakest + 1 || tierOf(hand) === 'trash'),
+      ),
     );
     ORACLE.set(name, folds);
   }
@@ -41,6 +44,7 @@ const newCards = (deck: readonly AdvancedDeckCard[]) => deck.filter((c) => c.ori
 
 it('1,000 Advanced decks from an empty history hold at most 20 percent obvious folds among their new cards', () => {
   const sizes: readonly DeckSize[] = [10, 20, 30, 50];
+  let coTrashFolds = 0;
   for (let i = 0; i < 1000; i++) {
     const seed = 7110 + i;
     const size = sizes[i % sizes.length] as DeckSize;
@@ -49,7 +53,20 @@ it('1,000 Advanced decks from an empty history hold at most 20 percent obvious f
     );
     const folds = fresh.filter(isObviousFold).length;
     expect(folds, `seed ${seed} size ${size}`).toBeLessThanOrEqual(Math.floor(fresh.length / 5));
+    const coTrash = fresh.filter(
+      (c) =>
+        c.spot.seat === 'CO' &&
+        c.spot.situation === 'unopened' &&
+        tierOf(c.hand) === 'trash' &&
+        !playsIn(c.spot, c.hand),
+    );
+    for (const card of coTrash) expect(isObviousFold(card), `seed ${seed}: ${card.key}`).toBe(true);
+    expect(coTrash.length, `seed ${seed} size ${size}`).toBeLessThanOrEqual(
+      Math.floor(fresh.length / 5),
+    );
+    coTrashFolds += coTrash.length;
   }
+  expect(coTrashFolds).toBeGreaterThan(0);
 }, 30_000);
 
 it('a deck with 4 new Advanced cards holds no obvious fold', () => {
@@ -76,7 +93,7 @@ it('a deck with 4 new Advanced cards holds no obvious fold', () => {
 it('100,000 new BTN unopened picks cover every edge hand, each within 20 percent of its uniform share', () => {
   const btn: SpotId = { seat: 'BTN', situation: 'unopened' };
   const edge = HAND_CLASSES.filter((hand) => !obviousFolds(btn).has(hand));
-  expect(edge).toHaveLength(169);
+  expect(edge).toHaveLength(73);
   const counts = new Map<HandClass, number>();
   let picks = 0;
   for (let seed = 7200; picks < 100_000; seed++) {
@@ -88,7 +105,7 @@ it('100,000 new BTN unopened picks cover every edge hand, each within 20 percent
     for (const card of newCards(deck)) {
       expect(['CO', 'BTN'], `seed ${seed}`).toContain(card.spot.seat);
       expect(card.spot.situation, `seed ${seed}`).toBe('unopened');
-      if (card.spot.seat !== 'BTN' || picks === 100_000) continue;
+      if (card.spot.seat !== 'BTN' || picks === 100_000 || isObviousFold(card)) continue;
       counts.set(card.hand, (counts.get(card.hand) ?? 0) + 1);
       picks++;
     }
