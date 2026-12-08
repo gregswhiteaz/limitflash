@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T07:53:00Z'
+updated_date: '2026-12-08T08:45:00Z'
 labels:
   - dream-limit-flash
 milestone: m-1
@@ -92,6 +92,8 @@ TASK-7.5 (auto-accepted): locked test(s) re-pinned for the retry flag (record v2
 TASK-5.12 Q-3 (auto-accepted): e2e/layout-sweep.spec.ts gains an 'Advanced drill, keyboard only' state; existing states unchanged.
 
 TASK-6.9 Q-2 (auto-accepted): e2e/layout-sweep.spec.ts gains a motion check in the shared loop, a drill motion test and a probe; existing assertions unchanged.
+
+TASK-7.11 Q-6 (auto-accepted): src/ui/deck-progress.acceptance.test.tsx seed re-pinned for the edge-hand draw; every assertion kept, hidden precondition asserted explicitly.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

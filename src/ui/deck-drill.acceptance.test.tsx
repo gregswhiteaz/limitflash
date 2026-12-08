@@ -3,7 +3,7 @@ import { IDBFactory } from 'fake-indexeddb';
 import { act, useContext, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { ANSWER_NAMES, legalAnswers } from '../core/answer/answer';
+import { ANSWER_NAMES, legalAnswers, type Answer } from '../core/answer/answer';
 import { formatCard, makeCard } from '../core/cards/cards';
 import {
   buildAdvancedDeck,
@@ -218,7 +218,7 @@ it('one more Correct level-1 answer in the session unlocks level 2 for the next 
   expect(FIXTURE[0]?.grade).toBe('wrong');
   expect(unlockedLevels(FIXTURE)).toEqual([1]);
 
-  const S1 = 5;
+  const S1 = 1;
   const deck1 = buildAdvancedDeck({
     size: 20,
     schedules: new Map(),
@@ -231,6 +231,11 @@ it('one more Correct level-1 answer in the session unlocks level 2 for the next 
     (a) => gradeAdvanced(first.spot, first.hand, a).grade === 'correct',
   );
   expect(correct).toBeDefined();
+  // Precondition: the first answer (Fold) to card 1 is not Wrong, so no card of this deck is due again at T.
+  const second = deck1[1] as AdvancedDeckCard;
+  expect(
+    gradeAdvanced(second.spot, second.hand, legalAnswers(second.spot)[0] as Answer).grade,
+  ).not.toBe('wrong');
 
   let session: { answers: readonly AnswerRecord[]; schedules: ReadonlyMap<string, CardSchedule> } =
     { answers: [], schedules: new Map() };
@@ -274,7 +279,7 @@ it('one more Correct level-1 answer in the session unlocks level 2 for the next 
   const oracle = (seed: number) =>
     buildAdvancedDeck({ size: 20, schedules: session.schedules, unlocked: [1, 2], now: T, seed });
   let S2 = 0;
-  while ((oracle(S2)[0] as AdvancedDeckCard).spot.situation !== 'limpers') S2 += 1;
+  while (S2 < 1000 && (oracle(S2)[0] as AdvancedDeckCard).spot.situation !== 'limpers') S2 += 1;
   const next = oracle(S2)[0] as AdvancedDeckCard;
   expect(next.spot.situation).toBe('limpers');
 

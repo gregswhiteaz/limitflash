@@ -162,7 +162,10 @@ record, then starts the next deck with "Another deck".
 
 Home's "Advanced drill" entry opens `#/advanced`, which plays a deck of the Settings deck size (20 by default) built by `buildAdvancedDeck` in
 `src/core/deck/deck.ts` with the seeded random source: due cards first, then new cards, each a spot from the
-drillable spots of the unlocked levels, a hand class and its two hole cards (Basic suit rules). A level
+drillable spots of the unlocked levels, a hand class and its two hole cards (Basic suit rules). New cards favour
+hands near the spot's decision edge (hands the spot calls or raises, or of the weakest tier it plays or one tier
+weaker, `spotHands` in `src/core/deal/edge-hands.ts`): at most 20% of a deck's new cards (rounded down) are obvious
+folds, and a new re-raise card holds only a hand the learner's first raise could hold. A level
 unlocked during a deck applies from the next deck built; the current deck's cards never change. Like the Basic
 drill, the screen shows the progress ("7 / 20" once 7 cards are answered) under the "Advanced drill" heading, and
 after the 20th card's Continue the deck ends with "Deck complete" and the same deck summary, where each Wrong card

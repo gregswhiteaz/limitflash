@@ -1,6 +1,9 @@
 import { expect, it } from 'vitest';
 import type { SpotId } from '../chart/chart';
 import { HAND_CLASSES } from '../chart/hand-class';
+import { reRaiseHands } from '../deal/advanced-card';
+import { DRILLABLE_SPOTS } from '../deal/advanced-deal';
+import { spotHands } from '../deal/edge-hands';
 import { dealableSpots } from '../deal/level-deal';
 import { cardKey, type CardSchedule } from '../schedule/schedule';
 import type { DeckSize } from '../settings/settings';
@@ -126,4 +129,55 @@ it('the deck is the same whatever order the schedules were stored in', () => {
     buildAdvancedDeck({ size: 20, unlocked, schedules: forward, now: T, seed: 11 }),
   );
   expect([snapshot(forward), snapshot(backward)]).toEqual(before);
+});
+
+it('the fold budget is floor of 20 percent of the new cards and folds never fill for missing edge hands', () => {
+  const spots = dealableSpots([1]);
+  expect(spots.filter((spot) => spotHands(spot).folds.length > 0)).toHaveLength(5);
+  let full = 0;
+  for (let seed = 9000; seed < 10_000; seed++) {
+    const deck = buildAdvancedDeck({ size: 20, unlocked: [1], schedules: new Map(), now: T, seed });
+    const fresh = deck.filter((c) => c.origin === 'new');
+    expect(fresh, `seed ${seed}`).toHaveLength(20);
+    const folds = fresh.filter((c) => spotHands(c.spot).folds.includes(c.hand)).length;
+    expect(folds, `seed ${seed}`).toBeLessThanOrEqual(4);
+    if (folds === 4) full++;
+  }
+  expect(full).toBeGreaterThan(500);
+
+  const schedules = new Map<string, CardSchedule>();
+  for (const spot of spots) {
+    const hands = ['CO', 'BTN', 'SB'].includes(spot.seat) ? HAND_CLASSES : spotHands(spot).edge;
+    hands.forEach((hand, i) => schedules.set(cardKey(hand, spot), sched(T + (i + 1) * H)));
+  }
+  const deck = buildAdvancedDeck({ size: 20, unlocked: [1], schedules, now: T, seed: 9 });
+  expect(deck.filter((c) => c.origin === 'new')).toHaveLength(0);
+  expect(deck.filter((c) => c.origin === 'soonest')).toHaveLength(20);
+}, 30_000);
+
+it("spotHands splits each spot's candidates into edge hands and obvious folds", () => {
+  expect(DRILLABLE_SPOTS).toHaveLength(47);
+  const order = (hands: readonly string[]) => hands.map((hand) => HAND_CLASSES.indexOf(hand));
+  const ascending = (hands: readonly string[]) =>
+    order(hands).every((index, i, all) => index >= 0 && (i === 0 || index > (all[i - 1] ?? -1)));
+  let noFolds = 0;
+  for (const spot of DRILLABLE_SPOTS) {
+    const name = `${spot.seat} ${spot.situation}`;
+    const { edge, folds } = spotHands(spot);
+    const candidates = spot.situation === 're-raise' ? reRaiseHands(spot.seat) : HAND_CLASSES;
+    expect(ascending(edge) && ascending(folds), name).toBe(true);
+    expect(
+      edge.filter((hand) => folds.includes(hand)),
+      name,
+    ).toEqual([]);
+    expect([...edge, ...folds].sort(), name).toEqual([...candidates].sort());
+    if (spot.situation === 're-raise') {
+      expect(edge, name).toEqual(reRaiseHands(spot.seat));
+      expect(folds, name).toEqual([]);
+    }
+    if (folds.length === 0) noFolds++;
+    expect(spotHands(spot), name).toBe(spotHands(spot));
+    expect(spotHands({ ...spot }).edge, name).toBe(edge);
+  }
+  expect(noFolds).toBe(25);
 });

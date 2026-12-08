@@ -2,9 +2,16 @@
 import { act, useContext, useEffect, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { ANSWER_NAMES, chartAnswer } from '../core/answer/answer';
 import { formatCard } from '../core/cards/cards';
+import { readCell } from '../core/chart/full-ring';
 import { dealLevelCard } from '../core/deal/level-deal';
-import { buildAdvancedDeck, buildBasicDeck } from '../core/deck/deck';
+import {
+  buildAdvancedDeck,
+  buildBasicDeck,
+  type AdvancedDeckCard,
+  type BasicDeckCard,
+} from '../core/deck/deck';
 import { startDeckRecord, unfinishedDeckOf } from '../core/deck/deck-record';
 import { resumableOf, type ResumableDeck } from '../core/deck/resume';
 import { createRandom } from '../core/random/random';
@@ -81,8 +88,6 @@ const shownCodes = (el: HTMLElement) =>
     n.getAttribute('data-card'),
   );
 const codesOf = (card: { cards: readonly number[] }) => card.cards.map(formatCard);
-const firstAdvancedAnswer = (el: HTMLElement) =>
-  el.querySelector('[role="group"][aria-label="Your action"] button');
 
 function click(el: Element | null | undefined): void {
   expect(el).toBeTruthy();
@@ -267,8 +272,28 @@ describe('discard gate', () => {
       dispatchClick(buttonByText(el, 'Yes, discard it'), 0);
       await settle();
       expect(progress(el), mode).toBe('0 / 20');
-      const answer =
-        mode === 'basic' ? el.querySelector('.tier-answers button') : firstAdvancedAnswer(el);
+      const basicFirst = buildBasicDeck({
+        size: 20,
+        schedules: new Map(),
+        now: T,
+        seed: S2,
+      })[0] as BasicDeckCard;
+      const advancedFirst = buildAdvancedDeck({
+        size: 20,
+        schedules: new Map(),
+        unlocked: [1],
+        now: T,
+        seed: S2,
+      })[0] as AdvancedDeckCard;
+      const { spot, hand } = advancedFirst;
+      expect(shownCodes(el), mode).toEqual(codesOf(mode === 'basic' ? basicFirst : advancedFirst));
+      // The chart-correct answer, so no retry card is added and the progress reads 1 / 20.
+      const answer = buttonByText(
+        el,
+        mode === 'basic'
+          ? TIER_NAMES[tierOf(basicFirst.hand)]
+          : ANSWER_NAMES[chartAnswer(spot, readCell(spot.seat, spot.situation, hand)).answer],
+      );
       dispatchClick(answer, 1);
       await settle();
       expect(status(el), mode).toBeNull();

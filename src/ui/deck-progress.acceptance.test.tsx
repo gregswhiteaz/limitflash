@@ -166,11 +166,11 @@ it('a fresh Basic drill deals a deck of 20 cards and its progress starts at 0 / 
 
 it('an Advanced deck of 20 reads 7 / 20 once 7 cards are answered', async () => {
   // Precondition: the first answer (Fold) of cards 0–6 is not Wrong, so no retry is added.
-  for (const card of levelOneDeck(18).slice(0, 7)) {
+  for (const card of levelOneDeck(7).slice(0, 7)) {
     const first = legalAnswers(card.spot)[0] as Answer;
     expect(gradeAdvanced(card.spot, card.hand, first).grade).not.toBe('wrong');
   }
-  const el = mount(inProvider(createMemoryProgressStore(), <AdvancedDrill seeds={seedsOf(18)} />));
+  const el = mount(inProvider(createMemoryProgressStore(), <AdvancedDrill seeds={seedsOf(7)} />));
   await settle();
   expect(el.querySelector('h1')?.textContent).toBe('Advanced drill');
   expect(underHeading(el)).toBe('0 / 20');

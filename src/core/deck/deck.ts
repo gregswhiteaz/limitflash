@@ -1,7 +1,8 @@
 import type { SpotId } from '../chart/chart';
-import { HAND_CLASSES, type HandClass } from '../chart/hand-class';
+import type { HandClass } from '../chart/hand-class';
 import { priorActionFor, type DealtAdvancedCard } from '../deal/advanced-card';
 import { BASIC_CARD_SET, dealBasicCard, type BasicCard } from '../deal/basic-deal';
+import { spotHands } from '../deal/edge-hands';
 import { dealableSpots, inSpotFilter, type SpotFilter } from '../deal/level-deal';
 import { spotFilterOf, type FocusFilter } from '../focus/focus-filter';
 import { levelOf, type Level } from '../level/level';
@@ -65,13 +66,13 @@ function takeFrom(pool: HandClass[], random: Random): HandClass {
 }
 
 /**
- * Phase 1 (keys only): the eligible due cards up to the due share, then new cards from `drawNew` until it
- * returns null, then the eligible scheduled cards due soonest. Distinct keys, at most `size` of them.
+ * Phase 1 (keys only): the eligible due cards up to the due share, then new cards from `drawNew(free slots)` until
+ * it returns null, then the eligible scheduled cards due soonest. Distinct keys, at most `size` of them.
  */
 function planDeck<K extends ParsedCardKey>(
   { size, schedules, now }: BasicDeckOptions,
   eligible: (parsed: ParsedCardKey) => parsed is K,
-  drawNew: () => K | null,
+  drawNew: (slots: number) => K | null,
 ): PlannedCard<K>[] {
   const readable = (cards: readonly DueCard[], origin: DeckCardOrigin): PlannedCard<K>[] =>
     cards.flatMap(({ key }) => {
@@ -81,7 +82,7 @@ function planDeck<K extends ParsedCardKey>(
 
   const deck = readable(dueCards(schedules, now), 'due').slice(0, dueShare(size));
   while (deck.length < size) {
-    const card = drawNew();
+    const card = drawNew(size - deck.length);
     if (card === null) break;
     deck.push({ ...card, key: cardKey(card.hand, card.spot), origin: 'new' });
   }
@@ -118,25 +119,49 @@ export function buildBasicDeck(options: BasicDeckOptions): BasicDeckCard[] {
   return plan.map(({ hand, key, origin }) => ({ ...dealBasicCard(random, hand), key, origin }));
 }
 
-/** An Advanced deck over the unlocked levels' drillable spots, same rules. */
+/**
+ * An Advanced deck over the unlocked levels' drillable spots, same rules. New cards (TASK-7.11): N = the most free
+ * slots the unanswered edge hands plus at most floor(N/5) obvious folds can fill; each picks a spot uniformly, then
+ * a fold with probability (folds budget left / new cards left) when both kinds remain, then a uniform hand.
+ */
 export function buildAdvancedDeck(options: AdvancedDeckOptions): AdvancedDeckCard[] {
   const random = createRandom(options.seed);
   const { schedules, unlocked, filter = {} } = options;
-  const pools = dealableSpots(unlocked, filter).map((spot) => ({
-    spot,
-    hands: HAND_CLASSES.filter((hand) => !schedules.has(cardKey(hand, spot))),
-  }));
+  const unanswered = (spot: SpotId, hands: readonly HandClass[]) =>
+    hands.filter((hand) => !schedules.has(cardKey(hand, spot)));
+  const pools = dealableSpots(unlocked, filter).map((spot) => {
+    const { edge, folds } = spotHands(spot);
+    return { spot, edge: unanswered(spot, edge), folds: unanswered(spot, folds) };
+  });
+  let left = -1;
+  let budget = 0;
   const plan = planDeck(
     options,
     (parsed): parsed is AdvancedKey =>
       parsed.spot !== null &&
       unlocked.includes(levelOf(parsed.spot.situation)) &&
       inSpotFilter(parsed.spot, filter),
-    (): AdvancedKey | null => {
-      const open = pools.filter((pool) => pool.hands.length > 0);
+    (slots): AdvancedKey | null => {
+      if (left < 0) {
+        const edges = pools.reduce((sum, pool) => sum + pool.edge.length, 0);
+        const folds = pools.reduce((sum, pool) => sum + pool.folds.length, 0);
+        left = slots;
+        while (left - Math.min(edges, left) > Math.min(folds, Math.floor(left / 5))) left--;
+        budget = Math.floor(left / 5);
+      }
+      if (left === 0) return null;
+      const open = pools.filter(
+        (pool) => pool.edge.length > 0 || (budget > 0 && pool.folds.length > 0),
+      );
       if (open.length === 0) return null;
-      const { spot, hands } = random.pick(open);
-      return { hand: takeFrom(hands, random), spot };
+      const { spot, edge, folds } = random.pick(open);
+      const fold =
+        edge.length > 0 && folds.length > 0 && budget > 0
+          ? random.int(left) < budget
+          : edge.length === 0;
+      if (fold) budget--;
+      left--;
+      return { hand: takeFrom(fold ? folds : edge, random), spot };
     },
   );
   return plan.map(({ spot, hand, key, origin }) => {
