@@ -1,0 +1,15 @@
+{"reviewer":"code","round":1,
+"rubric":[
+{"item":"SPEC-01 correctness","result":"pass"},{"item":"SPEC-01 test strength","result":"pass"},
+{"item":"SPEC-02 correctness","result":"pass"},{"item":"SPEC-02 test strength","result":"pass"},
+{"item":"SPEC-03 correctness","result":"pass"},{"item":"SPEC-03 test strength","result":"pass"},
+{"item":"SPEC-04 correctness","result":"pass"},{"item":"SPEC-04 test strength","result":"pass"},
+{"item":"SPEC-05 gates","result":"pass"},
+{"item":"SPEC-06 correctness","result":"pass"},{"item":"SPEC-06 test strength","result":"pass"},
+{"item":"SPEC-07 README","result":"pass"},
+{"item":"scope","result":"pass"},{"item":"concision","result":"pass"},{"item":"clarity","result":"pass"}],
+"findings":[
+{"fingerprint":"src/ui/AdvancedDrill.tsx:advanced-feedback-grade-from-caller","severity":"NIT","file":"src/ui/AdvancedDrill.tsx","line":138,"issue":"AdvancedFeedback takes grade from the caller, so on a time-out it can't enforce TIME_OUT_GRADE, while BasicCardView derives it itself. The JSDoc states this.","evidence":"The tests pass TIME_OUT_GRADE by hand, so AdvancedFeedback's Wrong status only proves the prop is passed through.","fix":"None needed. TASK-10.4 should pass TIME_OUT_GRADE when it wires the trigger."},
+{"fingerprint":"src/core/record/answer-record.ts:time-out-grade-mutable","severity":"NIT","file":"src/core/record/answer-record.ts","line":18,"issue":"The exported TIME_OUT_GRADE object is shared and mutable.","evidence":"Nothing mutates it today.","fix":"Optionally type it as Readonly<Grade> if Grade permits."}
+],
+"summary":"No BLOCKER or MAJOR findings. Types are tight with no casts: the pick unions narrow on === TIME_OUT_ANSWER, and the else branches use TIER_NAMES[pick] and ANSWER_NAMES[pick] safely. Non-time-out paths are unchanged. buildAnswerRecord and the views share TIME_OUT_GRADE, and tests assert the record's grade equals it. Tests assert exact status, lines, reason and table, and the Advanced buttons stay unpressed. The structure-parity test compares timed-out against graded dt count, buttons, tables and reasons. It would fail if the time-out added a line or button. The gate run (fix-2) passes test, lint and typecheck. Lean CI is respected: no e2e, no new CI sweep and no slow test. The line budget is exceeded (296 against 200) only because of the test file, a warn rather than a fail."}

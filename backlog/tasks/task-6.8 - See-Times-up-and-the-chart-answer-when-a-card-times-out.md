@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T07:38:00Z'
+updated_date: '2026-12-08T07:41:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -78,4 +78,6 @@ From TASK-6.4 (doc-71): Advanced feedback now shows a compact chart grid and its
 From TASK-6.7: with the tier grid, the tallest Basic feedback is 626/667 at 375×667 (33 px to the 659 spare line). A Basic time-out feedback that adds lines needs its own fit check (CI Linux fonts ~30 px taller).
 
 Autopilot: Q-1, Q-2 auto-accepted (recommended), see doit/TASK-6.8/qa.md. TASK-10.4 got an AC to trigger and sweep the timed-out state.
+
+Build: Basic and Advanced feedback views accept TIME_OUT_ANSWER (answer line "Time's up", grade Wrong, chart answer/tier); TIME_OUT_GRADE, TIME_UP_TEXT; acceptance tests; README. Gate PASS.
 <!-- SECTION:NOTES:END -->
