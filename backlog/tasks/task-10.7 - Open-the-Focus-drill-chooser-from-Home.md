@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:30:00Z'
-updated_date: '2026-12-08T01:13:00Z'
+updated_date: '2026-12-08T01:25:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -42,21 +42,21 @@ Plan key: E10-S07 · Dream: limit-flash
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given the Focus drill screen is registered, When Home opens, Then Focus drill is listed after Advanced drill and before Chart, and picking it opens the Focus drill chooser from which the learner can return to Home [REQ-010.1]
-- [ ] #2 Given the Focus drill chooser, When the learner reads the choices, Then the seat groups are Any, Early, Middle, Late and Blinds, and the levels are Any unlocked level followed by levels 1 to 6 [REQ-020.1]
-- [ ] #3 Given the learner opens the Focus drill chooser, When it appears, Then seat group Any and level Any unlocked level are selected [REQ-020.1]
+- [x] #1 Given the Focus drill screen is registered, When Home opens, Then Focus drill is listed after Advanced drill and before Chart, and picking it opens the Focus drill chooser from which the learner can return to Home [REQ-010.1]
+- [x] #2 Given the Focus drill chooser, When the learner reads the choices, Then the seat groups are Any, Early, Middle, Late and Blinds, and the levels are Any unlocked level followed by levels 1 to 6 [REQ-020.1]
+- [x] #3 Given the learner opens the Focus drill chooser, When it appears, Then seat group Any and level Any unlocked level are selected [REQ-020.1]
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
-- [ ] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
-- [ ] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
-- [ ] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
-- [ ] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
-- [ ] #6 No new request to another origin is added [REQ-049.1]
-- [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
-- [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+- [x] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [x] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [x] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [x] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [x] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [x] #6 No new request to another origin is added [REQ-049.1]
+- [x] #7 README or docs updated when a command, setting or behaviour visible to the user changes
+- [x] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
 
 ## Implementation Plan
