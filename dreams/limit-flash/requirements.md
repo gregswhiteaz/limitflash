@@ -475,7 +475,7 @@ Dream slug: limit-flash   ·   Vision: dreams/limit-flash/vision.md
 - Status: Confirmed
 - Statement: When the app picks a hand class for a new Advanced card, the app shall favour hands near the spot's decision edge.
 - Clauses:
-  - REQ-026.1: In a spot, an edge hand is one whose action is call or raise, or whose tier is the weakest tier the spot plays or one tier weaker.
+  - REQ-026.1: In a spot, an edge hand is one whose action is call or raise, or whose tier is the weakest tier the spot plays or one tier weaker, except that a Trash hand that folds is never an edge hand (narrowed by TASK-7.18, 2026-12-08: as first written, every hand was an edge hand in 25 of 47 spots).
   - REQ-026.2: Every other hand in the spot is an obvious fold.
   - REQ-026.3: Obvious folds make up at most 20% (rounded down) of the new Advanced cards in a deck.
   - REQ-026.4: Edge hands are drawn uniformly within the spot.

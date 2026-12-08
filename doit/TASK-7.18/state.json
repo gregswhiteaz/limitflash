@@ -1,0 +1,19 @@
+{
+  "task": "TASK-7.18",
+  "stage": "done",
+  "branch": "doit/TASK-7.18",
+  "base_commit": "326d365a412cc63c6658946c3d981f2f51d43942",
+  "started": "2026-12-08T08:26:45",
+  "review_round": 0,
+  "judge_round": 0,
+  "sendbacks": 0,
+  "gate_runs": 0,
+  "questions": 1,
+  "assumptions": 0,
+  "escalations": 0,
+  "item_failures": {},
+  "locked_tests": {},
+  "test_snapshot": {},
+  "history": [],
+  "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-7.18"
+}
