@@ -225,6 +225,12 @@
       "event": "unlock",
       "file": "e2e/smoke.spec.ts",
       "reason": "TASK-10.7 Q-2..Q-10 (auto-accepted): Home gains Focus drill entry after Advanced drill; re-pin, no assertion dropped"
+    },
+    {
+      "t": "2026-12-07T23:01:11",
+      "event": "unlock",
+      "file": "e2e/pages-base-path.spec.ts",
+      "reason": "TASK-1.19: add toBeFocused() wait before Enter on Continue (strengthen only)"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-2.2",
@@ -249,6 +255,7 @@
     "e2e/smoke.spec.ts",
     "e2e/deployed.spec.ts",
     "e2e/smoke.spec.ts",
-    "e2e/smoke.spec.ts"
+    "e2e/smoke.spec.ts",
+    "e2e/pages-base-path.spec.ts"
   ]
 }

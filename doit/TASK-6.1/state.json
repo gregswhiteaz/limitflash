@@ -511,6 +511,12 @@
       "event": "unlock",
       "file": "e2e/layout-sweep.spec.ts",
       "reason": "TASK-2.13: additive only (route-driven axe scan, stub tests, E02 state guard); no assertion changed"
+    },
+    {
+      "t": "2026-12-07T23:01:11",
+      "event": "unlock",
+      "file": "e2e/pages-base-path.spec.ts",
+      "reason": "TASK-1.19: add toBeFocused() wait before Enter on Continue (strengthen only)"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-6.1",
@@ -577,6 +583,7 @@
     "e2e/layout-sweep.spec.ts",
     "src/ui/BasicDrill.test.tsx",
     "e2e/layout-sweep.spec.ts",
-    "e2e/layout-sweep.spec.ts"
+    "e2e/layout-sweep.spec.ts",
+    "e2e/pages-base-path.spec.ts"
   ]
 }

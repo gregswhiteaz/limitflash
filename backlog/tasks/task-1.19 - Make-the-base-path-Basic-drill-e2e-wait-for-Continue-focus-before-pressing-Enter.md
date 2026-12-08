@@ -3,9 +3,11 @@ id: TASK-1.19
 title: >-
   Make the base-path Basic drill e2e wait for Continue focus before pressing
   Enter
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-08T05:50:00Z'
+updated_date: '2026-12-08T06:01:00Z'
 labels:
   - follow-up
   - infra
@@ -29,3 +31,18 @@ Branch CI run 47994602811 (TASK-2.13) failed once in webkit-375x667 at e2e/pages
 - [ ] #1 Given the base-path Basic drill journey, When it presses Enter to continue, Then it first waits until Continue is focused (or otherwise waits for the handler to be ready) without weakening any assertion
 - [ ] #2 Given the journey runs with --repeat-each=50 in webkit-375x667 under parallel load, When it finishes, Then every run passes
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. pages-base-path.spec.ts: assert Continue is focused before pressing Enter (keep toBeVisible)
+2. One-off: --repeat-each=50 in webkit-375x667, 100 passed
+
+Full spec: doit/TASK-1.19/spec.md
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Autopilot: no ask items; test-only.
+<!-- SECTION:NOTES:END -->
