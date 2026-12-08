@@ -1,10 +1,11 @@
 ---
 id: TASK-6.8
 title: See Time's up and the chart answer when a card times out
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-07T15:57:00Z'
+updated_date: '2026-12-08T07:38:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -58,10 +59,23 @@ Plan key: E06-S08 · Dream: limit-flash
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
 
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Basic and Advanced feedback views accept TIME_OUT_ANSWER; answer line shows "Time's up"; grade Wrong (no Major); chart answer / tier, reason and grid unchanged
+2. TIME_OUT_GRADE export, TIME_UP_TEXT
+3. time-out-feedback.acceptance.test.tsx (happy-dom, fake timers)
+4. No trigger wiring (TASK-10.4 AC added)
+
+Full spec: doit/TASK-6.8/spec.md
+<!-- SECTION:PLAN:END -->
+
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
 From TASK-6.4 (doc-71): Advanced feedback now shows a compact chart grid and its tallest state ends at 643/667 px at 375×667 — only 24 px headroom. The Time's up state must make its own layout decision and keep the drill-card fit (REQ-047.3) in the layout sweep.
 
 From TASK-6.7: with the tier grid, the tallest Basic feedback is 626/667 at 375×667 (33 px to the 659 spare line). A Basic time-out feedback that adds lines needs its own fit check (CI Linux fonts ~30 px taller).
+
+Autopilot: Q-1, Q-2 auto-accepted (recommended), see doit/TASK-6.8/qa.md. TASK-10.4 got an AC to trigger and sweep the timed-out state.
 <!-- SECTION:NOTES:END -->

@@ -4,7 +4,7 @@ title: Answer against a countdown that times the card out at zero
 status: To Do
 assignee: []
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T06:02:00Z'
+updated_date: '2026-12-08T07:38:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -53,6 +53,7 @@ Plan key: E10-S03 · Dream: limit-flash
 - [ ] #5 Given a Basic card with the timer at 3 s, When it times out, Then its stored record has answer "Time-out", grade Wrong and Major false [REQ-034.2, REQ-008.1]
 - [ ] #6 Given the timer is 5 s, When the learner answers 2 s after the card appears, Then the countdown stops, the answer is graded against the chart and no time-out is recorded for that card [REQ-034.2]
 - [ ] #7 Given the timer is Off, When any drill card appears, Then no countdown is shown and the card never times out [REQ-034.1, REQ-033.2]
+- [ ] #8 Given a card's countdown reaches zero, When it times out, Then the drill calls run.answer(TIME_OUT_ANSWER, …) so the TASK-6.8 feedback shows "Your answer/pick: Time's up", and the layout sweep registers Basic and Advanced timed-out states (drillCard, axe, 44px, ≤659)
 <!-- AC:END -->
 
 ## Definition of Done
@@ -66,3 +67,9 @@ Plan key: E10-S03 · Dream: limit-flash
 - [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+AC added from TASK-6.8 Q-2 follow-up: the timed-out feedback views exist; this story triggers them and sweeps them.
+<!-- SECTION:NOTES:END -->

@@ -1,0 +1,44 @@
+[
+  {
+    "id": "SPEC-01",
+    "verifies": "AC#1, DoD#1",
+    "verification": "acceptance `src/ui/time-out-feedback.acceptance.test.tsx::Advanced AA in UTG unopened that times out shows Time's up, Wrong and Raise`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-02",
+    "verifies": "AC#2, DoD#1",
+    "verification": "acceptance `src/ui/time-out-feedback.acceptance.test.tsx::Basic Strong card that times out shows Time's up, Wrong and Strong`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-03",
+    "verifies": "AC#1, AC#2",
+    "verification": "unit `src/ui/time-out-feedback.acceptance.test.tsx::time-out feedback keeps the Continue rules`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-04",
+    "verifies": "AC#1",
+    "verification": "unit `src/ui/time-out-feedback.acceptance.test.tsx::time-out shows the also-OK alternative`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-05",
+    "verifies": "DoD#2, DoD#3, DoD#6",
+    "verification": "command `npm run lint && npm run typecheck && npm test`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-06",
+    "verifies": "DoD#4, DoD#5, DoD#8",
+    "verification": "unit `src/ui/time-out-feedback.acceptance.test.tsx::time-out feedback has the graded structure`",
+    "status": "pending"
+  },
+  {
+    "id": "SPEC-07",
+    "verifies": "DoD#7",
+    "verification": "command `grep -n \"Time's up\" README.md`",
+    "status": "pending"
+  }
+]
