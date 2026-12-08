@@ -1,0 +1,99 @@
+{
+ "round": 1,
+ "test_suite": {
+  "command": "npm test",
+  "result": "PASS",
+  "passed": 874,
+  "failed": 0,
+  "notes": "197 files"
+ },
+ "end_to_end": {
+  "command": "real browser on build+preview, 3 s timer Basic drill",
+  "result": "PASS",
+  "expected": "3,2,1 s left then Time's up Wrong",
+  "actual": "saw 3 s left, 2 s left, 1 s left, then time-out feedback at ~3.6 s poll window"
+ },
+ "integrity": {
+  "result": "PASS",
+  "notes": "test-integrity rc 0, no output; diff shows no special-casing"
+ },
+ "items": [
+  {
+   "spec": "SPEC-01",
+   "result": "PASS",
+   "evidence": "npm test pass (874); holdout real-browser 3 s: saw 3,2,1 s left then gone"
+  },
+  {
+   "spec": "SPEC-02",
+   "result": "PASS",
+   "evidence": "unit test in npm test pass"
+  },
+  {
+   "spec": "SPEC-03",
+   "result": "PASS",
+   "evidence": "npm test pass; holdout 5 s: after answering at 2 s and Continue the next card shows 5 s left"
+  },
+  {
+   "spec": "SPEC-04",
+   "result": "PASS",
+   "evidence": "CI run success (E2E included) on both commits; holdout real-time time-out at ~3.0-3.6 s, later key press stored nothing"
+  },
+  {
+   "spec": "SPEC-05",
+   "result": "PASS",
+   "evidence": "npm test pass; holdout Advanced MP unopened (AA UTG not reached) record: Time-out, wrong, major false, timedOut true, answerMs 3002"
+  },
+  {
+   "spec": "SPEC-06",
+   "result": "PASS",
+   "evidence": "npm test pass; holdout Basic stores 1 record on time-out"
+  },
+  {
+   "spec": "SPEC-07",
+   "result": "PASS",
+   "evidence": "npm test pass; holdout answer at 2 s of 5 s: timer gone, one record, no timedOut after 4 s"
+  },
+  {
+   "spec": "SPEC-08",
+   "result": "PASS",
+   "evidence": "npm test pass; holdout Off: no timer, no status after 11 s, 0 records"
+  },
+  {
+   "spec": "SPEC-09",
+   "result": "PASS",
+   "evidence": "npm test pass"
+  },
+  {
+   "spec": "SPEC-10",
+   "result": "PASS",
+   "evidence": "npm test pass; holdout shows Wrong status and Time's up feedback. Deviation 1 / 11 accepted: time-out is Wrong so retry rule adds a card."
+  },
+  {
+   "spec": "SPEC-11",
+   "result": "PASS",
+   "evidence": "npm test pass; holdout new card restarts at 5 s left"
+  },
+  {
+   "spec": "SPEC-12",
+   "result": "PASS",
+   "evidence": "CI success covers layout sweep states"
+  },
+  {
+   "spec": "SPEC-13",
+   "result": "PASS",
+   "evidence": "npm test 874 pass, lint/prettier and typecheck pass, CI success (build + e2e)"
+  },
+  {
+   "spec": "SPEC-14",
+   "result": "PASS",
+   "evidence": "README lines 307-311 mention countdown; old placeholder text count 0"
+  },
+  {
+   "spec": "SPEC-15",
+   "result": "PASS",
+   "evidence": "npm test pass; holdout key press after time-out stored nothing"
+  }
+ ],
+ "findings": [],
+ "summary": "All items pass. Lesson practice does not use useDeckRun, so it is untimed by construction (not entered in the holdout). Advanced holdout reached MP unopened, not AA UTG."
+}

@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T11:17:00Z'
+updated_date: '2026-12-08T11:27:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -47,26 +47,26 @@ Plan key: E10-S03 · Dream: limit-flash
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given the timer is 3 s, When a Basic card appears, Then a countdown shows 3, then 2, then 1, each value showing the whole seconds remaining rounded up [REQ-034.1]
-- [ ] #2 Given the timer is 5 s, When an Advanced card appears, Then the countdown starts at 5 at the moment the card is shown, not when the drill screen opened [REQ-034.1]
-- [ ] #3 Given the timer is 3 s and the learner does not answer, When the countdown reaches zero (e2e in Chromium and WebKit), Then the card times out 3.0 s +/- 0.2 s after it appeared and no answer can be picked for it any more [REQ-034.2]
-- [ ] #4 Given an Advanced card AA in UTG unopened with the timer at 3 s, When it times out, Then its stored record has answer "Time-out", grade Wrong, Major false and timed-out true [REQ-034.2, REQ-008.1]
-- [ ] #5 Given a Basic card with the timer at 3 s, When it times out, Then its stored record has answer "Time-out", grade Wrong and Major false [REQ-034.2, REQ-008.1]
-- [ ] #6 Given the timer is 5 s, When the learner answers 2 s after the card appears, Then the countdown stops, the answer is graded against the chart and no time-out is recorded for that card [REQ-034.2]
-- [ ] #7 Given the timer is Off, When any drill card appears, Then no countdown is shown and the card never times out [REQ-034.1, REQ-033.2]
-- [ ] #8 Given a card's countdown reaches zero, When it times out, Then the drill calls run.answer(TIME_OUT_ANSWER, …) so the TASK-6.8 feedback shows "Your answer/pick: Time's up", and the layout sweep registers Basic and Advanced timed-out states (drillCard, axe, 44px, ≤659)
+- [x] #1 Given the timer is 3 s, When a Basic card appears, Then a countdown shows 3, then 2, then 1, each value showing the whole seconds remaining rounded up [REQ-034.1]
+- [x] #2 Given the timer is 5 s, When an Advanced card appears, Then the countdown starts at 5 at the moment the card is shown, not when the drill screen opened [REQ-034.1]
+- [x] #3 Given the timer is 3 s and the learner does not answer, When the countdown reaches zero (e2e in Chromium and WebKit), Then the card times out 3.0 s +/- 0.2 s after it appeared and no answer can be picked for it any more [REQ-034.2]
+- [x] #4 Given an Advanced card AA in UTG unopened with the timer at 3 s, When it times out, Then its stored record has answer "Time-out", grade Wrong, Major false and timed-out true [REQ-034.2, REQ-008.1]
+- [x] #5 Given a Basic card with the timer at 3 s, When it times out, Then its stored record has answer "Time-out", grade Wrong and Major false [REQ-034.2, REQ-008.1]
+- [x] #6 Given the timer is 5 s, When the learner answers 2 s after the card appears, Then the countdown stops, the answer is graded against the chart and no time-out is recorded for that card [REQ-034.2]
+- [x] #7 Given the timer is Off, When any drill card appears, Then no countdown is shown and the card never times out [REQ-034.1, REQ-033.2]
+- [x] #8 Given a card's countdown reaches zero, When it times out, Then the drill calls run.answer(TIME_OUT_ANSWER, …) so the TASK-6.8 feedback shows "Your answer/pick: Time's up", and the layout sweep registers Basic and Advanced timed-out states (drillCard, axe, 44px, ≤659)
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
-- [ ] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
-- [ ] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
-- [ ] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
-- [ ] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
-- [ ] #6 No new request to another origin is added [REQ-049.1]
-- [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
-- [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+- [x] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [x] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [x] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [x] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [x] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [x] #6 No new request to another origin is added [REQ-049.1]
+- [x] #7 README or docs updated when a command, setting or behaviour visible to the user changes
+- [x] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
 
 ## Implementation Plan

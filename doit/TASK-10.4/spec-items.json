@@ -3,90 +3,90 @@
     "id": "SPEC-01",
     "verifies": "AC#1",
     "verification": "acceptance `src/ui/answer-timer.acceptance.test.tsx::a 3 s Basic card shows 3, then 2, then 1 whole seconds left`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-02",
     "verifies": "AC#1, DoD#3",
     "verification": "unit `src/core/timer/countdown.test.ts::countdown arithmetic rounds whole seconds up and schedules the next change`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-03",
     "verifies": "AC#2",
     "verification": "acceptance `src/ui/answer-timer.acceptance.test.tsx::a 5 s Advanced countdown starts when each card is shown, not when the screen opened`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-04",
     "verifies": "AC#3, AC#1",
     "verification": "acceptance `e2e/answer-timer.spec.ts::a 3 s card times out between 2.8 s and 3.2 s and takes no answer after`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-15",
     "verifies": "AC#3",
     "verification": "unit `src/ui/answer-timer.test.tsx::after a time-out no key or click answers the card`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-05",
     "verifies": "AC#4",
     "verification": "acceptance `src/ui/answer-timer.acceptance.test.tsx::an Advanced AA UTG unopened card stores Time-out, Wrong, not Major, timed out`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-06",
     "verifies": "AC#5",
     "verification": "acceptance `src/ui/answer-timer.acceptance.test.tsx::a Basic card that times out stores Time-out, Wrong and not Major`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-07",
     "verifies": "AC#6",
     "verification": "acceptance `src/ui/answer-timer.acceptance.test.tsx::answering at 2 s of 5 s stops the countdown and records no time-out`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-08",
     "verifies": "AC#7",
     "verification": "acceptance `src/ui/answer-timer.acceptance.test.tsx::with the timer Off no countdown shows and the card never times out`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-09",
     "verifies": "AC#3, AC#6",
     "verification": "unit `src/ui/answer-timer.test.tsx::exactly one answer per card wins the click and time-out race`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-10",
     "verifies": "AC#8",
     "verification": "acceptance `src/ui/answer-timer.acceptance.test.tsx::a time-out shows Time's up feedback in Basic, Advanced and Focus decks`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-11",
     "verifies": "AC#1, AC#6",
     "verification": "acceptance `src/ui/answer-timer.acceptance.test.tsx::each new card restarts the countdown and feedback shows none`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-12",
     "verifies": "AC#8, DoD#4, DoD#5, DoD#8",
     "verification": "command `npm run build && npx playwright test e2e/layout-sweep.spec.ts -g \"countdown|timed out\"`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-13",
     "verifies": "DoD#1, DoD#2, DoD#3, DoD#6",
     "verification": "command `npm test && npm run lint && npm run typecheck && npm run build && npx playwright test e2e/answer-timer.spec.ts e2e/layout-sweep.spec.ts e2e/privacy.spec.ts`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-14",
     "verifies": "DoD#7",
     "verification": "command `grep -n \"countdown\" README.md && ! grep -n \"comes with the answer timer (TASK-10.4)\" README.md`",
-    "status": "pending"
+    "status": "pass"
   }
 ]
