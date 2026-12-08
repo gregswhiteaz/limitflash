@@ -14,6 +14,9 @@ export const RECORD_MODES: readonly RecordMode[] = ['basic', 'advanced', 'focus'
 export const TIME_OUT_ANSWER = 'Time-out';
 export type RecordedAnswer = Tier | Answer | typeof TIME_OUT_ANSWER;
 
+/** The grade of a card whose timer ran out: Wrong, never Major (REQ-008.1). */
+export const TIME_OUT_GRADE: Grade = { grade: 'wrong', major: false };
+
 /** Schema version written on every record (REQ-043.3). */
 export const ANSWER_RECORD_VERSION = 2;
 
@@ -132,7 +135,7 @@ export function buildAnswerRecord(card: AnsweredCard): AnswerRecord {
   let grade: Grade;
   if (answer === null) {
     if (spot !== null) chartCell(FULL_RING_CHART, spot.seat, spot.situation, hand);
-    grade = { grade: 'wrong', major: false };
+    grade = TIME_OUT_GRADE;
   } else if (spot === null) {
     grade = gradeBasic(hand, answer as Tier);
   } else {

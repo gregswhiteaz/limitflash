@@ -11,14 +11,18 @@ import { levelUnlockedText, levelUnlocks, unlockedLevels, type Level } from '../
 import { actionLine } from '../core/prior-action/action-line';
 import { clockSeed, createRandom, nextAppSeed } from '../core/random/random';
 import { advancedReason } from '../core/reason/reason';
-import { buildAnswerRecord, type AnswerRecord } from '../core/record/answer-record';
+import {
+  buildAnswerRecord,
+  TIME_OUT_ANSWER,
+  type AnswerRecord,
+} from '../core/record/answer-record';
 import type { DeckSize } from '../core/settings/settings';
 import { PlayingCard } from './cards/PlayingCard';
 import { useDeckRun } from './deck-run';
 import { DeckProgress, DeckSummary, EndDeck } from './deck-view';
 import { DiscardGate } from './DiscardDeck';
 import { ChartGrid } from './ChartGrid';
-import { Feedback } from './Feedback';
+import { Feedback, TIME_UP_TEXT } from './Feedback';
 import { hasCommandModifier } from './keys';
 import { isGuardedTap, useTapGuard } from './tap-guard';
 import { StoredAnswersContext } from './stored-answers';
@@ -34,8 +38,8 @@ export interface AdvancedAnswered {
 
 export interface AdvancedCardViewProps {
   readonly card: DealtAdvancedCard;
-  /** The picked answer; undefined until the learner answers. */
-  readonly pick?: Answer;
+  /** The picked answer; undefined until the learner answers; TIME_OUT_ANSWER when the timer ran out (none pressed). */
+  readonly pick?: Answer | typeof TIME_OUT_ANSWER;
   /** Called on a click of an answer button while pick is undefined. Absent: buttons render, clicks do nothing. */
   readonly onAnswer?: (answer: Answer) => void;
   /** Guard the answers for TAP_GUARD_MS whenever the card changes (set after a Continue). Default false. */
@@ -130,7 +134,8 @@ export function AdvancedCardView({
 
 export interface AdvancedFeedbackProps {
   readonly card: DealtAdvancedCard;
-  readonly pick: Answer;
+  /** TIME_OUT_ANSWER when the timer ran out: the caller passes TIME_OUT_GRADE as `grade`. */
+  readonly pick: Answer | typeof TIME_OUT_ANSWER;
   readonly grade: Grade;
   readonly onContinue: () => void;
   /** Levels this answer unlocked (TASK-7.8); each shows a notice. */
@@ -153,7 +158,10 @@ export function AdvancedFeedback({
       <Feedback
         grade={grade}
         lines={[
-          { label: 'Your answer', value: ANSWER_NAMES[pick] },
+          {
+            label: 'Your answer',
+            value: pick === TIME_OUT_ANSWER ? TIME_UP_TEXT : ANSWER_NAMES[pick],
+          },
           { label: 'Chart', value: chartAnswerText(spot, cell) },
         ]}
         layout="row"

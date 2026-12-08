@@ -139,6 +139,11 @@ Each grade shows its word with a colour and an icon (TLH Trainer's grade colours
 blue with a tick, Acceptable amber with a tilde, Wrong red with a cross. For a Major mistake "Major" follows
 "Wrong" ("Wrong — Major"). The icons are named "Tick", "Tilde" and "Cross" for screen readers, so the grade
 never relies on colour alone.
+When a card's answer timer runs out, its feedback shows "Time's up" as the answer ("Your pick" on a Basic
+card, "Your answer" on an Advanced card) and the grade "Wrong", never "Major", then the hand's tier (Basic) or
+the chart answer with any "also OK" alternative (Advanced), the reason and the grid as for any answer; the
+Continue rules are unchanged. On an Advanced card no answer button is marked. The countdown that times a card
+out comes with the answer timer (TASK-10.4).
 Once answered, the hole cards are hidden and the compact tier grid shows under the feedback (`TierGrid` with
 `compact` and `highlight`): each cell reads "<hand> <number>" on its tier colour (hand over number in 8 px text
 below 560 px wide, one line from 560 px). The hand's cell is marked by dark bars above and below its text; it is

@@ -33,6 +33,9 @@ export const GRADE_ICONS: Readonly<
   wrong: { label: 'Cross', path: 'M5 5 15 15M15 5 5 15' },
 };
 
+/** The learner-answer line's value when the card's timer ran out (TASK-6.8 Q-1). */
+export const TIME_UP_TEXT = "Time's up";
+
 /** Pointer taps on a new feedback are ignored for this long, so a double-tap on an answer never continues. */
 export const TAP_GUARD_MS = 500;
 

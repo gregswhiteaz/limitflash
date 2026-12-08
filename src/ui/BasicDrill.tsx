@@ -6,14 +6,14 @@ import type { ResumableDeck } from '../core/deck/resume';
 import { gradeBasic } from '../core/grade/grade';
 import { clockSeed, createRandom, nextAppSeed } from '../core/random/random';
 import { basicReason } from '../core/reason/reason';
-import { buildAnswerRecord } from '../core/record/answer-record';
+import { buildAnswerRecord, TIME_OUT_ANSWER, TIME_OUT_GRADE } from '../core/record/answer-record';
 import type { DeckSize } from '../core/settings/settings';
 import { TIER_NAMES, TIERS, tierNumber, tierOf, type Tier } from '../core/tier/tier';
 import { PlayingCard } from './cards/PlayingCard';
 import { useDeckRun } from './deck-run';
 import { DeckProgress, DeckSummary, EndDeck } from './deck-view';
 import { DiscardGate } from './DiscardDeck';
-import { Feedback } from './Feedback';
+import { Feedback, TIME_UP_TEXT } from './Feedback';
 import { hasCommandModifier } from './keys';
 import { StoredProgressContext } from './stored-progress';
 import { isGuardedTap, useTapGuard } from './tap-guard';
@@ -175,8 +175,8 @@ function BasicStream({ seed, hands }: Omit<BasicDrillProps, 'seeds'>): JSX.Eleme
 
 export interface BasicCardViewProps {
   readonly card: BasicCard;
-  /** undefined until answered; then Feedback replaces the tier answers. */
-  readonly pick?: Tier;
+  /** undefined until answered; then Feedback replaces the tier answers. TIME_OUT_ANSWER when the timer ran out. */
+  readonly pick?: Tier | typeof TIME_OUT_ANSWER;
   /** Guard card 1's answers against the tap that opened it. */
   readonly guardFirstCard?: boolean;
   readonly onAnswer: (tier: Tier) => void;
@@ -198,6 +198,7 @@ export function BasicCardView({
     setContinued(true);
     onContinue();
   };
+  const timedOut = pick === TIME_OUT_ANSWER;
   return (
     <>
       <ul className="hole-cards" aria-label="Hole cards" hidden={pick !== undefined}>
@@ -212,9 +213,9 @@ export function BasicCardView({
       ) : (
         <>
           <Feedback
-            grade={gradeBasic(card.hand, pick)}
+            grade={timedOut ? TIME_OUT_GRADE : gradeBasic(card.hand, pick)}
             lines={[
-              { label: 'Your pick', value: TIER_NAMES[pick] },
+              { label: 'Your pick', value: timedOut ? TIME_UP_TEXT : TIER_NAMES[pick] },
               { label: "Hand's tier", value: TIER_NAMES[tierOf(card.hand)] },
             ]}
             reason={basicReason(card.hand)}
