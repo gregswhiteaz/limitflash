@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T09:30:00Z'
+updated_date: '2026-12-08T09:47:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -74,4 +74,6 @@ Full spec: doit/TASK-7.14/spec.md
 
 <!-- SECTION:NOTES:BEGIN -->
 Autopilot: Q-1..Q-4 auto-accepted (recommended), see doit/TASK-7.14/qa.md. Probe: p95 14-35 ms today; no product change needed.
+
+Build: e2e/card-speed.slow.spec.ts (50-card keyboard deck, p95 to first paint; local p95 14-34 ms); main-only step in the CI e2e job; tooling guard test; README. Gate PASS.
 <!-- SECTION:NOTES:END -->
