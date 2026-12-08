@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T02:35:00Z'
+updated_date: '2026-12-08T03:05:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -47,25 +47,25 @@ Plan key: E07-S12 · Dream: limit-flash
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Given levels 1 to 3 unlocked and Advanced cards due in BTN raise, CO limpers and UTG+1 raise, When a Focus deck for Late + level 3 is built, Then BTN raise due cards are included and CO limpers and UTG+1 raise due cards are not [REQ-025.1]
-- [ ] #2 Given levels 1 and 2 unlocked, an empty history and a fixed seed, When 1,000 Focus decks for Late + Any unlocked level are built, Then every new card is in CO or BTN unopened or limpers, and each of those 4 spots is picked within 20% of the uniform share [REQ-025.5]
-- [ ] #3 Given a Focus deck for Late + level 2 starts, When its deck record is read, Then mode is Focus, the Focus filter is Late and level 2, and status is in progress [REQ-057.1]
-- [ ] #4 Given the summary of a Focus deck for Late + level 2, When the learner picks "Another deck", Then a new Focus deck for Late + level 2 starts [REQ-027.4]
-- [ ] #5 Given an unfinished Focus deck closed after 3 answers, When Home opens, Then "Resume deck" shows mode Focus and the cards remaining [REQ-010.3]
-- [ ] #6 Given a stored Focus filter whose seat group is not one of SEAT_GROUPS (for example '__proto__' or 'Early'), When the filter is read back, Then it is rejected and treated as no seat-group filter, and the app does not crash
-- [ ] #7 Given an unfinished deck with at least 1 answer and a card left, When the learner starts a Focus drill, Then "Discard the unfinished deck?" is asked before any card is dealt, Yes discards the old deck and starts the Focus deck, and No goes Home with Resume deck still offered [REQ-057.2]
+- [x] #1 Given levels 1 to 3 unlocked and Advanced cards due in BTN raise, CO limpers and UTG+1 raise, When a Focus deck for Late + level 3 is built, Then BTN raise due cards are included and CO limpers and UTG+1 raise due cards are not [REQ-025.1]
+- [x] #2 Given levels 1 and 2 unlocked, an empty history and a fixed seed, When 1,000 Focus decks for Late + Any unlocked level are built, Then every new card is in CO or BTN unopened or limpers, and each of those 4 spots is picked within 20% of the uniform share [REQ-025.5]
+- [x] #3 Given a Focus deck for Late + level 2 starts, When its deck record is read, Then mode is Focus, the Focus filter is Late and level 2, and status is in progress [REQ-057.1]
+- [x] #4 Given the summary of a Focus deck for Late + level 2, When the learner picks "Another deck", Then a new Focus deck for Late + level 2 starts [REQ-027.4]
+- [x] #5 Given an unfinished Focus deck closed after 3 answers, When Home opens, Then "Resume deck" shows mode Focus and the cards remaining [REQ-010.3]
+- [x] #6 Given a stored Focus filter whose seat group is not one of SEAT_GROUPS (for example '__proto__' or 'Early'), When the filter is read back, Then it is rejected and treated as no seat-group filter, and the app does not crash
+- [x] #7 Given an unfinished deck with at least 1 answer and a card left, When the learner starts a Focus drill, Then "Discard the unfinished deck?" is asked before any card is dealt, Yes discards the old deck and starts the Focus deck, and No goes Home with Resume deck still offered [REQ-057.2]
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
-- [ ] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
-- [ ] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
-- [ ] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
-- [ ] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
-- [ ] #6 No new request to another origin is added [REQ-049.1]
-- [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
-- [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
+- [x] #1 All acceptance criteria are met and covered by automated tests (unit, property or e2e) that pass in CI
+- [x] #2 Lint, typecheck and Prettier pass with zero warnings [REQ-048.4]
+- [x] #3 Pure-module coverage stays >= 90% lines and overall >= 70% [REQ-048.2]
+- [x] #4 Every new or changed screen passes the axe scan with zero violations [REQ-046.1]
+- [x] #5 Every new or changed screen and screen state is registered in the shared layout sweep, which checks no horizontal scroll at widths 320, 375, 768, 1024 and 1440 px and that a drill card fits 375 × 667; no story adds its own e2e for these checks [REQ-047.2]
+- [x] #6 No new request to another origin is added [REQ-049.1]
+- [x] #7 README or docs updated when a command, setting or behaviour visible to the user changes
+- [x] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
 
 ## Implementation Plan

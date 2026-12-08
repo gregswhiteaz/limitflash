@@ -3,66 +3,66 @@
     "id": "SPEC-01",
     "verifies": "AC#1, DoD#1",
     "verification": "acceptance `src/core/deck/focus-deck.acceptance.test.ts::a Late level 3 Focus deck includes the due BTN raise cards and no due CO limpers or UTG+1 raise cards`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-02",
     "verifies": "AC#2, DoD#1",
     "verification": "acceptance `src/core/deck/focus-deck.acceptance.test.ts::1,000 Late Any-level Focus decks deal new cards only in CO or BTN unopened or limpers, each within 20% of the uniform share`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-03",
     "verifies": "AC#3, DoD#1",
     "verification": "acceptance `src/ui/focus-deck.acceptance.test.tsx::starting a Late level 2 Focus deck stores a deck record with mode focus, the filter and status in progress`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-04",
     "verifies": "AC#4, DoD#1",
     "verification": "acceptance `src/ui/focus-deck.acceptance.test.tsx::Another deck on a Late level 2 Focus summary starts a new Late level 2 Focus deck`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-05",
     "verifies": "AC#5, DoD#1",
     "verification": "acceptance `src/ui/focus-deck.acceptance.test.tsx::a Focus deck closed after 3 answers shows Resume deck with Focus and 17 cards left and resumes at card 4`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-06",
     "verifies": "AC#6, DoD#1",
     "verification": "acceptance `src/core/deck/focus-deck.acceptance.test.ts::a stored Focus filter whose seat group is not a seat group is read as no seat-group filter without throwing`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-07",
     "verifies": "AC#7, DoD#1",
     "verification": "acceptance `src/ui/focus-deck.acceptance.test.tsx::starting a Focus drill with an unfinished deck asks to discard it first, Yes starts the Focus deck and No keeps Resume deck`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-08",
     "verifies": "AC#6, DoD#3",
     "verification": "unit `src/core/focus/focus-filter.test.ts::focusFilterFrom keeps only known groups and levels and focusDeckFilter falls back to Any`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-09",
     "verifies": "AC#4, DoD#4, DoD#5, DoD#6, DoD#8",
     "verification": "acceptance `e2e/layout-sweep.spec.ts::Focus deck summary, Late + Level 2 passes the layout sweep`",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-10",
     "verifies": "DoD#7",
     "verification": "manual Read `README.md` Focus drill and Resume deck paragraphs.",
-    "status": "pending"
+    "status": "pass"
   },
   {
     "id": "SPEC-11",
     "verifies": "DoD#2, DoD#3",
     "verification": "command `npm run lint && npm run typecheck && npm test && npm run e2e -- layout-sweep -g \"Focus\"`",
-    "status": "pending"
+    "status": "pass"
   }
 ]
