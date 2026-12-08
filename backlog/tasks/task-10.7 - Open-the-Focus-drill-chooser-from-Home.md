@@ -1,11 +1,11 @@
 ---
 id: TASK-10.7
 title: Open the Focus drill chooser from Home
-status: In Progress
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:30:00Z'
-updated_date: '2026-12-08T01:25:00Z'
+updated_date: '2026-12-08T01:26:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -18,6 +18,7 @@ documentation:
   - doc-1
   - doc-2
   - doc-3
+  - doc-95
 parent_task_id: TASK-10
 priority: high
 type: feature
@@ -77,3 +78,9 @@ Autopilot: Q-1..Q-10 auto-accepted (recommended), see doit/TASK-10.7/qa.md; owne
 
 Build: focus-filter module, FocusDrill chooser at /focus (order 4), home-list re-pins Q-2..Q-10, .focus-options CSS, sweep entry, README. Fit 375x667: 490.9. Gate PASS (~358 lines vs 330, warning).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added the Focus drill entry to Home (after Advanced drill) and a chooser at /focus with Seat group and Level radios. Defaults are Any / Any unlocked level and reset on every open. Verified: judge r1 PASS 7/7 in Chromium and WebKit, fits 375x667, CI run 47960667123 green. Review to check: assumptions A-1..A-4. Q-2..Q-10 re-pinned 9 locked Home-list tests plus home.html. Risks: no Start button yet (TASK-10.1); locked levels are not disabled (TASK-10.6).
+<!-- SECTION:FINAL_SUMMARY:END -->
