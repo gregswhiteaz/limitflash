@@ -1205,7 +1205,14 @@
       "skips": 0
     }
   },
-  "history": [],
+  "history": [
+    {
+      "t": "2026-12-08T03:39:37",
+      "event": "unlock",
+      "file": "e2e/layout-sweep.spec.ts",
+      "reason": "TASK-10.3 Q-2: narrow the radio query to [name=\"deck-size\"]; no assertion dropped; plus one appended timer-restart state"
+    }
+  ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-7.17",
   "spec_sha256": "2cb3a6bebfc9fba1592d5949ec28be4c693d3f2a6be9542370b2f3b367a14c14",
   "review_findings": {
@@ -1214,5 +1221,8 @@
   "judge_results": {
     "1": "PASS"
   },
-  "doc_id": "doc-112"
+  "doc_id": "doc-112",
+  "relock_pending": [
+    "e2e/layout-sweep.spec.ts"
+  ]
 }

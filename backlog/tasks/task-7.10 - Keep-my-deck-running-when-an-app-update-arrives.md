@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T10:01:00Z'
+updated_date: '2026-12-08T10:39:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -81,6 +81,8 @@ Autopilot: Q-1..Q-3 auto-accepted (recommended), see doit/TASK-7.10/qa.md. Follo
 Build: mid-deck update journey appended to e2e/update.spec.ts with single-bundle guard (proven to fail on a lazy chunk); README sentence; no src change. Gate PASS.
 
 TASK-7.17 Q-3 (auto-accepted): e2e/layout-sweep.spec.ts gains a 'Basic drill, updated in another window' state; existing entries unchanged.
+
+TASK-10.3 Q-2 (auto-accepted): layout-sweep Settings checked-radio query narrowed to deck-size; one timer-restart state appended; no assertion dropped.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

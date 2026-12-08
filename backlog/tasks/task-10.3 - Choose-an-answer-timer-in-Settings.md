@@ -1,10 +1,11 @@
 ---
 id: TASK-10.3
 title: Choose an answer timer in Settings
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-06T06:02:00Z'
+updated_date: '2026-12-08T10:39:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -55,3 +56,20 @@ Plan key: E10-S02 · Dream: limit-flash
 - [ ] #7 README or docs updated when a command, setting or behaviour visible to the user changes
 - [ ] #8 Every new or changed control (answer buttons, Continue, summary and resume actions included) measures at least 44 × 44 CSS px in the shared layout sweep [REQ-046.4]
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. settings.ts export ANSWER_TIMERS; stored-settings setTimer
+2. Settings.tsx: 'Answer timer' fieldset (Off, 3 s, 5 s, 10 s)
+3. Tests: timer acceptance (incl. restart), stored-settings; re-pin two radio queries; one sweep restart state
+4. README
+
+Full spec: doit/TASK-10.3/spec.md
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Autopilot: Q-1, Q-2 auto-accepted (recommended), see doit/TASK-10.3/qa.md.
+<!-- SECTION:NOTES:END -->

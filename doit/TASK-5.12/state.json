@@ -1195,6 +1195,12 @@
       "event": "unlock",
       "file": "e2e/layout-sweep.spec.ts",
       "reason": "TASK-7.17 Q-3: append 'Basic drill, updated in another window' state (additive)"
+    },
+    {
+      "t": "2026-12-08T03:39:32",
+      "event": "unlock",
+      "file": "e2e/layout-sweep.spec.ts",
+      "reason": "TASK-10.3 Q-2: narrow the radio query to [name=\"deck-size\"]; no assertion dropped; plus one appended timer-restart state"
     }
   ],
   "holdout": "/Users/gregwhite/.claude/doit-holdout/limitflash/TASK-5.12",
@@ -1209,6 +1215,7 @@
     ]
   },
   "relock_pending": [
+    "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts",
     "e2e/layout-sweep.spec.ts"
   ],

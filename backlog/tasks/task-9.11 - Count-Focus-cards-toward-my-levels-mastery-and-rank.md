@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-06T05:19:00Z'
-updated_date: '2026-12-08T10:36:00Z'
+updated_date: '2026-12-08T10:39:00Z'
 labels:
   - dream-limit-flash
 milestone: m-2
@@ -85,6 +85,8 @@ Full spec: doit/TASK-9.11/spec.md
 Autopilot: Q-1, Q-2 auto-accepted (recommended), see doit/TASK-9.11/qa.md.
 
 Build: isAdvancedCard/advancedSpot accepts focus; mastery and rank now count Focus answers; unit re-pins per Q-2; acceptance tests; README. Gate PASS.
+
+TASK-10.3 Q-2 (auto-accepted): layout-sweep Settings checked-radio query narrowed to deck-size; one timer-restart state appended; no assertion dropped.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
