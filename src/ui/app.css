@@ -726,8 +726,8 @@ button:disabled {
   }
 }
 
-/* The learner's hand below 560 px (TASK-6.13 Q-1): its row grows 10 px (bars rule below), so the gaps above the grid
-   shrink by as much, and the tallest Basic feedback stays its old height. */
+/* Below 560 px (TASK-6.13 Q-1): the learner's row grows 10 px (bars rule below), so the gaps above the grid shrink
+   by as much, and the tallest Basic feedback stays its old height. */
 @media (max-width: 559px) {
   .feedback:has(+ .chart-grid-tiers-compact) {
     gap: 6px;

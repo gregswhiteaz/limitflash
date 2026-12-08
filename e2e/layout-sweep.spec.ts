@@ -2456,62 +2456,11 @@ const SWEEP_STATES: readonly SweepState[] = [
       const original = page.viewportSize();
       try {
         for (const w of [320, 375]) {
-          await page.setViewportSize({ width: w, height: 667 });
-          const result = await page.evaluate(() => {
-            // §5: the marker's bands inside the cell, from the inset box-shadow bars and any outline ring.
-            const unclear = (td: Element, part: string): boolean => {
-              const text = td.querySelector(part)?.firstChild;
-              if (!text) return true;
-              const range = document.createRange();
-              range.selectNodeContents(text);
-              const t = range.getBoundingClientRect();
-              const c = td.getBoundingClientRect();
-              const style = getComputedStyle(td);
-              const bars = [
-                ...style.boxShadow.matchAll(/-?[\d.]+px (-?[\d.]+)px [\d.]+px [\d.]+px inset/g),
-              ].map((m) => Math.abs(parseFloat(m[1] ?? '0')));
-              const ring = style.outlineStyle === 'none' ? 0 : parseFloat(style.outlineWidth);
-              const vertical = Math.max(ring, ...bars);
-              const inside =
-                t.left >= c.left && t.right <= c.right && t.top >= c.top && t.bottom <= c.bottom;
-              const clear =
-                vertical > 0 &&
-                t.top >= c.top + vertical &&
-                t.bottom <= c.bottom - vertical &&
-                t.left >= c.left + ring &&
-                t.right <= c.right - ring;
-              return !(inside && clear);
-            };
-            const real = document.querySelector('.chart-grid td[data-highlight]');
-            if (!real) throw new Error('No marked cell');
-            const realUnclear = ['.chart-hand', '.chart-tier'].filter((part) =>
-              unclear(real, part),
-            );
-            const value = real.getAttribute('data-highlight') ?? '';
-            const cells = [...document.querySelectorAll('.chart-grid tbody td')];
-            const allUnclear: (string | null)[] = [];
-            real.removeAttribute('data-highlight');
-            try {
-              for (const td of cells) {
-                td.setAttribute('data-highlight', value);
-                if (unclear(td, '.chart-hand')) allUnclear.push(td.getAttribute('data-hand'));
-                td.removeAttribute('data-highlight');
-              }
-            } finally {
-              real.setAttribute('data-highlight', value);
-            }
-            return {
-              realUnclear,
-              allUnclear,
-              bottom:
-                document.getElementById('app-root')?.getBoundingClientRect().bottom ?? Infinity,
-            };
-          });
-          expect(
-            result.realUnclear,
-            `${name}: dealt cell text on the marker at ${String(w)} px`,
-          ).toEqual([]);
-          expect(result.allUnclear, `${name}: hands on the marker at ${String(w)} px`).toEqual([]);
+          const result = await markerAt(page, w, ['.chart-hand', '.chart-tier']);
+          expect(result.dealt, `${name}: dealt cell text on the marker at ${String(w)} px`).toEqual(
+            [],
+          );
+          expect(result.hands, `${name}: hands on the marker at ${String(w)} px`).toEqual([]);
           if (w === 375) {
             expect(result.bottom, `${name}: content bottom at 375 x 667`).toBeLessThanOrEqual(659);
           }

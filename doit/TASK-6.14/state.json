@@ -7,13 +7,13 @@
   "review_round": 1,
   "judge_round": 0,
   "sendbacks": 0,
-  "gate_runs": 2,
+  "gate_runs": 4,
   "questions": 0,
   "assumptions": 0,
   "escalations": 0,
   "item_failures": {},
   "locked_tests": {
-    "e2e/layout-sweep.spec.ts": "78783d38de472cfa6af84821688b284b7f99893e1569252e889888160ef38fff"
+    "e2e/layout-sweep.spec.ts": "76c2fa504b579db428b35ec54d24a29f162fb1d8406bf481b4ce42a986568519"
   },
   "test_snapshot": {
     "e2e/advanced-answers.spec.ts": {
@@ -82,7 +82,7 @@
       "skips": 0
     },
     "e2e/layout-sweep.spec.ts": {
-      "sha": "78783d38de472cfa6af84821688b284b7f99893e1569252e889888160ef38fff",
+      "sha": "76c2fa504b579db428b35ec54d24a29f162fb1d8406bf481b4ce42a986568519",
       "asserts": 350,
       "skips": 1
     },
@@ -1125,7 +1125,5 @@
       "review r1"
     ]
   },
-  "relock_pending": [
-    "e2e/layout-sweep.spec.ts"
-  ]
+  "relock_pending": []
 }
